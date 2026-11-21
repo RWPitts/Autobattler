@@ -1,13 +1,17 @@
-# Game Design Document: Shattered Realms (v2.2)
+# Game Design Document: Shattered Realms (v2.3)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
+- **Platform:** PC (Windows) on Steam first, mouse and keyboard. Mobile can follow later.
+- **Pricing:** one-time price with a free demo. Online rewards stay cosmetic-only.
 - **Engine:** Unity 6000.6 (URP 2D), C#, with a deterministic seeded simulation (mulberry32) and a team snapshot layer
   for online battles
 
-## Changes in v2.2 (2026-11-21)
+## Changes since v2.1
 
-Decided after reviewing v2.1 against autobattler genre research:
+Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
+
+**v2.2**
 
 1. **Engine:** Unity instead of TypeScript + Vite + Phaser 3. Section 5 maps the architecture to C#.
 2. **Online queue matching:** by run progress (Act, floor and wins) instead of a TPV band. A power score cancels out
@@ -22,6 +26,22 @@ Decided after reviewing v2.1 against autobattler genre research:
 8. **Economy:** gold income rises each floor, with no interest in v1.
 9. **First milestone:** an Act 1 vertical slice, playable start to finish.
 
+**v2.3**
+
+10. **Roster:** each unit has a class and an origin. About 16 units in the Act 1 slice, costing 1–3 gold, with no
+    limited copy pool.
+11. **Run variety:** each run's shop uses 6 of the 8 classes, and each Act boss has a twist that punishes one kind of
+    build.
+12. **Lore counters:** each class has exactly one strength and one weakness, at about 1.2× / 0.8×.
+13. **Between runs:** players unlock content (units, items, starting options), never permanent power.
+14. **Map stops:** fights, elites, merchant, events, camp and the Act boss.
+15. **Enemies:** hand-made enemy groups per Act, drawn at random, plus designed bosses.
+16. **Teaching:** the first run reveals systems one at a time; later runs show everything from floor 1.
+17. **Unit display:** gear pips show in prep and on hover only, not during fights.
+18. **Platform and pricing:** PC on Steam first; paid with a free demo.
+19. **Names:** Blink Dagger → Veilstep Dagger, Sunfire Aegis → Emberheart Aegis, Feywild → Feyborn, Wildshape Bear →
+    Bear Shift (the old names belong to Dota 2, League of Legends and D&D).
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -33,6 +53,38 @@ Decided after reviewing v2.1 against autobattler genre research:
 - **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; the run ends at 0. Online battles never
   cost lives.
 - **Economy:** gold income rises each floor. No interest in v1. Exact numbers are set when the run is built.
+
+### Units and roster
+
+- **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock, and one more still to be chosen.
+- **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
+  make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
+- **Act 1 slice:** about 16 units, costing 1–3 gold. Higher-cost units join in later Acts.
+- **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
+  easy merges are to reach.
+- **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone
+  Battlegrounds rotates tribes per lobby the same way).
+
+### The Act map
+
+- **Stop types:**
+  - **Fight:** a normal campaign fight.
+  - **Elite:** a harder fight that drops gear; the main source of gear in a run.
+  - **Merchant:** buy gear or rare units with gold.
+  - **Event:** a short story choice with a trade-off (e.g. lose a life for a strong item).
+  - **Camp:** a safe stop to regain a life, or upgrade one piece of gear once forging opens in Act 2.
+  - **Act boss:** ends each Act.
+- **Enemies:** each Act has a pool of hand-made enemy groups, drawn at random per stop. Each group can demand a
+  different answer (heavy armor, a fast backline dive, summoners).
+- **Bosses:** designed by hand. Each Act boss has a twist that punishes one kind of build.
+
+### Teaching and unlocks
+
+- **First run:** systems appear one at a time. Units, the shop and merging come first; the party level after a couple
+  of floors; gear at the first elite; then traits and counters. Forging starts in Act 2.
+- **Later runs:** everything is shown from floor 1 (forging still starts in Act 2).
+- **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
+  never add permanent power, so online stays fair: nobody's team is stronger just from playing longer.
 
 ### Mode 2: Optional online battles ("Rival Sanctum", anytime access)
 
@@ -101,16 +153,17 @@ Bench units and unequipped items don't count.
   - Breakdown note: "Friend has higher star tiers, a bigger party and ability-granting gear."
   - Buttons: [Fight Anyway (Unranked Friendly)] or [Cancel]
 - **Gameplay:** if you proceed, the battle still runs with full lore counters and gear abilities, allowing "David vs.
-  Goliath" experiments, like testing whether a clever Blink Dagger + Polymorph combo can punch above its weight.
+  Goliath" experiments, like testing whether a clever Veilstep Dagger + Polymorph combo can punch above its weight.
 
 ### Scenario C: lore counters and ability-granting gear
 
-**Classes and lore:**
+**Counter rule:** each class has exactly one strength and one weakness, at about 1.2× damage dealt (advantage) and
+0.8× (resisted). The notes below are the v2.1 candidates; each class's final pair is chosen when counters are built,
+keeping the whole web small enough to learn without a wiki.
 
-- **Paladin:** 1.35× Radiant advantage vs. Undead, Fiends, Warlocks; vulnerable (0.75×) to heavy piercing / poison /
-  rogue pressure.
+- **Paladin:** Radiant advantage vs. Undead, Fiends, Warlocks; vulnerable to heavy piercing / poison / rogue pressure.
 - **Rogue:** leaps to the backline; strong vs. Mages, Rangers, Clerics; weak vs. Barbarians / AoE cleave.
-- **Druid:** roots 3×3 + Wildshape Bear; strong vs. Beasts, Cavalry, Rangers; weak (0.75×) vs. Fire / Pyromancers.
+- **Druid:** roots 3×3 + Bear Shift; strong vs. Beasts, Cavalry, Rangers; weak vs. Fire / Pyromancers.
 - **Wizard:** magic damage bypasses physical armor; strong vs. Heavy Armor; fragile vs. Rogues / Rangers.
 - **Cleric / Ranger / Warlock:** healing / cleanse vs. DoTs; armor shred and single-target vs. mid / backline; %HP
   curse and imp summons vs. high-HP tanks.
@@ -118,8 +171,8 @@ Bench units and unequipped items don't count.
 **Ability gear examples:**
 
 - **Staff of the Necromancer:** raises a skeleton on the first enemy death.
-- **Blink Dagger:** start-of-combat backline teleport; its first hit is a guaranteed crit.
-- **Sunfire Aegis:** adjacent radiant burn.
+- **Veilstep Dagger:** start-of-combat backline teleport; its first hit is a guaranteed crit.
+- **Emberheart Aegis:** adjacent radiant burn.
 - **Tome of Polymorph:** turns the top-DPS enemy into a sheep on the first full-mana cast.
 
 ## 4. UI and screen designs
@@ -134,13 +187,13 @@ Bench units and unequipped items don't count.
 +-----------------------------------+-----------------------------------------+
 | LEFT: SYNERGIES & LORE COUNTERS   | CENTER: 7x6 GRID                        |
 | • Active Traits:                  |  [Row 5 - Enemy Back]                   |
-|   Feywild (2/3) • Radiant (2/2)   |  [Row 4 - Enemy Mid]                    |
+|   Feyborn (2/3) • Radiant (2/2)   |  [Row 4 - Enemy Mid]                    |
 | • Hovering Enemy shows:           |  [Row 3 - Enemy Front]                  |
-|   Green = Advantage (1.35x)       |  ~~~~~~~~ Clash / Midline ~~~~~~~~      |
-|   Grey  = Resisted (0.75x)        |  [Row 2 - Player Front]                 |
+|   Green = Advantage (1.2x)        |  ~~~~~~~~ Clash / Midline ~~~~~~~~      |
+|   Grey  = Resisted (0.8x)         |  [Row 2 - Player Front]                 |
 |                                   |  [Row 1 - Player Mid]                   |
 | RIGHT: UNIT & GEAR INSPECTOR      |  [Row 0 - Player Back]                  |
-| • [★★ Paladin]                    +-----------------------------------------+
+| • [★★ Radiant Paladin]            +-----------------------------------------+
 | • [Wpn] [Arm] [Trinket] slots     | BENCH (8 slots) | ARMORY (Wpn/Arm/Trk)  |
 | • Base Skill + Gear Override      +-----------------------------------------+
 |                                   | SHOP: [Reroll 2g] [XP 4g] [3 Unit Cards]|
@@ -191,8 +244,8 @@ Bench units and unequipped items don't count.
 
 - **Animation states:** IDLE, WALK, ATTACK, CAST, HIT, DIE, with smooth tweening, a white hit-flash and a brief
   hit-stop on heavy hits.
-- **Above-unit cluster:** segmented HP bar (every 250 HP), mana bar, star badge (★★) and 3 tiny slot pips (W / A / T)
-  so equipped gear is legible on the board.
+- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and star badge (★★).
+- **Gear pips:** 3 tiny slot pips (W / A / T) show in prep and on hover only, so fights stay readable.
 - **Fight recap:** after each fight, show each unit's damage dealt and taken and when each unit died, so a loss can be
   understood.
 
@@ -218,7 +271,7 @@ Assets/
       RunManager.cs          # dungeon map, shop rolls, gold income, party level, star merges, lives
       SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
       Matchmaker.cs          # progress-based queue matching + friend imbalance check
-    Data/                    # ScriptableObject definitions: classes, items, traits, enemies
+    Data/                    # ScriptableObject definitions: classes, origins, units, items, traits, enemy groups
     Game/                    # map, prep and battle playback components, VFX
     UI/                      # unit inspector, online battle modal, imbalance warning
   Scenes/                    # Map, Prep, Battle
@@ -231,10 +284,12 @@ Assets/
    abilities, damage, the event list; tests that the same fight always plays out the same.
 2. **Battle screen, feel first:** `Temp_` placeholder sprites play a fight at 1x/2x/4x with hit-flash, hit-stop, sound
    and a fight recap; `GameText` for all player-facing text.
-3. **Prep:** grid placement, bench, shop with reroll and freeze, buying and selling, star merges, party level.
-4. **Act 1 run:** the branching map, encounters, gold income, lives, save and resume.
-5. **Gear and traits:** 3 gear slots and the 4 ability items, traits with breakpoints, lore counters with the prep hover
-   colours.
-6. **Act 1 content and balance:** enemies, elites and the Act 1 boss.
-7. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
+3. **Prep:** grid placement, bench, shop with reroll and freeze, class rotation, buying and selling, star merges, party
+   level.
+4. **Act 1 run:** the branching map with all stop types, hand-made enemy groups, gold income, lives, save and resume.
+5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints, lore counters
+   (one strength and one weakness per class) with the prep hover colours.
+6. **Act 1 content and balance:** the ~16 Act 1 units, enemy groups, elites and the Act 1 boss with its twist.
+7. **First-run teaching and unlocks between runs.**
+8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
    the progress-matched queue on a backend.
