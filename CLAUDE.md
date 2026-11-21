@@ -1,6 +1,7 @@
 # Autobattler
 
-A 2D autobattler made in Unity 6000.6 with URP 2D.
+Shattered Realms, a 2D roguelike autobattler made in Unity 6000.6 with URP 2D. The game design document is
+`Docs/GDD.md`: read the section you need before any design or gameplay work.
 
 ## Code rules
 

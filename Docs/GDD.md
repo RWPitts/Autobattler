@@ -1,0 +1,240 @@
+# Game Design Document: Shattered Realms (v2.2)
+
+- **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
+- **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
+- **Engine:** Unity 6000.6 (URP 2D), C#, with a deterministic seeded simulation (mulberry32) and a team snapshot layer
+  for online battles
+
+## Changes in v2.2 (2026-11-21)
+
+Decided after reviewing v2.1 against autobattler genre research:
+
+1. **Engine:** Unity instead of TypeScript + Vite + Phaser 3. Section 5 maps the architecture to C#.
+2. **Online queue matching:** by run progress (Act, floor and wins) instead of a TPV band. A power score cancels out
+   good drafting and can't price synergies, positioning or ability gear. TPV stays only for AI rivals and the friend
+   imbalance warning, and is off the main HUD.
+3. **Online rewards:** cosmetic and profile stats only. Nothing from online battles feeds the run.
+4. **Unit upgrades:** stars only (merge duplicates into 2★ / 3★). "Level" is now the party level, which sets board
+   size and shop odds and is raised with the shop's XP button. Unit XP, training and unit levels are removed.
+5. **Crits:** deterministic (on a fixed attack cadence, or guaranteed by an ability), never a random roll.
+6. **Grid:** 7×6 with 3 rows per side, so any player's team fits on either side.
+7. **Losing:** the campaign uses lives (start with 4). Each lost fight costs a life; the run ends at 0.
+8. **Economy:** gold income rises each floor, with no interest in v1.
+9. **First milestone:** an Act 1 vertical slice, playable start to finish.
+
+## 1. Core design pillars and modes
+
+### Mode 1: Roguelike campaign (default / core path)
+
+- **Self-paced single-player:** progress through a branching 3-Act dungeon map (12–15 floors per Act plus an Act
+  boss) with no forced PvP and no turn timers.
+- **Full build depth:** recruit D&D-style classes, merge duplicates into 2★ / 3★, raise the party level to field more
+  units, and equip Weapon, Armor and Trinket slots that boost stats or grant / override abilities.
+- **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; the run ends at 0. Online battles never
+  cost lives.
+- **Economy:** gold income rises each floor. No interest in v1. Exact numbers are set when the run is built.
+
+### Mode 2: Optional online battles ("Rival Sanctum", anytime access)
+
+Players can open the Online Battle / Rival Sanctum drawer at any time during a run (between encounters on the map or
+during prep) without disrupting their single-player run. Winning or losing an online match never affects the run.
+Online rewards are cosmetic and profile stats only.
+
+There are two online battle paths:
+
+- **Progress-matched queue (public matchmaking):** pairs the player against a rival team at the same point in a run:
+  the same Act and floor, with a similar win record. Rivals are async snapshots of real players' teams, or an AI rival
+  built for that Act and floor when the pool is empty. Everyone matched this way had the same opportunities, so a
+  stronger board is earned, and a new squad never meets a late-game build.
+- **Direct friend invite (unrestricted, with an imbalance warning):** players share a challenge code or invite link
+  (or pick a friend from a friends list) to battle any friend's team regardless of progress or power. A 1★ starter
+  party can fight a friend's 3★ Mythic-geared party if both agree. When the TPV gap is large (rival TPV ≥ 1.5× or
+  ≤ 0.65× the player's), show a clear imbalance warning first, e.g. "Heavy Power Mismatch: Rival TPV is 1,180 vs. Your
+  TPV 410. Higher star tiers and gear may easily overpower your squad. Proceed anyway?"
+
+## 2. Team Power Value (TPV) and matchmaking
+
+TPV is a rough strength estimate. It is used only to build AI rivals at the right strength for an Act and floor, and
+to drive the friend-invite imbalance warning. It does not decide public matchmaking, and it is not shown on the main
+HUD (only in the Online Battle modal).
+
+### Per-unit power
+
+$$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{StarMult}_{s_u} + \text{GearPower}_u\Big) \times \text{SynergyMod}_u$$
+
+- $\text{StarMult}_{s_u}$: 1★ = 1.00, 2★ = 2.15, 3★ = 4.50
+- $\text{GearPower}_u$: sum of equipped Weapon, Armor and Trinket scores (Tier 1 stat gear, Tier 2 forged gear,
+  ability-granting gear)
+- $\text{SynergyMod}_u$: 1.00 to 1.20 based on active class / origin traits on the board
+
+### Team TPV
+
+$$\text{TeamTPV} = \sum_{u \in \text{ActiveBoard}} \text{UnitPower}(u) + (\text{ActiveUnitCount} \times 15)$$
+
+Bench units and unequipped items don't count.
+
+### Matchmaking matrix
+
+| Path | Matching | Imbalance warning? | Fallback if pool empty |
+|---|---|---|---|
+| Roguelike PvE | Hand-made, Act-scaled encounters | No | n/a |
+| Online: progress match | Same Act and floor (widen to ±1 floor if the pool is thin), closest win record | No | AI rival built for that Act and floor (at its typical TPV) |
+| Online: direct friend invite | None (unrestricted) | Yes, if $\text{TPV}_{\text{rival}} / \text{TPV}_{\text{player}} \ge 1.5$ or $\le 0.65$ | Direct snapshot / code lookup |
+
+## 3. Gameplay scenarios
+
+### Scenario A: anytime online check-in (progress match)
+
+- **Flow:** Act 1, floor 5, 4 wins and 1 loss so far. Party of 4: 2★ Paladin, 2★ Rogue, 1★ Wizard, 1★ Cleric, plus 2
+  Tier 1 items. You click "Online Battle" in the top bar.
+- **Matchmaking:** the system looks for rival snapshots taken at Act 1, floor 5 (±1 floor) with a similar record, not
+  a late-game roster.
+- **Outcome:** you test your positioning and lore counters against a real build, watch the 2D battle at 1x/2x/4x,
+  collect profile stats or cosmetics, and click "Return to Run" right where you left off.
+
+### Scenario B: direct friend challenge with a heavy imbalance warning
+
+- **Flow:** you send a direct invite code to a friend near the end of Act 3 (TPV 1,290, several 2★ / 3★ units,
+  ability-override gear) while your run is at TPV 440.
+- **Warning modal:** before combat begins, the UI shows:
+  - Your TPV: 440 vs. Friend TPV: 1,290 (Severe Imbalance, ~2.9× power)
+  - Breakdown note: "Friend has higher star tiers, a bigger party and ability-granting gear."
+  - Buttons: [Fight Anyway (Unranked Friendly)] or [Cancel]
+- **Gameplay:** if you proceed, the battle still runs with full lore counters and gear abilities, allowing "David vs.
+  Goliath" experiments, like testing whether a clever Blink Dagger + Polymorph combo can punch above its weight.
+
+### Scenario C: lore counters and ability-granting gear
+
+**Classes and lore:**
+
+- **Paladin:** 1.35× Radiant advantage vs. Undead, Fiends, Warlocks; vulnerable (0.75×) to heavy piercing / poison /
+  rogue pressure.
+- **Rogue:** leaps to the backline; strong vs. Mages, Rangers, Clerics; weak vs. Barbarians / AoE cleave.
+- **Druid:** roots 3×3 + Wildshape Bear; strong vs. Beasts, Cavalry, Rangers; weak (0.75×) vs. Fire / Pyromancers.
+- **Wizard:** magic damage bypasses physical armor; strong vs. Heavy Armor; fragile vs. Rogues / Rangers.
+- **Cleric / Ranger / Warlock:** healing / cleanse vs. DoTs; armor shred and single-target vs. mid / backline; %HP
+  curse and imp summons vs. high-HP tanks.
+
+**Ability gear examples:**
+
+- **Staff of the Necromancer:** raises a skeleton on the first enemy death.
+- **Blink Dagger:** start-of-combat backline teleport; its first hit is a guaranteed crit.
+- **Sunfire Aegis:** adjacent radiant burn.
+- **Tome of Polymorph:** turns the top-DPS enemy into a sheep on the first full-mana cast.
+
+## 4. UI and screen designs
+
+### 4.1 Prep and combat screen (Prep / Battle)
+
+```
++-----------------------------------------------------------------------------+
+| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Lives: 4] [Party Lv.5: 5/6]         |
+|          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
+|          [Speed: 1x | 2x | 4x]                                    [FIGHT]  |
++-----------------------------------+-----------------------------------------+
+| LEFT: SYNERGIES & LORE COUNTERS   | CENTER: 7x6 GRID                        |
+| • Active Traits:                  |  [Row 5 - Enemy Back]                   |
+|   Feywild (2/3) • Radiant (2/2)   |  [Row 4 - Enemy Mid]                    |
+| • Hovering Enemy shows:           |  [Row 3 - Enemy Front]                  |
+|   Green = Advantage (1.35x)       |  ~~~~~~~~ Clash / Midline ~~~~~~~~      |
+|   Grey  = Resisted (0.75x)        |  [Row 2 - Player Front]                 |
+|                                   |  [Row 1 - Player Mid]                   |
+| RIGHT: UNIT & GEAR INSPECTOR      |  [Row 0 - Player Back]                  |
+| • [★★ Paladin]                    +-----------------------------------------+
+| • [Wpn] [Arm] [Trinket] slots     | BENCH (8 slots) | ARMORY (Wpn/Arm/Trk)  |
+| • Base Skill + Gear Override      +-----------------------------------------+
+|                                   | SHOP: [Reroll 2g] [XP 4g] [3 Unit Cards]|
++-----------------------------------+-----------------------------------------+
+```
+
+- **Party level** sets the board size (Party: 5/6) and the shop odds. The XP button buys party XP. The exact curve is
+  set when the prep screen is built.
+- **Shop:** 3 unit cards, Reroll (2g), Freeze (keeps this shop for the next visit) and XP (4g).
+
+### 4.2 Online battle modal / hub (OnlineBattleModal)
+
+```
++-------------------------------------------------------+
+| ONLINE BATTLES (Optional • Anytime)        [X Close] |
+| Your run: Act 1 • Floor 5 • Record 4-1                |
+| Your Team Power (TPV): 680                            |
+|                                                       |
+| [1] PROGRESS MATCHED QUEUE                            |
+|     Matches you against rivals at the same Act and    |
+|     floor with a similar record.                      |
+|     [ Find Rival ]                                    |
+|                                                       |
+| [2] DIRECT FRIEND INVITE                              |
+|     No limit: play any friend at any stage.           |
+|     Your Code: [SR-749A] [Copy]  Enter Code: [____]   |
+|     [ Challenge Friend ]                              |
++-------------------------------------------------------+
+```
+
+### 4.3 Imbalance warning dialog (direct invite only, when the TPV gap is large)
+
+```
++-------------------------------------------------------+
+| ! HEAVY POWER IMBALANCE DETECTED                      |
+|                                                       |
+| Your TPV: 440   --->   Friend TPV: 1,290 (2.9x)       |
+|                                                       |
+| Your friend's squad has significantly higher star     |
+| tiers, party size or gear power. This match is        |
+| unrestricted.                                         |
+|                                                       |
+| [ Battle Anyway ]                      [ Go Back ]    |
++-------------------------------------------------------+
+```
+
+### 4.4 2D sprite and HUD visual rules
+
+- **Animation states:** IDLE, WALK, ATTACK, CAST, HIT, DIE, with smooth tweening, a white hit-flash and a brief
+  hit-stop on heavy hits.
+- **Above-unit cluster:** segmented HP bar (every 250 HP), mana bar, star badge (★★) and 3 tiny slot pips (W / A / T)
+  so equipped gear is legible on the board.
+- **Fight recap:** after each fight, show each unit's damage dealt and taken and when each unit died, so a loss can be
+  understood.
+
+## 5. Technical architecture (Unity)
+
+A starting layout; the simulation-core build may refine it.
+
+- **Simulation** is plain C# in its own assembly with no Unity engine references, so it is deterministic and testable
+  in EditMode tests. All combat math uses integers (fixed-point), never floats, so a snapshot fight plays out the same
+  on every machine. A battle is a pure function of (seed, team A, team B) and produces a list of events.
+- **Game and UI** are Unity scenes and components that read the simulation's state and play back its events.
+- Game code is in the `Autobattler` namespace; editor-only code is in `Autobattler.EditorTools` (see `CLAUDE.md`).
+
+```
+Assets/
+  Scripts/
+    Simulation/              # plain C#, no UnityEngine (own asmdef)
+      SeededRandom.cs        # mulberry32
+      BattleEngine.cs        # fixed-timestep (20 ticks/s) combat loop, targeting, movement, abilities, events
+      DamageCalculator.cs    # armor / magic resist mitigation, lore multipliers, deterministic crits
+      AbilitySystem.cs       # base abilities + gear-granted ability overrides
+      PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
+      RunManager.cs          # dungeon map, shop rolls, gold income, party level, star merges, lives
+      SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
+      Matchmaker.cs          # progress-based queue matching + friend imbalance check
+    Data/                    # ScriptableObject definitions: classes, items, traits, enemies
+    Game/                    # map, prep and battle playback components, VFX
+    UI/                      # unit inspector, online battle modal, imbalance warning
+  Scenes/                    # Map, Prep, Battle
+  Tests/EditMode/            # determinism, merges, TPV, matchmaking
+```
+
+## 6. Build order
+
+1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
+   abilities, damage, the event list; tests that the same fight always plays out the same.
+2. **Battle screen, feel first:** `Temp_` placeholder sprites play a fight at 1x/2x/4x with hit-flash, hit-stop, sound
+   and a fight recap; `GameText` for all player-facing text.
+3. **Prep:** grid placement, bench, shop with reroll and freeze, buying and selling, star merges, party level.
+4. **Act 1 run:** the branching map, encounters, gold income, lives, save and resume.
+5. **Gear and traits:** 3 gear slots and the 4 ability items, traits with breakpoints, lore counters with the prep hover
+   colours.
+6. **Act 1 content and balance:** enemies, elites and the Act 1 boss.
+7. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
+   the progress-matched queue on a backend.
