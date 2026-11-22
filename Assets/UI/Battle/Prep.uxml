@@ -1,0 +1,137 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Style src="Prep.uss" />
+    <ui:VisualElement name="prep-root" class="prep-root">
+        <ui:VisualElement name="board-selection" class="board-marker board-marker--selection" picking-mode="Ignore" />
+        <ui:VisualElement name="board-cursor" class="board-marker board-marker--cursor" picking-mode="Ignore" />
+        <ui:Label name="enemy-label" class="board-label board-label--enemy" picking-mode="Ignore" />
+        <ui:Label name="yours-label" class="board-label board-label--yours" picking-mode="Ignore" />
+        <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
+        <ui:VisualElement name="top-bar" class="top-bar">
+            <ui:Label name="round-label" class="chip chip--round" />
+            <ui:Label name="gold-label" class="chip chip--gold" />
+            <ui:VisualElement name="level-chip" class="chip chip--level">
+                <ui:VisualElement class="level-row" picking-mode="Ignore">
+                    <ui:Label name="level-label" class="level-text" picking-mode="Ignore" />
+                    <ui:Label name="xp-label" class="level-text level-text--xp" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="xp-track" picking-mode="Ignore">
+                    <ui:VisualElement name="xp-fill" class="xp-fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="units-label" class="chip chip--units" />
+            <ui:Button name="fight-button" class="fight-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="inspector" class="inspector">
+            <ui:VisualElement class="inspector-header" picking-mode="Ignore">
+                <ui:VisualElement name="inspector-icon" class="inspector-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
+                    <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
+                    <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
+                    <ui:VisualElement class="inspector-star-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-pips" class="star-pips star-pips--inline" picking-mode="Ignore" />
+                        <ui:Label name="inspector-stars" class="inspector-class" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-attack-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-attack" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-range-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-range" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-armor-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-armor" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-magic-resist-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-magic-resist" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="inspector-refund" class="inspector-refund" picking-mode="Ignore" />
+            <ui:Button name="inspector-sell" class="sell-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench" class="bench">
+            <ui:VisualElement name="bench-slot-0" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-1" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-2" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-3" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-4" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-5" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-6" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="bench-slot-7" class="bench-slot">
+                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="shop-row" class="shop-row">
+            <ui:Button name="shop-card-0" class="shop-card">
+                <ui:VisualElement class="card-top" picking-mode="Ignore">
+                    <ui:VisualElement name="card-icon" class="card-icon" picking-mode="Ignore" />
+                    <ui:Label name="card-price" class="card-price" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
+                <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="shop-card-1" class="shop-card">
+                <ui:VisualElement class="card-top" picking-mode="Ignore">
+                    <ui:VisualElement name="card-icon" class="card-icon" picking-mode="Ignore" />
+                    <ui:Label name="card-price" class="card-price" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
+                <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="shop-card-2" class="shop-card">
+                <ui:VisualElement class="card-top" picking-mode="Ignore">
+                    <ui:VisualElement name="card-icon" class="card-icon" picking-mode="Ignore" />
+                    <ui:Label name="card-price" class="card-price" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
+                <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="reroll-button" class="shop-button">
+                <ui:Label name="reroll-title" class="shop-button-title" picking-mode="Ignore" />
+                <ui:Label name="reroll-price" class="shop-button-sub" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="freeze-button" class="shop-button">
+                <ui:Label name="freeze-title" class="shop-button-title" picking-mode="Ignore" />
+                <ui:Label name="freeze-state" class="shop-button-sub" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Button name="xp-button" class="shop-button">
+                <ui:Label name="xp-title" class="shop-button-title" picking-mode="Ignore" />
+                <ui:Label name="xp-price" class="shop-button-sub" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Label name="sell-label" class="sell-label" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="toast" class="toast" picking-mode="Ignore" />
+        <ui:VisualElement name="drag-ghost" class="drag-ghost" picking-mode="Ignore">
+            <ui:VisualElement name="drag-ghost-icon" class="drag-ghost-icon" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

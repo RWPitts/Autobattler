@@ -1,3 +1,4 @@
+using Autobattler.Run;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEditor;
@@ -36,7 +37,7 @@ namespace Autobattler.Tests
             serialized.FindProperty("moveInterval").intValue = 9;
             serialized.FindProperty("critEvery").intValue = 3;
             serialized.FindProperty("maxMana").intValue = 55;
-            serialized.FindProperty("classId").intValue = 5;
+            serialized.FindProperty("unitClass").enumValueIndex = (int)UnitClass.Ranger;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             UnitDefinition definition = asset.ToDefinition();
@@ -52,7 +53,7 @@ namespace Autobattler.Tests
             Assert.AreEqual(9, definition.MoveInterval);
             Assert.AreEqual(3, definition.CritEvery);
             Assert.AreEqual(55, definition.MaxMana);
-            Assert.AreEqual(5, definition.ClassId);
+            Assert.AreEqual((int)UnitClass.Ranger, definition.ClassId);
         }
 
         [Test]

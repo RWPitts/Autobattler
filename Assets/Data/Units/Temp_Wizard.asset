@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Mage
+  m_Name: Temp_Wizard
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_mage.name
-  classId: 3
+  nameKey: unit.temp_wizard.name
+  unitClass: 3
   originKey: 
-  cost: 2
+  cost: 3
   bodySprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
   maxHp: 280
   attackDamage: 15

@@ -36,5 +36,11 @@ namespace Autobattler.Simulation
         {
             return STAR_MULTIPLIERS_PERMILLE[starLevel - 1];
         }
+
+        /// <summary>Scales a 1-star amount (HP, attack damage, ability damage or healing) to a star level (1 to 3), rounding down.</summary>
+        public static int ScaleByStars(int oneStarAmount, int starLevel)
+        {
+            return (int)((long)oneStarAmount * StarMultiplierPermille(starLevel) / PERMILLE);
+        }
     }
 }

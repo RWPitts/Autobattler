@@ -10,31 +10,31 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Diver
+  m_Name: Temp_Ranger
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_diver.name
-  classId: 1
+  nameKey: unit.temp_ranger.name
+  unitClass: 5
   originKey: 
-  cost: 2
-  bodySprite: {fileID: 21300000, guid: 80a5bfc8d03f4ef498ec91e4a5f56746, type: 3}
-  maxHp: 350
-  attackDamage: 35
+  cost: 1
+  bodySprite: {fileID: 21300000, guid: d9d022427e3f5dc47998581b7757c01c, type: 3}
+  maxHp: 300
+  attackDamage: 30
   attackDamageType: 0
-  armor: 10
+  armor: 5
   magicResist: 0
-  attackRange: 1
-  attackInterval: 20
-  moveInterval: 8
+  attackRange: 4
+  attackInterval: 15
+  moveInterval: 10
   critEvery: 4
-  maxMana: 50
-  abilityNameKey: ability.temp_backline_leap.name
-  abilityTargeting: 2
+  maxMana: 100
+  abilityNameKey: ability.temp_pinning_shot.name
+  abilityTargeting: 0
   abilityEffects:
-  - kind: 2
-    damageType: 0
-    amount: 0
-    radius: 0
   - kind: 0
     damageType: 0
-    amount: 120
+    amount: 80
+    radius: 0
+  - kind: 4
+    damageType: 0
+    amount: 40
     radius: 0

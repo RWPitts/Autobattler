@@ -10,27 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Tank
+  m_Name: Temp_Cleric
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_tank.name
-  classId: 0
+  nameKey: unit.temp_cleric.name
+  unitClass: 4
   originKey: 
-  cost: 1
-  bodySprite: {fileID: 21300000, guid: 14c4a424ac7764747b99c3fb75d0e04e, type: 3}
-  maxHp: 600
-  attackDamage: 20
-  attackDamageType: 0
-  armor: 40
-  magicResist: 20
-  attackRange: 1
+  cost: 2
+  bodySprite: {fileID: 21300000, guid: 2f19a3f8379775d4aa1f67f9d4070bd7, type: 3}
+  maxHp: 300
+  attackDamage: 10
+  attackDamageType: 1
+  armor: 0
+  magicResist: 10
+  attackRange: 3
   attackInterval: 20
   moveInterval: 10
   critEvery: 4
-  maxMana: 100
-  abilityNameKey: ability.temp_bash.name
-  abilityTargeting: 0
+  maxMana: 40
+  abilityNameKey: ability.temp_mend.name
+  abilityTargeting: 1
   abilityEffects:
-  - kind: 3
+  - kind: 1
     damageType: 0
-    amount: 30
+    amount: 100
     radius: 0

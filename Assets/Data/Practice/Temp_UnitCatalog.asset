@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dc82449192456c408a4b90f01a95f97, type: 3}
+  m_Name: Temp_UnitCatalog
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitCatalogAsset
+  units:
+  - {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
+  - {fileID: 11400000, guid: eac20f4e98dc58e49ae4d308c49abd24, type: 2}
+  - {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
+  - {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
+  - {fileID: 11400000, guid: 29ff23a42b5a24c46a30d2f87cfafe83, type: 2}
+  - {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
+  - {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
+  - {fileID: 11400000, guid: 93cd884f61c1be6270cda86026f5d2eb, type: 2}

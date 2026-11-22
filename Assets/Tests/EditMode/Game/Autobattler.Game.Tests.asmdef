@@ -3,6 +3,7 @@
     "rootNamespace": "Autobattler.Tests",
     "references": [
         "Autobattler.Game",
+        "Autobattler.Run",
         "Autobattler.Simulation",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

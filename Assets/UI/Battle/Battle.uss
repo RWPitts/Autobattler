@@ -162,10 +162,16 @@
     -unity-text-align: middle-right;
 }
 
-.replay-button {
+.result-buttons {
+    flex-direction: row;
+    margin-top: 24px;
+}
+
+.replay-button,
+.continue-button {
     width: 260px;
     height: 64px;
-    margin-top: 24px;
+    margin: 0 12px;
     padding: 0;
     font-size: 30px;
     color: rgb(255, 255, 255);
@@ -177,4 +183,12 @@
 
 .replay-button:hover {
     background-color: rgb(72, 148, 240);
+}
+
+.continue-button {
+    background-color: rgb(56, 160, 88);
+}
+
+.continue-button:hover {
+    background-color: rgb(76, 186, 108);
 }

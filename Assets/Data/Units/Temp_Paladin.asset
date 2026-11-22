@@ -10,31 +10,27 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Archer
+  m_Name: Temp_Paladin
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_archer.name
-  classId: 2
+  nameKey: unit.temp_paladin.name
+  unitClass: 0
   originKey: 
-  cost: 1
-  bodySprite: {fileID: 21300000, guid: d9d022427e3f5dc47998581b7757c01c, type: 3}
-  maxHp: 300
-  attackDamage: 30
+  cost: 2
+  bodySprite: {fileID: 21300000, guid: 14c4a424ac7764747b99c3fb75d0e04e, type: 3}
+  maxHp: 600
+  attackDamage: 20
   attackDamageType: 0
-  armor: 5
-  magicResist: 0
-  attackRange: 4
-  attackInterval: 15
+  armor: 40
+  magicResist: 20
+  attackRange: 1
+  attackInterval: 20
   moveInterval: 10
   critEvery: 4
   maxMana: 100
-  abilityNameKey: ability.temp_pinning_shot.name
+  abilityNameKey: ability.temp_bash.name
   abilityTargeting: 0
   abilityEffects:
-  - kind: 0
+  - kind: 3
     damageType: 0
-    amount: 80
-    radius: 0
-  - kind: 4
-    damageType: 0
-    amount: 40
+    amount: 30
     radius: 0

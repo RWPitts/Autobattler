@@ -1,0 +1,237 @@
+using Autobattler.Run;
+using Autobattler.Simulation;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// Mouse control of the player's units. Pressing a unit on the board or the bench selects it; dragging it moves a
+    /// copy of its shape with the pointer and dropping it on a board cell or bench slot moves it there (swapping with a
+    /// unit already there), and dropping it on the shop row sells it. Everything is worked out from pointer positions
+    /// on the UI panel, so board cells (drawn in the world) and UI slots are treated alike.
+    /// </summary>
+    public sealed class UnitDragger
+    {
+        private const float DRAG_START_DISTANCE = 10f;
+
+        private readonly VisualElement root;
+        private readonly PracticeLoop loop;
+        private readonly UnitSelection selection;
+        private readonly PrepCommands commands;
+        private readonly BoardPicker board;
+        private readonly BenchView bench;
+        private readonly ShopView shop;
+        private readonly PrepBoardView boardView;
+        private readonly VisualElement ghost;
+        private readonly VisualElement ghostIcon;
+        private readonly VisualElement cursor;
+
+        private bool isPressed;
+        private bool isDragging;
+        private int pointerId;
+        private Slot source;
+        private Vector2 pressPosition;
+
+        public UnitDragger(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView)
+        {
+            this.root = root;
+            this.loop = loop;
+            this.selection = selection;
+            this.commands = commands;
+            this.board = board;
+            this.bench = bench;
+            this.shop = shop;
+            this.boardView = boardView;
+            ghost = root.Q("drag-ghost");
+            ghostIcon = ghost.Q("drag-ghost-icon");
+            cursor = root.Q("board-cursor");
+
+            root.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+            root.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
+            root.RegisterCallback<PointerUpEvent>(OnPointerUp, TrickleDown.TrickleDown);
+            root.RegisterCallback<PointerCaptureOutEvent>(OnPointerCaptureOut);
+        }
+
+        private void OnPointerDown(PointerDownEvent evt)
+        {
+            if (loop.Phase != PracticePhase.Prep || evt.button != 0)
+            {
+                return;
+            }
+
+            Vector2 point = evt.position;
+            if (!TryGetSlotAt(point, out Slot slot))
+            {
+                if (evt.target == root)
+                {
+                    selection.Clear();
+                }
+
+                return;
+            }
+
+            if (loop.State.Roster.Get(slot) == null)
+            {
+                selection.Clear();
+                return;
+            }
+
+            selection.Select(slot);
+            isPressed = true;
+            pointerId = evt.pointerId;
+            source = slot;
+            pressPosition = point;
+        }
+
+        private void OnPointerMove(PointerMoveEvent evt)
+        {
+            if (!isPressed || evt.pointerId != pointerId)
+            {
+                return;
+            }
+
+            Vector2 point = evt.position;
+            if (!isDragging)
+            {
+                if ((point - pressPosition).sqrMagnitude < DRAG_START_DISTANCE * DRAG_START_DISTANCE)
+                {
+                    return;
+                }
+
+                BeginDrag();
+            }
+
+            UpdateDrag(point);
+        }
+
+        private void OnPointerUp(PointerUpEvent evt)
+        {
+            if (!isPressed || evt.pointerId != pointerId)
+            {
+                return;
+            }
+
+            if (isDragging)
+            {
+                Drop(evt.position);
+                EndDrag();
+            }
+
+            isPressed = false;
+        }
+
+        private void OnPointerCaptureOut(PointerCaptureOutEvent evt)
+        {
+            if (isDragging)
+            {
+                EndDrag();
+            }
+
+            isPressed = false;
+        }
+
+        private void BeginDrag()
+        {
+            isDragging = true;
+            root.CapturePointer(pointerId);
+
+            OwnedUnit unit = loop.State.Roster.Get(source);
+            UnitIcons.ShowShape(ghostIcon, loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor);
+            ghost.style.display = DisplayStyle.Flex;
+
+            if (source.IsBench)
+            {
+                bench.ShowLifted(source);
+            }
+            else
+            {
+                boardView.HideUnitAt(source.Cell);
+            }
+        }
+
+        private void UpdateDrag(Vector2 point)
+        {
+            ghost.style.left = point.x - ghost.resolvedStyle.width * 0.5f;
+            ghost.style.top = point.y - ghost.resolvedStyle.height * 0.5f;
+
+            bool overShop = shop.Contains(point);
+            if (overShop)
+            {
+                shop.ShowSellPreview(true, loop.State.Roster.Get(source).GoldSpent);
+                bench.ShowDropTarget(null);
+                cursor.style.display = DisplayStyle.None;
+                return;
+            }
+
+            shop.ShowSellPreview(false);
+            Slot? target = TryGetSlotAt(point, out Slot slot) ? slot : (Slot?)null;
+            bench.ShowDropTarget(target);
+            if (target.HasValue && !target.Value.IsBench)
+            {
+                PlaceCursor(target.Value.Cell);
+            }
+            else
+            {
+                cursor.style.display = DisplayStyle.None;
+            }
+        }
+
+        private void Drop(Vector2 point)
+        {
+            if (shop.Contains(point))
+            {
+                if (commands.Sell(source) == PrepResult.Ok)
+                {
+                    selection.Clear();
+                }
+
+                return;
+            }
+
+            if (TryGetSlotAt(point, out Slot target) && !target.Equals(source) && commands.Move(source, target) == PrepResult.Ok)
+            {
+                selection.Select(target);
+            }
+        }
+
+        private void EndDrag()
+        {
+            isDragging = false;
+            root.ReleasePointer(pointerId);
+            ghost.style.display = DisplayStyle.None;
+            cursor.style.display = DisplayStyle.None;
+            shop.ShowSellPreview(false);
+            bench.ShowDropTarget(null);
+            bench.ShowLifted(null);
+            boardView.ShowAllUnits();
+        }
+
+        private bool TryGetSlotAt(Vector2 point, out Slot slot)
+        {
+            if (bench.TryGetSlot(point, out slot))
+            {
+                return true;
+            }
+
+            if (board.TryGetOwnCell(point, out Cell cell))
+            {
+                slot = Slot.Board(cell);
+                return true;
+            }
+
+            slot = default;
+            return false;
+        }
+
+        private void PlaceCursor(Cell cell)
+        {
+            Rect rect = board.PanelRectOf(cell);
+            cursor.style.left = rect.x;
+            cursor.style.top = rect.y;
+            cursor.style.width = rect.width;
+            cursor.style.height = rect.height;
+            cursor.style.display = DisplayStyle.Flex;
+        }
+    }
+}

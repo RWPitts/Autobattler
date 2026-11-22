@@ -2,6 +2,7 @@
     "name": "Autobattler.Game",
     "rootNamespace": "Autobattler",
     "references": [
+        "Autobattler.Run",
         "Autobattler.Simulation"
     ],
     "includePlatforms": [],

@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.IO;
 using UnityEngine;
 
@@ -21,6 +22,12 @@ namespace Autobattler
         {
             table ??= Load();
             return table.Get(key, Language);
+        }
+
+        /// <summary>The text for a key with <c>{0}</c>, <c>{1}</c>... filled in from <paramref name="arguments"/>.</summary>
+        public static string Format(string key, params object[] arguments)
+        {
+            return string.Format(CultureInfo.InvariantCulture, Get(key), arguments);
         }
 
         /// <summary>Forgets the loaded table so the next <see cref="Get"/> reads the file again.</summary>

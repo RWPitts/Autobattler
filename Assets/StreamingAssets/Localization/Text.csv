@@ -3,16 +3,22 @@ language.name,English
 speed.1x,1x
 speed.2x,2x
 speed.4x,4x
-unit.temp_tank.name,Temp Tank
-unit.temp_diver.name,Temp Diver
-unit.temp_archer.name,Temp Archer
-unit.temp_mage.name,Temp Mage
-unit.temp_healer.name,Temp Healer
+unit.temp_paladin.name,Temp Paladin
+unit.temp_rogue.name,Temp Rogue
+unit.temp_ranger.name,Temp Ranger
+unit.temp_wizard.name,Temp Wizard
+unit.temp_cleric.name,Temp Cleric
+unit.temp_warlock.name,Temp Warlock
+unit.temp_barbarian.name,Temp Barbarian
+unit.temp_druid.name,Temp Druid
 ability.temp_backline_leap.name,Backline Leap
 ability.temp_fireball.name,Fireball
 ability.temp_mend.name,Mend
 ability.temp_bash.name,Bash
 ability.temp_pinning_shot.name,Pinning Shot
+ability.temp_shadow_bolt.name,Shadow Bolt
+ability.temp_cleave.name,Cleave
+ability.temp_entangle.name,Entangle
 result.victory,Victory
 result.defeat,Defeat
 result.draw,Draw
@@ -26,3 +32,47 @@ recap.column.healing_done,Healing done
 recap.column.died_at,Died at
 recap.survived,—
 recap.seconds_format,{0:0.0} s
+class.paladin,Paladin
+class.rogue,Rogue
+class.druid,Druid
+class.wizard,Wizard
+class.cleric,Cleric
+class.ranger,Ranger
+class.warlock,Warlock
+class.barbarian,Barbarian
+continue.button,Continue
+fight.button,FIGHT
+round.label,Round {0}
+gold.label,Gold {0}
+level.label,Level {0}
+level.max,Level {0} (max)
+xp.label,{0}/{1} XP
+xp.max,MAX
+units.label,Units {0}/{1}
+price.format,{0}g
+toggle.on,ON
+toggle.off,OFF
+shop.reroll,Reroll
+shop.freeze,Freeze
+shop.xp,Buy XP
+shop.sell_preview,Sell for {0}g
+board.enemy,Enemy team
+board.yours,Your team
+hint.buy_unit,Buy a unit from the shop
+hint.place_unit,Drag a unit from the bench onto the board
+prep.error.not_enough_gold,Not enough gold
+prep.error.bench_full,Bench full
+prep.error.board_full,Board full
+prep.error.max_level,Already at the highest level
+prep.error.invalid,That can't be done
+inspector.stat.hp,HP
+inspector.stat.attack,Attack
+inspector.stat.range,Range
+inspector.stat.armor,Armor
+inspector.stat.magic_resist,Magic resist
+inspector.star_level,{0}-star
+inspector.attack_value,{0} {1}
+inspector.refund,Sells for {0}g
+inspector.sell,Sell
+damage.physical,physical
+damage.magic,magic

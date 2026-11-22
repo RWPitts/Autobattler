@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Autobattler.Simulation;
@@ -8,7 +9,7 @@ namespace Autobattler
 {
     /// <summary>
     /// What the screen shows after a fight: a Victory, Defeat or Draw banner (team A is the player), a recap table
-    /// of every unit's totals, and the Replay button. The layout is in Battle.uxml and the texts come from GameText;
+    /// of every unit's totals, and the Replay and Continue buttons. The layout is in Battle.uxml and the texts come from GameText;
     /// the recap numbers come from <see cref="FightRecap"/>, and only the seconds are worked out here.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
@@ -33,6 +34,9 @@ namespace Autobattler
         private VisualElement recapRows;
         private IVisualElementScheduledItem pendingShow;
 
+        /// <summary>Raised when the player presses Continue to leave the result and go on to the next round.</summary>
+        public event Action OnContinueClicked;
+
         private void OnEnable()
         {
             playback.OnFightEnded += HandleFightEnded;
@@ -56,7 +60,17 @@ namespace Autobattler
             replayButton.text = GameText.Get("replay.button");
             replayButton.clicked += playback.Replay;
 
+            Button continueButton = root.Q<Button>("continue-button");
+            continueButton.text = GameText.Get("continue.button");
+            continueButton.clicked += Continue;
+
             Hide();
+        }
+
+        private void Continue()
+        {
+            Hide();
+            OnContinueClicked?.Invoke();
         }
 
         private void HandleFightEnded(BattleResult result)

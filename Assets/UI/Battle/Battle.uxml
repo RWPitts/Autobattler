@@ -10,7 +10,10 @@
         <ui:VisualElement name="result-card" class="result-card">
             <ui:Label name="result-banner" class="result-banner" />
             <ui:VisualElement name="recap-rows" class="recap-rows" />
-            <ui:Button name="replay-button" class="replay-button" />
+            <ui:VisualElement name="result-buttons" class="result-buttons">
+                <ui:Button name="replay-button" class="replay-button" />
+                <ui:Button name="continue-button" class="continue-button" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
 
@@ -15,13 +16,13 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the unit's name in Text.csv. Show it with GameText.Get(NameKey).")]
         private string nameKey;
 
-        [SerializeField, Range(0, SimulationRules.MAX_CLASSES - 1), Tooltip("The unit's class, as its index in the counter table (0 to 15). Class names come with the traits.")]
-        private int classId;
+        [SerializeField, Tooltip("The unit's class. Its number is the class index of the counter table.")]
+        private UnitClass unitClass;
 
         [SerializeField, Tooltip("Text key of the unit's origin name in Text.csv. Leave empty for none: origins are not designed yet.")]
         private string originKey;
 
-        [SerializeField, Range(1, 3), Tooltip("Shop cost in gold.")]
+        [SerializeField, Range(1, RunRules.PRICE_TIERS), Tooltip("Shop price in gold, and the gold a one-star copy sells for.")]
         private int cost = 1;
 
         [SerializeField, Tooltip("The sprite drawn for the unit. Temp_ shapes stand in until real art arrives.")]
@@ -69,7 +70,7 @@ namespace Autobattler
         private List<AbilityEffectEntry> abilityEffects = new List<AbilityEffectEntry>();
 
         public string NameKey => nameKey;
-        public int ClassId => classId;
+        public UnitClass UnitClass => unitClass;
         public string OriginKey => originKey;
         public int Cost => cost;
         public Sprite BodySprite => bodySprite;
@@ -89,7 +90,7 @@ namespace Autobattler
                 moveInterval,
                 critEvery,
                 maxMana,
-                classId,
+                (int)unitClass,
                 BuildAbility());
         }
 

@@ -1,0 +1,117 @@
+using System.Collections.Generic;
+using System.IO;
+using Autobattler.Run;
+using Autobattler.Simulation;
+using NUnit.Framework;
+using UnityEditor;
+
+namespace Autobattler.Tests
+{
+    /// <summary>Checks the Temp_UnitCatalog asset: its order, prices and classes, and that every unit asset converts and is named in Text.csv.</summary>
+    public class UnitCatalogAssetTests
+    {
+        private const string CATALOG_PATH = "Assets/Data/Practice/Temp_UnitCatalog.asset";
+        private const string UNITS_FOLDER = "Assets/Data/Units";
+        private const string TEXT_PATH = "Assets/StreamingAssets/Localization/Text.csv";
+
+        private static readonly (string id, int price, UnitClass unitClass)[] EXPECTED =
+        {
+            ("unit.temp_paladin.name", 2, UnitClass.Paladin),
+            ("unit.temp_rogue.name", 2, UnitClass.Rogue),
+            ("unit.temp_druid.name", 3, UnitClass.Druid),
+            ("unit.temp_wizard.name", 3, UnitClass.Wizard),
+            ("unit.temp_cleric.name", 2, UnitClass.Cleric),
+            ("unit.temp_ranger.name", 1, UnitClass.Ranger),
+            ("unit.temp_warlock.name", 1, UnitClass.Warlock),
+            ("unit.temp_barbarian.name", 1, UnitClass.Barbarian),
+        };
+
+        private UnitCatalogAsset asset;
+
+        [SetUp]
+        public void LoadCatalog()
+        {
+            asset = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH);
+            Assert.IsNotNull(asset, "Missing " + CATALOG_PATH);
+        }
+
+        [Test]
+        public void BuildsTheEightEntriesInTheFixedOrderWithTheirPricesAndClasses()
+        {
+            UnitCatalog catalog = asset.BuildCatalog();
+
+            Assert.AreEqual(EXPECTED.Length, catalog.Entries.Count);
+            for (int i = 0; i < EXPECTED.Length; i++)
+            {
+                Assert.AreEqual(EXPECTED[i].id, catalog.Entries[i].Id, "id of entry " + i);
+                Assert.AreEqual(EXPECTED[i].price, catalog.Entries[i].Price, "price of " + EXPECTED[i].id);
+                Assert.AreEqual(EXPECTED[i].unitClass, catalog.Entries[i].Class, "class of " + EXPECTED[i].id);
+            }
+        }
+
+        [Test]
+        public void HasOneUnitOfEachClass()
+        {
+            var classes = new HashSet<UnitClass>();
+            foreach (CatalogEntry entry in asset.BuildCatalog().Entries)
+            {
+                classes.Add(entry.Class);
+            }
+
+            Assert.AreEqual(RunRules.CLASS_COUNT, classes.Count);
+        }
+
+        [Test]
+        public void LooksUpEveryCatalogIdAsADefinitionOfTheSameClass()
+        {
+            foreach (CatalogEntry entry in asset.BuildCatalog().Entries)
+            {
+                UnitDefinition definition = asset.DefinitionOf(entry.Id);
+
+                Assert.AreEqual(entry.Id, definition.Name);
+                Assert.AreEqual((int)entry.Class, definition.ClassId, "class id of " + entry.Id);
+                Assert.IsNotNull(asset.Get(entry.Id).BodySprite, "No sprite for " + entry.Id);
+            }
+        }
+
+        [Test]
+        public void AnUnknownIdThrows()
+        {
+            Assert.Throws<KeyNotFoundException>(() => asset.DefinitionOf("unit.nobody.name"));
+        }
+
+        [Test]
+        public void EveryUnitAssetIsInTheCatalogConvertsAndHasAnAbilityAndText()
+        {
+            GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
+            string[] guids = AssetDatabase.FindAssets("t:UnitAsset", new[] { UNITS_FOLDER });
+            Assert.AreEqual(EXPECTED.Length, guids.Length);
+
+            foreach (string guid in guids)
+            {
+                var unit = AssetDatabase.LoadAssetAtPath<UnitAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                UnitDefinition definition = unit.ToDefinition();
+
+                Assert.IsNotNull(asset.Get(unit.NameKey), unit.name + " is not in the catalog.");
+                Assert.IsNotNull(definition.Ability, unit.name + " has no ability.");
+                Assert.IsFalse(table.Get(definition.Name, "en").StartsWith("#"), "No text for " + definition.Name);
+                Assert.IsFalse(table.Get(definition.Ability.Name, "en").StartsWith("#"), "No text for " + definition.Ability.Name);
+            }
+        }
+
+        [Test]
+        public void TheCatalogFeedsAPrepStateWhoseBoardFights()
+        {
+            var state = new PrepState(asset.BuildCatalog(), 5, 50);
+            Assert.AreEqual(PrepResult.Ok, state.BuyCard(0));
+            Assert.AreEqual(PrepResult.Ok, state.MoveUnit(Slot.Bench(0), Slot.Board(new Cell(3, 1))));
+
+            TeamSetup team = state.BuildTeam(asset.DefinitionOf);
+            var enemy = new TeamSetup(new[] { new UnitPlacement(asset.DefinitionOf("unit.temp_paladin.name"), 1, new Cell(3, 3)) });
+            BattleResult result = BattleEngine.Simulate(1, team, enemy);
+
+            Assert.AreEqual(1, team.Placements.Count);
+            Assert.AreEqual(BattleEventType.FightEnded, result.Events[result.Events.Count - 1].Type);
+        }
+    }
+}

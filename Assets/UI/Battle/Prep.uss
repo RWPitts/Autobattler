@@ -1,0 +1,486 @@
+/* The prep half of the battle screen. Laid out for 1920x1080: the board (drawn in the world) fills the middle,
+   the top bar sits above it, the bench and the shop row below it, the inspector on its right. */
+
+.prep-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* Top bar */
+
+.top-bar {
+    position: absolute;
+    left: 24px;
+    top: 12px;
+    height: 76px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.chip {
+    height: 64px;
+    margin-right: 12px;
+    padding: 0 18px;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 10px;
+    font-size: 28px;
+    color: rgb(235, 235, 240);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    transition-property: scale;
+    transition-duration: 0.15s;
+}
+
+.chip--round {
+    width: 170px;
+}
+
+.chip--gold {
+    width: 190px;
+    color: rgb(255, 214, 64);
+}
+
+.chip--units {
+    width: 200px;
+}
+
+.chip--full {
+    color: rgb(255, 170, 90);
+}
+
+.chip--pulse {
+    scale: 1.14 1.14;
+}
+
+.chip--level {
+    width: 340px;
+    padding: 0 16px;
+}
+
+.level-row {
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.level-text {
+    font-size: 26px;
+    color: rgb(235, 235, 240);
+    -unity-font-style: bold;
+}
+
+.level-text--xp {
+    color: rgb(150, 205, 255);
+}
+
+.xp-track {
+    height: 12px;
+    margin-top: 4px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+}
+
+.xp-fill {
+    width: 0;
+    height: 12px;
+    background-color: rgb(120, 200, 255);
+    border-radius: 6px;
+    transition-property: width;
+    transition-duration: 0.25s;
+}
+
+.fight-button {
+    width: 300px;
+    height: 68px;
+    margin: 0;
+    padding: 0;
+    font-size: 40px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(56, 160, 88);
+    border-width: 0;
+    border-radius: 12px;
+    -unity-font-style: bold;
+}
+
+.fight-button:hover {
+    background-color: rgb(76, 186, 108);
+}
+
+.fight-button:disabled {
+    opacity: 0.35;
+}
+
+/* Board labels and hint */
+
+.board-label {
+    position: absolute;
+    left: 40px;
+    width: 520px;
+    font-size: 30px;
+    -unity-font-style: bold;
+}
+
+.board-label--enemy {
+    top: 120px;
+    color: rgb(255, 130, 130);
+}
+
+.board-label--yours {
+    top: 444px;
+    color: rgb(120, 168, 255);
+}
+
+.hint-label {
+    position: absolute;
+    left: 582px;
+    top: 570px;
+    width: 756px;
+    height: 48px;
+    font-size: 30px;
+    color: rgb(200, 206, 220);
+    -unity-text-align: middle-center;
+}
+
+.board-marker {
+    position: absolute;
+    display: none;
+    border-width: 4px;
+    border-radius: 8px;
+}
+
+.board-marker--selection {
+    border-color: rgb(255, 214, 64);
+}
+
+.board-marker--cursor {
+    border-color: rgb(120, 225, 150);
+    background-color: rgba(120, 225, 150, 0.22);
+}
+
+/* Bench */
+
+.bench {
+    position: absolute;
+    left: 528px;
+    top: 768px;
+    width: 864px;
+    height: 108px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.bench-slot {
+    width: 100px;
+    height: 100px;
+    margin: 0 4px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(18, 20, 28, 0.75);
+    border-width: 3px;
+    border-color: rgb(70, 74, 92);
+    border-radius: 10px;
+}
+
+.bench-slot--selected {
+    border-color: rgb(255, 214, 64);
+}
+
+.bench-slot--target {
+    border-color: rgb(120, 225, 150);
+    background-color: rgba(60, 130, 90, 0.55);
+}
+
+.bench-slot--lifted .slot-icon {
+    opacity: 0.25;
+}
+
+.slot-icon {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 10px;
+}
+
+.star-pips {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+.star-pips--inline {
+    position: relative;
+    bottom: 0;
+    width: auto;
+    margin-right: 10px;
+}
+
+.star-pip {
+    width: 12px;
+    height: 12px;
+    margin: 0 3px;
+    background-color: rgb(255, 214, 64);
+    rotate: 45deg;
+}
+
+/* Shop row */
+
+.shop-row {
+    position: absolute;
+    left: 315px;
+    top: 888px;
+    width: 1290px;
+    height: 168px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.shop-card {
+    width: 232px;
+    height: 160px;
+    margin: 0 16px 0 0;
+    padding: 10px;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-color: rgb(34, 38, 52);
+    border-width: 3px;
+    border-color: rgb(90, 96, 120);
+    border-radius: 12px;
+}
+
+.shop-card:hover {
+    background-color: rgb(46, 52, 72);
+    border-color: rgb(52, 128, 224);
+}
+
+.shop-card--empty,
+.shop-card--empty:hover {
+    background-color: rgba(18, 20, 28, 0.35);
+    border-color: rgba(90, 96, 120, 0.35);
+}
+
+.shop-card--empty > * {
+    display: none;
+}
+
+.card-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 72px;
+}
+
+.card-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.card-price {
+    font-size: 38px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+}
+
+.card-name {
+    margin-top: 6px;
+    font-size: 24px;
+    color: rgb(240, 240, 245);
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.card-class {
+    font-size: 22px;
+    color: rgb(160, 168, 190);
+    -unity-text-align: middle-left;
+}
+
+.shop-button {
+    width: 170px;
+    height: 160px;
+    margin: 0 12px 0 0;
+    padding: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(52, 128, 224);
+    border-width: 0;
+    border-radius: 12px;
+}
+
+.shop-button:hover {
+    background-color: rgb(72, 148, 240);
+}
+
+.shop-button-title {
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.shop-button-sub {
+    margin-top: 6px;
+    font-size: 30px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+}
+
+.freeze-button--on {
+    background-color: rgb(70, 170, 235);
+    border-width: 5px;
+    border-color: rgb(215, 242, 255);
+}
+
+.shop-button.unaffordable {
+    opacity: 0.6;
+}
+
+.unaffordable.card-price,
+.unaffordable .shop-button-sub {
+    color: rgb(255, 105, 105);
+}
+
+.sell-label {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    background-color: rgba(176, 44, 44, 0.8);
+    border-radius: 12px;
+    font-size: 52px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.shop-row--sell .sell-label {
+    display: flex;
+}
+
+/* Inspector */
+
+.inspector {
+    position: absolute;
+    right: 32px;
+    top: 112px;
+    width: 372px;
+    padding: 16px;
+    display: none;
+    background-color: rgba(18, 20, 28, 0.92);
+    border-width: 2px;
+    border-color: rgb(70, 74, 92);
+    border-radius: 14px;
+}
+
+.inspector-header {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.inspector-icon {
+    width: 80px;
+    height: 80px;
+    margin-right: 16px;
+}
+
+.inspector-titles {
+    flex-grow: 1;
+}
+
+.inspector-name {
+    font-size: 30px;
+    color: rgb(240, 240, 245);
+    -unity-font-style: bold;
+}
+
+.inspector-class {
+    font-size: 24px;
+    color: rgb(160, 168, 190);
+}
+
+.inspector-star-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.stat-row {
+    flex-direction: row;
+    justify-content: space-between;
+    height: 34px;
+    align-items: center;
+}
+
+.stat-name {
+    font-size: 24px;
+    color: rgb(160, 168, 190);
+}
+
+.stat-value {
+    font-size: 24px;
+    color: rgb(240, 240, 245);
+    -unity-font-style: bold;
+}
+
+.inspector-refund {
+    margin-top: 10px;
+    font-size: 24px;
+    color: rgb(255, 214, 64);
+}
+
+.sell-button {
+    height: 56px;
+    margin: 12px 0 0 0;
+    padding: 0;
+    font-size: 28px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(176, 60, 60);
+    border-width: 0;
+    border-radius: 10px;
+    -unity-font-style: bold;
+}
+
+.sell-button:hover {
+    background-color: rgb(204, 80, 80);
+}
+
+/* Toast and drag ghost */
+
+.toast {
+    position: absolute;
+    left: 32px;
+    top: 790px;
+    width: 480px;
+    height: 64px;
+    background-color: rgba(150, 40, 40, 0.94);
+    border-radius: 10px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.toast--visible {
+    opacity: 1;
+}
+
+.drag-ghost {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    display: none;
+    opacity: 0.9;
+}
+
+.drag-ghost-icon {
+    width: 80px;
+    height: 80px;
+}

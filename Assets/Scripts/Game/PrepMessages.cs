@@ -1,0 +1,35 @@
+using System;
+using Autobattler.Run;
+
+namespace Autobattler
+{
+    /// <summary>Which text tells the player why a prep action was refused.</summary>
+    public static class PrepMessages
+    {
+        /// <summary>The Text.csv key of the reason, or null when there is nothing to say (the action worked, or there was nothing to act on).</summary>
+        public static string KeyFor(PrepResult result)
+        {
+            switch (result)
+            {
+                case PrepResult.Ok:
+                case PrepResult.EmptyCard:
+                case PrepResult.EmptySlot:
+                    return null;
+                case PrepResult.NotEnoughGold:
+                    return "prep.error.not_enough_gold";
+                case PrepResult.BenchFull:
+                    return "prep.error.bench_full";
+                case PrepResult.BoardFull:
+                    return "prep.error.board_full";
+                case PrepResult.MaxLevel:
+                    return "prep.error.max_level";
+                case PrepResult.InvalidCell:
+                case PrepResult.InvalidBenchSlot:
+                case PrepResult.InvalidCard:
+                    return "prep.error.invalid";
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(result), result, "Unknown prep result.");
+            }
+        }
+    }
+}

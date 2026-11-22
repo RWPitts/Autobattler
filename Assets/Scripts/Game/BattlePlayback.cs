@@ -6,16 +6,13 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// Runs the battle screen: spawns the units from a <see cref="BattleSetup"/>, simulates the whole fight at once,
-    /// then plays its events back on a clock that the speed buttons scale. A hit-stop pauses that clock for a moment
-    /// of real time. <see cref="Replay"/> plays the same result again from the starting board.
+    /// Plays one finished fight on the battle screen: spawns the units, then plays the event list back on a clock that
+    /// the speed buttons scale. A hit-stop pauses that clock for a moment of real time. <see cref="Replay"/> plays the
+    /// same result again from the starting board and <see cref="Stop"/> clears the fight away.
     /// </summary>
     public sealed class BattlePlayback : MonoBehaviour
     {
         [Header("Fight")]
-        [SerializeField, Tooltip("The matchup to fight: both teams' units, star levels and cells, and the seed.")]
-        private BattleSetup setup;
-
         [SerializeField, Min(0f), Tooltip("Real seconds to show the starting board before the fight begins, and again before a replay.")]
         private float startDelaySeconds = 1f;
 
@@ -58,9 +55,26 @@ namespace Autobattler
         /// <summary>How many fight seconds pass per real second: 1, 2 or 4.</summary>
         public float Speed { get; private set; } = 1f;
 
+        public Color TeamAColor => teamAColor;
+        public Color TeamBColor => teamBColor;
+
         public void SetSpeed(float speed)
         {
             Speed = speed;
+        }
+
+        /// <summary>Puts the fight's units on their starting cells and plays it. <paramref name="starts"/> is in unit-id order: team A, then team B.</summary>
+        public void Play(BattleResult fightResult, IReadOnlyList<UnitStart> starts)
+        {
+            if (starts.Count != fightResult.Units.Count)
+            {
+                throw new ArgumentException("There must be one start for each unit of the fight.", nameof(starts));
+            }
+
+            Stop();
+            result = fightResult;
+            SpawnUnits(starts);
+            BeginPlayback();
         }
 
         /// <summary>Plays the same result again: every unit goes back to its starting cell and the clock restarts.</summary>
@@ -77,6 +91,21 @@ namespace Autobattler
             OnReplayStarted?.Invoke();
         }
 
+        /// <summary>Removes the fight from the screen: its units, projectiles and feedback.</summary>
+        public void Stop()
+        {
+            director = null;
+            result = null;
+            foreach (UnitView view in views)
+            {
+                Destroy(view.gameObject);
+            }
+
+            views.Clear();
+            projectiles.Clear();
+            effects.Clear();
+        }
+
         private void OnEnable()
         {
             effects.OnHitStop += HitStop;
@@ -87,22 +116,13 @@ namespace Autobattler
             effects.OnHitStop -= HitStop;
         }
 
-        private void Start()
+        private void Update()
         {
-            if (setup == null)
+            if (director == null)
             {
-                Debug.LogError("BattlePlayback has no Battle Setup assigned.", this);
-                enabled = false;
                 return;
             }
 
-            result = setup.Simulate();
-            SpawnUnits(result);
-            BeginPlayback();
-        }
-
-        private void Update()
-        {
             if (delayLeft > 0f)
             {
                 delayLeft -= Time.deltaTime;
@@ -135,19 +155,17 @@ namespace Autobattler
             hitStopLeft = Mathf.Max(hitStopLeft, seconds);
         }
 
-        private void SpawnUnits(BattleResult fightResult)
+        private void SpawnUnits(IReadOnlyList<UnitStart> starts)
         {
-            IReadOnlyList<PlacementEntry> placements = setup.GetPlacementsInIdOrder();
-            for (int i = 0; i < placements.Count; i++)
+            for (int i = 0; i < starts.Count; i++)
             {
-                PlacementEntry placement = placements[i];
-                UnitFinalState unit = fightResult.Units[i];
-                UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(placement.Cell), Quaternion.identity, unitsRoot);
-                view.name = placement.Unit.NameKey + " " + i;
+                UnitFinalState unit = result.Units[i];
+                UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(starts[i].Cell), Quaternion.identity, unitsRoot);
+                view.name = unit.Definition.Name + " " + i;
 
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
-                view.Initialize(placement.Unit.BodySprite, color, unit.StarLevel, unit.MaxHp, maxMana);
+                view.Initialize(starts[i].Sprite, color, unit.StarLevel, unit.MaxHp, maxMana);
                 views.Add(view);
             }
         }
