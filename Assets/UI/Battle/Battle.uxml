@@ -1,8 +1,16 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <ui:Style src="Battle.uss" />
+    <ui:VisualElement name="float-layer" class="float-layer" picking-mode="Ignore" />
     <ui:VisualElement name="speed-panel" class="speed-panel">
         <ui:Button name="speed-1x" class="speed-button" />
         <ui:Button name="speed-2x" class="speed-button" />
         <ui:Button name="speed-4x" class="speed-button" />
+    </ui:VisualElement>
+    <ui:VisualElement name="result-overlay" class="result-overlay" picking-mode="Ignore">
+        <ui:VisualElement name="result-card" class="result-card">
+            <ui:Label name="result-banner" class="result-banner" />
+            <ui:VisualElement name="recap-rows" class="recap-rows" />
+            <ui:Button name="replay-button" class="replay-button" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

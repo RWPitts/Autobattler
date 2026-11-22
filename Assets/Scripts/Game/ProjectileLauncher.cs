@@ -43,6 +43,18 @@ namespace Autobattler
             }
         }
 
+        /// <summary>Drops every projectile in flight, for a replay.</summary>
+        public void Clear()
+        {
+            for (int i = flights.Count - 1; i >= 0; i--)
+            {
+                flights[i].Shot.SetActive(false);
+                spare.Push(flights[i].Shot);
+            }
+
+            flights.Clear();
+        }
+
         private GameObject CreateShot()
         {
             var shot = new GameObject("Projectile");

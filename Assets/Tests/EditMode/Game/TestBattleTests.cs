@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Autobattler.Simulation;
 using NUnit.Framework;
@@ -110,6 +111,41 @@ namespace Autobattler.Tests
             GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
 
             foreach (string key in new[] { "speed.1x", "speed.2x", "speed.4x" })
+            {
+                Assert.IsFalse(table.Get(key, "en").StartsWith("#"), "No text for " + key);
+            }
+        }
+
+        [Test]
+        public void TheFightShowsAStunAndARoot()
+        {
+            BattleResult result = setup.Simulate();
+
+            var statuses = new HashSet<StatusKind>();
+            foreach (BattleEvent battleEvent in result.Events)
+            {
+                if (battleEvent.Type == BattleEventType.StatusApplied)
+                {
+                    statuses.Add(battleEvent.Status);
+                }
+            }
+
+            Assert.IsTrue(statuses.Contains(StatusKind.Stun), "No stun in the fight.");
+            Assert.IsTrue(statuses.Contains(StatusKind.Root), "No root in the fight.");
+        }
+
+        [Test]
+        public void ResultScreenTextsHaveText()
+        {
+            GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
+            string[] keys =
+            {
+                "result.victory", "result.defeat", "result.draw", "replay.button", "recap.team_a", "recap.team_b",
+                "recap.column.unit", "recap.column.damage_dealt", "recap.column.damage_taken", "recap.column.healing_done",
+                "recap.column.died_at", "recap.survived", "recap.seconds_format"
+            };
+
+            foreach (string key in keys)
             {
                 Assert.IsFalse(table.Get(key, "en").StartsWith("#"), "No text for " + key);
             }

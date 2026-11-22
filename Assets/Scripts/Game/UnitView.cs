@@ -4,36 +4,74 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// One unit on the board. It owns the unit's look and its little animations (slide, leap, lunge, cast pulse,
-    /// fade-out, status markers). All times are playback-clock seconds, so the speed buttons scale them together.
+    /// One unit on the board. It owns the unit's look and its body animations: slide, leap, lunge, wind-up squash,
+    /// cast pulse and glow, hit flash and knockback, collapse and fade-out, and the status markers. All times are
+    /// playback-clock seconds, so the speed buttons scale them together and a hit-stop freezes them.
     /// </summary>
     public sealed class UnitView : MonoBehaviour
     {
         public const int BODY_SORTING_ORDER = 100;
         private const int SORTING_STEPS_PER_CELL = 10;
 
+        private static readonly int FLASH_AMOUNT_ID = Shader.PropertyToID("_FlashAmount");
+
         [Header("Parts")]
-        [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size.")]
+        [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size. It needs a material with a Flash Amount property.")]
         private SpriteRenderer body;
 
         [SerializeField, Tooltip("Ring at the unit's feet, shown while it is rooted.")]
         private SpriteRenderer rootRing;
 
-        [SerializeField, Tooltip("The bars and stars above the unit.")]
+        [SerializeField, Tooltip("Soft glow behind the body that flares when the unit casts.")]
+        private SpriteRenderer glow;
+
+        [SerializeField, Tooltip("The bars and stars along the top of the unit's cell.")]
         private UnitBars bars;
 
-        [Header("Attack and cast")]
+        [Header("Attack")]
         [SerializeField, Min(0f), Tooltip("How far a melee unit lunges toward its target, in cells.")]
         private float lungeDistance = 0.2f;
 
         [SerializeField, Min(0.01f), Tooltip("Seconds a lunge takes, out and back, at 1x speed.")]
         private float lungeSeconds = 0.2f;
 
+        [SerializeField, Range(0f, 0.5f), Tooltip("How much the body squashes at the start of an attack: wider and shorter by this share (0.18 is 18 percent).")]
+        private float windUpSquash = 0.18f;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds the wind-up squash takes, down and back, at 1x speed.")]
+        private float windUpSeconds = 0.12f;
+
+        [Header("Cast")]
         [SerializeField, Min(1f), Tooltip("How much bigger the body gets at the peak of the cast pulse (1.25 is 25 percent).")]
         private float castPulseScale = 1.25f;
 
         [SerializeField, Min(0.01f), Tooltip("Seconds the cast pulse takes, out and back, at 1x speed.")]
         private float castPulseSeconds = 0.25f;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds the cast glow takes to grow and fade out, at 1x speed.")]
+        private float glowSeconds = 0.45f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How bright the glow is when a cast starts.")]
+        private float glowAlpha = 0.8f;
+
+        [SerializeField, Min(0.1f), Tooltip("Size of the glow at the start of a cast, in cells.")]
+        private float glowStartSize = 0.9f;
+
+        [SerializeField, Min(0.1f), Tooltip("Size of the glow when it has faded out, in cells.")]
+        private float glowEndSize = 1.8f;
+
+        [Header("Hit")]
+        [SerializeField, Min(0.01f), Tooltip("Seconds the white flash takes to fade, at 1x speed.")]
+        private float flashSeconds = 0.15f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward white the body goes at the start of the flash (1 is pure white).")]
+        private float flashStrength = 1f;
+
+        [SerializeField, Min(0f), Tooltip("How far a hit unit is nudged away from its attacker, in cells.")]
+        private float knockbackDistance = 0.08f;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds the knockback nudge takes, out and back, at 1x speed.")]
+        private float knockbackSeconds = 0.1f;
 
         [Header("Leap")]
         [SerializeField, Min(0.01f), Tooltip("Seconds a leap takes from take-off to landing at 1x speed.")]
@@ -43,11 +81,14 @@ namespace Autobattler
         private float leapArcHeight = 0.8f;
 
         [Header("Death")]
-        [SerializeField, Min(0.01f), Tooltip("Seconds a dying unit takes to fade out and shrink at 1x speed.")]
+        [SerializeField, Min(0.01f), Tooltip("Seconds a dying unit takes to collapse and fade out at 1x speed.")]
         private float fadeSeconds = 0.4f;
 
-        [SerializeField, Range(0f, 1f), Tooltip("The size a dying unit shrinks to, as a share of its resting size.")]
-        private float fadeEndScale = 0.3f;
+        [SerializeField, Min(0f), Tooltip("How wide a dying unit gets as it collapses, as a multiple of its resting width.")]
+        private float collapseWidth = 1.3f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How tall a dying unit stays as it collapses, as a share of its resting height.")]
+        private float collapseHeight = 0.15f;
 
         [Header("Status")]
         [SerializeField, Tooltip("The colour a stunned unit is tinted toward.")]
@@ -57,8 +98,15 @@ namespace Autobattler
         private float stunTintAmount = 0.75f;
 
         private UnitDisplayState state;
+        private int starLevel;
+        private int maxHp;
+        private int maxMana;
         private Color teamColor;
+        private Vector3 startPosition;
         private Vector3 bodyRestScale;
+        private Vector3 bodyRestPosition;
+        private MaterialPropertyBlock flashBlock;
+        private float shownFlash = -1f;
         private bool isStunned;
         private bool isRooted;
         private bool isDying;
@@ -71,9 +119,14 @@ namespace Autobattler
         private float moveSeconds;
         private float moveArcHeight;
 
+        private TimedEffect lunge;
+        private TimedEffect windUp;
+        private TimedEffect pulse;
+        private TimedEffect glowEffect;
+        private TimedEffect flash;
+        private TimedEffect knockback;
         private Vector3 lungeDirection;
-        private float lungeStart = float.NegativeInfinity;
-        private float pulseStart = float.NegativeInfinity;
+        private Vector3 knockbackDirection;
 
         public Vector3 Position => transform.position;
         public Color TeamColor => teamColor;
@@ -88,14 +141,46 @@ namespace Autobattler
         public void Initialize(Sprite sprite, Color color, int starLevel, int maxHp, int maxMana)
         {
             teamColor = color;
+            this.starLevel = starLevel;
+            this.maxHp = maxHp;
+            this.maxMana = maxMana;
+            startPosition = transform.position;
             bodyRestScale = body.transform.localScale;
+            bodyRestPosition = body.transform.localPosition;
             body.sprite = sprite;
-            state = new UnitDisplayState(maxHp, maxMana);
             bars.Initialize(starLevel, maxHp, maxMana);
-            rootRing.enabled = false;
-            moveTo = moveFrom = transform.position;
-            RefreshColor();
+            ResetToStart();
+        }
+
+        /// <summary>Puts the unit back on its starting cell with full HP, no mana, no status and no running animation, ready to replay the fight.</summary>
+        public void ResetToStart()
+        {
+            state = new UnitDisplayState(maxHp, maxMana);
+            isStunned = false;
+            isRooted = false;
+            isDying = false;
+            isFinished = false;
+            lunge.Cancel();
+            windUp.Cancel();
+            pulse.Cancel();
+            glowEffect.Cancel();
+            flash.Cancel();
+            knockback.Cancel();
+            AirborneUntil = float.NegativeInfinity;
+            HitLandsAt = float.NegativeInfinity;
+            moveFrom = moveTo = startPosition;
+            moveSeconds = 0f;
+
+            gameObject.SetActive(true);
+            bars.gameObject.SetActive(true);
             bars.Refresh(state);
+            rootRing.enabled = false;
+            glow.enabled = false;
+            transform.position = startPosition;
+            body.transform.localScale = bodyRestScale;
+            body.transform.localPosition = bodyRestPosition;
+            RefreshColor();
+            SetFlash(0f);
         }
 
         /// <summary>Applies an attack, damage, heal or cast to the shown HP and mana.</summary>
@@ -121,16 +206,30 @@ namespace Autobattler
             AirborneUntil = startTime + leapSeconds;
         }
 
+        /// <summary>The squash that starts every attack, melee or ranged.</summary>
+        public void WindUp(float startTime)
+        {
+            windUp.Begin(startTime, windUpSeconds);
+        }
+
         public void Lunge(Vector3 towardPosition, float startTime)
         {
-            Vector3 direction = towardPosition - transform.position;
-            lungeDirection = direction.sqrMagnitude > 0f ? direction.normalized : Vector3.up;
-            lungeStart = startTime;
+            lungeDirection = DirectionTo(towardPosition, Vector3.up);
+            lunge.Begin(startTime, lungeSeconds);
+        }
+
+        /// <summary>The white flash and the small nudge away from <paramref name="attackerPosition"/> when a hit lands.</summary>
+        public void Hit(Vector3 attackerPosition, float startTime)
+        {
+            flash.Begin(startTime, flashSeconds);
+            knockbackDirection = -DirectionTo(attackerPosition, Vector3.zero);
+            knockback.Begin(startTime, knockbackSeconds);
         }
 
         public void PulseCast(float startTime)
         {
-            pulseStart = startTime;
+            pulse.Begin(startTime, castPulseSeconds);
+            glowEffect.Begin(startTime, glowSeconds);
         }
 
         public void SetStatus(StatusKind kind, bool active)
@@ -152,6 +251,7 @@ namespace Autobattler
             isDying = true;
             deathStart = startTime;
             rootRing.enabled = false;
+            glow.enabled = false;
             bars.gameObject.SetActive(false);
         }
 
@@ -163,8 +263,10 @@ namespace Autobattler
                 return;
             }
 
-            transform.position = PositionAt(now) + LungeOffsetAt(now);
-            body.transform.localScale = bodyRestScale * (PulseScaleAt(now) * FadeScaleAt(now));
+            transform.position = PositionAt(now) + LungeOffsetAt(now) + KnockbackOffsetAt(now);
+            PoseBody(now);
+            UpdateGlow(now);
+            SetFlash(flashStrength * flash.FadeOut(now));
             UpdateSorting();
             UpdateFade(now);
         }
@@ -176,6 +278,12 @@ namespace Autobattler
             moveStart = startTime;
             moveSeconds = seconds;
             moveArcHeight = arcHeight;
+        }
+
+        private Vector3 DirectionTo(Vector3 position, Vector3 fallback)
+        {
+            Vector3 direction = position - transform.position;
+            return direction.sqrMagnitude > 0f ? direction.normalized : fallback;
         }
 
         private Vector3 PositionAt(float now)
@@ -193,29 +301,64 @@ namespace Autobattler
 
         private Vector3 LungeOffsetAt(float now)
         {
-            float progress = (now - lungeStart) / lungeSeconds;
-            if (progress < 0f || progress > 1f)
-            {
-                return Vector3.zero;
-            }
-
-            return lungeDirection * (Mathf.Sin(progress * Mathf.PI) * lungeDistance);
+            return lungeDirection * (lunge.Arc(now) * lungeDistance);
         }
 
-        private float PulseScaleAt(float now)
+        private Vector3 KnockbackOffsetAt(float now)
         {
-            float progress = (now - pulseStart) / castPulseSeconds;
-            if (progress < 0f || progress > 1f)
-            {
-                return 1f;
-            }
-
-            return 1f + (castPulseScale - 1f) * Mathf.Sin(progress * Mathf.PI);
+            return knockbackDirection * (knockback.Arc(now) * knockbackDistance);
         }
 
-        private float FadeScaleAt(float now)
+        /// <summary>
+        /// Sizes the body: the cast pulse grows it about its centre, the wind-up squash and the death collapse
+        /// change its shape with its bottom edge staying put.
+        /// </summary>
+        private void PoseBody(float now)
         {
-            return isDying ? Mathf.Lerp(1f, fadeEndScale, FadeProgress(now)) : 1f;
+            float pulseScale = 1f + (castPulseScale - 1f) * pulse.Arc(now);
+            float squash = windUpSquash * windUp.Arc(now);
+            float shapeX = 1f + squash;
+            float shapeY = 1f - squash;
+            if (isDying)
+            {
+                float progress = FadeProgress(now);
+                shapeX *= Mathf.Lerp(1f, collapseWidth, progress);
+                shapeY *= Mathf.Lerp(1f, collapseHeight, progress);
+            }
+
+            body.transform.localScale = new Vector3(bodyRestScale.x * pulseScale * shapeX, bodyRestScale.y * pulseScale * shapeY, bodyRestScale.z);
+            float bottomAnchorShift = bodyRestScale.y * 0.5f * pulseScale * (1f - shapeY);
+            body.transform.localPosition = bodyRestPosition + Vector3.down * bottomAnchorShift;
+        }
+
+        private void UpdateGlow(float now)
+        {
+            float alpha = glowAlpha * glowEffect.FadeOut(now);
+            glow.enabled = alpha > 0f && !isDying;
+            if (!glow.enabled)
+            {
+                return;
+            }
+
+            Color color = Color.Lerp(teamColor, Color.white, 0.5f);
+            color.a = alpha;
+            glow.color = color;
+            float size = Mathf.Lerp(glowStartSize, glowEndSize, 1f - glowEffect.FadeOut(now));
+            glow.transform.localScale = new Vector3(size, size, 1f);
+        }
+
+        private void SetFlash(float amount)
+        {
+            if (Mathf.Approximately(amount, shownFlash))
+            {
+                return;
+            }
+
+            flashBlock ??= new MaterialPropertyBlock();
+            body.GetPropertyBlock(flashBlock);
+            flashBlock.SetFloat(FLASH_AMOUNT_ID, amount);
+            body.SetPropertyBlock(flashBlock);
+            shownFlash = amount;
         }
 
         private float FadeProgress(float now)
@@ -248,6 +391,7 @@ namespace Autobattler
             int order = BODY_SORTING_ORDER - Mathf.RoundToInt(transform.position.y * SORTING_STEPS_PER_CELL);
             body.sortingOrder = isDying ? order - SORTING_STEPS_PER_CELL * 2 : order;
             rootRing.sortingOrder = body.sortingOrder - 1;
+            glow.sortingOrder = body.sortingOrder - 2;
         }
 
         private void RefreshColor()

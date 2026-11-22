@@ -1,0 +1,120 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+using Random = UnityEngine.Random;
+
+namespace Autobattler
+{
+    /// <summary>The kinds of sound the battle screen plays.</summary>
+    public enum SoundCue
+    {
+        Swing,
+        Hit,
+        CritHit,
+        Cast,
+        Heal,
+        StatusApplied,
+        Death
+    }
+
+    /// <summary>
+    /// Plays the battle's sounds: each cue has a clip and a volume, every start gets a little random pitch, and a
+    /// burst of the same sound is thinned out so it never stacks into noise.
+    /// </summary>
+    public sealed class SoundPlayer : MonoBehaviour
+    {
+        [SerializeField, Tooltip("One entry per cue: the clip and how loud it plays.")]
+        private SoundEntry[] sounds;
+
+        [SerializeField, Range(0f, 0.2f), Tooltip("Each start's pitch is randomly 1 plus or minus this much (0.05 is plus or minus 5 percent).")]
+        private float pitchVariation = 0.05f;
+
+        [SerializeField, Min(1), Tooltip("How many sounds can play at once. Past this, the oldest is cut off.")]
+        private int voiceCount = 16;
+
+        [SerializeField, Min(1), Tooltip("At most this many starts of the same sound within the window below.")]
+        private int maxSameSoundStarts = 3;
+
+        [SerializeField, Min(0.001f), Tooltip("Real seconds in which at most 'Max Same Sound Starts' starts of one sound are allowed.")]
+        private float sameSoundWindowSeconds = 0.05f;
+
+        private readonly Dictionary<SoundCue, SoundEntry> entries = new Dictionary<SoundCue, SoundEntry>();
+        private AudioSource[] voices;
+        private SoundThrottle throttle;
+        private int nextVoice;
+
+        private void Awake()
+        {
+            foreach (SoundEntry entry in sounds)
+            {
+                entries[entry.Cue] = entry;
+            }
+
+            voices = new AudioSource[voiceCount];
+            for (int i = 0; i < voices.Length; i++)
+            {
+                voices[i] = gameObject.AddComponent<AudioSource>();
+                voices[i].playOnAwake = false;
+                voices[i].spatialBlend = 0f;
+            }
+
+            throttle = new SoundThrottle(maxSameSoundStarts, sameSoundWindowSeconds);
+        }
+
+        public void Play(SoundCue cue)
+        {
+            if (!entries.TryGetValue(cue, out SoundEntry entry) || entry.Clip == null || !throttle.TryStart((int)cue, Time.unscaledTime))
+            {
+                return;
+            }
+
+            AudioSource voice = PickVoice();
+            voice.clip = entry.Clip;
+            voice.volume = entry.Volume;
+            voice.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
+            voice.Play();
+        }
+
+        public void Clear()
+        {
+            foreach (AudioSource voice in voices)
+            {
+                voice.Stop();
+            }
+
+            throttle.Clear();
+        }
+
+        /// <summary>A voice that is free, or the next one in turn (cutting it off) when all are busy.</summary>
+        private AudioSource PickVoice()
+        {
+            foreach (AudioSource voice in voices)
+            {
+                if (!voice.isPlaying)
+                {
+                    return voice;
+                }
+            }
+
+            nextVoice = (nextVoice + 1) % voices.Length;
+            return voices[nextVoice];
+        }
+
+        [Serializable]
+        private struct SoundEntry
+        {
+            [SerializeField, Tooltip("Which moment of the fight this sound is for.")]
+            private SoundCue cue;
+
+            [SerializeField, Tooltip("The sound to play.")]
+            private AudioClip clip;
+
+            [SerializeField, Range(0f, 1f), Tooltip("How loud it plays.")]
+            private float volume;
+
+            public SoundCue Cue => cue;
+            public AudioClip Clip => clip;
+            public float Volume => volume;
+        }
+    }
+}

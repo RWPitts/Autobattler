@@ -4,8 +4,10 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// The cluster above a unit in a fight, drawn with sprites: stars, an HP bar with a tick every 250 HP, and a
-    /// mana bar. Colours live on the sprites in the prefab; this class only places and sizes them.
+    /// The cluster along the top edge of a unit's own cell, drawn with sprites: stars, an HP bar with a tick every
+    /// 250 HP, and a mana bar. This object sits at the cell's centre; the layout hangs from the cell's top edge, so
+    /// the bars never reach into the cell above. Colours live on the sprites in the prefab; this class only places and
+    /// sizes them.
     /// </summary>
     public sealed class UnitBars : MonoBehaviour
     {
@@ -30,25 +32,28 @@ namespace Autobattler
 
         [Header("Layout")]
         [SerializeField, Min(0.1f), Tooltip("Width of both bars in world units (a cell is 1).")]
-        private float barWidth = 0.9f;
+        private float barWidth = 0.86f;
 
         [SerializeField, Min(0.01f), Tooltip("Height of the HP bar in world units.")]
-        private float hpBarHeight = 0.12f;
+        private float hpBarHeight = 0.1f;
 
         [SerializeField, Min(0.01f), Tooltip("Height of the mana bar in world units.")]
-        private float manaBarHeight = 0.08f;
+        private float manaBarHeight = 0.06f;
 
         [SerializeField, Min(0f), Tooltip("Space between the pips, the HP bar and the mana bar.")]
-        private float gap = 0.03f;
+        private float gap = 0.02f;
+
+        [SerializeField, Min(0f), Tooltip("Space between the cell's top edge and the first row (the star pips).")]
+        private float topInset = 0.02f;
 
         [SerializeField, Min(0.01f), Tooltip("Width of one HP tick mark in world units.")]
         private float tickWidth = 0.02f;
 
         [SerializeField, Min(0.01f), Tooltip("Size of one star pip in world units.")]
-        private float pipSize = 0.12f;
+        private float pipSize = 0.09f;
 
         [SerializeField, Min(0.01f), Tooltip("Distance between pip centres in world units.")]
-        private float pipSpacing = 0.15f;
+        private float pipSpacing = 0.12f;
 
         [Header("Tuning")]
         [SerializeField, Min(1), Tooltip("An HP tick mark is drawn every this many HP, so a bigger unit shows more segments.")]
@@ -61,9 +66,17 @@ namespace Autobattler
         public void Initialize(int starLevel, int maxHp, int maxMana)
         {
             hasMana = maxMana > 0;
-            LayoutBars();
-            LayoutStars(starLevel);
-            LayoutTicks(maxHp);
+            float top = BoardLayout.CELL_SIZE / 2f - topInset;
+            float pipY = top - pipSize / 2f;
+            float hpY = top - pipSize - gap - hpBarHeight / 2f;
+            float manaY = top - pipSize - gap - hpBarHeight - gap - manaBarHeight / 2f;
+
+            PlaceBack(hpBack, hpY, hpBarHeight);
+            manaBack.gameObject.SetActive(hasMana);
+            manaFill.gameObject.SetActive(hasMana);
+            PlaceBack(manaBack, manaY, manaBarHeight);
+            LayoutStars(starLevel, pipY);
+            LayoutTicks(maxHp, hpY);
         }
 
         public void Refresh(UnitDisplayState state)
@@ -75,19 +88,8 @@ namespace Autobattler
             }
         }
 
-        private void LayoutBars()
+        private void LayoutStars(int starLevel, float pipY)
         {
-            PlaceBack(hpBack, 0f, hpBarHeight);
-
-            float manaY = -(hpBarHeight + manaBarHeight) / 2f - gap;
-            manaBack.gameObject.SetActive(hasMana);
-            manaFill.gameObject.SetActive(hasMana);
-            PlaceBack(manaBack, manaY, manaBarHeight);
-        }
-
-        private void LayoutStars(int starLevel)
-        {
-            float pipY = (hpBarHeight + pipSize) / 2f + gap;
             for (int i = 0; i < starPips.Length; i++)
             {
                 bool shown = i < starLevel;
@@ -98,7 +100,7 @@ namespace Autobattler
             }
         }
 
-        private void LayoutTicks(int maxHp)
+        private void LayoutTicks(int maxHp, float hpY)
         {
             int tickCount = (maxHp - 1) / hpPerTick;
             while (ticks.Count < tickCount)
@@ -115,7 +117,7 @@ namespace Autobattler
                 if (shown)
                 {
                     float fraction = (i + 1) * hpPerTick / (float)maxHp;
-                    ticks[i].transform.localPosition = new Vector3((fraction - 0.5f) * barWidth, 0f, 0f);
+                    ticks[i].transform.localPosition = new Vector3((fraction - 0.5f) * barWidth, hpY, 0f);
                     ticks[i].transform.localScale = new Vector3(tickWidth, hpBarHeight, 1f);
                 }
             }

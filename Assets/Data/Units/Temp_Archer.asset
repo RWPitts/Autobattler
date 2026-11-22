@@ -27,6 +27,14 @@ MonoBehaviour:
   moveInterval: 10
   critEvery: 4
   maxMana: 100
-  abilityNameKey: 
+  abilityNameKey: ability.temp_pinning_shot.name
   abilityTargeting: 0
-  abilityEffects: []
+  abilityEffects:
+  - kind: 0
+    damageType: 0
+    amount: 80
+    radius: 0
+  - kind: 4
+    damageType: 0
+    amount: 40
+    radius: 0

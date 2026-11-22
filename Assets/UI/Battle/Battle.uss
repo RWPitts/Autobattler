@@ -33,3 +33,148 @@
 .speed-button--selected:hover {
     background-color: rgb(72, 148, 240);
 }
+
+.float-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.floating-number {
+    position: absolute;
+    translate: -50% -50%;
+    white-space: nowrap;
+    -unity-font-style: bold;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+}
+
+.result-overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.result-overlay--visible {
+    opacity: 1;
+}
+
+.result-card {
+    align-items: center;
+    padding: 24px 40px 28px 40px;
+    background-color: rgba(18, 20, 28, 0.92);
+    border-radius: 16px;
+}
+
+.result-banner {
+    margin-bottom: 16px;
+    font-size: 104px;
+    color: rgb(240, 240, 245);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 4px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+    scale: 0.6 0.6;
+    transition-property: scale;
+    transition-duration: 0.35s;
+    transition-timing-function: ease-out-back;
+}
+
+.result-overlay--visible .result-banner {
+    scale: 1 1;
+}
+
+.result-banner--victory {
+    color: rgb(255, 214, 64);
+}
+
+.result-banner--defeat {
+    color: rgb(255, 92, 92);
+}
+
+.result-banner--draw {
+    color: rgb(190, 194, 206);
+}
+
+.recap-rows {
+    width: 1040px;
+}
+
+.recap-team-title {
+    margin-top: 14px;
+    margin-bottom: 4px;
+    font-size: 26px;
+    color: rgb(200, 204, 216);
+    -unity-font-style: bold;
+}
+
+.recap-row {
+    flex-direction: row;
+    height: 40px;
+    align-items: center;
+    border-left-width: 6px;
+    border-left-color: rgba(0, 0, 0, 0);
+    background-color: rgba(255, 255, 255, 0.05);
+    margin-bottom: 2px;
+}
+
+.recap-row--team-a {
+    border-left-color: rgb(77, 140, 255);
+}
+
+.recap-row--team-b {
+    border-left-color: rgb(255, 89, 89);
+}
+
+.recap-row--header {
+    background-color: rgba(0, 0, 0, 0);
+    height: 34px;
+}
+
+.recap-cell {
+    font-size: 26px;
+    color: rgb(235, 235, 240);
+}
+
+.recap-row--header .recap-cell {
+    font-size: 22px;
+    color: rgb(150, 156, 172);
+}
+
+.recap-cell--name {
+    width: 300px;
+    padding-left: 14px;
+    -unity-text-align: middle-left;
+}
+
+.recap-cell--number {
+    width: 180px;
+    padding-right: 16px;
+    -unity-text-align: middle-right;
+}
+
+.replay-button {
+    width: 260px;
+    height: 64px;
+    margin-top: 24px;
+    padding: 0;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+    border-width: 0;
+    border-radius: 10px;
+    -unity-font-style: bold;
+}
+
+.replay-button:hover {
+    background-color: rgb(72, 148, 240);
+}

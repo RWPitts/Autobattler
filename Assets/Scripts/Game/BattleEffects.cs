@@ -1,0 +1,121 @@
+using System;
+using Autobattler.Simulation;
+using UnityEngine;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The world-space feedback of the battle screen: sounds, floating numbers, particle bursts, rings, screen shake
+    /// and hit-stop. The director calls one method per moment of the fight; the unit's own body animations (flash,
+    /// knockback, squash, glow, collapse) stay in <see cref="UnitView"/>. Hit-stop is only requested here
+    /// (<see cref="OnHitStop"/>): the playback decides how to pause its clock.
+    /// </summary>
+    public sealed class BattleEffects : MonoBehaviour
+    {
+        [Header("Parts")]
+        [SerializeField, Tooltip("Plays the sounds.")]
+        private SoundPlayer sounds;
+
+        [SerializeField, Tooltip("Shakes the camera.")]
+        private ScreenShake shake;
+
+        [SerializeField, Tooltip("Shows the damage and heal numbers.")]
+        private FloatingNumbers numbers;
+
+        [SerializeField, Tooltip("Emits the particle bursts.")]
+        private ParticleBursts bursts;
+
+        [SerializeField, Tooltip("Draws the growing ring of area abilities.")]
+        private CastRings rings;
+
+        [Header("Crit and death")]
+        [SerializeField, Min(0f), Tooltip("Real seconds the fight freezes on a crit and on a death. The same at every speed.")]
+        private float hitStopSeconds = 0.04f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake on a crit, in world units.")]
+        private float critShakeStrength = 0.05f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake on a death, in world units.")]
+        private float deathShakeStrength = 0.09f;
+
+        [Header("Colours")]
+        [SerializeField, Tooltip("Spark colour of an ordinary hit.")]
+        private Color hitColor = new Color(1f, 1f, 1f, 1f);
+
+        [SerializeField, Tooltip("Spark colour of a crit.")]
+        private Color critColor = new Color(1f, 0.85f, 0.1f, 1f);
+
+        [SerializeField, Tooltip("Sparkle colour of a heal.")]
+        private Color healColor = new Color(0.4f, 1f, 0.5f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a unit is stunned.")]
+        private Color stunColor = new Color(1f, 0.95f, 0.4f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a unit is rooted.")]
+        private Color rootColor = new Color(1f, 0.6f, 0.2f, 1f);
+
+        /// <summary>Raised with the real seconds the playback clock should stand still.</summary>
+        public event Action<float> OnHitStop;
+
+        public void Attack()
+        {
+            sounds.Play(SoundCue.Swing);
+        }
+
+        public void Hit(UnitView victim, BattleEvent hit)
+        {
+            Vector3 position = victim.Position;
+            numbers.ShowDamage(position, hit.Amount, hit.IsCrit);
+            bursts.Emit(hit.IsCrit ? BurstKind.Crit : BurstKind.Hit, position, hit.IsCrit ? critColor : hitColor);
+            sounds.Play(hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit);
+
+            if (hit.IsCrit)
+            {
+                shake.Shake(critShakeStrength);
+                OnHitStop?.Invoke(hitStopSeconds);
+            }
+        }
+
+        public void Cast()
+        {
+            sounds.Play(SoundCue.Cast);
+        }
+
+        /// <summary>The ring of an area ability, centred on <paramref name="center"/> and reaching <paramref name="radiusInCells"/> cells past its middle cell.</summary>
+        public void CastArea(Vector3 center, int radiusInCells, Color color)
+        {
+            rings.Spawn(center, (radiusInCells + 0.5f) * BoardLayout.CELL_SIZE, color);
+        }
+
+        public void Heal(UnitView target, int amount)
+        {
+            numbers.ShowHeal(target.Position, amount);
+            bursts.Emit(BurstKind.Heal, target.Position, healColor);
+            sounds.Play(SoundCue.Heal);
+        }
+
+        public void StatusApplied(UnitView target, StatusKind kind)
+        {
+            bursts.Emit(BurstKind.StatusApplied, target.Position, kind == StatusKind.Stun ? stunColor : rootColor);
+            sounds.Play(SoundCue.StatusApplied);
+        }
+
+        public void Death(UnitView unit)
+        {
+            bursts.Emit(BurstKind.Death, unit.Position, unit.TeamColor);
+            sounds.Play(SoundCue.Death);
+            shake.Shake(deathShakeStrength);
+            OnHitStop?.Invoke(hitStopSeconds);
+        }
+
+        /// <summary>Drops everything still on screen or sounding, for a replay.</summary>
+        public void Clear()
+        {
+            sounds.Clear();
+            shake.Clear();
+            numbers.Clear();
+            bursts.Clear();
+            rings.Clear();
+        }
+    }
+}

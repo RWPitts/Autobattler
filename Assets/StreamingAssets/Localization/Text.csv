@@ -11,3 +11,18 @@ unit.temp_healer.name,Temp Healer
 ability.temp_backline_leap.name,Backline Leap
 ability.temp_fireball.name,Fireball
 ability.temp_mend.name,Mend
+ability.temp_bash.name,Bash
+ability.temp_pinning_shot.name,Pinning Shot
+result.victory,Victory
+result.defeat,Defeat
+result.draw,Draw
+replay.button,Replay
+recap.team_a,Your team
+recap.team_b,Enemy team
+recap.column.unit,Unit
+recap.column.damage_dealt,Damage dealt
+recap.column.damage_taken,Damage taken
+recap.column.healing_done,Healing done
+recap.column.died_at,Died at
+recap.survived,—
+recap.seconds_format,{0:0.0} s

@@ -27,6 +27,10 @@ MonoBehaviour:
   moveInterval: 10
   critEvery: 4
   maxMana: 100
-  abilityNameKey: 
+  abilityNameKey: ability.temp_bash.name
   abilityTargeting: 0
-  abilityEffects: []
+  abilityEffects:
+  - kind: 3
+    damageType: 0
+    amount: 30
+    radius: 0
