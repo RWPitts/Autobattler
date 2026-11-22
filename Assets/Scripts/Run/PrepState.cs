@@ -1,0 +1,184 @@
+using System;
+using System.Collections.Generic;
+using Autobattler.Simulation;
+
+namespace Autobattler.Run
+{
+    /// <summary>
+    /// The player's prep screen state: gold, party level, shop, bench and board. Every change goes through its
+    /// methods, which return a <see cref="PrepResult"/> (nothing changes unless it is Ok). All randomness comes from
+    /// one seeded generator, so the same seed and the same actions always give the same shops.
+    /// </summary>
+    public sealed class PrepState
+    {
+        private readonly SeededRandom random;
+        private readonly Shop shop;
+        private readonly Roster roster = new Roster();
+        private readonly PartyLevel party = new PartyLevel();
+        private int nextAcquiredOrder;
+
+        /// <param name="seed">Seeds the class rotation and every shop roll of the run.</param>
+        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0)
+        {
+            random = new SeededRandom(seed);
+            Classes = ClassRotation.Pick(random);
+            shop = new Shop(new ShopRoller(catalog, Classes), random);
+            shop.Refresh(party.Level);
+            Gold = startingGold;
+        }
+
+        /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
+        public event Action OnChanged;
+
+        /// <summary>Goes up by one on every successful action, so a screen can redraw when it differs from what it drew.</summary>
+        public int Version { get; private set; }
+
+        public int Gold { get; private set; }
+
+        /// <summary>The 6 classes whose units this run's shop sells.</summary>
+        public IReadOnlyList<UnitClass> Classes { get; }
+
+        public PartyLevel Party => party;
+        public Shop Shop => shop;
+        public Roster Roster => roster;
+
+        /// <summary>Buys a shop card (0 to 2) into the first free bench slot; the card slot stays empty until the next refresh.</summary>
+        public PrepResult BuyCard(int cardIndex)
+        {
+            if (cardIndex < 0 || cardIndex >= RunRules.SHOP_SIZE)
+            {
+                return PrepResult.InvalidCard;
+            }
+
+            CatalogEntry card = shop.CardAt(cardIndex);
+            if (card == null)
+            {
+                return PrepResult.EmptyCard;
+            }
+
+            if (Gold < card.Price)
+            {
+                return PrepResult.NotEnoughGold;
+            }
+
+            if (!roster.CanAdd(card))
+            {
+                return PrepResult.BenchFull;
+            }
+
+            Gold -= card.Price;
+            shop.TakeCard(cardIndex);
+            roster.Add(new OwnedUnit(card, 1, card.Price, nextAcquiredOrder++));
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Sells the unit in a slot for all the gold spent on it, merged copies included.</summary>
+        public PrepResult SellUnit(Slot slot)
+        {
+            PrepResult check = Roster.Validate(slot);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            OwnedUnit unit = roster.Get(slot);
+            if (unit == null)
+            {
+                return PrepResult.EmptySlot;
+            }
+
+            roster.Remove(slot);
+            Gold += unit.GoldSpent;
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Moves a unit; a unit already in the target slot swaps places with it. The board holds at most the party level's board size.</summary>
+        public PrepResult MoveUnit(Slot from, Slot to)
+        {
+            PrepResult result = roster.Move(from, to, party.BoardSize);
+            if (result == PrepResult.Ok)
+            {
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Pays for 3 new cards; it clears the freeze.</summary>
+        public PrepResult Reroll()
+        {
+            if (Gold < RunRules.REROLL_COST)
+            {
+                return PrepResult.NotEnoughGold;
+            }
+
+            Gold -= RunRules.REROLL_COST;
+            shop.Reroll(party.Level);
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Freezes or unfreezes the shop. It cannot fail, so it returns nothing.</summary>
+        public void ToggleFreeze()
+        {
+            shop.ToggleFreeze();
+            NotifyChanged();
+        }
+
+        /// <summary>Pays 4 gold for 4 XP. Refused (and free) at the maximum party level.</summary>
+        public PrepResult BuyXp()
+        {
+            if (party.IsMax)
+            {
+                return PrepResult.MaxLevel;
+            }
+
+            if (Gold < RunRules.XP_PURCHASE_COST)
+            {
+                return PrepResult.NotEnoughGold;
+            }
+
+            Gold -= RunRules.XP_PURCHASE_COST;
+            party.AddXp(RunRules.XP_PURCHASE_AMOUNT);
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>
+        /// Call after each fight: +2 XP, then a free shop refresh (unless frozen). Gold income is separate
+        /// (<see cref="AddGold"/>), since the practice loop and the real run pay different amounts.
+        /// </summary>
+        public void CompleteFight()
+        {
+            party.AddXp(RunRules.FIGHT_XP);
+            shop.Refresh(party.Level);
+            NotifyChanged();
+        }
+
+        public void AddGold(int amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount));
+            }
+
+            Gold += amount;
+            NotifyChanged();
+        }
+
+        /// <summary>The board as team A for a fight, each unit keeping its star level and cell.</summary>
+        /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
+        public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf)
+        {
+            return TeamBuilder.Build(roster, definitionOf);
+        }
+
+        private void NotifyChanged()
+        {
+            Version++;
+            OnChanged?.Invoke();
+        }
+    }
+}

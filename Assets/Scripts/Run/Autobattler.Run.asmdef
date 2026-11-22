@@ -1,0 +1,16 @@
+{
+    "name": "Autobattler.Run",
+    "rootNamespace": "Autobattler.Run",
+    "references": [
+        "Autobattler.Simulation"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

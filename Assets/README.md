@@ -7,7 +7,9 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | --- | --- |
 | `Scripts/Simulation/` | The battle simulation core (Phase 1): plain C#, no Unity code, assembly `Autobattler.Simulation` (namespace `Autobattler.Simulation`). |
 | `Scripts/Game/` | Game code (Phase 2): text, unit and matchup data, the battle screen's playback, feedback (juice) and result screen. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation. |
+| `Scripts/Run/` | The prep rules (Phase 3a): shop, bench, board, merging, party level. Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
+| `Tests/EditMode/Run/` | EditMode tests for the prep rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster and party level directly). |
 | `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle), assembly `Autobattler.Game.Tests`. |
 | `Data/Units/` | `UnitAsset` ScriptableObjects, one per kind of unit. The five `Temp_` units match the simulation tests' tank, diver, archer, mage and healer; every one has an ability (the tank's Bash stuns, the archer's Pinning Shot hits and roots). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is the 5v5 the battle scene plays. |
@@ -78,3 +80,27 @@ screen shake) runs on real time.
 
 The simulation reports no mana, so `UnitDisplayState` repeats the mana rules; a test replays a fight and checks it ends on
 the simulation's own HP and mana.
+
+## Prep rules (Phase 3a)
+
+`PrepState` is the one object the prep screen talks to. It owns gold, the party level, the shop and the roster, and
+every action returns a `PrepResult` (`Ok`, or the reason it was refused, with nothing changed). All randomness comes
+from one `SeededRandom` made from the run's seed, so the same seed and the same actions always give the same class
+rotation and shops. State can only change through `PrepState`: the mutators on the shop, roster and party level are
+internal. `Version` goes up (and `OnChanged` fires) on every successful action, so the screen knows when to redraw.
+
+| File (`Scripts/Run/`) | Job |
+| --- | --- |
+| `RunRules.cs` | Every tuning number: shop size, reroll and XP prices, bench size, merge size, and the party level table (board size, XP to next, shop odds). |
+| `PrepState.cs` | The actions: `BuyCard`, `SellUnit`, `MoveUnit`, `Reroll`, `ToggleFreeze`, `BuyXp`, `CompleteFight`, `AddGold`, `BuildTeam`. |
+| `Shop.cs`, `ShopRoller.cs` | The 3 cards (freeze, bought slots stay empty) and the roll: a price tier by the level's odds, then a unit uniformly from that tier. A tier with no units hands its odds to the next cheaper stocked tier, or else the next pricier one. |
+| `ClassRotation.cs` | Picks the 6 of 8 classes the run's shop sells. |
+| `Roster.cs` | The 8 bench slots and the player's half of the board (rows 0-2, columns 0-6): placing, swapping, the board limit, and merging 3 copies into one star higher (cascading to 3 stars). |
+| `PartyLevel.cs` | Level and XP (leftover XP carries over; level 6 keeps none). |
+| `TeamBuilder.cs` | The board as a `TeamSetup` for team A. |
+| `UnitCatalog.cs`, `CatalogEntry.cs`, `UnitClass.cs` | What the shop can sell (id, price 1-3 gold, class) and the 8 classes. |
+| `OwnedUnit.cs`, `Slot.cs`, `PrepResult.cs` | A unit the player owns (catalog entry, stars, gold spent), a bench slot or board cell, and the result of an action. |
+
+Merging: the merged unit takes the board spot of the earliest-acquired copy that is on the board, else the bench slot
+of the earliest-acquired copy, and its refund value is all the gold spent on its copies. A merged unit counts as
+acquired when its earliest copy was.
