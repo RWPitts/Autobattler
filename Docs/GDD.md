@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v2.4)
+# Game Design Document: Shattered Realms (v2.5)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
@@ -50,6 +50,15 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 22. **Selling** refunds all the gold spent on the unit.
 23. **Prep and combat share one screen:** units fight where they were placed, then return to their prep spots.
 
+**v2.5**
+
+24. **Lore counters now, as a class wheel** (moved forward from build step 5): each class beats the next one (section
+    3, Scenario C). The inspector shows each unit's strength and weakness, and hover colours mark them on the board.
+25. **Merges stay automatic.** Shop cards that would complete a merge show a ★★ / ★★★ badge, so buying the third copy
+    is the player's choice. Copies from free rewards (events, merchant) will ask before merging.
+26. **First-target preview:** hovering or dragging a unit shows a line to the unit it will attack first, and a "Show
+    targets" toggle shows every unit's line. Only the first target is shown, never the rest of the fight.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -74,7 +83,10 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a price tier with no units, that tier's
   shop odds move to the next cheaper tier.
 - **Merging:** 3 copies of a unit become a 2★, and 3 of those become a 3★. Merges happen as soon as the 3rd copy is
-  owned, counting the board and the bench. Buying a unit that completes a merge works even with a full bench.
+  owned, counting the board and the bench. Buying a unit that completes a merge works even with a full bench. Only
+  same-star copies merge: a 1★ and a 2★ never merge with each other. Merges are automatic, so the choice is the
+  purchase: a shop card that would complete a merge shows a ★★ / ★★★ badge, and hovering it says so. Copies from free
+  rewards (events, merchant) ask before merging.
 
 ### The Act map
 
@@ -168,16 +180,28 @@ Bench units and unequipped items don't count.
 
 ### Scenario C: lore counters and ability-granting gear
 
-**Counter rule:** each class has exactly one strength and one weakness, at about 1.2× damage dealt (advantage) and
-0.8× (resisted). The notes below are the v2.1 candidates; each class's final pair is chosen when counters are built,
-keeping the whole web small enough to learn without a wiki.
+**Counter wheel:** each class beats the next class in the wheel. "Strong vs" means the class deals 1.2× damage to that
+class, which deals only 0.8× back. One wheel keeps the whole web small enough to learn without a wiki.
 
-- **Paladin:** Radiant advantage vs. Undead, Fiends, Warlocks; vulnerable to heavy piercing / poison / rogue pressure.
-- **Rogue:** leaps to the backline; strong vs. Mages, Rangers, Clerics; weak vs. Barbarians / AoE cleave.
-- **Druid:** roots 3×3 + Bear Shift; strong vs. Beasts, Cavalry, Rangers; weak vs. Fire / Pyromancers.
-- **Wizard:** magic damage bypasses physical armor; strong vs. Heavy Armor; fragile vs. Rogues / Rangers.
-- **Cleric / Ranger / Warlock:** healing / cleanse vs. DoTs; armor shred and single-target vs. mid / backline; %HP
-  curse and imp summons vs. high-HP tanks.
+| Class | Strong vs | Weak vs |
+|---|---|---|
+| Paladin | Ranger (arrows glance off plate) | Wizard |
+| Ranger | Druid (hunts beasts) | Paladin |
+| Druid | Cleric (roots pin the healer) | Ranger |
+| Cleric | Warlock (holy light breaks curses) | Druid |
+| Warlock | Barbarian (curses ignore brute HP) | Cleric |
+| Barbarian | Rogue (cleave catches divers) | Warlock |
+| Rogue | Wizard (dives the casters) | Barbarian |
+| Wizard | Paladin (magic bypasses plate) | Rogue |
+
+**Ability ideas from v2.1** (designed with the real units in build step 6):
+
+- **Paladin:** radiant damage.
+- **Rogue:** leaps to the backline.
+- **Druid:** roots in an area, plus Bear Shift.
+- **Wizard:** magic damage that bypasses physical armor.
+- **Cleric / Ranger / Warlock:** healing and cleansing damage over time; armor shred and single-target damage against
+  the mid / backline; %HP curses and imp summons.
 
 **Ability gear examples:**
 
@@ -225,6 +249,12 @@ keeping the whole web small enough to learn without a wiki.
   | 5 | 7 | 32 | 30 / 40 / 30 % |
   | 6 | 8 | max | 25 / 40 / 35 % |
 
+- **First-target preview:** hovering any unit (yours or the enemy's) draws a line to the unit it will attack first.
+  While dragging, the line updates for the cell under the cursor. A "Show targets" toggle draws every unit's line.
+  Only the first target is shown, never the rest of the fight, so placement stays a decision rather than trial and
+  error.
+- **Counter colours:** when a unit is hovered or selected, enemies it is strong against glow green and enemies it is
+  weak against glow grey. The inspector shows "Strong vs X · Weak vs Y".
 - **Shop:** 3 unit cards, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
   refreshes for free after each fight unless frozen; rerolling clears the freeze. Buying costs the unit's price, and
   selling refunds all the gold spent on it. The bench holds 8 units.
@@ -313,8 +343,8 @@ Assets/
 3. **Prep:** grid placement, bench, shop with reroll and freeze, class rotation, buying and selling, star merges, party
    level.
 4. **Act 1 run:** the branching map with all stop types, hand-made enemy groups, gold income, lives, save and resume.
-5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints, lore counters
-   (one strength and one weakness per class) with the prep hover colours.
+5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints. (Lore counters
+   were built early, after Phase 3.)
 6. **Act 1 content and balance:** the ~16 Act 1 units, enemy groups, elites and the Act 1 boss with its twist.
 7. **First-run teaching and unlocks between runs.**
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
