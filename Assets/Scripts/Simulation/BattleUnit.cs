@@ -5,6 +5,8 @@ namespace Autobattler.Simulation
     /// <summary>The live state of one unit during a fight.</summary>
     internal sealed class BattleUnit
     {
+        private readonly int starMultiplierPermille;
+
         public BattleUnit(int id, Team team, UnitPlacement placement)
         {
             Id = id;
@@ -14,9 +16,9 @@ namespace Autobattler.Simulation
             Cell = placement.Cell;
             Ability = placement.AbilityOverride ?? Definition.Ability;
 
-            long starMultiplier = SimulationRules.StarMultiplierPermille(StarLevel);
-            MaxHp = (int)(Definition.MaxHp * starMultiplier / SimulationRules.PERMILLE);
-            AttackDamage = (int)(Definition.AttackDamage * starMultiplier / SimulationRules.PERMILLE);
+            starMultiplierPermille = SimulationRules.StarMultiplierPermille(StarLevel);
+            MaxHp = ScaleByStars(Definition.MaxHp);
+            AttackDamage = ScaleByStars(Definition.AttackDamage);
             Hp = MaxHp;
             IsAlive = true;
 
@@ -48,6 +50,12 @@ namespace Autobattler.Simulation
         public Cell? BlockedCell { get; set; }
 
         public bool IsManaFull => Ability != null && Definition.MaxMana > 0 && Mana >= Definition.MaxMana;
+
+        /// <summary>Scales a 1-star amount (HP, attack damage, ability damage or healing) to this unit's star level, rounding down.</summary>
+        public int ScaleByStars(int oneStarAmount)
+        {
+            return (int)((long)oneStarAmount * starMultiplierPermille / SimulationRules.PERMILLE);
+        }
 
         public void GainMana(int amount)
         {

@@ -25,7 +25,10 @@ namespace Autobattler.Simulation
         public AbilityEffectKind Kind { get; }
         public DamageType DamageType { get; }
 
-        /// <summary>Damage or healing for those effects, and the duration in ticks for stun and root.</summary>
+        /// <summary>
+        /// Damage or healing for those effects, as the 1-star amount (the caster's star level scales it like attack
+        /// damage), and the duration in ticks for stun and root (which stars do not scale).
+        /// </summary>
         public int Amount { get; }
 
         /// <summary>For damage: the Chebyshev radius around the target that is hit. 0 hits the target alone.</summary>

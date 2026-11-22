@@ -76,7 +76,7 @@ namespace Autobattler.Simulation
                         DealDamage(caster, target, effect);
                         break;
                     case AbilityEffectKind.Heal:
-                        effects.AddHeal(caster, target, effect.Amount);
+                        effects.AddHeal(caster, target, caster.ScaleByStars(effect.Amount));
                         break;
                     case AbilityEffectKind.Leap:
                         caster.Target = target;
@@ -142,9 +142,10 @@ namespace Autobattler.Simulation
 
         private void DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
+            int damage = caster.ScaleByStars(effect.Amount);
             if (effect.Radius == 0)
             {
-                effects.AddDamage(caster, target, effect.Amount, effect.DamageType, false);
+                effects.AddDamage(caster, target, damage, effect.DamageType, false);
                 return;
             }
 
@@ -152,7 +153,7 @@ namespace Autobattler.Simulation
             {
                 if (unit.IsAlive && unit.Team != caster.Team && BattleGrid.Distance(target.Cell, unit.Cell) <= effect.Radius)
                 {
-                    effects.AddDamage(caster, unit, effect.Amount, effect.DamageType, false);
+                    effects.AddDamage(caster, unit, damage, effect.DamageType, false);
                 }
             }
         }
