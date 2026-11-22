@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Style src="Battle.uss" />
+    <ui:VisualElement name="speed-panel" class="speed-panel">
+        <ui:Button name="speed-1x" class="speed-button" />
+        <ui:Button name="speed-2x" class="speed-button" />
+        <ui:Button name="speed-4x" class="speed-button" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,35 @@
+.speed-panel {
+    position: absolute;
+    right: 32px;
+    top: 24px;
+    flex-direction: row;
+    padding: 8px;
+    background-color: rgba(0, 0, 0, 0.45);
+    border-radius: 10px;
+}
+
+.speed-button {
+    width: 96px;
+    height: 56px;
+    margin: 0 4px;
+    padding: 0;
+    font-size: 28px;
+    color: rgb(235, 235, 240);
+    background-color: rgb(58, 60, 72);
+    border-width: 0;
+    border-radius: 8px;
+    -unity-font-style: bold;
+}
+
+.speed-button:hover {
+    background-color: rgb(82, 86, 104);
+}
+
+.speed-button--selected {
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+}
+
+.speed-button--selected:hover {
+    background-color: rgb(72, 148, 240);
+}

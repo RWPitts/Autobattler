@@ -1,0 +1,13 @@
+key,en
+language.name,English
+speed.1x,1x
+speed.2x,2x
+speed.4x,4x
+unit.temp_tank.name,Temp Tank
+unit.temp_diver.name,Temp Diver
+unit.temp_archer.name,Temp Archer
+unit.temp_mage.name,Temp Mage
+unit.temp_healer.name,Temp Healer
+ability.temp_backline_leap.name,Backline Leap
+ability.temp_fireball.name,Fireball
+ability.temp_mend.name,Mend

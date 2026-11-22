@@ -1,0 +1,112 @@
+using System.Collections.Generic;
+using Autobattler.Simulation;
+using UnityEngine;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// One kind of unit as data: its name, class, origin, cost, 1-star stats, ability and body sprite.
+    /// <see cref="ToDefinition"/> turns it into what the simulation fights with.
+    /// </summary>
+    [CreateAssetMenu(fileName = "Unit", menuName = "Autobattler/Unit")]
+    public sealed class UnitAsset : ScriptableObject
+    {
+        [Header("Identity")]
+        [SerializeField, Tooltip("Text key of the unit's name in Text.csv. Show it with GameText.Get(NameKey).")]
+        private string nameKey;
+
+        [SerializeField, Range(0, SimulationRules.MAX_CLASSES - 1), Tooltip("The unit's class, as its index in the counter table (0 to 15). Class names come with the traits.")]
+        private int classId;
+
+        [SerializeField, Tooltip("Text key of the unit's origin name in Text.csv. Leave empty for none: origins are not designed yet.")]
+        private string originKey;
+
+        [SerializeField, Range(1, 3), Tooltip("Shop cost in gold.")]
+        private int cost = 1;
+
+        [SerializeField, Tooltip("The sprite drawn for the unit. Temp_ shapes stand in until real art arrives.")]
+        private Sprite bodySprite;
+
+        [Header("Stats at 1 star")]
+        [SerializeField, Min(1), Tooltip("Hit points. Stars scale this.")]
+        private int maxHp = 300;
+
+        [SerializeField, Min(1), Tooltip("Damage of one basic attack. Stars scale this.")]
+        private int attackDamage = 20;
+
+        [SerializeField, Tooltip("Physical damage is cut by the target's armor, magic damage by its magic resist.")]
+        private DamageType attackDamageType;
+
+        [SerializeField, Min(0), Tooltip("Reduces physical damage taken: damage x 100 / (100 + armor).")]
+        private int armor;
+
+        [SerializeField, Min(0), Tooltip("Reduces magic damage taken: damage x 100 / (100 + magic resist).")]
+        private int magicResist;
+
+        [SerializeField, Min(1), Tooltip("Attack reach in cells. 1 is melee and also reaches diagonal neighbours.")]
+        private int attackRange = 1;
+
+        [SerializeField, Min(1), Tooltip("Ticks between basic attacks (20 ticks is 1 second).")]
+        private int attackInterval = 20;
+
+        [SerializeField, Min(1), Tooltip("Ticks between one-cell steps (20 ticks is 1 second).")]
+        private int moveInterval = 10;
+
+        [SerializeField, Min(0), Tooltip("Every Nth basic attack is a crit. 0 means never.")]
+        private int critEvery = 4;
+
+        [SerializeField, Min(0), Tooltip("Mana needed to cast the ability. A unit with no ability never gathers mana.")]
+        private int maxMana = 100;
+
+        [Header("Ability")]
+        [SerializeField, Tooltip("Text key of the ability's name in Text.csv. Unused when the effects list is empty.")]
+        private string abilityNameKey;
+
+        [SerializeField, Tooltip("Who the ability is cast on. Heals go with MostHurtAlly, a leap with EnemyBackline.")]
+        private AbilityTargeting abilityTargeting;
+
+        [SerializeField, Tooltip("What the ability does, in order. Leave empty for a unit with no ability.")]
+        private List<AbilityEffectEntry> abilityEffects = new List<AbilityEffectEntry>();
+
+        public string NameKey => nameKey;
+        public int ClassId => classId;
+        public string OriginKey => originKey;
+        public int Cost => cost;
+        public Sprite BodySprite => bodySprite;
+
+        /// <summary>The simulation's view of this unit. Its Name is the name text key, not the shown text.</summary>
+        public UnitDefinition ToDefinition()
+        {
+            return new UnitDefinition(
+                nameKey,
+                maxHp,
+                attackDamage,
+                attackDamageType,
+                armor,
+                magicResist,
+                attackRange,
+                attackInterval,
+                moveInterval,
+                critEvery,
+                maxMana,
+                classId,
+                BuildAbility());
+        }
+
+        private AbilityDefinition BuildAbility()
+        {
+            if (abilityEffects == null || abilityEffects.Count == 0)
+            {
+                return null;
+            }
+
+            var effects = new AbilityEffect[abilityEffects.Count];
+            for (int i = 0; i < effects.Length; i++)
+            {
+                effects[i] = abilityEffects[i].ToEffect();
+            }
+
+            return new AbilityDefinition(abilityNameKey, abilityTargeting, effects);
+        }
+    }
+}
