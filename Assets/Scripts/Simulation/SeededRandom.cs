@@ -10,6 +10,18 @@ namespace Autobattler.Simulation
             state = unchecked((uint)seed);
         }
 
+        /// <summary>
+        /// The generator's whole state, as a signed number that fits in a save file. A generator made with
+        /// <see cref="FromState"/> continues exactly where this one is.
+        /// </summary>
+        public int State => unchecked((int)state);
+
+        /// <summary>Restores a generator from a <see cref="State"/> value; it gives the numbers the saved generator would have given next.</summary>
+        public static SeededRandom FromState(int savedState)
+        {
+            return new SeededRandom(savedState);
+        }
+
         public uint NextUInt()
         {
             unchecked

@@ -47,6 +47,25 @@ namespace Autobattler.Simulation.Tests
             }
         }
 
+        [TestCase(2024)]
+        [TestCase(-1)]
+        [TestCase(int.MinValue)]
+        public void ARestoredStateContinuesTheSequence(int seed)
+        {
+            var original = new SeededRandom(seed);
+            for (int i = 0; i < 17; i++)
+            {
+                original.NextUInt();
+            }
+
+            SeededRandom restored = SeededRandom.FromState(original.State);
+
+            for (int i = 0; i < 100; i++)
+            {
+                Assert.That(restored.NextUInt(), Is.EqualTo(original.NextUInt()));
+            }
+        }
+
         [Test]
         public void NextIntStaysBelowTheMaximum()
         {

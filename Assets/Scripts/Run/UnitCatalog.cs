@@ -34,5 +34,19 @@ namespace Autobattler.Run
         }
 
         public IReadOnlyList<CatalogEntry> Entries => entries;
+
+        /// <summary>The entry with this id, or null.</summary>
+        public CatalogEntry Find(string id)
+        {
+            foreach (CatalogEntry entry in entries)
+            {
+                if (entry.Id == id)
+                {
+                    return entry;
+                }
+            }
+
+            return null;
+        }
     }
 }

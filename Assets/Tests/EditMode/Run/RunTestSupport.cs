@@ -25,17 +25,7 @@ namespace Autobattler.Run.Tests
         /// <summary>Every class has a 1, a 2 and a 3 gold unit (ids such as Paladin1, Paladin2, Paladin3).</summary>
         public static UnitCatalog TieredCatalog()
         {
-            var entries = new List<CatalogEntry>();
-            for (int i = 0; i < RunRules.CLASS_COUNT; i++)
-            {
-                var unitClass = (UnitClass)i;
-                for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
-                {
-                    entries.Add(new CatalogEntry(unitClass + price.ToString(), price, unitClass));
-                }
-            }
-
-            return new UnitCatalog(entries);
+            return RunTestContent.TieredUnits();
         }
 
         public static PrepState NewPrep(int price = 1, int seed = 1, int gold = RICH)

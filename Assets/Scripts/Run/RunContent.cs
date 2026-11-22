@@ -1,0 +1,39 @@
+using System;
+
+namespace Autobattler.Run
+{
+    /// <summary>
+    /// What a run draws from: the units the shop sells, the enemy groups and the events. The game layer builds it from
+    /// assets; tests build it in code. Every pool a map needs must have something in it.
+    /// </summary>
+    public sealed class RunContent
+    {
+        public RunContent(UnitCatalog units, EnemyGroupCatalog groups, EventCatalog events)
+        {
+            Units = units ?? throw new ArgumentNullException(nameof(units));
+            Groups = groups ?? throw new ArgumentNullException(nameof(groups));
+            Events = events ?? throw new ArgumentNullException(nameof(events));
+
+            foreach (GroupStage stage in Enum.GetValues(typeof(GroupStage)))
+            {
+                Require(groups.NormalGroups(stage).Count > 0, "a normal enemy group for the " + stage + " stage");
+            }
+
+            Require(groups.EliteGroups().Count > 0, "an elite enemy group");
+            Require(groups.BossGroups().Count > 0, "a boss enemy group");
+            Require(events.Events.Count > 0, "an event");
+        }
+
+        public UnitCatalog Units { get; }
+        public EnemyGroupCatalog Groups { get; }
+        public EventCatalog Events { get; }
+
+        private static void Require(bool condition, string what)
+        {
+            if (!condition)
+            {
+                throw new ArgumentException("A run needs " + what + ".");
+            }
+        }
+    }
+}

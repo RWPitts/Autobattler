@@ -1,0 +1,269 @@
+using System;
+using System.Collections.Generic;
+using Autobattler.Simulation;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Autobattler.Run.Tests
+{
+    /// <summary>Helpers that play a test run: walk to a kind of stop, clear stops out of the way, play a fixed script of actions, and compare whole runs through their save data.</summary>
+    internal static class RunTestPlay
+    {
+        /// <summary>An event with two harmless choices, for tests that must not have events change lives or gold.</summary>
+        public static EventDefinition QuietEvent()
+        {
+            return RunTestContent.Event("quiet", RunTestContent.Choice("a"), RunTestContent.Choice("b"));
+        }
+
+        public static RunState NewRun(int seed = 1, params EventDefinition[] events)
+        {
+            return RunState.Start(RunTestContent.Create(events), seed);
+        }
+
+        /// <summary>The whole run as the JSON the game layer would write; two runs in the same state give the same text.</summary>
+        public static string Json(RunState run)
+        {
+            return JsonUtility.ToJson(run.Save());
+        }
+
+        public static RunState LoadFromJson(RunContent content, string json)
+        {
+            return RunState.Load(content, JsonUtility.FromJson<RunSaveData>(json));
+        }
+
+        /// <summary>Does the least that gets a run back to the map: a win at a fight, nothing taken, the first choice open at an event, XP at a camp.</summary>
+        public static void ReturnToMap(RunState run)
+        {
+            for (int guard = 0; guard < 10 && run.Phase != RunPhase.ChooseStop; guard++)
+            {
+                switch (run.Phase)
+                {
+                    case RunPhase.Prep:
+                        Assert.That(run.ResolveFight(FightOutcome.Win), Is.EqualTo(RunResult.Ok));
+                        break;
+                    case RunPhase.EliteReward:
+                        Assert.That(run.SkipReward(), Is.EqualTo(RunResult.Ok));
+                        break;
+                    case RunPhase.Merchant:
+                        Assert.That(run.LeaveMerchant(), Is.EqualTo(RunResult.Ok));
+                        break;
+                    case RunPhase.Event:
+                        ChooseFirstOpenEventChoice(run);
+                        break;
+                    case RunPhase.Camp:
+                        Assert.That(run.CampTrain(), Is.EqualTo(RunResult.Ok));
+                        break;
+                    default:
+                        Assert.Fail("The run is over.");
+                        break;
+                }
+            }
+
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+        }
+
+        /// <summary>Walks the shortest way to the nearest stop of this type and stands on it, clearing the stops on the way with <see cref="ReturnToMap"/>.</summary>
+        public static MapStop GoTo(RunState run, StopType type)
+        {
+            return GoTo(run, stop => stop.Type == type, type.ToString());
+        }
+
+        public static MapStop GoTo(RunState run, Func<MapStop, bool> wanted, string description)
+        {
+            ReturnToMap(run);
+            var cameFrom = new Dictionary<StopId, StopId?>();
+            var queue = new Queue<StopId>();
+            foreach (StopId choice in run.Choices)
+            {
+                cameFrom[choice] = null;
+                queue.Enqueue(choice);
+            }
+
+            while (queue.Count > 0)
+            {
+                StopId id = queue.Dequeue();
+                if (wanted(run.Map.Stop(id)))
+                {
+                    MoveAlong(run, PathTo(cameFrom, id));
+                    return run.CurrentStop;
+                }
+
+                foreach (StopId link in run.Map.Stop(id).Links)
+                {
+                    if (!cameFrom.ContainsKey(link))
+                    {
+                        cameFrom[link] = id;
+                        queue.Enqueue(link);
+                    }
+                }
+            }
+
+            Assert.Fail("The map has no reachable " + description + " stop.");
+            return null;
+        }
+
+        /// <summary>Walks to the boss, winning every fight and taking nothing, and stops at the start of the boss's prep.</summary>
+        public static void GoToBoss(RunState run)
+        {
+            GoTo(run, StopType.Boss);
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
+        }
+
+        /// <summary>Loses the fights of the first floors (all fights) to take lives away.</summary>
+        public static void LoseFirstFights(RunState run, int count)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                ReturnToMap(run);
+                Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
+                Assert.That(run.ResolveFight(FightOutcome.Loss), Is.EqualTo(RunResult.Ok));
+            }
+        }
+
+        /// <summary>Total XP earned: the XP of the levels passed plus the XP held.</summary>
+        public static int TotalXp(PartyLevel party)
+        {
+            int total = party.Xp;
+            for (int level = 1; level < party.Level; level++)
+            {
+                total += RunRules.XpToNext(level);
+            }
+
+            return total;
+        }
+
+        /// <summary>Fills the bench with 8 different units (no two alike, so nothing merges) taken from the catalog's units of the run's classes.</summary>
+        public static List<CatalogEntry> FillBench(RunState run, RunContent content)
+        {
+            var filled = new List<CatalogEntry>();
+            var rotation = new List<UnitClass>(run.Prep.Classes);
+            foreach (CatalogEntry entry in content.Units.Entries)
+            {
+                if (filled.Count == RunRules.BENCH_SLOTS)
+                {
+                    break;
+                }
+
+                if (rotation.Contains(entry.Class))
+                {
+                    Assert.That(run.Prep.AcquireUnit(entry, 1, 0), Is.EqualTo(PrepResult.Ok));
+                    filled.Add(entry);
+                }
+            }
+
+            Assert.That(filled.Count, Is.EqualTo(RunRules.BENCH_SLOTS));
+            return filled;
+        }
+
+        /// <summary>
+        /// Plays up to this many actions of a fixed script: always the first stop to move to, buy the first affordable
+        /// card and place bench units on the board in prep, win, lose or draw fights in a repeating order (the salt picks
+        /// where in it), take the first offer, buy every offer the gold allows, take the first open event choice, and
+        /// alternate the two camp choices. It stops when the run ends.
+        /// </summary>
+        public static int PlayActions(RunState run, int actions, int salt = 0)
+        {
+            FightOutcome[] pattern = { FightOutcome.Win, FightOutcome.Win, FightOutcome.Draw, FightOutcome.Win, FightOutcome.Loss, FightOutcome.Win };
+            int played = 0;
+            int camps = 0;
+            while (played < actions && run.Status == RunStatus.InProgress)
+            {
+                switch (run.Phase)
+                {
+                    case RunPhase.ChooseStop:
+                        Assert.That(run.MoveTo(run.Choices[(played + salt) % run.Choices.Count]), Is.EqualTo(RunResult.Ok));
+                        break;
+                    case RunPhase.Prep:
+                        PrepScript(run);
+                        run.ResolveFight(pattern[(played + salt) % pattern.Length]);
+                        break;
+                    case RunPhase.EliteReward:
+                        if (run.TakeOffer(0) != RunResult.Ok)
+                        {
+                            run.SkipReward();
+                        }
+
+                        break;
+                    case RunPhase.Merchant:
+                        for (int offer = 0; offer < run.Offers.Count; offer++)
+                        {
+                            run.TakeOffer(offer);
+                        }
+
+                        run.LeaveMerchant();
+                        break;
+                    case RunPhase.Event:
+                        ChooseFirstOpenEventChoice(run);
+                        break;
+                    case RunPhase.Camp:
+                        Assert.That(camps++ % 2 == 0 ? run.CampRest() : run.CampTrain(), Is.EqualTo(RunResult.Ok));
+                        break;
+                }
+
+                played++;
+            }
+
+            return played;
+        }
+
+        private static void PrepScript(RunState run)
+        {
+            for (int card = 0; card < RunRules.SHOP_SIZE; card++)
+            {
+                run.Prep.BuyCard(card);
+            }
+
+            for (int slot = 0; slot < RunRules.BENCH_SLOTS; slot++)
+            {
+                for (int column = 0; column < SimulationRules.COLUMNS; column++)
+                {
+                    Slot cell = Slot.Board(new Cell(column, 0));
+                    if (run.Prep.Roster.Get(Slot.Bench(slot)) != null && run.Prep.Roster.Get(cell) == null)
+                    {
+                        run.Prep.MoveUnit(Slot.Bench(slot), cell);
+                    }
+                }
+            }
+        }
+
+        private static void ChooseFirstOpenEventChoice(RunState run)
+        {
+            for (int choice = 0; choice < run.CurrentEvent.Choices.Count; choice++)
+            {
+                if (run.CheckEventChoice(choice) == RunResult.Ok)
+                {
+                    Assert.That(run.ChooseEvent(choice), Is.EqualTo(RunResult.Ok));
+                    return;
+                }
+            }
+
+            Assert.Fail("No event choice is open.");
+        }
+
+        private static void MoveAlong(RunState run, List<StopId> path)
+        {
+            for (int i = 0; i < path.Count; i++)
+            {
+                if (i > 0)
+                {
+                    ReturnToMap(run);
+                }
+
+                Assert.That(run.MoveTo(path[i]), Is.EqualTo(RunResult.Ok));
+            }
+        }
+
+        private static List<StopId> PathTo(Dictionary<StopId, StopId?> cameFrom, StopId end)
+        {
+            var path = new List<StopId>();
+            StopId? step = end;
+            while (step.HasValue)
+            {
+                path.Insert(0, step.Value);
+                step = cameFrom[step.Value];
+            }
+
+            return path;
+        }
+    }
+}

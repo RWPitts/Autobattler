@@ -1,0 +1,85 @@
+using System.Collections.Generic;
+using Autobattler.Simulation;
+
+namespace Autobattler.Run.Tests
+{
+    /// <summary>The content of a test run, built in code: units, enemy groups by stage, elite and boss groups, and four events.</summary>
+    internal static class RunTestContent
+    {
+        /// <summary>Every class has a 1, a 2 and a 3 gold unit (ids such as Paladin1, Paladin2, Paladin3).</summary>
+        public static UnitCatalog TieredUnits()
+        {
+            var entries = new List<CatalogEntry>();
+            for (int i = 0; i < RunRules.CLASS_COUNT; i++)
+            {
+                var unitClass = (UnitClass)i;
+                for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
+                {
+                    entries.Add(new CatalogEntry(unitClass + price.ToString(), price, unitClass));
+                }
+            }
+
+            return new UnitCatalog(entries);
+        }
+
+        /// <summary>A run's content with the given events (the four default ones when none are given).</summary>
+        public static RunContent Create(params EventDefinition[] events)
+        {
+            return new RunContent(TieredUnits(), Groups(), new EventCatalog(events.Length > 0 ? events : DefaultEvents()));
+        }
+
+        /// <summary>Three normal groups for each stage, three elite groups and one boss group.</summary>
+        public static EnemyGroupCatalog Groups()
+        {
+            var groups = new List<EnemyGroup>();
+            foreach (GroupStage stage in new[] { GroupStage.Early, GroupStage.Mid, GroupStage.Late })
+            {
+                for (int i = 1; i <= 3; i++)
+                {
+                    groups.Add(Group(stage.ToString().ToLowerInvariant() + "-" + i, GroupKind.Normal, stage, i));
+                }
+            }
+
+            for (int i = 1; i <= 3; i++)
+            {
+                groups.Add(Group("elite-" + i, GroupKind.Elite, GroupStage.Late, i));
+            }
+
+            groups.Add(Group("boss-1", GroupKind.Boss, GroupStage.Late, 3));
+            return new EnemyGroupCatalog(groups);
+        }
+
+        public static EventDefinition[] DefaultEvents()
+        {
+            return new[]
+            {
+                Event("wanderer", Choice("take-gold", EventEffect.Gold(4)), Choice("bargain", EventEffect.Lives(-1), EventEffect.RandomUnit(2))),
+                Event("altar", Choice("pay", EventEffect.Gold(-3), EventEffect.Xp(4)), Choice("walk-away")),
+                Event("spring", Choice("drink", EventEffect.Lives(1)), Choice("bottle", EventEffect.Gold(-2), EventEffect.Lives(1))),
+                Event("ghost", Choice("accept", EventEffect.RandomUnit(1)), Choice("decline", EventEffect.Gold(2))),
+            };
+        }
+
+        public static EventDefinition Event(string id, params EventChoice[] choices)
+        {
+            return new EventDefinition(id, id + ".title", id + ".text", choices);
+        }
+
+        public static EventChoice Choice(string textKey, params EventEffect[] effects)
+        {
+            return new EventChoice(textKey, effects);
+        }
+
+        private static EnemyGroup Group(string id, GroupKind kind, GroupStage stage, int size)
+        {
+            string[] unitIds = { "Paladin1", "Ranger2", "Wizard3" };
+            var placements = new List<EnemyPlacement>();
+            for (int i = 0; i < size; i++)
+            {
+                placements.Add(new EnemyPlacement(unitIds[i], 1 + i % SimulationRules.MAX_STAR_LEVEL, new Cell(2 + i, SimulationRules.ROWS - 1)));
+            }
+
+            return new EnemyGroup(id, kind, stage, placements);
+        }
+    }
+}

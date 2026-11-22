@@ -7,7 +7,7 @@ namespace Autobattler.Run
     /// <summary>
     /// The units the player owns: 8 bench slots and the player's half of the board (rows 0-2, columns 0-6). Three
     /// units with the same catalog id and star level, board and bench together, merge into one a star higher as soon
-    /// as the third arrives; merges cascade up to 3 stars.
+    /// as the third arrives; merges cascade up to 3 stars (a 3-star unit never merges).
     /// </summary>
     public sealed class Roster
     {
@@ -43,26 +43,63 @@ namespace Autobattler.Run
             return slot.IsBench ? bench[slot.BenchIndex] : board[slot.Cell.Row, slot.Cell.Column];
         }
 
-        /// <summary>Whether a bought unit can be taken in: a free bench slot, or it completes a merge (no slot needed).</summary>
-        public bool CanAdd(CatalogEntry entry)
+        /// <summary>Whether there is a free bench slot.</summary>
+        public bool HasFreeBenchSlot => FirstFreeBenchSlot() >= 0;
+
+        /// <summary>Whether a new unit of this star level can be taken in: a free bench slot, or it completes a merge (no slot needed).</summary>
+        public bool CanAdd(CatalogEntry entry, int starLevel = 1)
         {
-            return FirstFreeBenchSlot() >= 0 || OwnedCopies(entry, 1).Count == RunRules.MERGE_COPIES - 1;
+            bool completesMerge = starLevel < SimulationRules.MAX_STAR_LEVEL
+                && OwnedCopies(entry, starLevel).Count == RunRules.MERGE_COPIES - 1;
+            return HasFreeBenchSlot || completesMerge;
         }
 
         /// <summary>
-        /// The star level a newly bought 1-star copy of this unit would end up as: 2 when it completes a merge, 3 when
-        /// that merge completes another, or 0 when it merges with nothing. It follows the same steps as
-        /// <see cref="Add"/> and changes nothing.
+        /// The star level a newly gained copy of this unit (1 star unless said) would end up as: one more when it
+        /// completes a merge, one more again when that merge completes another (up to 3 stars), or 0 when it merges
+        /// with nothing. It follows the same steps as <see cref="Add"/> and changes nothing.
         /// </summary>
-        public int MergeStarIfAdded(CatalogEntry entry)
+        public int MergeStarIfAdded(CatalogEntry entry, int starLevel = 1)
         {
-            int star = 1;
+            int star = starLevel;
             while (star < SimulationRules.MAX_STAR_LEVEL && OwnedCopies(entry, star).Count >= RunRules.MERGE_COPIES - 1)
             {
                 star++;
             }
 
-            return star == 1 ? 0 : star;
+            return star == starLevel ? 0 : star;
+        }
+
+        /// <summary>Every unit owned with the slot it stands in: the bench in slot order, then the board row by row.</summary>
+        internal List<(Slot Slot, OwnedUnit Unit)> Occupied()
+        {
+            var units = new List<(Slot, OwnedUnit)>();
+            for (int i = 0; i < bench.Length; i++)
+            {
+                if (bench[i] != null)
+                {
+                    units.Add((Slot.Bench(i), bench[i]));
+                }
+            }
+
+            for (int row = 0; row < board.GetLength(0); row++)
+            {
+                for (int column = 0; column < board.GetLength(1); column++)
+                {
+                    if (board[row, column] != null)
+                    {
+                        units.Add((Slot.Board(new Cell(column, row)), board[row, column]));
+                    }
+                }
+            }
+
+            return units;
+        }
+
+        /// <summary>Puts a unit straight into a slot (for loading a save); the slot must be valid and empty.</summary>
+        internal void Place(Slot slot, OwnedUnit unit)
+        {
+            Write(slot, unit);
         }
 
         internal static PrepResult Validate(Slot slot)
@@ -85,7 +122,7 @@ namespace Autobattler.Run
             var merges = new List<MergeInfo>();
             List<OwnedUnit> copies = OwnedCopies(unit.Entry, unit.StarLevel);
             copies.Add(unit);
-            if (copies.Count < RunRules.MERGE_COPIES)
+            if (unit.StarLevel >= SimulationRules.MAX_STAR_LEVEL || copies.Count < RunRules.MERGE_COPIES)
             {
                 int free = FirstFreeBenchSlot();
                 if (free < 0)

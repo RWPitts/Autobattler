@@ -27,12 +27,25 @@ namespace Autobattler.Run
             Gold = startingGold;
         }
 
+        private PrepState(UnitCatalog catalog, PrepSaveData data)
+        {
+            PrepSaveReader.CheckCounters(data);
+            random = SeededRandom.FromState(data.randomState);
+            Classes = PrepSaveReader.ReadClasses(data);
+            shop = new Shop(new ShopRoller(catalog, Classes), random);
+            shop.Restore(PrepSaveReader.ReadShopCards(catalog, data), data.shopFrozen);
+            PrepSaveReader.ReadParty(party, data);
+            PrepSaveReader.ReadUnits(roster, catalog, data);
+            nextAcquiredOrder = data.nextAcquiredOrder;
+            Gold = data.gold;
+        }
+
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
         public event Action OnChanged;
 
         /// <summary>
-        /// Raised after <see cref="OnChanged"/> when a bought unit took a bench slot. Not raised when the buy merged at
-        /// once (the unit never reached a slot): <see cref="OnMerged"/> reports that.
+        /// Raised after <see cref="OnChanged"/> when a bought or received unit (<see cref="AcquireUnit"/>) took a bench
+        /// slot. Not raised when it merged at once (the unit never reached a slot): <see cref="OnMerged"/> reports that.
         /// </summary>
         public event Action<Slot> OnUnitBought;
 
@@ -83,19 +96,41 @@ namespace Autobattler.Run
 
             Gold -= card.Price;
             shop.TakeCard(cardIndex);
-            AddOutcome outcome = roster.Add(new OwnedUnit(card, 1, card.Price, nextAcquiredOrder++));
-            NotifyChanged();
-            if (outcome.Landed.HasValue)
-            {
-                OnUnitBought?.Invoke(outcome.Landed.Value);
-            }
-
-            foreach (MergeInfo merge in outcome.Merges)
-            {
-                OnMerged?.Invoke(merge);
-            }
-
+            TakeIn(new OwnedUnit(card, 1, card.Price, nextAcquiredOrder++));
             return PrepResult.Ok;
+        }
+
+        /// <summary>
+        /// Takes in a unit that did not come from the shop (an elite reward, the merchant, an event). It costs
+        /// <paramref name="price"/> gold (0 when free), which is also what selling it refunds. It needs a free bench
+        /// slot unless it completes a merge. Raises the same events as a bought card.
+        /// </summary>
+        public PrepResult AcquireUnit(CatalogEntry entry, int starLevel, int price)
+        {
+            if (price < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(price));
+            }
+
+            if (Gold < price)
+            {
+                return PrepResult.NotEnoughGold;
+            }
+
+            if (!roster.CanAdd(entry, starLevel))
+            {
+                return PrepResult.BenchFull;
+            }
+
+            Gold -= price;
+            TakeIn(new OwnedUnit(entry, starLevel, price, nextAcquiredOrder++));
+            return PrepResult.Ok;
+        }
+
+        /// <summary>The star level taking in a new copy of this unit (1 star unless said) would produce, like <see cref="MergeStarIfBought"/>: 0 when it merges with nothing.</summary>
+        public int MergeStarIfAdded(CatalogEntry entry, int starLevel)
+        {
+            return roster.MergeStarIfAdded(entry, starLevel);
         }
 
         /// <summary>
@@ -189,11 +224,19 @@ namespace Autobattler.Run
             }
 
             Gold -= RunRules.XP_PURCHASE_COST;
-            int levelBefore = party.Level;
-            party.AddXp(RunRules.XP_PURCHASE_AMOUNT);
-            NotifyChanged();
-            RaiseIfLeveledUp(levelBefore);
+            GainXp(RunRules.XP_PURCHASE_AMOUNT);
             return PrepResult.Ok;
+        }
+
+        /// <summary>Gives free XP (a camp, an event); it may level the party up. Nothing is kept at the maximum level.</summary>
+        public void AddXp(int amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount));
+            }
+
+            GainXp(amount);
         }
 
         /// <summary>
@@ -225,11 +268,65 @@ namespace Autobattler.Run
             NotifyChanged();
         }
 
+        /// <summary>Pays gold that is not a purchase (an event's cost). Refused, and nothing changes, when there is not enough.</summary>
+        public PrepResult SpendGold(int amount)
+        {
+            if (amount < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount));
+            }
+
+            if (Gold < amount)
+            {
+                return PrepResult.NotEnoughGold;
+            }
+
+            Gold -= amount;
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
         /// <summary>The board as team A for a fight, each unit keeping its star level and cell.</summary>
         /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
         public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf)
         {
             return TeamBuilder.Build(roster, definitionOf);
+        }
+
+        /// <summary>Everything that has to be saved so that <see cref="Restore"/> gives back the same state, shop and random numbers included.</summary>
+        public PrepSaveData Save()
+        {
+            return PrepSaveWriter.Write(this, random.State, nextAcquiredOrder);
+        }
+
+        /// <summary>Rebuilds a prep state from <see cref="Save"/>, refusing data that does not fit the catalog or the rules (<see cref="RunSaveException"/>).</summary>
+        public static PrepState Restore(UnitCatalog catalog, PrepSaveData data)
+        {
+            RunSaveException.Require(data != null, "The save has no prep state.");
+            return new PrepState(catalog, data);
+        }
+
+        private void TakeIn(OwnedUnit unit)
+        {
+            AddOutcome outcome = roster.Add(unit);
+            NotifyChanged();
+            if (outcome.Landed.HasValue)
+            {
+                OnUnitBought?.Invoke(outcome.Landed.Value);
+            }
+
+            foreach (MergeInfo merge in outcome.Merges)
+            {
+                OnMerged?.Invoke(merge);
+            }
+        }
+
+        private void GainXp(int amount)
+        {
+            int levelBefore = party.Level;
+            party.AddXp(amount);
+            NotifyChanged();
+            RaiseIfLeveledUp(levelBefore);
         }
 
         private void NotifyChanged()

@@ -26,6 +26,13 @@ namespace Autobattler.Run
             return cards[index];
         }
 
+        /// <summary>Sets the cards (null for a bought one) and the freeze straight from a save.</summary>
+        internal void Restore(CatalogEntry[] savedCards, bool frozen)
+        {
+            savedCards.CopyTo(cards, 0);
+            IsFrozen = frozen;
+        }
+
         /// <summary>The free refresh after a fight: new cards, unless the shop is frozen (it then just unfreezes).</summary>
         internal void Refresh(int partyLevel)
         {

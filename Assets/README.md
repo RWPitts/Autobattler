@@ -7,9 +7,9 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | --- | --- |
 | `Scripts/Simulation/` | The battle simulation core (Phase 1): plain C#, no Unity code, assembly `Autobattler.Simulation` (namespace `Autobattler.Simulation`). |
 | `Scripts/Game/` | Game code (Phases 2 and 3b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, and the practice loop with its prep screen. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
-| `Scripts/Run/` | The prep rules (Phase 3a): shop, bench, board, merging, party level. Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
+| `Scripts/Run/` | The prep rules (Phase 3a: shop, bench, board, merging, party level) and the Act run rules (Phase 4a: map, stops, lives, income, rewards, events, saving). Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
-| `Tests/EditMode/Run/` | EditMode tests for the prep rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster and party level directly, and the prep events). |
+| `Tests/EditMode/Run/` | EditMode tests for the prep rules and the Act run rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster, party level, map generator and the prep events directly). `RunTestContent` builds a run's content in code, `RunTestPlay` plays a test run, and `MapProbe` checks a map against the rules by walking every path. |
 | `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary), assembly `Autobattler.Game.Tests`. |
 | `Data/Units/` | `UnitAsset` ScriptableObjects, one `Temp_` unit per class: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian. Each carries its class, shop price, stats and an ability (the Paladin's Bash stuns, the Ranger's Pinning Shot hits and roots, the Druid's Entangle hits and roots, the Barbarian's Cleave hits a radius of 1). The first five are the simulation tests' tank, diver, archer, mage and healer, renamed. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 8 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
@@ -216,3 +216,79 @@ gone until their merge's turn.
 | `Scripts/Game/TargetLineSpread.cs` | Plain maths: how far each line is shifted sideways so lines in a shared column do not overlap. |
 | `Scripts/Game/CounterGlowView.cs` | The green and grey glow on the board. |
 | `Scripts/Game/BoardPreviewSettings.cs` | The `[Tooltip]` values of the lines (width, alpha, arrowhead, gaps) and the glow (colours, outline, fill, fade); on the `PrepScreen` component. |
+
+## Act run rules (Phase 4a)
+
+The rules of one Act 1 run, as plain C# in `Scripts/Run/` (GDD v2.6, section 1: "The Act map", "Saving"). Nothing is on
+screen yet: Phase 4b builds the start screen, map screen, stop panels, end screens and the save files on this API.
+`RunState` is the one object the run screens talk to, next to the `PrepState` it owns (`run.Prep`, used for every prep
+action as before). Every action returns a `RunResult` (`Ok`, or the reason it was refused, with nothing changed).
+`Phase` says which screen to show; `Version` and `OnChanged` tell a screen to redraw.
+
+| `RunPhase` | The player is | The screen calls |
+| --- | --- | --- |
+| `ChooseStop` | on the map: `Choices` are the stops to move to (all of floor 1 at the start, else the current stop's `Links`) | `MoveTo(stop)` |
+| `Prep` | at a fight, elite or boss, preparing; `CurrentGroup` is the enemy, `FightSeed` the simulation seed | `Prep` actions, then `ResolveFight(outcome)` |
+| `EliteReward` | picking 1 of 3 free units after an elite win (`Offers`) | `MergeStarIfTaken(i)`, `TakeOffer(i)` or `SkipReward()` |
+| `Merchant` | at the merchant (`Offers`: 3 two-star units at 3x price; a bought one becomes null) | `MergeStarIfTaken(i)`, `TakeOffer(i)` as often as gold allows, `LeaveMerchant()` |
+| `Event` | at an event (`CurrentEvent`) | `CheckEventChoice(i)` (Ok, or why it is unavailable), `ChooseEvent(i)` |
+| `Camp` | at a camp | `CampRest()` (+1 life, up to 4) or `CampTrain()` (+4 XP) |
+| `Over` | done: `Status` is `Won` or `Lost` | end screen: `FloorReached`, `FightsWon`, `FightsLost`, `FightsDrawn` |
+
+`RunState.Start(content, seed)` makes a run (4 lives, 10 gold); `RunState.Load(content, data)` and `Save()` round-trip it.
+`RunContent` bundles what a run draws from: the `UnitCatalog`, an `EnemyGroupCatalog` and an `EventCatalog` (plain data;
+the game layer builds them from assets, the tests in code). The fight itself stays in the simulation: the screen builds
+`run.Prep.BuildTeam(...)` and `run.CurrentGroup.BuildTeam(...)`, simulates with `run.FightSeed` and `ClassCounters.BuildTable()`,
+and reports `FightOutcomes.Of(result)` to `ResolveFight`.
+
+**Results.** After every fight, whatever the result: `4 + floor` gold (at most 12), +2 for a win (`RunRules.FightGold`), then
+`PrepState.CompleteFight()` (+2 XP, a shop refresh). A loss costs a life; 0 lives ends the run Lost. A win at the boss ends it
+Won; a loss or draw at the boss keeps the player on the boss for another prep and fight. After an elite win the player gets the
+reward; every other result returns to the map.
+
+**The map** (`ActMap`, 13 floors of 3 or 4 stops plus the boss on floor 14) is made once from the seed by `ActMapGenerator`.
+Each stop links to 1 or 2 stops of the next floor, drawn as one non-crossing staircase per floor pair (`MapLinker`), so every
+stop is reachable from floor 1 and leads to the boss. `StopTypePlanner` sets floors 1-3 to fights, floor 13 to camps, and places
+elites on two "gate" floors (every stop an elite: one from floors 6-8, one from floors 10-12) plus, 70 percent of the time, a
+third floor (4 to 12, not next to a gate) where only some stops are elites. That is the only layout that holds "every path meets
+2 or 3 elites" without tuning the links, and it makes every path meet 2 or 3. Other stops are fight, event, camp or merchant
+(from floor 5) by weight. `StopContentAssigner` gives fights, elites and the boss an enemy group (normal groups by stage: floors
+1-4, 5-9, 10-13; avoiding the groups of the stops that link into it where the pool allows) and event stops an event from a
+shuffled deck. `MapChecker` then checks what the draw can still break (elites per path, a merchant reachable from every floor-4
+stop, 40-60 percent fights) with a pass over the floors; a map that fails is thrown away and the next one is drawn from the same
+sequence (at most 200 tries; the worst of 60,000 seeds needed 14).
+
+**Determinism.** All randomness is `SeededRandom` from the run seed: the prep state uses the seed itself, and the map, the reward
+rolls (elite offers, merchant offers, an event's random unit) and each fight get streams derived from it (`RunSeeds`). The same
+seed and the same actions give the same run, across a save and load (`SeededRandom.State` / `FromState` carry a generator over).
+
+**Saving.** `RunState.Save()` returns a `RunSaveData` (plain data: `PrepSaveData`, `MapSaveData`, offers, the seed, position, lives,
+stats, `version` = `RunRules.SAVE_VERSION`, and the state of both random generators). The game layer writes it with
+`JsonUtility.ToJson` and reads it back with `JsonUtility.FromJson<RunSaveData>`; the fields are public because that is what it
+reads. Unity's JSON writes a null string as an empty one, so an empty id in a save means none. `Load` throws `RunSaveException` for
+a save of another version, with missing parts, or with values the rules or the content cannot produce (catch it and offer New Run).
+`OnSavePoint` fires when the game should save: on arriving at a stop (for a fight that is the start of its prep, the shop already
+rolled) and after each fight that did not end the run. Quitting mid-prep reloads the last save point, so the shop cannot be
+rerolled; when the run ends the game deletes its save.
+
+| File (`Scripts/Run/`) | Job |
+| --- | --- |
+| `RunState.cs` | The run: phase, position, lives, stats, and every stop action listed above; `Start`, `Load`, `Save`. |
+| `RunRules.cs` | Also the run's numbers (lives, income, map shape, elite and merchant floors, weights, offers, camps, save version), `FightGold`, `StageOfFloor` and `MerchantPrice`. |
+| `RunPhase.cs`, `RunStatus.cs`, `RunResult.cs`, `FightOutcome.cs`, `FightOutcomes.cs` | The enums the screens switch on, and the mapping from a simulated fight (team A is the player) to the run's outcome. |
+| `StopId.cs`, `StopType.cs`, `MapStop.cs`, `ActMap.cs` | The map: a stop's floor and position, its type (Fight, Elite, Merchant, Event, Camp, Boss), its enemy group id or event id and links; the 14 floors, with `Stop`, `Floor`, `Boss`, `Contains`. |
+| `ActMapGenerator.cs`, `MapBlueprint.cs`, `MapLinker.cs`, `StopTypePlanner.cs`, `StopContentAssigner.cs`, `EventDeck.cs`, `MapChecker.cs` | The generator and its steps (see above). |
+| `EnemyGroup.cs`, `EnemyPlacement.cs`, `EnemyGroupCatalog.cs`, `GroupKind.cs`, `GroupStage.cs` | Enemy groups as plain data (id, kind, stage, placements of catalog id, star and cell in rows 3-5; `BuildTeam`) and the catalog that pools them. |
+| `EventDefinition.cs`, `EventChoice.cs`, `EventEffect.cs`, `EventEffectKind.cs`, `EventCatalog.cs` | Events as plain data: id, title and text keys, 2 or 3 choices, each with effects (gold, lives, XP, a random unit at a star level). |
+| `RunContent.cs` | The units, groups and events a run draws from (refuses content with an empty pool). |
+| `OfferRoller.cs`, `UnitOffer.cs` | The elite reward (3 free units of the run's classes, one from the highest price tier they have), the merchant's 3 units, and an event's random unit. |
+| `RunSeeds.cs` | The derived random streams. |
+| `RunSaveData.cs`, `MapSaveData.cs`, `PrepSaveData.cs`, `RunSaveCodec.cs`, `PrepSaveWriter.cs`, `PrepSaveReader.cs`, `RunSaveException.cs` | The save data and its checks. |
+
+`PrepState` gained `AcquireUnit(entry, star, price)` (a unit that is not a shop card: free, or paid for, with the price as its refund
+value; the same events as a buy), `MergeStarIfAdded(entry, star)`, `SpendGold`, `AddXp`, `Save` and `Restore`; the roster's merge check
+now takes a star level, and a 3-star unit never merges (so no 4-star exists).
+
+Rule choices the plan did not spell out: a free unit (elite reward, event) has 0 gold spent, so selling it refunds nothing unless it
+merged with bought copies; an event choice that gives a unit is unavailable while the bench has no free slot; an event choice is judged
+on the total of its gold and lives changes; a camp's rest at full lives, or its XP at the top party level, is allowed and does nothing.
