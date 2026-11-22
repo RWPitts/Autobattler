@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
@@ -37,6 +39,76 @@ namespace Autobattler
             {
                 view.gameObject.SetActive(true);
             }
+        }
+
+        /// <summary>Hides or shows the player's unit on a cell, so an effect can bring it in later.</summary>
+        public void SetHeld(Cell cell, bool isHeld)
+        {
+            if (ownViews.TryGetValue(cell, out UnitView view))
+            {
+                view.gameObject.SetActive(!isHeld);
+            }
+        }
+
+        /// <summary>The unit on a cell grows from nothing, a little past its size, and settles. It stays hidden until the delay is over.</summary>
+        public void PopUnit(Cell cell, float seconds, float overshoot, float delaySeconds = 0f)
+        {
+            if (ownViews.TryGetValue(cell, out UnitView view))
+            {
+                StartCoroutine(AnimateScale(view.transform, seconds, delaySeconds, false, progress => Vector2.one * Easing.Pop(progress, overshoot)));
+            }
+        }
+
+        /// <summary>The unit on a cell squashes wider and shorter, pressed down on its bottom edge, as if it had just landed.</summary>
+        public void SquashUnit(Cell cell, float seconds, float amount)
+        {
+            if (ownViews.TryGetValue(cell, out UnitView view))
+            {
+                StartCoroutine(AnimateScale(view.transform, seconds, 0f, true, progress =>
+                {
+                    float arc = Mathf.Sin(progress * Mathf.PI) * amount;
+                    return new Vector2(1f + arc, 1f - arc);
+                }));
+            }
+        }
+
+        /// <summary>The star pips of the unit on a cell pop in one after another.</summary>
+        public void PopStars(Cell cell, float staggerSeconds, float seconds, float overshoot)
+        {
+            if (ownViews.TryGetValue(cell, out UnitView view))
+            {
+                view.PopStars(staggerSeconds, seconds, overshoot);
+            }
+        }
+
+        private static IEnumerator AnimateScale(Transform target, float seconds, float delaySeconds, bool anchorBottom, Func<float, Vector2> scaleAt)
+        {
+            Vector3 restPosition = target.position;
+            float start = Time.unscaledTime + delaySeconds;
+            ApplyScale(target, restPosition, scaleAt(0f), anchorBottom);
+            while (target != null)
+            {
+                float progress = Mathf.Clamp01((Time.unscaledTime - start) / Mathf.Max(seconds, 0.0001f));
+                ApplyScale(target, restPosition, scaleAt(progress), anchorBottom);
+                if (progress >= 1f)
+                {
+                    break;
+                }
+
+                yield return null;
+            }
+
+            if (target != null)
+            {
+                target.localScale = Vector3.one;
+                target.position = restPosition;
+            }
+        }
+
+        private static void ApplyScale(Transform target, Vector3 restPosition, Vector2 scale, bool anchorBottom)
+        {
+            target.localScale = new Vector3(scale.x, scale.y, 1f);
+            target.position = anchorBottom ? restPosition + Vector3.down * ((1f - scale.y) * 0.5f * BoardLayout.CELL_SIZE) : restPosition;
         }
 
         private void Start()

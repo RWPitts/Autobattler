@@ -19,6 +19,9 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Seconds a ranged attack's projectile flies, at 1x speed. The hit shows when it lands.")]
         private float projectileSeconds = 0.15f;
 
+        [SerializeField, Min(0.1f), Tooltip("How close to a unit, in cells, a click must land to pick it for the inspector.")]
+        private float pickRadius = 0.5f;
+
         [Header("Scene references")]
         [SerializeField, Tooltip("The prefab spawned for every unit.")]
         private UnitView unitPrefab;
@@ -89,6 +92,32 @@ namespace Autobattler
             effects.Clear();
             BeginPlayback();
             OnReplayStarted?.Invoke();
+        }
+
+        /// <summary>Finds the unit standing nearest a world point, within <see cref="pickRadius"/> cells, among those still on the board.</summary>
+        public bool TryPickUnit(Vector3 world, out FightUnitInfo unit)
+        {
+            int nearest = -1;
+            float nearestDistance = pickRadius * BoardLayout.CELL_SIZE;
+            for (int i = 0; i < views.Count; i++)
+            {
+                float distance = Vector2.Distance(views[i].Position, world);
+                if (views[i].IsOnField && distance <= nearestDistance)
+                {
+                    nearest = i;
+                    nearestDistance = distance;
+                }
+            }
+
+            if (nearest < 0 || result == null)
+            {
+                unit = default;
+                return false;
+            }
+
+            UnitFinalState state = result.Units[nearest];
+            unit = new FightUnitInfo(state.Definition, state.StarLevel, views[nearest].BodySprite, views[nearest].TeamColor, state.Team == Team.TeamB);
+            return true;
         }
 
         /// <summary>Removes the fight from the screen: its units, projectiles and feedback.</summary>

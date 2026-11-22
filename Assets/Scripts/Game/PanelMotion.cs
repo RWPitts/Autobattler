@@ -1,0 +1,61 @@
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Autobattler
+{
+    /// <summary>The small motions the prep screen plays on one UI element: pop, squash, pulse and shake. Each puts the element back exactly as it was when it ends.</summary>
+    public static class PanelMotion
+    {
+        /// <summary>Grows from nothing to <paramref name="overshoot"/> times its size and settles on full size. It stays invisible until <paramref name="delaySeconds"/> have passed.</summary>
+        public static void Pop(VisualElement element, float seconds, float overshoot, float delaySeconds = 0f)
+        {
+            element.style.scale = new Scale(Vector3.zero);
+            PanelTween.Run(
+                element,
+                seconds,
+                progress => element.style.scale = new Scale(Vector3.one * Easing.Pop(progress, overshoot)),
+                () => element.style.scale = StyleKeyword.Null,
+                delaySeconds);
+        }
+
+        /// <summary>Squashes wider and shorter by <paramref name="amount"/> (0.2 is 20 percent) pressed down on its bottom edge, and springs back.</summary>
+        public static void Squash(VisualElement element, float seconds, float amount)
+        {
+            element.style.transformOrigin = new TransformOrigin(Length.Percent(50f), Length.Percent(100f));
+            PanelTween.Run(
+                element,
+                seconds,
+                progress =>
+                {
+                    float arc = Mathf.Sin(progress * Mathf.PI) * amount;
+                    element.style.scale = new Scale(new Vector3(1f + arc, 1f - arc, 1f));
+                },
+                () =>
+                {
+                    element.style.scale = StyleKeyword.Null;
+                    element.style.transformOrigin = StyleKeyword.Null;
+                });
+        }
+
+        /// <summary>Swells to <paramref name="scale"/> times its size and back.</summary>
+        public static void Pulse(VisualElement element, float seconds, float scale)
+        {
+            PanelTween.Run(
+                element,
+                seconds,
+                progress => element.style.scale = new Scale(Vector3.one * Mathf.Lerp(1f, scale, Mathf.Sin(progress * Mathf.PI))),
+                () => element.style.scale = StyleKeyword.Null);
+        }
+
+        /// <summary>Wobbles sideways by up to <paramref name="pixels"/>, dying away: "no".</summary>
+        public static void Shake(VisualElement element, float seconds, float pixels)
+        {
+            const float WOBBLES = 3f;
+            PanelTween.Run(
+                element,
+                seconds,
+                progress => element.style.translate = new Translate(Mathf.Sin(progress * WOBBLES * 2f * Mathf.PI) * pixels * (1f - progress), 0f),
+                () => element.style.translate = StyleKeyword.Null);
+        }
+    }
+}

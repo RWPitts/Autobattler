@@ -30,6 +30,21 @@ namespace Autobattler.Run
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
         public event Action OnChanged;
 
+        /// <summary>
+        /// Raised after <see cref="OnChanged"/> when a bought unit took a bench slot. Not raised when the buy merged at
+        /// once (the unit never reached a slot): <see cref="OnMerged"/> reports that.
+        /// </summary>
+        public event Action<Slot> OnUnitBought;
+
+        /// <summary>Raised after <see cref="OnChanged"/> once for every merge, lowest star level first, so a screen can show what happened.</summary>
+        public event Action<MergeInfo> OnMerged;
+
+        /// <summary>Raised after <see cref="OnChanged"/> with the new level whenever the party level goes up.</summary>
+        public event Action<int> OnLeveledUp;
+
+        /// <summary>Raised after <see cref="OnChanged"/> when the shop shows new cards: a reroll, or the free refresh after a fight (not while frozen).</summary>
+        public event Action OnShopRefreshed;
+
         /// <summary>Goes up by one on every successful action, so a screen can redraw when it differs from what it drew.</summary>
         public int Version { get; private set; }
 
@@ -68,8 +83,18 @@ namespace Autobattler.Run
 
             Gold -= card.Price;
             shop.TakeCard(cardIndex);
-            roster.Add(new OwnedUnit(card, 1, card.Price, nextAcquiredOrder++));
+            AddOutcome outcome = roster.Add(new OwnedUnit(card, 1, card.Price, nextAcquiredOrder++));
             NotifyChanged();
+            if (outcome.Landed.HasValue)
+            {
+                OnUnitBought?.Invoke(outcome.Landed.Value);
+            }
+
+            foreach (MergeInfo merge in outcome.Merges)
+            {
+                OnMerged?.Invoke(merge);
+            }
+
             return PrepResult.Ok;
         }
 
@@ -106,6 +131,12 @@ namespace Autobattler.Run
             return result;
         }
 
+        /// <summary>Whether <see cref="MoveUnit"/> would work, and the reason when it would not (Ok, or what the refusal would be). Changes nothing.</summary>
+        public PrepResult CheckMove(Slot from, Slot to)
+        {
+            return roster.CheckMove(from, to, party.BoardSize);
+        }
+
         /// <summary>Pays for 3 new cards; it clears the freeze.</summary>
         public PrepResult Reroll()
         {
@@ -117,6 +148,7 @@ namespace Autobattler.Run
             Gold -= RunRules.REROLL_COST;
             shop.Reroll(party.Level);
             NotifyChanged();
+            OnShopRefreshed?.Invoke();
             return PrepResult.Ok;
         }
 
@@ -141,8 +173,10 @@ namespace Autobattler.Run
             }
 
             Gold -= RunRules.XP_PURCHASE_COST;
+            int levelBefore = party.Level;
             party.AddXp(RunRules.XP_PURCHASE_AMOUNT);
             NotifyChanged();
+            RaiseIfLeveledUp(levelBefore);
             return PrepResult.Ok;
         }
 
@@ -152,9 +186,16 @@ namespace Autobattler.Run
         /// </summary>
         public void CompleteFight()
         {
+            int levelBefore = party.Level;
+            bool wasFrozen = shop.IsFrozen;
             party.AddXp(RunRules.FIGHT_XP);
             shop.Refresh(party.Level);
             NotifyChanged();
+            RaiseIfLeveledUp(levelBefore);
+            if (!wasFrozen)
+            {
+                OnShopRefreshed?.Invoke();
+            }
         }
 
         public void AddGold(int amount)
@@ -179,6 +220,14 @@ namespace Autobattler.Run
         {
             Version++;
             OnChanged?.Invoke();
+        }
+
+        private void RaiseIfLeveledUp(int levelBefore)
+        {
+            if (party.Level > levelBefore)
+            {
+                OnLeveledUp?.Invoke(party.Level);
+            }
         }
     }
 }

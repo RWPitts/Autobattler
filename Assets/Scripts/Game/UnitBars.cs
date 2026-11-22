@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -85,6 +86,35 @@ namespace Autobattler
             if (hasMana)
             {
                 SetFill(manaFill, manaBack.transform.localPosition.y, manaBarHeight, state.ManaFraction());
+            }
+        }
+
+        /// <summary>Pops the shown star pips in one after another: each grows from nothing past its size and settles, the first at once. Runs on real time.</summary>
+        public void PopStars(float staggerSeconds, float seconds, float overshoot)
+        {
+            StartCoroutine(PopStarsRoutine(staggerSeconds, seconds, overshoot));
+        }
+
+        private IEnumerator PopStarsRoutine(float staggerSeconds, float seconds, float overshoot)
+        {
+            float start = Time.unscaledTime;
+            float last = 0f;
+            while (last < 1f)
+            {
+                last = 1f;
+                for (int i = 0; i < starPips.Length; i++)
+                {
+                    if (!starPips[i].gameObject.activeSelf)
+                    {
+                        continue;
+                    }
+
+                    float progress = Mathf.Clamp01((Time.unscaledTime - start - i * staggerSeconds) / Mathf.Max(seconds, 0.0001f));
+                    starPips[i].transform.localScale = new Vector3(pipSize, pipSize, 1f) * Easing.Pop(progress, overshoot);
+                    last = Mathf.Min(last, progress);
+                }
+
+                yield return null;
             }
         }
 

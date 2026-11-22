@@ -76,3 +76,16 @@ inspector.refund,Sells for {0}g
 inspector.sell,Sell
 damage.physical,physical
 damage.magic,magic
+ability.summary.none,No ability
+ability.summary.format,At {0} mana: {1}
+ability.summary.then,"{0}, then {1}"
+ability.effect.damage,{0} {1} damage
+ability.effect.damage_area,{0} {1} damage to an area around the target
+ability.effect.heal,heal the most-hurt ally for {0}
+ability.effect.leap,leap to the enemy backline
+ability.effect.stun,stun for {0:0.#} s
+ability.effect.root,root for {0:0.#} s
+inspector.enemy,Enemy unit
+inspector.shop_card,In the shop for {0}g
+prep.level_up,Level up!
+inspector.yours,Your unit

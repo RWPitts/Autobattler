@@ -130,6 +130,10 @@ namespace Autobattler
 
         public Vector3 Position => transform.position;
         public Color TeamColor => teamColor;
+        public Sprite BodySprite => body.sprite;
+
+        /// <summary>Whether the unit is still standing on the board: not dying and not gone.</summary>
+        public bool IsOnField => gameObject.activeInHierarchy && !isDying;
 
         /// <summary>The time the unit lands from a leap; hits it deals before then wait for it.</summary>
         public float AirborneUntil { get; private set; } = float.NegativeInfinity;
@@ -188,6 +192,12 @@ namespace Autobattler
         {
             state.Apply(battleEvent);
             bars.Refresh(state);
+        }
+
+        /// <summary>The star pips pop in one after another (the prep screen's merge feedback), on real time.</summary>
+        public void PopStars(float staggerSeconds, float seconds, float overshoot)
+        {
+            bars.PopStars(staggerSeconds, seconds, overshoot);
         }
 
         public void NoteIncomingHit(float landTime)

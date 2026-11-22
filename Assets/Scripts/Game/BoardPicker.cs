@@ -22,14 +22,39 @@ namespace Autobattler
         /// <summary>Finds the cell of the player's half (rows 0 to 2) under a panel point.</summary>
         public bool TryGetOwnCell(Vector2 panelPoint, out Cell cell)
         {
+            return TryGetCell(panelPoint, out cell) && cell.Row < SimulationRules.ROWS_PER_TEAM;
+        }
+
+        /// <summary>Finds the cell of the enemy's half (rows 3 to 5) under a panel point.</summary>
+        public bool TryGetEnemyCell(Vector2 panelPoint, out Cell cell)
+        {
+            return TryGetCell(panelPoint, out cell) && cell.Row >= SimulationRules.ROWS_PER_TEAM;
+        }
+
+        /// <summary>Finds the board cell (either half) under a panel point.</summary>
+        public bool TryGetCell(Vector2 panelPoint, out Cell cell)
+        {
+            Vector2 fraction = PanelToCellSpace(panelPoint);
+            int column = Mathf.RoundToInt(fraction.x);
+            int row = Mathf.RoundToInt(fraction.y);
+            cell = new Cell(column, row);
+            return column >= 0 && column < SimulationRules.COLUMNS && row >= 0 && row < SimulationRules.ROWS;
+        }
+
+        /// <summary>The world position under a panel point, for finding a unit that is standing (or moving) there.</summary>
+        public Vector3 PanelToWorld(Vector2 panelPoint)
+        {
+            Vector2 fraction = PanelToCellSpace(panelPoint);
+            return BoardLayout.CellToWorld(new Cell(0, 0)) + new Vector3(fraction.x, fraction.y, 0f) * BoardLayout.CELL_SIZE;
+        }
+
+        /// <summary>A panel point in the board's own units: (0, 0) is the middle of cell (0, 0) and every cell is 1 apart.</summary>
+        private Vector2 PanelToCellSpace(Vector2 panelPoint)
+        {
             Vector2 origin = PanelPositionOf(new Cell(0, 0));
             Vector2 columnStep = PanelPositionOf(new Cell(1, 0)) - origin;
             Vector2 rowStep = PanelPositionOf(new Cell(0, 1)) - origin;
-
-            int column = Mathf.RoundToInt((panelPoint.x - origin.x) / columnStep.x);
-            int row = Mathf.RoundToInt((panelPoint.y - origin.y) / rowStep.y);
-            cell = new Cell(column, row);
-            return column >= 0 && column < SimulationRules.COLUMNS && row >= 0 && row < SimulationRules.ROWS_PER_TEAM;
+            return new Vector2((panelPoint.x - origin.x) / columnStep.x, (panelPoint.y - origin.y) / rowStep.y);
         }
 
         /// <summary>The rectangle a cell covers on the panel.</summary>

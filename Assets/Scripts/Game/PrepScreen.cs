@@ -6,12 +6,13 @@ namespace Autobattler
 {
     /// <summary>
     /// The prep half of the battle screen (Prep.uxml): shows it during prep and hides it for the fight, and wires its
-    /// parts together: the top bar, the shop, the bench, the inspector, the drag controls and the toast. It redraws
-    /// them all whenever the prep state, the phase or the selection changes.
+    /// parts together: the top bar, the shop, the bench, the inspector, the drag controls, the toast and the feedback
+    /// (juice). It redraws them all whenever the prep state, the phase or the selection changes.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class PrepScreen : MonoBehaviour
     {
+        [Header("Scene references")]
         [SerializeField, Tooltip("The practice loop whose prep state and phase the screen shows.")]
         private PracticeLoop loop;
 
@@ -21,10 +22,24 @@ namespace Autobattler
         [SerializeField, Tooltip("The camera that draws the board, used to find the board's cells on screen.")]
         private Camera worldCamera;
 
+        [SerializeField, Tooltip("Plays the fights, so a click on a unit of the fight can be shown in the inspector.")]
+        private BattlePlayback playback;
+
+        [SerializeField, Tooltip("Plays the sounds of the prep feedback.")]
+        private SoundPlayer sounds;
+
+        [SerializeField, Tooltip("Shakes the camera on the biggest moments of the prep feedback.")]
+        private ScreenShake shake;
+
+        [Header("Tuning")]
         [SerializeField, Min(0.1f), Tooltip("Real seconds a message about a refused action stays on screen.")]
         private float toastSeconds = 1.6f;
 
+        [SerializeField, Tooltip("The lengths, strengths and colours of every prep effect, grouped by action.")]
+        private PrepFeedbackSettings feedbackSettings = new PrepFeedbackSettings();
+
         private VisualElement root;
+        private VisualElement fightCatcher;
         private VisualElement selectionMarker;
         private Label hintLabel;
         private BoardPicker board;
@@ -32,12 +47,16 @@ namespace Autobattler
         private TopBarView topBar;
         private ShopView shop;
         private BenchView bench;
-        private UnitInspector inspector;
+        private InspectionController inspection;
         private UnitDragger dragger;
+        private ClickInspector clickInspector;
+        private PrepFeedback feedback;
 
         private void Start()
         {
-            root = GetComponent<UIDocument>().rootVisualElement.Q("prep-root");
+            VisualElement documentRoot = GetComponent<UIDocument>().rootVisualElement;
+            root = documentRoot.Q("prep-root");
+            fightCatcher = documentRoot.Q("fight-catcher");
             selectionMarker = root.Q("board-selection");
             hintLabel = root.Q<Label>("hint-label");
             root.Q<Label>("enemy-label").text = GameText.Get("board.enemy");
@@ -47,11 +66,17 @@ namespace Autobattler
             var commands = new PrepCommands(loop.State, toast);
             selection = new UnitSelection();
             board = new BoardPicker(root, worldCamera);
-            topBar = new TopBarView(root, loop);
-            shop = new ShopView(root, loop, commands);
-            bench = new BenchView(root, loop, selection);
-            inspector = new UnitInspector(root, loop, selection, commands);
-            dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView);
+            topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp);
+            shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
+            bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
+            inspection = new InspectionController(loop, selection, new UnitInspector(documentRoot, selection, commands), shop);
+            dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, feedbackSettings.Placement);
+            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection);
+
+            var effects = new PanelEffects(root.Q("effects-layer"));
+            var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
+            feedback = new PrepFeedback(loop, root, effects, topBar, shop, bench, slotViews, sounds, shake, feedbackSettings);
+            commands.AttachFeedback(feedback);
 
             loop.State.OnChanged += HandleStateChanged;
             loop.OnPhaseChanged += HandlePhaseChanged;
@@ -70,6 +95,7 @@ namespace Autobattler
             if (loop.State != null)
             {
                 loop.State.OnChanged -= HandleStateChanged;
+                feedback?.Dispose();
             }
         }
 
@@ -88,9 +114,12 @@ namespace Autobattler
         {
             bool isPrep = loop.Phase == PracticePhase.Prep;
             root.style.display = isPrep ? DisplayStyle.Flex : DisplayStyle.None;
+            fightCatcher.style.display = isPrep ? DisplayStyle.None : DisplayStyle.Flex;
+            inspection.Reset();
             if (isPrep)
             {
                 Refresh();
+                feedback.PrepShown();
             }
         }
 
@@ -99,7 +128,7 @@ namespace Autobattler
             topBar.Refresh();
             shop.Refresh();
             bench.Refresh();
-            inspector.Refresh();
+            inspection.Refresh();
             RefreshSelectionMarker();
             RefreshHint();
         }

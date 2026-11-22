@@ -23,6 +23,7 @@ namespace Autobattler
         private readonly BenchView bench;
         private readonly ShopView shop;
         private readonly PrepBoardView boardView;
+        private readonly PlacementSettings settings;
         private readonly VisualElement ghost;
         private readonly VisualElement ghostIcon;
         private readonly VisualElement cursor;
@@ -33,8 +34,9 @@ namespace Autobattler
         private Slot source;
         private Vector2 pressPosition;
 
-        public UnitDragger(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView)
+        public UnitDragger(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, PlacementSettings settings)
         {
+            this.settings = settings;
             this.root = root;
             this.loop = loop;
             this.selection = selection;
@@ -166,10 +168,17 @@ namespace Autobattler
 
             shop.ShowSellPreview(false);
             Slot? target = TryGetSlotAt(point, out Slot slot) ? slot : (Slot?)null;
-            bench.ShowDropTarget(target);
-            if (target.HasValue && !target.Value.IsBench)
+            bool isLandingBack = target.HasValue && target.Value.Equals(source);
+            bool isAllowed = target.HasValue && (isLandingBack || loop.State.CheckMove(source, target.Value) == PrepResult.Ok);
+            bench.ShowDropTarget(isLandingBack ? null : target, isAllowed);
+
+            if (target.HasValue && !target.Value.IsBench && !isLandingBack)
             {
-                PlaceCursor(target.Value.Cell);
+                PlaceCursor(target.Value.Cell, isAllowed);
+            }
+            else if (!target.HasValue && board.TryGetEnemyCell(point, out Cell enemyCell))
+            {
+                PlaceCursor(enemyCell, false);
             }
             else
             {
@@ -224,8 +233,10 @@ namespace Autobattler
             return false;
         }
 
-        private void PlaceCursor(Cell cell)
+        private void PlaceCursor(Cell cell, bool isAllowed)
         {
+            cursor.style.borderTopColor = cursor.style.borderBottomColor = cursor.style.borderLeftColor = cursor.style.borderRightColor = settings.HighlightColor(isAllowed);
+            cursor.style.backgroundColor = settings.HighlightFill(isAllowed);
             Rect rect = board.PanelRectOf(cell);
             cursor.style.left = rect.x;
             cursor.style.top = rect.y;

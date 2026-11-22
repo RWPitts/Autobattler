@@ -64,8 +64,9 @@ namespace Autobattler.Run
         }
 
         /// <summary>Takes in a newly bought unit: it merges at once if it is the third copy, else takes the first free bench slot.</summary>
-        internal void Add(OwnedUnit unit)
+        internal AddOutcome Add(OwnedUnit unit)
         {
+            var merges = new List<MergeInfo>();
             List<OwnedUnit> copies = OwnedCopies(unit.Entry, unit.StarLevel);
             copies.Add(unit);
             if (copies.Count < RunRules.MERGE_COPIES)
@@ -77,10 +78,10 @@ namespace Autobattler.Run
                 }
 
                 bench[free] = unit;
-                return;
+                return new AddOutcome(Slot.Bench(free), merges);
             }
 
-            OwnedUnit merged = Merge(copies);
+            OwnedUnit merged = Merge(copies, merges);
             while (merged.StarLevel < SimulationRules.MAX_STAR_LEVEL)
             {
                 copies = OwnedCopies(merged.Entry, merged.StarLevel);
@@ -89,8 +90,10 @@ namespace Autobattler.Run
                     break;
                 }
 
-                merged = Merge(copies);
+                merged = Merge(copies, merges);
             }
+
+            return new AddOutcome(null, merges);
         }
 
         internal void Remove(Slot slot)
@@ -104,6 +107,22 @@ namespace Autobattler.Run
         /// </summary>
         internal PrepResult Move(Slot from, Slot to, int boardSize)
         {
+            PrepResult check = CheckMove(from, to, boardSize);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            OwnedUnit moving = Get(from);
+            OwnedUnit displaced = Get(to);
+            Write(to, moving);
+            Write(from, displaced);
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="Move"/> would work, and the reason when it would not. Changes nothing.</summary>
+        internal PrepResult CheckMove(Slot from, Slot to, int boardSize)
+        {
             PrepResult check = Validate(from);
             if (check != PrepResult.Ok)
             {
@@ -116,21 +135,13 @@ namespace Autobattler.Run
                 return check;
             }
 
-            OwnedUnit moving = Get(from);
-            if (moving == null)
+            if (Get(from) == null)
             {
                 return PrepResult.EmptySlot;
             }
 
-            OwnedUnit displaced = Get(to);
-            if (displaced == null && from.IsBench && !to.IsBench && BoardCount >= boardSize)
-            {
-                return PrepResult.BoardFull;
-            }
-
-            Write(to, moving);
-            Write(from, displaced);
-            return PrepResult.Ok;
+            bool takesEmptyBoardCell = Get(to) == null && from.IsBench && !to.IsBench;
+            return takesEmptyBoardCell && BoardCount >= boardSize ? PrepResult.BoardFull : PrepResult.Ok;
         }
 
         private void Write(Slot slot, OwnedUnit unit)
@@ -189,22 +200,30 @@ namespace Autobattler.Run
         /// one unit a star higher. It takes the board spot of the earliest copy on the board, or else the bench slot of
         /// the earliest copy, and keeps all the gold spent.
         /// </summary>
-        private OwnedUnit Merge(List<OwnedUnit> copies)
+        private OwnedUnit Merge(List<OwnedUnit> copies, List<MergeInfo> merges)
         {
             Slot target = MergeTarget(copies);
             int goldSpent = 0;
+            var sources = new List<Slot>();
+            bool includesBoughtCard = false;
             foreach (OwnedUnit copy in copies)
             {
                 goldSpent += copy.GoldSpent;
                 if (TryFindSlot(copy, out Slot slot))
                 {
+                    sources.Add(slot);
                     Write(slot, null);
+                }
+                else
+                {
+                    includesBoughtCard = true;
                 }
             }
 
             OwnedUnit earliest = copies[0];
             var merged = new OwnedUnit(earliest.Entry, earliest.StarLevel + 1, goldSpent, earliest.AcquiredOrder);
             Write(target, merged);
+            merges.Add(new MergeInfo(merged.Entry, merged.StarLevel, target, sources, includesBoughtCard));
             return merged;
         }
 

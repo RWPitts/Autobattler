@@ -5,11 +5,15 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The small panel on the right that describes the selected unit at its star level and sells it on request.</summary>
+    /// <summary>
+    /// The small panel on the right that describes a unit at its star level: stats, its ability in one line and a note.
+    /// It shows whatever <see cref="InspectionController"/> hands it, and offers a Sell button only for the player's own
+    /// selected unit.
+    /// </summary>
     public sealed class UnitInspector
     {
-        private readonly PracticeLoop loop;
-        private readonly UnitSelection selection;
+        private const string ENEMY_NOTE_CLASS = "inspector-note--enemy";
+
         private readonly VisualElement panel;
         private readonly VisualElement icon;
         private readonly Label nameLabel;
@@ -21,13 +25,15 @@ namespace Autobattler
         private readonly Label rangeValue;
         private readonly Label armorValue;
         private readonly Label magicResistValue;
-        private readonly Label refundLabel;
+        private readonly Label abilityNameLabel;
+        private readonly Label abilityLabel;
+        private readonly Label noteLabel;
+        private readonly Button sellButton;
 
-        public UnitInspector(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands)
+        /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
+        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands)
         {
-            this.loop = loop;
-            this.selection = selection;
-            panel = root.Q("inspector");
+            panel = documentRoot.Q("inspector");
             icon = panel.Q("inspector-icon");
             nameLabel = panel.Q<Label>("inspector-name");
             classLabel = panel.Q<Label>("inspector-class");
@@ -38,7 +44,9 @@ namespace Autobattler
             rangeValue = panel.Q<Label>("inspector-range");
             armorValue = panel.Q<Label>("inspector-armor");
             magicResistValue = panel.Q<Label>("inspector-magic-resist");
-            refundLabel = panel.Q<Label>("inspector-refund");
+            abilityNameLabel = panel.Q<Label>("inspector-ability-name");
+            abilityLabel = panel.Q<Label>("inspector-ability");
+            noteLabel = panel.Q<Label>("inspector-note");
 
             panel.Q<Label>("inspector-hp-name").text = GameText.Get("inspector.stat.hp");
             panel.Q<Label>("inspector-attack-name").text = GameText.Get("inspector.stat.attack");
@@ -46,7 +54,7 @@ namespace Autobattler
             panel.Q<Label>("inspector-armor-name").text = GameText.Get("inspector.stat.armor");
             panel.Q<Label>("inspector-magic-resist-name").text = GameText.Get("inspector.stat.magic_resist");
 
-            Button sellButton = panel.Q<Button>("inspector-sell");
+            sellButton = panel.Q<Button>("inspector-sell");
             sellButton.text = GameText.Get("inspector.sell");
             sellButton.clicked += () =>
             {
@@ -57,23 +65,23 @@ namespace Autobattler
             };
         }
 
-        public void Refresh()
+        /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>
+        public void Show(InspectorSubject? subject)
         {
-            OwnedUnit unit = selection.HasSelection ? loop.State.Roster.Get(selection.Slot) : null;
-            panel.style.display = unit == null ? DisplayStyle.None : DisplayStyle.Flex;
-            if (unit == null)
+            panel.style.display = subject.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!subject.HasValue)
             {
                 return;
             }
 
-            UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
-            UnitDefinition definition = asset.ToDefinition();
+            InspectorSubject unit = subject.Value;
+            UnitDefinition definition = unit.Definition;
             int stars = unit.StarLevel;
 
-            UnitIcons.ShowShape(icon, asset.BodySprite, loop.PlayerColor);
+            UnitIcons.ShowShape(icon, unit.Sprite, unit.Tint);
             UnitIcons.ShowStars(pips, stars);
-            nameLabel.text = GameText.Get(unit.Entry.Id);
-            classLabel.text = ClassText.NameOf(unit.Entry.Class);
+            nameLabel.text = GameText.Get(definition.Name);
+            classLabel.text = ClassText.NameOf((UnitClass)definition.ClassId);
             starLabel.text = GameText.Format("inspector.star_level", stars);
             hpValue.text = SimulationRules.ScaleByStars(definition.MaxHp, stars).ToString();
             string damageType = GameText.Get(definition.AttackDamageType == DamageType.Magic ? "damage.magic" : "damage.physical");
@@ -81,7 +89,15 @@ namespace Autobattler
             rangeValue.text = definition.AttackRange.ToString();
             armorValue.text = definition.Armor.ToString();
             magicResistValue.text = definition.MagicResist.ToString();
-            refundLabel.text = GameText.Format("inspector.refund", unit.GoldSpent);
+
+            bool hasAbility = definition.Ability != null;
+            abilityNameLabel.text = hasAbility ? GameText.Get(definition.Ability.Name) : string.Empty;
+            abilityNameLabel.style.display = hasAbility ? DisplayStyle.Flex : DisplayStyle.None;
+            abilityLabel.text = AbilitySummary.Build(definition, stars, GameText.Get);
+
+            noteLabel.text = unit.Note;
+            noteLabel.EnableInClassList(ENEMY_NOTE_CLASS, unit.IsEnemy);
+            sellButton.style.display = unit.CanSell ? DisplayStyle.Flex : DisplayStyle.None;
         }
     }
 }

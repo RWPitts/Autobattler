@@ -5,7 +5,7 @@ using Random = UnityEngine.Random;
 
 namespace Autobattler
 {
-    /// <summary>The kinds of sound the battle screen plays.</summary>
+    /// <summary>The kinds of sound the battle and prep screens play.</summary>
     public enum SoundCue
     {
         Swing,
@@ -14,7 +14,19 @@ namespace Autobattler
         Cast,
         Heal,
         StatusApplied,
-        Death
+        Death,
+
+        // The prep screen's sounds. New cues go at the end: the numbers are saved in the scene.
+        Coin,
+        CoinSell,
+        MergeChime,
+        MergeFanfare,
+        LevelUp,
+        Shuffle,
+        Thud,
+        Ice,
+        XpGain,
+        Error
     }
 
     /// <summary>

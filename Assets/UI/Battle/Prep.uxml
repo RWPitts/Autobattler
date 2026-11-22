@@ -21,41 +21,6 @@
             <ui:Label name="units-label" class="chip chip--units" />
             <ui:Button name="fight-button" class="fight-button" />
         </ui:VisualElement>
-        <ui:VisualElement name="inspector" class="inspector">
-            <ui:VisualElement class="inspector-header" picking-mode="Ignore">
-                <ui:VisualElement name="inspector-icon" class="inspector-icon" picking-mode="Ignore" />
-                <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
-                    <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
-                    <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
-                    <ui:VisualElement class="inspector-star-row" picking-mode="Ignore">
-                        <ui:VisualElement name="inspector-pips" class="star-pips star-pips--inline" picking-mode="Ignore" />
-                        <ui:Label name="inspector-stars" class="inspector-class" picking-mode="Ignore" />
-                    </ui:VisualElement>
-                </ui:VisualElement>
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row" picking-mode="Ignore">
-                <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
-                <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row" picking-mode="Ignore">
-                <ui:Label name="inspector-attack-name" class="stat-name" picking-mode="Ignore" />
-                <ui:Label name="inspector-attack" class="stat-value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row" picking-mode="Ignore">
-                <ui:Label name="inspector-range-name" class="stat-name" picking-mode="Ignore" />
-                <ui:Label name="inspector-range" class="stat-value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row" picking-mode="Ignore">
-                <ui:Label name="inspector-armor-name" class="stat-name" picking-mode="Ignore" />
-                <ui:Label name="inspector-armor" class="stat-value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement class="stat-row" picking-mode="Ignore">
-                <ui:Label name="inspector-magic-resist-name" class="stat-name" picking-mode="Ignore" />
-                <ui:Label name="inspector-magic-resist" class="stat-value" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:Label name="inspector-refund" class="inspector-refund" picking-mode="Ignore" />
-            <ui:Button name="inspector-sell" class="sell-button" />
-        </ui:VisualElement>
         <ui:VisualElement name="bench" class="bench">
             <ui:VisualElement name="bench-slot-0" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
@@ -129,9 +94,49 @@
             </ui:Button>
             <ui:Label name="sell-label" class="sell-label" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:VisualElement name="effects-layer" class="effects-layer" picking-mode="Ignore" />
+        <ui:Label name="levelup-label" class="levelup-label" picking-mode="Ignore" />
         <ui:Label name="toast" class="toast" picking-mode="Ignore" />
         <ui:VisualElement name="drag-ghost" class="drag-ghost" picking-mode="Ignore">
             <ui:VisualElement name="drag-ghost-icon" class="drag-ghost-icon" picking-mode="Ignore" />
         </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="fight-catcher" class="fight-catcher" />
+    <ui:VisualElement name="inspector" class="inspector">
+        <ui:VisualElement class="inspector-header" picking-mode="Ignore">
+            <ui:VisualElement name="inspector-icon" class="inspector-icon" picking-mode="Ignore" />
+            <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
+                <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
+                <ui:VisualElement class="inspector-star-row" picking-mode="Ignore">
+                    <ui:VisualElement name="inspector-pips" class="star-pips star-pips--inline" picking-mode="Ignore" />
+                    <ui:Label name="inspector-stars" class="inspector-class" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement class="stat-row" picking-mode="Ignore">
+            <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
+            <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="stat-row" picking-mode="Ignore">
+            <ui:Label name="inspector-attack-name" class="stat-name" picking-mode="Ignore" />
+            <ui:Label name="inspector-attack" class="stat-value" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="stat-row" picking-mode="Ignore">
+            <ui:Label name="inspector-range-name" class="stat-name" picking-mode="Ignore" />
+            <ui:Label name="inspector-range" class="stat-value" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="stat-row" picking-mode="Ignore">
+            <ui:Label name="inspector-armor-name" class="stat-name" picking-mode="Ignore" />
+            <ui:Label name="inspector-armor" class="stat-value" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="stat-row" picking-mode="Ignore">
+            <ui:Label name="inspector-magic-resist-name" class="stat-name" picking-mode="Ignore" />
+            <ui:Label name="inspector-magic-resist" class="stat-value" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
+        <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
+        <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
+        <ui:Button name="inspector-sell" class="sell-button" />
     </ui:VisualElement>
 </ui:UXML>

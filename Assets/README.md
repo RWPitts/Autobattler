@@ -9,16 +9,16 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | `Scripts/Game/` | Game code (Phases 2 and 3b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, and the practice loop with its prep screen. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
 | `Scripts/Run/` | The prep rules (Phase 3a): shop, bench, board, merging, party level. Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
-| `Tests/EditMode/Run/` | EditMode tests for the prep rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster and party level directly). |
-| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts), assembly `Autobattler.Game.Tests`. |
+| `Tests/EditMode/Run/` | EditMode tests for the prep rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster and party level directly, and the prep events). |
+| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary), assembly `Autobattler.Game.Tests`. |
 | `Data/Units/` | `UnitAsset` ScriptableObjects, one `Temp_` unit per class: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian. Each carries its class, shop price, stats and an ability (the Paladin's Bash stuns, the Ranger's Pinning Shot hits and roots, the Druid's Entangle hits and roots, the Barbarian's Cleave hits a radius of 1). The first five are the simulation tests' tank, diver, archer, mage and healer, renamed. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 8 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is a 5v5 that the tests simulate; the scene no longer plays it. |
 | `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow and a 1x1 pixel, plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
-| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death. |
+| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, merge chime, merge fanfare, level up, shuffle, thud, ice, XP gain and error (the prep screen). |
 | `Shaders/` | `SpriteFlash`: an unlit 2D sprite shader (and its material) with a Flash Amount property that tints a sprite toward white; the unit bodies use it. |
 | `Prefabs/Battle/` | `UnitView`: the unit prefab the battle scene spawns (body, cast glow, root ring, and the bars and stars along the top of the unit's cell). |
-| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, inspector, toast, drag ghost) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. |
+| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. |
 | `StreamingAssets/Localization/` | `Text.csv`: every player-facing string, read through `GameText.Get(key)`. |
 | `Scenes/` | `Battle`, the game's one screen (first in Build Settings): prep and fights share it; `SampleScene`, the template's starting scene. |
 | `Settings/` | URP 2D renderer and pipeline settings, input actions, scene templates (from the Unity template). |
@@ -89,6 +89,10 @@ every action returns a `PrepResult` (`Ok`, or the reason it was refused, with no
 from one `SeededRandom` made from the run's seed, so the same seed and the same actions always give the same class
 rotation and shops. State can only change through `PrepState`: the mutators on the shop, roster and party level are
 internal. `Version` goes up (and `OnChanged` fires) on every successful action, so the screen knows when to redraw.
+Right after `OnChanged`, four more events say what the rules decided, so a screen can show it: `OnUnitBought` (the bench
+slot a bought unit took), `OnMerged` (one `MergeInfo` per merge, lowest star first), `OnLeveledUp` (the new level) and
+`OnShopRefreshed` (a reroll, or the free refresh after a fight unless frozen). `CheckMove` asks whether a move would work,
+without doing it.
 
 | File (`Scripts/Run/`) | Job |
 | --- | --- |
@@ -101,6 +105,7 @@ internal. `Version` goes up (and `OnChanged` fires) on every successful action, 
 | `TeamBuilder.cs` | The board as a `TeamSetup` for team A. |
 | `UnitCatalog.cs`, `CatalogEntry.cs`, `UnitClass.cs` | What the shop can sell (id, price 1-3 gold, class) and the 8 classes. |
 | `OwnedUnit.cs`, `Slot.cs`, `PrepResult.cs` | A unit the player owns (catalog entry, stars, gold spent), a bench slot or board cell, and the result of an action. |
+| `MergeInfo.cs`, `AddOutcome.cs` | What a merge did (the new star level, the slot it landed in, the slots of the copies, whether one was just bought) and what taking in a bought unit did (where it landed, its merges). |
 
 Merging: the merged unit takes the board spot of the earliest-acquired copy that is on the board, else the bench slot
 of the earliest-acquired copy, and its refund value is all the gold spent on its copies. A merged unit counts as
@@ -127,8 +132,43 @@ the middle.
 | `UnitCatalogAsset.cs` | The shop's units in a fixed order: builds the `UnitCatalog` and looks a unit up by catalog id (its name text key). `DefinitionOf` is what `BuildTeam` takes. |
 | `PracticeEnemies.cs`, `EnemyTeam.cs` | The enemy team of each round (`TeamForRound`; the last team repeats). |
 | `PrepScreen.cs` | Wires the prep UI together, shows it during prep and redraws all of it when the state, the phase or the selection changes. |
-| `TopBarView.cs`, `ShopView.cs`, `BenchView.cs`, `UnitInspector.cs` | The top bar (round, gold, level with its XP bar, units placed, FIGHT), the shop row (cards, Reroll, Freeze, Buy XP, the sell cover), the 8 bench slots, and the selected unit's panel. |
+| `TopBarView.cs`, `ShopView.cs`, `BenchView.cs`, `UnitInspector.cs` | The top bar (round, gold, level with its XP bar, units placed, FIGHT), the shop row (cards you can hover, Reroll, Freeze, Buy XP, the sell cover), the 8 bench slots, and the inspector panel (it shows whatever the inspection controller hands it, with the ability line). |
 | `UnitDragger.cs`, `BoardPicker.cs`, `UnitSelection.cs` | Mouse control: press selects, dragging moves a copy of the unit's shape with the pointer, dropping moves, swaps or (on the shop row) sells; which cell or slot is under a point; the selected slot. |
-| `PrepCommands.cs`, `PrepMessages.cs`, `Toast.cs` | The prep actions the controls call and the short message shown for a refused one (text keys `prep.error.*`). |
-| `PrepBoardView.cs` | Draws the player's board units and the enemy preview as `UnitView`s, and redraws when the prep state changes. |
+| `PrepCommands.cs`, `PrepMessages.cs`, `Toast.cs` | The prep actions the controls call (they also tell the feedback what happened) and the short message shown for a refused one (text keys `prep.error.*`). |
+| `PrepBoardView.cs` | Draws the player's board units and the enemy preview as `UnitView`s, and redraws when the prep state changes; it also hides, pops and squashes a board unit for the feedback. |
 | `UnitIcons.cs`, `ClassText.cs` | Draws a unit's shape and star pips on UI elements; the class names (`class.*` keys). |
+
+## Prep feedback and inspecting (the polish pass after Phase 3b)
+
+Every prep action answers with at least three kinds of feedback (motion, sound, a number that ticks, particles), and the
+inspector can show shop cards and enemy units before the player commits. Juice only shows the state: it listens to the
+`PrepState` events and is told about the rest by `PrepCommands`, and it never changes the game. Every length, strength
+and colour is a `[Tooltip]` field in `PrepFeedbackSettings`, which sits on the `PrepScreen` component in the scene. All of
+it runs on real time, in UI Toolkit (the bench, shop and top bar are UI; the effects layer in `Prep.uxml` draws the
+particles, rings, flashes and ghost copies of units over them).
+
+| Action | Feedback |
+| --- | --- |
+| Buy | the unit pops into its bench slot, a coin sound, the gold number counts down and flashes red |
+| Sell | the unit shrinks away, coins fly to the gold counter (which flashes green as they land), a higher coin sound |
+| Merge to 2 stars | the copies pull together into the merged unit's place (0.3 s), a flash, ring and particle burst, a rising chime, the star pips pop in one by one |
+| Merge to 3 stars | the same, bigger, with a fanfare and a small shake of the camera and the UI |
+| Level up | the XP bar fills, flashes and starts again, "Level up!" pops, a chime, the units counter and level chip pulse. If it happens after a fight, it plays when prep appears |
+| Reroll | copies of the old cards slide out to the left while the new ones slide in from the right, staggered, a shuffle sound |
+| Move or place | the cell or slot under the dragged unit is green when the drop is allowed and red when not (also over the enemy half); the landing squashes the unit, a thud |
+| Freeze | the cards get a frosty tint and icy sparkles, an ice sound, the button swells and shows ON |
+| Buy XP | the bar fills and flashes, a sound, the gold counts down |
+| A refused action | an error buzz, a shake of the gold counter, bench, units counter or level chip (by what was refused) and the toast |
+
+| File (`Scripts/Game/`) | Job |
+| --- | --- |
+| `PrepFeedback.cs`, `PrepFeedbackSettings.cs` | Routes each action or event to its effects; the settings group every tuning value by action (each group is a small `[Serializable]` class next to the code that uses it). |
+| `MergeEffect.cs`, `SellEffect.cs`, `LevelUpEffect.cs` | The three bigger effects, each with its settings. |
+| `GoldCounter.cs`, `XpBar.cs` | The gold number (counts and flashes) and the XP bar (fills, flashes, plays a level-up). |
+| `PanelEffects.cs`, `PanelMotion.cs`, `PanelTween.cs`, `Easing.cs` | The toolkit: particles, flying coins, rings, flashes and ghost copies in the effects layer; pop, squash, pulse and shake of one element; a real-time tween; easing curves. |
+| `SlotViews.cs`, `PlacementSettings.cs` | A bench slot and a board cell treated alike (rectangle, hide, pop, squash, star pips), and how arrivals and drop highlights look. |
+| `InspectorSubject.cs`, `InspectionController.cs`, `ClickInspector.cs` | What the inspector shows (an owned unit, a shop card, an enemy unit, a unit of the fight), which one wins (hovered card, then a clicked enemy, then the selection; during a fight only the clicked unit), and the click handling for enemies and fight units. |
+| `AbilitySummary.cs` | The one-line ability text ("At 60 mana: 90 magic damage to an area around the target"), built from the ability's effects with `Text.csv` templates, amounts scaled by the unit's stars. |
+| `FightUnitInfo.cs` | A unit of the fight as the inspector needs it; `BattlePlayback.TryPickUnit` finds one near a world point. |
+
+New sounds are in `SoundCue` (the new cues were appended; the scene's `SoundPlayer` holds their clips).
