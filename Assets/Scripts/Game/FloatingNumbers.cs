@@ -6,8 +6,10 @@ namespace Autobattler
 {
     /// <summary>
     /// Damage and healing numbers that pop up over a unit, rise and fade. They are UI Toolkit labels in the
-    /// battle document's float layer, placed from world positions each frame, and they run in real time. A unit's
-    /// numbers stack: a new one starts one line above the newest one still showing (see <see cref="NumberStack"/>).
+    /// battle document's float layer, placed from world positions each frame, and they run in real time. Quick hits
+    /// on a unit merge into one running number that ticks up (see <see cref="NumberMerger"/>); crits always get their
+    /// own yellow number. A unit's numbers stack: a new one starts one line above the newest one still showing
+    /// (see <see cref="NumberStack"/>).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class FloatingNumbers : MonoBehaviour
@@ -17,7 +19,7 @@ namespace Autobattler
         private const int MAX_ACTIVE = 80;
 
         [Header("Motion")]
-        [SerializeField, Min(0.05f), Tooltip("Real seconds a number takes to rise and fade out.")]
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a number takes to rise and fade out. A number that gets a new hit fades again from that hit.")]
         private float lifetimeSeconds = 0.6f;
 
         [SerializeField, Min(0f), Tooltip("How far a number rises, in world units (a cell is 1).")]
@@ -35,11 +37,21 @@ namespace Autobattler
         [SerializeField, Tooltip("How far above the unit's centre a number starts, in world units. 0 starts it over the body, below the bars along the cell's top edge.")]
         private float startHeight = 0f;
 
-        [SerializeField, Min(1f), Tooltip("A number starts this many times its size and shrinks to normal (1 is no pop).")]
+        [SerializeField, Min(1f), Tooltip("A new number starts this many times its size and shrinks to normal (1 is no pop).")]
         private float popScale = 1.4f;
 
-        [SerializeField, Min(0.01f), Tooltip("Real seconds the pop takes.")]
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a pop takes to shrink back to normal size, for a new number and for a hit that joins a running number.")]
         private float popSeconds = 0.12f;
+
+        [Header("Merging")]
+        [SerializeField, Min(0f), Tooltip("A hit joins its unit's running number when the last hit on that number was less than this many real seconds ago. Otherwise it starts a new number. Crits never join.")]
+        private float mergeWindowSeconds = 0.3f;
+
+        [SerializeField, Min(0.05f), Tooltip("A running number stops taking hits this many real seconds after it first appeared, so a unit under constant fire still gets fresh numbers.")]
+        private float maxRunningSeconds = 1f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger a running number pops each time a hit joins it (1.25 is 25 percent), shrinking back over 'Pop Seconds'.")]
+        private float mergePopScale = 1.25f;
 
         [Header("Look")]
         [SerializeField, Min(1), Tooltip("Font size of a normal damage number and a heal number, in UI pixels on the 1920 x 1080 reference screen.")]
@@ -60,6 +72,7 @@ namespace Autobattler
         private readonly List<ActiveNumber> active = new List<ActiveNumber>();
         private readonly Stack<Label> spare = new Stack<Label>();
         private NumberStack stack;
+        private NumberMerger merger;
         private VisualElement layer;
         private Camera worldCamera;
 
@@ -68,52 +81,70 @@ namespace Autobattler
             layer = GetComponent<UIDocument>().rootVisualElement.Q(LAYER_NAME);
             worldCamera = Camera.main;
             stack = new NumberStack(maxStackedLines, lifetimeSeconds, riseDistance);
+            merger = new NumberMerger(mergeWindowSeconds, maxRunningSeconds);
         }
 
         public void ShowDamage(UnitView unit, int amount, bool isCrit)
         {
-            Show(unit, amount.ToString(), isCrit ? critColor : normalColor, isCrit ? critFontSize : normalFontSize);
+            Show(unit, NumberKind.Damage, amount, isCrit);
         }
 
         public void ShowHeal(UnitView unit, int amount)
         {
-            Show(unit, "+" + amount, healColor, normalFontSize);
+            Show(unit, NumberKind.Heal, amount, false);
         }
 
         public void Clear()
         {
             foreach (ActiveNumber number in active)
             {
-                Retire(number.Label);
+                Retire(number);
             }
 
             active.Clear();
             stack.Clear();
+            merger.Clear();
         }
 
-        private void Show(UnitView unit, string text, Color color, int fontSize)
+        private void Show(UnitView unit, NumberKind kind, int amount, bool isCrit)
         {
             if (layer == null)
             {
                 return;
             }
 
+            float now = Time.unscaledTime;
+            MergeResult merge = merger.Add(unit, kind, amount, isCrit, now);
+            if (!merge.IsNew && merge.Number.Display is ActiveNumber shown && shown.IsShowing)
+            {
+                shown.Label.text = FormatText(kind, merge.Number.Total);
+                shown.FadeStartTime = now;
+                shown.PopStartTime = now;
+                shown.PopScale = mergePopScale;
+                stack.Extend(shown.Slot, now);
+                return;
+            }
+
             if (active.Count >= MAX_ACTIVE)
             {
-                Retire(active[0].Label);
+                Retire(active[0]);
                 active.RemoveAt(0);
             }
 
+            int fontSize = isCrit ? critFontSize : normalFontSize;
             Label label = spare.Count > 0 ? spare.Pop() : CreateLabel();
-            label.text = text;
-            label.style.color = color;
+            label.text = FormatText(kind, merge.Number.Total);
+            label.style.color = ColorFor(kind, isCrit);
             label.style.fontSize = fontSize;
             label.style.display = DisplayStyle.Flex;
-            float stackOffset = stack.Claim(unit, Time.unscaledTime, lineHeight * fontSize / normalFontSize);
+
+            StackSlot slot = stack.Claim(unit, now, lineHeight * fontSize / normalFontSize);
             float sideOffset = Random.Range(-sideSpread, sideSpread);
-            Vector3 origin = unit.Position + new Vector3(sideOffset, startHeight + stackOffset, 0f);
-            active.Add(new ActiveNumber(label, origin, Time.unscaledTime));
-            Place(active[active.Count - 1], Time.unscaledTime);
+            Vector3 origin = unit.Position + new Vector3(sideOffset, startHeight + slot.Offset, 0f);
+            var number = new ActiveNumber(label, origin, slot, now, popScale);
+            merge.Number.Display = number;
+            active.Add(number);
+            Place(number, now);
         }
 
         private void Update()
@@ -121,9 +152,9 @@ namespace Autobattler
             float now = Time.unscaledTime;
             for (int i = active.Count - 1; i >= 0; i--)
             {
-                if (now - active[i].StartTime >= lifetimeSeconds)
+                if (now - active[i].FadeStartTime >= lifetimeSeconds)
                 {
-                    Retire(active[i].Label);
+                    Retire(active[i]);
                     active.RemoveAt(i);
                 }
                 else
@@ -135,17 +166,33 @@ namespace Autobattler
 
         private void Place(ActiveNumber number, float now)
         {
-            float age = now - number.StartTime;
-            float progress = Mathf.Clamp01(age / lifetimeSeconds);
-            Vector3 world = number.Origin + new Vector3(0f, NumberStack.RiseFraction(progress) * riseDistance, 0f);
+            float riseProgress = Mathf.Clamp01((now - number.StartTime) / lifetimeSeconds);
+            Vector3 world = number.Origin + new Vector3(0f, NumberStack.RiseFraction(riseProgress) * riseDistance, 0f);
             Vector2 panelPosition = RuntimePanelUtils.CameraTransformWorldToPanel(layer.panel, world, worldCamera);
             number.Label.style.left = panelPosition.x;
             number.Label.style.top = panelPosition.y;
 
-            float pop = Mathf.Lerp(popScale, 1f, Mathf.Clamp01(age / popSeconds));
+            float pop = Mathf.Lerp(number.PopScale, 1f, Mathf.Clamp01((now - number.PopStartTime) / popSeconds));
             number.Label.style.scale = new Scale(new Vector2(pop, pop));
-            float fadeStart = 0.5f;
-            number.Label.style.opacity = progress < fadeStart ? 1f : 1f - (progress - fadeStart) / (1f - fadeStart);
+
+            float fadeProgress = Mathf.Clamp01((now - number.FadeStartTime) / lifetimeSeconds);
+            const float fadeStart = 0.5f;
+            number.Label.style.opacity = fadeProgress < fadeStart ? 1f : 1f - (fadeProgress - fadeStart) / (1f - fadeStart);
+        }
+
+        private static string FormatText(NumberKind kind, int total)
+        {
+            return kind == NumberKind.Heal ? "+" + total : total.ToString();
+        }
+
+        private Color ColorFor(NumberKind kind, bool isCrit)
+        {
+            if (kind == NumberKind.Heal)
+            {
+                return healColor;
+            }
+
+            return isCrit ? critColor : normalColor;
         }
 
         private Label CreateLabel()
@@ -156,24 +203,40 @@ namespace Autobattler
             return label;
         }
 
-        private void Retire(Label label)
+        private void Retire(ActiveNumber number)
         {
-            label.style.display = DisplayStyle.None;
-            spare.Push(label);
+            number.IsShowing = false;
+            number.Label.style.display = DisplayStyle.None;
+            spare.Push(number.Label);
         }
 
-        private readonly struct ActiveNumber
+        private sealed class ActiveNumber
         {
-            public ActiveNumber(Label label, Vector3 origin, float startTime)
+            public ActiveNumber(Label label, Vector3 origin, StackSlot slot, float startTime, float popScale)
             {
                 Label = label;
                 Origin = origin;
+                Slot = slot;
                 StartTime = startTime;
+                FadeStartTime = startTime;
+                PopStartTime = startTime;
+                PopScale = popScale;
+                IsShowing = true;
             }
 
             public Label Label { get; }
             public Vector3 Origin { get; }
+            public StackSlot Slot { get; }
+
+            /// <summary>When the number appeared: its rise runs from here and stops once it has risen.</summary>
             public float StartTime { get; }
+
+            /// <summary>When the number last got a hit: it fades out a lifetime after this.</summary>
+            public float FadeStartTime { get; set; }
+
+            public float PopStartTime { get; set; }
+            public float PopScale { get; set; }
+            public bool IsShowing { get; set; }
         }
     }
 }
