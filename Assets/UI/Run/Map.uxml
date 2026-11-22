@@ -1,0 +1,120 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Style src="../Battle/Prep.uss" />
+    <ui:Style src="Hearts.uss" />
+    <ui:Style src="Run.uss" />
+    <ui:VisualElement name="run-root" class="run-root">
+        <ui:VisualElement name="start-screen" class="screen start-screen">
+            <ui:Label name="start-title" class="start-title" picking-mode="Ignore" />
+            <ui:Label name="start-subtitle" class="start-subtitle" picking-mode="Ignore" />
+            <ui:Button name="start-new" class="menu-button" />
+            <ui:Button name="start-continue" class="menu-button menu-button--continue" />
+            <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="map-screen" class="screen map-screen">
+            <ui:VisualElement name="map-canvas" class="map-canvas" />
+            <ui:VisualElement name="legend" class="side-card legend" />
+            <ui:Label name="map-hint" class="map-hint" picking-mode="Ignore" />
+            <ui:VisualElement name="boss-card" class="side-card boss-card" />
+            <ui:VisualElement name="preview-card" class="side-card preview-card" />
+        </ui:VisualElement>
+        <ui:VisualElement name="event-panel" class="overlay">
+            <ui:VisualElement class="panel-card event-card">
+                <ui:Label name="event-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="event-text" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="event-choices" class="choice-list" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="camp-panel" class="overlay">
+            <ui:VisualElement class="panel-card camp-card">
+                <ui:Label name="camp-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="camp-text" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement class="camp-options">
+                    <ui:Button name="camp-rest" class="camp-option">
+                        <ui:Label name="camp-rest-title" class="camp-option-title" picking-mode="Ignore" />
+                        <ui:Label name="camp-rest-desc" class="camp-option-desc" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="camp-train" class="camp-option">
+                        <ui:Label name="camp-train-title" class="camp-option-title" picking-mode="Ignore" />
+                        <ui:Label name="camp-train-desc" class="camp-option-desc" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="offer-panel" class="overlay">
+            <ui:VisualElement class="panel-card offer-panel-card">
+                <ui:Label name="offer-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="offer-subtitle" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="offer-cards" class="offer-cards" />
+                <ui:Label name="army-title" class="army-title" picking-mode="Ignore" />
+                <ui:VisualElement name="army-strip" class="army-strip" picking-mode="Ignore" />
+                <ui:Button name="offer-leave" class="panel-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="end-screen" class="overlay overlay--end">
+            <ui:VisualElement class="panel-card end-card">
+                <ui:Label name="end-banner" class="end-banner" picking-mode="Ignore" />
+                <ui:Label name="end-subtitle" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="end-stats" class="end-stats" picking-mode="Ignore" />
+                <ui:Button name="end-back" class="menu-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="run-top-bar" class="top-bar">
+            <ui:Label name="floor-label" class="chip chip--floor" />
+            <ui:VisualElement name="lives-chip" class="chip chip--lives-map lives-row" />
+            <ui:Label name="gold-label" class="chip chip--gold" />
+        </ui:VisualElement>
+        <ui:VisualElement name="inspector" class="inspector">
+            <ui:VisualElement class="inspector-header" picking-mode="Ignore">
+                <ui:VisualElement name="inspector-icon" class="inspector-icon" picking-mode="Ignore" />
+                <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
+                    <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
+                    <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
+                    <ui:VisualElement class="inspector-star-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-pips" class="star-pips star-pips--inline" picking-mode="Ignore" />
+                        <ui:Label name="inspector-stars" class="inspector-class" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="inspector-counters" class="inspector-counters" picking-mode="Ignore">
+                <ui:Label name="inspector-strong" class="inspector-counter" picking-mode="Ignore" />
+                <ui:Label name="inspector-weak" class="inspector-counter" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-attack-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-attack" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-range-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-range" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-armor-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-armor" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="stat-row" picking-mode="Ignore">
+                <ui:Label name="inspector-magic-resist-name" class="stat-name" picking-mode="Ignore" />
+                <ui:Label name="inspector-magic-resist" class="stat-value" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
+            <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
+            <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
+            <ui:Label name="inspector-merge" class="inspector-merge" picking-mode="Ignore" />
+            <ui:Button name="inspector-sell" class="sell-button" />
+        </ui:VisualElement>
+        <ui:VisualElement name="confirm-overlay" class="overlay overlay--confirm">
+            <ui:VisualElement class="panel-card confirm-card">
+                <ui:Label name="confirm-text" class="panel-text panel-text--big" picking-mode="Ignore" />
+                <ui:VisualElement class="confirm-buttons">
+                    <ui:Button name="confirm-yes" class="panel-button" />
+                    <ui:Button name="confirm-no" class="panel-button panel-button--quiet" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="effects-layer" class="effects-layer" picking-mode="Ignore" />
+        <ui:Label name="toast" class="toast" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

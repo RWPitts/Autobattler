@@ -37,6 +37,19 @@ namespace Autobattler
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
         /// <param name="counterColors">The glow colours of the board; the strong and weak class names in the two counter lines use the same ones.</param>
         public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, CounterGlowSettings counterColors)
+            : this(documentRoot, counterColors)
+        {
+            sellButton.clicked += () =>
+            {
+                if (selection.HasSelection && commands.Sell(selection.Slot) == PrepResult.Ok)
+                {
+                    selection.Clear();
+                }
+            };
+        }
+
+        /// <summary>An inspector that only describes units (no Sell button), for the run screens.</summary>
+        public UnitInspector(VisualElement documentRoot, CounterGlowSettings counterColors)
         {
             this.counterColors = counterColors;
             panel = documentRoot.Q("inspector");
@@ -65,13 +78,6 @@ namespace Autobattler
 
             sellButton = panel.Q<Button>("inspector-sell");
             sellButton.text = GameText.Get("inspector.sell");
-            sellButton.clicked += () =>
-            {
-                if (selection.HasSelection && commands.Sell(selection.Slot) == PrepResult.Ok)
-                {
-                    selection.Clear();
-                }
-            };
         }
 
         /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>
@@ -109,7 +115,7 @@ namespace Autobattler
 
             noteLabel.text = unit.Note;
             noteLabel.EnableInClassList(ENEMY_NOTE_CLASS, unit.IsEnemy);
-            mergeLabel.text = unit.MergeStar > 0 ? GameText.Format("inspector.merge_hint", unit.MergeStar) : string.Empty;
+            mergeLabel.text = unit.MergeStar > 0 ? GameText.Format(unit.MergeHintKey, unit.MergeStar) : string.Empty;
             mergeLabel.style.display = unit.MergeStar > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             sellButton.style.display = unit.CanSell ? DisplayStyle.Flex : DisplayStyle.None;
         }

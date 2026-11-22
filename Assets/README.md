@@ -6,21 +6,22 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | Folder | What is in it |
 | --- | --- |
 | `Scripts/Simulation/` | The battle simulation core (Phase 1): plain C#, no Unity code, assembly `Autobattler.Simulation` (namespace `Autobattler.Simulation`). |
-| `Scripts/Game/` | Game code (Phases 2 and 3b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, and the practice loop with its prep screen. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
+| `Scripts/Game/` | Game code (Phases 2, 3b and 4b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, the battle flow (the practice loop, or a run's fight) with its prep screen, and, in `Run/`, the run's screens (start, map, stop panels, end) with the session and its save file. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
 | `Scripts/Run/` | The prep rules (Phase 3a: shop, bench, board, merging, party level) and the Act run rules (Phase 4a: map, stops, lives, income, rewards, events, saving). Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
 | `Tests/EditMode/Run/` | EditMode tests for the prep rules and the Act run rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster, party level, map generator and the prep events directly). `RunTestContent` builds a run's content in code, `RunTestPlay` plays a test run, and `MapProbe` checks a map against the rules by walking every path. |
-| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary), assembly `Autobattler.Game.Tests`. |
+| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary, and for Phase 4b the content assets, the save file and session in a scratch folder, the map layout and the run texts), assembly `Autobattler.Game.Tests`. |
 | `Data/Units/` | `UnitAsset` ScriptableObjects, one `Temp_` unit per class: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian. Each carries its class, shop price, stats and an ability (the Paladin's Bash stuns, the Ranger's Pinning Shot hits and roots, the Druid's Entangle hits and roots, the Barbarian's Cleave hits a radius of 1). The first five are the simulation tests' tank, diver, archer, mage and healer, renamed. |
+| `Data/Run/` | The Act's placeholder content (Phase 4b): 13 `Temp_EnemyGroup_*` assets (3 early, 3 mid and 3 late normal groups, 3 elites, 1 boss) with `Temp_EnemyGroupCatalog`, 4 `Temp_Event_*` assets with `Temp_EventCatalog`, and `Temp_RunContent`, which ties them to `Temp_UnitCatalog`. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 8 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is a 5v5 that the tests simulate; the scene no longer plays it. |
-| `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow and a 1x1 pixel, plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
-| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, merge chime, merge fanfare, level up, shuffle, thud, ice, XP gain and error (the prep screen). |
+| `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart and its two broken halves, plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
+| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, merge chime, merge fanfare, level up, shuffle, thud, ice, XP gain and error (the prep screen), and life lost, life gained, stop arrive, run victory and run defeat (the run screens). |
 | `Shaders/` | `SpriteFlash`: an unlit 2D sprite shader (and its material) with a Flash Amount property that tints a sprite toward white; the unit bodies use it. |
 | `Prefabs/Battle/` | `UnitView`: the unit prefab the battle scene spawns (body, cast glow, root ring, and the bars and stars along the top of the unit's cell). |
-| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. |
+| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. The prep top bar has a lives chip and the result card a run row (gold gained, hearts) that only show in a run. |
 | `StreamingAssets/Localization/` | `Text.csv`: every player-facing string, read through `GameText.Get(key)`. |
-| `Scenes/` | `Battle`, the game's one screen (first in Build Settings): prep and fights share it; `SampleScene`, the template's starting scene. |
+| `Scenes/` | `Map` (first in Build Settings): the start screen, the map, the stop panels and the end screens; `Battle`: prep and fights share it, and it plays the practice loop when opened without a run; `SampleScene`, the template's starting scene. |
 | `Settings/` | URP 2D renderer and pipeline settings, input actions, scene templates (from the Unity template). |
 | `Welcome/` | The Unity 2D template's welcome page (from the template; safe to delete later). |
 
@@ -51,7 +52,7 @@ Unit ids in a fight run through team A's placements in order (0 to count - 1), t
 
 ## Battle screen (Phases 2a and 2b)
 
-When a fight starts, `BattlePlayback.Play` takes the simulated result (the practice loop simulates it), waits 1 second,
+When a fight starts, `BattlePlayback.Play` takes the simulated result (the battle flow simulates it), waits 1 second,
 then plays the event list back on a clock (20 ticks per second times the 1x / 2x / 4x speed). Playback only reads the
 result, so it can never change who wins. A crit or a death freezes the clock for 0.04 s of real time (hit-stop). When the fight ends a banner
 (Victory, Defeat or Draw; team A is the player) and a recap table appear after 0.5 s, with a Replay button that plays the
@@ -115,9 +116,9 @@ acquired when its earliest copy was.
 
 ## Practice loop and prep screen (Phase 3b)
 
-A placeholder run on the Battle scene: prep, fight the round's enemy team, look at the result, Continue to the next
+When the Battle scene is opened without a run it plays this placeholder loop; with a run active it plays that run's fight instead (see "Run screens"). The practice loop is a placeholder run on the Battle scene: prep, fight the round's enemy team, look at the result, Continue to the next
 round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no lives, no map, no synergies and no gear yet (fights use the class counter wheel,
-`ClassCounters`), and the gold numbers are placeholders until Phase 4. On Play the `Practice` object builds one `PrepState`
+`ClassCounters`), and the gold numbers are placeholders until Phase 4. On Play the `BattleFlow` object builds one `PrepState`
 from `Temp_UnitCatalog` with the run seed (the Inspector's, or a random one when it is 0; it is logged), 10 gold and
 round 1. The fight of a round uses the seed `runSeed * 31 + round`.
 
@@ -130,7 +131,7 @@ the middle.
 
 | File (`Scripts/Game/`) | Job |
 | --- | --- |
-| `PracticeLoop.cs`, `PracticePhase.cs` | Owns the `PrepState`, the round and the phase (Prep, Fight, Result); starts a fight, and on Continue pays the round's gold, completes the fight and moves on. The tuning (seed, starting gold, gold per round) is on this component. |
+| `BattleFlow.cs`, `BattlePhase.cs`, `PracticeBattleMode.cs` | The phase (Prep, Fight, Result) and the fight; the practice loop owns the `PrepState` and the round, and on Continue pays the round's gold, completes the fight and moves on. The practice tuning (seed, starting gold, gold per round) is on the `BattleFlow` component. |
 | `UnitCatalogAsset.cs` | The shop's units in a fixed order: builds the `UnitCatalog` and looks a unit up by catalog id (its name text key). `DefinitionOf` is what `BuildTeam` takes. |
 | `PracticeEnemies.cs`, `EnemyTeam.cs` | The enemy team of each round (`TeamForRound`; the last team repeats). |
 | `PrepScreen.cs` | Wires the prep UI together, shows it during prep and redraws all of it when the state, the phase or the selection changes. |
@@ -182,7 +183,7 @@ Four additions the first play-through asked for (GDD v2.5).
 **Class counter wheel.** Each class beats the next one in the wheel Paladin, Ranger, Druid, Cleric, Warlock, Barbarian,
 Rogue, Wizard (and back to the Paladin): it deals 1200/1000 damage to that class, which deals 800/1000 back. Every other
 pair is neutral. `ClassCounters` (in `Scripts/Run/`) holds the wheel and both multipliers once and builds the
-simulation's `CounterTable`; `PracticeLoop.StartFight` hands that table to `BattleEngine.Simulate`, and a replay plays the
+simulation's `CounterTable`; `BattleFlow.StartFight` hands that table to `BattleEngine.Simulate`, and a replay plays the
 same result again. The inspector shows two rows, "Strong vs X" and "Weak vs Y", with the class names in the glow colours.
 
 **Merge badges.** `PrepState.MergeStarIfBought(cardIndex)` says what buying a shop card would produce: 2 stars, 3 when the
@@ -292,3 +293,63 @@ now takes a star level, and a 3-star unit never merges (so no 4-star exists).
 Rule choices the plan did not spell out: a free unit (elite reward, event) has 0 gold spent, so selling it refunds nothing unless it
 merged with bought copies; an event choice that gives a unit is unavailable while the bench has no free slot; an event choice is judged
 on the total of its gold and lives changes; a camp's rest at full lives, or its XP at the top party level, is allowed and does nothing.
+
+## Run screens (Phase 4b)
+
+The Act 1 run is playable from the start screen to the end screen, on top of the Phase 4a run rules. Two scenes: `Map` (first
+in Build Settings) holds the start screen, the map, the panels of the stops that are not fights and the end screens; `Battle`
+plays prep and fights. The run's phase says where the player is: the Map scene shows the screen for it every time the run
+changes and loads Battle when the phase is `Prep`; Battle goes back to Map after a result, except after a boss that was not
+beaten with lives left, which stays in prep. `RunSession` (a static `Current` with the active `RunState`) carries the run
+across the two scenes. The screens never decide anything: each action is a call to `RunState`, and what the player sees is a
+picture of the answer.
+
+**Content.** The enemy groups, the events and the units are assets that convert to the 4a plain data:
+`RunContentAsset.BuildContent()` makes the `RunContent`. `EnemyGroupAsset` holds a group's id, kind, stage and team (the same
+`EnemyTeam` the practice loop uses, so the unit sprites come with it); `EventAsset` holds an event's text keys and its choices
+(each with effects: gold, lives, XP, a random unit at a star level). Everything under `Data/Run/` is a `Temp_` placeholder; the
+elites are drawn from one pool, so the strongest can show up at the first elite floor.
+
+**Saving.** `RunSession` writes `run.json` (`RunSaveStore`, `JsonUtility`) in `Application.persistentDataPath/saves` at every
+save point, and at once when a new run starts, and deletes it when the run ends. The folder is a constructor argument: tests
+install their own session on a scratch folder (`RunSession.Install`) and never touch the real one. The start screen shows
+Continue when `CheckSave()` says the file loads, and a message (and no Continue) when it is there but `RunState.Load` refuses it.
+A New Run over a valid save asks first.
+
+**The battle flow.** `BattleFlow` (the practice loop's component, renamed) is what the prep screen reads: the prep state, the
+enemy, the phase. It plays a run's fight when a run is active at a fight stop and the practice loop when the scene is opened by
+itself; the two are `RunBattleMode` and `PracticeBattleMode` behind `IBattleMode`. In a run the result goes to
+`RunState.ResolveFight` the moment the fight ends, so the result card can show the gold it paid and the lives lost; Continue then
+loads the Map (or stays in prep for the boss). The top bar shows "Floor N" and the hearts instead of the round.
+
+**Feedback** (every length, number and colour is a `[Tooltip]` field on the `MapScene` or `ResultScreen` component):
+
+| Moment | Feedback |
+| --- | --- |
+| Losing a life | the heart breaks in two (the halves fall and turn, shards fly), a crack sound, the screen wobbles; on the result card of a lost fight, after a short delay, with a "You lost a life" note |
+| Gaining a life | the heart refills with a pop, a ring and sparkles, a rising sound |
+| Arriving at a stop | the link fills in from the last stop, a sound, the stop pulses with a ring and particles; the stops you can pick pulse all the time |
+| Buying at the merchant, taking a reward | particles from the card, a coin (or chime) sound, the unit pops into your army, the gold counts down; a merge adds a ring; a refused unit buzzes, wobbles and shows its reason |
+| An event choice, training | sounds and particles by what it did, "+4 XP" rising from the button; unavailable choices are greyed with their reason |
+| Winning or losing the run | the banner pops, a fanfare or a sad sound, waves of confetti or ash |
+
+| File (`Scripts/Game/`) | Job |
+| --- | --- |
+| `BattleFlow.cs`, `BattlePhase.cs`, `IBattleMode.cs`, `PracticeBattleMode.cs`, `RunBattleMode.cs`, `RunFightSummary.cs`, `SceneNames.cs` | The flow of the Battle scene and its two modes (see above); the phase (Prep, Fight, Result); what a fight of a run did (gold, lives before and after); the scene names. |
+| `Run/RunSession.cs`, `Run/RunSaveStore.cs` | The active run across scenes and its save file. |
+| `Run/RunContentAsset.cs`, `Run/EnemyGroupAsset.cs`, `Run/EnemyGroupCatalogAsset.cs`, `Run/EventAsset.cs`, `Run/EventChoiceEntry.cs`, `Run/EventEffectEntry.cs`, `Run/EventCatalogAsset.cs` | The content assets and their conversion to the 4a plain data. |
+| `Run/MapScene.cs` | The Map scene's controller: builds the screens, shows the one the run's phase asks for, plays the arrival at a stop, and holds the screen for a moment after an action so its feedback can be seen. |
+| `Run/StartScreen.cs`, `Run/ConfirmDialog.cs`, `Run/EndScreen.cs` | The start screen, the "are you sure" card (a new run over a save, a merge at a reward), and the end screens. |
+| `Run/MapView.cs`, `Run/MapLayout.cs`, `Run/MapLinksLayer.cs`, `Run/StopKinds.cs`, `Run/EnemyPreview.cs`, `Run/EnemyTeamCard.cs` | The map: where each stop is drawn (plain maths: 14 floors, the stops of a floor spread in order so links never cross), the links (`Painter2D`), the stop kinds' names and style classes, and the boss card and the hover card with an enemy team (shape, name, class, stars). |
+| `Run/RunTopBar.cs`, `Run/LivesView.cs` | The floor, the hearts and the gold of the Map; the hearts row (also used in the prep top bar and on the result card). |
+| `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp, the merchant and the elite reward (three unit cards with the merge badge, the hover inspector, your army under them), and the messages for refused actions. |
+| `Run/StopFeedback.cs`, `Run/PanelFloatText.cs` | What the stop panels play when the player acts; the rising text. |
+
+The inspector (`UnitInspector`) also has a constructor without the Sell button, and `InspectorSubject.Offer` describes a unit on
+offer (price or "A free reward", and the merge it would cause). The Battle scene's prep screen releases everything it hooked on
+the run's prep state or on the shared panel when the scene unloads (`PrepScreen.OnDestroy`), because both outlive the scene.
+
+| Folder | What is in it |
+| --- | --- |
+| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, map, panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, star pips and the toast) and `Hearts.uss` (the hearts, shared with the prep top bar and the result card). |
+| `Scenes/Map.unity` | The Map scene: a camera, the event system, the sounds and `MapUI` (the UI document and `MapScene`). |

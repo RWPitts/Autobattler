@@ -1,7 +1,7 @@
 namespace Autobattler
 {
     /// <summary>Where the practice loop is: placing units (Prep), watching the fight (Fight), or looking at its result (Result).</summary>
-    public enum PracticePhase
+    public enum BattlePhase
     {
         Prep,
         Fight,

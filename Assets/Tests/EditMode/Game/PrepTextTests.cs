@@ -53,7 +53,7 @@ namespace Autobattler.Tests
             var keyPattern = new Regex("\"([a-z][a-z0-9_]*(\\.[a-z0-9_]+)+)\"");
             int found = 0;
 
-            foreach (string file in Directory.GetFiles(GAME_CODE_FOLDER, "*.cs"))
+            foreach (string file in Directory.GetFiles(GAME_CODE_FOLDER, "*.cs", SearchOption.AllDirectories))
             {
                 foreach (Match match in keyPattern.Matches(File.ReadAllText(file)))
                 {

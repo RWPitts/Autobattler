@@ -11,20 +11,28 @@ namespace Autobattler
     /// </summary>
     public sealed class ClickInspector
     {
-        private readonly PracticeLoop loop;
+        private readonly VisualElement panelRoot;
+        private readonly BattleFlow loop;
         private readonly BattlePlayback playback;
         private readonly BoardPicker board;
         private readonly UnitSelection selection;
         private readonly InspectionController inspection;
 
-        public ClickInspector(VisualElement panelRoot, PracticeLoop loop, BattlePlayback playback, BoardPicker board, UnitSelection selection, InspectionController inspection)
+        /// <param name="panelRoot">The root of the whole panel. It is shared by every scene that uses the panel settings, so <see cref="Dispose"/> must take the callback off again.</param>
+        public ClickInspector(VisualElement panelRoot, BattleFlow loop, BattlePlayback playback, BoardPicker board, UnitSelection selection, InspectionController inspection)
         {
+            this.panelRoot = panelRoot;
             this.loop = loop;
             this.playback = playback;
             this.board = board;
             this.selection = selection;
             this.inspection = inspection;
             panelRoot.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
+        }
+
+        public void Dispose()
+        {
+            panelRoot.UnregisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
         }
 
         private void OnPointerDown(PointerDownEvent evt)
@@ -35,7 +43,7 @@ namespace Autobattler
             }
 
             InspectorSubject subject;
-            bool isPicked = loop.Phase == PracticePhase.Prep ? TryPickEnemy(evt.position, out subject) : TryPickFightUnit(evt.position, out subject);
+            bool isPicked = loop.Phase == BattlePhase.Prep ? TryPickEnemy(evt.position, out subject) : TryPickFightUnit(evt.position, out subject);
             if (isPicked)
             {
                 selection.Clear();

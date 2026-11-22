@@ -11,7 +11,7 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int starLevel, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, int mergeStar = 0)
+        private InspectorSubject(UnitDefinition definition, int starLevel, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, int mergeStar = 0, string mergeHintKey = "inspector.merge_hint")
         {
             Definition = definition;
             StarLevel = starLevel;
@@ -21,6 +21,7 @@ namespace Autobattler
             IsEnemy = isEnemy;
             CanSell = canSell;
             MergeStar = mergeStar;
+            MergeHintKey = mergeHintKey;
         }
 
         public UnitDefinition Definition { get; }
@@ -40,6 +41,9 @@ namespace Autobattler
         /// <summary>For a shop card: the star level buying it would merge into (2 or 3), or 0 when it would not merge.</summary>
         public int MergeStar { get; }
 
+        /// <summary>The text key of the merge line (a bought unit says "Buying", a free reward "Taking").</summary>
+        public string MergeHintKey { get; }
+
         /// <summary>One of the player's units on the bench or board: it can be sold, and shows its refund.</summary>
         public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint)
         {
@@ -50,6 +54,14 @@ namespace Autobattler
         public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint, int mergeStar)
         {
             return new InspectorSubject(asset.ToDefinition(), 1, asset.BodySprite, tint, GameText.Format("inspector.shop_card", card.Price), false, false, mergeStar);
+        }
+
+        /// <summary>A unit a reward or the merchant offers, at its star level: it shows its price (or that it is free) and the merge taking it would cause.</summary>
+        public static InspectorSubject Offer(UnitAsset asset, UnitOffer offer, Color tint, int mergeStar)
+        {
+            bool isFree = offer.Price == 0;
+            string note = isFree ? GameText.Get("inspector.offer_free") : GameText.Format("inspector.offer_cost", offer.Price);
+            return new InspectorSubject(asset.ToDefinition(), offer.StarLevel, asset.BodySprite, tint, note, false, false, mergeStar, isFree ? "reward.merge_confirm" : "inspector.merge_hint");
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>

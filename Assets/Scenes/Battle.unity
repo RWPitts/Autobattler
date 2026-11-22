@@ -1579,6 +1579,29 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.ResultScreen
   playback: {fileID: 1911225616}
   bannerDelaySeconds: 0.5
+  lifeRevealSeconds: 0.5
+  sounds: {fileID: 1970219295}
+  livesFeedback:
+    breakSeconds: 0.6
+    halfDriftPixels: 46
+    halfFallPixels: 90
+    halfSpinDegrees: 38
+    shardCount: 12
+    shardSpeed: 280
+    shardSize: 9
+    shardSeconds: 0.65
+    shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+    shakePixels: 12
+    shakeSeconds: 0.4
+    refillPopSeconds: 0.4
+    refillOvershoot: 1.6
+    sparkleCount: 14
+    sparkleSpeed: 200
+    sparkleSize: 8
+    sparkleSeconds: 0.7
+    sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
+    ringSize: 110
+    staggerSeconds: 0.14
 --- !u!114 &532299831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1908,6 +1931,8 @@ MonoBehaviour:
       frostSparkleSeconds: 0.35
       buttonPopScale: 1.12
       buttonPopSeconds: 0.2
+      badgePopSeconds: 0.25
+      badgePopOvershoot: 1.4
     sell:
       dissolveSeconds: 0.2
       maxCoins: 5
@@ -1930,6 +1955,8 @@ MonoBehaviour:
       particleSpeed: 420
       particleSize: 14
       particleSeconds: 0.45
+      cascadePauseSeconds: 0.4
+      carriedPopSeconds: 0.2
       pipPopSeconds: 0.2
       pipStaggerSeconds: 0.09
       pipOvershoot: 1.5
@@ -1948,6 +1975,23 @@ MonoBehaviour:
     failure:
       shakeSeconds: 0.25
       shakePixels: 9
+  previewSettings:
+    targetLines:
+      lineWidth: 5
+      alpha: 0.7
+      arrowSize: 24
+      dotRadius: 7
+      startGap: 0.25
+      endGap: 0.3
+      sideOffset: 14
+      stackSpread: 18
+    counterGlow:
+      strongColor: {r: 0.35, g: 0.9, b: 0.45, a: 1}
+      weakColor: {r: 0.62, g: 0.65, b: 0.72, a: 1}
+      outlineAlpha: 0.85
+      fillAlpha: 0.2
+      outlineWidth: 4
+      fadeInSeconds: 0.12
 --- !u!114 &741395118
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7924,6 +7968,21 @@ MonoBehaviour:
   - cue: 16
     clip: {fileID: 8300000, guid: e5a083ce4ca9d53418394687e4ed5d4e, type: 3}
     volume: 0.5
+  - cue: 17
+    clip: {fileID: 8300000, guid: 2bdeb3f43ef54356920c64fceadba795, type: 3}
+    volume: 0.7
+  - cue: 18
+    clip: {fileID: 8300000, guid: 86c1ce36156e457a8337b709dac2b18b, type: 3}
+    volume: 0.6
+  - cue: 19
+    clip: {fileID: 8300000, guid: 39c4a690aad140148c60f0945e9f030e, type: 3}
+    volume: 0.6
+  - cue: 20
+    clip: {fileID: 8300000, guid: 5558a0a538114038816ca8621e57080b, type: 3}
+    volume: 0.7
+  - cue: 21
+    clip: {fileID: 8300000, guid: 6fe20dde305c4b3c86c87cb585a4511d, type: 3}
+    volume: 0.7
   pitchVariation: 0.05
   voiceCount: 16
   maxSameSoundStarts: 3
@@ -7953,7 +8012,7 @@ GameObject:
   - component: {fileID: 2005932037}
   - component: {fileID: 2005932036}
   m_Layer: 0
-  m_Name: Practice
+  m_Name: BattleFlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7970,7 +8029,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f40831b0c2f16eb43bf775102b04486e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Autobattler.Game::Autobattler.PracticeLoop
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.BattleFlow
   runSeed: 0
   startingGold: 10
   goldPerRound: 5

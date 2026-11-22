@@ -13,7 +13,7 @@ namespace Autobattler
     /// </summary>
     public sealed class CounterGlowView
     {
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly BoardPicker board;
         private readonly BoardFocus focus;
         private readonly InspectionController inspection;
@@ -21,7 +21,7 @@ namespace Autobattler
         private readonly VisualElement layer;
         private readonly Dictionary<Cell, Glow> glows = new Dictionary<Cell, Glow>();
 
-        public CounterGlowView(VisualElement root, PracticeLoop loop, BoardPicker board, BoardFocus focus, InspectionController inspection, CounterGlowSettings settings)
+        public CounterGlowView(VisualElement root, BattleFlow loop, BoardPicker board, BoardFocus focus, InspectionController inspection, CounterGlowSettings settings)
         {
             this.loop = loop;
             this.board = board;
@@ -38,7 +38,7 @@ namespace Autobattler
         public void Refresh()
         {
             var wanted = new Dictionary<Cell, bool>();
-            if (loop.Phase == PracticePhase.Prep && TryGetFocus(out bool isEnemy, out UnitClass focusClass))
+            if (loop.Phase == BattlePhase.Prep && TryGetFocus(out bool isEnemy, out UnitClass focusClass))
             {
                 UnitClass strongVs = ClassCounters.StrongVs(focusClass);
                 UnitClass weakVs = ClassCounters.WeakVs(focusClass);

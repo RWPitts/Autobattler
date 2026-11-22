@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5ab8ea5da4002b14b88441fb62901b80, type: 3}
+  m_Name: Temp_EventCatalog
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.EventCatalogAsset
+  events:
+  - {fileID: 11400000, guid: 0c7a4ec377a2c3c46b90135d4d428b36, type: 2}
+  - {fileID: 11400000, guid: d45ba2dd0917925428d97da69a356f8e, type: 2}
+  - {fileID: 11400000, guid: bff1a465f961c9e48a5b3569e58f52f9, type: 2}
+  - {fileID: 11400000, guid: 5897f5d9f3356604e9edafdbf4cac84b, type: 2}

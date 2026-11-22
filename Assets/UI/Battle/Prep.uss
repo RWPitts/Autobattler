@@ -42,6 +42,15 @@
     color: rgb(255, 214, 64);
 }
 
+.chip--lives {
+    display: none;
+    width: 210px;
+    padding: 0 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+}
+
 .chip--units {
     width: 200px;
 }

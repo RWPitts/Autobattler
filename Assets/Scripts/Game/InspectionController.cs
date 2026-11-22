@@ -11,7 +11,7 @@ namespace Autobattler
     /// </summary>
     public sealed class InspectionController
     {
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly UnitSelection selection;
         private readonly UnitInspector inspector;
         private int hoveredCard = -1;
@@ -23,7 +23,7 @@ namespace Autobattler
         /// <summary>What the inspector shows right now, or null when it is hidden.</summary>
         public InspectorSubject? Shown { get; private set; }
 
-        public InspectionController(PracticeLoop loop, UnitSelection selection, UnitInspector inspector, ShopView shop)
+        public InspectionController(BattleFlow loop, UnitSelection selection, UnitInspector inspector, ShopView shop)
         {
             this.loop = loop;
             this.selection = selection;
@@ -73,7 +73,7 @@ namespace Autobattler
 
         private InspectorSubject? Current()
         {
-            if (loop.Phase != PracticePhase.Prep)
+            if (loop.Phase != BattlePhase.Prep)
             {
                 return pinned;
             }

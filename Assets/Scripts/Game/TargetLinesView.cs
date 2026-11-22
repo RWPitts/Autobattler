@@ -13,12 +13,12 @@ namespace Autobattler
     /// </summary>
     public sealed class TargetLinesView
     {
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly BoardPicker board;
         private readonly BoardFocus focus;
         private readonly TargetLineLayer layer;
 
-        public TargetLinesView(VisualElement root, PracticeLoop loop, BoardPicker board, BoardFocus focus, TargetLineSettings settings)
+        public TargetLinesView(VisualElement root, BattleFlow loop, BoardPicker board, BoardFocus focus, TargetLineSettings settings)
         {
             this.loop = loop;
             this.board = board;
@@ -30,7 +30,7 @@ namespace Autobattler
         /// <summary>Redraws the lines for the current focus.</summary>
         public void Refresh()
         {
-            if (loop.Phase != PracticePhase.Prep)
+            if (loop.Phase != BattlePhase.Prep)
             {
                 layer.Clear();
                 return;

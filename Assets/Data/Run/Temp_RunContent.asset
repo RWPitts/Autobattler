@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a10336b646e4a8f4f8a7119fa1133edb, type: 3}
+  m_Name: Temp_RunContent
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.RunContentAsset
+  units: {fileID: 11400000, guid: 7eeb8a1ec9332a30a983694d1b428f3e, type: 2}
+  groups: {fileID: 11400000, guid: cc830b215aa8cfd44b60a477ad7acd36, type: 2}
+  events: {fileID: 11400000, guid: 3fbb635e755b4084db3f4ed6d3617789, type: 2}

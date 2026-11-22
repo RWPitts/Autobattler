@@ -17,7 +17,7 @@ namespace Autobattler
         private const string FROZEN_CLASS = "freeze-button--on";
         private const string SELL_CLASS = "shop-row--sell";
 
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly ShopFeedbackSettings settings;
         private readonly VisualElement row;
         private readonly Label sellLabel;
@@ -30,7 +30,7 @@ namespace Autobattler
         private readonly Button xpButton;
         private readonly Label xpPrice;
 
-        public ShopView(VisualElement root, PracticeLoop loop, PrepCommands commands, ShopFeedbackSettings settings)
+        public ShopView(VisualElement root, BattleFlow loop, PrepCommands commands, ShopFeedbackSettings settings)
         {
             this.loop = loop;
             this.settings = settings;

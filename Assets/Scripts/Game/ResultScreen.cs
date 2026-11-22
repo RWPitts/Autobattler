@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -29,10 +30,25 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between the end of the fight and the banner appearing.")]
         private float bannerDelaySeconds = 0.5f;
 
+        [SerializeField, Min(0f), Tooltip("In a run: real seconds after the result card appears before a lost life breaks its heart.")]
+        private float lifeRevealSeconds = 0.5f;
+
+        [SerializeField, Tooltip("Plays the sound of a lost life.")]
+        private SoundPlayer sounds;
+
+        [SerializeField, Tooltip("The heart of a lost life: how it breaks.")]
+        private LivesFeedbackSettings livesFeedback = new LivesFeedbackSettings();
+
         private VisualElement overlay;
         private Label banner;
         private VisualElement recapRows;
+        private VisualElement runRow;
+        private Label runGold;
+        private Label runLifeNote;
+        private LivesView livesView;
+        private RunFightSummary? runSummary;
         private IVisualElementScheduledItem pendingShow;
+        private IVisualElementScheduledItem pendingLifeReveal;
 
         /// <summary>Raised when the player presses Continue to leave the result and go on to the next round.</summary>
         public event Action OnContinueClicked;
@@ -55,6 +71,10 @@ namespace Autobattler
             overlay = root.Q("result-overlay");
             banner = root.Q<Label>("result-banner");
             recapRows = root.Q("recap-rows");
+            runRow = root.Q("run-row");
+            runGold = root.Q<Label>("run-gold");
+            runLifeNote = root.Q<Label>("run-life-note");
+            livesView = new LivesView(root.Q("run-lives"), RunRules.MAX_LIVES, livesFeedback, new PanelEffects(root.Q("result-effects")), sounds, root.Q("result-card"));
 
             Button replayButton = root.Q<Button>("replay-button");
             replayButton.text = GameText.Get("replay.button");
@@ -65,6 +85,12 @@ namespace Autobattler
             continueButton.clicked += Continue;
 
             Hide();
+        }
+
+        /// <summary>Sets what the result says about a run: the gold the fight paid and the lives before and after. Null (the practice loop) shows none.</summary>
+        public void SetRunSummary(RunFightSummary? summary)
+        {
+            runSummary = summary;
         }
 
         private void Continue()
@@ -82,6 +108,7 @@ namespace Autobattler
         {
             ShowBanner(result.Winner);
             BuildRecap(FightRecap.Build(result));
+            ShowRunSummary();
             overlay.style.display = DisplayStyle.Flex;
             overlay.schedule.Execute(() => overlay.AddToClassList(VISIBLE_CLASS)).StartingIn(50);
         }
@@ -89,8 +116,27 @@ namespace Autobattler
         private void Hide()
         {
             pendingShow?.Pause();
+            pendingLifeReveal?.Pause();
             overlay.RemoveFromClassList(VISIBLE_CLASS);
             overlay.style.display = DisplayStyle.None;
+        }
+
+        /// <summary>The run row of the card: the gold gained and the hearts. A lost life shows first as it was, then breaks.</summary>
+        private void ShowRunSummary()
+        {
+            runRow.style.display = runSummary.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!runSummary.HasValue)
+            {
+                return;
+            }
+
+            RunFightSummary summary = runSummary.Value;
+            runGold.text = GameText.Format("result.gold_gained", summary.GoldGained);
+            bool isLost = summary.LivesAfter < summary.LivesBefore;
+            runLifeNote.text = isLost ? GameText.Get("result.life_lost") : string.Empty;
+            runLifeNote.style.display = isLost ? DisplayStyle.Flex : DisplayStyle.None;
+            livesView.Show(summary.LivesBefore);
+            pendingLifeReveal = overlay.schedule.Execute(() => livesView.Update(summary.LivesAfter)).StartingIn((long)(lifeRevealSeconds * 1000f));
         }
 
         private void ShowBanner(BattleWinner winner)

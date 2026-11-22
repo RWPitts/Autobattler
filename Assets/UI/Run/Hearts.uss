@@ -1,0 +1,34 @@
+/* The lives hearts, shared by the run's top bars and the result card (Prep.uxml, Battle.uxml, Map.uxml). */
+
+.lives-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.heart {
+    width: 40px;
+    height: 40px;
+    margin: 0 3px;
+    background-image: url("../../Art/Temp/Temp_Heart.png");
+    -unity-background-image-tint-color: rgb(235, 70, 80);
+}
+
+.heart--empty {
+    -unity-background-image-tint-color: rgba(120, 124, 140, 0.45);
+}
+
+.heart-half {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+}
+
+.heart-half--left {
+    background-image: url("../../Art/Temp/Temp_HeartHalfLeft.png");
+    -unity-background-image-tint-color: rgb(235, 70, 80);
+}
+
+.heart-half--right {
+    background-image: url("../../Art/Temp/Temp_HeartHalfRight.png");
+    -unity-background-image-tint-color: rgb(235, 70, 80);
+}

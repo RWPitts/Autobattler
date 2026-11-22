@@ -14,7 +14,7 @@ namespace Autobattler
     {
         [Header("Scene references")]
         [SerializeField, Tooltip("The practice loop whose prep state and phase the screen shows.")]
-        private PracticeLoop loop;
+        private BattleFlow loop;
 
         [SerializeField, Tooltip("The board view whose units are hidden while one is dragged.")]
         private PrepBoardView boardView;
@@ -41,6 +41,7 @@ namespace Autobattler
         [SerializeField, Tooltip("How the first-target lines and the counter glow on the board look.")]
         private BoardPreviewSettings previewSettings = new BoardPreviewSettings();
 
+        private PrepState state;
         private VisualElement root;
         private VisualElement fightCatcher;
         private VisualElement selectionMarker;
@@ -62,6 +63,7 @@ namespace Autobattler
 
         private void Start()
         {
+            state = loop.State;
             VisualElement documentRoot = GetComponent<UIDocument>().rootVisualElement;
             root = documentRoot.Q("prep-root");
             fightCatcher = documentRoot.Q("fight-catcher");
@@ -91,7 +93,7 @@ namespace Autobattler
             feedback = new PrepFeedback(loop, root, effects, topBar, shop, bench, slotViews, sounds, shake, feedbackSettings);
             commands.AttachFeedback(feedback);
 
-            loop.State.OnChanged += HandleStateChanged;
+            state.OnChanged += HandleStateChanged;
             loop.OnPhaseChanged += HandlePhaseChanged;
             selection.OnChanged += Refresh;
             focus.OnChanged += RefreshBoardPreviews;
@@ -101,16 +103,17 @@ namespace Autobattler
 
         private void OnDestroy()
         {
-            if (loop == null)
+            // A run's prep state outlives this scene, so it must always be let go of, even when the flow is already gone.
+            clickInspector?.Dispose();
+            if (state != null)
             {
-                return;
+                state.OnChanged -= HandleStateChanged;
+                feedback?.Dispose();
             }
 
-            loop.OnPhaseChanged -= HandlePhaseChanged;
-            if (loop.State != null)
+            if (loop != null)
             {
-                loop.State.OnChanged -= HandleStateChanged;
-                feedback?.Dispose();
+                loop.OnPhaseChanged -= HandlePhaseChanged;
             }
         }
 
@@ -127,7 +130,7 @@ namespace Autobattler
 
         private void HandlePhaseChanged()
         {
-            bool isPrep = loop.Phase == PracticePhase.Prep;
+            bool isPrep = loop.Phase == BattlePhase.Prep;
             root.style.display = isPrep ? DisplayStyle.Flex : DisplayStyle.None;
             fightCatcher.style.display = isPrep ? DisplayStyle.None : DisplayStyle.Flex;
             focus.SetHovered(null);

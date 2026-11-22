@@ -1,0 +1,51 @@
+using Autobattler.Run;
+using Autobattler.Simulation;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The practice loop: round after round against a fixed list of enemy teams, with a flat gold payment and no lives,
+    /// no map and no end. What the Battle scene plays when it is opened without a run, which keeps it useful for testing.
+    /// </summary>
+    internal sealed class PracticeBattleMode : IBattleMode
+    {
+        private readonly PracticeEnemies enemies;
+        private readonly int runSeed;
+        private readonly int goldPerRound;
+        private int round = 1;
+
+        public PracticeBattleMode(UnitCatalogAsset catalog, PracticeEnemies enemies, int runSeed, int startingGold, int goldPerRound)
+        {
+            Catalog = catalog;
+            this.enemies = enemies;
+            this.runSeed = runSeed;
+            this.goldPerRound = goldPerRound;
+            State = new PrepState(catalog.BuildCatalog(), runSeed, startingGold);
+        }
+
+        public PrepState State { get; }
+        public UnitCatalogAsset Catalog { get; }
+        public EnemyTeam Enemy => enemies.TeamForRound(round);
+        public string ProgressText => GameText.Format("round.label", round);
+        public int? Lives => null;
+        public int FightSeed => unchecked(runSeed * 31 + round);
+
+        public TeamSetup BuildEnemyTeam()
+        {
+            return Enemy.ToTeamSetup();
+        }
+
+        public RunFightSummary? FightEnded(BattleResult result)
+        {
+            return null;
+        }
+
+        public bool Continue()
+        {
+            State.AddGold(goldPerRound);
+            State.CompleteFight();
+            round++;
+            return true;
+        }
+    }
+}

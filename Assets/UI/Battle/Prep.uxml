@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <ui:Style src="Prep.uss" />
+    <ui:Style src="../Run/Hearts.uss" />
     <ui:VisualElement name="prep-root" class="prep-root">
         <ui:VisualElement name="board-selection" class="board-marker board-marker--selection" picking-mode="Ignore" />
         <ui:VisualElement name="board-cursor" class="board-marker board-marker--cursor" picking-mode="Ignore" />
@@ -9,6 +10,7 @@
         <ui:Button name="targets-button" class="targets-button" />
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />
+            <ui:VisualElement name="lives-chip" class="chip chip--lives lives-row" />
             <ui:Label name="gold-label" class="chip chip--gold" />
             <ui:VisualElement name="level-chip" class="chip chip--level">
                 <ui:VisualElement class="level-row" picking-mode="Ignore">

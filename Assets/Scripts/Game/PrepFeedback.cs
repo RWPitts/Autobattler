@@ -14,7 +14,7 @@ namespace Autobattler
     /// </summary>
     public sealed class PrepFeedback : IDisposable
     {
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly PanelEffects effects;
         private readonly TopBarView topBar;
         private readonly ShopView shop;
@@ -31,7 +31,7 @@ namespace Autobattler
         private bool isLevelUpPending;
         private bool isShopRefreshPending;
 
-        public PrepFeedback(PracticeLoop loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings)
+        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings)
         {
             this.loop = loop;
             this.effects = effects;
@@ -182,7 +182,7 @@ namespace Autobattler
 
         private void HandleLeveledUp(int level)
         {
-            if (loop.Phase != PracticePhase.Prep)
+            if (loop.Phase != BattlePhase.Prep)
             {
                 isLevelUpPending = true;
                 return;
@@ -201,7 +201,7 @@ namespace Autobattler
                 return;
             }
 
-            if (loop.Phase != PracticePhase.Prep)
+            if (loop.Phase != BattlePhase.Prep)
             {
                 isShopRefreshPending = true;
                 return;

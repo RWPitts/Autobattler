@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca77db8098eb3f14492cf830cd892787, type: 3}
+  m_Name: Temp_EnemyGroupCatalog
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.EnemyGroupCatalogAsset
+  groups:
+  - {fileID: 11400000, guid: 65480a6efe8658c4a946c39f4e377dfb, type: 2}
+  - {fileID: 11400000, guid: 01015f0d5b19cdc42b9cacdf585015a2, type: 2}
+  - {fileID: 11400000, guid: 540fd5c539996fd43997c709e0c48200, type: 2}
+  - {fileID: 11400000, guid: 39d1aea26024825499787d187dd118fa, type: 2}
+  - {fileID: 11400000, guid: 45f9fee84616d1a41ba5f64f18da0604, type: 2}
+  - {fileID: 11400000, guid: 9ab2041a3123e9c4fa07bc2ea0845641, type: 2}
+  - {fileID: 11400000, guid: 3e02d63b7b0f0d54e9b18dee4d5271a5, type: 2}
+  - {fileID: 11400000, guid: 0d118b5f34e5f1e419315a7eb28330c1, type: 2}
+  - {fileID: 11400000, guid: acbd5be47dd3a474fb8fa6e0cbda9d7e, type: 2}
+  - {fileID: 11400000, guid: f1c251ac7fa896c4996db98f1becc2b5, type: 2}
+  - {fileID: 11400000, guid: db41fe22fa037994780efbe81759d5b4, type: 2}
+  - {fileID: 11400000, guid: e2856d58fdc0f584d9c5384477c87112, type: 2}
+  - {fileID: 11400000, guid: 8fc37c0c0e07e4541ac0d7f784946113, type: 2}

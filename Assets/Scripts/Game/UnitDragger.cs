@@ -16,7 +16,7 @@ namespace Autobattler
         private const float DRAG_START_DISTANCE = 10f;
 
         private readonly VisualElement root;
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly UnitSelection selection;
         private readonly PrepCommands commands;
         private readonly BoardPicker board;
@@ -35,7 +35,7 @@ namespace Autobattler
         private Slot source;
         private Vector2 pressPosition;
 
-        public UnitDragger(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, BoardFocus focus, PlacementSettings settings)
+        public UnitDragger(VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, BoardFocus focus, PlacementSettings settings)
         {
             this.settings = settings;
             this.focus = focus;
@@ -59,7 +59,7 @@ namespace Autobattler
 
         private void OnPointerDown(PointerDownEvent evt)
         {
-            if (loop.Phase != PracticePhase.Prep || evt.button != 0)
+            if (loop.Phase != BattlePhase.Prep || evt.button != 0)
             {
                 return;
             }

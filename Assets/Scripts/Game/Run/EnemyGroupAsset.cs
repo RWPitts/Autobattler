@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using Autobattler.Run;
+using UnityEngine;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// One hand-made enemy team of the Act as an asset: which stops can draw it (normal fights of a stage, elites or the
+    /// boss) and its units, star levels and cells. <see cref="ToGroup"/> makes the run rules' plain <see cref="EnemyGroup"/>.
+    /// </summary>
+    [CreateAssetMenu(fileName = "EnemyGroup", menuName = "Autobattler/Run/Enemy Group")]
+    public sealed class EnemyGroupAsset : ScriptableObject
+    {
+        [SerializeField, Tooltip("Unique id of the group. The map and a saved run store it, so a save only loads while the id stays the same.")]
+        private string id;
+
+        [SerializeField, Tooltip("Which stops draw this group: normal fights, elites or the boss.")]
+        private GroupKind kind;
+
+        [SerializeField, Tooltip("For a normal group, the part of the Act it appears in: Early up to floor 4, Mid up to floor 9, Late after that. Elite and boss groups ignore it.")]
+        private GroupStage stage;
+
+        [SerializeField, Tooltip("The enemy units. Cells are in rows 3 (front) to 5 (back), at the top of the board.")]
+        private EnemyTeam team = new EnemyTeam();
+
+        public string Id => id;
+        public GroupKind Kind => kind;
+        public GroupStage Stage => stage;
+        public EnemyTeam Team => team;
+
+        public EnemyGroup ToGroup()
+        {
+            var placements = new List<EnemyPlacement>();
+            foreach (PlacementEntry entry in team.Placements)
+            {
+                if (entry.Unit == null)
+                {
+                    throw new InvalidOperationException("The enemy group " + name + " has a placement without a unit.");
+                }
+
+                placements.Add(new EnemyPlacement(entry.Unit.NameKey, entry.StarLevel, entry.Cell));
+            }
+
+            return new EnemyGroup(id, kind, stage, placements);
+        }
+    }
+}

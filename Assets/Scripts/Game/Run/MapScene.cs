@@ -1,0 +1,280 @@
+using Autobattler.Run;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The run's hub scene: the start screen, the map and the panels of the stops that are not fights (event, merchant, camp,
+    /// elite reward), and the end screens. It shows the screen the run's <see cref="RunPhase"/> asks for each time the run
+    /// changes, and sends the player to the Battle scene for a fight. It never decides anything: every action is a call to the
+    /// <see cref="RunState"/>, and what the player sees is a picture of the answer.
+    /// </summary>
+    [RequireComponent(typeof(UIDocument))]
+    public sealed class MapScene : MonoBehaviour
+    {
+        private const string PANEL_OPEN_CLASS = "map--panel-open";
+
+        [Header("Content")]
+        [SerializeField, Tooltip("The units, enemy groups and events of the Act.")]
+        private RunContentAsset content;
+
+        [SerializeField, Tooltip("Seed of a New Run. 0 picks a new random seed each time (the seed is logged); set one to replay the same Act.")]
+        private int newRunSeed;
+
+        [Header("Scene references")]
+        [SerializeField, Tooltip("Plays the run screens' sounds.")]
+        private SoundPlayer sounds;
+
+        [Header("Tuning")]
+        [SerializeField, Min(0.1f), Tooltip("Real seconds a message about a refused action stays on screen.")]
+        private float toastSeconds = 1.8f;
+
+        [SerializeField, Tooltip("The map's links, its stops' pulse, the arrival at a stop, and the unit colours.")]
+        private MapSettings map = new MapSettings();
+
+        [SerializeField, Tooltip("The hearts of the lives: a heart breaking and refilling.")]
+        private LivesFeedbackSettings lives = new LivesFeedbackSettings();
+
+        [SerializeField, Tooltip("The gold counter of the top bar.")]
+        private GoldCounterSettings gold = new GoldCounterSettings();
+
+        [SerializeField, Tooltip("What the stop panels play when the player acts.")]
+        private StopFeedbackSettings stopFeedback = new StopFeedbackSettings();
+
+        [SerializeField, Tooltip("The banner and the particles of a win or a loss.")]
+        private EndFeedbackSettings endFeedback = new EndFeedbackSettings();
+
+        [SerializeField, Tooltip("The colours of the strong and weak class names in the inspector.")]
+        private CounterGlowSettings counterColors = new CounterGlowSettings();
+
+        private RunSession session;
+        private RunState run;
+        private VisualElement root;
+        private VisualElement mapScreen;
+        private Label hint;
+        private StartScreen startScreen;
+        private EnemyPreview preview;
+        private MapView mapView;
+        private RunTopBar topBar;
+        private EventPanel eventPanel;
+        private CampPanel campPanel;
+        private OfferPanel offerPanel;
+        private EndScreen endScreen;
+        private bool isArriving;
+        private float holdUntil;
+
+        private void Start()
+        {
+            session = RunSession.Ensure(content);
+            root = GetComponent<UIDocument>().rootVisualElement.Q("run-root");
+            mapScreen = root.Q("map-screen");
+            hint = root.Q<Label>("map-hint");
+
+            var effects = new PanelEffects(root.Q("effects-layer"));
+            var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
+            var confirm = new ConfirmDialog(root);
+            var feedback = new StopFeedback(effects, sounds, stopFeedback);
+            var inspector = new UnitInspector(root, counterColors);
+
+            var livesView = new LivesView(root.Q("lives-chip"), RunRules.MAX_LIVES, lives, effects, sounds, root);
+            topBar = new RunTopBar(root, gold, livesView);
+            startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun);
+            preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor);
+            mapView = new MapView(root.Q("map-canvas"), map, preview, effects, sounds, ChooseStop);
+            BuildLegend(root.Q("legend"));
+            eventPanel = new EventPanel(root, toast, feedback, Hold);
+            campPanel = new CampPanel(root, feedback, Hold);
+            offerPanel = new OfferPanel(root, inspector, confirm, toast, feedback, Hold, map.PlayerColor);
+            endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
+
+            Bind(session.Active);
+            Route();
+        }
+
+        private void OnDestroy()
+        {
+            Bind(null);
+        }
+
+        /// <summary>Follows this run (or none): redraws on its changes, and lays its map out.</summary>
+        private void Bind(RunState newRun)
+        {
+            if (run != null)
+            {
+                run.OnChanged -= HandleRunChanged;
+            }
+
+            run = newRun;
+            if (run == null)
+            {
+                return;
+            }
+
+            run.OnChanged += HandleRunChanged;
+            topBar.Bind(run);
+            mapView.Build(run);
+        }
+
+        private void StartNewRun()
+        {
+            int seed = newRunSeed != 0 ? newRunSeed : Random.Range(1, int.MaxValue);
+            Debug.Log("New run seed: " + seed);
+            Bind(session.StartNew(seed));
+            Route();
+        }
+
+        private void ContinueRun()
+        {
+            if (!session.TryContinue(out string problem))
+            {
+                Debug.LogWarning("The saved run could not be loaded: " + problem);
+                startScreen.Show(SaveStatus.Invalid);
+                return;
+            }
+
+            Bind(session.Active);
+            Route();
+        }
+
+        private void BackToStart()
+        {
+            session.Leave();
+            Bind(null);
+            Route();
+        }
+
+        /// <summary>The player picked a stop on the map: move there, play the arrival, then show what the stop is.</summary>
+        private void ChooseStop(StopId stop)
+        {
+            StopId? from = run.Position;
+            isArriving = true;
+            mapView.IsInputOpen = false;
+            if (run.MoveTo(stop) != RunResult.Ok)
+            {
+                isArriving = false;
+                mapView.IsInputOpen = true;
+                return;
+            }
+
+            mapView.PlayArrival(from, stop, () =>
+            {
+                isArriving = false;
+                mapView.IsInputOpen = true;
+                Route();
+            });
+        }
+
+        private void HandleRunChanged()
+        {
+            topBar.Refresh(run);
+            mapView.Refresh();
+            RequestRoute();
+        }
+
+        /// <summary>Makes the next change wait this many seconds before the screen moves on, so the feedback of an action can be seen.</summary>
+        private void Hold(float seconds)
+        {
+            holdUntil = Time.realtimeSinceStartup + seconds;
+        }
+
+        private void RequestRoute()
+        {
+            float wait = holdUntil - Time.realtimeSinceStartup;
+            if (wait <= 0f)
+            {
+                Route();
+                return;
+            }
+
+            root.schedule.Execute(Route).StartingIn((long)(wait * 1000f) + 1);
+        }
+
+        /// <summary>Shows the screen the run's phase asks for.</summary>
+        private void Route()
+        {
+            if (isArriving || Time.realtimeSinceStartup < holdUntil)
+            {
+                return;
+            }
+
+            if (run != null && run.Phase == RunPhase.Prep)
+            {
+                SceneManager.LoadScene(SceneNames.BATTLE);
+                return;
+            }
+
+            HideAll();
+            if (run == null)
+            {
+                startScreen.Show(session.CheckSave());
+                return;
+            }
+
+            if (run.Phase == RunPhase.Over)
+            {
+                endScreen.Show(run);
+                return;
+            }
+
+            topBar.SetVisible(true);
+            mapScreen.style.display = DisplayStyle.Flex;
+            bool isPanelOpen = run.Phase != RunPhase.ChooseStop;
+            mapScreen.EnableInClassList(PANEL_OPEN_CLASS, isPanelOpen);
+            if (isPanelOpen)
+            {
+                preview.Hide();
+            }
+
+            switch (run.Phase)
+            {
+                case RunPhase.ChooseStop:
+                    hint.text = GameText.Get(run.Position.HasValue ? "map.hint.next" : "map.hint.first");
+                    break;
+                case RunPhase.Event:
+                    eventPanel.Show(run);
+                    break;
+                case RunPhase.Camp:
+                    campPanel.Show(run);
+                    break;
+                default:
+                    offerPanel.Show(run, content.Units);
+                    break;
+            }
+        }
+
+        private void HideAll()
+        {
+            startScreen.Hide();
+            endScreen.Hide();
+            eventPanel.Hide();
+            campPanel.Hide();
+            offerPanel.Hide();
+            topBar.SetVisible(false);
+            mapScreen.style.display = DisplayStyle.None;
+            hint.text = string.Empty;
+        }
+
+        /// <summary>The legend of the map: one row per kind of stop, its shape and its name.</summary>
+        private static void BuildLegend(VisualElement legend)
+        {
+            var title = new Label(GameText.Get("map.legend")) { pickingMode = PickingMode.Ignore };
+            title.AddToClassList("card-title");
+            legend.Add(title);
+            foreach (StopType type in new[] { StopType.Fight, StopType.Elite, StopType.Event, StopType.Merchant, StopType.Camp, StopType.Boss })
+            {
+                var row = new VisualElement { pickingMode = PickingMode.Ignore };
+                row.AddToClassList("legend-row");
+                row.AddToClassList(StopKinds.StyleClassOf(type));
+                var shape = new VisualElement { pickingMode = PickingMode.Ignore };
+                shape.AddToClassList("legend-icon");
+                row.Add(shape);
+                var name = new Label(StopKinds.NameOf(type)) { pickingMode = PickingMode.Ignore };
+                name.AddToClassList("legend-name");
+                row.Add(name);
+                legend.Add(row);
+            }
+        }
+    }
+}

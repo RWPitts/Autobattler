@@ -26,7 +26,14 @@ namespace Autobattler
         Thud,
         Ice,
         XpGain,
-        Error
+        Error,
+
+        // The run screens' sounds (Phase 4b).
+        LifeLost,
+        LifeGained,
+        StopArrive,
+        RunVictory,
+        RunDefeat
     }
 
     /// <summary>

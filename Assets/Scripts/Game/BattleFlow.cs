@@ -1,0 +1,149 @@
+using System;
+using System.Collections.Generic;
+using Autobattler.Run;
+using Autobattler.Simulation;
+using UnityEngine;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The flow of the battle screen: prep, then the fight, then its result, then prep again or off to the map. It plays
+    /// a run's fight when a run is active at a fight stop, and the practice loop when the scene is opened by itself. The
+    /// screens read the prep state, the enemy and the phase from here and never ask which of the two it is; the two
+    /// differ only in the <see cref="IBattleMode"/> behind it.
+    /// </summary>
+    public sealed class BattleFlow : MonoBehaviour
+    {
+        [Header("Practice loop (when no run is active)")]
+        [SerializeField, Tooltip("Seed of the practice run: the shop rolls and the fights. 0 picks a new random seed each time the scene plays.")]
+        private int runSeed;
+
+        [SerializeField, Min(0), Tooltip("Gold the practice loop starts with.")]
+        private int startingGold = 10;
+
+        [SerializeField, Min(0), Tooltip("Gold the practice loop adds when a fight is over and the next round starts.")]
+        private int goldPerRound = 5;
+
+        [SerializeField, Tooltip("The units the practice loop's shop sells. A run uses the units of its own content instead.")]
+        private UnitCatalogAsset catalog;
+
+        [SerializeField, Tooltip("The enemy team of each practice round.")]
+        private PracticeEnemies enemies;
+
+        [Header("Scene references")]
+        [SerializeField, Tooltip("Plays the fights.")]
+        private BattlePlayback playback;
+
+        [SerializeField, Tooltip("The result screen whose Continue button leaves the result.")]
+        private ResultScreen results;
+
+        private IBattleMode mode;
+
+        /// <summary>Raised whenever <see cref="Phase"/> changes.</summary>
+        public event Action OnPhaseChanged;
+
+        public PrepState State => mode.State;
+        public UnitCatalogAsset Catalog => mode.Catalog;
+        public BattlePhase Phase { get; private set; } = BattlePhase.Prep;
+
+        /// <summary>True while a run is being played (the top bar then shows lives); false for the practice loop.</summary>
+        public bool IsRun => mode.Lives.HasValue;
+
+        /// <summary>The lives of the run (only while <see cref="IsRun"/>).</summary>
+        public int Lives => mode.Lives.GetValueOrDefault();
+
+        /// <summary>"Round 3" or "Floor 5": where the top bar says the player is.</summary>
+        public string ProgressText => mode.ProgressText;
+
+        public EnemyTeam Enemy => mode.Enemy;
+        public Color PlayerColor => playback.TeamAColor;
+        public Color EnemyColor => playback.TeamBColor;
+
+        /// <summary>Whether FIGHT can be pressed: it is prep time and at least one unit stands on the board.</summary>
+        public bool CanFight => Phase == BattlePhase.Prep && State.Roster.BoardCount > 0;
+
+        /// <summary>Simulates this fight and starts playing it. Does nothing unless <see cref="CanFight"/>.</summary>
+        public void StartFight()
+        {
+            if (!CanFight)
+            {
+                return;
+            }
+
+            TeamSetup teamA = State.BuildTeam(Catalog.DefinitionOf);
+            BattleResult result = BattleEngine.Simulate(mode.FightSeed, teamA, mode.BuildEnemyTeam(), ClassCounters.BuildTable());
+            playback.Play(result, UnitStartsOf(teamA, Enemy));
+            SetPhase(BattlePhase.Fight);
+        }
+
+        private void Awake()
+        {
+            RunSession session = RunSession.Current;
+            RunState run = session?.Active;
+            if (run != null && run.Phase == RunPhase.Prep)
+            {
+                mode = new RunBattleMode(run, session.ContentAsset);
+                return;
+            }
+
+            int seed = runSeed != 0 ? runSeed : UnityEngine.Random.Range(1, int.MaxValue);
+            Debug.Log("Practice loop run seed: " + seed);
+            mode = new PracticeBattleMode(catalog, enemies, seed, startingGold, goldPerRound);
+        }
+
+        private void OnEnable()
+        {
+            playback.OnFightEnded += HandleFightEnded;
+            results.OnContinueClicked += Continue;
+        }
+
+        private void OnDisable()
+        {
+            playback.OnFightEnded -= HandleFightEnded;
+            results.OnContinueClicked -= Continue;
+        }
+
+        private void HandleFightEnded(BattleResult result)
+        {
+            if (Phase != BattlePhase.Fight)
+            {
+                return;
+            }
+
+            results.SetRunSummary(mode.FightEnded(result));
+            SetPhase(BattlePhase.Result);
+        }
+
+        private void Continue()
+        {
+            playback.Stop();
+            if (mode.Continue())
+            {
+                SetPhase(BattlePhase.Prep);
+            }
+        }
+
+        private void SetPhase(BattlePhase phase)
+        {
+            Phase = phase;
+            OnPhaseChanged?.Invoke();
+        }
+
+        /// <summary>The sprites and start cells of a fight's units in unit-id order: team A (from the catalog), then the enemy team.</summary>
+        private List<UnitStart> UnitStartsOf(TeamSetup teamA, EnemyTeam enemy)
+        {
+            var starts = new List<UnitStart>();
+            foreach (UnitPlacement placement in teamA.Placements)
+            {
+                starts.Add(new UnitStart(Catalog.Get(placement.Definition.Name).BodySprite, placement.Cell));
+            }
+
+            foreach (PlacementEntry placement in enemy.Placements)
+            {
+                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell));
+            }
+
+            return starts;
+        }
+    }
+}

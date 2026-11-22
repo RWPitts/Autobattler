@@ -11,11 +11,11 @@ namespace Autobattler
     public sealed class BoardHover
     {
         private readonly VisualElement root;
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly BoardPicker board;
         private readonly BoardFocus focus;
 
-        public BoardHover(VisualElement root, PracticeLoop loop, BoardPicker board, BoardFocus focus)
+        public BoardHover(VisualElement root, BattleFlow loop, BoardPicker board, BoardFocus focus)
         {
             this.root = root;
             this.loop = loop;
@@ -27,7 +27,7 @@ namespace Autobattler
 
         private void OnPointerMove(PointerMoveEvent evt)
         {
-            bool isOverBareBoard = evt.target == root && loop.Phase == PracticePhase.Prep && !focus.IsDragging;
+            bool isOverBareBoard = evt.target == root && loop.Phase == BattlePhase.Prep && !focus.IsDragging;
             if (isOverBareBoard && board.TryGetCell(evt.position, out Cell cell) && HasUnitAt(cell))
             {
                 focus.SetHovered(cell);

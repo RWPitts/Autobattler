@@ -192,3 +192,35 @@
 .continue-button:hover {
     background-color: rgb(76, 186, 108);
 }
+
+/* The run summary on the result card: gold gained, the lives, and a note when one was lost. */
+
+.run-row {
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.run-gold {
+    margin-right: 36px;
+    font-size: 34px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+}
+
+.run-note {
+    margin-left: 24px;
+    font-size: 28px;
+    color: rgb(255, 130, 130);
+    -unity-font-style: bold;
+}
+
+.result-effects {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}

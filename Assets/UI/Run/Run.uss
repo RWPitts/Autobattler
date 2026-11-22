@@ -1,0 +1,651 @@
+/* The run's screens (Map.uxml): the start screen, the map, the stop panels and the end screen. Laid out for 1920x1080.
+   It builds on Prep.uss (chips, shop cards, star pips, the inspector, the toast) and Hearts.uss. */
+
+.run-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(14, 16, 24);
+}
+
+.screen {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+}
+
+/* Start screen */
+
+.start-screen {
+    align-items: center;
+    justify-content: center;
+}
+
+.start-title {
+    font-size: 110px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+}
+
+.start-subtitle {
+    margin-bottom: 70px;
+    font-size: 44px;
+    color: rgb(170, 178, 200);
+}
+
+.menu-button {
+    width: 440px;
+    height: 88px;
+    margin: 10px 0;
+    padding: 0;
+    font-size: 42px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+    border-width: 0;
+    border-radius: 14px;
+    -unity-font-style: bold;
+}
+
+.menu-button:hover {
+    background-color: rgb(72, 148, 240);
+}
+
+.menu-button--continue {
+    background-color: rgb(56, 160, 88);
+}
+
+.menu-button--continue:hover {
+    background-color: rgb(76, 186, 108);
+}
+
+.start-message {
+    width: 760px;
+    margin-top: 24px;
+    font-size: 28px;
+    color: rgb(255, 150, 130);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+/* Top bar of the map and the stop panels */
+
+.chip--floor {
+    width: 250px;
+}
+
+.chip--lives-map {
+    width: 210px;
+    padding: 0 10px;
+    justify-content: center;
+}
+
+/* Map */
+
+.map-canvas {
+    position: absolute;
+    left: 460px;
+    top: 104px;
+    width: 1000px;
+    height: 960px;
+}
+
+.map-links {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.stop {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    background-color: rgba(18, 20, 28, 0.92);
+    border-width: 3px;
+    border-color: rgb(90, 96, 120);
+    border-radius: 28px;
+}
+
+.stop--boss {
+    width: 92px;
+    height: 92px;
+    border-radius: 46px;
+}
+
+.stop-icon {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+}
+
+.stop--passed {
+    opacity: 0.4;
+}
+
+.stop--reachable {
+    border-color: rgb(255, 214, 64);
+    border-width: 4px;
+}
+
+.stop--reachable:hover {
+    background-color: rgb(52, 58, 82);
+}
+
+.stop--current {
+    border-color: rgb(255, 255, 255);
+    border-width: 6px;
+    background-color: rgba(255, 214, 64, 0.4);
+}
+
+.stop--fight .stop-icon,
+.stop--fight /* The legend row of the boss wears the boss stop's class for its icon; it must not take the boss marker's size. */
+.legend-row.stop--boss {
+    width: auto;
+    height: 44px;
+    border-width: 0;
+    border-radius: 0;
+}
+
+.legend-icon {
+    background-image: url("../../Art/Temp/Temp_Square.png");
+    -unity-background-image-tint-color: rgb(230, 90, 90);
+}
+
+.stop--elite .stop-icon,
+.stop--elite .legend-icon {
+    background-image: url("../../Art/Temp/Temp_Star.png");
+    -unity-background-image-tint-color: rgb(255, 150, 50);
+}
+
+.stop--event .stop-icon,
+.stop--event .legend-icon {
+    background-image: url("../../Art/Temp/Temp_Diamond.png");
+    -unity-background-image-tint-color: rgb(255, 224, 90);
+}
+
+.stop--merchant .stop-icon,
+.stop--merchant .legend-icon {
+    background-image: url("../../Art/Temp/Temp_Circle.png");
+    -unity-background-image-tint-color: rgb(90, 200, 230);
+}
+
+.stop--camp .stop-icon,
+.stop--camp .legend-icon {
+    background-image: url("../../Art/Temp/Temp_Triangle.png");
+    -unity-background-image-tint-color: rgb(110, 210, 120);
+}
+
+.stop--boss .stop-icon {
+    left: 14px;
+    top: 14px;
+    right: 14px;
+    bottom: 14px;
+}
+
+.stop--boss .stop-icon,
+.stop--boss .legend-icon {
+    background-image: url("../../Art/Temp/Temp_Hexagon.png");
+    -unity-background-image-tint-color: rgb(200, 110, 255);
+}
+
+.map-hint {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    width: 380px;
+    font-size: 28px;
+    color: rgb(200, 206, 220);
+    white-space: normal;
+}
+
+/* Side cards: the legend, the boss and the enemy preview */
+
+.side-card {
+    position: absolute;
+    padding: 14px;
+    background-color: rgba(18, 20, 28, 0.92);
+    border-width: 2px;
+    border-color: rgb(70, 74, 92);
+    border-radius: 14px;
+}
+
+.legend {
+    left: 40px;
+    top: 112px;
+    width: 280px;
+}
+
+.legend-row {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+}
+
+.legend-icon {
+    position: relative;
+    width: 32px;
+    height: 32px;
+    margin-right: 14px;
+}
+
+.legend-name {
+    font-size: 26px;
+    color: rgb(225, 228, 240);
+}
+
+.card-title {
+    margin-bottom: 8px;
+    font-size: 28px;
+    color: rgb(255, 130, 130);
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.card-hint {
+    font-size: 24px;
+    color: rgb(190, 196, 214);
+    white-space: normal;
+}
+
+.boss-card {
+    right: 40px;
+    top: 112px;
+    width: 390px;
+    border-color: rgb(200, 110, 255);
+}
+
+.boss-card .card-title {
+    color: rgb(215, 150, 255);
+}
+
+.preview-card {
+    right: 40px;
+    top: 520px;
+    width: 390px;
+    display: none;
+}
+
+.team-row {
+    flex-direction: row;
+    align-items: center;
+    height: 42px;
+}
+
+.team-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 12px;
+}
+
+.team-name {
+    flex-grow: 1;
+    font-size: 24px;
+    color: rgb(235, 238, 248);
+}
+
+.team-class {
+    margin-right: 12px;
+    font-size: 21px;
+    color: rgb(160, 168, 190);
+}
+
+.team-pips {
+    flex-direction: row;
+    width: 66px;
+    justify-content: flex-end;
+}
+
+/* Panels (events, camp, merchant, elite reward) */
+
+.overlay {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100px;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.overlay--end {
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.72);
+}
+
+.overlay--confirm {
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.panel-card {
+    padding: 30px 40px;
+    background-color: rgb(26, 29, 40);
+    border-width: 3px;
+    border-color: rgb(90, 96, 120);
+    border-radius: 18px;
+}
+
+.panel-title {
+    margin-bottom: 10px;
+    font-size: 54px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.panel-text {
+    margin-bottom: 22px;
+    font-size: 28px;
+    color: rgb(200, 206, 220);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.panel-text--big {
+    font-size: 36px;
+    color: rgb(240, 240, 245);
+}
+
+.panel-button {
+    min-width: 240px;
+    height: 68px;
+    margin: 10px 12px 0 12px;
+    padding: 0 24px;
+    font-size: 34px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+    border-width: 0;
+    border-radius: 12px;
+    -unity-font-style: bold;
+}
+
+.panel-button:hover {
+    background-color: rgb(72, 148, 240);
+}
+
+.panel-button--quiet {
+    background-color: rgb(70, 74, 92);
+}
+
+.panel-button--quiet:hover {
+    background-color: rgb(92, 98, 120);
+}
+
+/* Event */
+
+.event-card {
+    width: 980px;
+}
+
+.choice-list {
+    align-items: stretch;
+}
+
+.choice {
+    margin-bottom: 14px;
+}
+
+.choice-button {
+    height: 78px;
+    margin: 0;
+    padding: 0 24px;
+    font-size: 30px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+    border-width: 0;
+    border-radius: 12px;
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.choice-button:hover {
+    background-color: rgb(72, 148, 240);
+}
+
+.choice-button:disabled {
+    background-color: rgb(58, 62, 78);
+    color: rgb(130, 136, 154);
+    opacity: 1;
+}
+
+.choice-reason {
+    display: none;
+    margin-top: 4px;
+    font-size: 24px;
+    color: rgb(255, 130, 130);
+    -unity-text-align: middle-center;
+}
+
+.choice--unavailable .choice-reason {
+    display: flex;
+}
+
+/* Camp */
+
+.camp-card {
+    width: 900px;
+}
+
+.camp-options {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.camp-option {
+    width: 360px;
+    height: 170px;
+    margin: 0 16px;
+    padding: 12px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(34, 38, 52);
+    border-width: 3px;
+    border-color: rgb(90, 96, 120);
+    border-radius: 14px;
+}
+
+.camp-option:hover {
+    background-color: rgb(46, 52, 72);
+    border-color: rgb(52, 128, 224);
+}
+
+.camp-option:disabled {
+    opacity: 0.5;
+}
+
+.camp-option-title {
+    font-size: 44px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+}
+
+.camp-option-desc {
+    margin-top: 8px;
+    font-size: 28px;
+    color: rgb(160, 205, 255);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+/* Merchant and elite reward */
+
+.offer-panel-card {
+    width: 1000px;
+    align-items: center;
+}
+
+.offer-cards {
+    flex-direction: row;
+    justify-content: center;
+    margin: 20px 0 30px 0;
+}
+
+.offer-card {
+    width: 270px;
+    height: 268px;
+    margin: 0 14px;
+    padding: 12px;
+}
+
+.offer-card .card-top {
+    height: 78px;
+}
+
+.offer-card .card-icon {
+    width: 70px;
+    height: 70px;
+}
+
+.offer-stars {
+    flex-direction: row;
+    margin-top: 6px;
+}
+
+.offer-stars .star-pip {
+    width: 14px;
+    height: 14px;
+    margin: 0 4px 0 2px;
+}
+
+.offer-action {
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    height: 44px;
+    font-size: 28px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(56, 160, 88);
+    border-radius: 8px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.offer-card--blocked .offer-action {
+    background-color: rgb(110, 62, 62);
+}
+
+/* While a panel is open over the map, the cards and the hint beside the map step aside. */
+
+.map--panel-open .side-card,
+.map--panel-open .map-hint {
+    display: none;
+}
+
+.army-title {
+    margin-bottom: 10px;
+    font-size: 24px;
+    color: rgb(160, 168, 190);
+}
+
+.army-strip {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-height: 74px;
+}
+
+.army-slot {
+    width: 66px;
+    height: 70px;
+    margin: 3px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(18, 20, 28, 0.75);
+    border-width: 2px;
+    border-color: rgb(70, 74, 92);
+    border-radius: 8px;
+}
+
+.army-slot--board {
+    border-color: rgb(255, 214, 64);
+}
+
+.army-slot .slot-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 14px;
+}
+
+.army-slot .star-pips {
+    bottom: 5px;
+}
+
+.army-slot .star-pip {
+    width: 9px;
+    height: 9px;
+    margin: 0 2px;
+}
+
+/* Confirm */
+
+.confirm-card {
+    width: 760px;
+}
+
+.confirm-buttons {
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* End screen */
+
+.end-card {
+    width: 820px;
+    align-items: center;
+}
+
+.end-banner {
+    margin-bottom: 8px;
+    font-size: 96px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.end-banner--victory {
+    color: rgb(255, 214, 64);
+}
+
+.end-banner--defeat {
+    color: rgb(255, 110, 110);
+}
+
+.end-stats {
+    margin: 10px 0 24px 0;
+    align-items: center;
+}
+
+.end-stat {
+    font-size: 38px;
+    color: rgb(235, 238, 248);
+}
+
+/* Messages and floating text */
+
+.run-root .toast {
+    left: 660px;
+    top: 1000px;
+    width: 600px;
+}
+
+.float-text {
+    position: absolute;
+    width: 360px;
+    margin-left: -180px;
+    font-size: 40px;
+    color: rgb(150, 205, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}

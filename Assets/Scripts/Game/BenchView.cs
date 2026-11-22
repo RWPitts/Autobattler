@@ -13,13 +13,13 @@ namespace Autobattler
         private const string SELECTED_CLASS = "bench-slot--selected";
         private const string LIFTED_CLASS = "bench-slot--lifted";
 
-        private readonly PracticeLoop loop;
+        private readonly BattleFlow loop;
         private readonly UnitSelection selection;
         private readonly PlacementSettings settings;
         private readonly VisualElement bench;
         private readonly SlotElements[] slots = new SlotElements[RunRules.BENCH_SLOTS];
 
-        public BenchView(VisualElement root, PracticeLoop loop, UnitSelection selection, PlacementSettings settings)
+        public BenchView(VisualElement root, BattleFlow loop, UnitSelection selection, PlacementSettings settings)
         {
             this.loop = loop;
             this.selection = selection;

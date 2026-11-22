@@ -14,7 +14,7 @@ namespace Autobattler
     public sealed class PrepBoardView : MonoBehaviour
     {
         [SerializeField, Tooltip("The practice loop whose prep state and enemy team are drawn.")]
-        private PracticeLoop loop;
+        private BattleFlow loop;
 
         [SerializeField, Tooltip("The prefab spawned for every unit.")]
         private UnitView unitPrefab;
@@ -111,30 +111,33 @@ namespace Autobattler
             target.position = anchorBottom ? restPosition + Vector3.down * ((1f - scale.y) * 0.5f * BoardLayout.CELL_SIZE) : restPosition;
         }
 
+        private PrepState state;
+
         private void Start()
         {
-            loop.State.OnChanged += Rebuild;
+            state = loop.State;
+            state.OnChanged += Rebuild;
             loop.OnPhaseChanged += HandlePhaseChanged;
             Rebuild();
         }
 
         private void OnDestroy()
         {
-            if (loop == null)
+            // A run's prep state outlives this scene, so it must always be let go of, even when the flow is already gone.
+            if (state != null)
             {
-                return;
+                state.OnChanged -= Rebuild;
             }
 
-            loop.OnPhaseChanged -= HandlePhaseChanged;
-            if (loop.State != null)
+            if (loop != null)
             {
-                loop.State.OnChanged -= Rebuild;
+                loop.OnPhaseChanged -= HandlePhaseChanged;
             }
         }
 
         private void HandlePhaseChanged()
         {
-            bool isPrep = loop.Phase == PracticePhase.Prep;
+            bool isPrep = loop.Phase == BattlePhase.Prep;
             unitsRoot.gameObject.SetActive(isPrep);
             if (isPrep)
             {
@@ -144,7 +147,7 @@ namespace Autobattler
 
         private void Rebuild()
         {
-            if (loop.Phase != PracticePhase.Prep)
+            if (loop.Phase != BattlePhase.Prep)
             {
                 return;
             }

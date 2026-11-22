@@ -93,3 +93,81 @@ inspector.counter_strong,Strong vs {0}
 inspector.counter_weak,Weak vs {0}
 inspector.merge_hint,Buying merges into a {0}★
 targets.button,Show targets: {0}
+start.title,Shattered Realms
+start.subtitle,Act 1
+start.new_run,New Run
+start.continue,Continue
+start.save_invalid,Your saved run could not be loaded. You can start a new run.
+confirm.new_run,Start a new run? Your saved run will be lost.
+confirm.new_run.yes,New Run
+common.cancel,Cancel
+floor.label,Floor {0}
+map.floor_of,Floor {0} / {1}
+map.floor_start,Start
+map.hint.first,Choose where your run begins.
+map.hint.next,Choose your next stop.
+map.legend,Stops
+stop.fight,Fight
+stop.elite,Elite
+stop.event,Event
+stop.merchant,Merchant
+stop.camp,Camp
+stop.boss,Boss
+stop.hint.event,Something strange awaits. You pick how to deal with it.
+stop.hint.merchant,Buy two-star units with your gold.
+stop.hint.camp,"Rest to regain a life, or train for XP."
+preview.title_fight,Enemy team
+preview.title_elite,Elite team
+preview.title_boss,The boss waits here
+preview.unit_stars,{0} ({1})
+reason.would_end_run,Would cost your last life
+merchant.title,Merchant
+merchant.subtitle,Fine units at fair prices.
+merchant.buy,Buy
+merchant.leave,Leave
+reward.title,Elite spoils
+reward.subtitle,"Take one unit, or skip."
+reward.take,Take
+reward.skip,Skip
+reward.free,Free
+reward.merge_confirm,Taking this merges into a {0}★
+reward.merge_confirm.yes,Take it
+army.title,"Your army: {0}/{1} on the board, {2}/{3} on the bench"
+inspector.offer_cost,Costs {0} gold
+inspector.offer_free,A free reward
+camp.title,Camp
+camp.text,A quiet fire in the ruins. What will you do?
+camp.rest,Rest
+camp.rest_desc,Regain {0} life
+camp.rest_full,Your lives are full
+camp.train,Train
+camp.train_desc,Gain {0} XP
+camp.xp_gained,+{0} XP
+end.victory,Act 1 cleared
+end.victory_sub,The boss has fallen.
+end.defeat,Defeat
+end.defeat_sub,Your lives ran out.
+end.floor_reached,Floor reached: {0}
+end.fights_won,Fights won: {0}
+end.fights_lost,Fights lost: {0}
+end.fights_drawn,Fights drawn: {0}
+end.back,Back to start
+result.gold_gained,+{0} gold
+result.life_lost,You lost a life
+event.temp_blood_altar.title,Blood Altar
+event.temp_blood_altar.text,"A cracked altar hums with hungry power. It pays well, but only in blood."
+event.temp_blood_altar.choice_0,"Offer your blood: lose a life, gain a random 2★ unit"
+event.temp_blood_altar.choice_1,Leave
+event.temp_scholar.title,Wandering Scholar
+event.temp_scholar.text,"A scholar offers a crash course in tactics, for a fee."
+event.temp_scholar.choice_0,Pay 5 gold: gain 6 XP
+event.temp_scholar.choice_1,Leave
+event.temp_old_chest.title,Abandoned Chest
+event.temp_old_chest.text,"A chest sits in the road, half open. You can only carry so much."
+event.temp_old_chest.choice_0,Take the coins: gain 6 gold
+event.temp_old_chest.choice_1,Take the recruit hiding inside: gain a random 1★ unit
+event.temp_cursed_hoard.title,Cursed Hoard
+event.temp_cursed_hoard.text,"Gold glitters in a ruined vault, but the walls whisper threats."
+event.temp_cursed_hoard.choice_0,"Take it all: gain 12 gold, lose a life"
+event.temp_cursed_hoard.choice_1,Take a handful: gain 4 gold
+event.temp_cursed_hoard.choice_2,Walk away
