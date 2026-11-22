@@ -1,0 +1,160 @@
+namespace Autobattler.Simulation
+{
+    /// <summary>Decides whether a unit can cast this tick and, when it does, queues the ability's effects.</summary>
+    internal sealed class AbilitySystem
+    {
+        private readonly BattleState state;
+        private readonly BattleGrid grid;
+        private readonly PendingEffects effects;
+
+        public AbilitySystem(BattleState state, BattleGrid grid, PendingEffects effects)
+        {
+            this.state = state;
+            this.grid = grid;
+            this.effects = effects;
+        }
+
+        /// <summary>
+        /// A cast needs full mana and a valid target; the caller has already checked that the unit may act. A
+        /// leap also needs a free cell to land on, and a unit that can move if that cell is not where it stands.
+        /// When this returns false the unit carries on as normal (attack or move) and keeps its mana.
+        /// </summary>
+        public bool TryPlanCast(BattleUnit caster, Cell? blockedCell, out UnitIntent intent)
+        {
+            intent = default;
+            AbilityDefinition ability = caster.Ability;
+            if (!caster.IsManaFull)
+            {
+                return false;
+            }
+
+            BattleUnit target = FindTarget(caster, ability);
+            if (target == null)
+            {
+                return false;
+            }
+
+            if (!ability.HasLeap)
+            {
+                intent = UnitIntent.Cast(target);
+                return true;
+            }
+
+            if (!TryFindLandingCell(caster, target, blockedCell, out Cell landing))
+            {
+                return false;
+            }
+
+            if (landing == caster.Cell)
+            {
+                intent = UnitIntent.Cast(target);
+                return true;
+            }
+
+            if (!caster.Status.CanMove(state.Tick))
+            {
+                return false;
+            }
+
+            intent = UnitIntent.CastWithLeap(target, landing);
+            return true;
+        }
+
+        /// <summary>Casts the ability: queues its effects and uses up the unit's mana and action.</summary>
+        public void Execute(BattleUnit caster, UnitIntent intent)
+        {
+            BattleUnit target = intent.Target;
+            state.Emit(BattleEvent.Cast(state.Tick, caster.Id, target.Id));
+            caster.ResetMana();
+            caster.AttackCooldown = caster.Definition.AttackInterval;
+
+            foreach (AbilityEffect effect in caster.Ability.Effects)
+            {
+                switch (effect.Kind)
+                {
+                    case AbilityEffectKind.Damage:
+                        DealDamage(caster, target, effect);
+                        break;
+                    case AbilityEffectKind.Heal:
+                        effects.AddHeal(caster, target, effect.Amount);
+                        break;
+                    case AbilityEffectKind.Leap:
+                        caster.Target = target;
+                        break;
+                    case AbilityEffectKind.Stun:
+                        effects.AddStatus(caster, target, StatusKind.Stun, effect.Amount);
+                        break;
+                    case AbilityEffectKind.Root:
+                        effects.AddStatus(caster, target, StatusKind.Root, effect.Amount);
+                        break;
+                }
+            }
+        }
+
+        private BattleUnit FindTarget(BattleUnit caster, AbilityDefinition ability)
+        {
+            switch (ability.Targeting)
+            {
+                case AbilityTargeting.CurrentTarget:
+                    bool inRange = BattleGrid.Distance(caster.Cell, caster.Target.Cell) <= caster.Definition.AttackRange;
+                    return inRange ? caster.Target : null;
+                case AbilityTargeting.MostHurtAlly:
+                    return Targeting.FindMostHurtAlly(state, caster);
+                default:
+                    return Targeting.FindBacklineEnemy(state, caster);
+            }
+        }
+
+        /// <summary>
+        /// The free cell next to the target that is nearest to the caster. Ties go to the first cell in the caster's
+        /// neighbour order. The caster's own cell counts as free if it is already next to the target.
+        /// </summary>
+        private bool TryFindLandingCell(BattleUnit caster, BattleUnit target, Cell? blockedCell, out Cell landing)
+        {
+            landing = default;
+            bool found = false;
+            int bestDistance = int.MaxValue;
+
+            for (int i = 0; i < BattleGrid.NEIGHBOUR_COUNT; i++)
+            {
+                if (!BattleGrid.TryGetNeighbour(caster.Team, target.Cell, i, out Cell candidate))
+                {
+                    continue;
+                }
+
+                bool isOwnCell = candidate == caster.Cell;
+                if (!isOwnCell && (!grid.IsFree(candidate) || candidate == blockedCell))
+                {
+                    continue;
+                }
+
+                int distance = BattleGrid.Distance(caster.Cell, candidate);
+                if (!found || distance < bestDistance)
+                {
+                    landing = candidate;
+                    bestDistance = distance;
+                    found = true;
+                }
+            }
+
+            return found;
+        }
+
+        private void DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect)
+        {
+            if (effect.Radius == 0)
+            {
+                effects.AddDamage(caster, target, effect.Amount, effect.DamageType, false);
+                return;
+            }
+
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit.IsAlive && unit.Team != caster.Team && BattleGrid.Distance(target.Cell, unit.Cell) <= effect.Radius)
+                {
+                    effects.AddDamage(caster, unit, effect.Amount, effect.DamageType, false);
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,61 @@
+using System;
+using System.Collections.Generic;
+
+namespace Autobattler.Simulation
+{
+    /// <summary>Who an ability is cast on.</summary>
+    public enum AbilityTargeting
+    {
+        /// <summary>The unit's current attack target, which must be within attack range.</summary>
+        CurrentTarget,
+
+        /// <summary>The living ally (the caster included) with the lowest HP fraction that is missing some HP.</summary>
+        MostHurtAlly,
+
+        /// <summary>The enemy in the back-most row, lowest column on ties, at any distance.</summary>
+        EnemyBackline
+    }
+
+    /// <summary>A named list of effects cast on one target. Healing goes with MostHurtAlly; everything else is hostile.</summary>
+    public sealed class AbilityDefinition
+    {
+        private readonly AbilityEffect[] effects;
+
+        public AbilityDefinition(string name, AbilityTargeting targeting, params AbilityEffect[] effects)
+        {
+            if (effects == null || effects.Length == 0)
+            {
+                throw new ArgumentException("An ability needs at least one effect.", nameof(effects));
+            }
+
+            Name = name;
+            Targeting = targeting;
+            this.effects = (AbilityEffect[])effects.Clone();
+
+            foreach (AbilityEffect effect in this.effects)
+            {
+                ValidateEffect(effect);
+                HasLeap |= effect.Kind == AbilityEffectKind.Leap;
+            }
+        }
+
+        public string Name { get; }
+        public AbilityTargeting Targeting { get; }
+        public bool HasLeap { get; }
+        public IReadOnlyList<AbilityEffect> Effects => effects;
+
+        private void ValidateEffect(AbilityEffect effect)
+        {
+            bool isHeal = effect.Kind == AbilityEffectKind.Heal;
+            if (isHeal != (Targeting == AbilityTargeting.MostHurtAlly))
+            {
+                throw new ArgumentException("Heal effects go with MostHurtAlly targeting, and nothing else does.");
+            }
+
+            if (effect.Kind == AbilityEffectKind.Leap && Targeting != AbilityTargeting.EnemyBackline)
+            {
+                throw new ArgumentException("A leap needs EnemyBackline targeting.");
+            }
+        }
+    }
+}

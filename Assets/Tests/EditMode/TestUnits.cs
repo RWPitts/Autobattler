@@ -1,0 +1,82 @@
+using System.Collections.Generic;
+
+namespace Autobattler.Simulation.Tests
+{
+    /// <summary>Placeholder units for the tests. They are not the real roster.</summary>
+    internal static class TestUnits
+    {
+        public const int BIG_HP = 100000;
+
+        private static readonly AbilityDefinition BACKLINE_LEAP = new AbilityDefinition(
+            "Backline Leap", AbilityTargeting.EnemyBackline, AbilityEffect.Leap(), AbilityEffect.Damage(DamageType.Physical, 120));
+
+        private static readonly AbilityDefinition FIREBALL = new AbilityDefinition(
+            "Fireball", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 90, 1));
+
+        private static readonly AbilityDefinition MEND = new AbilityDefinition(
+            "Mend", AbilityTargeting.MostHurtAlly, AbilityEffect.Heal(100));
+
+        public static UnitDefinition Tank()
+        {
+            return new UnitDefinition("Tank", maxHp: 600, attackDamage: 20, armor: 40, magicResist: 20, classId: 0);
+        }
+
+        public static UnitDefinition Diver()
+        {
+            return new UnitDefinition("Diver", maxHp: 350, attackDamage: 35, armor: 10, moveInterval: 8, maxMana: 50, classId: 1, ability: BACKLINE_LEAP);
+        }
+
+        public static UnitDefinition Archer()
+        {
+            return new UnitDefinition("Archer", maxHp: 300, attackDamage: 30, armor: 5, attackRange: 4, attackInterval: 15, classId: 2);
+        }
+
+        public static UnitDefinition Mage()
+        {
+            return new UnitDefinition("Mage", maxHp: 280, attackDamage: 15, attackDamageType: DamageType.Magic, magicResist: 15,
+                attackRange: 3, attackInterval: 25, maxMana: 60, classId: 3, ability: FIREBALL);
+        }
+
+        public static UnitDefinition Healer()
+        {
+            return new UnitDefinition("Healer", maxHp: 300, attackDamage: 10, attackDamageType: DamageType.Magic, magicResist: 10,
+                attackRange: 3, maxMana: 40, classId: 4, ability: MEND);
+        }
+
+        public static IReadOnlyList<UnitDefinition> AllTypes()
+        {
+            return new[] { Tank(), Diver(), Archer(), Mage(), Healer() };
+        }
+
+        /// <summary>A unit that never has to move: its range covers the whole board.</summary>
+        public static UnitDefinition Turret(int maxHp = BIG_HP, int attackDamage = 1, int armor = 0)
+        {
+            return new UnitDefinition("Turret", maxHp, attackDamage, armor: armor, attackRange: 6);
+        }
+
+        public static UnitDefinition Melee(
+            int maxHp = BIG_HP,
+            int attackDamage = 1,
+            int attackInterval = SimulationRules.DEFAULT_ATTACK_INTERVAL,
+            int moveInterval = SimulationRules.DEFAULT_MOVE_INTERVAL,
+            int armor = 0,
+            int critEvery = SimulationRules.DEFAULT_CRIT_EVERY,
+            int maxMana = SimulationRules.DEFAULT_MAX_MANA,
+            int classId = 0,
+            AbilityDefinition ability = null)
+        {
+            return new UnitDefinition("Melee", maxHp, attackDamage, armor: armor, attackInterval: attackInterval, moveInterval: moveInterval,
+                critEvery: critEvery, maxMana: maxMana, classId: classId, ability: ability);
+        }
+
+        /// <summary>A unit that shoots from anywhere on the board.</summary>
+        public static UnitDefinition Shooter(
+            int maxHp = BIG_HP,
+            int attackDamage = 1,
+            int maxMana = SimulationRules.DEFAULT_MAX_MANA,
+            AbilityDefinition ability = null)
+        {
+            return new UnitDefinition("Shooter", maxHp, attackDamage, attackRange: 6, maxMana: maxMana, ability: ability);
+        }
+    }
+}

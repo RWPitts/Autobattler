@@ -1,0 +1,213 @@
+using System;
+
+namespace Autobattler.Simulation
+{
+    /// <summary>
+    /// The fight loop. A fight is a pure function of (seed, team A, team B). Each tick every unit decides from
+    /// the same snapshot, then casts and attacks queue their effects, steps are taken, all damage and healing
+    /// land, and only then do deaths resolve.
+    /// </summary>
+    public sealed class BattleEngine
+    {
+        private static readonly StatusKind[] ALL_STATUS_KINDS = { StatusKind.Stun, StatusKind.Root };
+
+        private readonly BattleState state;
+        private readonly PendingEffects pending;
+        private readonly AbilitySystem abilities;
+        private readonly ActionPlanner planner;
+        private readonly UnitIntent[] intents;
+
+        private BattleEngine(BattleState state)
+        {
+            this.state = state;
+            pending = new PendingEffects(state);
+            abilities = new AbilitySystem(state, state.Grid, pending);
+            planner = new ActionPlanner(state, new PathFinder(state.Grid), abilities);
+            intents = new UnitIntent[state.Units.Length];
+        }
+
+        /// <summary>Plays a whole fight with no class counters.</summary>
+        public static BattleResult Simulate(int seed, TeamSetup teamA, TeamSetup teamB)
+        {
+            return Simulate(seed, teamA, teamB, CounterTable.NONE);
+        }
+
+        public static BattleResult Simulate(int seed, TeamSetup teamA, TeamSetup teamB, CounterTable counters)
+        {
+            if (teamA == null)
+            {
+                throw new ArgumentNullException(nameof(teamA));
+            }
+
+            if (teamB == null)
+            {
+                throw new ArgumentNullException(nameof(teamB));
+            }
+
+            if (counters == null)
+            {
+                throw new ArgumentNullException(nameof(counters));
+            }
+
+            return new BattleEngine(new BattleState(seed, teamA, teamB, counters)).Run();
+        }
+
+        private BattleResult Run()
+        {
+            BattleWinner? winner = FindWinner();
+            while (winner == null && state.Tick < SimulationRules.MAX_TICKS)
+            {
+                PlayTick();
+                winner = FindWinner();
+                if (winner == null)
+                {
+                    FinishTick();
+                    state.Tick++;
+                }
+            }
+
+            BattleWinner result = winner ?? BattleWinner.Draw;
+            state.Emit(BattleEvent.FightEnded(state.Tick, result));
+            return new BattleResult(result, state.Tick, state.Events, CollectFinalStates());
+        }
+
+        private void PlayTick()
+        {
+            for (int i = 0; i < intents.Length; i++)
+            {
+                BattleUnit unit = state.Units[i];
+                intents[i] = unit.IsAlive ? planner.Plan(unit) : default;
+            }
+
+            MoveResolver.Resolve(intents, state.Units);
+
+            for (int i = 0; i < intents.Length; i++)
+            {
+                Act(state.Units[i], intents[i]);
+            }
+
+            for (int i = 0; i < intents.Length; i++)
+            {
+                TakeStep(state.Units[i], intents[i]);
+            }
+
+            pending.ApplyAll();
+            ResolveDeaths();
+        }
+
+        private void Act(BattleUnit unit, UnitIntent intent)
+        {
+            if (intent.Kind == IntentKind.Attack)
+            {
+                Attack(unit, intent.Target);
+            }
+            else if (intent.Kind == IntentKind.Cast && !intent.IsBlocked)
+            {
+                abilities.Execute(unit, intent);
+            }
+        }
+
+        private void Attack(BattleUnit attacker, BattleUnit target)
+        {
+            UnitDefinition definition = attacker.Definition;
+            attacker.BasicAttackCount++;
+            bool isCrit = definition.CritEvery > 0 && attacker.BasicAttackCount % definition.CritEvery == 0;
+
+            state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
+            pending.AddDamage(attacker, target, attacker.AttackDamage, definition.AttackDamageType, isCrit);
+            attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
+            attacker.AttackCooldown = definition.AttackInterval;
+        }
+
+        private void TakeStep(BattleUnit unit, UnitIntent intent)
+        {
+            if (!intent.HasDestination || intent.IsBlocked)
+            {
+                return;
+            }
+
+            Cell from = unit.Cell;
+            state.Grid.Move(unit, intent.Destination);
+            if (intent.Kind == IntentKind.Move)
+            {
+                unit.MoveCooldown = unit.Definition.MoveInterval;
+            }
+
+            state.Emit(BattleEvent.Moved(state.Tick, unit.Id, from, intent.Destination));
+        }
+
+        private void ResolveDeaths()
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit.IsAlive && unit.Hp <= 0)
+                {
+                    unit.MarkDead();
+                    state.Grid.Remove(unit);
+                    state.Emit(BattleEvent.Died(state.Tick, unit.Id));
+                }
+            }
+        }
+
+        private void FinishTick()
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (!unit.IsAlive)
+                {
+                    continue;
+                }
+
+                if (unit.AttackCooldown > 0)
+                {
+                    unit.AttackCooldown--;
+                }
+
+                if (unit.MoveCooldown > 0)
+                {
+                    unit.MoveCooldown--;
+                }
+
+                foreach (StatusKind kind in ALL_STATUS_KINDS)
+                {
+                    if (unit.Status.EndIfExpired(kind, state.Tick))
+                    {
+                        state.Emit(BattleEvent.StatusEnded(state.Tick, unit.Id, kind));
+                    }
+                }
+            }
+        }
+
+        /// <summary>The winner once a side has no living units (a draw if both fell this tick); null while both fight on.</summary>
+        private BattleWinner? FindWinner()
+        {
+            bool teamAAlive = state.HasLivingUnits(Team.TeamA);
+            bool teamBAlive = state.HasLivingUnits(Team.TeamB);
+
+            if (teamAAlive && teamBAlive)
+            {
+                return null;
+            }
+
+            if (!teamAAlive && !teamBAlive)
+            {
+                return BattleWinner.Draw;
+            }
+
+            return teamAAlive ? BattleWinner.TeamA : BattleWinner.TeamB;
+        }
+
+        private UnitFinalState[] CollectFinalStates()
+        {
+            var finalStates = new UnitFinalState[state.Units.Length];
+            for (int i = 0; i < finalStates.Length; i++)
+            {
+                BattleUnit unit = state.Units[i];
+                finalStates[i] = new UnitFinalState(unit.Id, unit.Team, unit.Definition, unit.StarLevel, unit.Cell,
+                    Math.Max(0, unit.Hp), unit.MaxHp, unit.Mana, unit.IsAlive);
+            }
+
+            return finalStates;
+        }
+    }
+}
