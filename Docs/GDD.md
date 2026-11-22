@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v2.5)
+# Game Design Document: Shattered Realms (v2.6)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
@@ -59,6 +59,22 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 26. **First-target preview:** hovering or dragging a unit shows a line to the unit it will attack first, and a "Show
     targets" toggle shows every unit's line. Only the first target is shown, never the rest of the fight.
 
+**v2.6** (the Act 1 run; section 1, "The Act map" and "Saving")
+
+27. **Map shape:** 13 floors plus the boss, branching. Floors 1–3 are fights only, elites start at floor 4, every
+    path can reach a merchant in floors 5–10, and floor 13 is all camps.
+28. **Enemy preview on the map:** hovering a fight or elite shows its enemy team; the boss is always shown.
+29. **Results:** a win earns a gold bonus, a draw costs nothing, a loss costs a life. The run continues until 0 lives.
+    The boss must be beaten; losing to it costs a life and the fight is retried.
+30. **Income:** after every fight, 4 + floor number gold (cap 12), +2 for a win. The run starts with 10 gold.
+31. **Rewards until gear exists:** elites give a pick of 1 of 3 free units; the merchant sells 2★ units at 3× price.
+32. **Camp in Act 1:** regain a life, or +4 XP.
+33. **Events:** 4 placeholder events with trade-offs until the real ones (build step 6).
+34. **Enemies:** placeholder groups by stage (9 normal, 3 elite, 1 boss); the boss's build-punishing twist comes with
+    the real content.
+35. **Saving:** automatic at every stop and after every fight; quitting mid-prep resumes at the start of that prep
+    with the same shop.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -67,9 +83,10 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   boss) with no forced PvP and no turn timers.
 - **Full build depth:** recruit D&D-style classes, merge duplicates into 2★ / 3★, raise the party level to field more
   units, and equip Weapon, Armor and Trinket slots that boost stats or grant / override abilities.
-- **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; the run ends at 0. Online battles never
-  cost lives.
-- **Economy:** gold income rises each floor. No interest in v1. Exact numbers are set when the run is built.
+- **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; a draw costs nothing. The run continues
+  after a loss and ends at 0 lives. Online battles never cost lives.
+- **Economy:** the run starts with 10 gold. After every fight: 4 + floor number gold (capped at 12), plus 2 for a win.
+  Non-fight stops give no gold. No interest in v1. These are first numbers, tuned with the real content.
 
 ### Units and roster
 
@@ -90,16 +107,34 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 
 ### The Act map
 
+- **Shape:** 13 floors plus the Act boss, branching like Slay the Spire, generated from the run seed. Each floor has 3–4
+  stops, each linked to 1–2 stops on the next floor.
+  - Floors 1–3 are fights only, so the player can build a board first.
+  - Elites start at floor 4, about 2–3 on any path.
+  - Every path can reach at least one merchant in floors 5–10.
+  - Floor 13 is all camps, right before the boss.
+  - About half the stops are fights.
 - **Stop types:**
-  - **Fight:** a normal campaign fight.
-  - **Elite:** a harder fight that drops gear; the main source of gear in a run.
-  - **Merchant:** buy gear or rare units with gold.
-  - **Event:** a short story choice with a trade-off (e.g. lose a life for a strong item).
-  - **Camp:** a safe stop to regain a life, or upgrade one piece of gear once forging opens in Act 2.
-  - **Act boss:** ends each Act.
-- **Enemies:** each Act has a pool of hand-made enemy groups, drawn at random per stop. Each group can demand a
-  different answer (heavy armor, a fast backline dive, summoners).
+  - **Fight:** a normal campaign fight, with prep first.
+  - **Elite:** a harder fight that drops gear; the main source of gear in a run. Until gear exists (build step 5), an
+    elite win offers a pick of 1 of 3 free units, one of them a higher-cost unit.
+  - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units already at 2★ for 3× their
+    price.
+  - **Event:** a short story choice with a trade-off (e.g. lose a life for a strong unit).
+  - **Camp:** a safe stop. In Act 1: regain a life, or take +4 XP. From Act 2, upgrading one piece of gear is added.
+  - **Act boss:** ends each Act. It must be beaten: a loss costs a life, and the fight is retried after another prep.
+- **Results:** a win earns the +2 gold bonus; a draw costs nothing and earns no bonus; a loss costs a life.
+- **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and stars). The boss is always
+  shown. Path choice can plan around counters.
+- **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop.
+  Each group can demand a different answer (heavy armor, a fast backline dive, summoners).
 - **Bosses:** designed by hand. Each Act boss has a twist that punishes one kind of build.
+- **Run length:** about 8–9 fights per path, roughly 20–25 minutes for Act 1.
+
+### Saving
+
+- The run saves automatically at every stop and after every fight. The start screen offers New Run and Continue.
+- Quitting mid-prep resumes at the start of that prep with the same shop, so reloading can't re-roll a shop.
 
 ### Teaching and unlocks
 
