@@ -196,32 +196,39 @@ namespace Autobattler.Run.Tests
             return problems;
         }
 
-        /// <summary>No elite before floor 4 (or on the camp and boss floors), and the boss is the boss floor's only stop.</summary>
+        /// <summary>Elites only on floors 4 to 12 and never on every stop of a floor, and the boss is the boss floor's only stop.</summary>
         public static List<string> EliteFloorProblems(ActMap map)
         {
             var problems = new List<string>();
             for (int floor = 1; floor <= map.FloorCount; floor++)
             {
+                int elites = 0;
                 foreach (MapStop stop in map.Floor(floor))
                 {
-                    bool eliteAllowed = floor >= RunRules.ELITE_FIRST_FLOOR && floor < RunRules.CAMP_FLOOR;
+                    bool eliteAllowed = floor >= RunRules.ELITE_FIRST_FLOOR && floor <= RunRules.ELITE_LAST_FLOOR;
                     bool bossOk = (stop.Type == StopType.Boss) == (floor == RunRules.BOSS_FLOOR);
+                    elites += stop.Type == StopType.Elite ? 1 : 0;
                     if ((stop.Type == StopType.Elite && !eliteAllowed) || !bossOk)
                     {
                         problems.Add(stop.Id + " is a " + stop.Type);
                     }
+                }
+
+                if (elites == map.Floor(floor).Count)
+                {
+                    problems.Add("floor " + floor + " is all elites");
                 }
             }
 
             return problems;
         }
 
-        /// <summary>Every path from floor 1 to the boss meets 2 or 3 elites.</summary>
+        /// <summary>The safest path from floor 1 to the boss meets exactly 1 elite and the riskiest 3 or 4.</summary>
         public static List<string> ElitePathProblems(ActMap map)
         {
             var problems = new List<string>();
             (int fewest, int most) = ElitesOnPaths(map);
-            if (fewest < RunRules.MIN_ELITES_PER_PATH || most > RunRules.MAX_ELITES_PER_PATH)
+            if (fewest != 1 || most < 3 || most > 4)
             {
                 problems.Add("paths hold " + fewest + " to " + most + " elites");
             }

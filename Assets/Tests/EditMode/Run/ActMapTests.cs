@@ -80,30 +80,70 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ElitesStartAtFloorFourAndTheBossIsOnTheBossFloor()
+        public void ElitesSitOnSingleStopsOfFloorsFourToTwelveNeverOnAWholeFloor()
         {
             AssertRuleHolds(MapProbe.EliteFloorProblems);
         }
 
         [Test]
-        public void EveryPathFromFloorOneToTheBossMeetsTwoOrThreeElites()
+        public void TheSafestPathMeetsExactlyOneEliteAndTheRiskiestThreeOrFour()
         {
             AssertRuleHolds(MapProbe.ElitePathProblems);
         }
 
         [Test]
-        public void SomeMapsHaveAnEliteOnFloorFour()
+        public void BothTargetsForTheRiskiestPathAreDrawn()
         {
-            bool anyEarly = false;
+            var riskiest = new HashSet<int>();
             foreach (int seed in Seeds())
             {
-                foreach (MapStop stop in MapFor(seed).Floor(RunRules.ELITE_FIRST_FLOOR))
+                riskiest.Add(MapProbe.ElitesOnPaths(MapFor(seed)).Most);
+            }
+
+            Assert.That(riskiest, Is.EquivalentTo(new[] { 3, 4 }));
+        }
+
+        [Test]
+        public void ElitesAreScatteredOverEveryFloorFromFourToTwelve()
+        {
+            var floorsWithElites = new HashSet<int>();
+            foreach (int seed in Seeds())
+            {
+                foreach (MapStop elite in StopsOf(MapFor(seed), StopType.Elite))
                 {
-                    anyEarly |= stop.Type == StopType.Elite;
+                    floorsWithElites.Add(elite.Id.Floor);
                 }
             }
 
-            Assert.That(anyEarly, "no map had an elite on floor 4");
+            for (int floor = RunRules.ELITE_FIRST_FLOOR; floor <= RunRules.ELITE_LAST_FLOOR; floor++)
+            {
+                Assert.That(floorsWithElites, Does.Contain(floor), "no map had an elite on floor " + floor);
+            }
+        }
+
+        [Test]
+        public void AMapHasBetweenOneAndAHandfulOfElitesAndSomeFloorsHaveNone()
+        {
+            foreach (int seed in new[] { 1, 2, 3, 4, 5, 6, 7, 8 })
+            {
+                ActMap map = MapFor(seed);
+                int elites = 0;
+                int floorsWithElite = 0;
+                for (int floor = RunRules.ELITE_FIRST_FLOOR; floor <= RunRules.ELITE_LAST_FLOOR; floor++)
+                {
+                    int onFloor = 0;
+                    foreach (MapStop stop in map.Floor(floor))
+                    {
+                        onFloor += stop.Type == StopType.Elite ? 1 : 0;
+                    }
+
+                    elites += onFloor;
+                    floorsWithElite += onFloor > 0 ? 1 : 0;
+                }
+
+                Assert.That(elites, Is.InRange(2, 14), "seed " + seed);
+                Assert.That(floorsWithElite, Is.LessThan(RunRules.ELITE_LAST_FLOOR - RunRules.ELITE_FIRST_FLOOR + 1), "seed " + seed);
+            }
         }
 
         [Test]
@@ -307,24 +347,56 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMapWithOneGateFloorTurnedIntoFightsFailsTheEliteCheck()
+        public void AMapWithAPathThatMeetsNoEliteFailsTheEliteCheck()
         {
             ActMap map = MapFor(1);
-            int gate = FirstFullEliteFloor(map);
-            ActMap weakened = Retyped(map, stop => stop.Id.Floor == gate ? StopType.Fight : stop.Type);
+            ActMap none = Retyped(map, stop => stop.Type == StopType.Elite ? StopType.Fight : stop.Type);
 
-            Assert.That(MapChecker.ElitesPerPathInRange(weakened), Is.False);
-            Assert.That(MapProbe.ElitePathProblems(weakened), Is.Not.Empty);
+            Assert.That(MapChecker.ElitesOnPathsInRange(none), Is.False);
+            Assert.That(MapProbe.ElitePathProblems(none), Is.Not.Empty);
         }
 
         [Test]
-        public void AMapWithAllElitesOnTwoMoreFloorsFailsTheEliteCheck()
+        public void AMapWhereEveryPathMeetsTwoElitesFailsBecauseNoPathIsSafe()
         {
             ActMap map = MapFor(1);
             ActMap heavy = Retyped(map, stop => stop.Id.Floor == 4 || stop.Id.Floor == 5 ? StopType.Elite : stop.Type);
 
-            Assert.That(MapChecker.ElitesPerPathInRange(heavy), Is.False);
+            Assert.That(MapChecker.ElitesOnPathsInRange(heavy), Is.False);
             Assert.That(MapProbe.ElitePathProblems(heavy), Is.Not.Empty);
+        }
+
+        [Test]
+        public void AMapWhoseRiskiestPathMeetsOnlyOneEliteFailsTheEliteCheck()
+        {
+            ActMap map = MapFor(1);
+            ActMap oneFloor = Retyped(map, stop => stop.Id.Floor == 7 ? StopType.Elite : stop.Type == StopType.Elite ? StopType.Fight : stop.Type);
+
+            Assert.That(MapProbe.ElitesOnPaths(oneFloor), Is.EqualTo((1, 1)));
+            Assert.That(MapChecker.ElitesOnPathsInRange(oneFloor), Is.False);
+        }
+
+        [Test]
+        public void AMapWhoseRiskiestPathMeetsFiveElitesFailsTheEliteCheck()
+        {
+            ActMap map = MapFor(1);
+            ActMap crowded = Retyped(map, stop => stop.Id.Floor >= 4 && stop.Id.Floor <= 8 && stop.Id.Index == 0 ? StopType.Elite : stop.Type == StopType.Elite ? StopType.Fight : stop.Type);
+
+            Assert.That(MapProbe.ElitesOnPaths(crowded).Most, Is.EqualTo(5));
+            Assert.That(MapChecker.ElitesOnPathsInRange(crowded), Is.False);
+        }
+
+        [Test]
+        public void TheEliteCheckAcceptsThreeAndFourOnTheRiskiestPath()
+        {
+            foreach (int seed in new[] { 1, 2, 3, 4, 5, 6 })
+            {
+                ActMap map = MapFor(seed);
+                int most = MapProbe.ElitesOnPaths(map).Most;
+
+                Assert.That(MapChecker.ElitesOnPathsInRange(map), Is.True, "seed " + seed);
+                Assert.That(most, Is.InRange(3, 4), "seed " + seed);
+            }
         }
 
         [Test]
@@ -359,26 +431,6 @@ namespace Autobattler.Run.Tests
                     }
                 }
             }
-        }
-
-        /// <summary>The first floor where every stop is an elite (a gate floor every path must pass).</summary>
-        private static int FirstFullEliteFloor(ActMap map)
-        {
-            for (int floor = 1; floor <= map.FloorCount; floor++)
-            {
-                bool allElite = true;
-                foreach (MapStop stop in map.Floor(floor))
-                {
-                    allElite &= stop.Type == StopType.Elite;
-                }
-
-                if (allElite)
-                {
-                    return floor;
-                }
-            }
-
-            throw new InvalidOperationException("The map has no floor of elites.");
         }
 
         /// <summary>A copy of a map with every stop's type replaced (group and event ids and links kept).</summary>

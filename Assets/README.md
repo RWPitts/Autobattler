@@ -249,15 +249,17 @@ reward; every other result returns to the map.
 
 **The map** (`ActMap`, 13 floors of 3 or 4 stops plus the boss on floor 14) is made once from the seed by `ActMapGenerator`.
 Each stop links to 1 or 2 stops of the next floor, drawn as one non-crossing staircase per floor pair (`MapLinker`), so every
-stop is reachable from floor 1 and leads to the boss. `StopTypePlanner` sets floors 1-3 to fights, floor 13 to camps, and places
-elites on two "gate" floors (every stop an elite: one from floors 6-8, one from floors 10-12) plus, 70 percent of the time, a
-third floor (4 to 12, not next to a gate) where only some stops are elites. That is the only layout that holds "every path meets
-2 or 3 elites" without tuning the links, and it makes every path meet 2 or 3. Other stops are fight, event, camp or merchant
-(from floor 5) by weight. `StopContentAssigner` gives fights, elites and the boss an enemy group (normal groups by stage: floors
-1-4, 5-9, 10-13; avoiding the groups of the stops that link into it where the pool allows) and event stops an event from a
-shuffled deck. `MapChecker` then checks what the draw can still break (elites per path, a merchant reachable from every floor-4
-stop, 40-60 percent fights) with a pass over the floors; a map that fails is thrown away and the next one is drawn from the same
-sequence (at most 200 tries; the worst of 60,000 seeds needed 14).
+stop is reachable from floor 1 and leads to the boss. `StopTypePlanner` sets floors 1-3 to fights and floor 13 to camps.
+`ElitePlacer` puts elites on single stops of floors 4 to 12 (never a whole floor) so that the player picks how many to meet:
+the safest path from floor 1 to the boss meets exactly 1 elite and the riskiest meets 3 or 4. It first adds elites on random
+stops of paths that have none until every path has one (so the safest path ends with exactly 1), then adds more on random stops
+while the riskiest path is under its target (3 or 4, drawn), keeping an addition only if the safest path stays at 1 and the
+riskiest stays at most 4. Other stops are fight, event, camp or merchant (from floor 5) by weight. `StopContentAssigner` gives
+fights, elites and the boss an enemy group (normal groups by stage: floors 1-4, 5-9, 10-13; avoiding the groups of the stops that
+link into it where the pool allows) and event stops an event from a shuffled deck. `MapChecker` then checks what the draw can
+still break (the fewest and most elites over all paths, counted by `ElitePaths` with a pass over the floors; a merchant reachable
+from every floor-4 stop; 40-60 percent fights); a map that fails is thrown away and the next one is drawn from the same sequence
+(at most 200 tries; the worst of 100,000 seeds needed 20).
 
 **Determinism.** All randomness is `SeededRandom` from the run seed: the prep state uses the seed itself, and the map, the reward
 rolls (elite offers, merchant offers, an event's random unit) and each fight get streams derived from it (`RunSeeds`). The same
@@ -278,7 +280,7 @@ rerolled; when the run ends the game deletes its save.
 | `RunRules.cs` | Also the run's numbers (lives, income, map shape, elite and merchant floors, weights, offers, camps, save version), `FightGold`, `StageOfFloor` and `MerchantPrice`. |
 | `RunPhase.cs`, `RunStatus.cs`, `RunResult.cs`, `FightOutcome.cs`, `FightOutcomes.cs` | The enums the screens switch on, and the mapping from a simulated fight (team A is the player) to the run's outcome. |
 | `StopId.cs`, `StopType.cs`, `MapStop.cs`, `ActMap.cs` | The map: a stop's floor and position, its type (Fight, Elite, Merchant, Event, Camp, Boss), its enemy group id or event id and links; the 14 floors, with `Stop`, `Floor`, `Boss`, `Contains`. |
-| `ActMapGenerator.cs`, `MapBlueprint.cs`, `MapLinker.cs`, `StopTypePlanner.cs`, `StopContentAssigner.cs`, `EventDeck.cs`, `MapChecker.cs` | The generator and its steps (see above). |
+| `ActMapGenerator.cs`, `MapBlueprint.cs`, `MapLinker.cs`, `StopTypePlanner.cs`, `ElitePlacer.cs`, `ElitePaths.cs`, `StopContentAssigner.cs`, `EventDeck.cs`, `MapChecker.cs` | The generator and its steps (see above). |
 | `EnemyGroup.cs`, `EnemyPlacement.cs`, `EnemyGroupCatalog.cs`, `GroupKind.cs`, `GroupStage.cs` | Enemy groups as plain data (id, kind, stage, placements of catalog id, star and cell in rows 3-5; `BuildTeam`) and the catalog that pools them. |
 | `EventDefinition.cs`, `EventChoice.cs`, `EventEffect.cs`, `EventEffectKind.cs`, `EventCatalog.cs` | Events as plain data: id, title and text keys, 2 or 3 choices, each with effects (gold, lives, XP, a random unit at a star level). |
 | `RunContent.cs` | The units, groups and events a run draws from (refuses content with an empty pool). |

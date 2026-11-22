@@ -44,15 +44,14 @@ namespace Autobattler.Run
         public const int CAMP_FLOOR = 13;
         public const int MAX_MAP_TRIES = 200;
 
-        // Elites: every path meets two "gate" floors (every stop an elite) and maybe one floor where only some stops are elites.
+        // Elites sit on single stops of floors 4 to 12 (never a whole floor). The safest path from floor 1 to the boss meets
+        // exactly 1 elite and the riskiest meets 3 or 4, so the player picks how many to fight.
         public const int ELITE_FIRST_FLOOR = 4;
-        public const int FIRST_GATE_MIN_FLOOR = 6;
-        public const int FIRST_GATE_MAX_FLOOR = 8;
-        public const int SECOND_GATE_MIN_FLOOR = 10;
-        public const int SECOND_GATE_MAX_FLOOR = 12;
-        public const int PARTIAL_ELITE_FLOOR_PERCENT = 70;
-        public const int MIN_ELITES_PER_PATH = 2;
-        public const int MAX_ELITES_PER_PATH = 3;
+        public const int ELITE_LAST_FLOOR = 12;
+        public const int SAFEST_PATH_ELITES = 1;
+        public const int MIN_RISKIEST_PATH_ELITES = 3;
+        public const int MAX_RISKIEST_PATH_ELITES = 4;
+        public const int ELITE_RAISE_TRIES = 100;
 
         // The other stops: a merchant can only appear from floor 5, and every floor-4 stop must reach one by floor 10.
         public const int MERCHANT_REACH_FLOOR = 4;

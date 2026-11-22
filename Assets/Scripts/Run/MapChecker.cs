@@ -1,60 +1,32 @@
 using System;
+using System.Linq;
 
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The map rules that a drawn map can still break: every path meets 2 or 3 elites, every stop of floor 4 can reach a
-    /// merchant in floors 5 to 10, and fights are 40 to 60 percent of the stops before the boss. (Floor sizes, links,
-    /// fight-only floors and the camp floor hold by construction; the tests check them too.)
+    /// The map rules that a drawn map can still break: the safest path from floor 1 to the boss meets exactly 1 elite and
+    /// the riskiest 3 or 4, every stop of floor 4 can reach a merchant in floors 5 to 10, and fights are 40 to 60 percent
+    /// of the stops before the boss. (Floor sizes, links, fight-only floors, the camp floor and the elites staying off
+    /// whole floors hold by construction; the tests check them too.)
     /// </summary>
     internal static class MapChecker
     {
         public static bool IsValid(ActMap map)
         {
-            return ElitesPerPathInRange(map) && EveryFloorFourStopReachesMerchant(map) && FightShareInRange(map);
+            return ElitesOnPathsInRange(map) && EveryFloorFourStopReachesMerchant(map) && FightShareInRange(map);
         }
 
-        /// <summary>Whether the fewest and the most elites over all paths from floor 1 to the boss are within 2 to 3 (a pass over the floors, not a walk of every path).</summary>
-        public static bool ElitesPerPathInRange(ActMap map)
+        /// <summary>Whether the fewest elites over all paths from floor 1 to the boss is exactly 1 and the most is 3 or 4 (a pass over the floors, not a walk of every path).</summary>
+        public static bool ElitesOnPathsInRange(ActMap map)
         {
-            int[] fewest = null;
-            int[] most = null;
-            for (int floor = 1; floor <= map.FloorCount; floor++)
-            {
-                var stops = map.Floor(floor);
-                var nextFewest = new int[stops.Count];
-                var nextMost = new int[stops.Count];
-                for (int i = 0; i < stops.Count; i++)
-                {
-                    nextFewest[i] = floor == 1 ? 0 : int.MaxValue;
-                    nextMost[i] = floor == 1 ? 0 : int.MinValue;
-                }
-
-                if (floor > 1)
-                {
-                    var parents = map.Floor(floor - 1);
-                    for (int p = 0; p < parents.Count; p++)
-                    {
-                        foreach (StopId link in parents[p].Links)
-                        {
-                            nextFewest[link.Index] = Math.Min(nextFewest[link.Index], fewest[p]);
-                            nextMost[link.Index] = Math.Max(nextMost[link.Index], most[p]);
-                        }
-                    }
-                }
-
-                for (int i = 0; i < stops.Count; i++)
-                {
-                    int elite = stops[i].Type == StopType.Elite ? 1 : 0;
-                    nextFewest[i] += elite;
-                    nextMost[i] += elite;
-                }
-
-                fewest = nextFewest;
-                most = nextMost;
-            }
-
-            return fewest[0] >= RunRules.MIN_ELITES_PER_PATH && most[0] <= RunRules.MAX_ELITES_PER_PATH;
+            (int fewest, int most) = ElitePaths.Count(
+                map.FloorCount,
+                floor => map.Floor(floor).Count,
+                (floor, index) => map.Floor(floor)[index].Type == StopType.Elite,
+                (floor, index) => map.Floor(floor)[index].Links.Select(link => link.Index));
+            return fewest == RunRules.SAFEST_PATH_ELITES
+                && most >= RunRules.MIN_RISKIEST_PATH_ELITES
+                && most <= RunRules.MAX_RISKIEST_PATH_ELITES;
         }
 
         /// <summary>Whether every stop of floor 4 has a path to a merchant on floors 5 to 10.</summary>
