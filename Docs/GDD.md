@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v2.3)
+# Game Design Document: Shattered Realms (v2.4)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
@@ -42,6 +42,14 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 19. **Names:** Blink Dagger → Veilstep Dagger, Sunfire Aegis → Emberheart Aegis, Feywild → Feyborn, Wildshape Bear →
     Bear Shift (the old names belong to Dota 2, League of Legends and D&D).
 
+**v2.4**
+
+20. **8th class:** Barbarian, a melee bruiser.
+21. **Party levels:** a table of board size, XP to the next level and shop odds per level (section 4.1). The XP button
+    gives 4 XP for 4 gold, and every fight gives 2 XP.
+22. **Selling** refunds all the gold spent on the unit.
+23. **Prep and combat share one screen:** units fight where they were placed, then return to their prep spots.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -56,14 +64,17 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 
 ### Units and roster
 
-- **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock, and one more still to be chosen.
+- **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian.
 - **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
   make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
 - **Act 1 slice:** about 16 units, costing 1–3 gold. Higher-cost units join in later Acts.
 - **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
   easy merges are to reach.
 - **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone
-  Battlegrounds rotates tribes per lobby the same way).
+  Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a price tier with no units, that tier's
+  shop odds move to the next cheaper tier.
+- **Merging:** 3 copies of a unit become a 2★, and 3 of those become a 3★. Merges happen as soon as the 3rd copy is
+  owned, counting the board and the bench. Buying a unit that completes a merge works even with a full bench.
 
 ### The Act map
 
@@ -181,7 +192,7 @@ keeping the whole web small enough to learn without a wiki.
 
 ```
 +-----------------------------------------------------------------------------+
-| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Lives: 4] [Party Lv.5: 5/6]         |
+| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Lives: 4] [Party Lv.3: 4/5]         |
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
 |          [Speed: 1x | 2x | 4x]                                    [FIGHT]  |
 +-----------------------------------+-----------------------------------------+
@@ -200,9 +211,23 @@ keeping the whole web small enough to learn without a wiki.
 +-----------------------------------+-----------------------------------------+
 ```
 
-- **Party level** sets the board size (Party: 5/6) and the shop odds. The XP button buys party XP. The exact curve is
-  set when the prep screen is built.
-- **Shop:** 3 unit cards, Reroll (2g), Freeze (keeps this shop for the next visit) and XP (4g).
+- **One screen:** prep and combat share this screen. During prep, the enemy half shows the team you'll fight next.
+  On FIGHT, units fight where they were placed; afterwards they return to their prep spots.
+- **Party level** sets the board size (Party Lv.3: 4/5 means 4 units placed out of 5) and the shop odds. The XP
+  button gives 4 XP for 4 gold, and every fight gives 2 XP.
+
+  | Party level | Board size | XP to next level | Shop odds: 1 / 2 / 3-gold units |
+  |---|---|---|---|
+  | 1 | 3 | 2 | 100 / 0 / 0 % |
+  | 2 | 4 | 6 | 75 / 25 / 0 % |
+  | 3 | 5 | 10 | 55 / 35 / 10 % |
+  | 4 | 6 | 20 | 40 / 40 / 20 % |
+  | 5 | 7 | 32 | 30 / 40 / 30 % |
+  | 6 | 8 | max | 25 / 40 / 35 % |
+
+- **Shop:** 3 unit cards, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
+  refreshes for free after each fight unless frozen; rerolling clears the freeze. Buying costs the unit's price, and
+  selling refunds all the gold spent on it. The bench holds 8 units.
 
 ### 4.2 Online battle modal / hub (OnlineBattleModal)
 
@@ -268,13 +293,14 @@ Assets/
       DamageCalculator.cs    # armor / magic resist mitigation, lore multipliers, deterministic crits
       AbilitySystem.cs       # base abilities + gear-granted ability overrides
       PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
-      RunManager.cs          # dungeon map, shop rolls, gold income, party level, star merges, lives
       SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
       Matchmaker.cs          # progress-based queue matching + friend imbalance check
+    Run/                     # plain C#, no UnityEngine (own asmdef): shop rolls, gold, party level, star merges,
+                             # bench and board, later the dungeon map and lives
     Data/                    # ScriptableObject definitions: classes, origins, units, items, traits, enemy groups
     Game/                    # map, prep and battle playback components, VFX
     UI/                      # unit inspector, online battle modal, imbalance warning
-  Scenes/                    # Map, Prep, Battle
+  Scenes/                    # Map, and Battle (prep and combat share one screen)
   Tests/EditMode/            # determinism, merges, TPV, matchmaking
 ```
 
