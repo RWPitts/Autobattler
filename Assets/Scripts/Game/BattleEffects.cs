@@ -65,7 +65,7 @@ namespace Autobattler
         public void Hit(UnitView victim, BattleEvent hit)
         {
             Vector3 position = victim.Position;
-            numbers.ShowDamage(position, hit.Amount, hit.IsCrit);
+            numbers.ShowDamage(victim, hit.Amount, hit.IsCrit);
             bursts.Emit(hit.IsCrit ? BurstKind.Crit : BurstKind.Hit, position, hit.IsCrit ? critColor : hitColor);
             sounds.Play(hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit);
 
@@ -89,7 +89,7 @@ namespace Autobattler
 
         public void Heal(UnitView target, int amount)
         {
-            numbers.ShowHeal(target.Position, amount);
+            numbers.ShowHeal(target, amount);
             bursts.Emit(BurstKind.Heal, target.Position, healColor);
             sounds.Play(SoundCue.Heal);
         }

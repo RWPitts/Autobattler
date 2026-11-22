@@ -72,7 +72,7 @@ screen shake) runs on real time.
 | `BattleEffects.cs` | The feedback for each moment of the fight (attack, hit, crit, cast, heal, status, death): one method each, tuned by fields. Requests hit-stop through `OnHitStop`. |
 | `SoundPlayer.cs`, `SoundThrottle.cs` | Plays the sounds with about plus or minus 5 percent random pitch; at most 3 starts of one sound within 50 ms. |
 | `ScreenShake.cs` | Shakes the camera (crits and deaths only). |
-| `FloatingNumbers.cs` | Damage and heal numbers as UI Toolkit labels in the `float-layer` of `Battle.uxml`. |
+| `FloatingNumbers.cs`, `NumberStack.cs` | Damage and heal numbers as UI Toolkit labels in the `float-layer` of `Battle.uxml`; a unit's numbers stack one line higher than its newest one still showing, wrapping back to the base after 3 lines. |
 | `ParticleBursts.cs`, `CastRings.cs` | Small particle bursts from one shared particle system; the ring that grows to an area ability's radius. |
 | `ResultScreen.cs` | The result banner, the recap table (from `FightRecap`) and the Replay button. |
 

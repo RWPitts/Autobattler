@@ -1561,13 +1561,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.FloatingNumbers
   lifetimeSeconds: 0.6
-  riseDistance: 0.7
+  riseDistance: 0.3
+  maxStackedLines: 3
+  lineHeight: 0.3
   sideSpread: 0.2
-  startHeight: 0.3
+  startHeight: 0
   popScale: 1.4
   popSeconds: 0.12
   normalFontSize: 34
-  critFontSize: 58
+  critFontSize: 48
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   critColor: {r: 1, g: 0.85, b: 0.1, a: 1}
   healColor: {r: 0.35, g: 1, b: 0.45, a: 1}
