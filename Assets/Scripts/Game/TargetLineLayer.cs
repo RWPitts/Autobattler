@@ -34,13 +34,20 @@ namespace Autobattler
             MarkDirtyRepaint();
         }
 
-        /// <summary>Replaces the lines with this one set.</summary>
-        public void SetLines(IEnumerable<(Rect start, Rect end, Color color)> newLines)
+        /// <summary>Replaces the lines with this one set. Each is shifted sideways (see <see cref="TargetLineSpread"/>) so lines never lie on top of each other.</summary>
+        public void SetLines(IReadOnlyList<(Rect start, Rect end, Color color)> newLines)
         {
-            lines.Clear();
+            var centers = new List<(Vector2 start, Vector2 end)>();
             foreach ((Rect start, Rect end, Color color) in newLines)
             {
-                lines.Add(new DrawnLine(start, end, color));
+                centers.Add((start.center, end.center));
+            }
+
+            float[] offsets = TargetLineSpread.Offsets(centers, settings.SideOffset, settings.StackSpread);
+            lines.Clear();
+            for (int i = 0; i < newLines.Count; i++)
+            {
+                lines.Add(new DrawnLine(newLines[i].start, newLines[i].end, newLines[i].color, offsets[i]));
             }
 
             MarkDirtyRepaint();
@@ -66,8 +73,9 @@ namespace Autobattler
 
             direction /= distance;
             float cellSize = Mathf.Min(line.From.width, line.From.height);
-            Vector2 start = line.From.center + direction * (cellSize * settings.StartGap);
-            Vector2 tip = line.To.center - direction * (cellSize * settings.EndGap);
+            Vector2 side = TargetLineSpread.LeftOf(direction) * line.Offset;
+            Vector2 start = line.From.center + direction * (cellSize * settings.StartGap) + side;
+            Vector2 tip = line.To.center - direction * (cellSize * settings.EndGap) + side;
             if (Vector2.Dot(tip - start, direction) <= settings.ArrowSize)
             {
                 return;
@@ -76,7 +84,7 @@ namespace Autobattler
             Color color = line.Color;
             color.a = settings.Alpha;
             Vector2 arrowBase = tip - direction * settings.ArrowSize;
-            Vector2 side = new Vector2(-direction.y, direction.x) * (settings.ArrowSize * 0.5f);
+            Vector2 wing = new Vector2(-direction.y, direction.x) * (settings.ArrowSize * 0.5f);
 
             painter.strokeColor = color;
             painter.lineWidth = settings.LineWidth;
@@ -89,8 +97,8 @@ namespace Autobattler
             painter.fillColor = color;
             painter.BeginPath();
             painter.MoveTo(tip);
-            painter.LineTo(arrowBase + side);
-            painter.LineTo(arrowBase - side);
+            painter.LineTo(arrowBase + wing);
+            painter.LineTo(arrowBase - wing);
             painter.ClosePath();
             painter.Fill();
 
@@ -102,16 +110,20 @@ namespace Autobattler
 
         private readonly struct DrawnLine
         {
-            public DrawnLine(Rect start, Rect end, Color color)
+            public DrawnLine(Rect start, Rect end, Color color, float offset)
             {
                 From = start;
                 To = end;
                 Color = color;
+                Offset = offset;
             }
 
             public Rect From { get; }
             public Rect To { get; }
             public Color Color { get; }
+
+            /// <summary>How far the line is shifted to the left of the way it points, in pixels.</summary>
+            public float Offset { get; }
         }
     }
 }

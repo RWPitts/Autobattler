@@ -183,7 +183,7 @@ Four additions the first play-through asked for (GDD v2.5).
 Rogue, Wizard (and back to the Paladin): it deals 1200/1000 damage to that class, which deals 800/1000 back. Every other
 pair is neutral. `ClassCounters` (in `Scripts/Run/`) holds the wheel and both multipliers once and builds the
 simulation's `CounterTable`; `PracticeLoop.StartFight` hands that table to `BattleEngine.Simulate`, and a replay plays the
-same result again. The inspector shows "Strong vs X · Weak vs Y" (the two class names in the glow colours).
+same result again. The inspector shows two rows, "Strong vs X" and "Weak vs Y", with the class names in the glow colours.
 
 **Merge badges.** `PrepState.MergeStarIfBought(cardIndex)` says what buying a shop card would produce: 2 stars, 3 when the
 merge cascades, 0 when it merges with nothing. It changes nothing and ignores gold. A shop card that would merge wears a
@@ -194,7 +194,9 @@ reroll; hovering the card adds "Buying merges into a 2★" to the inspector. Mer
 `Targeting`. During prep, hovering any unit draws a team-coloured line (dot, line, arrowhead) from it to that target; while
 dragging one of your units the line is drawn as if it stood on the cell under the pointer (a move the rules would refuse
 draws nothing new); the "Show targets" button (left of the board) draws every unit's line. Nothing is drawn during a
-fight. Only first targets are shown, never the rest of the fight.
+fight. Only first targets are shown, never the rest of the fight. Every line is shifted sideways, to the left of the way it
+points (`TargetLineSpread`), so your lines (pointing up the screen) and the enemy's (down) in one column run side by side;
+lines of one direction that would lie exactly on top of each other take a further step each.
 
 **Counter glow.** The unit under the pointer, else the one the inspector shows (a selected unit, a clicked enemy, a hovered
 shop card), makes the units of the other team it is strong against glow green and the ones it is weak against glow grey.
@@ -211,5 +213,6 @@ gone until their merge's turn.
 | `Scripts/Game/TargetPreview.cs`, `HypotheticalPlacement.cs` | Plain code: the lines of a board (unit cell to target cell, by team), and "what if" copies of the player's team with a unit moved or placed from the bench. |
 | `Scripts/Game/BoardFocus.cs`, `BoardHover.cs` | What the pointer is on (hovered unit, dragged unit and the cell it is held over, the toggle), and the pointer tracking that fills it in. |
 | `Scripts/Game/TargetLinesView.cs`, `TargetLineLayer.cs`, `TargetsToggle.cs` | Chooses which lines to draw, draws them (a see-through layer, `Painter2D`), and the "Show targets" button. |
+| `Scripts/Game/TargetLineSpread.cs` | Plain maths: how far each line is shifted sideways so lines in a shared column do not overlap. |
 | `Scripts/Game/CounterGlowView.cs` | The green and grey glow on the board. |
 | `Scripts/Game/BoardPreviewSettings.cs` | The `[Tooltip]` values of the lines (width, alpha, arrowhead, gaps) and the glow (colours, outline, fill, fade); on the `PrepScreen` component. |

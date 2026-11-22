@@ -124,7 +124,10 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Label name="inspector-counters" class="inspector-counters" picking-mode="Ignore" />
+        <ui:VisualElement name="inspector-counters" class="inspector-counters" picking-mode="Ignore">
+            <ui:Label name="inspector-strong" class="inspector-counter" picking-mode="Ignore" />
+            <ui:Label name="inspector-weak" class="inspector-counter" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement class="stat-row" picking-mode="Ignore">
             <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
             <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />

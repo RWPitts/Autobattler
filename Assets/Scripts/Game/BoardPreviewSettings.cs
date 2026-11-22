@@ -25,12 +25,20 @@ namespace Autobattler
         [SerializeField, Range(0f, 0.5f), Tooltip("How far an arrowhead stops short of the middle of its target, as a fraction of a cell.")]
         private float endGap = 0.3f;
 
+        [SerializeField, Min(0f), Tooltip("How far every line is shifted sideways, to the left of the way it points, in pixels. Your lines point up the screen and the enemy's point down, so yours sit left of the middle and the enemy's right, and two lines in one column run side by side.")]
+        private float sideOffset = 14f;
+
+        [SerializeField, Min(0f), Tooltip("How much further sideways, in pixels, each extra line of the same direction is moved when it would lie exactly on top of another (two of your units in one column aiming at the same enemy).")]
+        private float stackSpread = 18f;
+
         public float LineWidth => lineWidth;
         public float Alpha => alpha;
         public float ArrowSize => arrowSize;
         public float DotRadius => dotRadius;
         public float StartGap => startGap;
         public float EndGap => endGap;
+        public float SideOffset => sideOffset;
+        public float StackSpread => stackSpread;
     }
 
     /// <summary>How the counter glow looks: the units a hovered or selected unit is strong or weak against.</summary>

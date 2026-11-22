@@ -583,9 +583,11 @@
 
 .inspector-counters {
     margin-bottom: 8px;
-    font-size: 20px;
+}
+
+.inspector-counter {
+    font-size: 22px;
     color: rgb(200, 206, 220);
-    white-space: normal;
 }
 
 .inspector-merge {
