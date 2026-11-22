@@ -31,8 +31,11 @@ namespace Autobattler
         [SerializeField, Min(0.1f), Tooltip("Real seconds a message about a refused action stays on screen.")]
         private float toastSeconds = 1.8f;
 
-        [SerializeField, Tooltip("The map's links, its stops' pulse, the arrival at a stop, and the unit colours.")]
+        [SerializeField, Tooltip("The map's links, its stops' pulse, the arrival at a stop, its scrolling, and the unit colours.")]
         private MapSettings map = new MapSettings();
+
+        [SerializeField, Tooltip("The map's spacing: its width, the room between floors, the margins and the nudge of each stop.")]
+        private MapLayoutSettings mapLayout = new MapLayoutSettings();
 
         [SerializeField, Tooltip("The hearts of the lives: a heart breaking and refilling.")]
         private LivesFeedbackSettings lives = new LivesFeedbackSettings();
@@ -82,7 +85,7 @@ namespace Autobattler
             topBar = new RunTopBar(root, gold, livesView);
             startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun);
             preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor);
-            mapView = new MapView(root.Q("map-canvas"), map, preview, effects, sounds, ChooseStop);
+            mapView = new MapView(root.Q<ScrollView>("map-scroll"), map, mapLayout, preview, effects, sounds, ChooseStop);
             BuildLegend(root.Q("legend"));
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
@@ -220,6 +223,7 @@ namespace Autobattler
 
             topBar.SetVisible(true);
             mapScreen.style.display = DisplayStyle.Flex;
+            mapView.FollowPlayer();
             bool isPanelOpen = run.Phase != RunPhase.ChooseStop;
             mapScreen.EnableInClassList(PANEL_OPEN_CLASS, isPanelOpen);
             if (isPanelOpen)

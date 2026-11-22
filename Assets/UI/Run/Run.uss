@@ -86,12 +86,42 @@
 
 /* Map */
 
-.map-canvas {
+/* The map scrolls up and down inside this view, under the top bar and between the legend and the boss card. It is 16px wider than
+   the canvas so the scroll bar sits beside the map and the map stays centred. */
+.map-scroll {
     position: absolute;
     left: 460px;
     top: 104px;
-    width: 1000px;
+    width: 1016px;
     height: 960px;
+}
+
+/* The canvas's width and height come from the map's layout settings (MapView). */
+.map-canvas {
+    flex-shrink: 0;
+}
+
+/* The scroll bar, in the dark of the rest of the screen instead of the default light grey. */
+.map-scroll .unity-scroller--vertical {
+    width: 16px;
+    background-color: rgb(24, 27, 38);
+}
+
+.map-scroll .unity-scroller__low-button,
+.map-scroll .unity-scroller__high-button {
+    background-color: rgb(46, 50, 68);
+    border-color: rgb(46, 50, 68);
+}
+
+.map-scroll .unity-base-slider__tracker {
+    background-color: rgb(24, 27, 38);
+    border-color: rgb(24, 27, 38);
+}
+
+.map-scroll .unity-base-slider__dragger {
+    background-color: rgb(96, 102, 130);
+    border-color: rgb(96, 102, 130);
+    border-radius: 6px;
 }
 
 .map-links {
@@ -147,8 +177,7 @@
     background-color: rgba(255, 214, 64, 0.4);
 }
 
-.stop--fight .stop-icon,
-.stop--fight /* The legend row of the boss wears the boss stop's class for its icon; it must not take the boss marker's size. */
+/* The legend row of the boss wears the boss stop's class for its icon; it must not take the boss marker's size. */
 .legend-row.stop--boss {
     width: auto;
     height: 44px;
@@ -156,7 +185,8 @@
     border-radius: 0;
 }
 
-.legend-icon {
+.stop--fight .stop-icon,
+.stop--fight .legend-icon {
     background-image: url("../../Art/Temp/Temp_Square.png");
     -unity-background-image-tint-color: rgb(230, 90, 90);
 }

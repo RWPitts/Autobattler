@@ -11,7 +11,9 @@
             <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="map-screen" class="screen map-screen">
-            <ui:VisualElement name="map-canvas" class="map-canvas" />
+            <ui:ScrollView name="map-scroll" class="map-scroll" mode="Vertical" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="AlwaysVisible">
+                <ui:VisualElement name="map-canvas" class="map-canvas" />
+            </ui:ScrollView>
             <ui:VisualElement name="legend" class="side-card legend" />
             <ui:Label name="map-hint" class="map-hint" picking-mode="Ignore" />
             <ui:VisualElement name="boss-card" class="side-card boss-card" />

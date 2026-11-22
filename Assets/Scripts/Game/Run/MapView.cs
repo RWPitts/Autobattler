@@ -64,6 +64,16 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("Pixels across the ring around the stop grows to.")]
         private float arrivalRingSize = 130f;
 
+        [Header("Scrolling")]
+        [SerializeField, Range(0f, 1f), Tooltip("Where the map keeps your place in the view, as a fraction of the view's height from the bottom (0.35 is a third of the way up), so more of what lies ahead is in view.")]
+        private float scrollFocusFromBottom = 0.35f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the map takes to glide up to the next floor after you pick a stop.")]
+        private float scrollSeconds = 0.6f;
+
+        [SerializeField, Min(1f), Tooltip("Points the map scrolls on each click of the mouse wheel. The map ignores how big the wheel's own reading is, which depends on the platform and the input backend.")]
+        private float wheelScrollStep = 150f;
+
         [Header("Units")]
         [SerializeField, Tooltip("The tint of the enemy units' shapes in the previews.")]
         private Color enemyColor = new Color(1f, 0.35f, 0.35f, 1f);
@@ -88,14 +98,18 @@ namespace Autobattler
         public float ArrivalBurstSeconds => arrivalBurstSeconds;
         public Color ArrivalColor => arrivalColor;
         public float ArrivalRingSize => arrivalRingSize;
+        public float ScrollFocusFromBottom => scrollFocusFromBottom;
+        public float ScrollSeconds => scrollSeconds;
+        public float WheelScrollStep => wheelScrollStep;
         public Color EnemyColor => enemyColor;
         public Color PlayerColor => playerColor;
     }
 
     /// <summary>
-    /// The map of the run, 14 floors from the bottom up: a marker per stop (its kind's shape), the links between them, your
-    /// position, and the stops you can pick pulsing. Hovering a stop shows its enemy team; clicking one you can pick hands
-    /// it to the screen. It only reads the run; <see cref="PlayArrival"/> is the picture of moving to a stop.
+    /// The map of the run, 14 floors from the bottom up in a scroll view: a marker per stop (its kind's shape), the links
+    /// between them, your position, and the stops you can pick pulsing. Hovering a stop shows its enemy team; clicking one you
+    /// can pick hands it to the screen. It only reads the run; <see cref="PlayArrival"/> is the picture of moving to a stop and
+    /// <see cref="FollowPlayer"/> scrolls to where the player is.
     /// </summary>
     public sealed class MapView
     {
@@ -109,21 +123,27 @@ namespace Autobattler
         private const float ARRIVAL_RING_THICKNESS = 5f;
 
         private readonly VisualElement canvas;
+        private readonly MapScroller scroller;
         private readonly MapLinksLayer links = new MapLinksLayer();
         private readonly Dictionary<StopId, Button> buttons = new Dictionary<StopId, Button>();
         private readonly MapSettings settings;
+        private readonly MapLayoutSettings layoutSettings;
         private readonly EnemyPreview preview;
         private readonly PanelEffects effects;
         private readonly SoundPlayer sounds;
         private readonly Action<StopId> onStopChosen;
         private RunState run;
+        private MapLayout layout;
         private IVisualElementScheduledItem pulse;
         private MapLine? arrival;
 
-        public MapView(VisualElement canvas, MapSettings settings, EnemyPreview preview, PanelEffects effects, SoundPlayer sounds, Action<StopId> onStopChosen)
+        /// <param name="scroll">The scroll view that holds the map canvas (the element named "map-canvas").</param>
+        public MapView(ScrollView scroll, MapSettings settings, MapLayoutSettings layoutSettings, EnemyPreview preview, PanelEffects effects, SoundPlayer sounds, Action<StopId> onStopChosen)
         {
-            this.canvas = canvas;
+            canvas = scroll.Q("map-canvas");
+            scroller = new MapScroller(scroll, canvas, settings);
             this.settings = settings;
+            this.layoutSettings = layoutSettings;
             this.preview = preview;
             this.effects = effects;
             this.sounds = sounds;
@@ -137,6 +157,10 @@ namespace Autobattler
         public void Build(RunState newRun)
         {
             run = newRun;
+            layout = new MapLayout(layoutSettings, run.Map.FloorCount);
+            canvas.style.width = layout.Width;
+            canvas.style.height = layout.Height;
+            scroller.Reset();
             canvas.Clear();
             buttons.Clear();
             canvas.Add(links);
@@ -151,6 +175,22 @@ namespace Autobattler
 
             preview.ShowBoss(run.Map);
             Refresh();
+        }
+
+        /// <summary>
+        /// Scrolls the map so the player's floor and the one above it (the stops to pick from) are in view. The first call after
+        /// <see cref="Build"/> jumps there; later ones glide, so the map follows the player upward.
+        /// </summary>
+        public void FollowPlayer()
+        {
+            if (run == null)
+            {
+                return;
+            }
+
+            int floor = run.Position.HasValue ? run.Position.Value.Floor : 0;
+            float focusY = (layout.FloorY(floor) + layout.FloorY(Mathf.Min(floor + 1, run.Map.FloorCount))) / 2f;
+            scroller.Follow(focusY);
         }
 
         /// <summary>Redraws the stops' states and the links from the run.</summary>
@@ -185,7 +225,7 @@ namespace Autobattler
         /// </summary>
         public void PlayArrival(StopId? from, StopId to, Action done)
         {
-            Vector2 start = from.HasValue ? CenterOf(from.Value) : MapLayout.StartPoint;
+            Vector2 start = from.HasValue ? CenterOf(from.Value) : layout.StartPoint;
             Vector2 end = CenterOf(to);
             sounds?.Play(SoundCue.StopArrive);
             PanelTween.Run(
@@ -223,8 +263,8 @@ namespace Autobattler
             icon.AddToClassList(ICON_CLASS);
             button.Add(icon);
 
-            float size = isBoss ? 92f : 56f;
-            Vector2 center = MapLayout.CenterOf(stop.Id, stopsOnFloor);
+            float size = layout.DiameterOf(stop.Id);
+            Vector2 center = layout.CenterOf(stop.Id, stopsOnFloor);
             button.style.left = center.x - size / 2f;
             button.style.top = center.y - size / 2f;
 
@@ -253,7 +293,7 @@ namespace Autobattler
             {
                 var id = new StopId(1, index);
                 bool isOpen = !current.HasValue && Contains(choices, id);
-                lines.Add(new MapLine(MapLayout.StartPoint, CenterOf(id), isOpen ? open : dim, isOpen ? settings.OpenLinkWidth : settings.DimLinkWidth));
+                lines.Add(new MapLine(layout.StartPoint, CenterOf(id), isOpen ? open : dim, isOpen ? settings.OpenLinkWidth : settings.DimLinkWidth));
             }
 
             for (int floor = 1; floor < run.Map.FloorCount; floor++)
@@ -278,7 +318,7 @@ namespace Autobattler
 
         private Vector2 CenterOf(StopId id)
         {
-            return MapLayout.CenterOf(id, run.Map.Floor(id.Floor).Count);
+            return layout.CenterOf(id, run.Map.Floor(id.Floor).Count);
         }
 
         private void UpdatePulse(bool anyReachable)

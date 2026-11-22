@@ -4,40 +4,63 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// Where each stop of the map is drawn: the 14 floors from the bottom of the canvas to the top, the stops of a floor
-    /// spread across it in order (so the links, which never cross in the rules, never cross on screen), each nudged a
-    /// little by a fixed amount so the map does not look like a grid. Positions are in the map canvas's own points
-    /// (Run.uss makes it 1000 x 960).
+    /// Where each stop of the map is drawn: the floors one above the other from the bottom of the canvas up to the boss, the
+    /// stops of a floor spread evenly across its width in order (so the links, which never cross in the rules, never cross on
+    /// screen), each nudged a little by a fixed amount so the map does not look like a grid. Positions are in the map canvas's
+    /// own points; the spacing comes from <see cref="MapLayoutSettings"/>.
     /// </summary>
-    public static class MapLayout
+    public sealed class MapLayout
     {
-        public const float CANVAS_WIDTH = 1000f;
-        public const float CANVAS_HEIGHT = 960f;
+        /// <summary>Points across of a stop's circle (the size of <c>.stop</c> in Run.uss).</summary>
+        public const float STOP_DIAMETER = 56f;
 
-        private const float FLOOR_SPACING = 66f;
-        private const float BOTTOM_MARGIN = 50f;
-        private const float START_MARGIN = 14f;
-        private const float WIDE_SPACING = 215f;
-        private const float NARROW_SPACING = 270f;
-        private const float JITTER_X = 16f;
-        private const float JITTER_Y = 8f;
+        /// <summary>Points across of the boss's circle (the size of <c>.stop--boss</c> in Run.uss).</summary>
+        public const float BOSS_DIAMETER = 92f;
+
+        private readonly MapLayoutSettings settings;
+        private readonly int floorCount;
+
+        /// <param name="floorCount">How many floors the map has, the boss's included: the last one is drawn alone, in the middle.</param>
+        public MapLayout(MapLayoutSettings settings, int floorCount)
+        {
+            this.settings = settings;
+            this.floorCount = floorCount;
+        }
+
+        public float Width => settings.Width;
+
+        /// <summary>Height of the canvas: every floor and the start point under the first.</summary>
+        public float Height => settings.TopMargin + (floorCount - 1) * settings.FloorSpacing + settings.StartDistance + settings.BottomMargin;
 
         /// <summary>Where the first links start, below floor 1.</summary>
-        public static Vector2 StartPoint => new Vector2(CANVAS_WIDTH / 2f, CANVAS_HEIGHT - START_MARGIN);
+        public Vector2 StartPoint => new Vector2(Width / 2f, FloorY(0));
+
+        /// <summary>The height of a floor's row, before any nudge. Floor 0 is the start point.</summary>
+        public float FloorY(int floor)
+        {
+            return floor <= 0
+                ? FloorY(1) + settings.StartDistance
+                : settings.TopMargin + (floorCount - floor) * settings.FloorSpacing;
+        }
 
         /// <summary>The centre of a stop.</summary>
         /// <param name="stopsOnFloor">How many stops its floor has (3 or 4, or 1 for the boss).</param>
-        public static Vector2 CenterOf(StopId id, int stopsOnFloor)
+        public Vector2 CenterOf(StopId id, int stopsOnFloor)
         {
-            float y = CANVAS_HEIGHT - BOTTOM_MARGIN - (id.Floor - 1) * FLOOR_SPACING;
+            float y = FloorY(id.Floor);
             if (stopsOnFloor <= 1)
             {
-                return new Vector2(CANVAS_WIDTH / 2f, y);
+                return new Vector2(Width / 2f, y);
             }
 
-            float spacing = stopsOnFloor >= RunRules.MAX_STOPS_PER_FLOOR ? WIDE_SPACING : NARROW_SPACING;
-            float x = CANVAS_WIDTH / 2f + (id.Index - (stopsOnFloor - 1) / 2f) * spacing;
-            return new Vector2(x + Jitter(id, 1) * JITTER_X, y + Jitter(id, 2) * JITTER_Y);
+            float usable = Width - 2f * settings.SideMargin;
+            float x = settings.SideMargin + usable * (id.Index + 0.5f) / stopsOnFloor;
+            return new Vector2(x + Jitter(id, 1) * settings.JitterX, y + Jitter(id, 2) * settings.JitterY);
+        }
+
+        public float DiameterOf(StopId id)
+        {
+            return id.Floor >= floorCount ? BOSS_DIAMETER : STOP_DIAMETER;
         }
 
         /// <summary>A fixed pseudo-random value from -1 to 1 for a stop (the same every time).</summary>
