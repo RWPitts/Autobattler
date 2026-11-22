@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v2.6)
+# Game Design Document: Shattered Realms (v2.7)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
@@ -75,6 +75,11 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 35. **Saving:** automatic at every stop and after every fight; quitting mid-prep resumes at the start of that prep
     with the same shop.
 
+**v2.7**
+
+36. **Elites are a path choice:** elites sit on single stops in floors 4–12, never a whole floor. The safest path meets
+    1 elite and the riskiest 3–4, so fighting elites (and later earning their gear) is a risk the player picks.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -110,7 +115,8 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 - **Shape:** 13 floors plus the Act boss, branching like Slay the Spire, generated from the run seed. Each floor has 3–4
   stops, each linked to 1–2 stops on the next floor.
   - Floors 1–3 are fights only, so the player can build a board first.
-  - Elites start at floor 4, about 2–3 on any path.
+  - Elites sit on single stops in floors 4–12, never filling a whole floor. The safest path meets 1 elite and the
+    riskiest 3–4, so taking on elites is a risk the player chooses.
   - Every path can reach at least one merchant in floors 5–10.
   - Floor 13 is all camps, right before the boss.
   - About half the stops are fights.
