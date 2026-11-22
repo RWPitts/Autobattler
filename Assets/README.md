@@ -38,7 +38,8 @@ tick, the ordered event list and each unit's final state. There are no `float` o
 | `UnitDefinition.cs`, `TeamSetup.cs` | The data a fight takes in: unit stats, and the (unit, star level, cell) placements of a team. |
 | `AbilityDefinition.cs`, `AbilityEffect.cs` | Ability data: a targeting mode plus a list of building blocks (damage, area damage, heal, leap, stun, root). |
 | `CounterTable.cs` | The (attacker class, defender class) damage multipliers, in thousandths. |
-| `BattleEngine.cs` | The tick loop (the only public entry point). |
+| `BattleEngine.cs` | The tick loop (the only public entry point besides the first-target query). |
+| `FirstTargets.cs` | Each unit's first target at the start of a fight, for a pair of teams: it asks the engine's own targeting, so a preview can never disagree with a fight. It tells nothing else about the fight. |
 | `FightRecap.cs` | The end-of-fight summary built from a `BattleResult`: per unit, damage dealt, damage taken, healing done and death tick (integers, ticks), each team sorted by damage dealt. |
 | `AssemblyInfo.cs` | Lets the simulation tests build small results by hand. |
 | `BattleState.cs`, `BattleUnit.cs`, `BattleGrid.cs`, `StatusEffects.cs` | Live fight state: units, board, statuses. |
@@ -97,7 +98,8 @@ without doing it.
 | File (`Scripts/Run/`) | Job |
 | --- | --- |
 | `RunRules.cs` | Every tuning number: shop size, reroll and XP prices, bench size, merge size, and the party level table (board size, XP to next, shop odds). |
-| `PrepState.cs` | The actions: `BuyCard`, `SellUnit`, `MoveUnit`, `Reroll`, `ToggleFreeze`, `BuyXp`, `CompleteFight`, `AddGold`, `BuildTeam`. |
+| `ClassCounters.cs` | The class counter wheel and its two multipliers (1200 and 800 thousandths), and the simulation's `CounterTable` built from them. |
+| `PrepState.cs` | The actions: `BuyCard`, `SellUnit`, `MoveUnit`, `Reroll`, `ToggleFreeze`, `BuyXp`, `CompleteFight`, `AddGold`, `BuildTeam`, and the question `MergeStarIfBought` (what buying a shop card would merge into). |
 | `Shop.cs`, `ShopRoller.cs` | The 3 cards (freeze, bought slots stay empty) and the roll: a price tier by the level's odds, then a unit uniformly from that tier. A tier with no units hands its odds to the next cheaper stocked tier, or else the next pricier one. |
 | `ClassRotation.cs` | Picks the 6 of 8 classes the run's shop sells. |
 | `Roster.cs` | The 8 bench slots and the player's half of the board (rows 0-2, columns 0-6): placing, swapping, the board limit, and merging 3 copies into one star higher (cascading to 3 stars). |
@@ -114,8 +116,8 @@ acquired when its earliest copy was.
 ## Practice loop and prep screen (Phase 3b)
 
 A placeholder run on the Battle scene: prep, fight the round's enemy team, look at the result, Continue to the next
-round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no lives, no map, no synergies, no counters and
-no gear yet, and the gold numbers are placeholders until Phase 4. On Play the `Practice` object builds one `PrepState`
+round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no lives, no map, no synergies and no gear yet (fights use the class counter wheel,
+`ClassCounters`), and the gold numbers are placeholders until Phase 4. On Play the `Practice` object builds one `PrepState`
 from `Temp_UnitCatalog` with the run seed (the Inspector's, or a random one when it is 0; it is logged), 10 gold and
 round 1. The fight of a round uses the seed `runSeed * 31 + round`.
 
@@ -152,7 +154,7 @@ particles, rings, flashes and ghost copies of units over them).
 | Buy | the unit pops into its bench slot, a coin sound, the gold number counts down and flashes red |
 | Sell | the unit shrinks away, coins fly to the gold counter (which flashes green as they land), a higher coin sound |
 | Merge to 2 stars | the copies pull together into the merged unit's place (0.3 s), a flash, ring and particle burst, a rising chime, the star pips pop in one by one |
-| Merge to 3 stars | the same, bigger, with a fanfare and a small shake of the camera and the UI |
+| Merge to 3 stars | the same, bigger, with a fanfare and a small shake of the camera and the UI. When the same purchase caused a 2-star merge first, that merge pulls and bursts first, and the 3-star one starts after it |
 | Level up | the XP bar fills, flashes and starts again, "Level up!" pops, a chime, the units counter and level chip pulse. If it happens after a fight, it plays when prep appears |
 | Reroll | copies of the old cards slide out to the left while the new ones slide in from the right, staggered, a shuffle sound |
 | Move or place | the cell or slot under the dragged unit is green when the drop is allowed and red when not (also over the enemy half); the landing squashes the unit, a thud |
@@ -172,3 +174,42 @@ particles, rings, flashes and ghost copies of units over them).
 | `FightUnitInfo.cs` | A unit of the fight as the inspector needs it; `BattlePlayback.TryPickUnit` finds one near a world point. |
 
 New sounds are in `SoundCue` (the new cues were appended; the scene's `SoundPlayer` holds their clips).
+
+## Counters, merge badges and target previews (after the prep polish)
+
+Four additions the first play-through asked for (GDD v2.5).
+
+**Class counter wheel.** Each class beats the next one in the wheel Paladin, Ranger, Druid, Cleric, Warlock, Barbarian,
+Rogue, Wizard (and back to the Paladin): it deals 1200/1000 damage to that class, which deals 800/1000 back. Every other
+pair is neutral. `ClassCounters` (in `Scripts/Run/`) holds the wheel and both multipliers once and builds the
+simulation's `CounterTable`; `PracticeLoop.StartFight` hands that table to `BattleEngine.Simulate`, and a replay plays the
+same result again. The inspector shows "Strong vs X · Weak vs Y" (the two class names in the glow colours).
+
+**Merge badges.** `PrepState.MergeStarIfBought(cardIndex)` says what buying a shop card would produce: 2 stars, 3 when the
+merge cascades, 0 when it merges with nothing. It changes nothing and ignores gold. A shop card that would merge wears a
+badge of 2 or 3 star pips (`ShopView`), which pops in when it appears or changes and is redrawn after every buy, sell and
+reroll; hovering the card adds "Buying merges into a 2★" to the inspector. Merges stay automatic.
+
+**First-target preview.** `FirstTargets.Of(teamA, teamB)` (simulation) gives each unit's first target using the engine's own
+`Targeting`. During prep, hovering any unit draws a team-coloured line (dot, line, arrowhead) from it to that target; while
+dragging one of your units the line is drawn as if it stood on the cell under the pointer (a move the rules would refuse
+draws nothing new); the "Show targets" button (left of the board) draws every unit's line. Nothing is drawn during a
+fight. Only first targets are shown, never the rest of the fight.
+
+**Counter glow.** The unit under the pointer, else the one the inspector shows (a selected unit, a clicked enemy, a hovered
+shop card), makes the units of the other team it is strong against glow green and the ones it is weak against glow grey.
+
+**Cascading merges.** When one purchase causes a 2-star merge and then a 3-star merge, `MergeEffect` plays them in order:
+the 2-star copies pull in and burst, the 2-star unit stands there for a moment (a ghost that the next merge pulls), then the
+3-star pull, burst and shake play. The screen already shows the finished state, so ghosts stand in for the copies that are
+gone until their merge's turn.
+
+| File | Job |
+| --- | --- |
+| `Scripts/Run/ClassCounters.cs` | The wheel, `StrongVs`, `WeakVs`, `Permille` and `BuildTable`. |
+| `Scripts/Simulation/FirstTargets.cs` | Each unit's first target for a pair of teams. |
+| `Scripts/Game/TargetPreview.cs`, `HypotheticalPlacement.cs` | Plain code: the lines of a board (unit cell to target cell, by team), and "what if" copies of the player's team with a unit moved or placed from the bench. |
+| `Scripts/Game/BoardFocus.cs`, `BoardHover.cs` | What the pointer is on (hovered unit, dragged unit and the cell it is held over, the toggle), and the pointer tracking that fills it in. |
+| `Scripts/Game/TargetLinesView.cs`, `TargetLineLayer.cs`, `TargetsToggle.cs` | Chooses which lines to draw, draws them (a see-through layer, `Painter2D`), and the "Show targets" button. |
+| `Scripts/Game/CounterGlowView.cs` | The green and grey glow on the board. |
+| `Scripts/Game/BoardPreviewSettings.cs` | The `[Tooltip]` values of the lines (width, alpha, arrowhead, gaps) and the glow (colours, outline, fill, fade); on the `PrepScreen` component. |

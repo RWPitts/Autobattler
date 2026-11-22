@@ -521,3 +521,77 @@
     width: 80px;
     height: 80px;
 }
+
+/* The "Show targets" toggle, on the left of the board under the "Your team" label */
+
+.targets-button {
+    position: absolute;
+    left: 40px;
+    top: 500px;
+    width: 300px;
+    height: 56px;
+    margin: 0;
+    padding: 0;
+    font-size: 26px;
+    color: rgb(235, 235, 240);
+    background-color: rgba(0, 0, 0, 0.5);
+    border-width: 2px;
+    border-color: rgb(90, 96, 120);
+    border-radius: 10px;
+    -unity-font-style: bold;
+}
+
+.targets-button:hover {
+    background-color: rgba(40, 46, 66, 0.85);
+}
+
+.targets-button--on {
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+    border-color: rgb(150, 200, 255);
+}
+
+/* The merge badge on a shop card that would complete a merge: a gold-rimmed pill of 2 or 3 star pips */
+
+.card-badge {
+    position: absolute;
+    left: 10px;
+    top: -18px;
+    display: none;
+    height: 32px;
+    padding: 0 10px;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(18, 20, 28);
+    border-width: 2px;
+    border-color: rgb(255, 214, 64);
+    border-radius: 16px;
+}
+
+.card-badge-pips {
+    flex-direction: row;
+    align-items: center;
+}
+
+.card-badge .star-pip {
+    width: 14px;
+    height: 14px;
+    margin: 0 5px;
+}
+
+/* Inspector: what the shown unit is strong and weak against, and what buying a shop card would merge into */
+
+.inspector-counters {
+    margin-bottom: 8px;
+    font-size: 20px;
+    color: rgb(200, 206, 220);
+    white-space: normal;
+}
+
+.inspector-merge {
+    display: none;
+    margin-top: 6px;
+    font-size: 24px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+}

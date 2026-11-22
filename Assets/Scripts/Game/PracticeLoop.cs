@@ -69,7 +69,7 @@ namespace Autobattler
 
             TeamSetup teamA = state.BuildTeam(catalog.DefinitionOf);
             TeamSetup teamB = Enemy.ToTeamSetup();
-            BattleResult result = BattleEngine.Simulate(unchecked(RunSeed * 31 + Round), teamA, teamB);
+            BattleResult result = BattleEngine.Simulate(unchecked(RunSeed * 31 + Round), teamA, teamB, ClassCounters.BuildTable());
             playback.Play(result, UnitStartsOf(teamA, Enemy));
             SetPhase(PracticePhase.Fight);
         }

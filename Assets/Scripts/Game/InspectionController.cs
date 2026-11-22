@@ -1,3 +1,4 @@
+using System;
 using Autobattler.Run;
 using UnityEngine;
 
@@ -15,6 +16,12 @@ namespace Autobattler
         private readonly UnitInspector inspector;
         private int hoveredCard = -1;
         private InspectorSubject? pinned;
+
+        /// <summary>Raised whenever the inspector has been refreshed: what it shows may have changed.</summary>
+        public event Action OnChanged;
+
+        /// <summary>What the inspector shows right now, or null when it is hidden.</summary>
+        public InspectorSubject? Shown { get; private set; }
 
         public InspectionController(PracticeLoop loop, UnitSelection selection, UnitInspector inspector, ShopView shop)
         {
@@ -59,7 +66,9 @@ namespace Autobattler
 
         public void Refresh()
         {
-            inspector.Show(Current());
+            Shown = Current();
+            inspector.Show(Shown);
+            OnChanged?.Invoke();
         }
 
         private InspectorSubject? Current()
@@ -74,7 +83,7 @@ namespace Autobattler
                 CatalogEntry card = loop.State.Shop.CardAt(hoveredCard);
                 if (card != null)
                 {
-                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor);
+                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.MergeStarIfBought(hoveredCard));
                 }
             }
 

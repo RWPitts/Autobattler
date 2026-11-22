@@ -23,6 +23,7 @@ namespace Autobattler
         private readonly BenchView bench;
         private readonly ShopView shop;
         private readonly PrepBoardView boardView;
+        private readonly BoardFocus focus;
         private readonly PlacementSettings settings;
         private readonly VisualElement ghost;
         private readonly VisualElement ghostIcon;
@@ -34,9 +35,10 @@ namespace Autobattler
         private Slot source;
         private Vector2 pressPosition;
 
-        public UnitDragger(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, PlacementSettings settings)
+        public UnitDragger(VisualElement root, PracticeLoop loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, BoardFocus focus, PlacementSettings settings)
         {
             this.settings = settings;
+            this.focus = focus;
             this.root = root;
             this.loop = loop;
             this.selection = selection;
@@ -136,6 +138,7 @@ namespace Autobattler
         private void BeginDrag()
         {
             isDragging = true;
+            focus.BeginDrag(source);
             root.CapturePointer(pointerId);
 
             OwnedUnit unit = loop.State.Roster.Get(source);
@@ -160,6 +163,7 @@ namespace Autobattler
             bool overShop = shop.Contains(point);
             if (overShop)
             {
+                focus.SetDragCell(null);
                 shop.ShowSellPreview(true, loop.State.Roster.Get(source).GoldSpent);
                 bench.ShowDropTarget(null);
                 cursor.style.display = DisplayStyle.None;
@@ -168,6 +172,7 @@ namespace Autobattler
 
             shop.ShowSellPreview(false);
             Slot? target = TryGetSlotAt(point, out Slot slot) ? slot : (Slot?)null;
+            focus.SetDragCell(target.HasValue && !target.Value.IsBench ? target.Value.Cell : (Cell?)null);
             bool isLandingBack = target.HasValue && target.Value.Equals(source);
             bool isAllowed = target.HasValue && (isLandingBack || loop.State.CheckMove(source, target.Value) == PrepResult.Ok);
             bench.ShowDropTarget(isLandingBack ? null : target, isAllowed);
@@ -207,6 +212,7 @@ namespace Autobattler
         private void EndDrag()
         {
             isDragging = false;
+            focus.EndDrag();
             root.ReleasePointer(pointerId);
             ghost.style.display = DisplayStyle.None;
             cursor.style.display = DisplayStyle.None;

@@ -6,6 +6,7 @@
         <ui:Label name="enemy-label" class="board-label board-label--enemy" picking-mode="Ignore" />
         <ui:Label name="yours-label" class="board-label board-label--yours" picking-mode="Ignore" />
         <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
+        <ui:Button name="targets-button" class="targets-button" />
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />
             <ui:Label name="gold-label" class="chip chip--gold" />
@@ -63,6 +64,9 @@
                 </ui:VisualElement>
                 <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
+                <ui:VisualElement name="card-badge" class="card-badge" picking-mode="Ignore">
+                    <ui:VisualElement name="card-badge-pips" class="card-badge-pips" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:Button>
             <ui:Button name="shop-card-1" class="shop-card">
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
@@ -71,6 +75,9 @@
                 </ui:VisualElement>
                 <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
+                <ui:VisualElement name="card-badge" class="card-badge" picking-mode="Ignore">
+                    <ui:VisualElement name="card-badge-pips" class="card-badge-pips" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:Button>
             <ui:Button name="shop-card-2" class="shop-card">
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
@@ -79,6 +86,9 @@
                 </ui:VisualElement>
                 <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
+                <ui:VisualElement name="card-badge" class="card-badge" picking-mode="Ignore">
+                    <ui:VisualElement name="card-badge-pips" class="card-badge-pips" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:Button>
             <ui:Button name="reroll-button" class="shop-button">
                 <ui:Label name="reroll-title" class="shop-button-title" picking-mode="Ignore" />
@@ -114,6 +124,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:Label name="inspector-counters" class="inspector-counters" picking-mode="Ignore" />
         <ui:VisualElement class="stat-row" picking-mode="Ignore">
             <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
             <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />
@@ -137,6 +148,7 @@
         <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
         <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
+        <ui:Label name="inspector-merge" class="inspector-merge" picking-mode="Ignore" />
         <ui:Button name="inspector-sell" class="sell-button" />
     </ui:VisualElement>
 </ui:UXML>

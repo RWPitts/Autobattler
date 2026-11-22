@@ -49,6 +49,22 @@ namespace Autobattler.Run
             return FirstFreeBenchSlot() >= 0 || OwnedCopies(entry, 1).Count == RunRules.MERGE_COPIES - 1;
         }
 
+        /// <summary>
+        /// The star level a newly bought 1-star copy of this unit would end up as: 2 when it completes a merge, 3 when
+        /// that merge completes another, or 0 when it merges with nothing. It follows the same steps as
+        /// <see cref="Add"/> and changes nothing.
+        /// </summary>
+        public int MergeStarIfAdded(CatalogEntry entry)
+        {
+            int star = 1;
+            while (star < SimulationRules.MAX_STAR_LEVEL && OwnedCopies(entry, star).Count >= RunRules.MERGE_COPIES - 1)
+            {
+                star++;
+            }
+
+            return star == 1 ? 0 : star;
+        }
+
         internal static PrepResult Validate(Slot slot)
         {
             if (slot.IsBench)

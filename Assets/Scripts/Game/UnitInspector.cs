@@ -14,11 +14,13 @@ namespace Autobattler
     {
         private const string ENEMY_NOTE_CLASS = "inspector-note--enemy";
 
+        private readonly CounterGlowSettings counterColors;
         private readonly VisualElement panel;
         private readonly VisualElement icon;
         private readonly Label nameLabel;
         private readonly Label classLabel;
         private readonly Label starLabel;
+        private readonly Label countersLabel;
         private readonly VisualElement pips;
         private readonly Label hpValue;
         private readonly Label attackValue;
@@ -28,16 +30,20 @@ namespace Autobattler
         private readonly Label abilityNameLabel;
         private readonly Label abilityLabel;
         private readonly Label noteLabel;
+        private readonly Label mergeLabel;
         private readonly Button sellButton;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
-        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands)
+        /// <param name="counterColors">The glow colours of the board; the strong and weak class names in the counters line use the same ones.</param>
+        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, CounterGlowSettings counterColors)
         {
+            this.counterColors = counterColors;
             panel = documentRoot.Q("inspector");
             icon = panel.Q("inspector-icon");
             nameLabel = panel.Q<Label>("inspector-name");
             classLabel = panel.Q<Label>("inspector-class");
             starLabel = panel.Q<Label>("inspector-stars");
+            countersLabel = panel.Q<Label>("inspector-counters");
             pips = panel.Q("inspector-pips");
             hpValue = panel.Q<Label>("inspector-hp");
             attackValue = panel.Q<Label>("inspector-attack");
@@ -47,6 +53,7 @@ namespace Autobattler
             abilityNameLabel = panel.Q<Label>("inspector-ability-name");
             abilityLabel = panel.Q<Label>("inspector-ability");
             noteLabel = panel.Q<Label>("inspector-note");
+            mergeLabel = panel.Q<Label>("inspector-merge");
 
             panel.Q<Label>("inspector-hp-name").text = GameText.Get("inspector.stat.hp");
             panel.Q<Label>("inspector-attack-name").text = GameText.Get("inspector.stat.attack");
@@ -83,6 +90,8 @@ namespace Autobattler
             nameLabel.text = GameText.Get(definition.Name);
             classLabel.text = ClassText.NameOf((UnitClass)definition.ClassId);
             starLabel.text = GameText.Format("inspector.star_level", stars);
+            var unitClass = (UnitClass)definition.ClassId;
+            countersLabel.text = GameText.Format("inspector.counters", Colored(ClassText.NameOf(ClassCounters.StrongVs(unitClass)), counterColors.StrongColor), Colored(ClassText.NameOf(ClassCounters.WeakVs(unitClass)), counterColors.WeakColor));
             hpValue.text = SimulationRules.ScaleByStars(definition.MaxHp, stars).ToString();
             string damageType = GameText.Get(definition.AttackDamageType == DamageType.Magic ? "damage.magic" : "damage.physical");
             attackValue.text = GameText.Format("inspector.attack_value", SimulationRules.ScaleByStars(definition.AttackDamage, stars), damageType);
@@ -97,7 +106,14 @@ namespace Autobattler
 
             noteLabel.text = unit.Note;
             noteLabel.EnableInClassList(ENEMY_NOTE_CLASS, unit.IsEnemy);
+            mergeLabel.text = unit.MergeStar > 0 ? GameText.Format("inspector.merge_hint", unit.MergeStar) : string.Empty;
+            mergeLabel.style.display = unit.MergeStar > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             sellButton.style.display = unit.CanSell ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private static string Colored(string text, Color color)
+        {
+            return "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + text + "</color>";
         }
     }
 }

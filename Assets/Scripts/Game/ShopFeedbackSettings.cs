@@ -43,6 +43,12 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Real seconds the swell of a switched button lasts, for Freeze, Reroll and Buy XP.")]
         private float buttonPopSeconds = 0.2f;
 
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the merge badge on a shop card takes to pop in when buying that card would complete a merge.")]
+        private float badgePopSeconds = 0.25f;
+
+        [SerializeField, Min(1f), Tooltip("How big the merge badge gets at the peak of its pop (1.4 is 40 percent bigger).")]
+        private float badgePopOvershoot = 1.4f;
+
         public float SlideSeconds => slideSeconds;
         public float StaggerSeconds => staggerSeconds;
         public float SlideDistance => slideDistance;
@@ -55,5 +61,7 @@ namespace Autobattler
         public float FrostSparkleSeconds => frostSparkleSeconds;
         public float ButtonPopScale => buttonPopScale;
         public float ButtonPopSeconds => buttonPopSeconds;
+        public float BadgePopSeconds => badgePopSeconds;
+        public float BadgePopOvershoot => badgePopOvershoot;
     }
 }

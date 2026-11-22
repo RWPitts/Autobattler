@@ -11,7 +11,7 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int starLevel, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell)
+        private InspectorSubject(UnitDefinition definition, int starLevel, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, int mergeStar = 0)
         {
             Definition = definition;
             StarLevel = starLevel;
@@ -20,6 +20,7 @@ namespace Autobattler
             Note = note;
             IsEnemy = isEnemy;
             CanSell = canSell;
+            MergeStar = mergeStar;
         }
 
         public UnitDefinition Definition { get; }
@@ -36,16 +37,19 @@ namespace Autobattler
         /// <summary>Whether the panel offers a Sell button.</summary>
         public bool CanSell { get; }
 
+        /// <summary>For a shop card: the star level buying it would merge into (2 or 3), or 0 when it would not merge.</summary>
+        public int MergeStar { get; }
+
         /// <summary>One of the player's units on the bench or board: it can be sold, and shows its refund.</summary>
         public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint)
         {
             return new InspectorSubject(asset.ToDefinition(), unit.StarLevel, asset.BodySprite, tint, GameText.Format("inspector.refund", unit.GoldSpent), false, true);
         }
 
-        /// <summary>A shop card, as a 1-star unit with its price.</summary>
-        public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint)
+        /// <summary>A shop card, as a 1-star unit with its price and the star level buying it would merge into (0 for none).</summary>
+        public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint, int mergeStar)
         {
-            return new InspectorSubject(asset.ToDefinition(), 1, asset.BodySprite, tint, GameText.Format("inspector.shop_card", card.Price), false, false);
+            return new InspectorSubject(asset.ToDefinition(), 1, asset.BodySprite, tint, GameText.Format("inspector.shop_card", card.Price), false, false, mergeStar);
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>

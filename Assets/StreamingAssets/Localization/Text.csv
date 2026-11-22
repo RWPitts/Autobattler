@@ -89,3 +89,6 @@ inspector.enemy,Enemy unit
 inspector.shop_card,In the shop for {0}g
 prep.level_up,Level up!
 inspector.yours,Your unit
+inspector.counters,Strong vs {0} · Weak vs {1}
+inspector.merge_hint,Buying merges into a {0}★
+targets.button,Show targets: {0}

@@ -98,6 +98,22 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
+        /// <summary>
+        /// The star level buying a shop card would produce: 2 when it completes a merge, 3 when that merge completes
+        /// another, and 0 when it would not merge (or the card is empty or does not exist). It looks only at the units
+        /// owned, not at gold or bench room, and changes nothing.
+        /// </summary>
+        public int MergeStarIfBought(int cardIndex)
+        {
+            if (cardIndex < 0 || cardIndex >= RunRules.SHOP_SIZE)
+            {
+                return 0;
+            }
+
+            CatalogEntry card = shop.CardAt(cardIndex);
+            return card == null ? 0 : roster.MergeStarIfAdded(card);
+        }
+
         /// <summary>Sells the unit in a slot for all the gold spent on it, merged copies included.</summary>
         public PrepResult SellUnit(Slot slot)
         {

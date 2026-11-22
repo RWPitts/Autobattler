@@ -38,6 +38,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The lengths, strengths and colours of every prep effect, grouped by action.")]
         private PrepFeedbackSettings feedbackSettings = new PrepFeedbackSettings();
 
+        [SerializeField, Tooltip("How the first-target lines and the counter glow on the board look.")]
+        private BoardPreviewSettings previewSettings = new BoardPreviewSettings();
+
         private VisualElement root;
         private VisualElement fightCatcher;
         private VisualElement selectionMarker;
@@ -50,6 +53,11 @@ namespace Autobattler
         private InspectionController inspection;
         private UnitDragger dragger;
         private ClickInspector clickInspector;
+        private BoardFocus focus;
+        private BoardHover hover;
+        private TargetLinesView targetLines;
+        private TargetsToggle targetsToggle;
+        private CounterGlowView counterGlow;
         private PrepFeedback feedback;
 
         private void Start()
@@ -66,12 +74,17 @@ namespace Autobattler
             var commands = new PrepCommands(loop.State, toast);
             selection = new UnitSelection();
             board = new BoardPicker(root, worldCamera);
+            focus = new BoardFocus();
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, new UnitInspector(documentRoot, selection, commands), shop);
-            dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, feedbackSettings.Placement);
+            inspection = new InspectionController(loop, selection, new UnitInspector(documentRoot, selection, commands, previewSettings.CounterGlow), shop);
+            dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection);
+            hover = new BoardHover(root, loop, board, focus);
+            targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
+            counterGlow = new CounterGlowView(root, loop, board, focus, inspection, previewSettings.CounterGlow);
+            targetsToggle = new TargetsToggle(root, focus);
 
             var effects = new PanelEffects(root.Q("effects-layer"));
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
@@ -81,6 +94,8 @@ namespace Autobattler
             loop.State.OnChanged += HandleStateChanged;
             loop.OnPhaseChanged += HandlePhaseChanged;
             selection.OnChanged += Refresh;
+            focus.OnChanged += RefreshBoardPreviews;
+            inspection.OnChanged += RefreshBoardPreviews;
             HandlePhaseChanged();
         }
 
@@ -115,6 +130,7 @@ namespace Autobattler
             bool isPrep = loop.Phase == PracticePhase.Prep;
             root.style.display = isPrep ? DisplayStyle.Flex : DisplayStyle.None;
             fightCatcher.style.display = isPrep ? DisplayStyle.None : DisplayStyle.Flex;
+            focus.SetHovered(null);
             inspection.Reset();
             if (isPrep)
             {
@@ -131,6 +147,13 @@ namespace Autobattler
             inspection.Refresh();
             RefreshSelectionMarker();
             RefreshHint();
+        }
+
+        /// <summary>Redraws what the board shows for the unit pointed at: the first-target lines and the counter glow.</summary>
+        private void RefreshBoardPreviews()
+        {
+            targetLines.Refresh();
+            counterGlow.Refresh();
         }
 
         private void RefreshSelectionMarker()
