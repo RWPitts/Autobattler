@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v2.9)
+# Game Design Document: Shattered Realms (v3.0)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
@@ -94,6 +94,11 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
     lanes stacked top to bottom. In 2D, a top-bottom board needs every unit drawn from the front and from behind,
     because any unit can stand on either side; a side view needs one drawing, mirrored for the enemy.
 
+**v3.0** (balance fix pass after a design review; the numbers are measured by the Balance Report editor tool)
+
+42. **A draw at the boss costs a life**, exactly like a loss, so the boss can't be farmed for income and XP. Income is
+    unchanged and the fight still counts as a draw. Normal and elite draws still cost nothing.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -102,8 +107,9 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   boss) with no forced PvP and no turn timers.
 - **Full build depth:** recruit D&D-style classes, merge duplicates into 2★ / 3★, raise the party level to field more
   units, and equip Weapon, Armor and Trinket slots that boost stats or grant / override abilities.
-- **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; a draw costs nothing. The run continues
-  after a loss and ends at 0 lives. Online battles never cost lives.
+- **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; a draw costs nothing, except at the Act
+  boss, where a draw costs one like a loss. The run continues after a loss and ends at 0 lives. Online battles never
+  cost lives.
 - **Economy:** the run starts with 10 gold. After every fight: 4 + floor number gold (capped at 12), plus 2 for a win.
   Non-fight stops give no gold. No interest in v1. These are first numbers, tuned with the real content.
 
@@ -142,8 +148,11 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
     price.
   - **Event:** a short story choice with a trade-off (e.g. lose a life for a strong unit).
   - **Camp:** a safe stop. In Act 1: regain a life, or take +4 XP. From Act 2, upgrading one piece of gear is added.
-  - **Act boss:** ends each Act. It must be beaten: a loss costs a life, and the fight is retried after another prep.
-- **Results:** a win earns the +2 gold bonus; a draw costs nothing and earns no bonus; a loss costs a life.
+  - **Act boss:** ends each Act. It must be beaten: a loss or a draw costs a life, and the fight is retried after
+    another prep.
+- **Results:** a win earns the +2 gold bonus; a draw costs nothing and earns no bonus; a loss costs a life. A draw at
+  the Act boss counts as a loss for lives (it would otherwise be a free retry with income and XP), though it is still
+  recorded as a draw.
 - **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and stars). The boss is always
   shown. Path choice can plan around counters.
 - **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop.

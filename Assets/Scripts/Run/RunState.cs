@@ -167,7 +167,8 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Ends the fight of the current stop with the player's result. It pays <see cref="RunRules.FightGold"/>, takes a
-        /// life for a loss, and completes the fight in the prep state (+2 XP and a shop refresh). Then: the boss won ends
+        /// life for a loss (and for a draw at the boss, so the boss can't be farmed), and completes the fight in the prep
+        /// state (+2 XP and a shop refresh). Then: the boss won ends
         /// the run Won; 0 lives ends it Lost; after an elite win the player picks a reward; after a boss loss or draw
         /// the player preps for the boss again; after any other fight the player is back on the map.
         /// </summary>
@@ -180,10 +181,10 @@ namespace Autobattler.Run
 
             MapStop stop = CurrentStop;
             Prep.AddGold(RunRules.FightGold(stop.Id.Floor, outcome));
-            RecordOutcome(outcome);
+            bool isBoss = stop.Type == StopType.Boss;
+            RecordOutcome(outcome, isBoss);
             Prep.CompleteFight();
 
-            bool isBoss = stop.Type == StopType.Boss;
             if (isBoss && outcome == FightOutcome.Win)
             {
                 Finish(RunStatus.Won);
@@ -404,7 +405,7 @@ namespace Autobattler.Run
             OnSavePoint?.Invoke();
         }
 
-        private void RecordOutcome(FightOutcome outcome)
+        private void RecordOutcome(FightOutcome outcome, bool isBoss)
         {
             switch (outcome)
             {
@@ -417,6 +418,11 @@ namespace Autobattler.Run
                     break;
                 default:
                     FightsDrawn++;
+                    if (isBoss)
+                    {
+                        Lives--;
+                    }
+
                     break;
             }
         }

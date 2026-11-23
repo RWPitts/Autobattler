@@ -315,16 +315,53 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ADrawAtTheBossMeansAnotherTryAndCostsNothing()
+        public void ADrawAtTheBossCostsALifeLikeALossAndTheFightIsPreppedAgain()
+        {
+            RunState run = NewRun();
+            GoToBoss(run);
+            int gold = run.Prep.Gold;
+            int drawn = run.FightsDrawn;
+
+            Assert.That(run.ResolveFight(FightOutcome.Draw), Is.EqualTo(RunResult.Ok));
+
+            Assert.That(run.Lives, Is.EqualTo(3));
+            Assert.That(run.FightsDrawn, Is.EqualTo(drawn + 1), "it still counts as a draw, not a loss");
+            Assert.That(run.FightsLost, Is.EqualTo(0));
+            Assert.That(run.Status, Is.EqualTo(RunStatus.InProgress));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
+            Assert.That(run.CurrentStop.Type, Is.EqualTo(StopType.Boss));
+            Assert.That(run.Prep.Gold, Is.EqualTo(gold + RunRules.FIGHT_INCOME_CAP), "income is the same as for a loss");
+        }
+
+        [Test]
+        public void ADrawAtTheBossCannotBeFarmedBecauseItEndsTheRunAtZeroLives()
         {
             RunState run = NewRun();
             GoToBoss(run);
 
+            for (int i = 0; i < RunRules.STARTING_LIVES - 1; i++)
+            {
+                run.ResolveFight(FightOutcome.Draw);
+                Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
+            }
+
             run.ResolveFight(FightOutcome.Draw);
 
-            Assert.That(run.Lives, Is.EqualTo(4));
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
-            Assert.That(run.CurrentStop.Type, Is.EqualTo(StopType.Boss));
+            Assert.That(run.Lives, Is.EqualTo(0));
+            Assert.That(run.Status, Is.EqualTo(RunStatus.Lost));
+            Assert.That(run.FightsDrawn, Is.EqualTo(RunRules.STARTING_LIVES));
+        }
+
+        [Test]
+        public void ADrawAtAnEliteCostsNothingAndSendsThePlayerBackToTheMap()
+        {
+            RunState run = NewRun();
+            GoTo(run, StopType.Elite);
+
+            run.ResolveFight(FightOutcome.Draw);
+
+            Assert.That(run.Lives, Is.EqualTo(RunRules.STARTING_LIVES));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
         }
 
         [Test]
@@ -338,7 +375,7 @@ namespace Autobattler.Run.Tests
             run.ResolveFight(FightOutcome.Win);
 
             Assert.That(run.Status, Is.EqualTo(RunStatus.Won));
-            Assert.That(run.Lives, Is.EqualTo(3));
+            Assert.That(run.Lives, Is.EqualTo(2), "the loss and the draw each cost a life");
         }
 
         [Test]
