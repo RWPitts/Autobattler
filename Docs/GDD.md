@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v2.7)
+# Game Design Document: Shattered Realms (v2.8)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
@@ -80,6 +80,14 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 36. **Elites are a path choice:** elites sit on single stops in floors 4–12, never a whole floor. The safest path meets
     1 elite and the riskiest 3–4, so fighting elites (and later earning their gear) is a risk the player picks.
 
+**v2.8** (run variety; section 1, "Leaders and boons")
+
+37. **Leaders:** each run starts with a pick of 1 of 3 leaders, each with a passive that bends the run's strategy.
+38. **Boons:** three times per run the player picks 1 of 3 run-wide boons, with one reroll per pick.
+39. **More content variety** in build step 6: 2–3 possible bosses per Act, elite affixes, about 20 enemy groups and 12+
+    events.
+40. **Run omens** (one random rule per run) stay out for now; they may return later as an unlockable variant mode.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -134,7 +142,9 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   shown. Path choice can plan around counters.
 - **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop.
   Each group can demand a different answer (heavy armor, a fast backline dive, summoners).
-- **Bosses:** designed by hand. Each Act boss has a twist that punishes one kind of build.
+- **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
+  start. Each boss has a twist that punishes one kind of build.
+- **Elite affixes:** elites roll a random affix (e.g. Enraged, Shielded) on top of their group, shown in the preview.
 - **Run length:** about 8–9 fights per path, roughly 20–25 minutes for Act 1.
 
 ### Saving
@@ -149,6 +159,24 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 - **Later runs:** everything is shown from floor 1 (forging still starts in Act 2).
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
   never add permanent power, so online stays fair: nobody's team is stronger just from playing longer.
+
+### Leaders and boons (run variety)
+
+Every random layer gives the player a choice (pick 1 of 3, with a reroll), and fights stay deterministic: randomness
+comes before decisions, never inside combat.
+
+- **Leaders:** at the start of each run, pick 1 of 3 leaders. Each has a passive that bends the run's strategy (e.g.
+  "your Rogues leap twice", "the shop shows 4 cards", "start with a random 2★ unit"), and may later get its own gear
+  pool. New leaders are unlocked between runs. (Hearthstone Battlegrounds' heroes and The Bazaar's hero item pools are
+  the models.)
+- **Boons:** three times per run (after floor 3, after the first elite win, and around floor 9), pick 1 of 3 run-wide
+  boons, with one reroll per pick. Boons change how the run plays rather than only adding power; early boons that
+  just snowball a strong start are avoided (lesson from TFT's augments).
+- **Power budget:** gear, boons and elite rewards are counted together when tuning enemy difficulty, so stacked
+  power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
+- **Teaching:** leaders and boons are introduced by the first-run teaching (build step 7).
+- **Run omens** (one random rule per run, like Battlegrounds' Anomalies) are held back: they risk taking control away
+  from the player. They may return later as an unlockable variant mode.
 
 ### Mode 2: Optional online battles ("Rival Sanctum", anytime access)
 
@@ -386,7 +414,10 @@ Assets/
 4. **Act 1 run:** the branching map with all stop types, hand-made enemy groups, gold income, lives, save and resume.
 5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints. (Lore counters
    were built early, after Phase 3.)
-6. **Act 1 content and balance:** the ~16 Act 1 units, enemy groups, elites and the Act 1 boss with its twist.
+5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
+    each.
+6. **Act 1 content and balance:** the ~16 Act 1 units, about 20 enemy groups, elites with random affixes, 12+ events,
+   and 2–3 possible Act 1 bosses, each with a twist.
 7. **First-run teaching and unlocks between runs.**
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
    the progress-matched queue on a backend.
