@@ -1,0 +1,20 @@
+{
+    "name": "Autobattler.EditorTools",
+    "rootNamespace": "Autobattler.EditorTools",
+    "references": [
+        "Autobattler.Game",
+        "Autobattler.Run",
+        "Autobattler.Simulation"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
