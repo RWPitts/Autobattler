@@ -1,10 +1,11 @@
 namespace Autobattler
 {
-    /// <summary>Where the practice loop is: placing units (Prep), watching the fight (Fight), or looking at its result (Result).</summary>
+    /// <summary>Where the battle screen is: placing units (Prep), watching the fight (Fight), looking at its result (Result), or, in a run after a loss, choosing which fallen units to bring back (Fallen).</summary>
     public enum BattlePhase
     {
         Prep,
         Fight,
         Result,
+        Fallen,
     }
 }

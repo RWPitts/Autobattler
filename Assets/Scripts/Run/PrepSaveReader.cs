@@ -57,18 +57,25 @@ namespace Autobattler.Run
             RunSaveException.Require(data.units != null, "The save has no units.");
             foreach (UnitSaveData saved in data.units)
             {
-                RunSaveException.Require(saved != null, "A saved unit is missing.");
-                CatalogEntry entry = catalog.Find(saved.unitId);
-                RunSaveException.Require(entry != null, "A saved unit is not in the catalog: " + saved.unitId + ".");
-                bool numbersFit = saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK
-                    && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1);
-                RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
-
-                Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
-                RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
+                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, saved);
                 RunSaveException.Require(roster.Get(slot) == null, "Two saved units share a slot.");
-                roster.Place(slot, new OwnedUnit(entry, saved.rank, saved.xp));
+                roster.Place(slot, unit);
             }
+        }
+
+        /// <summary>One saved unit with its slot, refusing a unit the catalog or the rules could not have produced.</summary>
+        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, UnitSaveData saved)
+        {
+            RunSaveException.Require(saved != null, "A saved unit is missing.");
+            CatalogEntry entry = catalog.Find(saved.unitId);
+            RunSaveException.Require(entry != null, "A saved unit is not in the catalog: " + saved.unitId + ".");
+            bool numbersFit = saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK
+                && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1);
+            RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
+
+            Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
+            RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
+            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded));
         }
     }
 }

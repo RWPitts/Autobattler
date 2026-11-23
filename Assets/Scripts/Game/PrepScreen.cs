@@ -76,11 +76,12 @@ namespace Autobattler
             root.Q<Label>("yours-label").text = GameText.Get("board.yours");
 
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
-            var commands = new PrepCommands(loop.State, toast);
+            var commands = new PrepCommands(loop.State, loop.Run, toast);
             selection = new UnitSelection();
             board = new BoardPicker(root, worldCamera);
             focus = new BoardFocus();
-            topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp);
+            var effects = new PanelEffects(root.Q("effects-layer"));
+            topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
             inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, previewSettings.CounterGlow), shop);
@@ -91,7 +92,6 @@ namespace Autobattler
             counterGlow = new CounterGlowView(root, loop, board, focus, inspection, previewSettings.CounterGlow);
             targetsToggle = new TargetsToggle(root, focus);
 
-            var effects = new PanelEffects(root.Q("effects-layer"));
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
             feedback = new PrepFeedback(loop, root, effects, topBar, shop, bench, slotViews, sounds, shake, feedbackSettings);
             commands.AttachFeedback(feedback);

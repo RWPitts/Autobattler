@@ -1147,27 +1147,6 @@ MonoBehaviour:
     bottomMargin: 40
     jitterX: 16
     jitterY: 8
-  lives:
-    breakSeconds: 0.6
-    halfDriftPixels: 46
-    halfFallPixels: 90
-    halfSpinDegrees: 38
-    shardCount: 12
-    shardSpeed: 280
-    shardSize: 9
-    shardSeconds: 0.65
-    shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
-    shakePixels: 12
-    shakeSeconds: 0.4
-    refillPopSeconds: 0.4
-    refillOvershoot: 1.6
-    sparkleCount: 14
-    sparkleSpeed: 200
-    sparkleSize: 8
-    sparkleSeconds: 0.7
-    sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
-    ringSize: 110
-    staggerSeconds: 0.14
   gold:
     tickSeconds: 0.25
     flashSeconds: 0.2

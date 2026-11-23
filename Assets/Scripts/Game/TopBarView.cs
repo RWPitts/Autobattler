@@ -4,27 +4,27 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The prep screen's top bar: round (or floor), lives in a run, gold, party level with its XP bar, units placed out of the board size, and FIGHT.</summary>
+    /// <summary>The prep screen's top bar: round (or floor), hearts in a run, gold, party level with its XP bar, units placed out of the board size, and FIGHT.</summary>
     public sealed class TopBarView
     {
         private const string FULL_CLASS = "chip--full";
 
         private readonly BattleFlow loop;
         private readonly Label roundLabel;
-        private readonly VisualElement livesChip;
-        private readonly LivesView lives;
+        private readonly VisualElement heartsChip;
+        private readonly HeartsView hearts;
         private readonly Label levelLabel;
         private readonly Label xpLabel;
         private readonly Label unitsLabel;
         private readonly VisualElement levelChip;
         private readonly Button fightButton;
 
-        public TopBarView(VisualElement root, BattleFlow loop, GoldCounterSettings goldSettings, XpBarSettings xpSettings)
+        public TopBarView(VisualElement root, BattleFlow loop, GoldCounterSettings goldSettings, XpBarSettings xpSettings, HeartsFeedbackSettings heartsSettings, PanelEffects effects)
         {
             this.loop = loop;
             roundLabel = root.Q<Label>("round-label");
-            livesChip = root.Q("lives-chip");
-            lives = new LivesView(livesChip, RunRules.MAX_LIVES);
+            heartsChip = root.Q("hearts-chip");
+            Hearts = new HeartsView(heartsChip, heartsSettings, effects);
             levelLabel = root.Q<Label>("level-label");
             xpLabel = root.Q<Label>("xp-label");
             unitsLabel = root.Q<Label>("units-label");
@@ -37,6 +37,9 @@ namespace Autobattler
         }
 
         public GoldCounter Gold { get; }
+
+        /// <summary>The hearts counter (shown in a run only).</summary>
+        public HeartsView Hearts { get; }
         public XpBar XpBar { get; }
 
         /// <summary>The "Units 3/3" chip.</summary>
@@ -49,10 +52,10 @@ namespace Autobattler
         {
             var state = loop.State;
             roundLabel.text = loop.ProgressText;
-            livesChip.style.display = loop.IsRun ? DisplayStyle.Flex : DisplayStyle.None;
+            heartsChip.style.display = loop.IsRun ? DisplayStyle.Flex : DisplayStyle.None;
             if (loop.IsRun)
             {
-                lives.Show(loop.Lives);
+                Hearts.Update(loop.Hearts);
             }
 
             Gold.Show(state.Gold);

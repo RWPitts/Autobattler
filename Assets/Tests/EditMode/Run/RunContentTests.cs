@@ -141,12 +141,12 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AChoiceSumsItsGoldAndLivesAndGivesAtMostOneUnit()
+        public void AChoiceSumsItsGoldAndHeartsAndGivesAtMostOneUnit()
         {
-            EventChoice choice = RunTestContent.Choice("c", EventEffect.Gold(-5), EventEffect.Gold(2), EventEffect.Lives(-1), EventEffect.RandomUnit(3), EventEffect.Xp(2));
+            EventChoice choice = RunTestContent.Choice("c", EventEffect.Gold(-5), EventEffect.Gold(2), EventEffect.Hearts(-1), EventEffect.RandomUnit(3), EventEffect.Xp(2));
 
             Assert.That(choice.GoldChange, Is.EqualTo(-3));
-            Assert.That(choice.LivesChange, Is.EqualTo(-1));
+            Assert.That(choice.HeartsChange, Is.EqualTo(-1));
             Assert.That(choice.UnitRank, Is.EqualTo(3));
             Assert.That(RunTestContent.Choice("none").UnitRank, Is.EqualTo(0));
             Assert.Throws<ArgumentException>(() => RunTestContent.Choice("two", EventEffect.RandomUnit(1), EventEffect.RandomUnit(2)));
@@ -157,7 +157,7 @@ namespace Autobattler.Run.Tests
         public void EffectsKeepTheirKindAndAmountAndRefuseNonsense()
         {
             Assert.That(EventEffect.Gold(-2).Kind, Is.EqualTo(EventEffectKind.Gold));
-            Assert.That(EventEffect.Lives(1).Amount, Is.EqualTo(1));
+            Assert.That(EventEffect.Hearts(1).Amount, Is.EqualTo(1));
             Assert.That(EventEffect.Xp(4).Kind, Is.EqualTo(EventEffectKind.Xp));
             Assert.That(EventEffect.RandomUnit(2).Amount, Is.EqualTo(2));
             Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.Xp(0));

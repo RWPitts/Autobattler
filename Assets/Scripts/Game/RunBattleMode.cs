@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine.SceneManagement;
@@ -7,7 +8,8 @@ namespace Autobattler
     /// <summary>
     /// A run's fight, elite or boss stop: the prep is the run's own <see cref="PrepState"/> and the enemy is the stop's
     /// group. The fight's result goes to <see cref="RunState.ResolveFight"/> the moment the fight ends; Continue then
-    /// stays here (a boss that was not beaten) or goes to the map, which shows whatever comes next.
+    /// goes to the Fallen step (a loss that killed units), stays here (a boss that was not beaten) or goes to the map,
+    /// which shows whatever comes next.
     /// </summary>
     internal sealed class RunBattleMode : IBattleMode
     {
@@ -25,7 +27,8 @@ namespace Autobattler
         public PrepState State => run.Prep;
         public UnitCatalogAsset Catalog => content.Units;
         public string ProgressText => GameText.Format("floor.label", run.CurrentStop.Id.Floor);
-        public int? Lives => run.Lives;
+        public int? Hearts => run.Hearts;
+        public RunState Run => run;
         public int FightSeed => run.FightSeed;
 
         public EnemyTeam Enemy
@@ -56,20 +59,44 @@ namespace Autobattler
         public RunFightSummary? FightEnded(BattleResult result)
         {
             int goldBefore = run.Prep.Gold;
-            int livesBefore = run.Lives;
-            run.ResolveFight(FightOutcomes.Of(result));
-            return new RunFightSummary(run.Prep.Gold - goldBefore, livesBefore, run.Lives);
+            FightOutcome outcome = FightOutcomes.Of(result);
+            bool isBoss = run.CurrentStop.Type == StopType.Boss;
+            List<Slot> fallen = FightFallen.SlotsOf(run.Prep.Roster, result);
+            List<int> fallenIds = FallenUnitIds(result);
+            run.ResolveFight(outcome, fallen);
+            bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
+            return new RunFightSummary(run.Prep.Gold - goldBefore, run.Hearts, isLoss ? new List<int>() : fallenIds, isLoss ? fallenIds.Count : 0, isBoss && outcome != FightOutcome.Win);
         }
 
-        public bool Continue()
+        public BattleNext Continue()
         {
+            if (run.Phase == RunPhase.Fallen)
+            {
+                return BattleNext.Fallen;
+            }
+
             if (run.Phase == RunPhase.Prep)
             {
-                return true;
+                return BattleNext.Prep;
             }
 
             SceneManager.LoadScene(SceneNames.MAP);
-            return false;
+            return BattleNext.Map;
+        }
+
+        /// <summary>The unit ids (in the fight) of the player's units that fell.</summary>
+        private static List<int> FallenUnitIds(BattleResult result)
+        {
+            var ids = new List<int>();
+            foreach (UnitFinalState unit in result.Units)
+            {
+                if (unit.Team == Team.TeamA && !unit.IsAlive)
+                {
+                    ids.Add(unit.Id);
+                }
+            }
+
+            return ids;
         }
     }
 }

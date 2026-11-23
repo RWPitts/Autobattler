@@ -24,6 +24,7 @@ namespace Autobattler
         private readonly PrepFeedbackSettings settings;
         private readonly TrainEffect trainEffect;
         private readonly SellEffect sellEffect;
+        private readonly HealEffect healEffect;
         private readonly LevelUpEffect levelUpEffect;
 
         private List<VisualElement> outgoingCards;
@@ -42,6 +43,7 @@ namespace Autobattler
             this.settings = settings;
             trainEffect = new TrainEffect(effects, views, sounds, shake, root, settings.Train);
             sellEffect = new SellEffect(effects, topBar.Gold, settings.Sell);
+            healEffect = new HealEffect(effects, settings.Heal);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
 
             loop.State.OnUnitBought += HandleUnitBought;
@@ -92,6 +94,20 @@ namespace Autobattler
         {
             sounds.Play(SoundCue.CoinSell);
             sellEffect.Play(views.RectOf(slot), loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor, unit.SellPrice);
+        }
+
+        /// <summary>A Wounded unit was healed: a green flash over it, a sound (the hearts counter dips on its own as the redraw shows the new number).</summary>
+        public void Healed(Slot slot)
+        {
+            sounds.Play(SoundCue.UnitHealed);
+            healEffect.Play(views.RectOf(slot));
+        }
+
+        /// <summary>A heal was refused for lack of hearts: the buzz and a shake of the hearts counter.</summary>
+        public void HealRefused()
+        {
+            sounds.Play(SoundCue.Error);
+            PanelMotion.Shake(topBar.Hearts.Element, settings.Failure.ShakeSeconds, settings.Failure.ShakePixels);
         }
 
         /// <summary>A unit moved (or swapped) from one slot to another.</summary>

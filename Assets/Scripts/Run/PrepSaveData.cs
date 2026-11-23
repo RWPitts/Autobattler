@@ -32,6 +32,7 @@ namespace Autobattler.Run
         public string unitId;
         public int rank;
         public int xp;
+        public bool wounded;
 
         /// <summary>True for a bench slot (<see cref="benchIndex"/>), false for a board cell (<see cref="column"/>, <see cref="row"/>).</summary>
         public bool onBench;

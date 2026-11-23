@@ -45,6 +45,12 @@ namespace Autobattler
         [SerializeField, Tooltip("A refused action.")]
         private FailureFeedbackSettings failure = new FailureFeedbackSettings();
 
+        [SerializeField, Tooltip("The hearts counter of the top bar (a run only).")]
+        private HeartsFeedbackSettings hearts = new HeartsFeedbackSettings();
+
+        [SerializeField, Tooltip("Healing a Wounded unit.")]
+        private HealFeedbackSettings heal = new HealFeedbackSettings();
+
         public GoldCounterSettings Gold => gold;
         public XpBarSettings Xp => xp;
         public PlacementSettings Placement => placement;
@@ -53,5 +59,7 @@ namespace Autobattler
         public TrainFeedbackSettings Train => train;
         public LevelUpSettings LevelUp => levelUp;
         public FailureFeedbackSettings Failure => failure;
+        public HeartsFeedbackSettings Hearts => hearts;
+        public HealFeedbackSettings Heal => heal;
     }
 }

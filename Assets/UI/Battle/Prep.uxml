@@ -10,7 +10,7 @@
         <ui:Button name="targets-button" class="targets-button" />
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />
-            <ui:VisualElement name="lives-chip" class="chip chip--lives lives-row" />
+            <ui:VisualElement name="hearts-chip" class="chip chip--hearts" />
             <ui:Label name="gold-label" class="chip chip--gold" />
             <ui:VisualElement name="level-chip" class="chip chip--level">
                 <ui:VisualElement class="level-row" picking-mode="Ignore">
@@ -28,34 +28,42 @@
             <ui:VisualElement name="bench-slot-0" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-1" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-2" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-3" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-4" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-5" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-6" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-7" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="shop-row" class="shop-row">
@@ -150,6 +158,8 @@
         <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
         <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
+        <ui:Label name="inspector-wounded" class="inspector-wounded" picking-mode="Ignore" />
+        <ui:Button name="inspector-heal" class="heal-button" />
         <ui:Button name="inspector-sell" class="sell-button" />
     </ui:VisualElement>
 </ui:UXML>

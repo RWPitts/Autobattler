@@ -7,7 +7,8 @@ namespace Autobattler.Simulation
     public readonly struct UnitPlacement
     {
         /// <param name="abilityOverride">Replaces the definition's ability when set (the hook gear uses).</param>
-        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, AbilityDefinition abilityOverride = null)
+        /// <param name="isWounded">A Wounded unit starts the fight at half its max HP (<see cref="SimulationRules.WoundedStartHp"/>).</param>
+        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, AbilityDefinition abilityOverride = null, bool isWounded = false)
         {
             if (definition == null)
             {
@@ -23,12 +24,14 @@ namespace Autobattler.Simulation
             Rank = rank;
             Cell = cell;
             AbilityOverride = abilityOverride;
+            IsWounded = isWounded;
         }
 
         public UnitDefinition Definition { get; }
         public int Rank { get; }
         public Cell Cell { get; }
         public AbilityDefinition AbilityOverride { get; }
+        public bool IsWounded { get; }
     }
 
     /// <summary>

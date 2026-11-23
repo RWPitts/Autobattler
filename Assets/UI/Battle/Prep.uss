@@ -42,9 +42,9 @@
     color: rgb(255, 214, 64);
 }
 
-.chip--lives {
+.chip--hearts {
     display: none;
-    width: 210px;
+    width: 150px;
     padding: 0 10px;
     flex-direction: row;
     align-items: center;
@@ -480,6 +480,44 @@
 
 .inspector-note--enemy {
     color: rgb(255, 130, 130);
+}
+
+.inspector-wounded {
+    display: none;
+    margin-top: 6px;
+    font-size: 24px;
+    color: rgb(255, 130, 140);
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.heal-button {
+    display: none;
+    height: 56px;
+    margin: 12px 0 0 0;
+    padding: 0;
+    font-size: 28px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(46, 150, 90);
+    border-width: 0;
+    border-radius: 10px;
+    -unity-font-style: bold;
+}
+
+.heal-button:hover {
+    background-color: rgb(60, 180, 110);
+}
+
+/* The mark of a Wounded unit on its bench slot, top right */
+
+.slot-wound {
+    display: none;
+    position: absolute;
+    right: 4px;
+    top: 4px;
+    width: 30px;
+    height: 30px;
+    background-image: url("../../Art/Temp/Temp_Wound.png");
 }
 
 .sell-button {

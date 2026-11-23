@@ -311,6 +311,12 @@ namespace Autobattler.Run
             return new PrepState(catalog, data);
         }
 
+        /// <summary>Raises <see cref="OnChanged"/> after the run changed a unit directly (a heal, a wound or a unit coming back), so the screens redraw.</summary>
+        internal void NotifyUnitsChanged()
+        {
+            NotifyChanged();
+        }
+
         private void TakeIn(OwnedUnit unit)
         {
             Slot landed = roster.Add(unit);

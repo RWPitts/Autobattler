@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Autobattler.Simulation;
 
 namespace Autobattler.Run
@@ -41,6 +42,41 @@ namespace Autobattler.Run
             return offers;
         }
 
+        public static FallenSaveData[] WriteFallen(IReadOnlyList<FallenUnit> fallen)
+        {
+            var saved = new FallenSaveData[fallen.Count];
+            for (int i = 0; i < saved.Length; i++)
+            {
+                saved[i] = new FallenSaveData { unit = PrepSaveWriter.WriteUnit(fallen[i].Slot, fallen[i].Unit), choice = (int)fallen[i].Choice };
+            }
+
+            return saved;
+        }
+
+        /// <summary>Reads the units waiting on the Fallen step: board units with a known choice, none in a slot another unit holds, and there are some exactly when the phase is Fallen.</summary>
+        public static List<FallenUnit> ReadFallen(RunContent content, RunSaveData data, Roster roster)
+        {
+            RunSaveException.Require(data.fallen != null, "The save has no list of fallen units.");
+            RunSaveException.Require((data.fallen.Length > 0) == (data.phase == RunPhase.Fallen), "The saved fallen units do not fit the phase.");
+            var fallen = new List<FallenUnit>();
+            foreach (FallenSaveData saved in data.fallen)
+            {
+                RunSaveException.Require(saved != null, "A saved fallen unit is missing.");
+                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, saved.unit);
+                RunSaveException.Require(!slot.IsBench, "A saved fallen unit does not come from the board.");
+                RunSaveException.Require(Enum.IsDefined(typeof(FallenChoice), saved.choice), "A saved fallen unit has an unknown choice.");
+                RunSaveException.Require(roster.Get(slot) == null, "A saved fallen unit's slot is taken.");
+                foreach (FallenUnit other in fallen)
+                {
+                    RunSaveException.Require(!other.Slot.Equals(slot), "Two saved fallen units share a slot.");
+                }
+
+                fallen.Add(new FallenUnit(slot, unit, (FallenChoice)saved.choice));
+            }
+
+            return fallen;
+        }
+
         /// <summary>Checks that every enemy group and event the saved map names exists in the content.</summary>
         public static void CheckContent(ActMap map, RunContent content)
         {
@@ -54,12 +90,12 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>Checks the saved progress: status and phase agree, lives and stats are possible, and the phase fits the stop the player is on.</summary>
+        /// <summary>Checks the saved progress: status and phase agree, hearts and stats are possible, and the phase fits the stop the player is on.</summary>
         public static void CheckProgress(ActMap map, RunSaveData data)
         {
             RunSaveException.Require(Enum.IsDefined(typeof(RunPhase), data.phase) && Enum.IsDefined(typeof(RunStatus), data.status), "The save has an unknown phase or status.");
             RunSaveException.Require((data.status == RunStatus.InProgress) == (data.phase != RunPhase.Over), "The saved status and phase disagree.");
-            RunSaveException.Require(data.lives >= 0 && data.lives <= RunRules.MAX_LIVES && (data.status == RunStatus.Lost) == (data.lives == 0), "The saved lives do not fit the status.");
+            RunSaveException.Require(data.hearts >= 0, "The saved hearts are negative.");
             RunSaveException.Require(data.fightsWon >= 0 && data.fightsLost >= 0 && data.fightsDrawn >= 0, "A saved fight count is negative.");
             RunSaveException.Require(data.floorReached >= 0 && data.floorReached <= RunRules.BOSS_FLOOR, "The saved floor does not exist.");
 
@@ -79,6 +115,7 @@ namespace Autobattler.Run
             switch (phase)
             {
                 case RunPhase.Prep:
+                case RunPhase.Fallen:
                     return stop == StopType.Fight || stop == StopType.Elite || stop == StopType.Boss;
                 case RunPhase.EliteReward:
                     return stop == StopType.Elite;

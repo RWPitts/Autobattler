@@ -23,8 +23,8 @@ namespace Autobattler.Run
                     case EventEffectKind.Gold:
                         GoldChange += effect.Amount;
                         break;
-                    case EventEffectKind.Lives:
-                        LivesChange += effect.Amount;
+                    case EventEffectKind.Hearts:
+                        HeartsChange += effect.Amount;
                         break;
                     case EventEffectKind.RandomUnit:
                         if (UnitRank != 0)
@@ -46,8 +46,8 @@ namespace Autobattler.Run
         /// <summary>The total gold change of the choice (negative when it costs gold).</summary>
         public int GoldChange { get; }
 
-        /// <summary>The total lives change of the choice.</summary>
-        public int LivesChange { get; }
+        /// <summary>The total hearts change of the choice (negative when it costs hearts).</summary>
+        public int HeartsChange { get; }
 
         /// <summary>The rank of the random unit the choice gives, or 0 when it gives none.</summary>
         public int UnitRank { get; }

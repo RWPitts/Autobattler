@@ -81,14 +81,52 @@ namespace Autobattler.Tests
         {
             RunState run = session.StartNew(SEED);
             run.MoveTo(run.Choices[0]);
-            run.ResolveFight(FightOutcome.Loss);
+            run.ResolveFight(FightOutcome.Win);
             string saved = SavedJson();
 
             var later = new RunSession(contentAsset, store);
             Assert.IsTrue(later.TryContinue(out string problem), problem);
 
             Assert.AreEqual(saved, JsonUtility.ToJson(later.Active.Save()));
-            Assert.AreEqual(3, later.Active.Lives);
+            Assert.AreEqual(RunRules.STARTING_HEARTS, later.Active.Hearts);
+        }
+
+        [Test]
+        public void QuittingOnTheFallenStepAndContinuingResumesThere()
+        {
+            RunState run = session.StartNew(SEED);
+            run.MoveTo(run.Choices[0]);
+            run.Prep.BuyCard(0);
+            run.Prep.BuyCard(1);
+            var first = Slot.Board(new Autobattler.Simulation.Cell(0, 0));
+            var second = Slot.Board(new Autobattler.Simulation.Cell(1, 0));
+            run.Prep.MoveUnit(Slot.Bench(0), first);
+            run.Prep.MoveUnit(Slot.Bench(1), second);
+            run.ResolveFight(FightOutcome.Loss, new[] { first });
+            run.BringBack(0);
+            Assert.AreEqual(RunPhase.Fallen, run.Phase);
+            string saved = SavedJson();
+
+            var later = new RunSession(contentAsset, store);
+            Assert.AreEqual(SaveStatus.Valid, later.CheckSave());
+            Assert.IsTrue(later.TryContinue(out string problem), problem);
+
+            Assert.AreEqual(RunPhase.Fallen, later.Active.Phase);
+            Assert.AreEqual(1, later.Active.Fallen.Count);
+            Assert.AreEqual(FallenChoice.BringBack, later.Active.Fallen[0].Choice);
+            Assert.AreEqual(run.Hearts, later.Active.Hearts);
+            Assert.AreEqual(saved, JsonUtility.ToJson(later.Active.Save()));
+        }
+
+        [Test]
+        public void ASaveOfTheOlderVersionShowsTheOlderVersionMessage()
+        {
+            session.StartNew(SEED);
+            store.TryRead(out RunSaveData data, out string _);
+            data.version = 2;
+            store.Write(data);
+
+            Assert.AreEqual(SaveStatus.OldVersion, session.CheckSave());
         }
 
         [Test]
@@ -222,9 +260,15 @@ namespace Autobattler.Tests
             return JsonUtility.ToJson(data);
         }
 
-        /// <summary>Plays a run to its end with every fight ending the same way, taking the first choice anywhere.</summary>
+        /// <summary>
+        /// Plays a run to its end with every fight ending the same way, taking the first choice anywhere. The player owns one
+        /// unit, on the board, so a loss kills it and letting it go ends the run.
+        /// </summary>
         private static void PlayOut(RunState run, FightOutcome outcome)
         {
+            run.Prep.BuyCard(0);
+            var cell = Slot.Board(new Autobattler.Simulation.Cell(0, 0));
+            run.Prep.MoveUnit(Slot.Bench(0), cell);
             for (int step = 0; step < 400 && run.Phase != RunPhase.Over; step++)
             {
                 switch (run.Phase)
@@ -233,7 +277,21 @@ namespace Autobattler.Tests
                         run.MoveTo(run.Choices[0]);
                         break;
                     case RunPhase.Prep:
-                        run.ResolveFight(outcome);
+                        var fallen = new System.Collections.Generic.List<Slot>();
+                        if (outcome == FightOutcome.Loss && run.Prep.Roster.Get(cell) != null)
+                        {
+                            fallen.Add(cell);
+                        }
+
+                        run.ResolveFight(outcome, fallen);
+                        break;
+                    case RunPhase.Fallen:
+                        for (int i = 0; i < run.Fallen.Count; i++)
+                        {
+                            run.LetGo(i);
+                        }
+
+                        run.ConfirmFallen();
                         break;
                     case RunPhase.EliteReward:
                         run.SkipReward();

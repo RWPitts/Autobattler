@@ -86,8 +86,8 @@
     width: 250px;
 }
 
-.chip--lives-map {
-    width: 210px;
+.chip--hearts-map {
+    width: 150px;
     padding: 0 10px;
     justify-content: center;
 }

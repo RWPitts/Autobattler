@@ -16,7 +16,7 @@ namespace Autobattler.Simulation
 
             MaxHp = ScaleByRank(Definition.MaxHp);
             AttackDamage = ScaleByRank(Definition.AttackDamage);
-            Hp = MaxHp;
+            Hp = placement.IsWounded ? SimulationRules.WoundedStartHp(MaxHp) : MaxHp;
             IsAlive = true;
 
             AttackCooldown = Definition.AttackInterval / 2;

@@ -7,7 +7,7 @@ namespace Autobattler.Run
     /// <summary>Turns the units on the board into the player's team (team A) for a fight.</summary>
     internal static class TeamBuilder
     {
-        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable.</summary>
+        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A Wounded unit starts the fight Wounded.</summary>
         public static TeamSetup Build(Roster roster, Func<string, UnitDefinition> definitionOf)
         {
             if (definitionOf == null)
@@ -16,20 +16,32 @@ namespace Autobattler.Run
             }
 
             var placements = new List<UnitPlacement>();
+            foreach (Slot slot in FightOrder(roster))
+            {
+                OwnedUnit unit = roster.Get(slot);
+                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id), unit.Rank, slot.Cell, null, unit.IsWounded));
+            }
+
+            return new TeamSetup(placements);
+        }
+
+        /// <summary>The board slots of the units that fight, in the order of their placements, which is the order of their unit ids in the fight.</summary>
+        public static List<Slot> FightOrder(Roster roster)
+        {
+            var slots = new List<Slot>();
             for (int row = 0; row < SimulationRules.ROWS_PER_TEAM; row++)
             {
                 for (int column = 0; column < SimulationRules.COLUMNS; column++)
                 {
-                    var cell = new Cell(column, row);
-                    OwnedUnit unit = roster.Get(Slot.Board(cell));
-                    if (unit != null)
+                    Slot slot = Slot.Board(new Cell(column, row));
+                    if (roster.Get(slot) != null)
                     {
-                        placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id), unit.Rank, cell));
+                        slots.Add(slot);
                     }
                 }
             }
 
-            return new TeamSetup(placements);
+            return slots;
         }
     }
 }

@@ -193,7 +193,7 @@
     background-color: rgb(76, 186, 108);
 }
 
-/* The run summary on the result card: gold gained, the lives, and a note when one was lost. */
+/* The run summary on the result card: gold gained, the hearts, and a note on the units that were Wounded or fell. */
 
 .run-row {
     display: none;
@@ -210,11 +210,174 @@
     -unity-font-style: bold;
 }
 
+.run-hearts {
+    margin-right: 0;
+}
+
 .run-note {
     margin-left: 24px;
     font-size: 28px;
     color: rgb(255, 130, 130);
     -unity-font-style: bold;
+}
+
+/* The Wounded tag beside a unit's name in the recap table (it pops in a moment after the card) */
+
+.recap-wound {
+    position: absolute;
+    left: 232px;
+    top: 7px;
+    height: 26px;
+    padding: 0 8px;
+    font-size: 18px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(176, 60, 70);
+    border-radius: 13px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+/* The Fallen screen: the units that fell in a loss, each with Bring back and Let go, then the hearts left and Confirm. */
+
+.fallen-overlay {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.fallen-overlay--visible {
+    opacity: 1;
+}
+
+.fallen-card {
+    align-items: center;
+    padding: 24px 40px 28px 40px;
+    background-color: rgba(18, 20, 28, 0.97);
+    border-radius: 16px;
+}
+
+.fallen-title {
+    font-size: 72px;
+    color: rgb(255, 92, 92);
+    -unity-font-style: bold;
+    -unity-text-outline-width: 3px;
+    -unity-text-outline-color: rgb(0, 0, 0);
+}
+
+.fallen-text {
+    margin-top: 4px;
+    margin-bottom: 14px;
+    font-size: 26px;
+    color: rgb(190, 194, 206);
+}
+
+.fallen-rows {
+    width: 900px;
+}
+
+.fallen-row {
+    flex-direction: row;
+    align-items: center;
+    height: 92px;
+    margin-bottom: 6px;
+    padding: 0 16px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border-left-width: 6px;
+    border-left-color: rgb(255, 89, 89);
+    border-radius: 8px;
+}
+
+.fallen-row--back {
+    border-left-color: rgb(255, 205, 110);
+    background-color: rgba(255, 205, 110, 0.12);
+}
+
+.fallen-row--gone {
+    border-left-color: rgb(110, 114, 126);
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.fallen-icon {
+    width: 64px;
+    height: 64px;
+}
+
+.fallen-info {
+    width: 260px;
+    margin-left: 18px;
+}
+
+.fallen-name {
+    font-size: 30px;
+    color: rgb(235, 235, 240);
+    -unity-font-style: bold;
+}
+
+.fallen-rank {
+    font-size: 24px;
+    color: rgb(255, 214, 64);
+}
+
+.fallen-button {
+    height: 60px;
+    margin: 0 0 0 12px;
+    padding: 0 12px;
+    font-size: 26px;
+    color: rgb(255, 255, 255);
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 10px;
+    -unity-font-style: bold;
+}
+
+.fallen-button--back {
+    width: 290px;
+    background-color: rgb(52, 128, 224);
+}
+
+.fallen-button--back:hover {
+    background-color: rgb(76, 150, 240);
+}
+
+.fallen-button--let-go {
+    width: 150px;
+    background-color: rgb(96, 100, 116);
+}
+
+.fallen-button--let-go:hover {
+    background-color: rgb(120, 124, 140);
+}
+
+.fallen-button--chosen {
+    border-color: rgb(255, 255, 255);
+}
+
+.fallen-footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.fallen-hearts-label {
+    margin-right: 14px;
+    font-size: 28px;
+    color: rgb(190, 194, 206);
+}
+
+.fallen-hint {
+    margin: 0 24px;
+    font-size: 24px;
+    color: rgb(255, 214, 64);
 }
 
 .result-effects {

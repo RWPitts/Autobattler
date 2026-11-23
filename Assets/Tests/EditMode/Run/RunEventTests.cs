@@ -13,7 +13,7 @@ namespace Autobattler.Run.Tests
             return Event(
                 "shrine",
                 Choice("gold", EventEffect.Gold(4)),
-                Choice("bargain", EventEffect.Lives(-1), EventEffect.RandomUnit(3)),
+                Choice("bargain", EventEffect.Hearts(-2), EventEffect.RandomUnit(3)),
                 Choice("pay", EventEffect.Gold(-3), EventEffect.Xp(4)));
         }
 
@@ -34,19 +34,19 @@ namespace Autobattler.Run.Tests
         }
 
         /// <summary>A run standing at an event stop whose event is the given one (a run's only event, so every event stop uses it).</summary>
-        private static RunState AtEvent(EventDefinition definition, int lostFights = 0)
+        private static RunState AtEvent(EventDefinition definition, int hearts = RunRules.STARTING_HEARTS)
         {
-            RunState run = NewRun(2, definition);
-            LoseFirstFights(run, lostFights);
+            RunContent content = Create(definition);
+            RunState run = WithHearts(RunState.Start(content, 2), content, hearts);
             GoTo(run, StopType.Event);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Event));
             return run;
         }
 
-        private static RunState AtCamp(int lostFights = 0)
+        private static RunState AtCamp(int hearts = RunRules.STARTING_HEARTS)
         {
-            RunState run = NewRun(1, QuietEvent());
-            LoseFirstFights(run, lostFights);
+            RunContent content = Create(QuietEvent());
+            RunState run = WithHearts(RunState.Start(content, 1), content, hearts);
             GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
             return run;
@@ -76,13 +76,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ALifeForAUnitChoiceCostsALifeAndGivesARandomUnitOfTheRunsClassesAtThatStar()
+        public void AHeartsForAUnitChoiceCostsTwoHeartsAndGivesARandomUnitOfTheRunsClassesAtThatRank()
         {
             RunState run = AtEvent(Shrine());
 
             Assert.That(run.ChooseEvent(1), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(run.Lives, Is.EqualTo(3));
+            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 2));
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit, Is.Not.Null);
             Assert.That(unit.Rank, Is.EqualTo(3));
@@ -103,17 +103,17 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ALivesChoiceNeverGoesAboveTheMaximum()
+        public void AHeartsChoiceGivesHeartsWithNoCap()
         {
-            EventDefinition heal = Event("heal", Choice("drink", EventEffect.Lives(2)), Choice("leave"));
+            EventDefinition heal = Event("heal", Choice("drink", EventEffect.Hearts(2)), Choice("leave"));
             RunState full = AtEvent(heal);
             RunState hurt = AtEvent(heal, 2);
 
             full.ChooseEvent(0);
             hurt.ChooseEvent(0);
 
-            Assert.That(full.Lives, Is.EqualTo(4));
-            Assert.That(hurt.Lives, Is.EqualTo(4), "2 lives and 2 more");
+            Assert.That(full.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS + 2));
+            Assert.That(hurt.Hearts, Is.EqualTo(4));
         }
 
         [Test]
@@ -125,7 +125,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(run.ChooseEvent(0), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(run.Lives, Is.EqualTo(4));
+            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
             Assert.That(TotalXp(run.Prep.Party), Is.EqualTo(xp));
             Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(0));
@@ -157,18 +157,29 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AChoiceThatWouldTakeTheLastLifeIsUnavailable()
+        public void AChoiceThatCostsMoreHeartsThanThePlayerHasIsUnavailable()
         {
-            RunState run = AtEvent(Shrine(), 3);
-            Assert.That(run.Lives, Is.EqualTo(1));
+            RunState run = AtEvent(Shrine(), 1);
             string before = Json(run);
 
-            Assert.That(run.CheckEventChoice(1), Is.EqualTo(RunResult.WouldEndRun));
-            Assert.That(run.ChooseEvent(1), Is.EqualTo(RunResult.WouldEndRun));
+            Assert.That(run.CheckEventChoice(1), Is.EqualTo(RunResult.NotEnoughHearts));
+            Assert.That(run.ChooseEvent(1), Is.EqualTo(RunResult.NotEnoughHearts));
 
             Assert.That(Json(run), Is.EqualTo(before), "nothing changed");
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Event));
             Assert.That(run.CheckEventChoice(0), Is.EqualTo(RunResult.Ok));
+        }
+
+        [Test]
+        public void AChoiceCanSpendEveryHeartAndTheRunGoesOn()
+        {
+            RunState run = AtEvent(Shrine(), 2);
+
+            Assert.That(run.ChooseEvent(1), Is.EqualTo(RunResult.Ok));
+
+            Assert.That(run.Hearts, Is.EqualTo(0));
+            Assert.That(run.Status, Is.EqualTo(RunStatus.InProgress));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
         }
 
         [Test]
@@ -209,7 +220,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(run.CheckEventChoice(1), Is.EqualTo(RunResult.BenchFull));
             Assert.That(run.ChooseEvent(1), Is.EqualTo(RunResult.BenchFull));
-            Assert.That(run.Lives, Is.EqualTo(4));
+            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
 
             run.Prep.SellUnit(RunTestSupport.Bench(0));
             Assert.That(run.CheckEventChoice(1), Is.EqualTo(RunResult.Ok));
@@ -227,38 +238,38 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ACampCanRegainALife()
+        public void ACampRestoresThreeHearts()
         {
             RunState run = AtCamp(2);
-            Assert.That(run.Lives, Is.EqualTo(2));
+            Assert.That(run.Hearts, Is.EqualTo(2));
 
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(run.Lives, Is.EqualTo(3));
+            Assert.That(run.Hearts, Is.EqualTo(2 + RunRules.CAMP_HEARTS));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
         }
 
         [Test]
-        public void ACampNeverRaisesLivesAboveTheMaximum()
+        public void ACampHasNoHeartCap()
         {
             RunState run = AtCamp();
 
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(run.Lives, Is.EqualTo(4));
+            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS + RunRules.CAMP_HEARTS));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
         }
 
         [Test]
         public void ACampCanGiveFourXpInstead()
         {
-            RunState run = AtCamp(1);
+            RunState run = AtCamp(7);
             int xp = TotalXp(run.Prep.Party);
 
             Assert.That(run.CampTrain(), Is.EqualTo(RunResult.Ok));
 
             Assert.That(TotalXp(run.Prep.Party) - xp, Is.EqualTo(4));
-            Assert.That(run.Lives, Is.EqualTo(3));
+            Assert.That(run.Hearts, Is.EqualTo(7));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
         }
 
@@ -269,7 +280,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.WrongPhase));
             Assert.That(run.CampTrain(), Is.EqualTo(RunResult.WrongPhase));
-            Assert.That(run.Lives, Is.EqualTo(4));
+            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
         }
 
         [Test]
@@ -280,7 +291,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.WrongPhase));
             Assert.That(run.CampTrain(), Is.EqualTo(RunResult.WrongPhase));
-            Assert.That(run.Lives, Is.EqualTo(3));
+            Assert.That(run.Hearts, Is.EqualTo(2 + RunRules.CAMP_HEARTS));
         }
     }
 }

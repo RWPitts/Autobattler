@@ -128,11 +128,13 @@ namespace Autobattler
                 {
                     UnitIcons.ClearShape(elements.Icon);
                     UnitIcons.ShowRank(elements.Rank, 0);
+                    elements.Wound.style.display = DisplayStyle.None;
                     continue;
                 }
 
                 UnitIcons.ShowShape(elements.Icon, loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor);
                 UnitIcons.ShowRank(elements.Rank, unit.Rank);
+                elements.Wound.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
             }
         }
 
@@ -143,11 +145,13 @@ namespace Autobattler
                 Root = root;
                 Icon = root.Q("slot-icon");
                 Rank = root.Q("slot-rank");
+                Wound = root.Q("slot-wound");
             }
 
             public VisualElement Root { get; }
             public VisualElement Icon { get; }
             public VisualElement Rank { get; }
+            public VisualElement Wound { get; }
         }
     }
 }

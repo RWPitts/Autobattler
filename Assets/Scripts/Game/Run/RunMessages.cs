@@ -13,8 +13,8 @@ namespace Autobattler
                     return GameText.Get("prep.error.not_enough_gold");
                 case RunResult.BenchFull:
                     return GameText.Get("prep.error.bench_full");
-                case RunResult.WouldEndRun:
-                    return GameText.Get("reason.would_end_run");
+                case RunResult.NotEnoughHearts:
+                    return GameText.Get("prep.error.not_enough_hearts");
                 default:
                     return GameText.Get("prep.error.invalid");
             }

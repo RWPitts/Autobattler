@@ -19,7 +19,7 @@ MonoBehaviour:
   - textKey: event.temp_blood_altar.choice_0
     effects:
     - kind: 1
-      amount: -1
+      amount: -2
     - kind: 3
       amount: 3
   - textKey: event.temp_blood_altar.choice_1

@@ -22,6 +22,7 @@ namespace Autobattler
         private const string NAME_CELL_CLASS = "recap-cell--name";
         private const string NUMBER_CELL_CLASS = "recap-cell--number";
         private const string HEADER_ROW_CLASS = "recap-row--header";
+        private const string WOUND_MARK_CLASS = "recap-wound";
         private const string TEAM_TITLE_CLASS = "recap-team-title";
 
         [SerializeField, Tooltip("The playback whose fight is summed up and replayed.")]
@@ -30,25 +31,36 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between the end of the fight and the banner appearing.")]
         private float bannerDelaySeconds = 0.5f;
 
-        [SerializeField, Min(0f), Tooltip("In a run: real seconds after the result card appears before a lost life breaks its heart.")]
-        private float lifeRevealSeconds = 0.5f;
+        [SerializeField, Min(0f), Tooltip("In a run: real seconds after the result card appears before the Wounded marks of units that fell in a win pop in.")]
+        private float woundRevealSeconds = 0.5f;
 
-        [SerializeField, Tooltip("Plays the sound of a lost life.")]
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a Wounded mark takes to pop in.")]
+        private float woundPopSeconds = 0.4f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger than its size a Wounded mark swells before it settles.")]
+        private float woundPopOvershoot = 1.8f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the small flash behind a new Wounded mark lasts.")]
+        private float woundFlashSeconds = 0.35f;
+
+        [SerializeField, Tooltip("The colour of the flash behind a new Wounded mark.")]
+        private Color woundFlashColor = new Color(1f, 0.45f, 0.5f, 0.6f);
+
+        [SerializeField, Tooltip("Plays the sound of a unit becoming Wounded.")]
         private SoundPlayer sounds;
-
-        [SerializeField, Tooltip("The heart of a lost life: how it breaks.")]
-        private LivesFeedbackSettings livesFeedback = new LivesFeedbackSettings();
 
         private VisualElement overlay;
         private Label banner;
         private VisualElement recapRows;
         private VisualElement runRow;
         private Label runGold;
-        private Label runLifeNote;
-        private LivesView livesView;
+        private Label runNote;
+        private HeartsView heartsView;
+        private PanelEffects effects;
         private RunFightSummary? runSummary;
+        private readonly List<VisualElement> woundMarks = new List<VisualElement>();
         private IVisualElementScheduledItem pendingShow;
-        private IVisualElementScheduledItem pendingLifeReveal;
+        private IVisualElementScheduledItem pendingWoundReveal;
 
         /// <summary>Raised when the player presses Continue to leave the result and go on to the next round.</summary>
         public event Action OnContinueClicked;
@@ -73,8 +85,9 @@ namespace Autobattler
             recapRows = root.Q("recap-rows");
             runRow = root.Q("run-row");
             runGold = root.Q<Label>("run-gold");
-            runLifeNote = root.Q<Label>("run-life-note");
-            livesView = new LivesView(root.Q("run-lives"), RunRules.MAX_LIVES, livesFeedback, new PanelEffects(root.Q("result-effects")), sounds, root.Q("result-card"));
+            runNote = root.Q<Label>("run-note");
+            heartsView = new HeartsView(root.Q("run-hearts"));
+            effects = new PanelEffects(root.Q("result-effects"));
 
             Button replayButton = root.Q<Button>("replay-button");
             replayButton.text = GameText.Get("replay.button");
@@ -87,7 +100,7 @@ namespace Autobattler
             Hide();
         }
 
-        /// <summary>Sets what the result says about a run: the gold the fight paid and the lives before and after. Null (the practice loop) shows none.</summary>
+        /// <summary>Sets what the result says about a run: the gold the fight paid, the hearts left and the units that were Wounded or fell. Null (the practice loop) shows none.</summary>
         public void SetRunSummary(RunFightSummary? summary)
         {
             runSummary = summary;
@@ -116,12 +129,12 @@ namespace Autobattler
         private void Hide()
         {
             pendingShow?.Pause();
-            pendingLifeReveal?.Pause();
+            pendingWoundReveal?.Pause();
             overlay.RemoveFromClassList(VISIBLE_CLASS);
             overlay.style.display = DisplayStyle.None;
         }
 
-        /// <summary>The run row of the card: the gold gained and the hearts. A lost life shows first as it was, then breaks.</summary>
+        /// <summary>The run row of the card: the gold gained, the hearts, and a note about the units that were Wounded or fell. The Wounded marks pop in a moment after the card.</summary>
         private void ShowRunSummary()
         {
             runRow.style.display = runSummary.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
@@ -132,11 +145,42 @@ namespace Autobattler
 
             RunFightSummary summary = runSummary.Value;
             runGold.text = GameText.Format("result.gold_gained", summary.GoldGained);
-            bool isLost = summary.LivesAfter < summary.LivesBefore;
-            runLifeNote.text = isLost ? GameText.Get("result.life_lost") : string.Empty;
-            runLifeNote.style.display = isLost ? DisplayStyle.Flex : DisplayStyle.None;
-            livesView.Show(summary.LivesBefore);
-            pendingLifeReveal = overlay.schedule.Execute(() => livesView.Update(summary.LivesAfter)).StartingIn((long)(lifeRevealSeconds * 1000f));
+            heartsView.Show(summary.Hearts);
+            runNote.text = NoteOf(summary);
+            runNote.style.display = string.IsNullOrEmpty(runNote.text) ? DisplayStyle.None : DisplayStyle.Flex;
+            pendingWoundReveal = overlay.schedule.Execute(RevealWoundMarks).StartingIn((long)(woundRevealSeconds * 1000f));
+        }
+
+        private static string NoteOf(RunFightSummary summary)
+        {
+            if (summary.FallenCount > 0)
+            {
+                return GameText.Format("result.fallen_note", summary.FallenCount);
+            }
+
+            if (summary.WoundedUnitIds.Count > 0)
+            {
+                return GameText.Format("result.wounded_note", summary.WoundedUnitIds.Count);
+            }
+
+            return summary.IsUnpaidBoss ? GameText.Get("result.boss_no_gold") : string.Empty;
+        }
+
+        /// <summary>Each Wounded mark pops in with a small flash behind it and one sound for the lot.</summary>
+        private void RevealWoundMarks()
+        {
+            if (woundMarks.Count == 0)
+            {
+                return;
+            }
+
+            sounds.Play(SoundCue.UnitWounded);
+            foreach (VisualElement mark in woundMarks)
+            {
+                mark.style.visibility = Visibility.Visible;
+                PanelMotion.Pop(mark, woundPopSeconds, woundPopOvershoot);
+                effects.Flash(mark.worldBound, woundFlashColor, woundFlashSeconds);
+            }
         }
 
         private void ShowBanner(BattleWinner winner)
@@ -164,6 +208,7 @@ namespace Autobattler
         private void BuildRecap(FightRecap recap)
         {
             recapRows.Clear();
+            woundMarks.Clear();
             recapRows.Add(BuildRow(
                 new[]
                 {
@@ -186,7 +231,7 @@ namespace Autobattler
 
             foreach (UnitRecap unit in units)
             {
-                recapRows.Add(BuildRow(
+                VisualElement row = BuildRow(
                     new[]
                     {
                         GameText.Get(unit.Name),
@@ -195,8 +240,42 @@ namespace Autobattler
                         unit.HealingDone.ToString(CultureInfo.InvariantCulture),
                         FormatDeath(unit)
                     },
-                    teamClass));
+                    teamClass);
+                if (IsNewlyWounded(unit))
+                {
+                    AddWoundMark(row);
+                }
+
+                recapRows.Add(row);
             }
+        }
+
+        private bool IsNewlyWounded(UnitRecap unit)
+        {
+            if (unit.Team != Team.TeamA || !runSummary.HasValue)
+            {
+                return false;
+            }
+
+            foreach (int id in runSummary.Value.WoundedUnitIds)
+            {
+                if (id == unit.Id)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        /// <summary>A "Wounded" tag beside the unit's name, over the row. It stays hidden until <see cref="RevealWoundMarks"/> pops it in.</summary>
+        private void AddWoundMark(VisualElement row)
+        {
+            var mark = new Label(GameText.Get("unit.wounded")) { pickingMode = PickingMode.Ignore };
+            mark.AddToClassList(WOUND_MARK_CLASS);
+            mark.style.visibility = Visibility.Hidden;
+            row.Add(mark);
+            woundMarks.Add(mark);
         }
 
         private static string FormatDeath(UnitRecap unit)

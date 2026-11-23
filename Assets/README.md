@@ -7,7 +7,7 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | --- | --- |
 | `Scripts/Simulation/` | The battle simulation core (Phase 1): plain C#, no Unity code, assembly `Autobattler.Simulation` (namespace `Autobattler.Simulation`). |
 | `Scripts/Game/` | Game code (Phases 2, 3b and 4b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, the battle flow (the practice loop, or a run's fight) with its prep screen, in `Run/`, the run's screens (start, map, stop panels, end) with the session and its save file, and, in `Menu/`, the pause menu, the options and the player's settings. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
-| `Scripts/Run/` | The prep rules (Phase 3a: shop, bench, board, merging, party level) and the Act run rules (Phase 4a: map, stops, lives, income, rewards, events, saving). Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
+| `Scripts/Run/` | The prep rules (Phase 3a: shop, bench, board, merging, party level) and the Act run rules (Phase 4a and 4c: map, stops, hearts, wounds, deaths and the Fallen step, income, rewards, events, saving). Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
 | `Scripts/Run/Balance/` | The balance report's measuring logic (plain C#, part of the run assembly): reference boards (`ReferenceArchetype`, `BoardFormation`), fights with the game's class counters (`BalanceFights`), the duel matrix, the equal-gold and equal-size matchups, the expected gold by floor (`BalanceEconomy`), each enemy group's balance ratio against its target band (`GroupBalanceChecker`, `BalanceTargets`), and the text `BalanceReport`. See "Balance report" below. |
 | `Scripts/Editor/` | Editor-only code, assembly `Autobattler.EditorTools` (namespace `Autobattler.EditorTools`, Editor platform only, referencing the game, run and simulation assemblies): the `Autobattler/Balance Report` menu button. Temporary editor scripts live in `Assets/Editor/Temp_*.cs` and are deleted before committing. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
@@ -17,12 +17,12 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | `Data/Run/` | The Act's placeholder content (Phase 4b): 14 `Temp_EnemyGroup_*` assets (3 early, 3 mid and 3 late normal groups, 4 elites: 2 in the early pool for floors 4 to 8 and 2 in the late pool for floors 9 to 12, and 1 boss; tuned to the balance report's target bands) with `Temp_EnemyGroupCatalog`, 4 `Temp_Event_*` assets with `Temp_EventCatalog`, and `Temp_RunContent`, which ties them to `Temp_UnitCatalog`. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 8 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is a 5v5 that the tests simulate; the scene no longer plays it. |
-| `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart and its two broken halves, the digits 1 to 9 of the world rank badge (`Temp_RankDigit1` to `9`), plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
-| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, train chime, rank up, level up, shuffle, thud, ice, XP gain and error (the prep screen), and life lost, life gained, stop arrive, run victory and run defeat (the run screens), and menu open, menu close and menu click (the pause menu and options). |
+| `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart, the wound mark (`Temp_Wound`), the digits 1 to 9 of the world rank badge (`Temp_RankDigit1` to `9`), plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
+| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, train chime, rank up, level up, shuffle, thud, ice, XP gain and error (the prep screen), and heart spent, heart gained, stop arrive, run victory and run defeat (the run screens), and bring back, let go, healed and wounded (hearts, wounds and the Fallen screen), and menu open, menu close and menu click (the pause menu and options). |
 | `Audio/GameMixer.mixer` | The audio mixer: `Master` with `SFX` under it, with the volumes exposed as `MasterVolume` and `SfxVolume`. `SoundPlayer` plays through SFX; a Music group can be added under Master later. |
 | `Shaders/` | `SpriteFlash`: an unlit 2D sprite shader (and its material) with a Flash Amount property that tints a sprite toward white; the unit bodies use it. |
 | `Prefabs/Battle/` | `UnitView`: the unit prefab the battle scene spawns (body, cast glow, root ring, and the rank badge and bars along the top of the unit's cell). |
-| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. The prep top bar has a lives chip and the result card a run row (gold gained, hearts) that only show in a run. |
+| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. The prep top bar has a hearts chip (a heart icon and the number) and the result card a run row (gold gained, hearts, a note on the units Wounded or fallen) that only show in a run. `Battle.uxml` also holds the Fallen screen (`fallen-overlay`), and `Prep.uxml` the Wounded mark of each bench slot and the card's Wounded line and Heal button. |
 | `UI/Shared/` | The pause menu and the options, used by both scenes: `Menus.uxml` (the document: a dimmed backdrop, the pause card, the options card and a confirm card) built from the templates `PauseMenu.uxml` and `OptionsMenu.uxml`, with `Menus.uss` (the shared look: cards, buttons, toggles) and one small USS for each template. Both scenes hold it in a `MenuUI` object that sorts above the scene's own UI. |
 | `StreamingAssets/Localization/` | `Text.csv`: every player-facing string, read through `GameText.Get(key)`. |
 | `Scenes/` | `Map` (first in Build Settings): the start screen, the map, the stop panels and the end screens; `Battle`: prep and fights share it, and it plays the practice loop when opened without a run; `SampleScene`, the template's starting scene. `Map` and `Battle` each hold a `MenuUI` object (the pause menu and options). |
@@ -124,7 +124,7 @@ is separate. Selling returns the price scaled by rank.
 ## Practice loop and prep screen (Phase 3b)
 
 When the Battle scene is opened without a run it plays this placeholder loop; with a run active it plays that run's fight instead (see "Run screens"). The practice loop is a placeholder run on the Battle scene: prep, fight the round's enemy team, look at the result, Continue to the next
-round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no lives, no map, no synergies and no gear yet (fights use the class counter wheel,
+round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no hearts, wounds or deaths, no map, no synergies and no gear yet (fights use the class counter wheel,
 `ClassCounters`), and the gold numbers are placeholders until Phase 4. On Play the `BattleFlow` object builds one `PrepState`
 from `Temp_UnitCatalog` with the run seed (the Inspector's, or a random one when it is 0; it is logged), 10 gold and
 round 1. The fight of a round uses the seed `runSeed * 31 + round`.
@@ -236,22 +236,25 @@ action as before). Every action returns a `RunResult` (`Ok`, or the reason it wa
 | `RunPhase` | The player is | The screen calls |
 | --- | --- | --- |
 | `ChooseStop` | on the map: `Choices` are the stops to move to (all of floor 1 at the start, else the current stop's `Links`) | `MoveTo(stop)` |
-| `Prep` | at a fight, elite or boss, preparing; `CurrentGroup` is the enemy, `FightSeed` the simulation seed | `Prep` actions, then `ResolveFight(outcome)` |
+| `Prep` | at a fight, elite or boss, preparing; `CurrentGroup` is the enemy, `FightSeed` the simulation seed | `Prep` actions, `CheckHeal(slot)` / `HealUnit(slot)` (1 heart heals a Wounded unit), then `ResolveFight(outcome, fallenSlots)` |
+| `Fallen` | after a loss (or a draw at the boss) that killed units: `Fallen` lists them (`Slot`, `Unit`, `Cost` in hearts, `Choice`) | `CheckBringBack(i)`, `BringBack(i)` or `LetGo(i)` (changeable until confirmed; each choice is a save point), then `ConfirmFallen()` once none is `Undecided` |
 | `EliteReward` | picking 1 of 3 free units after an elite win (`Offers`) | `TakeOffer(i)` or `SkipReward()` |
 | `Merchant` | at the merchant (`Offers`: 3 rank 3 units at 3x price; a bought one becomes null) | `TakeOffer(i)` as often as gold allows, `LeaveMerchant()` |
 | `Event` | at an event (`CurrentEvent`) | `CheckEventChoice(i)` (Ok, or why it is unavailable), `ChooseEvent(i)` |
-| `Camp` | at a camp | `CampRest()` (+1 life, up to 4) or `CampTrain()` (+4 XP) |
+| `Camp` | at a camp | `CampRest()` (+3 hearts, no cap) or `CampTrain()` (+4 XP) |
 | `Over` | done: `Status` is `Won` or `Lost` | end screen: `FloorReached`, `FightsWon`, `FightsLost`, `FightsDrawn` |
 
-`RunState.Start(content, seed)` makes a run (4 lives, 10 gold); `RunState.Load(content, data)` and `Save()` round-trip it.
+`RunState.Start(content, seed)` makes a run (10 hearts, 10 gold); `RunState.Load(content, data)` and `Save()` round-trip it.
 `RunContent` bundles what a run draws from: the `UnitCatalog`, an `EnemyGroupCatalog` and an `EventCatalog` (plain data;
 the game layer builds them from assets, the tests in code). The fight itself stays in the simulation: the screen builds
 `run.Prep.BuildTeam(...)` and `run.CurrentGroup.BuildTeam(...)`, simulates with `run.FightSeed` and `ClassCounters.BuildTable()`,
-and reports `FightOutcomes.Of(result)` to `ResolveFight`.
+and reports `FightOutcomes.Of(result)` and `FightFallen.SlotsOf(run.Prep.Roster, result)` (the board slots of the player's units that fell, found by unit id because units move) to `ResolveFight`.
+
+**Wounds, deaths and hearts.** Every unit on the board fought, so `ResolveFight` first clears the wound of each (`OwnedUnit.IsWounded`), then, after a win or a draw, wounds the fallen; they keep their place and start the next fight at half HP (`UnitPlacement.IsWounded`, `SimulationRules.WoundedStartHp`). After a loss the fallen leave the roster for the Fallen step; bringing one back costs `RunRules.BringBackCost(rank)` hearts (1 for ranks 1 to 3, 2 for 4 to 6, 3 for 7 to 9), and on `ConfirmFallen` it returns Wounded to its slot with the fight's unit XP, while units let go are gone. Only units alive after the step get unit XP. When the step leaves no unit on the board or the bench the run is Lost; running out of hearts never ends it. Online and practice fights never wound or kill.
 
 **Results.** After every fight, whatever the result: `4 + floor` gold (at most 12), +2 for a win (`RunRules.FightGold`), then
-`PrepState.CompleteFight()` (+2 XP, a shop refresh). A loss costs a life; 0 lives ends the run Lost. A win at the boss ends it
-Won; a loss or a draw at the boss costs a life (a draw would otherwise be a free retry with income and XP) and keeps the player on the boss for another prep and fight. After an elite win the player gets the
+`PrepState.CompleteFight()` (+2 XP, a shop refresh). A loss costs no hearts by itself: the units that fell die and the Fallen phase lets the player bring each back for hearts or let it go (a win or a draw only Wounds them). A win at the boss ends it
+Won; a loss or a draw at the boss pays no gold (a draw counts as a loss, so the boss cannot be retried for income) and keeps the player on the boss for another prep and fight. After an elite win the player gets the
 reward; every other result returns to the map.
 
 **The map** (`ActMap`, 13 floors of 3 or 4 stops plus the boss on floor 14) is made once from the seed by `ActMapGenerator`.
@@ -272,7 +275,7 @@ from every floor-4 stop; 40-60 percent fights); a map that fails is thrown away 
 rolls (elite offers, merchant offers, an event's random unit) and each fight get streams derived from it (`RunSeeds`). The same
 seed and the same actions give the same run, across a save and load (`SeededRandom.State` / `FromState` carry a generator over).
 
-**Saving.** `RunState.Save()` returns a `RunSaveData` (plain data: `PrepSaveData`, `MapSaveData`, offers, the seed, position, lives,
+**Saving.** `RunState.Save()` returns a `RunSaveData` (plain data: `PrepSaveData`, `MapSaveData`, offers, the seed, position, hearts, the fallen units of a pending Fallen step,
 stats, `version` = `RunRules.SAVE_VERSION`, and the state of both random generators). The game layer writes it with
 `JsonUtility.ToJson` and reads it back with `JsonUtility.FromJson<RunSaveData>`; the fields are public because that is what it
 reads. Unity's JSON writes a null string as an empty one, so an empty id in a save means none. `Load` throws `RunSaveException` for
@@ -283,13 +286,13 @@ rerolled; when the run ends the game deletes its save.
 
 | File (`Scripts/Run/`) | Job |
 | --- | --- |
-| `RunState.cs` | The run: phase, position, lives, stats, and every stop action listed above; `Start`, `Load`, `Save`. |
-| `RunRules.cs` | Also the run's numbers (lives, income, map shape, elite and merchant floors, weights, offers, camps, save version), `FightGold`, `StageOfFloor`, `EliteStageOfFloor` and `MerchantPrice`. |
+| `RunState.cs` | The run: phase, position, hearts, the Fallen step, stats, and every stop action listed above; `Start`, `Load`, `Save`. |
+| `RunRules.cs` | Also the run's numbers (hearts, bring-back costs, income, map shape, elite and merchant floors, weights, offers, camps, save version), `FightGold`, `StageOfFloor`, `EliteStageOfFloor` and `MerchantPrice`. |
 | `RunPhase.cs`, `RunStatus.cs`, `RunResult.cs`, `FightOutcome.cs`, `FightOutcomes.cs` | The enums the screens switch on, and the mapping from a simulated fight (team A is the player) to the run's outcome. |
 | `StopId.cs`, `StopType.cs`, `MapStop.cs`, `ActMap.cs` | The map: a stop's floor and position, its type (Fight, Elite, Merchant, Event, Camp, Boss), its enemy group id or event id and links; the 14 floors, with `Stop`, `Floor`, `Boss`, `Contains`. |
 | `ActMapGenerator.cs`, `MapBlueprint.cs`, `MapLinker.cs`, `StopTypePlanner.cs`, `ElitePlacer.cs`, `ElitePaths.cs`, `StopContentAssigner.cs`, `EventDeck.cs`, `MapChecker.cs` | The generator and its steps (see above). |
 | `EnemyGroup.cs`, `EnemyPlacement.cs`, `EnemyGroupCatalog.cs`, `GroupKind.cs`, `GroupStage.cs` | Enemy groups as plain data (id, kind, stage, placements of catalog id, starting rank, rise-every floors, rise-step ranks and cell in rows 3-5; `BuildTeam(definitionOf, floor)` puts each unit at the rank it has on that floor: the starting rank plus the rise step for every rise-every floors since the first floor of the group's stage, at most 9) and the catalog that pools them. |
-| `EventDefinition.cs`, `EventChoice.cs`, `EventEffect.cs`, `EventEffectKind.cs`, `EventCatalog.cs` | Events as plain data: id, title and text keys, 2 or 3 choices, each with effects (gold, lives, XP, a random unit at a rank). |
+| `EventDefinition.cs`, `EventChoice.cs`, `EventEffect.cs`, `EventEffectKind.cs`, `EventCatalog.cs` | Events as plain data: id, title and text keys, 2 or 3 choices, each with effects (gold, hearts, XP, a random unit at a rank). |
 | `RunContent.cs` | The units, groups and events a run draws from (refuses content with an empty pool). |
 | `OfferRoller.cs`, `UnitOffer.cs` | The elite reward (3 free units of the run's classes, one from the highest price tier they have), the merchant's 3 units, and an event's random unit. |
 | `RunSeeds.cs` | The derived random streams. |
@@ -299,7 +302,7 @@ rerolled; when the run ends the game deletes its save.
 `SpendGold`, `AddXp`, `Save` and `Restore`.
 
 Rule choices the plan did not spell out: a free unit (elite reward, event) sells for its catalog price scaled by rank like any unit; an event choice that gives a unit is unavailable while the bench has no free slot; an event choice is judged
-on the total of its gold and lives changes; a camp's rest at full lives, or its XP at the top party level, is allowed and does nothing.
+on the total of its gold and hearts changes; hearts have no cap and a choice may spend them down to 0; a camp's XP at the top party level is allowed and does nothing.
 
 ## Run screens (Phase 4b)
 
@@ -307,14 +310,14 @@ The Act 1 run is playable from the start screen to the end screen, on top of the
 in Build Settings) holds the start screen, the map, the panels of the stops that are not fights and the end screens; `Battle`
 plays prep and fights. The run's phase says where the player is: the Map scene shows the screen for it every time the run
 changes and loads Battle when the phase is `Prep`; Battle goes back to Map after a result, except after a boss that was not
-beaten with lives left, which stays in prep. `RunSession` (a static `Current` with the active `RunState`) carries the run
+beaten, which stays in prep. `RunSession` (a static `Current` with the active `RunState`) carries the run
 across the two scenes. The screens never decide anything: each action is a call to `RunState`, and what the player sees is a
 picture of the answer.
 
 **Content.** The enemy groups, the events and the units are assets that convert to the 4a plain data:
 `RunContentAsset.BuildContent()` makes the `RunContent`. `EnemyGroupAsset` holds a group's id, kind, stage and team (the same
 `EnemyTeam` the practice loop uses, so the unit sprites come with it); `EventAsset` holds an event's text keys and its choices
-(each with effects: gold, lives, XP, a random unit at a rank). Everything under `Data/Run/` is a `Temp_` placeholder; the
+(each with effects: gold, hearts, XP, a random unit at a rank). Everything under `Data/Run/` is a `Temp_` placeholder; the
 elites are drawn from an early pool (floors 4 to 8) and a late pool (floors 9 to 12), so a late elite can't show up at the first elite floor.
 
 **Saving.** `RunSession` writes `run.json` (`RunSaveStore`, `JsonUtility`) in `Application.persistentDataPath/saves` at every
@@ -326,15 +329,15 @@ A New Run over a valid save asks first.
 **The battle flow.** `BattleFlow` (the practice loop's component, renamed) is what the prep screen reads: the prep state, the
 enemy, the phase. It plays a run's fight when a run is active at a fight stop and the practice loop when the scene is opened by
 itself; the two are `RunBattleMode` and `PracticeBattleMode` behind `IBattleMode`. In a run the result goes to
-`RunState.ResolveFight` the moment the fight ends, so the result card can show the gold it paid and the lives lost; Continue then
-loads the Map (or stays in prep for the boss). The top bar shows "Floor N" and the hearts instead of the round.
+`RunState.ResolveFight` the moment the fight ends, so the result card can show the gold it paid and the units Wounded or fallen; Continue then
+loads the Map, stays in prep for the boss, or opens the Fallen screen after a loss that killed units (the Battle scene resumes there from a save). The top bar shows "Floor N" and the hearts instead of the round.
 
 **Feedback** (every length, number and colour is a `[Tooltip]` field on the `MapScene` or `ResultScreen` component):
 
 | Moment | Feedback |
 | --- | --- |
-| Losing a life | the heart breaks in two (the halves fall and turn, shards fly), a crack sound, the screen wobbles; on the result card of a lost fight, after a short delay, with a "You lost a life" note |
-| Gaining a life | the heart refills with a pop, a ring and sparkles, a rising sound |
+| Spending hearts | the counter dips and a few shards fly from the heart; a bring back plays a warm chord, a heal a rising chime, an event a crack |
+| Gaining hearts | the counter swells with a ring and sparkles, a rising sound |
 | Arriving at a stop | the link fills in from the last stop, a sound, the stop pulses with a ring and particles; the stops you can pick pulse all the time |
 | Buying at the merchant, taking a reward | particles from the card, a coin (or chime) sound, the unit pops into your army, the gold counts down; a refused unit buzzes, wobbles and shows its reason |
 | An event choice, training | sounds and particles by what it did, "+4 XP" rising from the button; unavailable choices are greyed with their reason |
@@ -342,13 +345,14 @@ loads the Map (or stays in prep for the boss). The top bar shows "Floor N" and t
 
 | File (`Scripts/Game/`) | Job |
 | --- | --- |
-| `BattleFlow.cs`, `BattlePhase.cs`, `IBattleMode.cs`, `PracticeBattleMode.cs`, `RunBattleMode.cs`, `RunFightSummary.cs`, `SceneNames.cs` | The flow of the Battle scene and its two modes (see above); the phase (Prep, Fight, Result); what a fight of a run did (gold, lives before and after); the scene names. |
+| `BattleFlow.cs`, `BattlePhase.cs`, `IBattleMode.cs`, `PracticeBattleMode.cs`, `RunBattleMode.cs`, `RunFightSummary.cs`, `SceneNames.cs` | The flow of the Battle scene and its two modes (see above); the phase (Prep, Fight, Result); what a fight of a run did (gold, hearts, the units Wounded or fallen); the scene names. |
 | `Run/RunSession.cs`, `Run/RunSaveStore.cs` | The active run across scenes and its save file. |
 | `Run/RunContentAsset.cs`, `Run/EnemyGroupAsset.cs`, `Run/EnemyGroupCatalogAsset.cs`, `Run/EventAsset.cs`, `Run/EventChoiceEntry.cs`, `Run/EventEffectEntry.cs`, `Run/EventCatalogAsset.cs` | The content assets and their conversion to the 4a plain data. |
 | `Run/MapScene.cs` | The Map scene's controller: builds the screens, shows the one the run's phase asks for, plays the arrival at a stop, and holds the screen for a moment after an action so its feedback can be seen. |
 | `Run/StartScreen.cs`, `Run/ConfirmDialog.cs`, `Run/EndScreen.cs` | The start screen, the "are you sure" card (a new run over a save), and the end screens. |
 | `Run/MapView.cs`, `Run/MapLayout.cs`, `Run/MapLayoutSettings.cs`, `Run/MapScroller.cs`, `Run/MapLinksLayer.cs`, `Run/StopKinds.cs`, `Run/EnemyPreview.cs`, `Run/EnemyTeamCard.cs` | The map: where each stop is drawn (plain maths from `MapLayoutSettings`' spacing fields: 14 floors one above the other with clear space between them, the stops of a floor spread evenly in order so links never cross or run through another stop), the scroll view it sits in (`MapScroller`: opens on the player's floor, glides up as the player advances, scrolls with the wheel and by dragging the empty map; the legend, boss card, preview and top bar stay fixed), the links (`Painter2D`), the stop kinds' names and style classes, and the boss card and the hover card with an enemy team (shape, name, class, stars). |
-| `Run/RunTopBar.cs`, `Run/LivesView.cs` | The floor, the hearts and the gold of the Map; the hearts row (also used in the prep top bar and on the result card). |
+| `Run/RunTopBar.cs`, `Run/HeartsView.cs` | The floor, the hearts and the gold of the Map; the hearts counter, a heart icon with the number (also used in the prep top bar and on the result and Fallen screens). |
+| `FallenScreen.cs`, `HealEffect.cs`, `BattleNext.cs` | The Fallen screen of the Battle scene (a row per fallen unit with Bring back and Let go, the hearts left, Confirm); the green flash of a heal; where the Battle scene goes after a result. |
 | `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp, the merchant and the elite reward (three unit cards with a rank badge, the hover inspector, your army under them), and the messages for refused actions. |
 | `Run/StopFeedback.cs`, `Run/PanelFloatText.cs` | What the stop panels play when the player acts; the rising text. |
 
@@ -358,7 +362,7 @@ the run's prep state or on the shared panel when the scene unloads (`PrepScreen.
 
 | Folder | What is in it |
 | --- | --- |
-| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, map, panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, rank badges and the toast) and `Hearts.uss` (the hearts, shared with the prep top bar and the result card). |
+| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, map, panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, rank badges and the toast) and `Hearts.uss` (the hearts counter, shared with the prep top bar and the result and Fallen screens). |
 | `Scenes/Map.unity` | The Map scene: a camera, the event system, the sounds and `MapUI` (the UI document and `MapScene`). |
 
 ## Balance report (the fix pass after the design review)

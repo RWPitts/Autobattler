@@ -36,6 +36,8 @@ namespace Autobattler
         private readonly Label noteLabel;
         private readonly Label hintLabel;
         private readonly Button sellButton;
+        private readonly Label woundedLabel;
+        private readonly Button healButton;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
         /// <param name="counterColors">The glow colours of the board; the strong and weak class names in the two counter lines use the same ones.</param>
@@ -47,6 +49,13 @@ namespace Autobattler
                 if (selection.HasSelection && commands.Sell(selection.Slot) == PrepResult.Ok)
                 {
                     selection.Clear();
+                }
+            };
+            healButton.clicked += () =>
+            {
+                if (selection.HasSelection)
+                {
+                    commands.Heal(selection.Slot);
                 }
             };
         }
@@ -84,6 +93,10 @@ namespace Autobattler
 
             sellButton = panel.Q<Button>("inspector-sell");
             sellButton.text = GameText.Get("inspector.sell");
+            woundedLabel = panel.Q<Label>("inspector-wounded");
+            woundedLabel.text = GameText.Get("inspector.wounded");
+            healButton = panel.Q<Button>("inspector-heal");
+            healButton.text = GameText.Format("inspector.heal", RunRules.HEAL_COST);
         }
 
         /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>
@@ -126,6 +139,8 @@ namespace Autobattler
             hintLabel.text = hasHint ? unit.Hint : string.Empty;
             hintLabel.style.display = hasHint ? DisplayStyle.Flex : DisplayStyle.None;
             sellButton.style.display = unit.CanSell ? DisplayStyle.Flex : DisplayStyle.None;
+            woundedLabel.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
+            healButton.style.display = unit.CanHeal ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>The XP bar of an owned unit: filled by its progress to the next rank, with the numbers over it (MAX at the top rank).</summary>

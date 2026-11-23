@@ -30,6 +30,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The particles of XP.")]
         private Color xpColor = new Color(0.55f, 0.8f, 1f, 1f);
 
+        [SerializeField, Tooltip("The particles of hearts gained.")]
+        private Color heartColor = new Color(1f, 0.45f, 0.5f, 1f);
+
         [SerializeField, Tooltip("The particles of a unit taken or bought.")]
         private Color unitColor = new Color(0.5f, 1f, 0.6f, 1f);
 
@@ -58,6 +61,7 @@ namespace Autobattler
         public float BurstSeconds => burstSeconds;
         public Color GoldColor => goldColor;
         public Color XpColor => xpColor;
+        public Color HeartColor => heartColor;
         public Color UnitColor => unitColor;
         public float PopSeconds => popSeconds;
         public float PopOvershoot => popOvershoot;
@@ -119,6 +123,15 @@ namespace Autobattler
                 sounds.Play(SoundCue.CoinSell);
             }
 
+            if (choice.HeartsChange > 0)
+            {
+                HeartsGained(center);
+            }
+            else if (choice.HeartsChange < 0)
+            {
+                sounds.Play(SoundCue.HeartSpent);
+            }
+
             foreach (EventEffect effect in choice.Effects)
             {
                 if (effect.Kind == EventEffectKind.Xp)
@@ -132,6 +145,13 @@ namespace Autobattler
                 sounds.Play(SoundCue.LevelUp);
                 effects.Burst(center, settings.UnitColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
             }
+        }
+
+        /// <summary>A camp (or an event) restored hearts: a sound and hearts-coloured particles (the counter in the top bar swells on its own).</summary>
+        public void HeartsGained(Vector2 center)
+        {
+            sounds.Play(SoundCue.HeartGained);
+            effects.Burst(center, settings.HeartColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
         }
 
         /// <summary>Training at a camp (or an event) gave XP.</summary>

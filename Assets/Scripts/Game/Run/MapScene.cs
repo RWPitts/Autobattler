@@ -40,8 +40,8 @@ namespace Autobattler
         [SerializeField, Tooltip("The map's spacing: its width, the room between floors, the margins and the nudge of each stop.")]
         private MapLayoutSettings mapLayout = new MapLayoutSettings();
 
-        [SerializeField, Tooltip("The hearts of the lives: a heart breaking and refilling.")]
-        private LivesFeedbackSettings lives = new LivesFeedbackSettings();
+        [SerializeField, Tooltip("The hearts counter of the top bar: how it dips when hearts are spent and swells when they come back.")]
+        private HeartsFeedbackSettings hearts = new HeartsFeedbackSettings();
 
         [SerializeField, Tooltip("The gold counter of the top bar.")]
         private GoldCounterSettings gold = new GoldCounterSettings();
@@ -84,8 +84,8 @@ namespace Autobattler
             var feedback = new StopFeedback(effects, sounds, stopFeedback);
             var inspector = new UnitInspector(root, counterColors);
 
-            var livesView = new LivesView(root.Q("lives-chip"), RunRules.MAX_LIVES, lives, effects, sounds, root);
-            topBar = new RunTopBar(root, gold, livesView);
+            var heartsView = new HeartsView(root.Q("hearts-chip"), hearts, effects);
+            topBar = new RunTopBar(root, gold, heartsView);
             startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun, menus.OpenOptions, menus.QuitGame);
             preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor);
             mapView = new MapView(root.Q<ScrollView>("map-scroll"), map, mapLayout, preview, effects, sounds, ChooseStop);
@@ -227,7 +227,7 @@ namespace Autobattler
                 return;
             }
 
-            if (run != null && run.Phase == RunPhase.Prep)
+            if (run != null && (run.Phase == RunPhase.Prep || run.Phase == RunPhase.Fallen))
             {
                 SceneManager.LoadScene(SceneNames.BATTLE);
                 return;

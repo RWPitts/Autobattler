@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Every tuning number of the prep rules (shop, bench, party level, ranks and training) and of the Act run (lives, income, map,
+    /// Every tuning number of the prep rules (shop, bench, party level, ranks and training) and of the Act run (hearts, income, map,
     /// rewards, camps, saves), in one place. Money is whole gold and every chance and share is a whole percent, so the
     /// run code never needs fractions.
     /// </summary>
@@ -39,10 +39,11 @@ namespace Autobattler.Run
 
         public const int MAX_PARTY_LEVEL = 6;
 
-        // The Act run: lives, gold and income.
+        // The Act run: hearts, gold and income. Hearts heal Wounded units and bring back units that died; there is no cap and
+        // running out of them never ends the run.
         public const int STARTING_GOLD = 10;
-        public const int STARTING_LIVES = 4;
-        public const int MAX_LIVES = 4;
+        public const int STARTING_HEARTS = 10;
+        public const int HEAL_COST = 1;
         public const int FIGHT_INCOME_BASE = 4;
         public const int FIGHT_INCOME_CAP = 12;
         public const int WIN_BONUS_GOLD = 2;
@@ -90,10 +91,13 @@ namespace Autobattler.Run
         public const int MERCHANT_PRICE_MULTIPLIER = 3;
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
-        public const int CAMP_LIVES = 1;
+        public const int CAMP_HEARTS = 3;
         public const int CAMP_XP = 4;
 
-        public const int SAVE_VERSION = 2;
+        // Bringing back a unit that died costs hearts by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9.
+        public const int BRING_BACK_RANKS_PER_COST = 3;
+
+        public const int SAVE_VERSION = 3;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
@@ -136,6 +140,21 @@ namespace Autobattler.Run
         {
             int income = Math.Min(FIGHT_INCOME_BASE + floor, FIGHT_INCOME_CAP);
             return outcome == FightOutcome.Win ? income + WIN_BONUS_GOLD : income;
+        }
+
+        /// <summary>
+        /// The gold a fight of the run pays. Like <see cref="FightGold(int, FightOutcome)"/>, except that the Act boss pays
+        /// nothing for a loss or a draw, so it can't be retried for income forever.
+        /// </summary>
+        public static int FightGold(int floor, FightOutcome outcome, bool isBoss)
+        {
+            return isBoss && outcome != FightOutcome.Win ? 0 : FightGold(floor, outcome);
+        }
+
+        /// <summary>The hearts it costs to bring back a unit of this rank (1 to 9) that died in a loss.</summary>
+        public static int BringBackCost(int rank)
+        {
+            return 1 + (rank - 1) / BRING_BACK_RANKS_PER_COST;
         }
 
         /// <summary>The enemy stage the normal fights of a floor draw their groups from.</summary>

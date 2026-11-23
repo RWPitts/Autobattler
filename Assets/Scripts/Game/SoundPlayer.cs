@@ -30,8 +30,8 @@ namespace Autobattler
         Error,
 
         // The run screens' sounds (Phase 4b).
-        LifeLost,
-        LifeGained,
+        HeartSpent,
+        HeartGained,
         StopArrive,
         RunVictory,
         RunDefeat,
@@ -39,7 +39,13 @@ namespace Autobattler
         // The pause menu and options' sounds.
         MenuOpen,
         MenuClose,
-        MenuClick
+        MenuClick,
+
+        // Hearts, wounds and the Fallen screen.
+        BringBack,
+        LetGo,
+        UnitHealed,
+        UnitWounded
     }
 
     /// <summary>

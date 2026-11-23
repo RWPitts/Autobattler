@@ -3,7 +3,7 @@ using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
-    /// <summary>One thing an event choice does. Build one with <see cref="Gold"/>, <see cref="Lives"/>, <see cref="Xp"/> or <see cref="RandomUnit"/>.</summary>
+    /// <summary>One thing an event choice does. Build one with <see cref="Gold"/>, <see cref="Hearts"/>, <see cref="Xp"/> or <see cref="RandomUnit"/>.</summary>
     public readonly struct EventEffect
     {
         private EventEffect(EventEffectKind kind, int amount)
@@ -14,7 +14,7 @@ namespace Autobattler.Run
 
         public EventEffectKind Kind { get; }
 
-        /// <summary>Gold or lives (signed), XP, or the rank of the unit.</summary>
+        /// <summary>Gold or hearts (signed), XP, or the rank of the unit.</summary>
         public int Amount { get; }
 
         public static EventEffect Gold(int amount)
@@ -22,9 +22,9 @@ namespace Autobattler.Run
             return new EventEffect(EventEffectKind.Gold, amount);
         }
 
-        public static EventEffect Lives(int amount)
+        public static EventEffect Hearts(int amount)
         {
-            return new EventEffect(EventEffectKind.Lives, amount);
+            return new EventEffect(EventEffectKind.Hearts, amount);
         }
 
         public static EventEffect Xp(int amount)

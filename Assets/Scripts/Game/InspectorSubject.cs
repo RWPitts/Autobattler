@@ -12,7 +12,7 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool isWounded = false, bool canHeal = false)
         {
             Definition = definition;
             Rank = rank;
@@ -25,6 +25,8 @@ namespace Autobattler
             Xp = xp;
             XpToNext = xpToNext;
             ShowsXp = showsXp;
+            IsWounded = isWounded;
+            CanHeal = canHeal;
         }
 
         public UnitDefinition Definition { get; }
@@ -41,6 +43,12 @@ namespace Autobattler
         /// <summary>Whether the panel offers a Sell button.</summary>
         public bool CanSell { get; }
 
+        /// <summary>Whether the unit is Wounded: the panel says it starts the next fight at half HP.</summary>
+        public bool IsWounded { get; }
+
+        /// <summary>Whether the panel offers a Heal button.</summary>
+        public bool CanHeal { get; }
+
         /// <summary>A line of advice under the note, such as that the player owns this unit and can train it. Null or empty for none.</summary>
         public string Hint { get; }
 
@@ -53,10 +61,13 @@ namespace Autobattler
         /// <summary>The XP the next rank needs; 0 at the maximum rank.</summary>
         public int XpToNext { get; }
 
-        /// <summary>One of the player's units on the bench or board: it shows its refund and XP, and can be sold when <paramref name="canSell"/> (it is the selected one).</summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell)
+        /// <summary>
+        /// One of the player's units on the bench or board: it shows its refund and XP, says when it is Wounded, can be sold when
+        /// <paramref name="canSell"/> (it is the selected one) and healed when it is also Wounded and <paramref name="canHeal"/> (the selected unit of a run's prep).
+        /// </summary>
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false)
         {
-            return new InspectorSubject(asset.ToDefinition(), unit.Rank, asset.BodySprite, tint, GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true);
+            return new InspectorSubject(asset.ToDefinition(), unit.Rank, asset.BodySprite, tint, GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded);
         }
 
         /// <summary>A shop card, as a recruit with its price; when the player already owns the unit, it says that buying it makes a copy to train with.</summary>

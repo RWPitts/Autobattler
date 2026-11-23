@@ -46,11 +46,14 @@ namespace Autobattler
         public UnitCatalogAsset Catalog => mode.Catalog;
         public BattlePhase Phase { get; private set; } = BattlePhase.Prep;
 
-        /// <summary>True while a run is being played (the top bar then shows lives); false for the practice loop.</summary>
-        public bool IsRun => mode.Lives.HasValue;
+        /// <summary>True while a run is being played (the top bar then shows hearts); false for the practice loop.</summary>
+        public bool IsRun => mode.Hearts.HasValue;
 
-        /// <summary>The lives of the run (only while <see cref="IsRun"/>).</summary>
-        public int Lives => mode.Lives.GetValueOrDefault();
+        /// <summary>The hearts of the run (only while <see cref="IsRun"/>).</summary>
+        public int Hearts => mode.Hearts.GetValueOrDefault();
+
+        /// <summary>The run being played, or null in the practice loop. Heals and the Fallen step go through it.</summary>
+        public RunState Run => mode.Run;
 
         /// <summary>"Round 3" or "Floor 5": where the top bar says the player is.</summary>
         public string ProgressText => mode.ProgressText;
@@ -86,9 +89,12 @@ namespace Autobattler
         {
             RunSession session = RunSession.Current;
             RunState run = session?.Active;
-            if (run != null && run.Phase == RunPhase.Prep)
+            if (run != null && (run.Phase == RunPhase.Prep || run.Phase == RunPhase.Fallen))
             {
                 mode = new RunBattleMode(run, session.ContentAsset);
+
+                // A run saved on the Fallen step resumes there, with no fight or result to show first.
+                Phase = run.Phase == RunPhase.Fallen ? BattlePhase.Fallen : BattlePhase.Prep;
                 return;
             }
 
@@ -123,9 +129,28 @@ namespace Autobattler
         private void Continue()
         {
             playback.Stop();
-            if (mode.Continue())
+            Advance();
+        }
+
+        /// <summary>The player confirmed the Fallen step: on to the boss's prep, or to the map (or the end of the run).</summary>
+        public void ConfirmFallen()
+        {
+            if (Phase == BattlePhase.Fallen && Run.ConfirmFallen() == RunResult.Ok)
             {
-                SetPhase(BattlePhase.Prep);
+                Advance();
+            }
+        }
+
+        private void Advance()
+        {
+            switch (mode.Continue())
+            {
+                case BattleNext.Prep:
+                    SetPhase(BattlePhase.Prep);
+                    break;
+                case BattleNext.Fallen:
+                    SetPhase(BattlePhase.Fallen);
+                    break;
             }
         }
 
@@ -141,7 +166,7 @@ namespace Autobattler
             var starts = new List<UnitStart>();
             foreach (UnitPlacement placement in teamA.Placements)
             {
-                starts.Add(new UnitStart(Catalog.Get(placement.Definition.Name).BodySprite, placement.Cell));
+                starts.Add(new UnitStart(Catalog.Get(placement.Definition.Name).BodySprite, placement.Cell, placement.IsWounded));
             }
 
             foreach (PlacementEntry placement in enemy.Placements)

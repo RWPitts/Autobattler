@@ -19,8 +19,11 @@ namespace Autobattler
         /// <summary>What the top bar says about progress: "Round 3" or "Floor 5".</summary>
         string ProgressText { get; }
 
-        /// <summary>The lives the player has left, or null when the mode has no lives (the practice loop).</summary>
-        int? Lives { get; }
+        /// <summary>The hearts the player has left, or null when the mode has no hearts (the practice loop).</summary>
+        int? Hearts { get; }
+
+        /// <summary>The run being played, or null in the practice loop.</summary>
+        RunState Run { get; }
 
         int FightSeed { get; }
 
@@ -30,7 +33,7 @@ namespace Autobattler
         /// <summary>The fight has been played to its end: records its result. Returns what the result screen shows of a run (null for none).</summary>
         RunFightSummary? FightEnded(BattleResult result);
 
-        /// <summary>The player pressed Continue on the result. True when prep goes on in this scene; false when the mode left it.</summary>
-        bool Continue();
+        /// <summary>The player pressed Continue on the result, or confirmed the Fallen step: where the screen goes next. <see cref="BattleNext.Map"/> means the mode left this scene.</summary>
+        BattleNext Continue();
     }
 }

@@ -47,19 +47,26 @@ namespace Autobattler.Run
             var units = new List<UnitSaveData>();
             foreach ((Slot slot, OwnedUnit unit) in roster.Occupied())
             {
-                units.Add(new UnitSaveData
-                {
-                    unitId = unit.Entry.Id,
-                    rank = unit.Rank,
-                    xp = unit.Xp,
-                    onBench = slot.IsBench,
-                    benchIndex = slot.IsBench ? slot.BenchIndex : 0,
-                    column = slot.IsBench ? 0 : slot.Cell.Column,
-                    row = slot.IsBench ? 0 : slot.Cell.Row,
-                });
+                units.Add(WriteUnit(slot, unit));
             }
 
             return units.ToArray();
+        }
+
+        /// <summary>One unit with the slot it stands in (or fell from).</summary>
+        public static UnitSaveData WriteUnit(Slot slot, OwnedUnit unit)
+        {
+            return new UnitSaveData
+            {
+                unitId = unit.Entry.Id,
+                rank = unit.Rank,
+                xp = unit.Xp,
+                wounded = unit.IsWounded,
+                onBench = slot.IsBench,
+                benchIndex = slot.IsBench ? slot.BenchIndex : 0,
+                column = slot.IsBench ? 0 : slot.Cell.Column,
+                row = slot.IsBench ? 0 : slot.Cell.Row,
+            };
         }
     }
 }

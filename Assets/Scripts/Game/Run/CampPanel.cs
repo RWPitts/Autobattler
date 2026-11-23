@@ -4,12 +4,11 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The panel of a camp: Rest (regain a life) or Train (gain XP). Rest is greyed out, with its reason, while the lives are full.</summary>
+    /// <summary>The panel of a camp: Rest (restore hearts) or Train (gain XP).</summary>
     public sealed class CampPanel
     {
         private readonly VisualElement panel;
         private readonly Button rest;
-        private readonly Label restDescription;
         private readonly Button train;
         private readonly StopFeedback feedback;
         private readonly Action<float> hold;
@@ -25,8 +24,8 @@ namespace Autobattler
             panel.Q<Label>("camp-text").text = GameText.Get("camp.text");
             rest = panel.Q<Button>("camp-rest");
             train = panel.Q<Button>("camp-train");
-            restDescription = panel.Q<Label>("camp-rest-desc");
             panel.Q<Label>("camp-rest-title").text = GameText.Get("camp.rest");
+            panel.Q<Label>("camp-rest-desc").text = GameText.Format("camp.rest_desc", RunRules.CAMP_HEARTS);
             panel.Q<Label>("camp-train-title").text = GameText.Get("camp.train");
             panel.Q<Label>("camp-train-desc").text = GameText.Format("camp.train_desc", RunRules.CAMP_XP);
             rest.clicked += Rest;
@@ -36,9 +35,6 @@ namespace Autobattler
         public void Show(RunState currentRun)
         {
             run = currentRun;
-            bool canRest = run.Lives < RunRules.MAX_LIVES;
-            rest.SetEnabled(canRest);
-            restDescription.text = canRest ? GameText.Format("camp.rest_desc", RunRules.CAMP_LIVES) : GameText.Get("camp.rest_full");
             panel.style.display = DisplayStyle.Flex;
         }
 
@@ -49,8 +45,17 @@ namespace Autobattler
 
         private void Rest()
         {
+            if (run == null)
+            {
+                return;
+            }
+
+            var area = rest.worldBound;
             hold(feedback.HoldSeconds);
-            run?.CampRest();
+            if (run.CampRest() == RunResult.Ok)
+            {
+                feedback.HeartsGained(area.center);
+            }
         }
 
         private void Train()

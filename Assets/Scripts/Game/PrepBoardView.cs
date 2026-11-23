@@ -175,19 +175,19 @@ namespace Autobattler
                     OwnedUnit unit = loop.State.Roster.Get(Slot.Board(cell));
                     if (unit != null)
                     {
-                        ownViews[cell] = Spawn(loop.Catalog.Get(unit.Entry.Id), unit.Rank, cell, loop.PlayerColor);
+                        ownViews[cell] = Spawn(loop.Catalog.Get(unit.Entry.Id), unit.Rank, cell, loop.PlayerColor, unit.IsWounded);
                     }
                 }
             }
         }
 
-        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color)
+        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool isWounded = false)
         {
             UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(cell), Quaternion.identity, unitsRoot);
             view.name = unit.NameKey + " " + cell.Column + "," + cell.Row;
             UnitDefinition definition = unit.ToDefinition();
             int maxMana = definition.Ability != null ? definition.MaxMana : 0;
-            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana);
+            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, isWounded);
             view.Advance(0f);
             return view;
         }

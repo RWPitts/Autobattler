@@ -9,12 +9,15 @@ namespace Autobattler
     public sealed class PrepCommands
     {
         private readonly PrepState state;
+        private readonly RunState run;
         private readonly Toast toast;
         private PrepFeedback feedback;
 
-        public PrepCommands(PrepState state, Toast toast)
+        /// <param name="run">The run being played, whose hearts pay for a heal; null in the practice loop, where nobody is Wounded.</param>
+        public PrepCommands(PrepState state, RunState run, Toast toast)
         {
             this.state = state;
+            this.run = run;
             this.toast = toast;
         }
 
@@ -62,6 +65,28 @@ namespace Autobattler
         public PrepResult Train(Slot copy, Slot target)
         {
             return Report(state.TrainUnit(copy, target));
+        }
+
+        /// <summary>Heals the Wounded unit in a slot for a heart. A refusal shows its reason in a toast.</summary>
+        public RunResult Heal(Slot slot)
+        {
+            if (run == null)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            RunResult result = run.HealUnit(slot);
+            if (result == RunResult.Ok)
+            {
+                feedback?.Healed(slot);
+            }
+            else if (result == RunResult.NotEnoughHearts)
+            {
+                toast.Show(RunMessages.For(result));
+                feedback?.HealRefused();
+            }
+
+            return result;
         }
 
         public PrepResult Reroll()

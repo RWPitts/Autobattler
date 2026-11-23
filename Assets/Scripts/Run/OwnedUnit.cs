@@ -6,11 +6,12 @@ namespace Autobattler.Run
     /// </summary>
     public sealed class OwnedUnit
     {
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0)
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
+            IsWounded = isWounded;
         }
 
         public CatalogEntry Entry { get; }
@@ -25,8 +26,21 @@ namespace Autobattler.Run
         /// <summary>All the XP the unit stands for, which a copy hands over when it trains another unit.</summary>
         public int TotalXp => UnitXp.Total(Rank, Xp);
 
+        /// <summary>A Wounded unit starts its next fight at half HP. It stays Wounded (also on the bench) until it has fought once or is healed.</summary>
+        public bool IsWounded { get; private set; }
+
         /// <summary>What selling the unit returns.</summary>
         public int SellPrice => UnitXp.SellPrice(Entry.Price, Rank);
+
+        internal void Wound()
+        {
+            IsWounded = true;
+        }
+
+        internal void Heal()
+        {
+            IsWounded = false;
+        }
 
         /// <summary>Gives XP, ranking the unit up as often as it earns; returns how many ranks it gained.</summary>
         internal int AddXp(int amount)

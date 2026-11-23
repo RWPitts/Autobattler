@@ -4,7 +4,7 @@ using static Autobattler.Run.Tests.RunTestPlay;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Giving a run up from the pause menu: it ends as a defeat, the same way a loss at 0 lives does.</summary>
+    /// <summary>Giving a run up from the pause menu: it ends as a defeat, the same way losing every unit does.</summary>
     public class RunAbandonTests
     {
         [Test]

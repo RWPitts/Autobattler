@@ -38,7 +38,7 @@ namespace Autobattler.Run.Tests
             Assert.That(loaded.Seed, Is.EqualTo(12345));
             Assert.That(loaded.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(loaded.Position, Is.Null);
-            Assert.That(loaded.Lives, Is.EqualTo(4));
+            Assert.That(loaded.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
             Assert.That(loaded.Prep.Gold, Is.EqualTo(10));
         }
 
@@ -63,21 +63,23 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AfterFightsLivesAndStatsAreKept()
+        public void AfterFightsHeartsAndStatsAreKept()
         {
             RunContent quiet = RunTestContent.Create(QuietEvent());
-            RunState run = RunState.Start(quiet, 2);
-            LoseFirstFights(run, 2);
+            RunState run = WithHearts(RunState.Start(quiet, 2), quiet, 7);
             run.MoveTo(run.Choices[0]);
+            run.ResolveFight(FightOutcome.Loss);
+            GoTo(run, StopType.Fight);
             run.ResolveFight(FightOutcome.Draw);
             GoTo(run, StopType.Fight);
             run.ResolveFight(FightOutcome.Win);
 
             RunState loaded = LoadFromJson(quiet, Json(run));
 
-            Assert.That((run.FightsLost, run.FightsDrawn), Is.EqualTo((2, 1)));
+            Assert.That((run.FightsLost, run.FightsDrawn), Is.EqualTo((1, 1)));
             Assert.That(run.FightsWon, Is.GreaterThanOrEqualTo(1));
-            Assert.That((loaded.Lives, loaded.FightsWon, loaded.FightsLost, loaded.FightsDrawn), Is.EqualTo((run.Lives, run.FightsWon, run.FightsLost, run.FightsDrawn)));
+            Assert.That(loaded.Hearts, Is.EqualTo(7));
+            Assert.That((loaded.Hearts, loaded.FightsWon, loaded.FightsLost, loaded.FightsDrawn), Is.EqualTo((run.Hearts, run.FightsWon, run.FightsLost, run.FightsDrawn)));
             Assert.That(loaded.FloorReached, Is.EqualTo(run.FloorReached));
             Assert.That(loaded.FightSeed, Is.EqualTo(run.FightSeed));
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
@@ -138,9 +140,12 @@ namespace Autobattler.Run.Tests
         {
             RunState run = NewRun(4);
             GoToBoss(run);
-            for (int i = 0; i < (bossResult == FightOutcome.Loss ? 4 : 1); i++)
+            PlaceUnit(run, BoardSlot(0));
+            run.ResolveFight(bossResult, bossResult == FightOutcome.Loss ? new[] { BoardSlot(0) } : null);
+            if (run.Phase == RunPhase.Fallen)
             {
-                run.ResolveFight(bossResult);
+                run.LetGo(0);
+                run.ConfirmFallen();
             }
 
             RunState loaded = Reload(run);
@@ -355,19 +360,15 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ASaveWhosePhaseOrLivesDoNotFitTheRunIsRefused()
+        public void ASaveWhosePhaseOrHeartsDoNotFitTheRunIsRefused()
         {
             RunSaveData wrongPhase = SavedAtFirstPrep();
             wrongPhase.phase = RunPhase.Merchant;
             AssertRefused(wrongPhase);
 
-            RunSaveData tooManyLives = SavedAtFirstPrep();
-            tooManyLives.lives = RunRules.MAX_LIVES + 1;
-            AssertRefused(tooManyLives);
-
-            RunSaveData deadButGoing = SavedAtFirstPrep();
-            deadButGoing.lives = 0;
-            AssertRefused(deadButGoing);
+            RunSaveData negativeHearts = SavedAtFirstPrep();
+            negativeHearts.hearts = -1;
+            AssertRefused(negativeHearts);
 
             RunSaveData offTheMap = SavedAtFirstPrep();
             offTheMap.positionFloor = 40;

@@ -152,7 +152,7 @@ namespace Autobattler.Tests
         [Test]
         public void TheEventsOfThePlanExist()
         {
-            Assert.IsTrue(AnyChoice(choice => choice.LivesChange == -1 && choice.UnitRank == 3), "lose a life, gain a random rank 3 unit");
+            Assert.IsTrue(AnyChoice(choice => choice.HeartsChange == -2 && choice.UnitRank == 3), "spend 2 hearts, gain a random rank 3 unit");
             Assert.IsTrue(AnyChoice(choice => choice.GoldChange == -5 && HasXp(choice, 6)), "pay 5 gold for 6 XP");
             Assert.IsTrue(AnyChoice(choice => choice.GoldChange == 6 && choice.UnitRank == 0), "take 6 gold");
             Assert.IsTrue(AnyChoice(choice => choice.UnitRank == RunRules.RECRUIT_RANK && choice.GoldChange == 0), "take a random rank 1 unit");
@@ -166,7 +166,7 @@ namespace Autobattler.Tests
                 bool hasQuietWay = false;
                 foreach (EventChoice choice in definition.Choices)
                 {
-                    hasQuietWay |= choice.Effects.Count == 0 || (choice.LivesChange >= 0 && choice.GoldChange >= 0);
+                    hasQuietWay |= choice.Effects.Count == 0 || (choice.HeartsChange >= 0 && choice.GoldChange >= 0);
                 }
 
                 Assert.IsTrue(hasQuietWay, definition.Id + " has no choice without a cost");

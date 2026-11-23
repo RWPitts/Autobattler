@@ -21,7 +21,7 @@ MonoBehaviour:
     - kind: 0
       amount: 12
     - kind: 1
-      amount: -1
+      amount: -2
   - textKey: event.temp_cursed_hoard.choice_1
     effects:
     - kind: 0

@@ -4,7 +4,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// A whole run as plain data: the game layer serializes it (Unity's JSON tools read these public fields) and gives
-    /// it back to <see cref="RunState.Load"/>. It holds the seed, the map, where the player is, lives, stats, the
+    /// it back to <see cref="RunState.Load"/>. It holds the seed, the map, where the player is, hearts, stats, the
     /// pending offers, the full <see cref="PrepSaveData"/> and the state of every random generator, so a loaded run
     /// continues exactly like the run it was saved from.
     /// </summary>
@@ -25,7 +25,7 @@ namespace Autobattler.Run
         public int positionIndex;
         public RunPhase phase;
         public RunStatus status;
-        public int lives;
+        public int hearts;
         public int floorReached;
         public int fightsWon;
         public int fightsLost;
@@ -33,6 +33,16 @@ namespace Autobattler.Run
 
         /// <summary>The units on offer at an elite reward or the merchant (empty otherwise).</summary>
         public OfferSaveData[] offers;
+        /// <summary>The units waiting on the Fallen step (empty otherwise), each with the choice made so far.</summary>
+        public FallenSaveData[] fallen;
+    }
+
+    /// <summary>One unit that fell, as plain data: the unit with the board slot it fell from, and the choice made so far (a <see cref="FallenChoice"/> number).</summary>
+    [Serializable]
+    public sealed class FallenSaveData
+    {
+        public UnitSaveData unit;
+        public int choice;
     }
 
     /// <summary>One unit on offer as plain data; an empty <see cref="unitId"/> is a slot already taken.</summary>

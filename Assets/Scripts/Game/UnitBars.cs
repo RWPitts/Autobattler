@@ -37,6 +37,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The digit sprites for ranks 1 to 9, rank 1 first.")]
         private Sprite[] rankDigits;
 
+        [SerializeField, Tooltip("The mark of a Wounded unit, drawn beside the rank badge. Switched off for a unit that is not Wounded.")]
+        private SpriteRenderer woundMark;
+
         [Header("Layout")]
         [SerializeField, Min(0.1f), Tooltip("Width of both bars in world units (a cell is 1).")]
         private float barWidth = 0.86f;
@@ -62,6 +65,12 @@ namespace Autobattler
         [SerializeField, Range(0.1f, 1f), Tooltip("How much of the badge's diameter the digit fills.")]
         private float digitFill = 0.75f;
 
+        [SerializeField, Min(0.01f), Tooltip("Width and height of the Wounded mark in world units.")]
+        private float woundSize = 0.22f;
+
+        [SerializeField, Min(0f), Tooltip("How far right of the cell's centre the Wounded mark sits, in world units.")]
+        private float woundOffsetX = 0.28f;
+
         [Header("Tuning")]
         [SerializeField, Min(1), Tooltip("An HP tick mark is drawn every this many HP, so a bigger unit shows more segments.")]
         private int hpPerTick = 250;
@@ -69,8 +78,8 @@ namespace Autobattler
         private readonly List<SpriteRenderer> ticks = new List<SpriteRenderer>();
         private bool hasMana;
 
-        /// <summary>Lays the bars out for a unit. A <paramref name="maxMana"/> of 0 hides the mana bar.</summary>
-        public void Initialize(int rank, int maxHp, int maxMana)
+        /// <summary>Lays the bars out for a unit. A <paramref name="maxMana"/> of 0 hides the mana bar; a Wounded unit shows its mark.</summary>
+        public void Initialize(int rank, int maxHp, int maxMana, bool isWounded = false)
         {
             hasMana = maxMana > 0;
             float top = BoardLayout.UNIT_SIZE / 2f - topInset;
@@ -83,6 +92,7 @@ namespace Autobattler
             manaFill.gameObject.SetActive(hasMana);
             PlaceBack(manaBack, manaY, manaBarHeight);
             LayoutRank(rank, rankY);
+            LayoutWound(isWounded, rankY);
             LayoutTicks(maxHp, hpY);
         }
 
@@ -111,6 +121,13 @@ namespace Autobattler
                 rankBack.transform.localScale = new Vector3(rankSize, rankSize, 1f) * Easing.Pop(progress, overshoot);
                 yield return null;
             }
+        }
+
+        private void LayoutWound(bool isWounded, float rankY)
+        {
+            woundMark.gameObject.SetActive(isWounded);
+            woundMark.transform.localPosition = new Vector3(woundOffsetX, rankY, 0f);
+            woundMark.transform.localScale = new Vector3(woundSize, woundSize, 1f);
         }
 
         private void LayoutRank(int rank, float rankY)

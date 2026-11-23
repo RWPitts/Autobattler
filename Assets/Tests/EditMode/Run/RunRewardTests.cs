@@ -8,7 +8,7 @@ namespace Autobattler.Run.Tests
     /// <summary>What an elite win offers (a free pick of 3 units) and what the merchant sells (3 units at rank 3 for 3 times the price).</summary>
     public class RunRewardTests
     {
-        /// <summary>Quiet events, so no event on the way to a stop hands the player a unit or changes lives.</summary>
+        /// <summary>Quiet events, so no event on the way to a stop hands the player a unit or changes hearts.</summary>
         private static readonly RunContent Content = RunTestContent.Create(QuietEvent());
 
         /// <summary>Walks to the nearest elite, wins its fight and stands at its reward.</summary>

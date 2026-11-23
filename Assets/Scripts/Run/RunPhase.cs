@@ -18,5 +18,11 @@ namespace Autobattler.Run
 
         /// <summary>The run has ended; see <see cref="RunState.Status"/>.</summary>
         Over,
+
+        /// <summary>
+        /// After a loss (or a draw at the boss) that left units dead: the player brings each one back for hearts or lets it
+        /// go, then confirms. It sits at the stop of the fight; see <see cref="RunState.Fallen"/>.
+        /// </summary>
+        Fallen,
     }
 }

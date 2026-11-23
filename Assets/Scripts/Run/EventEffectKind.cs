@@ -5,8 +5,8 @@ namespace Autobattler.Run
         /// <summary>Gold gained (positive) or paid (negative).</summary>
         Gold,
 
-        /// <summary>Lives gained (positive, up to the maximum) or lost (negative).</summary>
-        Lives,
+        /// <summary>Hearts gained (positive) or paid (negative).</summary>
+        Hearts,
 
         /// <summary>Party XP gained.</summary>
         Xp,

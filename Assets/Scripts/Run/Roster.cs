@@ -57,6 +57,9 @@ namespace Autobattler.Run
             return false;
         }
 
+        /// <summary>Whether the player owns no unit at all, on the bench or the board.</summary>
+        public bool IsEmpty => Occupied().Count == 0;
+
         /// <summary>Whether there is a free bench slot.</summary>
         public bool HasFreeBenchSlot => FirstFreeBenchSlot() >= 0;
 

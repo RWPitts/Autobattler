@@ -64,7 +64,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="run-top-bar" class="top-bar">
             <ui:Label name="floor-label" class="chip chip--floor" />
-            <ui:VisualElement name="lives-chip" class="chip chip--lives-map lives-row" />
+            <ui:VisualElement name="hearts-chip" class="chip chip--hearts-map" />
             <ui:Label name="gold-label" class="chip chip--gold" />
         </ui:VisualElement>
         <ui:VisualElement name="inspector" class="inspector">
@@ -111,6 +111,8 @@
             <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
             <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
             <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
+            <ui:Label name="inspector-wounded" class="inspector-wounded" picking-mode="Ignore" />
+            <ui:Button name="inspector-heal" class="heal-button" />
             <ui:Button name="inspector-sell" class="sell-button" />
         </ui:VisualElement>
         <ui:VisualElement name="confirm-overlay" class="overlay overlay--confirm">

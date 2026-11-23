@@ -218,7 +218,7 @@ namespace Autobattler
 
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
-                view.Initialize(starts[i].Sprite, color, unit.Rank, unit.MaxHp, maxMana);
+                view.Initialize(starts[i].Sprite, color, unit.Rank, unit.MaxHp, maxMana, starts[i].IsWounded);
                 views.Add(view);
                 startCells.Add(starts[i].Cell);
             }

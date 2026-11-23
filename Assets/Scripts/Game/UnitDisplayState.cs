@@ -16,11 +16,12 @@ namespace Autobattler
         private int mana;
 
         /// <param name="maxMana">The mana needed to cast, or 0 for a unit that never gathers mana.</param>
-        public UnitDisplayState(int maxHp, int maxMana)
+        /// <param name="isWounded">A Wounded unit starts at half its max HP, as it does in the simulation.</param>
+        public UnitDisplayState(int maxHp, int maxMana, bool isWounded = false)
         {
             this.maxHp = maxHp;
             this.maxMana = maxMana;
-            hp = maxHp;
+            hp = isWounded ? SimulationRules.WoundedStartHp(maxHp) : maxHp;
         }
 
         public int MaxHp => maxHp;

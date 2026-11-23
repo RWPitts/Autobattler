@@ -1497,6 +1497,7 @@ GameObject:
   - component: {fileID: 532299827}
   - component: {fileID: 532299831}
   - component: {fileID: 532299830}
+  - component: {fileID: 532299832}
   m_Layer: 0
   m_Name: BattleUI
   m_TagString: Untagged
@@ -1579,29 +1580,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.ResultScreen
   playback: {fileID: 1911225616}
   bannerDelaySeconds: 0.5
-  lifeRevealSeconds: 0.5
+  woundRevealSeconds: 0.5
+  woundPopSeconds: 0.4
+  woundPopOvershoot: 1.8
+  woundFlashSeconds: 0.35
+  woundFlashColor: {r: 1, g: 0.45, b: 0.5, a: 0.6}
   sounds: {fileID: 1970219295}
-  livesFeedback:
-    breakSeconds: 0.6
-    halfDriftPixels: 46
-    halfFallPixels: 90
-    halfSpinDegrees: 38
-    shardCount: 12
-    shardSpeed: 280
-    shardSize: 9
-    shardSeconds: 0.65
-    shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
-    shakePixels: 12
-    shakeSeconds: 0.4
-    refillPopSeconds: 0.4
-    refillOvershoot: 1.6
-    sparkleCount: 14
-    sparkleSpeed: 200
-    sparkleSize: 8
-    sparkleSeconds: 0.7
-    sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
-    ringSize: 110
-    staggerSeconds: 0.14
 --- !u!114 &532299831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1630,6 +1614,49 @@ MonoBehaviour:
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   critColor: {r: 1, g: 0.85, b: 0.1, a: 1}
   healColor: {r: 0.35, g: 1, b: 0.45, a: 1}
+--- !u!114 &532299832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 532299826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d172a0287f3735441a90f5ae71e32c88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.FallenScreen
+  loop: {fileID: 2005932036}
+  sounds: {fileID: 1970219295}
+  feedback:
+    backPopSeconds: 0.45
+    backPopOvershoot: 1.7
+    backFlashSeconds: 0.45
+    backColor: {r: 1, g: 0.82, b: 0.45, a: 0.65}
+    backSparkleCount: 14
+    backSparkleSpeed: 190
+    backSparkleSize: 8
+    backSparkleSeconds: 0.65
+    letGoFadeSeconds: 0.5
+    letGoOpacity: 0.35
+    letGoColor: {r: 0.45, g: 0.46, b: 0.5, a: 1}
+    letGoSettlePixels: 10
+  hearts:
+    dipSeconds: 0.4
+    dipScale: 0.7
+    shardCount: 8
+    shardSpeed: 170
+    shardSize: 7
+    shardSeconds: 0.5
+    shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+    swellSeconds: 0.45
+    swellScale: 1.5
+    sparkleCount: 14
+    sparkleSpeed: 200
+    sparkleSize: 8
+    sparkleSeconds: 0.7
+    sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
+    ringSize: 110
 --- !u!1 &562571027
 GameObject:
   m_ObjectHideFlags: 0
@@ -1964,6 +1991,29 @@ MonoBehaviour:
     failure:
       shakeSeconds: 0.25
       shakePixels: 9
+    hearts:
+      dipSeconds: 0.4
+      dipScale: 0.7
+      shardCount: 8
+      shardSpeed: 170
+      shardSize: 7
+      shardSeconds: 0.5
+      shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+      swellSeconds: 0.45
+      swellScale: 1.5
+      sparkleCount: 14
+      sparkleSpeed: 200
+      sparkleSize: 8
+      sparkleSeconds: 0.7
+      sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
+      ringSize: 110
+    heal:
+      flashSeconds: 0.45
+      flashColor: {r: 0.3, g: 1, b: 0.5, a: 0.6}
+      sparkleCount: 12
+      sparkleSpeed: 180
+      sparkleSize: 8
+      sparkleSeconds: 0.6
   previewSettings:
     targetLines:
       lineWidth: 5
@@ -8072,6 +8122,18 @@ MonoBehaviour:
   - cue: 24
     clip: {fileID: 8300000, guid: 513632fef4d448c0a74ce3880d5bba27, type: 3}
     volume: 0.35
+  - cue: 25
+    clip: {fileID: 8300000, guid: 8902407295df453c853e898bf362bf03, type: 3}
+    volume: 0.8
+  - cue: 26
+    clip: {fileID: 8300000, guid: d86c4b29c58447e3856dbb0fa03a6dcb, type: 3}
+    volume: 0.7
+  - cue: 27
+    clip: {fileID: 8300000, guid: 8854aed567eb4c09995c0f7f807eb970, type: 3}
+    volume: 0.8
+  - cue: 28
+    clip: {fileID: 8300000, guid: e99adfa8448a4ac8ab5c2c8e4335cbf6, type: 3}
+    volume: 0.8
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16

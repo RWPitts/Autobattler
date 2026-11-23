@@ -1,0 +1,146 @@
+using NUnit.Framework;
+using UnityEngine;
+using static Autobattler.Run.Tests.RunTestPlay;
+
+namespace Autobattler.Run.Tests
+{
+    /// <summary>Hearts, wounds and a pending Fallen step survive a save, so quitting on the Fallen screen resumes there.</summary>
+    public class RunFallenSaveTests
+    {
+        private static readonly RunContent Content = RunTestContent.Create(QuietEvent());
+
+        private static RunState Reload(RunState run)
+        {
+            return LoadFromJson(Content, Json(run));
+        }
+
+        private static RunState OnTheFallenStep()
+        {
+            RunState run = WithHearts(RunState.Start(Content, 1), Content, 6);
+            run.MoveTo(run.Choices[0]);
+            PlaceUnit(run, BoardSlot(0), 5);
+            PlaceUnit(run, BoardSlot(1), 2);
+            PlaceUnit(run, BoardSlot(2), 1);
+            PlaceUnit(run, Slot.Bench(4), 3).Wound();
+            run.ResolveFight(FightOutcome.Loss, new[] { BoardSlot(0), BoardSlot(1) });
+            return run;
+        }
+
+        private static void AssertRefused(RunSaveData data)
+        {
+            Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
+        }
+
+        [Test]
+        public void HeartsAndWoundsOnTheBoardAndTheBenchComeBack()
+        {
+            RunState run = WithHearts(RunState.Start(Content, 1), Content, 7);
+            run.MoveTo(run.Choices[0]);
+            PlaceUnit(run, BoardSlot(0));
+            PlaceUnit(run, BoardSlot(1));
+            PlaceUnit(run, Slot.Bench(2)).Wound();
+            run.ResolveFight(FightOutcome.Win, new[] { BoardSlot(1) });
+
+            RunState loaded = Reload(run);
+
+            Assert.That(loaded.Hearts, Is.EqualTo(7));
+            Assert.That(loaded.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.False);
+            Assert.That(loaded.Prep.Roster.Get(BoardSlot(1)).IsWounded, Is.True);
+            Assert.That(loaded.Prep.Roster.Get(Slot.Bench(2)).IsWounded, Is.True);
+            Assert.That(Json(loaded), Is.EqualTo(Json(run)));
+        }
+
+        [Test]
+        public void APendingFallenStepComesBackWithItsChoices()
+        {
+            RunState run = OnTheFallenStep();
+            run.BringBack(0);
+
+            RunState loaded = Reload(run);
+
+            Assert.That(loaded.Phase, Is.EqualTo(RunPhase.Fallen));
+            Assert.That(loaded.Fallen.Count, Is.EqualTo(2));
+            Assert.That(loaded.Fallen[0].Slot, Is.EqualTo(BoardSlot(0)));
+            Assert.That(loaded.Fallen[0].Unit.Rank, Is.EqualTo(5));
+            Assert.That(loaded.Fallen[0].Choice, Is.EqualTo(FallenChoice.BringBack));
+            Assert.That(loaded.Fallen[1].Choice, Is.EqualTo(FallenChoice.Undecided));
+            Assert.That(loaded.Hearts, Is.EqualTo(run.Hearts), "hearts already paid stay paid");
+            Assert.That(loaded.Prep.Roster.Get(Slot.Bench(4)).IsWounded, Is.True);
+            Assert.That(loaded.CurrentGroup, Is.Not.Null);
+            Assert.That(Json(loaded), Is.EqualTo(Json(run)));
+        }
+
+        [Test]
+        public void ALoadedFallenStepPlaysOnExactlyLikeTheOriginal()
+        {
+            RunState run = OnTheFallenStep();
+            RunState loaded = Reload(run);
+
+            foreach (RunState state in new[] { run, loaded })
+            {
+                Assert.That(state.BringBack(0), Is.EqualTo(RunResult.Ok));
+                Assert.That(state.LetGo(1), Is.EqualTo(RunResult.Ok));
+                Assert.That(state.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
+            }
+
+            Assert.That(loaded.Phase, Is.EqualTo(RunPhase.ChooseStop));
+            Assert.That(loaded.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.True);
+            Assert.That(Json(loaded), Is.EqualTo(Json(run)));
+        }
+
+        [Test]
+        public void TheSaveVersionIsNowThree()
+        {
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(3));
+            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(3));
+        }
+
+        [Test]
+        public void ASaveWhoseFallenUnitsDoNotFitIsRefused()
+        {
+            RunSaveData noneButFallenPhase = OnTheFallenStep().Save();
+            noneButFallenPhase.fallen = new FallenSaveData[0];
+            AssertRefused(noneButFallenPhase);
+
+            RunSaveData fallenButNotFallenPhase = OnTheFallenStep().Save();
+            fallenButNotFallenPhase.phase = RunPhase.Prep;
+            AssertRefused(fallenButNotFallenPhase);
+
+            RunSaveData noList = OnTheFallenStep().Save();
+            noList.fallen = null;
+            AssertRefused(noList);
+
+            RunSaveData slotTaken = OnTheFallenStep().Save();
+            slotTaken.fallen[0].unit.column = 2;
+            slotTaken.fallen[0].unit.row = 0;
+            AssertRefused(slotTaken);
+
+            RunSaveData sameSlot = OnTheFallenStep().Save();
+            sameSlot.fallen[1].unit.column = sameSlot.fallen[0].unit.column;
+            AssertRefused(sameSlot);
+
+            RunSaveData fromTheBench = OnTheFallenStep().Save();
+            fromTheBench.fallen[0].unit.onBench = true;
+            fromTheBench.fallen[0].unit.benchIndex = 6;
+            AssertRefused(fromTheBench);
+
+            RunSaveData unknownChoice = OnTheFallenStep().Save();
+            unknownChoice.fallen[0].choice = 9;
+            AssertRefused(unknownChoice);
+
+            RunSaveData impossibleUnit = OnTheFallenStep().Save();
+            impossibleUnit.fallen[0].unit.rank = 12;
+            AssertRefused(impossibleUnit);
+        }
+
+        [Test]
+        public void ASaveOfTheOldVersionIsStillRefused()
+        {
+            RunSaveData old = OnTheFallenStep().Save();
+            old.version = 2;
+
+            AssertRefused(old);
+            Assert.That(JsonUtility.ToJson(old), Does.Contain("\"hearts\""));
+        }
+    }
+}

@@ -20,7 +20,13 @@ namespace Autobattler.Run
         NotEnoughGold,
         BenchFull,
 
-        /// <summary>The choice would take the last life.</summary>
-        WouldEndRun,
+        /// <summary>The action costs more hearts than the run has.</summary>
+        NotEnoughHearts,
+        /// <summary>There is no unit in that slot.</summary>
+        EmptySlot,
+        /// <summary>The unit in that slot is not Wounded, so there is nothing to heal.</summary>
+        NotWounded,
+        /// <summary>A unit that fell has not been brought back or let go yet, so the Fallen step can't be confirmed.</summary>
+        FallenUndecided,
     }
 }

@@ -1,3 +1,5 @@
+using System;
+
 namespace Autobattler.Simulation
 {
     /// <summary>
@@ -40,6 +42,12 @@ namespace Autobattler.Simulation
         public static int ScaleByRank(int rankOneAmount, int rank)
         {
             return (int)((long)rankOneAmount * RankMultiplierPermille(rank) / PERMILLE);
+        }
+
+        /// <summary>The HP a Wounded unit starts its fight with: half its max HP, rounded down, at least 1.</summary>
+        public static int WoundedStartHp(int maxHp)
+        {
+            return Math.Max(1, maxHp / 2);
         }
     }
 }

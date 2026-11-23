@@ -12,8 +12,8 @@
             <ui:Label name="result-banner" class="result-banner" />
             <ui:VisualElement name="run-row" class="run-row">
                 <ui:Label name="run-gold" class="run-gold" />
-                <ui:VisualElement name="run-lives" class="lives-row" />
-                <ui:Label name="run-life-note" class="run-note" />
+                <ui:VisualElement name="run-hearts" class="hearts-row run-hearts" />
+                <ui:Label name="run-note" class="run-note" />
             </ui:VisualElement>
             <ui:VisualElement name="recap-rows" class="recap-rows" />
             <ui:VisualElement name="result-buttons" class="result-buttons">
@@ -22,5 +22,19 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="result-effects" class="result-effects" picking-mode="Ignore" />
+    </ui:VisualElement>
+    <ui:VisualElement name="fallen-overlay" class="fallen-overlay">
+        <ui:VisualElement name="fallen-card" class="fallen-card">
+            <ui:Label name="fallen-title" class="fallen-title" />
+            <ui:Label name="fallen-text" class="fallen-text" />
+            <ui:VisualElement name="fallen-rows" class="fallen-rows" />
+            <ui:VisualElement class="fallen-footer">
+                <ui:Label name="fallen-hearts-label" class="fallen-hearts-label" />
+                <ui:VisualElement name="fallen-hearts" class="hearts-row" />
+                <ui:Label name="fallen-hint" class="fallen-hint" />
+                <ui:Button name="fallen-confirm" class="continue-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="fallen-effects" class="result-effects" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

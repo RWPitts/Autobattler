@@ -9,7 +9,7 @@ namespace Autobattler.Run.Tests
     /// <summary>Helpers that play a test run: walk to a kind of stop, clear stops out of the way, play a fixed script of actions, and compare whole runs through their save data.</summary>
     internal static class RunTestPlay
     {
-        /// <summary>An event with two harmless choices, for tests that must not have events change lives or gold.</summary>
+        /// <summary>An event with two harmless choices, for tests that must not have events change hearts or gold.</summary>
         public static EventDefinition QuietEvent()
         {
             return RunTestContent.Event("quiet", RunTestContent.Choice("a"), RunTestContent.Choice("b"));
@@ -40,6 +40,14 @@ namespace Autobattler.Run.Tests
                 {
                     case RunPhase.Prep:
                         Assert.That(run.ResolveFight(FightOutcome.Win), Is.EqualTo(RunResult.Ok));
+                        break;
+                    case RunPhase.Fallen:
+                        for (int i = 0; i < run.Fallen.Count; i++)
+                        {
+                            Assert.That(run.LetGo(i), Is.EqualTo(RunResult.Ok));
+                        }
+
+                        Assert.That(run.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
                         break;
                     case RunPhase.EliteReward:
                         Assert.That(run.SkipReward(), Is.EqualTo(RunResult.Ok));
@@ -109,15 +117,26 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
         }
 
-        /// <summary>Loses the fights of the first floors (all fights) to take lives away.</summary>
-        public static void LoseFirstFights(RunState run, int count)
+        /// <summary>The same run with this many hearts (made through its save, so the run's own rules are untouched).</summary>
+        public static RunState WithHearts(RunState run, RunContent content, int hearts)
         {
-            for (int i = 0; i < count; i++)
-            {
-                ReturnToMap(run);
-                Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
-                Assert.That(run.ResolveFight(FightOutcome.Loss), Is.EqualTo(RunResult.Ok));
-            }
+            RunSaveData data = run.Save();
+            data.hearts = hearts;
+            return RunState.Load(content, data);
+        }
+
+        /// <summary>Puts a new unit straight into a slot (a catalog id such as Paladin1) and returns it.</summary>
+        public static OwnedUnit PlaceUnit(RunState run, Slot slot, int rank = 1, string unitId = "Paladin1")
+        {
+            var unit = new OwnedUnit(new CatalogEntry(unitId, 1, UnitClass.Paladin), rank);
+            run.Prep.Roster.Place(slot, unit);
+            return unit;
+        }
+
+        /// <summary>A board slot, by column and row.</summary>
+        public static Slot BoardSlot(int column, int row = 0)
+        {
+            return Slot.Board(new Cell(column, row));
         }
 
         /// <summary>Total XP earned: the XP of the levels passed plus the XP held.</summary>
