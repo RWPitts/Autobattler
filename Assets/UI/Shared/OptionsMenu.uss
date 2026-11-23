@@ -1,0 +1,94 @@
+/* The options card (OptionsMenu.uxml): rows of a label and a control. The buttons' look is in Menus.uss. */
+
+.options-card {
+    width: 1120px;
+}
+
+.options-row {
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    height: 84px;
+}
+
+.options-display {
+    width: 100%;
+    margin-top: 6px;
+}
+
+.options-label {
+    width: 320px;
+    font-size: 34px;
+    color: rgb(215, 220, 235);
+}
+
+.options-control {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.options-value {
+    width: 110px;
+    font-size: 34px;
+    color: rgb(255, 255, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-right;
+}
+
+.options-stepper-value {
+    width: 260px;
+    margin: 0 6px 0 0;
+    font-size: 32px;
+    color: rgb(255, 255, 255);
+    -unity-text-align: middle-center;
+}
+
+.options-slider {
+    flex-grow: 1;
+    height: 48px;
+    margin: 0 24px 0 0;
+}
+
+.options-slider .unity-base-slider__input {
+    flex-grow: 1;
+}
+
+.options-slider .unity-base-slider__drag-container {
+    height: 48px;
+    justify-content: center;
+}
+
+.options-slider .unity-base-slider__tracker {
+    height: 12px;
+    background-color: rgb(52, 56, 74);
+    border-width: 0;
+    border-radius: 6px;
+}
+
+.options-slider .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.options-slider .unity-base-slider__dragger {
+    width: 36px;
+    height: 36px;
+    margin-top: -18px;
+    top: 50%;
+    background-color: rgb(255, 214, 64);
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0);
+    border-radius: 18px;
+}
+
+.options-slider:hover .unity-base-slider__dragger {
+    background-color: rgb(255, 228, 120);
+}
+
+.options-slider:focus .unity-base-slider__dragger {
+    border-color: rgb(255, 255, 255);
+}
+
+.options-card .menu-item {
+    margin-top: 22px;
+}

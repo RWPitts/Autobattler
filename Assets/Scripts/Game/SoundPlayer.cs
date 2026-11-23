@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Audio;
 using Random = UnityEngine.Random;
 
 namespace Autobattler
@@ -33,7 +34,12 @@ namespace Autobattler
         LifeGained,
         StopArrive,
         RunVictory,
-        RunDefeat
+        RunDefeat,
+
+        // The pause menu and options' sounds.
+        MenuOpen,
+        MenuClose,
+        MenuClick
     }
 
     /// <summary>
@@ -44,6 +50,9 @@ namespace Autobattler
     {
         [SerializeField, Tooltip("One entry per cue: the clip and how loud it plays.")]
         private SoundEntry[] sounds;
+
+        [SerializeField, Tooltip("The mixer group every voice plays through (the SFX group, under Master). The options' volume sliders set this group and Master.")]
+        private AudioMixerGroup output;
 
         [SerializeField, Range(0f, 0.2f), Tooltip("Each start's pitch is randomly 1 plus or minus this much (0.05 is plus or minus 5 percent).")]
         private float pitchVariation = 0.05f;
@@ -62,6 +71,9 @@ namespace Autobattler
         private SoundThrottle throttle;
         private int nextVoice;
 
+        /// <summary>The audio mixer of the output group, or null when none is set.</summary>
+        public AudioMixer Mixer => output != null ? output.audioMixer : null;
+
         private void Awake()
         {
             foreach (SoundEntry entry in sounds)
@@ -75,6 +87,7 @@ namespace Autobattler
                 voices[i] = gameObject.AddComponent<AudioSource>();
                 voices[i].playOnAwake = false;
                 voices[i].spatialBlend = 0f;
+                voices[i].outputAudioMixerGroup = output;
             }
 
             throttle = new SoundThrottle(maxSameSoundStarts, sameSoundWindowSeconds);

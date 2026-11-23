@@ -366,6 +366,15 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
+        /// <summary>The player gives the run up: it ends as a defeat, the same way a loss at 0 lives does. Does nothing once the run is over.</summary>
+        public void Abandon()
+        {
+            if (Phase != RunPhase.Over)
+            {
+                Finish(RunStatus.Lost);
+            }
+        }
+
         private void ReadProgress(RunSaveData data)
         {
             RunSaveCodec.CheckProgress(Map, data);

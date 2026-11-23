@@ -1,0 +1,184 @@
+/* The pause menu and the options (Menus.uxml): what they share. Laid out for 1920x1080 like the rest of the UI. A card is
+   hidden with display: none until it opens; the backdrop catches the pointer so nothing under a menu can be clicked. */
+
+.menus-root {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.menu-backdrop {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    background-color: rgba(4, 6, 12, 0.72);
+}
+
+.menu-instance {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-card {
+    display: none;
+    padding: 30px 44px 36px 44px;
+    align-items: center;
+    background-color: rgb(26, 29, 40);
+    border-width: 3px;
+    border-color: rgb(90, 96, 120);
+    border-radius: 18px;
+}
+
+.menu-title {
+    margin-bottom: 18px;
+    font-size: 64px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+}
+
+.menu-text {
+    margin-bottom: 18px;
+    font-size: 36px;
+    color: rgb(240, 240, 245);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+/* Buttons: a hover lightens, a press darkens and shrinks a little, and the one with keyboard or gamepad focus has a white outline. */
+
+.menu-item {
+    width: 480px;
+    height: 76px;
+    margin: 8px 0;
+    padding: 0 24px;
+    font-size: 36px;
+    color: rgb(255, 255, 255);
+    background-color: rgb(70, 74, 92);
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0);
+    border-radius: 12px;
+    -unity-font-style: bold;
+    transition-property: background-color, scale, border-color;
+    transition-duration: 0.1s, 0.08s, 0.1s;
+}
+
+.menu-item:hover {
+    background-color: rgb(92, 98, 120);
+}
+
+.menu-item:active {
+    background-color: rgb(52, 56, 72);
+    scale: 0.97 0.97;
+}
+
+.menu-item:focus {
+    border-color: rgb(255, 255, 255);
+}
+
+.menu-item--primary {
+    background-color: rgb(52, 128, 224);
+}
+
+.menu-item--primary:hover {
+    background-color: rgb(72, 148, 240);
+}
+
+.menu-item--primary:active {
+    background-color: rgb(36, 100, 184);
+}
+
+.menu-item--danger {
+    background-color: rgb(176, 64, 64);
+}
+
+.menu-item--danger:hover {
+    background-color: rgb(206, 84, 84);
+}
+
+.menu-item--danger:active {
+    background-color: rgb(140, 48, 48);
+}
+
+.menu-item--small {
+    width: 260px;
+    margin: 8px 12px 0 12px;
+}
+
+/* The confirm card (Abandon run): its own dim layer over the pause menu. */
+
+.menu-confirm {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.menu-card--confirm {
+    display: flex;
+    width: 820px;
+}
+
+.menu-button-row {
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* A small button that is one of a group, with one of them selected (the options' window mode and size). */
+
+.menu-toggle {
+    height: 64px;
+    margin: 0 6px 0 0;
+    padding: 0 22px;
+    font-size: 30px;
+    color: rgb(225, 228, 238);
+    background-color: rgb(58, 62, 80);
+    border-width: 3px;
+    border-color: rgba(255, 255, 255, 0);
+    border-radius: 10px;
+    -unity-font-style: bold;
+    transition-property: background-color, scale, border-color;
+    transition-duration: 0.1s, 0.08s, 0.1s;
+}
+
+.menu-toggle:hover {
+    background-color: rgb(84, 90, 112);
+}
+
+.menu-toggle:active {
+    background-color: rgb(44, 48, 64);
+    scale: 0.96 0.96;
+}
+
+.menu-toggle:focus {
+    border-color: rgb(255, 255, 255);
+}
+
+.menu-toggle--selected {
+    color: rgb(255, 255, 255);
+    background-color: rgb(52, 128, 224);
+}
+
+.menu-toggle--selected:hover {
+    background-color: rgb(72, 148, 240);
+}
+
+.menu-toggle--step {
+    width: 64px;
+    padding: 0;
+}

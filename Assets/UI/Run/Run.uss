@@ -63,6 +63,14 @@
     background-color: rgb(76, 186, 108);
 }
 
+.menu-button--quiet {
+    background-color: rgb(70, 74, 92);
+}
+
+.menu-button--quiet:hover {
+    background-color: rgb(92, 98, 120);
+}
+
 .start-message {
     width: 760px;
     margin-top: 24px;

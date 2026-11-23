@@ -12,7 +12,7 @@ namespace Autobattler
     /// <see cref="RunState"/>, and what the player sees is a picture of the answer.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class MapScene : MonoBehaviour
+    public sealed class MapScene : MonoBehaviour, IGameMenuHost
     {
         private const string PANEL_OPEN_CLASS = "map--panel-open";
 
@@ -26,6 +26,9 @@ namespace Autobattler
         [Header("Scene references")]
         [SerializeField, Tooltip("Plays the run screens' sounds.")]
         private SoundPlayer sounds;
+
+        [SerializeField, Tooltip("The pause menu and the options, which this scene hosts (Esc, and the start screen's Options button).")]
+        private GameMenus menus;
 
         [Header("Tuning")]
         [SerializeField, Min(0.1f), Tooltip("Real seconds a message about a refused action stays on screen.")]
@@ -77,13 +80,13 @@ namespace Autobattler
 
             var effects = new PanelEffects(root.Q("effects-layer"));
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
-            var confirm = new ConfirmDialog(root);
+            var confirm = new ConfirmDialog(root, menus.Layers);
             var feedback = new StopFeedback(effects, sounds, stopFeedback);
             var inspector = new UnitInspector(root, counterColors);
 
             var livesView = new LivesView(root.Q("lives-chip"), RunRules.MAX_LIVES, lives, effects, sounds, root);
             topBar = new RunTopBar(root, gold, livesView);
-            startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun);
+            startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun, menus.OpenOptions, menus.QuitGame);
             preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor);
             mapView = new MapView(root.Q<ScrollView>("map-scroll"), map, mapLayout, preview, effects, sounds, ChooseStop);
             BuildLegend(root.Q("legend"));
@@ -92,6 +95,7 @@ namespace Autobattler
             offerPanel = new OfferPanel(root, inspector, confirm, toast, feedback, Hold, map.PlayerColor);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
 
+            menus.Attach(this);
             Bind(session.Active);
             Route();
         }
@@ -146,6 +150,27 @@ namespace Autobattler
             session.Leave();
             Bind(null);
             Route();
+        }
+
+        bool IGameMenuHost.CanPause => run != null && run.Phase != RunPhase.Over;
+
+        bool IGameMenuHost.HasRun => run != null;
+
+        void IGameMenuHost.PauseChanged(bool isPaused)
+        {
+            // Nothing on the map runs on a clock that a pause has to stop.
+        }
+
+        void IGameMenuHost.AbandonRun()
+        {
+            Bind(null);
+            session.Abandon();
+            Route();
+        }
+
+        void IGameMenuHost.QuitToStart()
+        {
+            BackToStart();
         }
 
         /// <summary>The player picked a stop on the map: move there, play the arrival, then show what the stop is.</summary>

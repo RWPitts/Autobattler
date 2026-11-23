@@ -31,6 +31,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Shakes the camera on the biggest moments of the prep feedback.")]
         private ScreenShake shake;
 
+        [SerializeField, Tooltip("The pause menu and options: while one is open, clicks on the board are ignored.")]
+        private GameMenus menus;
+
         [Header("Tuning")]
         [SerializeField, Min(0.1f), Tooltip("Real seconds a message about a refused action stays on screen.")]
         private float toastSeconds = 1.6f;
@@ -82,7 +85,7 @@ namespace Autobattler
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
             inspection = new InspectionController(loop, selection, new UnitInspector(documentRoot, selection, commands, previewSettings.CounterGlow), shop);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
-            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection);
+            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
             counterGlow = new CounterGlowView(root, loop, board, focus, inspection, previewSettings.CounterGlow);

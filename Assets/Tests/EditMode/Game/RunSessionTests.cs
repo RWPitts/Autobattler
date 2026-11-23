@@ -171,6 +171,30 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void AbandoningTheRunEndsItAsALossDeletesTheSaveAndLetsGo()
+        {
+            RunState run = session.StartNew(SEED);
+
+            session.Abandon();
+
+            Assert.AreEqual(RunStatus.Lost, run.Status);
+            Assert.IsNull(session.Active);
+            Assert.IsFalse(store.Exists);
+            Assert.AreEqual(SaveStatus.None, session.CheckSave());
+        }
+
+        [Test]
+        public void AbandoningWithoutARunDoesNothing()
+        {
+            session.StartNew(SEED);
+            session.Leave();
+
+            session.Abandon();
+
+            Assert.IsTrue(store.Exists);
+        }
+
+        [Test]
         public void InstallingNullClearsTheSessionOfTheGame()
         {
             RunSession.Install(null);

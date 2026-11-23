@@ -1,3 +1,4 @@
+using System;
 using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -17,9 +18,11 @@ namespace Autobattler
         private readonly BoardPicker board;
         private readonly UnitSelection selection;
         private readonly InspectionController inspection;
+        private readonly Func<bool> isBlocked;
 
         /// <param name="panelRoot">The root of the whole panel. It is shared by every scene that uses the panel settings, so <see cref="Dispose"/> must take the callback off again.</param>
-        public ClickInspector(VisualElement panelRoot, BattleFlow loop, BattlePlayback playback, BoardPicker board, UnitSelection selection, InspectionController inspection)
+        /// <param name="isBlocked">True while a menu is open over the screen: a click then belongs to the menu, not to the board.</param>
+        public ClickInspector(VisualElement panelRoot, BattleFlow loop, BattlePlayback playback, BoardPicker board, UnitSelection selection, InspectionController inspection, Func<bool> isBlocked)
         {
             this.panelRoot = panelRoot;
             this.loop = loop;
@@ -27,6 +30,7 @@ namespace Autobattler
             this.board = board;
             this.selection = selection;
             this.inspection = inspection;
+            this.isBlocked = isBlocked;
             panelRoot.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
         }
 
@@ -37,7 +41,7 @@ namespace Autobattler
 
         private void OnPointerDown(PointerDownEvent evt)
         {
-            if (evt.button != 0 || evt.target is Button)
+            if (evt.button != 0 || evt.target is Button || isBlocked())
             {
                 return;
             }

@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Style src="PauseMenu.uss" />
+    <ui:VisualElement name="pause-card" class="menu-card pause-card">
+        <ui:Label name="pause-title" class="menu-title" picking-mode="Ignore" />
+        <ui:Button name="pause-resume" class="menu-item menu-item--primary" />
+        <ui:Button name="pause-options" class="menu-item" />
+        <ui:Button name="pause-abandon" class="menu-item menu-item--danger" />
+        <ui:Button name="pause-quit-start" class="menu-item" />
+        <ui:Button name="pause-quit-game" class="menu-item" />
+    </ui:VisualElement>
+</ui:UXML>

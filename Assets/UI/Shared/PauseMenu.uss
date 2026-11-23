@@ -1,0 +1,5 @@
+/* The pause menu card (PauseMenu.uxml). The look of its parts is in Menus.uss. */
+
+.pause-card {
+    width: 600px;
+}

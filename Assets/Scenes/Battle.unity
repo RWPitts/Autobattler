@@ -1898,6 +1898,7 @@ MonoBehaviour:
   playback: {fileID: 1911225616}
   sounds: {fileID: 1970219295}
   shake: {fileID: 2106355200}
+  menus: {fileID: 1107807239}
   toastSeconds: 1.6
   feedbackSettings:
     gold:
@@ -2776,6 +2777,97 @@ MonoBehaviour:
   m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.InputActionReference
   m_Asset: {fileID: 1560734464}
   m_ActionId: 24908448-c609-4bc3-a128-ea258674378a
+--- !u!1 &1107807237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1107807241}
+  - component: {fileID: 1107807240}
+  - component: {fileID: 1107807239}
+  - component: {fileID: 1107807238}
+  m_Layer: 0
+  m_Name: MenuUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1107807238
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107807237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c9bd5d1da9d259741b97b3df19058918, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.BattleMenuHost
+  menus: {fileID: 1107807239}
+  flow: {fileID: 2005932036}
+  playback: {fileID: 1911225616}
+--- !u!114 &1107807239
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107807237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4bd72464b7f404bb49640ab5c6d0c9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.GameMenus
+  pauseAction: {fileID: -8290836140961892230, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  sounds: {fileID: 1970219295}
+  feedback:
+    openSeconds: 0.15
+    closeSeconds: 0.12
+    cardScale: 0.92
+    sliderTickSeconds: 0.12
+--- !u!114 &1107807240
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107807237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: a7c26a1a78e42f84a8e62c737964573f, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: e1581dce7954620428039c251253eabf, type: 3}
+  m_SortingOrder: 100
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!4 &1107807241
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1107807237}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1137584289
 GameObject:
   m_ObjectHideFlags: 0
@@ -7983,6 +8075,16 @@ MonoBehaviour:
   - cue: 21
     clip: {fileID: 8300000, guid: 6fe20dde305c4b3c86c87cb585a4511d, type: 3}
     volume: 0.7
+  - cue: 22
+    clip: {fileID: 8300000, guid: 51ddfdfb2d0d4bea8b5bfa3d9d4701f5, type: 3}
+    volume: 0.45
+  - cue: 23
+    clip: {fileID: 8300000, guid: 2f8d75a6aa11425088fe843d6f336a8f, type: 3}
+    volume: 0.4
+  - cue: 24
+    clip: {fileID: 8300000, guid: 513632fef4d448c0a74ce3880d5bba27, type: 3}
+    volume: 0.35
+  output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16
   maxSameSoundStarts: 3
@@ -8413,3 +8515,4 @@ SceneRoots:
   - {fileID: 2005932037}
   - {fileID: 562571029}
   - {fileID: 741395119}
+  - {fileID: 1107807241}

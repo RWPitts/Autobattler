@@ -171,3 +171,26 @@ event.temp_cursed_hoard.text,"Gold glitters in a ruined vault, but the walls whi
 event.temp_cursed_hoard.choice_0,"Take it all: gain 12 gold, lose a life"
 event.temp_cursed_hoard.choice_1,Take a handful: gain 4 gold
 event.temp_cursed_hoard.choice_2,Walk away
+pause.title,Paused
+pause.resume,Resume
+pause.options,Options
+pause.abandon,Abandon run
+pause.quit_to_start,Quit to start screen
+pause.quit_game,Quit game
+confirm.abandon,"Abandon this run? It ends as a defeat and your save is deleted."
+confirm.abandon.yes,Abandon run
+options.title,Options
+options.master_volume,Master volume
+options.sfx_volume,Sound effects
+options.volume_value,{0}%
+options.window_mode,Window mode
+options.window_mode.fullscreen,Fullscreen
+options.window_mode.borderless,Borderless
+options.window_mode.windowed,Windowed
+options.resolution,Resolution
+options.resolution_value,{0} x {1}
+options.step_down,<
+options.step_up,>
+options.back,Back
+start.options,Options
+start.quit,Quit

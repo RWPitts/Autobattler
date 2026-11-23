@@ -4,8 +4,8 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The start screen: New Run, and Continue when a valid save exists. A save that cannot be loaded gets a message and
-    /// no Continue. Starting a new run over a valid save asks first.
+    /// The start screen: New Run, and Continue when a valid save exists, then Options and Quit. A save that cannot be
+    /// loaded gets a message and no Continue. Starting a new run over a valid save asks first.
     /// </summary>
     public sealed class StartScreen
     {
@@ -16,7 +16,7 @@ namespace Autobattler
         private readonly ConfirmDialog confirm;
         private SaveStatus status;
 
-        public StartScreen(VisualElement root, ConfirmDialog confirm, Action onNewRun, Action onContinue)
+        public StartScreen(VisualElement root, ConfirmDialog confirm, Action onNewRun, Action onContinue, Action onOptions, Action onQuit)
         {
             screen = root.Q("start-screen");
             screen.Q<Label>("start-title").text = GameText.Get("start.title");
@@ -40,6 +40,14 @@ namespace Autobattler
                 }
             };
             continueRun.clicked += () => onContinue();
+
+            Button options = screen.Q<Button>("start-options");
+            options.text = GameText.Get("start.options");
+            options.clicked += () => onOptions();
+            Button quit = screen.Q<Button>("start-quit");
+            quit.text = GameText.Get("start.quit");
+            quit.clicked += () => onQuit();
+            quit.style.display = PlatformFeatures.CanQuit ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>Shows the screen for a save of this status.</summary>

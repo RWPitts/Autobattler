@@ -61,9 +61,18 @@ namespace Autobattler
         public Color TeamAColor => teamAColor;
         public Color TeamBColor => teamBColor;
 
+        /// <summary>True while the fight is paused: its clock, its start delay and its hit-stop stand still (feedback already in the air finishes on its own).</summary>
+        public bool IsPaused { get; private set; }
+
         public void SetSpeed(float speed)
         {
             Speed = speed;
+        }
+
+        /// <summary>Stops or restarts the fight's clock. Paused or not, the fight carries on from exactly where it was.</summary>
+        public void SetPaused(bool isPaused)
+        {
+            IsPaused = isPaused;
         }
 
         /// <summary>Puts the fight's units on their starting cells and plays it. <paramref name="starts"/> is in unit-id order: team A, then team B.</summary>
@@ -147,7 +156,7 @@ namespace Autobattler
 
         private void Update()
         {
-            if (director == null)
+            if (director == null || IsPaused)
             {
                 return;
             }

@@ -3,7 +3,8 @@
     "rootNamespace": "Autobattler",
     "references": [
         "Autobattler.Run",
-        "Autobattler.Simulation"
+        "Autobattler.Simulation",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

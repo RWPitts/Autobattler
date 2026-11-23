@@ -8,6 +8,8 @@
             <ui:Label name="start-subtitle" class="start-subtitle" picking-mode="Ignore" />
             <ui:Button name="start-new" class="menu-button" />
             <ui:Button name="start-continue" class="menu-button menu-button--continue" />
+            <ui:Button name="start-options" class="menu-button menu-button--quiet" />
+            <ui:Button name="start-quit" class="menu-button menu-button--quiet" />
             <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="map-screen" class="screen map-screen">

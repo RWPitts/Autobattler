@@ -86,6 +86,18 @@ namespace Autobattler
             return true;
         }
 
+        /// <summary>Ends the active run as a defeat (which deletes its save, as every run's end does) and lets go of it. Does nothing without an active run.</summary>
+        public void Abandon()
+        {
+            if (Active == null)
+            {
+                return;
+            }
+
+            Active.Abandon();
+            Detach();
+        }
+
         /// <summary>Lets go of the active run (back to the start screen). The save file is left as it is.</summary>
         public void Leave()
         {
