@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.1)
+# Game Design Document: Shattered Realms (v4.2)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
@@ -152,6 +152,17 @@ in width, so enemies must too)
 59. **Flanking waits for build step 6:** an enemy group that flanks an edge lane needs new movement in the simulation,
     so the five threats of this version are Dives your back line, Punishes bunched units, Armored, Warded and Sustains.
 
+**v4.2** (decided 2026-11-23: the Act 1 roster, so every class has more than one way to play)
+
+60. **The Act 1 roster:** 24 units, one per class at each cost from 1 to 3, each with one move (see "Units and
+    roster"). The 9 placeholder units keep their moves under roster names; the leaper is the Nightblade (not
+    Shadowstep), and Entangle moves from 3 gold to 2.
+61. **Moves pull against each other,** so the best formation changes with the enemy, and every threat has units that
+    create it and units that answer it. Flanking (item 59) arrives with the Raider.
+62. **New fight-engine pieces,** reused later by gear and enemies: shields, Guard, Death Ward, Thorns, summons, a
+    trigger when an enemy steps next to a unit, lane and row attacks, lowest-HP targeting with bonus damage on low HP,
+    armor and magic resist reduction, poison that halves healing, Rage, edge-lane movement and gold from kills.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -175,11 +186,41 @@ in width, so enemies must too)
 - **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
   make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
 - **Act 1 slice:** about 24 units, 3 per class, costing 1–3 gold. Higher-cost units join in later Acts.
-- **One clear move per unit,** readable from its card. Example Rogues:
-  - *Cutpurse* (1 gold): steals 1 gold when it lands a killing blow.
-  - *Shadowstep* (2 gold): leaps to the farthest enemy in the back line at the start of the fight.
-  - *Backstabber* (3 gold): a passive with no mana: its basic attacks deal double damage when its target's current
-    target is another unit (a target that is attacking the Backstabber itself takes normal damage).
+- **One clear move per unit,** readable from its card. Moves are abilities cast at full mana or passives with no mana.
+  Numbers are first numbers, tuned with the Balance Report, and scale with rank.
+
+  | Class | Cost | Unit | Move |
+  |---|---|---|---|
+  | Paladin | 1 | Shieldbearer | **Guard** (passive): takes half the damage aimed at the ally behind it in its lane |
+  | Paladin | 2 | Crusader | **Bash**: hits its target and stuns it for 1.5 s |
+  | Paladin | 3 | Templar | **Sanctuary**: shields itself and every ally next to it |
+  | Cleric | 1 | Acolyte | **Blessing**: shields the most-hurt ally |
+  | Cleric | 2 | Priest | **Mend**: heals the most-hurt ally |
+  | Cleric | 3 | High Priest | **Death Ward** (passive): once a fight, the first ally that would fall lives, healed |
+  | Druid | 1 | Bramblekin | **Thorns** (passive): melee attackers take damage every time they hit it |
+  | Druid | 2 | Rootcaller | **Entangle**: magic damage, then roots the target for 3 s |
+  | Druid | 3 | Grove Keeper | **Summon Treant**: grows a treant blocker in the empty cell in front of it |
+  | Wizard | 1 | Frostcaller | **Rime Burst** (passive): when an enemy first reaches it, freezes adjacent foes 1.5 s |
+  | Wizard | 2 | Stormcaller | **Lightning Bolt**: hits every enemy in its target's lane |
+  | Wizard | 3 | Pyromancer | **Fireball**: magic damage to an area around its target |
+  | Ranger | 1 | Trapper | **Pinning Shot**: damage, then roots the target for 2 s |
+  | Ranger | 2 | Longbow | **Volley**: hits every enemy in its target's row (front, middle or back) |
+  | Ranger | 3 | Sharpshooter | **Deadeye** (passive): shoots the lowest-HP enemy in range; double damage below 30% HP |
+  | Warlock | 1 | Cultist | **Shadow Bolt**: magic damage to its target |
+  | Warlock | 2 | Hexer | **Hex**: the target loses half its armor and magic resist for 5 s |
+  | Warlock | 3 | Plaguebringer | **Blight**: poisons enemies around its target for 4 s; they receive half healing |
+  | Barbarian | 1 | Marauder | **Cleave**: physical damage around its target |
+  | Barbarian | 2 | Raider | **Flank** (passive): at the start of the fight, charges down the nearest edge lane |
+  | Barbarian | 3 | Berserker | **Rage** (passive): below half HP, attacks twice as fast and heals 25% of its damage |
+  | Rogue | 1 | Cutpurse | **Pickpocket** (passive): steals 1 gold when it lands a killing blow |
+  | Rogue | 2 | Nightblade | **Backline Leap**: leaps to the enemy back line and strikes |
+  | Rogue | 3 | Backstabber | **Backstab** (passive): double damage on a target that is attacking someone else |
+
+- **Moves pull against each other,** so the best formation changes with the enemy: Guard wants a stacked lane and
+  Lightning Bolt punishes one; Sanctuary wants a tight group and Fireball and Cleave punish one; Volley punishes a wide
+  wall, the Raider an exposed edge, and divers the back line. Every enemy threat has units that create it and units
+  that answer it (dives: Guard, Rime Burst and Thorns; Armored and Warded: Hex; Sustains: Blight; wounded veterans
+  hunted by the Sharpshooter: Death Ward).
 - **The class is the shared identity** (counters, the class strip). Units of a class may share one drawing; the card
   carries the difference. No variants that only change stats.
 - **Cost rule:** a unit's price shows in its strength. At the same team size and rank, a team of 3-gold units beats a
