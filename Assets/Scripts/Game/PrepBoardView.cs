@@ -108,7 +108,7 @@ namespace Autobattler
         private static void ApplyScale(Transform target, Vector3 restPosition, Vector2 scale, bool anchorBottom)
         {
             target.localScale = new Vector3(scale.x, scale.y, 1f);
-            target.position = anchorBottom ? restPosition + Vector3.down * ((1f - scale.y) * 0.5f * BoardLayout.CELL_SIZE) : restPosition;
+            target.position = anchorBottom ? restPosition + Vector3.down * ((1f - scale.y) * 0.5f * BoardLayout.UNIT_SIZE) : restPosition;
         }
 
         private PrepState state;

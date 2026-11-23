@@ -118,28 +118,29 @@
 
 .board-label {
     position: absolute;
-    left: 40px;
-    width: 520px;
+    top: 100px;
+    width: 324px;
     font-size: 30px;
     -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }
 
 .board-label--enemy {
-    top: 120px;
+    left: 960px;
     color: rgb(255, 130, 130);
 }
 
 .board-label--yours {
-    top: 444px;
+    left: 636px;
     color: rgb(120, 168, 255);
 }
 
 .hint-label {
     position: absolute;
-    left: 582px;
-    top: 570px;
-    width: 756px;
-    height: 48px;
+    left: 646px;
+    top: 388px;
+    width: 304px;
+    white-space: normal;
     font-size: 30px;
     color: rgb(200, 206, 220);
     -unity-text-align: middle-center;

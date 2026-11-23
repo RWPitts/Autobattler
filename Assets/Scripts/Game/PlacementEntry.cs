@@ -14,10 +14,10 @@ namespace Autobattler
         [SerializeField, Range(1, SimulationRules.MAX_STAR_LEVEL), Tooltip("Star level: 1 to 3. Stars scale HP, attack damage and ability amounts.")]
         private int starLevel = 1;
 
-        [SerializeField, Range(0, SimulationRules.COLUMNS - 1), Tooltip("Board column, 0 (left) to 6 (right).")]
+        [SerializeField, Range(0, SimulationRules.COLUMNS - 1), Tooltip("Board lane, 0 (top) to 6 (bottom).")]
         private int column;
 
-        [SerializeField, Range(0, SimulationRules.ROWS - 1), Tooltip("Board row. Team A owns rows 0 to 2 (bottom), team B owns rows 3 to 5 (top).")]
+        [SerializeField, Range(0, SimulationRules.ROWS - 1), Tooltip("Board row. Team A owns rows 0 to 2 (left), team B owns rows 3 to 5 (right).")]
         private int row;
 
         public UnitAsset Unit => unit;

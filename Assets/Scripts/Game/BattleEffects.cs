@@ -84,7 +84,7 @@ namespace Autobattler
         /// <summary>The ring of an area ability, centred on <paramref name="center"/> and reaching <paramref name="radiusInCells"/> cells past its middle cell.</summary>
         public void CastArea(Vector3 center, int radiusInCells, Color color)
         {
-            rings.Spawn(center, (radiusInCells + 0.5f) * BoardLayout.CELL_SIZE, color);
+            rings.Spawn(center, new Vector2((radiusInCells + 0.5f) * BoardLayout.CELL_WIDTH, (radiusInCells + 0.5f) * BoardLayout.CELL_HEIGHT), color);
         }
 
         public void Heal(UnitView target, int amount)

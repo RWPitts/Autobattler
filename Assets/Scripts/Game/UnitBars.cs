@@ -67,7 +67,7 @@ namespace Autobattler
         public void Initialize(int starLevel, int maxHp, int maxMana)
         {
             hasMana = maxMana > 0;
-            float top = BoardLayout.CELL_SIZE / 2f - topInset;
+            float top = BoardLayout.UNIT_SIZE / 2f - topInset;
             float pipY = top - pipSize / 2f;
             float hpY = top - pipSize - gap - hpBarHeight / 2f;
             float manaY = top - pipSize - gap - hpBarHeight - gap - manaBarHeight / 2f;

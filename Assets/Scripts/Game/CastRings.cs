@@ -24,8 +24,8 @@ namespace Autobattler
         private readonly List<Ring> rings = new List<Ring>();
         private readonly Stack<SpriteRenderer> spare = new Stack<SpriteRenderer>();
 
-        /// <summary>Starts a ring at <paramref name="position"/> that grows to <paramref name="radius"/> world units.</summary>
-        public void Spawn(Vector3 position, float radius, Color color)
+        /// <summary>Starts a ring at <paramref name="position"/> that grows to <paramref name="radius"/> world units (x across, y up), an oval when they differ.</summary>
+        public void Spawn(Vector3 position, Vector2 radius, Color color)
         {
             SpriteRenderer ring = spare.Count > 0 ? spare.Pop() : CreateRenderer();
             ring.transform.position = position;
@@ -65,8 +65,8 @@ namespace Autobattler
         {
             float progress = Mathf.Clamp01((now - ring.StartTime) / seconds);
             float grown = 1f - (1f - progress) * (1f - progress);
-            float diameter = ring.Diameter * Mathf.Lerp(startScale, 1f, grown);
-            ring.Renderer.transform.localScale = new Vector3(diameter, diameter, 1f);
+            Vector2 diameter = ring.Diameter * Mathf.Lerp(startScale, 1f, grown);
+            ring.Renderer.transform.localScale = new Vector3(diameter.x, diameter.y, 1f);
             Color color = ring.Color;
             color.a = startAlpha * (1f - progress);
             ring.Renderer.color = color;
@@ -90,7 +90,7 @@ namespace Autobattler
 
         private readonly struct Ring
         {
-            public Ring(SpriteRenderer renderer, float diameter, Color color, float startTime)
+            public Ring(SpriteRenderer renderer, Vector2 diameter, Color color, float startTime)
             {
                 Renderer = renderer;
                 Diameter = diameter;
@@ -99,7 +99,7 @@ namespace Autobattler
             }
 
             public SpriteRenderer Renderer { get; }
-            public float Diameter { get; }
+            public Vector2 Diameter { get; }
             public Color Color { get; }
             public float StartTime { get; }
         }

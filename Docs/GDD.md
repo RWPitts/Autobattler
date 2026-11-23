@@ -1,7 +1,7 @@
-# Game Design Document: Shattered Realms (v2.8)
+# Game Design Document: Shattered Realms (v2.9)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
-- **Visual style:** 2D animated sprites (top-down / isometric-lite grid)
+- **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
 - **Platform:** PC (Windows) on Steam first, mouse and keyboard. Mobile can follow later.
 - **Pricing:** one-time price with a free demo. Online rewards stay cosmetic-only.
 - **Engine:** Unity 6000.6 (URP 2D), C#, with a deterministic seeded simulation (mulberry32) and a team snapshot layer
@@ -87,6 +87,12 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 39. **More content variety** in build step 6: 2–3 possible bosses per Act, elite affixes, about 20 enemy groups and 12+
     events.
 40. **Run omens** (one random rule per run) stay out for now; they may return later as an unlockable variant mode.
+
+**v2.9** (side view; section 4)
+
+41. **Side view:** the board is turned so the teams face each other left and right (yours on the left), with the 7
+    lanes stacked top to bottom. In 2D, a top-bottom board needs every unit drawn from the front and from behind,
+    because any unit can stand on either side; a side view needs one drawing, mirrored for the enemy.
 
 ## 1. Core design pillars and modes
 
@@ -289,14 +295,17 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
 |          [Speed: 1x | 2x | 4x]                                    [FIGHT]  |
 +-----------------------------------+-----------------------------------------+
-| LEFT: SYNERGIES & LORE COUNTERS   | CENTER: 7x6 GRID                        |
-| • Active Traits:                  |  [Row 5 - Enemy Back]                   |
-|   Feyborn (2/3) • Radiant (2/2)   |  [Row 4 - Enemy Mid]                    |
-| • Hovering Enemy shows:           |  [Row 3 - Enemy Front]                  |
-|   Green = Advantage (1.2x)        |  ~~~~~~~~ Clash / Midline ~~~~~~~~      |
-|   Grey  = Resisted (0.8x)         |  [Row 2 - Player Front]                 |
-|                                   |  [Row 1 - Player Mid]                   |
-| RIGHT: UNIT & GEAR INSPECTOR      |  [Row 0 - Player Back]                  |
+| LEFT: SYNERGIES & LORE COUNTERS   | CENTER: 7x6 GRID (LANE 0 AT THE TOP)    |
+| • Active Traits:                  |     YOUR TEAM      |      ENEMY TEAM    |
+|   Feyborn (2/3) • Radiant (2/2)   | Back   Mid  Front  |  Front  Mid   Back |
+| • Hovering Enemy shows:           | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+|   Green = Advantage (1.2x)        | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+|   Grey  = Resisted (0.8x)         | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
+| RIGHT: UNIT & GEAR INSPECTOR      |             Clash / Midline             |
 | • [★★ Radiant Paladin]            +-----------------------------------------+
 | • [Wpn] [Arm] [Trinket] slots     | BENCH (8 slots) | ARMORY (Wpn/Arm/Trk)  |
 | • Base Skill + Gear Override      +-----------------------------------------+
@@ -368,6 +377,7 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
 
 - **Animation states:** IDLE, WALK, ATTACK, CAST, HIT, DIE, with smooth tweening, a white hit-flash and a brief
   hit-stop on heavy hits.
+- **Facing:** units are drawn facing right; the enemy side shows them mirrored.
 - **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and star badge (★★).
 - **Gear pips:** 3 tiny slot pips (W / A / T) show in prep and on hover only, so fights stay readable.
 - **Fight recap:** after each fight, show each unit's damage dealt and taken and when each unit died, so a loss can be

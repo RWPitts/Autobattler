@@ -44,17 +44,20 @@ namespace Autobattler
         /// <summary>The world position under a panel point, for finding a unit that is standing (or moving) there.</summary>
         public Vector3 PanelToWorld(Vector2 panelPoint)
         {
-            Vector2 fraction = PanelToCellSpace(panelPoint);
-            return BoardLayout.CellToWorld(new Cell(0, 0)) + new Vector3(fraction.x, fraction.y, 0f) * BoardLayout.CELL_SIZE;
+            return BoardLayout.CellSpaceToWorld(PanelToCellSpace(panelPoint));
         }
 
-        /// <summary>A panel point in the board's own units: (0, 0) is the middle of cell (0, 0) and every cell is 1 apart.</summary>
+        /// <summary>A panel point in the board's own units: x is the column and y the row, fractional, with (0, 0) the middle of cell (0, 0).</summary>
         private Vector2 PanelToCellSpace(Vector2 panelPoint)
         {
             Vector2 origin = PanelPositionOf(new Cell(0, 0));
             Vector2 columnStep = PanelPositionOf(new Cell(1, 0)) - origin;
             Vector2 rowStep = PanelPositionOf(new Cell(0, 1)) - origin;
-            return new Vector2((panelPoint.x - origin.x) / columnStep.x, (panelPoint.y - origin.y) / rowStep.y);
+            Vector2 offset = panelPoint - origin;
+            float determinant = columnStep.x * rowStep.y - columnStep.y * rowStep.x;
+            float column = (offset.x * rowStep.y - offset.y * rowStep.x) / determinant;
+            float row = (columnStep.x * offset.y - columnStep.y * offset.x) / determinant;
+            return new Vector2(column, row);
         }
 
         /// <summary>The rectangle a cell covers on the panel.</summary>
@@ -62,8 +65,8 @@ namespace Autobattler
         {
             Vector3 center = BoardLayout.CellToWorld(cell);
             Vector2 centerOnPanel = PanelPosition(center);
-            float halfWidth = Mathf.Abs(PanelPosition(center + Vector3.right * (BoardLayout.CELL_SIZE * 0.5f)).x - centerOnPanel.x);
-            float halfHeight = Mathf.Abs(PanelPosition(center + Vector3.up * (BoardLayout.CELL_SIZE * 0.5f)).y - centerOnPanel.y);
+            float halfWidth = Mathf.Abs(PanelPosition(center + Vector3.right * (BoardLayout.CELL_WIDTH * 0.5f)).x - centerOnPanel.x);
+            float halfHeight = Mathf.Abs(PanelPosition(center + Vector3.up * (BoardLayout.CELL_HEIGHT * 0.5f)).y - centerOnPanel.y);
             return new Rect(centerOnPanel.x - halfWidth, centerOnPanel.y - halfHeight, halfWidth * 2f, halfHeight * 2f);
         }
 

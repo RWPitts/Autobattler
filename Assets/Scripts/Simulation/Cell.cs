@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// A board cell. Columns run 0-6 left to right; rows run 0-5 from team A's back row to team B's back row.
+    /// A board cell. Columns are the 7 lanes, 0-6 from top to bottom on screen; rows run 0-5 from team A's back row (left) to team B's back row (right).
     /// </summary>
     public readonly struct Cell : IEquatable<Cell>
     {

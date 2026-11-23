@@ -67,7 +67,7 @@ screen shake) runs on real time.
 | `GameText.cs`, `GameTextTable.cs` | `GameText.Get(key)` reads `Text.csv`; the table parses it (quotes, CRLF, English fallback, `#key` for unknown keys). |
 | `UnitAsset.cs`, `AbilityEffectEntry.cs` | A unit as data (class, shop cost, stats, ability); `ToDefinition()` makes the simulation's `UnitDefinition`. |
 | `BattleSetup.cs`, `PlacementEntry.cs` | A matchup: placements (unit, star level, column, row) for both teams and a seed. `PlacementEntry` is also how the enemy teams are written. |
-| `BoardLayout.cs` | Board cell to world position (1 unit per cell, board centred, team A at the bottom). |
+| `BoardLayout.cs` | Board cell to world position (side view: team A's rows on the left, lanes 0-6 top to bottom, cells 1 wide x 0.75 tall, board centred). |
 | `BattlePlayback.cs`, `UnitStart.cs` | `Play(result, starts)` spawns the units (each start is a sprite and a cell), runs the clock and the speed; `Replay()` plays it again, `Stop()` clears it away. |
 | `PlaybackDirector.cs` | Turns events into view actions: moves, leaps, lunges, projectiles, delayed hits, deaths. |
 | `UnitView.cs`, `UnitBars.cs`, `UnitDisplayState.cs` | One unit's look and body animations; its HP, mana and star bars (along the top edge of its own cell); the HP and mana it shows. `UnitView.ResetToStart()` readies it for a replay. |

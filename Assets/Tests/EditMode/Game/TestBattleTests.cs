@@ -152,10 +152,10 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void BoardLayoutCentresTheBoardWithTeamAAtTheBottom()
+        public void BoardLayoutCentresTheBoardWithTeamAOnTheLeft()
         {
-            Assert.AreEqual(new Vector3(-3f, -2.5f, 0f), BoardLayout.CellToWorld(new Cell(0, 0)));
-            Assert.AreEqual(new Vector3(3f, 2.5f, 0f), BoardLayout.CellToWorld(new Cell(6, 5)));
+            Assert.AreEqual(new Vector3(-2.5f, 2.25f, 0f), BoardLayout.CellToWorld(new Cell(0, 0)));
+            Assert.AreEqual(new Vector3(2.5f, -2.25f, 0f), BoardLayout.CellToWorld(new Cell(6, 5)));
         }
     }
 }

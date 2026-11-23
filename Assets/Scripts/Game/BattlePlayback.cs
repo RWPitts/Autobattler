@@ -98,7 +98,7 @@ namespace Autobattler
         public bool TryPickUnit(Vector3 world, out FightUnitInfo unit)
         {
             int nearest = -1;
-            float nearestDistance = pickRadius * BoardLayout.CELL_SIZE;
+            float nearestDistance = pickRadius * BoardLayout.UNIT_SIZE;
             for (int i = 0; i < views.Count; i++)
             {
                 float distance = Vector2.Distance(views[i].Position, world);
