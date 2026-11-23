@@ -66,6 +66,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of a crit's number.")]
         private Color critColor = new Color(1f, 0.85f, 0.1f, 1f);
 
+        [SerializeField, Tooltip("Colour of the number of a backstab, a hit that dealt double damage.")]
+        private Color backstabColor = new Color(1f, 0.3f, 0.55f, 1f);
+
         [SerializeField, Tooltip("Colour of a heal number.")]
         private Color healColor = new Color(0.35f, 1f, 0.45f, 1f);
 
@@ -84,9 +87,9 @@ namespace Autobattler
             merger = new NumberMerger(mergeWindowSeconds, maxRunningSeconds);
         }
 
-        public void ShowDamage(UnitView unit, int amount, bool isCrit)
+        public void ShowDamage(UnitView unit, int amount, bool isCrit, bool isBackstab = false)
         {
-            Show(unit, NumberKind.Damage, amount, isCrit);
+            Show(unit, isBackstab ? NumberKind.Backstab : NumberKind.Damage, amount, isCrit);
         }
 
         public void ShowHeal(UnitView unit, int amount)
@@ -190,6 +193,11 @@ namespace Autobattler
             if (kind == NumberKind.Heal)
             {
                 return healColor;
+            }
+
+            if (kind == NumberKind.Backstab)
+            {
+                return backstabColor;
             }
 
             return isCrit ? critColor : normalColor;

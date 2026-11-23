@@ -18,7 +18,7 @@ namespace Autobattler.Simulation
     /// <list type="bullet">
     /// <item>Moved: UnitId, From, To (also used for a leap's landing).</item>
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
-    /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, DamageType).</item>
+    /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType).</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
     /// <item>StatusApplied: UnitId gets Status for Amount ticks from OtherUnitId.</item>
@@ -42,6 +42,7 @@ namespace Autobattler.Simulation
             bool isCrit = false,
             DamageType damageType = DamageType.Physical,
             StatusKind status = StatusKind.Stun,
+            bool isBackstab = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -54,6 +55,7 @@ namespace Autobattler.Simulation
             IsCrit = isCrit;
             DamageType = damageType;
             Status = status;
+            IsBackstab = isBackstab;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -65,6 +67,9 @@ namespace Autobattler.Simulation
         public int OtherUnitId { get; }
         public int Amount { get; }
         public bool IsCrit { get; }
+
+        /// <summary>A backstabber's basic attack on a target that was attacking someone else: it dealt double damage.</summary>
+        public bool IsBackstab { get; }
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
         public Cell From { get; }
@@ -81,9 +86,9 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.Attacked, unitId, targetId);
         }
 
-        internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType)
+        internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false)
         {
-            return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType);
+            return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab);
         }
 
         internal static BattleEvent Cast(int tick, int unitId, int targetId)

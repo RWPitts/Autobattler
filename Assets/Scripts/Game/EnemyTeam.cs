@@ -15,13 +15,16 @@ namespace Autobattler
 
         public IReadOnlyList<PlacementEntry> Placements => placements;
 
-        /// <summary>This team as it is on a floor of a group whose stage starts at <paramref name="firstFloor"/>: every unit at the rank it has there.</summary>
+        /// <summary>This team as it is on a floor of a group whose stage starts at <paramref name="firstFloor"/>: the units that have joined by then, each at the rank it has there, in the group's order.</summary>
         public EnemyTeam AtFloor(int floor, int firstFloor)
         {
             var resolved = new EnemyTeam();
             foreach (PlacementEntry entry in placements)
             {
-                resolved.placements.Add(entry.AtFloor(floor, firstFloor));
+                if (entry.IsPresentOn(floor, firstFloor))
+                {
+                    resolved.placements.Add(entry.AtFloor(floor, firstFloor));
+                }
             }
 
             return resolved;

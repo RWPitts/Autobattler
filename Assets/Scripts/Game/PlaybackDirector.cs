@@ -176,7 +176,7 @@ namespace Autobattler
             Schedule(landTime, () =>
             {
                 victim.ApplyToDisplay(battleEvent);
-                victim.Hit(attacker.Position, landTime);
+                victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
                 effects.Hit(victim, battleEvent);
             });
         }

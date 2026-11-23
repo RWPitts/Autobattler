@@ -4,15 +4,16 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// One enemy unit of a group: its catalog id, its rank on the first floor of the group's stage, how its rank rises
-    /// within the stage (a step of ranks every few floors) and its cell (columns 0-6, rows 3-5, the enemy half).
+    /// One enemy unit of a group: its catalog id, the floor of the group's stage it joins on, its rank when it joins,
+    /// how its rank rises after that (a step of ranks every few floors) and its cell (columns 0-6, rows 3-5, the enemy half).
     /// </summary>
     public readonly struct EnemyPlacement
     {
-        /// <param name="rank">The rank on the first floor of the group's stage.</param>
-        /// <param name="riseEvery">The rank rises every this many floors into the stage; 0 means it never rises.</param>
+        /// <param name="rank">The rank on the floor the unit joins.</param>
+        /// <param name="riseEvery">The rank rises every this many floors after the unit joins; 0 means it never rises.</param>
         /// <param name="riseStep">How many ranks it gains each time it rises (1 or more).</param>
-        public EnemyPlacement(string unitId, int rank, int riseEvery, int riseStep, Cell cell)
+        /// <param name="joinOffset">The unit joins this many floors after the first floor of the group's stage; 0 means it is there from the start.</param>
+        public EnemyPlacement(string unitId, int rank, int riseEvery, int riseStep, Cell cell, int joinOffset = 0)
         {
             if (string.IsNullOrEmpty(unitId))
             {
@@ -34,6 +35,11 @@ namespace Autobattler.Run
                 throw new ArgumentOutOfRangeException(nameof(riseStep));
             }
 
+            if (joinOffset < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(joinOffset));
+            }
+
             bool inEnemyHalf = cell.Column >= 0 && cell.Column < SimulationRules.COLUMNS
                 && cell.Row >= SimulationRules.ROWS_PER_TEAM && cell.Row < SimulationRules.ROWS;
             if (!inEnemyHalf)
@@ -46,14 +52,15 @@ namespace Autobattler.Run
             RiseEvery = riseEvery;
             RiseStep = riseStep;
             Cell = cell;
+            JoinOffset = joinOffset;
         }
 
         public string UnitId { get; }
 
-        /// <summary>The rank on the first floor of the group's stage.</summary>
+        /// <summary>The rank on the floor the unit joins.</summary>
         public int Rank { get; }
 
-        /// <summary>Floors between rises within the stage; 0 means the rank stays.</summary>
+        /// <summary>Floors between rises after the unit joins; 0 means the rank stays.</summary>
         public int RiseEvery { get; }
 
         /// <summary>Ranks gained at each rise.</summary>
@@ -61,10 +68,25 @@ namespace Autobattler.Run
 
         public Cell Cell { get; }
 
-        /// <summary>The rank on a floor: the starting rank plus the step for every <see cref="RiseEvery"/> floors since the stage's first floor, at most the maximum rank.</summary>
+        /// <summary>Floors after the stage's first floor that the unit joins on; 0 means it is there from the start.</summary>
+        public int JoinOffset { get; }
+
+        /// <summary>True when the unit has joined by this floor of a stage that starts on <paramref name="firstFloor"/>.</summary>
+        public bool IsPresentOn(int floor, int firstFloor)
+        {
+            return IsPresentOn(JoinOffset, floor, firstFloor);
+        }
+
+        /// <summary>The rank on a floor: the rank it joined with plus the step for every <see cref="RiseEvery"/> floors since it joined, at most the maximum rank.</summary>
         public int RankAt(int floor, int firstFloor)
         {
-            return RankOnFloor(Rank, RiseEvery, RiseStep, floor, firstFloor);
+            return RankOnFloor(Rank, RiseEvery, RiseStep, floor, firstFloor + JoinOffset);
+        }
+
+        /// <summary>The joining rule itself, for any source of a join offset (an asset entry, a placement).</summary>
+        public static bool IsPresentOn(int joinOffset, int floor, int firstFloor)
+        {
+            return floor >= firstFloor + joinOffset;
         }
 
         /// <summary>The rank rule itself, for any source of a starting rank and a rise (an asset entry, a placement).</summary>

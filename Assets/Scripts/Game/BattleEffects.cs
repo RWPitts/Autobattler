@@ -38,12 +38,18 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake on a death, in world units.")]
         private float deathShakeStrength = 0.09f;
 
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake on a backstab, in world units.")]
+        private float backstabShakeStrength = 0.03f;
+
         [Header("Colours")]
         [SerializeField, Tooltip("Spark colour of an ordinary hit.")]
         private Color hitColor = new Color(1f, 1f, 1f, 1f);
 
         [SerializeField, Tooltip("Spark colour of a crit.")]
         private Color critColor = new Color(1f, 0.85f, 0.1f, 1f);
+
+        [SerializeField, Tooltip("Spark colour of a backstab, a hit that dealt double damage.")]
+        private Color backstabColor = new Color(1f, 0.3f, 0.55f, 1f);
 
         [SerializeField, Tooltip("Sparkle colour of a heal.")]
         private Color healColor = new Color(0.4f, 1f, 0.5f, 1f);
@@ -78,9 +84,14 @@ namespace Autobattler
         public void Hit(UnitView victim, BattleEvent hit)
         {
             Vector3 position = victim.Position;
-            numbers.ShowDamage(victim, hit.Amount, hit.IsCrit);
-            bursts.Emit(hit.IsCrit ? BurstKind.Crit : BurstKind.Hit, position, hit.IsCrit ? critColor : hitColor);
-            sounds.Play(hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit);
+            numbers.ShowDamage(victim, hit.Amount, hit.IsCrit, hit.IsBackstab);
+            bursts.Emit(hit.IsCrit || hit.IsBackstab ? BurstKind.Crit : BurstKind.Hit, position, hit.IsBackstab ? backstabColor : hit.IsCrit ? critColor : hitColor);
+            sounds.Play(hit.IsBackstab ? SoundCue.BackstabHit : hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit);
+
+            if (hit.IsBackstab)
+            {
+                shake.Shake(backstabShakeStrength);
+            }
 
             if (hit.IsCrit)
             {

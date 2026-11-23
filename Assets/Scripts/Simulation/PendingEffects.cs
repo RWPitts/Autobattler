@@ -20,11 +20,11 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Queues damage; crit, counter multiplier and mitigation are worked out here.</summary>
-        public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit)
+        public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false)
         {
             int counterPermille = state.Counters.GetPermille(source.Definition.ClassId, victim.Definition.ClassId);
             int amount = DamageCalculator.Calculate(baseDamage, type, isCrit, counterPermille, victim.Definition.Armor, victim.Definition.MagicResist);
-            damages.Add(new DamageEntry(source, victim, amount, isCrit, type));
+            damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab));
         }
 
         public void AddHeal(BattleUnit source, BattleUnit target, int amount)
@@ -50,7 +50,7 @@ namespace Autobattler.Simulation
             {
                 entry.Victim.Hp -= entry.Amount;
                 entry.Victim.GainMana(SimulationRules.MANA_PER_HIT);
-                state.Emit(BattleEvent.Damaged(state.Tick, entry.Victim.Id, entry.Source.Id, entry.Amount, entry.IsCrit, entry.Type));
+                state.Emit(BattleEvent.Damaged(state.Tick, entry.Victim.Id, entry.Source.Id, entry.Amount, entry.IsCrit, entry.Type, entry.IsBackstab));
             }
 
             damages.Clear();
@@ -91,13 +91,14 @@ namespace Autobattler.Simulation
 
         private readonly struct DamageEntry
         {
-            public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type)
+            public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab)
             {
                 Source = source;
                 Victim = victim;
                 Amount = amount;
                 IsCrit = isCrit;
                 Type = type;
+                IsBackstab = isBackstab;
             }
 
             public BattleUnit Source { get; }
@@ -105,6 +106,7 @@ namespace Autobattler.Simulation
             public int Amount { get; }
             public bool IsCrit { get; }
             public DamageType Type { get; }
+            public bool IsBackstab { get; }
         }
 
         private readonly struct HealEntry

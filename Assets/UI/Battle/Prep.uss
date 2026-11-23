@@ -135,6 +135,29 @@
     color: rgb(120, 168, 255);
 }
 
+/* The enemy group's threat, to the right of the enemy side */
+
+.threat-box {
+    position: absolute;
+    left: 1298px;
+    top: 98px;
+    width: 212px;
+}
+
+.threat-box__name {
+    white-space: normal;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 196, 90);
+}
+
+.threat-box__line {
+    margin-top: 4px;
+    white-space: normal;
+    font-size: 20px;
+    color: rgb(200, 206, 220);
+}
+
 .hint-label {
     position: absolute;
     left: 646px;

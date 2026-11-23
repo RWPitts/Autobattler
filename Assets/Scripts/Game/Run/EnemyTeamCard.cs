@@ -6,13 +6,14 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>Fills a side card with an enemy team: a title, then one row per unit (its shape, name, class and rank), front row first.</summary>
+    /// <summary>Fills a side card with an enemy team: a title, the group's threat (a label and a line), then one row per unit (its shape, name, class and rank), front row first.</summary>
     public static class EnemyTeamCard
     {
-        public static void Fill(VisualElement card, string title, EnemyTeam team, Color tint)
+        public static void Fill(VisualElement card, string title, EnemyTeam team, EnemyThreat threat, Color tint)
         {
             card.Clear();
             AddTitle(card, title);
+            AddThreat(card, threat);
             IEnumerable<PlacementEntry> ordered = team.Placements.OrderBy(placement => placement.Cell.Row).ThenBy(placement => placement.Cell.Column);
             foreach (PlacementEntry placement in ordered)
             {
@@ -28,6 +29,17 @@ namespace Autobattler
             var label = new Label(hint) { pickingMode = PickingMode.Ignore };
             label.AddToClassList("card-hint");
             card.Add(label);
+        }
+
+        private static void AddThreat(VisualElement card, EnemyThreat threat)
+        {
+            var name = new Label(ThreatText.TitleOf(threat)) { pickingMode = PickingMode.Ignore };
+            name.AddToClassList("threat-name");
+            card.Add(name);
+
+            var line = new Label(ThreatText.LineOf(threat)) { pickingMode = PickingMode.Ignore };
+            line.AddToClassList("threat-line");
+            card.Add(line);
         }
 
         private static void AddTitle(VisualElement card, string title)

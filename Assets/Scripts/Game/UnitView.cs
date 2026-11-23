@@ -14,6 +14,7 @@ namespace Autobattler
         private const int SORTING_STEPS_PER_CELL = 10;
 
         private static readonly int FLASH_AMOUNT_ID = Shader.PropertyToID("_FlashAmount");
+        private static readonly int FLASH_COLOR_ID = Shader.PropertyToID("_FlashColor");
 
         [Header("Parts")]
         [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size. It needs a material with a Flash Amount property.")]
@@ -67,6 +68,9 @@ namespace Autobattler
         [SerializeField, Range(0f, 1f), Tooltip("How far toward white the body goes at the start of the flash (1 is pure white).")]
         private float flashStrength = 1f;
 
+        [SerializeField, Tooltip("The colour the body flashes when a backstab hits it, instead of white.")]
+        private Color backstabFlashColor = new Color(1f, 0.25f, 0.45f, 1f);
+
         [SerializeField, Min(0f), Tooltip("How far a hit unit is nudged away from its attacker, in cells.")]
         private float knockbackDistance = 0.08f;
 
@@ -107,6 +111,8 @@ namespace Autobattler
         private Vector3 bodyRestPosition;
         private MaterialPropertyBlock flashBlock;
         private float shownFlash = -1f;
+        private Color flashColor = Color.white;
+        private Color shownFlashColor = Color.white;
         private bool isStunned;
         private bool isRooted;
         private bool isDying;
@@ -235,9 +241,10 @@ namespace Autobattler
             lunge.Begin(startTime, lungeSeconds);
         }
 
-        /// <summary>The white flash and the small nudge away from <paramref name="attackerPosition"/> when a hit lands.</summary>
-        public void Hit(Vector3 attackerPosition, float startTime)
+        /// <summary>The flash (white, or the backstab colour) and the small nudge away from <paramref name="attackerPosition"/> when a hit lands.</summary>
+        public void Hit(Vector3 attackerPosition, float startTime, bool isBackstab = false)
         {
+            flashColor = isBackstab ? backstabFlashColor : Color.white;
             flash.Begin(startTime, flashSeconds);
             knockbackDirection = -DirectionTo(attackerPosition, Vector3.zero);
             knockback.Begin(startTime, knockbackSeconds);
@@ -366,7 +373,7 @@ namespace Autobattler
 
         private void SetFlash(float amount)
         {
-            if (Mathf.Approximately(amount, shownFlash))
+            if (Mathf.Approximately(amount, shownFlash) && flashColor == shownFlashColor)
             {
                 return;
             }
@@ -374,8 +381,10 @@ namespace Autobattler
             flashBlock ??= new MaterialPropertyBlock();
             body.GetPropertyBlock(flashBlock);
             flashBlock.SetFloat(FLASH_AMOUNT_ID, amount);
+            flashBlock.SetColor(FLASH_COLOR_ID, flashColor);
             body.SetPropertyBlock(flashBlock);
             shownFlash = amount;
+            shownFlashColor = flashColor;
         }
 
         private float FadeProgress(float now)

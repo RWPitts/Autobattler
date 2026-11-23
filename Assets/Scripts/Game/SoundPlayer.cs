@@ -45,7 +45,10 @@ namespace Autobattler
         BringBack,
         LetGo,
         UnitHealed,
-        UnitWounded
+        UnitWounded,
+
+        // A backstabber's double-damage hit.
+        BackstabHit
     }
 
     /// <summary>

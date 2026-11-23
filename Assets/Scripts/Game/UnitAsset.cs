@@ -59,6 +59,10 @@ namespace Autobattler
         [SerializeField, Min(0), Tooltip("Mana needed to cast the ability. A unit with no ability never gathers mana.")]
         private int maxMana = 100;
 
+        [Header("Passive")]
+        [SerializeField, Tooltip("A rule the unit carries all fight long, with no mana: Backstab doubles its basic attacks against a target that is attacking someone else. None for most units.")]
+        private UnitPassive passive;
+
         [Header("Ability")]
         [SerializeField, Tooltip("Text key of the ability's name in Text.csv. Unused when the effects list is empty.")]
         private string abilityNameKey;
@@ -91,7 +95,8 @@ namespace Autobattler
                 critEvery,
                 maxMana,
                 (int)unitClass,
-                BuildAbility());
+                BuildAbility(),
+                passive);
         }
 
         private AbilityDefinition BuildAbility()

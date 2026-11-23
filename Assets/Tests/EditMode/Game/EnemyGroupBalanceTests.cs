@@ -38,6 +38,20 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void EveryFormationLosesToAtLeastOneGroupOfEveryStageOnBothFloorsOfTheStage()
+        {
+            var content = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
+            var fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf, ClassCounters.BuildTable());
+            List<FormationResult> formationResults = new FormationCheck(fights).CheckAll(content.Groups.BuildCatalog());
+
+            Assert.That(formationResults.Count, Is.EqualTo(5 * 2 * 4), "5 stages, 2 floors, 4 formations");
+            foreach (FormationResult result in formationResults)
+            {
+                Assert.IsTrue(result.Passes, result.Formation + " beats every group of the " + result.Stage + " on floor " + result.Floor + " (unit gold " + result.ExpectedUnitGold + ")");
+            }
+        }
+
+        [Test]
         public void TheGoldANormalGroupAsksForRisesFromEarlyToMidToLateToTheBoss()
         {
             Assert.Less(MostGold(BalanceTier.Early), LeastGold(BalanceTier.Mid), "Early to Mid");

@@ -24,6 +24,21 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void AUnitWithABackstabPassiveSaysItsMoveInOneLine()
+        {
+            var unit = new UnitDefinition("u", 100, 10, passive: UnitPassive.Backstab);
+
+            Assert.That(Summary(unit, 1), Is.EqualTo("Deals double damage to a target that is attacking someone else."));
+            Assert.That(table.Get(AbilitySummary.MoveNameKey(unit), "en"), Is.EqualTo("Backstab"));
+        }
+
+        [Test]
+        public void AUnitWithNeitherAnAbilityNorAPassiveHasNoMoveName()
+        {
+            Assert.That(AbilitySummary.MoveNameKey(UnitWith(null)), Is.Null);
+        }
+
+        [Test]
         public void AreaDamageNamesItsTypeAndAmount()
         {
             UnitDefinition unit = UnitWith(new AbilityDefinition("a", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 90, 1)), 60);

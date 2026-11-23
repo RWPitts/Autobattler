@@ -82,7 +82,7 @@ namespace Autobattler.Run.Tests
                 placements.Add(new EnemyPlacement(unitIds[i], 1 + i % 3, 0, 1, new Cell(2 + i, SimulationRules.ROWS - 1)));
             }
 
-            return new EnemyGroup(id, kind, stage, placements);
+            return new EnemyGroup(id, kind, stage, EnemyThreat.DivesBackLine, placements);
         }
     }
 }

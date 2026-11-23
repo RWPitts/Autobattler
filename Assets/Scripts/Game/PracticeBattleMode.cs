@@ -28,6 +28,7 @@ namespace Autobattler
         public UnitCatalogAsset Catalog { get; }
         public EnemyTeam Enemy => enemies.TeamForRound(round);
         public string ProgressText => GameText.Format("round.label", round);
+        public EnemyThreat? Threat => null;
         public int? Hearts => null;
         public RunState Run => null;
         public int FightSeed => unchecked(runSeed * 31 + round);

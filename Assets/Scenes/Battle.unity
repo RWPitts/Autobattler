@@ -8134,6 +8134,9 @@ MonoBehaviour:
   - cue: 28
     clip: {fileID: 8300000, guid: e99adfa8448a4ac8ab5c2c8e4335cbf6, type: 3}
     volume: 0.8
+  - cue: 29
+    clip: {fileID: 8300000, guid: e341601601e447ec9b9173bddb1447cf, type: 3}
+    volume: 0.85
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16

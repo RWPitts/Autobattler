@@ -289,6 +289,21 @@
     white-space: normal;
 }
 
+.threat-name {
+    margin-bottom: 2px;
+    font-size: 22px;
+    color: rgb(255, 196, 90);
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
+.threat-line {
+    margin-bottom: 8px;
+    font-size: 19px;
+    color: rgb(190, 196, 214);
+    white-space: normal;
+}
+
 .card-hint {
     font-size: 24px;
     color: rgb(190, 196, 214);
@@ -297,7 +312,7 @@
 
 .boss-card {
     right: 40px;
-    top: 112px;
+    top: 100px;
     width: 390px;
     border-color: rgb(200, 110, 255);
 }
@@ -308,7 +323,7 @@
 
 .preview-card {
     right: 40px;
-    top: 520px;
+    top: 596px;
     width: 390px;
     display: none;
 }

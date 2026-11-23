@@ -59,6 +59,9 @@ namespace Autobattler
         public string ProgressText => mode.ProgressText;
 
         public EnemyTeam Enemy => mode.Enemy;
+
+        /// <summary>What the enemy team is built to do, or null in the practice loop.</summary>
+        public EnemyThreat? Threat => mode.Threat;
         public Color PlayerColor => playback.TeamAColor;
         public Color EnemyColor => playback.TeamBColor;
 

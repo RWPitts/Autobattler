@@ -63,6 +63,7 @@ namespace Autobattler
         private TargetsToggle targetsToggle;
         private CounterGlowView counterGlow;
         private PrepFeedback feedback;
+        private ThreatLine threatLine;
 
         private void Start()
         {
@@ -74,6 +75,7 @@ namespace Autobattler
             hintLabel = root.Q<Label>("hint-label");
             root.Q<Label>("enemy-label").text = GameText.Get("board.enemy");
             root.Q<Label>("yours-label").text = GameText.Get("board.yours");
+            threatLine = new ThreatLine(root);
 
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
             var commands = new PrepCommands(loop.State, loop.Run, toast);
@@ -140,6 +142,7 @@ namespace Autobattler
             inspection.Reset();
             if (isPrep)
             {
+                threatLine.Show(loop.Threat);
                 Refresh();
                 feedback.PrepShown();
             }

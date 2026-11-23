@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.0)
+# Game Design Document: Shattered Realms (v4.1)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
@@ -132,6 +132,26 @@ risk, so the board was maxed by the Act 1 boss, no single unit mattered and a go
 53. **The cost rule and the Balance Report use ranks** instead of stars (replaces item 43), and every group must sit in
     its band on both the first and the last floor of its stage (extends item 45).
 
+**v4.1** (decided 2026-11-23 while building the threats: the first enemy ranks kept groups in band by running far ahead
+of the player's own ranks, which left no room for Acts 2 and 3 and made enemy ranks unreadable; the player grows mostly
+in width, so enemies must too)
+
+54. **Enemy units can join on a later floor of their stage.** Each unit of a group lists the floor it joins on, as an
+    offset from the first floor of the stage (0 = there from the start), the rank it joins with and how fast its rank
+    rises after that. A group is as hard on the last floor of its stage as on the first because it gets wider and higher
+    ranked, the way the player's board does. The previews show the team as it is on that stop's floor.
+55. **The rank rule:** no enemy unit is more than 2 ranks above the rank a unit fielded and winning since floor 1 has on
+    that floor (the expected-rank line of the Balance Report). Enemy ranks stay readable and leave room for Acts 2 and 3.
+56. **The unit-count limits:** a normal group never fields more units than a typical player's board holds on that floor;
+    elites and the boss may field up to 2 more. The Balance Report and the tests check both limits on every floor of a
+    group's stage. Bands are unchanged and still checked on the first and last floor.
+57. **Training hands over all the XP a copy has,** the XP behind its rank plus what it earned in fights, plus the 4 XP
+    for the training itself (a rank 3 copy trains for 15 XP: 11 for the rank, 4 for the training).
+58. **The backstab passive:** the Backstabber's basic attacks deal double damage when its target's current target is
+    another unit. It is a passive with no mana and no cast, and a backstab hit has its own flash, sound and number colour.
+59. **Flanking waits for build step 6:** an enemy group that flanks an edge lane needs new movement in the simulation,
+    so the five threats of this version are Dives your back line, Punishes bunched units, Armored, Warded and Sustains.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -158,7 +178,8 @@ risk, so the board was maxed by the Act 1 boss, no single unit mattered and a go
 - **One clear move per unit,** readable from its card. Example Rogues:
   - *Cutpurse* (1 gold): steals 1 gold when it lands a killing blow.
   - *Shadowstep* (2 gold): leaps to the farthest enemy in the back line at the start of the fight.
-  - *Backstabber* (3 gold): deals double damage to a target that is attacking someone else.
+  - *Backstabber* (3 gold): a passive with no mana: its basic attacks deal double damage when its target's current
+    target is another unit (a target that is attacking the Backstabber itself takes normal damage).
 - **The class is the shared identity** (counters, the class strip). Units of a class may share one drawing; the card
   carries the difference. No variants that only change stats.
 - **Cost rule:** a unit's price shows in its strength. At the same team size and rank, a team of 3-gold units beats a
@@ -179,7 +200,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   shows as a number badge on the unit and on its card, with an XP bar on the card.
 - **Fighting:** each fight a unit is on the board for gives it 2 XP, +1 on a win.
 - **Training:** buying a unit you already own puts the copy on the bench as its own unit. Dragging it onto another unit
-  of the same kind trains that unit: it gains 4 XP plus any XP the copy earned in fights, and the copy is used up. The
+  of the same kind trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its rank and what it
+  earned in fights; a rank 3 copy trains for 15 XP), and the copy is used up. The
   player chooses which unit gets trained, and whether to train at all. A shop card of a unit you own says so on hover
   ("You own this: train it for +4 XP").
 - **XP to the next rank:** 4 + 3 × (rank − 1), i.e. 4, 7, 10, 13, 16, 19, 22, 25 (116 XP from rank 1 to 9).
@@ -235,21 +257,28 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 - **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop;
   elites have their own early (floors 4–8) and late (floors 9–12) pools. Enemy units use the same unit moves as the
   player's roster.
-- **Every group threatens a position:** each group is built around one threat that a generic formation handles badly,
-  and the preview names it:
-  - *Dives your back line* (leapers, assassins)
-  - *Flanks an edge lane*
+- **Every group threatens a position:** each group is built around exactly one threat that a generic formation handles
+  badly. The map preview and the prep screen name it with a short label and a line, and each stage's pool mixes
+  threats:
+  - *Dives your back line* (leapers and the Backstabber)
   - *Punishes bunched units* (area damage)
-  - *Armored* or *Warded* (needs physical or magic damage)
+  - *Armored* (high armor: needs magic damage) or *Warded* (high magic resist: needs physical damage)
   - *Sustains* (healers to burst first)
-- **Enemy ranks rise within a stage:** each group lists its units for the first floor of its stage and how their ranks
-  rise on its later floors. The preview shows the ranks.
+  - *Flanks an edge lane* waits for build step 6 (it needs new movement in the simulation).
+- **Enemy units grow in rank and in width within a stage:** each unit of a group lists the floor of the stage it joins
+  on (an offset from the first floor, 0 = from the start), the rank it joins with and how its rank rises after that.
+  The preview shows the team as it is on that stop's floor, ranks included.
+- **The rank rule and the unit-count limits:** no enemy unit is more than 2 ranks above the rank a unit fielded and
+  winning since floor 1 has on that floor (the Balance Report's expected-rank line). A normal group never fields more
+  units than a typical player's board holds on that floor; elites and the boss may field up to 2 more. Both limits
+  hold on every floor of a group's stage.
 - **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 40–70%, mid 55–80%, late 65–90%,
   elites 85–110%, the boss 95–115%. Every group must sit in its band on both the first and the last floor of its
   stage. The Balance Report's reference boards use the ranks a typical player has on that floor as well as the gold.
 - **Formation check:** the Balance Report tries each reference board in several formations (front-heavy, back-heavy,
-  spread, stacked on one edge). In every stage, each formation must lose to at least one group at the expected gold
-  and ranks.
+  spread, stacked on one edge). In every stage (early, mid and late groups, early and late elites), on both measured
+  floors, each formation must lose to at least one group at the expected gold and ranks: the best board of any reference
+  archetype, spent up to the expected unit gold, must fail to win in that formation (or in its mirror image).
 - **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
   start. Each boss has a twist that punishes one kind of build.
 - **Elite affixes:** elites roll a random affix (e.g. Enraged, Shielded) on top of their group, shown in the preview.

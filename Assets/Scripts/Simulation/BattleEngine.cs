@@ -113,8 +113,11 @@ namespace Autobattler.Simulation
             attacker.BasicAttackCount++;
             bool isCrit = definition.CritEvery > 0 && attacker.BasicAttackCount % definition.CritEvery == 0;
 
+            bool isBackstab = definition.Passive == UnitPassive.Backstab && target.Target != null && target.Target != attacker;
+            int baseDamage = isBackstab ? attacker.AttackDamage * SimulationRules.BACKSTAB_MULTIPLIER : attacker.AttackDamage;
+
             state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
-            pending.AddDamage(attacker, target, attacker.AttackDamage, definition.AttackDamageType, isCrit);
+            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
             attacker.AttackCooldown = definition.AttackInterval;
         }

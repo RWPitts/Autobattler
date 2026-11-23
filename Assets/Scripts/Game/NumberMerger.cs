@@ -6,7 +6,10 @@ namespace Autobattler
     public enum NumberKind
     {
         Damage,
-        Heal
+        Heal,
+
+        /// <summary>The double damage of a backstab, shown in its own colour.</summary>
+        Backstab
     }
 
     /// <summary>One number that keeps ticking up: the total of the quick hits merged into it.</summary>

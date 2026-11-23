@@ -72,6 +72,21 @@ namespace Autobattler.Run
             return tally.IsWon;
         }
 
+        /// <summary>True when the board, stood in the formation, wins against the enemy, and wins again with the formation mirrored left to right.</summary>
+        public bool BeatsInFormation(IReadOnlyList<BoardUnit> board, TeamSetup enemy, ReferenceFormation formation)
+        {
+            foreach (bool mirrored in new[] { false, true })
+            {
+                TeamSetup team = BoardFormation.Place(board, formation, mirrored, definitionOf);
+                if (FightOutcomes.Of(BattleEngine.Simulate(1, team, enemy, counters)) != FightOutcome.Win)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
         private FightOutcome FightTrial(IReadOnlyList<BoardUnit> board, TeamSetup enemy, int trial)
         {
             TeamSetup team = BoardFormation.Place(board, trial, definitionOf, false);

@@ -36,6 +36,8 @@ namespace Autobattler.Run
             AddEconomy(text);
             var checker = new GroupBalanceChecker(fights);
             AddGroups(text, checker.CheckAll(groups));
+            AddEnemyLimits(text, groups);
+            AddFormationCheck(text, new FormationCheck(fights).CheckAll(groups));
             return text.ToString();
         }
 
@@ -172,14 +174,14 @@ namespace Autobattler.Run
         {
             text.AppendLine().AppendLine("== Enemy groups on the first and the last floor of their stage: gold of the cheapest reference board that wins / expected unit gold ==");
             text.AppendLine("(a group must sit in its band on both floors. Board units show class and rank, with the training copies bought in brackets.)");
-            text.AppendLine(Pad("group", 18) + Pad("tier", 7) + Pad("band", 9) + Pad("floor", 6) + Pad("size", 5) + Pad("rank", 5) + Pad("unit", 6) + Pad("win", 5)
+            text.AppendLine(Pad("group", 18) + Pad("threat", 16) + Pad("tier", 7) + Pad("band", 9) + Pad("floor", 6) + Pad("units", 6) + Pad("board", 6) + Pad("rank", 5) + Pad("unit", 6) + Pad("win", 5)
                 + Pad("ratio", 7) + Pad("", 4) + "cheapest winning board");
             int outside = 0;
             foreach (GroupBalance result in results)
             {
                 string board = result.IsBeatable ? result.Win.Archetype.Name + ": " + BoardText(result.Win.Board) : "no reference board wins";
-                text.AppendLine(Pad(result.Group.Id, 18) + Pad(result.Band.Tier.ToString(), 7) + Pad(result.Band.MinPercent + "-" + result.Band.MaxPercent, 9)
-                    + Pad(result.Floor.ToString(), 6) + Pad(result.BoardSize.ToString(), 5) + Pad(GroupRanks(result), 5)
+                text.AppendLine(Pad(result.Group.Id, 18) + Pad(result.Group.Threat.ToString(), 16) + Pad(result.Band.Tier.ToString(), 7) + Pad(result.Band.MinPercent + "-" + result.Band.MaxPercent, 9)
+                    + Pad(result.Floor.ToString(), 6) + Pad(result.Group.PlacementsOn(result.Floor).Count.ToString(), 6) + Pad(result.BoardSize.ToString(), 6) + Pad(GroupRanks(result), 5)
                     + Pad(result.ExpectedUnitGold.ToString(), 6) + Pad(result.IsBeatable ? result.Win.Gold.ToString() : "-", 5)
                     + Pad(result.RatioPercent + "%", 7) + Pad(result.IsInBand ? "ok" : "OUT", 4) + board);
                 outside += result.IsInBand ? 0 : 1;
@@ -188,12 +190,60 @@ namespace Autobattler.Run
             text.AppendLine(outside == 0 ? "Every group is inside its band on both floors." : outside + " group floor(s) outside their band.");
         }
 
+        private static void AddEnemyLimits(StringBuilder text, EnemyGroupCatalog groups)
+        {
+            text.AppendLine().AppendLine("== Enemy limits on every floor of a group's stage: ranks at most the expected rank + " + EnemyLimits.RANK_MARGIN
+                + "; units at most the board size (+" + EnemyLimits.BOSS_AND_ELITE_EXTRA_UNITS + " for elites and the boss) ==");
+            text.AppendLine(Pad("floor", 7) + Pad("max rank", 10) + Pad("max units", 11) + "max units (elite, boss)");
+            for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
+            {
+                text.AppendLine(Pad(floor.ToString(), 7) + Pad(EnemyLimits.MaxRankOnFloor(floor).ToString(), 10)
+                    + Pad(EnemyLimits.MaxUnitsOnFloor(GroupKind.Normal, floor).ToString(), 11) + EnemyLimits.MaxUnitsOnFloor(GroupKind.Elite, floor));
+            }
+
+            var violations = new List<string>();
+            foreach (EnemyGroup group in groups.Groups)
+            {
+                violations.AddRange(EnemyLimits.Violations(group));
+            }
+
+            foreach (string violation in violations)
+            {
+                text.AppendLine("OVER " + violation);
+            }
+
+            text.AppendLine(violations.Count == 0 ? "Every group keeps to the limits on every floor of its stage." : violations.Count + " limit(s) broken.");
+        }
+
+        private static void AddFormationCheck(StringBuilder text, List<FormationResult> results)
+        {
+            text.AppendLine().AppendLine("== Formation check: the groups each formation loses to, at the expected unit gold and ranks of the floor ==");
+            text.AppendLine("(the best board of any archetype spent up to the unit gold, stood in the formation, must win it and its mirror image; every formation must lose to at least one group of every stage, on both floors)");
+            int failed = 0;
+            string lastHeading = string.Empty;
+            foreach (FormationResult result in results)
+            {
+                string heading = result.Stage + ", floor " + result.Floor + " (unit gold " + result.ExpectedUnitGold + ")";
+                if (heading != lastHeading)
+                {
+                    text.AppendLine(heading);
+                    lastHeading = heading;
+                }
+
+                text.AppendLine("  " + Pad(ReferenceFormations.NameOf(result.Formation), 13) + Pad(result.Passes ? "ok" : "BEATS ALL", 11)
+                    + "loses to " + (result.Passes ? string.Join(", ", result.LosesTo) : "none"));
+                failed += result.Passes ? 0 : 1;
+            }
+
+            text.AppendLine(failed == 0 ? "Every formation loses to at least one group in every stage, on both floors." : failed + " formation(s) beat every group of a stage.");
+        }
+
         /// <summary>The ranks of the group's units on the floor: one number when they all share it, else lowest-highest.</summary>
         private static string GroupRanks(GroupBalance result)
         {
             int lowest = SimulationRules.MAX_RANK;
             int highest = 1;
-            foreach (EnemyPlacement placement in result.Group.Placements)
+            foreach (EnemyPlacement placement in result.Group.PlacementsOn(result.Floor))
             {
                 int rank = result.Group.RankAt(placement, result.Floor);
                 lowest = Math.Min(lowest, rank);

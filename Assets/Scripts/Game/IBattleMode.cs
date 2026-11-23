@@ -16,6 +16,9 @@ namespace Autobattler
         /// <summary>The enemy team of the fight being prepared (its units and sprites, for the board and the inspector).</summary>
         EnemyTeam Enemy { get; }
 
+        /// <summary>What the enemy team is built to do, or null when it has no threat (the practice loop).</summary>
+        EnemyThreat? Threat { get; }
+
         /// <summary>What the top bar says about progress: "Round 3" or "Floor 5".</summary>
         string ProgressText { get; }
 

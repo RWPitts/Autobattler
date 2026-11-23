@@ -31,7 +31,7 @@ namespace Autobattler.Tests
         [Test]
         public void TheAssetsConvertToTheRunRulesCatalogs()
         {
-            Assert.AreEqual(8, content.Units.Entries.Count);
+            Assert.AreEqual(9, content.Units.Entries.Count);
             Assert.AreEqual(14, content.Groups.Groups.Count);
             Assert.AreEqual(4, content.Events.Events.Count);
         }
@@ -54,38 +54,21 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EarlyGroupsAreTwoOrThreeUnitsStartingAtRankOneOrTwo()
+        public void EveryGroupKeepsToTheRankAndUnitCountLimitsOnEveryFloorOfItsStage()
         {
-            foreach (EnemyGroup group in content.Groups.NormalGroups(GroupStage.Early))
+            foreach (EnemyGroup group in content.Groups.Groups)
             {
-                Assert.That(group.Placements.Count, Is.InRange(2, 3), group.Id);
-                Assert.That(group.Placements.All(placement => placement.Rank <= 2), Is.True, group.Id);
+                Assert.That(EnemyLimits.Violations(group), Is.Empty, group.Id);
             }
         }
 
         [Test]
-        public void MidGroupsAreThreeToFiveUnits()
+        public void EveryNormalAndEliteGroupStartsWithTwoOrMoreUnitsOnItsFirstFloor()
         {
-            foreach (EnemyGroup group in content.Groups.NormalGroups(GroupStage.Mid))
+            foreach (EnemyGroup group in content.Groups.Groups)
             {
-                Assert.That(group.Placements.Count, Is.InRange(3, 5), group.Id);
+                Assert.That(group.PlacementsOn(group.FirstFloor).Count, Is.GreaterThanOrEqualTo(2), group.Id);
             }
-        }
-
-        [Test]
-        public void LateGroupsAreFiveOrSixUnits()
-        {
-            foreach (EnemyGroup group in content.Groups.NormalGroups(GroupStage.Late))
-            {
-                Assert.That(group.Placements.Count, Is.InRange(5, 6), group.Id);
-            }
-        }
-
-        [Test]
-        public void TheBossIsSixOrSevenUnits()
-        {
-            EnemyGroup boss = content.Groups.BossGroups()[0];
-            Assert.That(boss.Placements.Count, Is.InRange(6, 7));
         }
 
         [Test]
@@ -98,7 +81,8 @@ namespace Autobattler.Tests
                 {
                     EnemyTeam shown = groupAsset.TeamOnFloor(floor);
                     TeamSetup fought = group.BuildTeam(asset.Units.DefinitionOf, floor);
-                    for (int i = 0; i < group.Placements.Count; i++)
+                    Assert.AreEqual(fought.Placements.Count, shown.Placements.Count, group.Id + " floor " + floor + " units");
+                    for (int i = 0; i < fought.Placements.Count; i++)
                     {
                         Assert.AreEqual(fought.Placements[i].Rank, shown.Placements[i].Rank, group.Id + " floor " + floor + " unit " + i);
                     }
@@ -107,7 +91,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EveryNormalAndEliteGroupIsStrongerOnTheLastFloorOfItsStageThanOnTheFirst()
+        public void EveryNormalAndEliteGroupGetsWiderOrHigherRankedWithinItsStage()
         {
             foreach (EnemyGroup group in content.Groups.Groups)
             {
@@ -116,8 +100,9 @@ namespace Autobattler.Tests
                     continue;
                 }
 
+                bool widens = group.PlacementsOn(group.LastFloor).Count > group.PlacementsOn(group.FirstFloor).Count;
                 bool rises = group.Placements.Any(placement => group.RankAt(placement, group.LastFloor) > group.RankAt(placement, group.FirstFloor));
-                Assert.That(rises, Is.True, group.Id + " never gets harder within its stage");
+                Assert.That(widens || rises, Is.True, group.Id + " never gets harder within its stage");
             }
         }
 

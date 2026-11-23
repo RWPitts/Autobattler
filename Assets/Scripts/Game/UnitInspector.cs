@@ -128,9 +128,10 @@ namespace Autobattler
             armorValue.text = definition.Armor.ToString();
             magicResistValue.text = definition.MagicResist.ToString();
 
-            bool hasAbility = definition.Ability != null;
-            abilityNameLabel.text = hasAbility ? GameText.Get(definition.Ability.Name) : string.Empty;
-            abilityNameLabel.style.display = hasAbility ? DisplayStyle.Flex : DisplayStyle.None;
+            string moveNameKey = AbilitySummary.MoveNameKey(definition);
+            bool hasMove = moveNameKey != null;
+            abilityNameLabel.text = hasMove ? GameText.Get(moveNameKey) : string.Empty;
+            abilityNameLabel.style.display = hasMove ? DisplayStyle.Flex : DisplayStyle.None;
             abilityLabel.text = AbilitySummary.Build(definition, rank, GameText.Get);
 
             noteLabel.text = unit.Note;

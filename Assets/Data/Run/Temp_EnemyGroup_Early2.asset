@@ -15,17 +15,34 @@ MonoBehaviour:
   id: temp_early2
   kind: 0
   stage: 0
+  threat: 1
   team:
     placements:
-    - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
+    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
       rank: 1
-      riseEvery: 1
+      riseEvery: 3
       riseStep: 2
+      joinOffset: 0
+      column: 0
+      row: 4
+    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
+      rank: 1
+      riseEvery: 0
+      riseStep: 1
+      joinOffset: 3
+      column: 2
+      row: 5
+    - unit: {fileID: 11400000, guid: 29ff23a42b5a24c46a30d2f87cfafe83, type: 2}
+      rank: 1
+      riseEvery: 3
+      riseStep: 2
+      joinOffset: 0
+      column: 4
+      row: 4
+    - unit: {fileID: 11400000, guid: c4768fbf406143b896c2505539793afd, type: 2}
+      rank: 2
+      riseEvery: 0
+      riseStep: 1
+      joinOffset: 1
       column: 3
       row: 3
-    - unit: {fileID: 11400000, guid: 29ff23a42b5a24c46a30d2f87cfafe83, type: 2}
-      rank: 2
-      riseEvery: 1
-      riseStep: 2
-      column: 3
-      row: 4

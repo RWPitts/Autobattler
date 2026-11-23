@@ -24,6 +24,7 @@ namespace Autobattler.Tests
             ("unit.temp_ranger.name", 1, UnitClass.Ranger),
             ("unit.temp_warlock.name", 1, UnitClass.Warlock),
             ("unit.temp_barbarian.name", 1, UnitClass.Barbarian),
+            ("unit.temp_backstabber.name", 3, UnitClass.Rogue),
         };
 
         private UnitCatalogAsset asset;
@@ -36,7 +37,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void BuildsTheEightEntriesInTheFixedOrderWithTheirPricesAndClasses()
+        public void BuildsTheNineEntriesInTheFixedOrderWithTheirPricesAndClasses()
         {
             UnitCatalog catalog = asset.BuildCatalog();
 
@@ -50,7 +51,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void HasOneUnitOfEachClass()
+        public void HasAtLeastOneUnitOfEachClass()
         {
             var classes = new HashSet<UnitClass>();
             foreach (CatalogEntry entry in asset.BuildCatalog().Entries)
@@ -75,13 +76,25 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void TheBackstabberIsTheThreeGoldRogueWithTheBackstabPassiveAndNoAbility()
+        {
+            UnitDefinition backstabber = asset.DefinitionOf("unit.temp_backstabber.name");
+            UnitAsset rogue = asset.Get("unit.temp_rogue.name");
+
+            Assert.AreEqual(UnitPassive.Backstab, backstabber.Passive);
+            Assert.IsNull(backstabber.Ability);
+            Assert.AreEqual(UnitPassive.None, asset.DefinitionOf("unit.temp_rogue.name").Passive);
+            Assert.AreSame(rogue.BodySprite, asset.Get("unit.temp_backstabber.name").BodySprite, "it shares the Rogue drawing");
+        }
+
+        [Test]
         public void AnUnknownIdThrows()
         {
             Assert.Throws<KeyNotFoundException>(() => asset.DefinitionOf("unit.nobody.name"));
         }
 
         [Test]
-        public void EveryUnitAssetIsInTheCatalogConvertsAndHasAnAbilityAndText()
+        public void EveryUnitAssetIsInTheCatalogConvertsAndHasAMoveAndText()
         {
             GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
             string[] guids = AssetDatabase.FindAssets("t:UnitAsset", new[] { UNITS_FOLDER });
@@ -93,9 +106,11 @@ namespace Autobattler.Tests
                 UnitDefinition definition = unit.ToDefinition();
 
                 Assert.IsNotNull(asset.Get(unit.NameKey), unit.name + " is not in the catalog.");
-                Assert.IsNotNull(definition.Ability, unit.name + " has no ability.");
+                string moveNameKey = AbilitySummary.MoveNameKey(definition);
+                Assert.IsNotNull(moveNameKey, unit.name + " has neither an ability nor a passive.");
                 Assert.IsFalse(table.Get(definition.Name, "en").StartsWith("#"), "No text for " + definition.Name);
-                Assert.IsFalse(table.Get(definition.Ability.Name, "en").StartsWith("#"), "No text for " + definition.Ability.Name);
+                Assert.IsFalse(table.Get(moveNameKey, "en").StartsWith("#"), "No text for " + moveNameKey);
+                Assert.IsFalse(AbilitySummary.Build(definition, 1, key => table.Get(key, "en")).StartsWith("#"), "No summary text for " + unit.name);
             }
         }
 

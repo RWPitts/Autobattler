@@ -15,23 +15,41 @@ MonoBehaviour:
   id: temp_mid2
   kind: 0
   stage: 1
+  threat: 1
   team:
     placements:
-    - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
+    - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
       rank: 5
-      riseEvery: 1
+      riseEvery: 0
+      riseStep: 2
+      joinOffset: 1
+      column: 6
+      row: 3
+    - unit: {fileID: 11400000, guid: 93cd884f61c1be6270cda86026f5d2eb, type: 2}
+      rank: 3
+      riseEvery: 2
       riseStep: 1
-      column: 2
-      row: 4
-    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
-      rank: 4
-      riseEvery: 1
-      riseStep: 1
-      column: 3
+      joinOffset: 0
+      column: 0
+      row: 5
+    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
+      rank: 5
+      riseEvery: 0
+      riseStep: 2
+      joinOffset: 0
+      column: 0
       row: 4
     - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      rank: 7
-      riseEvery: 1
+      rank: 5
+      riseEvery: 3
       riseStep: 1
-      column: 4
-      row: 4
+      joinOffset: 0
+      column: 2
+      row: 3
+    - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
+      rank: 2
+      riseEvery: 3
+      riseStep: 2
+      joinOffset: 4
+      column: 3
+      row: 3

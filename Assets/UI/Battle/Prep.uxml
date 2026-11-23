@@ -6,6 +6,10 @@
         <ui:VisualElement name="board-cursor" class="board-marker board-marker--cursor" picking-mode="Ignore" />
         <ui:Label name="enemy-label" class="board-label board-label--enemy" picking-mode="Ignore" />
         <ui:Label name="yours-label" class="board-label board-label--yours" picking-mode="Ignore" />
+        <ui:VisualElement name="threat-box" class="threat-box" picking-mode="Ignore">
+            <ui:Label name="threat-name" class="threat-box__name" picking-mode="Ignore" />
+            <ui:Label name="threat-line" class="threat-box__line" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
         <ui:Button name="targets-button" class="targets-button" />
         <ui:VisualElement name="top-bar" class="top-bar">

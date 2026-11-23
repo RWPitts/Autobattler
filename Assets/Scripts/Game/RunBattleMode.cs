@@ -16,12 +16,14 @@ namespace Autobattler
         private readonly RunState run;
         private readonly RunContentAsset content;
         private EnemyTeam enemy;
+        private EnemyThreat threat;
 
         public RunBattleMode(RunState run, RunContentAsset content)
         {
             this.run = run;
             this.content = content;
             enemy = EnemyOfCurrentGroup();
+            threat = run.CurrentGroup.Threat;
         }
 
         public PrepState State => run.Prep;
@@ -39,9 +41,19 @@ namespace Autobattler
                 if (run.Phase == RunPhase.Prep)
                 {
                     enemy = EnemyOfCurrentGroup();
+                    threat = run.CurrentGroup.Threat;
                 }
 
                 return enemy;
+            }
+        }
+
+        public EnemyThreat? Threat
+        {
+            get
+            {
+                _ = Enemy;
+                return threat;
             }
         }
 

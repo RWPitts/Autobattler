@@ -5,15 +5,16 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A hand-made enemy team of the Act. Plain data; the game layer builds it from an asset. Each unit lists its rank on the first floor of the group's stage and how fast it rises, so the group is as hard on the last floor as on the first. The stage picks the pool of
-    /// a normal group (Early, Mid or Late) and of an elite (Early for floors 4 to 8, Late for floors 9 to 12); the boss
-    /// ignores it.
+    /// A hand-made enemy team of the Act. Plain data; the game layer builds it from an asset. The group has one
+    /// <see cref="EnemyThreat"/>. Each unit lists the floor of the group's stage it joins on, its rank then and how fast it
+    /// rises after that, so the group is as hard on the last floor as on the first. The stage picks the pool of a normal
+    /// group (Early, Mid or Late) and of an elite (Early for floors 4 to 8, Late for floors 9 to 12); the boss ignores it.
     /// </summary>
     public sealed class EnemyGroup
     {
         private readonly EnemyPlacement[] placements;
 
-        public EnemyGroup(string id, GroupKind kind, GroupStage stage, IEnumerable<EnemyPlacement> placements)
+        public EnemyGroup(string id, GroupKind kind, GroupStage stage, EnemyThreat threat, IEnumerable<EnemyPlacement> placements)
         {
             if (string.IsNullOrEmpty(id))
             {
@@ -31,26 +32,22 @@ namespace Autobattler.Run
                 throw new ArgumentException("An enemy group needs at least one unit.", nameof(placements));
             }
 
-            var cells = new HashSet<Cell>();
-            foreach (EnemyPlacement placement in this.placements)
-            {
-                if (!cells.Add(placement.Cell))
-                {
-                    throw new ArgumentException("Two enemies share the cell " + placement.Cell + ".", nameof(placements));
-                }
-            }
-
             Id = id;
             Kind = kind;
             Stage = stage;
+            Threat = threat;
+            ValidatePlacements();
         }
 
         public string Id { get; }
         public GroupKind Kind { get; }
         public GroupStage Stage { get; }
+        public EnemyThreat Threat { get; }
+
+        /// <summary>Every unit of the group, including the ones that join on a later floor of its stage.</summary>
         public IReadOnlyList<EnemyPlacement> Placements => placements;
 
-        /// <summary>The first floor of the group's stage: its units have their starting ranks here.</summary>
+        /// <summary>The first floor of the group's stage: the units with no join offset are there from this floor.</summary>
         public int FirstFloor => RunRules.FirstFloorOfGroup(Kind, Stage);
 
         /// <summary>The last floor of the group's stage.</summary>
@@ -62,17 +59,57 @@ namespace Autobattler.Run
             return placement.RankAt(floor, FirstFloor);
         }
 
-        /// <summary>The group as team B for a fight on a floor, each unit at the rank it has there.</summary>
+        /// <summary>The units that have joined by a floor, in the group's order.</summary>
+        public List<EnemyPlacement> PlacementsOn(int floor)
+        {
+            var present = new List<EnemyPlacement>();
+            foreach (EnemyPlacement placement in placements)
+            {
+                if (placement.IsPresentOn(floor, FirstFloor))
+                {
+                    present.Add(placement);
+                }
+            }
+
+            return present;
+        }
+
+        /// <summary>The group as team B for a fight on a floor: the units that have joined by then, each at the rank it has there.</summary>
         /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
         public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf, int floor)
         {
             var team = new List<UnitPlacement>();
-            foreach (EnemyPlacement placement in placements)
+            foreach (EnemyPlacement placement in PlacementsOn(floor))
             {
                 team.Add(new UnitPlacement(definitionOf(placement.UnitId), RankAt(placement, floor), placement.Cell));
             }
 
             return new TeamSetup(team);
+        }
+
+        private void ValidatePlacements()
+        {
+            var cells = new HashSet<Cell>();
+            bool anyFromTheStart = false;
+            foreach (EnemyPlacement placement in placements)
+            {
+                if (!cells.Add(placement.Cell))
+                {
+                    throw new ArgumentException("Two enemies share the cell " + placement.Cell + ".", "placements");
+                }
+
+                if (placement.JoinOffset > LastFloor - FirstFloor)
+                {
+                    throw new ArgumentException("An enemy joins after the last floor of the group's stage.", "placements");
+                }
+
+                anyFromTheStart |= placement.JoinOffset == 0;
+            }
+
+            if (!anyFromTheStart)
+            {
+                throw new ArgumentException("An enemy group needs at least one unit there from the first floor of its stage.", "placements");
+            }
         }
     }
 }

@@ -18,6 +18,7 @@ namespace Autobattler.Simulation
         public const int PERMILLE = 1000;
         public const int ARMOR_SCALE = 100;
         public const int CRIT_MULTIPLIER_PERMILLE = 1500;
+        public const int BACKSTAB_MULTIPLIER = 2;
 
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;

@@ -1,12 +1,13 @@
-// An unlit 2D sprite shader (a copy of URP's Sprite-Unlit-Default) with one extra property: _FlashAmount tints the
-// sprite toward white, which a plain SpriteRenderer colour (it only multiplies) cannot do. UnitView sets it per
-// renderer through a MaterialPropertyBlock.
+// An unlit 2D sprite shader (a copy of URP's Sprite-Unlit-Default) with two extra properties: _FlashAmount tints the
+// sprite toward _FlashColor (white unless a unit says otherwise), which a plain SpriteRenderer colour (it only
+// multiplies) cannot do. UnitView sets both per renderer through a MaterialPropertyBlock.
 Shader "Autobattler/Sprite Flash"
 {
     Properties
     {
         _MainTex ("Sprite Texture", 2D) = "white" {}
         _FlashAmount ("Flash Amount", Range(0, 1)) = 0
+        _FlashColor ("Flash Color", Color) = (1,1,1,1)
         [MaterialToggle] _ZWrite("ZWrite", Float) = 0
 
         // Legacy properties. They're here so that materials using this shader can gracefully fallback to the legacy sprite shader.
@@ -56,6 +57,7 @@ Shader "Autobattler/Sprite Flash"
             CBUFFER_START(UnityPerMaterial)
                 half4 _Color;
                 half _FlashAmount;
+                half4 _FlashColor;
             CBUFFER_END
 
             Varyings UnlitVertex(Attributes input)
@@ -72,7 +74,7 @@ Shader "Autobattler/Sprite Flash"
             half4 UnlitFragment(Varyings input) : SV_Target
             {
                 half4 color = CommonUnlitFragment(input, input.color);
-                color.rgb = lerp(color.rgb, half3(1, 1, 1), _FlashAmount);
+                color.rgb = lerp(color.rgb, _FlashColor.rgb, _FlashAmount);
                 return color;
             }
             ENDHLSL

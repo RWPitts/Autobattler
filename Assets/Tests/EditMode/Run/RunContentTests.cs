@@ -44,15 +44,15 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AGroupNeedsAnIdAtLeastOneEnemyAndSeparateCells()
         {
-            Assert.Throws<ArgumentException>(() => new EnemyGroup("", GroupKind.Normal, GroupStage.Early, new[] { Placement() }));
-            Assert.Throws<ArgumentException>(() => new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, new EnemyPlacement[0]));
-            Assert.Throws<ArgumentException>(() => new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, new[] { Placement(), Placement("Rogue1") }));
+            Assert.Throws<ArgumentException>(() => new EnemyGroup("", GroupKind.Normal, GroupStage.Early, EnemyThreat.DivesBackLine, new[] { Placement() }));
+            Assert.Throws<ArgumentException>(() => new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, EnemyThreat.DivesBackLine, new EnemyPlacement[0]));
+            Assert.Throws<ArgumentException>(() => new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, EnemyThreat.DivesBackLine, new[] { Placement(), Placement("Rogue1") }));
         }
 
         [Test]
         public void AGroupBuildsTeamBWithEachEnemysRankOnTheFloorAndCell()
         {
-            var group = new EnemyGroup("g", GroupKind.Elite, GroupStage.Late, new[] { Placement("Paladin1", 4, 1, 3), Placement("Ranger1", 7, 5, 5) });
+            var group = new EnemyGroup("g", GroupKind.Elite, GroupStage.Late, EnemyThreat.DivesBackLine, new[] { Placement("Paladin1", 4, 1, 3), Placement("Ranger1", 7, 5, 5) });
 
             TeamSetup team = group.BuildTeam(id => new UnitDefinition(id, 100, 10), 9);
 
@@ -83,9 +83,9 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AnEliteGroupIsInTheEarlyOrTheLatePoolNeverMid()
         {
-            Assert.DoesNotThrow(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, new[] { Placement() }));
-            Assert.DoesNotThrow(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Late, new[] { Placement() }));
-            Assert.Throws<ArgumentException>(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Mid, new[] { Placement() }));
+            Assert.DoesNotThrow(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, EnemyThreat.DivesBackLine, new[] { Placement() }));
+            Assert.DoesNotThrow(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Late, EnemyThreat.DivesBackLine, new[] { Placement() }));
+            Assert.Throws<ArgumentException>(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Mid, EnemyThreat.DivesBackLine, new[] { Placement() }));
         }
 
         [TestCase(4, GroupStage.Early)]
@@ -100,7 +100,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TwoGroupsOrEventsWithOneIdAreRefused()
         {
-            EnemyGroup group = new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, new[] { Placement() });
+            EnemyGroup group = new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, EnemyThreat.DivesBackLine, new[] { Placement() });
 
             Assert.Throws<ArgumentException>(() => new EnemyGroupCatalog(new[] { group, group }));
             Assert.Throws<ArgumentException>(() => new EventCatalog(new[] { RunTestPlay.QuietEvent(), RunTestPlay.QuietEvent() }));

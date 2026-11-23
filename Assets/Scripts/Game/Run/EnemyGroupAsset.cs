@@ -21,15 +21,19 @@ namespace Autobattler
         [SerializeField, Tooltip("For a normal group, the part of the Act it appears in: Early up to floor 4, Mid up to floor 9, Late after that. For an elite, its pool: Early for floors 4 to 8, Late for floors 9 to 12 (never Mid). The boss ignores it.")]
         private GroupStage stage;
 
-        [SerializeField, Tooltip("The enemy units. Cells are in rows 3 (front) to 5 (back), at the top of the board.")]
+        [SerializeField, Tooltip("What the group is built to do to the player's board. The map preview and the prep screen name it.")]
+        private EnemyThreat threat;
+
+        [SerializeField, Tooltip("The enemy units. Cells are in rows 3 (front) to 5 (back), at the top of the board. A unit's Join Offset says which floor of the stage it joins on.")]
         private EnemyTeam team = new EnemyTeam();
 
         public string Id => id;
         public GroupKind Kind => kind;
         public GroupStage Stage => stage;
+        public EnemyThreat Threat => threat;
         public EnemyTeam Team => team;
 
-        /// <summary>The group's team as it is on a floor: every unit at the rank it has there.</summary>
+        /// <summary>The group's team as it is on a floor: the units that have joined by then, each at the rank it has there.</summary>
         public EnemyTeam TeamOnFloor(int floor)
         {
             return team.AtFloor(floor, RunRules.FirstFloorOfGroup(kind, stage));
@@ -45,10 +49,10 @@ namespace Autobattler
                     throw new InvalidOperationException("The enemy group " + name + " has a placement without a unit.");
                 }
 
-                placements.Add(new EnemyPlacement(entry.Unit.NameKey, entry.Rank, entry.RiseEvery, entry.RiseStep, entry.Cell));
+                placements.Add(new EnemyPlacement(entry.Unit.NameKey, entry.Rank, entry.RiseEvery, entry.RiseStep, entry.Cell, entry.JoinOffset));
             }
 
-            return new EnemyGroup(id, kind, stage, placements);
+            return new EnemyGroup(id, kind, stage, threat, placements);
         }
     }
 }

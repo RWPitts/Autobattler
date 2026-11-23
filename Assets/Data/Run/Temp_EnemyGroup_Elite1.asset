@@ -15,35 +15,48 @@ MonoBehaviour:
   id: temp_elite1
   kind: 1
   stage: 0
+  threat: 0
   team:
     placements:
     - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
+      rank: 2
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 1
+      row: 4
+    - unit: {fileID: 11400000, guid: c4768fbf406143b896c2505539793afd, type: 2}
       rank: 3
-      riseEvery: 2
-      riseStep: 2
-      column: 2
-      row: 3
-    - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
-      rank: 5
-      riseEvery: 2
-      riseStep: 2
-      column: 3
-      row: 3
-    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
-      rank: 3
-      riseEvery: 2
-      riseStep: 2
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
       column: 3
       row: 4
-    - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
+    - unit: {fileID: 11400000, guid: 93cd884f61c1be6270cda86026f5d2eb, type: 2}
+      rank: 3
+      riseEvery: 2
+      riseStep: 1
+      joinOffset: 0
+      column: 3
+      row: 3
+    - unit: {fileID: 11400000, guid: eac20f4e98dc58e49ae4d308c49abd24, type: 2}
+      rank: 2
+      riseEvery: 3
+      riseStep: 2
+      joinOffset: 0
+      column: 6
+      row: 4
+    - unit: {fileID: 11400000, guid: c4768fbf406143b896c2505539793afd, type: 2}
+      rank: 1
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 0
+      row: 5
+    - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
       rank: 4
       riseEvery: 2
-      riseStep: 2
-      column: 2
-      row: 5
-    - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
-      rank: 5
-      riseEvery: 2
-      riseStep: 2
-      column: 3
-      row: 5
+      riseStep: 1
+      joinOffset: 1
+      column: 5
+      row: 3

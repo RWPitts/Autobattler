@@ -45,6 +45,19 @@ namespace Autobattler.Run
             return new TeamSetup(placements);
         }
 
+        /// <summary>Places a board on the player's half in one of the named reference formations (see <see cref="ReferenceFormation"/>).</summary>
+        public static TeamSetup Place(IReadOnlyList<BoardUnit> units, ReferenceFormation formation, bool mirrored, Func<string, UnitDefinition> definitionOf)
+        {
+            Cell[] cells = ReferenceFormations.Cells(formation, units.Count, mirrored);
+            var placements = new List<UnitPlacement>();
+            for (int i = 0; i < units.Count; i++)
+            {
+                placements.Add(new UnitPlacement(definitionOf(units[i].Entry.Id), units[i].Rank, cells[i]));
+            }
+
+            return new TeamSetup(placements);
+        }
+
         /// <summary>0 for the front row, 1 for the middle row, 2 for the back row.</summary>
         private static int DepthOf(UnitDefinition definition)
         {

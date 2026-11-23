@@ -211,3 +211,17 @@ fallen.let_go,Let go
 fallen.hearts_left,Hearts left
 fallen.hint_undecided,Choose for every unit to go on.
 fallen.confirm,Confirm
+unit.temp_backstabber.name,Temp Backstabber
+passive.backstab.name,Backstab
+passive.backstab.line,Deals double damage to a target that is attacking someone else.
+threat.title,Threat: {0}
+threat.dives.name,Dives your back line
+threat.dives.line,Leapers and backstabbers go straight for your back row.
+threat.bunched.name,Punishes bunched units
+threat.bunched.line,Area damage hits every unit standing next to its target.
+threat.armored.name,Armored
+threat.armored.line,Heavy armor shrugs off physical damage: bring magic.
+threat.warded.name,Warded
+threat.warded.line,Magic resist shrugs off spells: bring physical damage.
+threat.sustains.name,Sustains
+threat.sustains.line,Healers keep them up: burst them down fast.

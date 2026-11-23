@@ -17,7 +17,7 @@ namespace Autobattler
             AbilityDefinition ability = definition.Ability;
             if (ability == null)
             {
-                return text("ability.summary.none");
+                return text(PassiveLineKey(definition.Passive) ?? "ability.summary.none");
             }
 
             string description = null;
@@ -28,6 +28,22 @@ namespace Autobattler
             }
 
             return Fill(text("ability.summary.format"), definition.MaxMana, description);
+        }
+
+        /// <summary>The text key of the name of the unit's one move (its ability, or failing that its passive), or null when it has none.</summary>
+        public static string MoveNameKey(UnitDefinition definition)
+        {
+            return definition.Ability != null ? definition.Ability.Name : PassiveNameKey(definition.Passive);
+        }
+
+        private static string PassiveNameKey(UnitPassive passive)
+        {
+            return passive == UnitPassive.Backstab ? "passive.backstab.name" : null;
+        }
+
+        private static string PassiveLineKey(UnitPassive passive)
+        {
+            return passive == UnitPassive.Backstab ? "passive.backstab.line" : null;
         }
 
         private static string Describe(AbilityEffect effect, int rank, Func<string, string> text)

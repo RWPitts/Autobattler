@@ -45,7 +45,7 @@ namespace Autobattler.Run.Tests
                 placements.Add(new EnemyPlacement(units[i].unit, units[i].rank, riseEvery, riseStep, new Cell(i % SimulationRules.COLUMNS, SimulationRules.ROWS_PER_TEAM + i / SimulationRules.COLUMNS)));
             }
 
-            return new EnemyGroup(id, kind, stage, placements);
+            return new EnemyGroup(id, kind, stage, EnemyThreat.DivesBackLine, placements);
         }
     }
 }

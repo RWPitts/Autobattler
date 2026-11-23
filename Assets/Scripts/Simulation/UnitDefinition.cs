@@ -21,7 +21,8 @@ namespace Autobattler.Simulation
             int critEvery = SimulationRules.DEFAULT_CRIT_EVERY,
             int maxMana = SimulationRules.DEFAULT_MAX_MANA,
             int classId = 0,
-            AbilityDefinition ability = null)
+            AbilityDefinition ability = null,
+            UnitPassive passive = UnitPassive.None)
         {
             RequireAtLeast(maxHp, 1, nameof(maxHp));
             RequireAtLeast(attackDamage, 1, nameof(attackDamage));
@@ -51,6 +52,7 @@ namespace Autobattler.Simulation
             MaxMana = maxMana;
             ClassId = classId;
             Ability = ability;
+            Passive = passive;
         }
 
         public string Name { get; }
@@ -77,6 +79,7 @@ namespace Autobattler.Simulation
 
         public int ClassId { get; }
         public AbilityDefinition Ability { get; }
+        public UnitPassive Passive { get; }
 
         private static void RequireAtLeast(int value, int minimum, string name)
         {

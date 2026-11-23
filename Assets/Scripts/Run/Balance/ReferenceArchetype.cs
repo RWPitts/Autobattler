@@ -66,6 +66,23 @@ namespace Autobattler.Run
             }
         }
 
+        /// <summary>The dearest board on the purchase path that costs at most <paramref name="gold"/>: the board a player who spent it all on this archetype has. Null when even the first board costs more.</summary>
+        public BoardUnit[] BoardWithin(UnitCatalog catalog, int boardSize, int fightXp, int gold)
+        {
+            BoardUnit[] best = null;
+            foreach (BoardUnit[] board in PurchasePath(catalog, boardSize, fightXp))
+            {
+                if (new ReferenceWin(this, board).Gold > gold)
+                {
+                    break;
+                }
+
+                best = board;
+            }
+
+            return best;
+        }
+
         private static CatalogEntry FirstOfClass(UnitCatalog catalog, UnitClass unitClass)
         {
             foreach (CatalogEntry entry in catalog.Entries)
