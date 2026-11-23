@@ -17,13 +17,13 @@ MonoBehaviour:
   originKey: 
   cost: 3
   bodySprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
-  maxHp: 280
-  attackDamage: 15
+  maxHp: 620
+  attackDamage: 38
   attackDamageType: 1
   armor: 0
   magicResist: 15
   attackRange: 3
-  attackInterval: 25
+  attackInterval: 22
   moveInterval: 10
   critEvery: 4
   maxMana: 60
@@ -32,5 +32,5 @@ MonoBehaviour:
   abilityEffects:
   - kind: 0
     damageType: 1
-    amount: 90
+    amount: 200
     radius: 1

@@ -98,6 +98,10 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 
 42. **A draw at the boss costs a life**, exactly like a loss, so the boss can't be farmed for income and XP. Income is
     unchanged and the fight still counts as a draw. Normal and elite draws still cost nothing.
+43. **Unit price shows in strength (the cost rule):** at the same team size and star, a team of 3-gold units beats a team
+    of 1-gold units, and a team of 2-gold units beats a team of 1-gold units. At equal gold, a 3-gold unit at 1★ beats a
+    1-gold unit at 2★ in at least a third of the matchups. No unit wins all its duels at 1★. The placeholder units were
+    retuned to this, and the Balance Report checks it.
 
 ## 1. Core design pillars and modes
 
@@ -119,6 +123,10 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 - **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
   make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
 - **Act 1 slice:** about 16 units, costing 1–3 gold. Higher-cost units join in later Acts.
+- **Cost rule:** a unit's price shows in its strength. A team of 3-gold units beats a team of 1-gold units of the same
+  size and star, and so does a team of 2-gold units; a 3-gold unit at 1★ is worth about a 1-gold unit at 2★ (both 3
+  gold); and no unit beats every other in a duel, so the class counters and roles still decide close fights. The Balance
+  Report editor tool checks these rules whenever units change.
 - **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
   easy merges are to reach.
 - **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone

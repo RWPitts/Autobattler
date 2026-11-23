@@ -17,8 +17,8 @@ MonoBehaviour:
   originKey: 
   cost: 1
   bodySprite: {fileID: 21300000, guid: d9d022427e3f5dc47998581b7757c01c, type: 3}
-  maxHp: 300
-  attackDamage: 30
+  maxHp: 280
+  attackDamage: 26
   attackDamageType: 0
   armor: 5
   magicResist: 0
@@ -32,7 +32,7 @@ MonoBehaviour:
   abilityEffects:
   - kind: 0
     damageType: 0
-    amount: 80
+    amount: 60
     radius: 0
   - kind: 4
     damageType: 0
