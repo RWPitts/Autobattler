@@ -38,7 +38,7 @@ namespace Autobattler.Run
             return level.BoardSize;
         }
 
-        /// <summary>The floors a group can appear on: its stage's floors for a normal group, the elite floors for an elite, the boss floor for the boss.</summary>
+        /// <summary>The floors a group can appear on: its stage's floors for a normal group, the floors of its pool for an elite, the boss floor for the boss.</summary>
         public static IReadOnlyList<int> FloorsOf(EnemyGroup group)
         {
             var floors = new List<int>();
@@ -50,7 +50,10 @@ namespace Autobattler.Run
                 case GroupKind.Elite:
                     for (int floor = RunRules.ELITE_FIRST_FLOOR; floor <= RunRules.ELITE_LAST_FLOOR; floor++)
                     {
-                        floors.Add(floor);
+                        if (RunRules.EliteStageOfFloor(floor) == group.Stage)
+                        {
+                            floors.Add(floor);
+                        }
                     }
 
                     break;

@@ -12,9 +12,9 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | `Scripts/Editor/` | Editor-only code, assembly `Autobattler.EditorTools` (namespace `Autobattler.EditorTools`, Editor platform only, referencing the game, run and simulation assemblies): the `Autobattler/Balance Report` menu button. Temporary editor scripts live in `Assets/Editor/Temp_*.cs` and are deleted before committing. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
 | `Tests/EditMode/Run/` | EditMode tests for the prep rules and the Act run rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster, party level, map generator and the prep events directly). `RunTestContent` builds a run's content in code, `RunTestPlay` plays a test run, and `MapProbe` checks a map against the rules by walking every path. |
-| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary, and for Phase 4b the content assets, the save file and session in a scratch folder, the map layout and the run texts), assembly `Autobattler.Game.Tests`. |
+| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary, and for Phase 4b the content assets, the save file and session in a scratch folder, the map layout and the run texts, and the balance rules: `UnitBalanceTests` checks the unit cost rule and `EnemyGroupBalanceTests` checks every enemy group against its band), assembly `Autobattler.Game.Tests`. |
 | `Data/Units/` | `UnitAsset` ScriptableObjects, one `Temp_` unit per class: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian. Each carries its class, shop price, stats and an ability (the Paladin's Bash stuns, the Ranger's Pinning Shot hits and roots, the Druid's Entangle hits and roots, the Barbarian's Cleave hits a radius of 1). The first five are the simulation tests' tank, diver, archer, mage and healer, renamed. |
-| `Data/Run/` | The Act's placeholder content (Phase 4b): 13 `Temp_EnemyGroup_*` assets (3 early, 3 mid and 3 late normal groups, 3 elites, 1 boss) with `Temp_EnemyGroupCatalog`, 4 `Temp_Event_*` assets with `Temp_EventCatalog`, and `Temp_RunContent`, which ties them to `Temp_UnitCatalog`. |
+| `Data/Run/` | The Act's placeholder content (Phase 4b): 14 `Temp_EnemyGroup_*` assets (3 early, 3 mid and 3 late normal groups, 4 elites: 2 in the early pool for floors 4 to 8 and 2 in the late pool for floors 9 to 12, and 1 boss; tuned to the balance report's target bands) with `Temp_EnemyGroupCatalog`, 4 `Temp_Event_*` assets with `Temp_EventCatalog`, and `Temp_RunContent`, which ties them to `Temp_UnitCatalog`. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 8 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is a 5v5 that the tests simulate; the scene no longer plays it. |
 | `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart and its two broken halves, plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
@@ -246,7 +246,7 @@ and reports `FightOutcomes.Of(result)` to `ResolveFight`.
 
 **Results.** After every fight, whatever the result: `4 + floor` gold (at most 12), +2 for a win (`RunRules.FightGold`), then
 `PrepState.CompleteFight()` (+2 XP, a shop refresh). A loss costs a life; 0 lives ends the run Lost. A win at the boss ends it
-Won; a loss or draw at the boss keeps the player on the boss for another prep and fight. After an elite win the player gets the
+Won; a loss or a draw at the boss costs a life (a draw would otherwise be a free retry with income and XP) and keeps the player on the boss for another prep and fight. After an elite win the player gets the
 reward; every other result returns to the map.
 
 **The map** (`ActMap`, 13 floors of 3 or 4 stops plus the boss on floor 14) is made once from the seed by `ActMapGenerator`.
@@ -257,7 +257,7 @@ the safest path from floor 1 to the boss meets exactly 1 elite and the riskiest 
 stops of paths that have none until every path has one (so the safest path ends with exactly 1), then adds more on random stops
 while the riskiest path is under its target (3 or 4, drawn), keeping an addition only if the safest path stays at 1 and the
 riskiest stays at most 4. Other stops are fight, event, camp or merchant (from floor 5) by weight. `StopContentAssigner` gives
-fights, elites and the boss an enemy group (normal groups by stage: floors 1-4, 5-9, 10-13; avoiding the groups of the stops that
+fights, elites and the boss an enemy group (normal groups by stage: floors 1-4, 5-9, 10-13; elite groups by pool: Early for floors 4-8, Late for floors 9-12; avoiding the groups of the stops that
 link into it where the pool allows) and event stops an event from a shuffled deck. `MapChecker` then checks what the draw can
 still break (the fewest and most elites over all paths, counted by `ElitePaths` with a pass over the floors; a merchant reachable
 from every floor-4 stop; 40-60 percent fights); a map that fails is thrown away and the next one is drawn from the same sequence
@@ -279,7 +279,7 @@ rerolled; when the run ends the game deletes its save.
 | File (`Scripts/Run/`) | Job |
 | --- | --- |
 | `RunState.cs` | The run: phase, position, lives, stats, and every stop action listed above; `Start`, `Load`, `Save`. |
-| `RunRules.cs` | Also the run's numbers (lives, income, map shape, elite and merchant floors, weights, offers, camps, save version), `FightGold`, `StageOfFloor` and `MerchantPrice`. |
+| `RunRules.cs` | Also the run's numbers (lives, income, map shape, elite and merchant floors, weights, offers, camps, save version), `FightGold`, `StageOfFloor`, `EliteStageOfFloor` and `MerchantPrice`. |
 | `RunPhase.cs`, `RunStatus.cs`, `RunResult.cs`, `FightOutcome.cs`, `FightOutcomes.cs` | The enums the screens switch on, and the mapping from a simulated fight (team A is the player) to the run's outcome. |
 | `StopId.cs`, `StopType.cs`, `MapStop.cs`, `ActMap.cs` | The map: a stop's floor and position, its type (Fight, Elite, Merchant, Event, Camp, Boss), its enemy group id or event id and links; the 14 floors, with `Stop`, `Floor`, `Boss`, `Contains`. |
 | `ActMapGenerator.cs`, `MapBlueprint.cs`, `MapLinker.cs`, `StopTypePlanner.cs`, `ElitePlacer.cs`, `ElitePaths.cs`, `StopContentAssigner.cs`, `EventDeck.cs`, `MapChecker.cs` | The generator and its steps (see above). |
@@ -312,7 +312,7 @@ picture of the answer.
 `RunContentAsset.BuildContent()` makes the `RunContent`. `EnemyGroupAsset` holds a group's id, kind, stage and team (the same
 `EnemyTeam` the practice loop uses, so the unit sprites come with it); `EventAsset` holds an event's text keys and its choices
 (each with effects: gold, lives, XP, a random unit at a star level). Everything under `Data/Run/` is a `Temp_` placeholder; the
-elites are drawn from one pool, so the strongest can show up at the first elite floor.
+elites are drawn from an early pool (floors 4 to 8) and a late pool (floors 9 to 12), so a late elite can't show up at the first elite floor.
 
 **Saving.** `RunSession` writes `run.json` (`RunSaveStore`, `JsonUtility`) in `Application.persistentDataPath/saves` at every
 save point, and at once when a new run starts, and deletes it when the run ends. The folder is a constructor argument: tests

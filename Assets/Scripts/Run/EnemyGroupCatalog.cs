@@ -5,7 +5,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// Every enemy group of the Act, in a fixed order (the order is part of the rules: the same seed picks the same
-    /// groups only while it holds). Normal groups are pooled by stage; elite and boss groups each have one pool.
+    /// groups only while it holds). Normal groups are pooled by stage, elite groups by an early and a late pool, and the boss groups have one pool.
     /// </summary>
     public sealed class EnemyGroupCatalog
     {
@@ -49,9 +49,10 @@ namespace Autobattler.Run
             return Select(GroupKind.Normal, group => group.Stage == stage);
         }
 
-        public IReadOnlyList<EnemyGroup> EliteGroups()
+        /// <summary>The elite groups of one pool: Early for the elites of floors 4 to 8, Late for floors 9 to 12.</summary>
+        public IReadOnlyList<EnemyGroup> EliteGroups(GroupStage stage)
         {
-            return Select(GroupKind.Elite, group => true);
+            return Select(GroupKind.Elite, group => group.Stage == stage);
         }
 
         public IReadOnlyList<EnemyGroup> BossGroups()

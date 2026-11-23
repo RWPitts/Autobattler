@@ -218,6 +218,19 @@ namespace Autobattler.Run.Tests
             }
         }
 
+        [Test]
+        public void ElitesDrawFromTheEarlyPoolUpToFloorEightAndTheLatePoolAfter()
+        {
+            foreach (int seed in Seeds())
+            {
+                foreach (MapStop stop in StopsOf(MapFor(seed), StopType.Elite))
+                {
+                    EnemyGroup group = Content.Groups.Find(stop.GroupId);
+                    Assert.That(group.Stage, Is.EqualTo(RunRules.EliteStageOfFloor(stop.Id.Floor)), "seed " + seed + " " + stop.Id);
+                }
+            }
+        }
+
         [TestCase(1, GroupStage.Early)]
         [TestCase(4, GroupStage.Early)]
         [TestCase(5, GroupStage.Mid)]
@@ -464,7 +477,7 @@ namespace Autobattler.Run.Tests
             EnemyGroup chosen = Content.Groups.Find(stop.GroupId);
             IReadOnlyList<EnemyGroup> pool = chosen.Kind == GroupKind.Normal
                 ? Content.Groups.NormalGroups(chosen.Stage)
-                : chosen.Kind == GroupKind.Elite ? Content.Groups.EliteGroups() : Content.Groups.BossGroups();
+                : chosen.Kind == GroupKind.Elite ? Content.Groups.EliteGroups(chosen.Stage) : Content.Groups.BossGroups();
             int free = 0;
             foreach (EnemyGroup group in pool)
             {

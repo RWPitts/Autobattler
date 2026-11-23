@@ -102,6 +102,13 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
     of 1-gold units, and a team of 2-gold units beats a team of 1-gold units. At equal gold, a 3-gold unit at 1★ beats a
     1-gold unit at 2★ in at least a third of the matchups. No unit wins all its duels at 1★. The placeholder units were
     retuned to this, and the Balance Report checks it.
+44. **Elite pools:** elites draw from an early pool on floors 4–8 and a late pool on floors 9–12 (two placeholder groups
+    each), so a late elite is a different, harder fight than an early one.
+45. **Enemy groups are tuned by a ratio:** the gold of the cheapest board that beats a group, over the unit gold a typical
+    player has on that floor (starting gold plus the income of every earlier floor as a won fight, 70% spent on units).
+    Target bands: early fights 40–70%, mid 55–80%, late 65–90%, elites 85–110%, the boss 95–115%. Normal fights are
+    meant to leave the player gold to spare, while elites and the boss ask for nearly everything. The Balance Report
+    measures it, and the placeholder groups were retuned to their bands.
 
 ## 1. Core design pillars and modes
 
@@ -144,7 +151,8 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   stops, each linked to 1–2 stops on the next floor.
   - Floors 1–3 are fights only, so the player can build a board first.
   - Elites sit on single stops in floors 4–12, never filling a whole floor. The safest path meets 1 elite and the
-    riskiest 3–4, so taking on elites is a risk the player chooses.
+    riskiest 3–4, so taking on elites is a risk the player chooses. Floors 4–8 draw their elite from the early elite
+    pool and floors 9–12 from the late one.
   - Every path can reach at least one merchant in floors 5–10.
   - Floor 13 is all camps, right before the boss.
   - About half the stops are fights.
@@ -163,7 +171,9 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   recorded as a draw.
 - **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and stars). The boss is always
   shown. Path choice can plan around counters.
-- **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop.
+- **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop;
+  elites have their own early (floors 4–8) and late (floors 9–12) pools. A group's difficulty is its ratio (see
+  v3.0, item 45): early 40–70%, mid 55–80%, late 65–90%, elites 85–110%, the boss 95–115%.
   Each group can demand a different answer (heavy armor, a fast backline dive, summoners).
 - **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
   start. Each boss has a twist that punishes one kind of build.

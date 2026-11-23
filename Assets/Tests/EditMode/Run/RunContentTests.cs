@@ -72,8 +72,27 @@ namespace Autobattler.Run.Tests
             Assert.That(groups.Find("nope"), Is.Null);
             Assert.That(groups.NormalGroups(GroupStage.Early).Count, Is.EqualTo(3));
             Assert.That(groups.NormalGroups(GroupStage.Late).Count, Is.EqualTo(3));
-            Assert.That(groups.EliteGroups().Count, Is.EqualTo(3));
+            Assert.That(groups.EliteGroups(GroupStage.Early).Count, Is.EqualTo(2));
+            Assert.That(groups.EliteGroups(GroupStage.Late).Count, Is.EqualTo(2));
+            Assert.That(groups.EliteGroups(GroupStage.Mid).Count, Is.EqualTo(0), "elites have no Mid pool");
             Assert.That(groups.BossGroups().Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AnEliteGroupIsInTheEarlyOrTheLatePoolNeverMid()
+        {
+            Assert.DoesNotThrow(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, new[] { Placement() }));
+            Assert.DoesNotThrow(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Late, new[] { Placement() }));
+            Assert.Throws<ArgumentException>(() => new EnemyGroup("e", GroupKind.Elite, GroupStage.Mid, new[] { Placement() }));
+        }
+
+        [TestCase(4, GroupStage.Early)]
+        [TestCase(8, GroupStage.Early)]
+        [TestCase(9, GroupStage.Late)]
+        [TestCase(12, GroupStage.Late)]
+        public void AnEliteStopDrawsFromTheEarlyPoolUpToFloorEightAndTheLatePoolAfter(int floor, GroupStage pool)
+        {
+            Assert.That(RunRules.EliteStageOfFloor(floor), Is.EqualTo(pool));
         }
 
         [Test]
@@ -92,11 +111,13 @@ namespace Autobattler.Run.Tests
             var events = new EventCatalog(RunTestContent.DefaultEvents());
             var all = new List<EnemyGroup>(RunTestContent.Groups().Groups);
             var withoutBoss = all.FindAll(g => g.Kind != GroupKind.Boss);
-            var withoutElites = all.FindAll(g => g.Kind != GroupKind.Elite);
+            var withoutEarlyElites = all.FindAll(g => g.Kind != GroupKind.Elite || g.Stage != GroupStage.Early);
+            var withoutLateElites = all.FindAll(g => g.Kind != GroupKind.Elite || g.Stage != GroupStage.Late);
 
             Assert.DoesNotThrow(() => new RunContent(units, new EnemyGroupCatalog(all), events));
             Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutBoss), events));
-            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutElites), events));
+            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutEarlyElites), events));
+            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutLateElites), events));
             Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(all), new EventCatalog(new EventDefinition[0])));
             foreach (GroupStage stage in Enum.GetValues(typeof(GroupStage)))
             {

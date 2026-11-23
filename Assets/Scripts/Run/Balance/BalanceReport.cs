@@ -34,7 +34,8 @@ namespace Autobattler.Run
             AddEqualGold(text, costs);
             AddSameSizeTeams(text, costs);
             AddEconomy(text);
-            AddGroups(text, new GroupBalanceChecker(fights).CheckAll(groups));
+            var checker = new GroupBalanceChecker(fights);
+            AddGroups(text, checker, checker.CheckAll(groups));
             return text.ToString();
         }
 
@@ -161,11 +162,12 @@ namespace Autobattler.Run
             }
         }
 
-        private static void AddGroups(StringBuilder text, List<GroupBalance> results)
+        private static void AddGroups(StringBuilder text, GroupBalanceChecker checker, List<GroupBalance> results)
         {
             text.AppendLine().AppendLine("== Enemy groups: gold of the cheapest reference board that wins / expected unit gold at the group's middle floor ==");
+            text.AppendLine("(first and last: the same ratio on the first and the last floor the group can appear on, for information; only the middle floor counts for the band.)");
             text.AppendLine(Pad("group", 18) + Pad("tier", 7) + Pad("floors", 8) + Pad("at", 4) + Pad("size", 5) + Pad("unit", 6) + Pad("win", 5)
-                + Pad("ratio", 7) + Pad("band", 9) + Pad("", 4) + "cheapest winning board");
+                + Pad("ratio", 7) + Pad("band", 9) + Pad("", 4) + Pad("first", 7) + Pad("last", 7) + "cheapest winning board");
             int outside = 0;
             foreach (GroupBalance result in results)
             {
@@ -175,7 +177,8 @@ namespace Autobattler.Run
                 text.AppendLine(Pad(result.Group.Id, 18) + Pad(result.Band.Tier.ToString(), 7) + Pad(range, 8) + Pad(result.ReferenceFloor.ToString(), 4)
                     + Pad(result.BoardSize.ToString(), 5) + Pad(result.ExpectedUnitGold.ToString(), 6)
                     + Pad(result.IsBeatable ? result.Win.Gold.ToString() : "-", 5) + Pad(result.RatioPercent + "%", 7)
-                    + Pad(result.Band.MinPercent + "-" + result.Band.MaxPercent, 9) + Pad(result.IsInBand ? "ok" : "OUT", 4) + board);
+                    + Pad(result.Band.MinPercent + "-" + result.Band.MaxPercent, 9) + Pad(result.IsInBand ? "ok" : "OUT", 4)
+                    + Pad(checker.RatioAtFloor(result.Group, floors[0]) + "%", 7) + Pad(checker.RatioAtFloor(result.Group, floors[floors.Count - 1]) + "%", 7) + board);
                 outside += result.IsInBand ? 0 : 1;
             }
 

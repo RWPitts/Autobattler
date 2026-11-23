@@ -68,6 +68,9 @@ namespace Autobattler.Run
         public const int EARLY_LAST_FLOOR = 4;
         public const int MID_LAST_FLOOR = 9;
 
+        // Elites draw from an early pool up to floor 8 and a late pool after that (floors 9 to 12).
+        public const int ELITE_EARLY_LAST_FLOOR = 8;
+
         // Rewards, events and camps.
         public const int OFFER_SIZE = 3;
         public const int MERCHANT_STAR = 2;
@@ -131,6 +134,12 @@ namespace Autobattler.Run
             }
 
             return floor <= MID_LAST_FLOOR ? GroupStage.Mid : GroupStage.Late;
+        }
+
+        /// <summary>The elite pool the elite stops of a floor draw their groups from: Early up to floor 8, Late after that.</summary>
+        public static GroupStage EliteStageOfFloor(int floor)
+        {
+            return floor <= ELITE_EARLY_LAST_FLOOR ? GroupStage.Early : GroupStage.Late;
         }
 
         /// <summary>What the merchant asks for a 2-star unit of a catalog price: three copies' worth.</summary>

@@ -18,7 +18,7 @@ namespace Autobattler
         [SerializeField, Tooltip("Which stops draw this group: normal fights, elites or the boss.")]
         private GroupKind kind;
 
-        [SerializeField, Tooltip("For a normal group, the part of the Act it appears in: Early up to floor 4, Mid up to floor 9, Late after that. Elite and boss groups ignore it.")]
+        [SerializeField, Tooltip("For a normal group, the part of the Act it appears in: Early up to floor 4, Mid up to floor 9, Late after that. For an elite, its pool: Early for floors 4 to 8, Late for floors 9 to 12 (never Mid). The boss ignores it.")]
         private GroupStage stage;
 
         [SerializeField, Tooltip("The enemy units. Cells are in rows 3 (front) to 5 (back), at the top of the board.")]

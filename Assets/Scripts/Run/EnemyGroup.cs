@@ -5,8 +5,9 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A hand-made enemy team of the Act. Plain data; the game layer builds it from an asset. The stage only matters
-    /// for normal groups (an elite or boss group is drawn from its own pool whatever the stage says).
+    /// A hand-made enemy team of the Act. Plain data; the game layer builds it from an asset. The stage picks the pool of
+    /// a normal group (Early, Mid or Late) and of an elite (Early for floors 4 to 8, Late for floors 9 to 12); the boss
+    /// ignores it.
     /// </summary>
     public sealed class EnemyGroup
     {
@@ -17,6 +18,11 @@ namespace Autobattler.Run
             if (string.IsNullOrEmpty(id))
             {
                 throw new ArgumentException("An enemy group needs an id.", nameof(id));
+            }
+
+            if (kind == GroupKind.Elite && stage == GroupStage.Mid)
+            {
+                throw new ArgumentException("An elite group is in the Early pool (floors 4 to 8) or the Late pool (floors 9 to 12), not Mid.", nameof(stage));
             }
 
             this.placements = new List<EnemyPlacement>(placements).ToArray();

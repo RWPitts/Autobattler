@@ -28,7 +28,7 @@ namespace Autobattler.Run.Tests
             return new RunContent(TieredUnits(), Groups(), new EventCatalog(events.Length > 0 ? events : DefaultEvents()));
         }
 
-        /// <summary>Three normal groups for each stage, three elite groups and one boss group.</summary>
+        /// <summary>Three normal groups for each stage, two elite groups for each of the early and late pools, and one boss group.</summary>
         public static EnemyGroupCatalog Groups()
         {
             var groups = new List<EnemyGroup>();
@@ -40,9 +40,12 @@ namespace Autobattler.Run.Tests
                 }
             }
 
-            for (int i = 1; i <= 3; i++)
+            foreach (GroupStage pool in new[] { GroupStage.Early, GroupStage.Late })
             {
-                groups.Add(Group("elite-" + i, GroupKind.Elite, GroupStage.Late, i));
+                for (int i = 1; i <= 2; i++)
+                {
+                    groups.Add(Group("elite-" + pool.ToString().ToLowerInvariant() + "-" + i, GroupKind.Elite, pool, i + 1));
+                }
             }
 
             groups.Add(Group("boss-1", GroupKind.Boss, GroupStage.Late, 3));

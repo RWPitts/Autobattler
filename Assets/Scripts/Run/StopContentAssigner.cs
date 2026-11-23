@@ -4,8 +4,8 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Gives every fight, elite and boss stop an enemy group from the pool of its stage (normal groups by floor, elite
-    /// groups, boss groups), avoiding the groups of the stops that link into it where the pool allows, and every
+    /// Gives every fight, elite and boss stop an enemy group from the pool of its floor (normal groups by stage, elite
+    /// groups by the early or late pool, boss groups), avoiding the groups of the stops that link into it where the pool allows, and every
     /// event stop an event from the shuffled deck.
     /// </summary>
     internal static class StopContentAssigner
@@ -25,7 +25,7 @@ namespace Autobattler.Run
                             stop.GroupId = Pick(content.Groups.NormalGroups(RunRules.StageOfFloor(floor)), LinkedGroupIds(map, floor, i), random);
                             break;
                         case StopType.Elite:
-                            stop.GroupId = Pick(content.Groups.EliteGroups(), LinkedGroupIds(map, floor, i), random);
+                            stop.GroupId = Pick(content.Groups.EliteGroups(RunRules.EliteStageOfFloor(floor)), LinkedGroupIds(map, floor, i), random);
                             break;
                         case StopType.Boss:
                             stop.GroupId = Pick(content.Groups.BossGroups(), LinkedGroupIds(map, floor, i), random);

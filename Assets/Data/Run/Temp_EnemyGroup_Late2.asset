@@ -18,26 +18,26 @@ MonoBehaviour:
   team:
     placements:
     - unit: {fileID: 11400000, guid: 93cd884f61c1be6270cda86026f5d2eb, type: 2}
+      starLevel: 3
+      column: 3
+      row: 3
+    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
       starLevel: 2
       column: 2
-      row: 3
-    - unit: {fileID: 11400000, guid: eac20f4e98dc58e49ae4d308c49abd24, type: 2}
-      starLevel: 2
-      column: 4
-      row: 3
-    - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
-      starLevel: 1
-      column: 3
-      row: 3
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      starLevel: 2
-      column: 3
-      row: 5
+      row: 4
     - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
-      starLevel: 1
-      column: 1
+      starLevel: 2
+      column: 3
+      row: 4
+    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
+      starLevel: 3
+      column: 4
+      row: 4
+    - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
+      starLevel: 3
+      column: 2
       row: 5
     - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
-      starLevel: 1
-      column: 5
+      starLevel: 2
+      column: 3
       row: 5

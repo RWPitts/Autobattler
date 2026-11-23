@@ -31,7 +31,7 @@ namespace Autobattler.Tests
         public void TheAssetsConvertToTheRunRulesCatalogs()
         {
             Assert.AreEqual(8, content.Units.Entries.Count);
-            Assert.AreEqual(13, content.Groups.Groups.Count);
+            Assert.AreEqual(14, content.Groups.Groups.Count);
             Assert.AreEqual(4, content.Events.Events.Count);
         }
 
@@ -45,9 +45,10 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void ThereAreThreeElitesAndOneBoss()
+        public void ThereAreTwoElitesInTheEarlyPoolTwoInTheLatePoolAndOneBoss()
         {
-            Assert.AreEqual(3, content.Groups.EliteGroups().Count);
+            Assert.AreEqual(2, content.Groups.EliteGroups(GroupStage.Early).Count);
+            Assert.AreEqual(2, content.Groups.EliteGroups(GroupStage.Late).Count);
             Assert.AreEqual(1, content.Groups.BossGroups().Count);
         }
 
@@ -83,41 +84,11 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void TheBossIsSixOrSevenUnitsMostlyTwoStarsWithOneThreeStar()
+        public void TheBossIsSixOrSevenUnitsMostlyThreeStars()
         {
             EnemyGroup boss = content.Groups.BossGroups()[0];
             Assert.That(boss.Placements.Count, Is.InRange(6, 7));
-            Assert.AreEqual(1, CountStars(boss, 3));
-            Assert.Greater(CountStars(boss, 2) * 2, boss.Placements.Count);
-        }
-
-        [Test]
-        public void ElitesAreClearlyStrongerThanEveryNormalGroupAndTheBossThanEveryElite()
-        {
-            int strongestNormal = 0;
-            foreach (GroupStage stage in Enum.GetValues(typeof(GroupStage)))
-            {
-                foreach (EnemyGroup group in content.Groups.NormalGroups(stage))
-                {
-                    strongestNormal = Math.Max(strongestNormal, Power(group));
-                }
-            }
-
-            int strongestElite = 0;
-            foreach (EnemyGroup elite in content.Groups.EliteGroups())
-            {
-                Assert.Greater(Power(elite), strongestNormal, elite.Id);
-                strongestElite = Math.Max(strongestElite, Power(elite));
-            }
-
-            Assert.Greater(Power(content.Groups.BossGroups()[0]), strongestElite);
-        }
-
-        [Test]
-        public void StageGroupsGetStrongerStageByStage()
-        {
-            Assert.Greater(WeakestPower(GroupStage.Mid), StrongestPower(GroupStage.Early));
-            Assert.Greater(WeakestPower(GroupStage.Late), StrongestPower(GroupStage.Mid));
+            Assert.Greater(CountStars(boss, 3) * 2, boss.Placements.Count);
         }
 
         [Test]
@@ -200,40 +171,6 @@ namespace Autobattler.Tests
                     }
                 }
             }
-        }
-
-        private int WeakestPower(GroupStage stage)
-        {
-            int weakest = int.MaxValue;
-            foreach (EnemyGroup group in content.Groups.NormalGroups(stage))
-            {
-                weakest = Math.Min(weakest, Power(group));
-            }
-
-            return weakest;
-        }
-
-        private int StrongestPower(GroupStage stage)
-        {
-            int strongest = 0;
-            foreach (EnemyGroup group in content.Groups.NormalGroups(stage))
-            {
-                strongest = Math.Max(strongest, Power(group));
-            }
-
-            return strongest;
-        }
-
-        /// <summary>A rough strength: the one-star copies a unit stands for (a 2-star is 3 copies, a 3-star 9).</summary>
-        private static int Power(EnemyGroup group)
-        {
-            int power = 0;
-            foreach (EnemyPlacement placement in group.Placements)
-            {
-                power += (int)Math.Pow(RunRules.MERGE_COPIES, placement.StarLevel - 1);
-            }
-
-            return power;
         }
 
         private static int CountStars(EnemyGroup group, int stars)

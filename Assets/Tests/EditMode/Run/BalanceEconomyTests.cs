@@ -44,6 +44,16 @@ namespace Autobattler.Run.Tests
             Assert.That(BalanceEconomy.FloorsOf(group)[BalanceEconomy.FloorsOf(group).Count - 1], Is.EqualTo(last));
         }
 
+        [TestCase(GroupStage.Early, 4, 8)]
+        [TestCase(GroupStage.Late, 9, 12)]
+        public void AnEliteAppearsOnTheFloorsOfItsPool(GroupStage pool, int first, int last)
+        {
+            EnemyGroup group = BalanceTestUnits.Group("e", GroupKind.Elite, pool, ("paladin", 1));
+
+            Assert.That(BalanceEconomy.FloorsOf(group)[0], Is.EqualTo(first));
+            Assert.That(BalanceEconomy.FloorsOf(group)[BalanceEconomy.FloorsOf(group).Count - 1], Is.EqualTo(last));
+        }
+
         [Test]
         public void TheBossAppearsOnTheBossFloorOnly()
         {
@@ -58,6 +68,15 @@ namespace Autobattler.Run.Tests
         public void AGroupIsMeasuredOnTheMiddleFloorOfItsStage(GroupStage stage, int floor)
         {
             EnemyGroup group = BalanceTestUnits.Group("g", GroupKind.Normal, stage, ("paladin", 1));
+
+            Assert.That(BalanceEconomy.ReferenceFloorOf(group), Is.EqualTo(floor));
+        }
+
+        [TestCase(GroupStage.Early, 6)]
+        [TestCase(GroupStage.Late, 11)]
+        public void AnEliteIsMeasuredOnTheMiddleFloorOfItsPool(GroupStage pool, int floor)
+        {
+            EnemyGroup group = BalanceTestUnits.Group("e", GroupKind.Elite, pool, ("paladin", 1));
 
             Assert.That(BalanceEconomy.ReferenceFloorOf(group), Is.EqualTo(floor));
         }

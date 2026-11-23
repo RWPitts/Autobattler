@@ -19,7 +19,8 @@ namespace Autobattler.Run
                 Require(groups.NormalGroups(stage).Count > 0, "a normal enemy group for the " + stage + " stage");
             }
 
-            Require(groups.EliteGroups().Count > 0, "an elite enemy group");
+            Require(groups.EliteGroups(GroupStage.Early).Count > 0, "an elite enemy group in the Early pool (floors 4 to 8)");
+            Require(groups.EliteGroups(GroupStage.Late).Count > 0, "an elite enemy group in the Late pool (floors 9 to 12)");
             Require(groups.BossGroups().Count > 0, "a boss enemy group");
             Require(events.Events.Count > 0, "an event");
         }

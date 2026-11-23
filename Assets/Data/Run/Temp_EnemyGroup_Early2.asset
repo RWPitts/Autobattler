@@ -19,9 +19,13 @@ MonoBehaviour:
     placements:
     - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
       starLevel: 1
-      column: 2
+      column: 3
       row: 3
-    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
+    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
       starLevel: 1
-      column: 4
+      column: 2
+      row: 4
+    - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
+      starLevel: 1
+      column: 3
       row: 4
