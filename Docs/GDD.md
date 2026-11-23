@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v3.0)
+# Game Design Document: Shattered Realms (v4.0)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
@@ -110,17 +110,42 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
     meant to leave the player gold to spare, while elites and the boss ask for nearly everything. The Balance Report
     measures it, and the placeholder groups were retuned to their bands.
 
+**v4.0** (decided 2026-11-23 after play-testing Act 1: units were interchangeable and nothing on the board was ever at
+risk, so the board was maxed by the Act 1 boss, no single unit mattered and a good formation never had to move)
+
+46. **One set of rules for the whole run.** Acts add new units, enemies, bosses and events, never new systems. Forging
+    and gear upgrades at camps start as soon as gear exists instead of in Act 2.
+47. **Ranks replace stars** (replaces items 4 and 25). Every unit is an individual with a rank from 1 to 9, raised by
+    fighting and by training copies into it. Automatic merging, the ★★ / ★★★ badges and 3★ are removed. Selling
+    returns the price scaled by rank.
+48. **About 3 units per class,** each with one clear move (e.g. a Rogue that leaps to the back line and one that
+    backstabs). Units of a class may share a drawing; the card tells them apart.
+49. **Hearts replace lives** (replaces items 7, 29, 32 and 42). Hearts heal Wounded units and bring back units that
+    died. Running out of hearts doesn't end the run.
+50. **Wins wound, losses kill.** Units that fall in a win come back Wounded; units that fall in a loss die unless the
+    player pays hearts. The run ends when a fight leaves no living units on the board or bench. Losing to the boss pays
+    no gold.
+51. **Every enemy group threatens a position,** and the preview names the threat. No single formation may beat every
+    group in a stage.
+52. **Enemy ranks rise within a stage,** so a group is as hard on the last floor of its stage as on the first (a fixed
+    group needed about 100% of a player's unit gold on floor 1 but only 30–35% by floor 4).
+53. **The cost rule and the Balance Report use ranks** instead of stars (replaces item 43), and every group must sit in
+    its band on both the first and the last floor of its stage (extends item 45).
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
 
 - **Self-paced single-player:** progress through a branching 3-Act dungeon map (12–15 floors per Act plus an Act
   boss) with no forced PvP and no turn timers.
-- **Full build depth:** recruit D&D-style classes, merge duplicates into 2★ / 3★, raise the party level to field more
-  units, and equip Weapon, Armor and Trinket slots that boost stats or grant / override abilities.
-- **Lives:** the run starts with 4 lives. Losing a campaign fight costs one; a draw costs nothing, except at the Act
-  boss, where a draw costs one like a loss. The run continues after a loss and ends at 0 lives. Online battles never
-  cost lives.
+- **One set of rules for the whole run:** Acts add new units, enemies, bosses and events, never new systems.
+- **Full build depth:** recruit D&D-style classes, raise each unit's rank by fighting and training, raise the party
+  level to field more units, and equip Weapon, Armor and Trinket slots that boost stats or grant / override abilities.
+- **Hearts:** the run starts with 10 hearts. Hearts heal Wounded units and bring back units that died (see "Wounds,
+  deaths and hearts"). Running out of hearts doesn't end the run; it means every death is final.
+- **The run ends** when a fight leaves the player with no living units on the board or the bench. Bench units don't
+  fight, so a reserve on the bench is real insurance: the backup team always gets its chance.
+- **Online battles** never cost hearts and never wound or kill units.
 - **Economy:** the run starts with 10 gold. After every fight: 4 + floor number gold (capped at 12), plus 2 for a win.
   Non-fight stops give no gold. No interest in v1. These are first numbers, tuned with the real content.
 
@@ -129,21 +154,56 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 - **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian.
 - **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
   make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
-- **Act 1 slice:** about 16 units, costing 1–3 gold. Higher-cost units join in later Acts.
-- **Cost rule:** a unit's price shows in its strength. A team of 3-gold units beats a team of 1-gold units of the same
-  size and star, and so does a team of 2-gold units; a 3-gold unit at 1★ is worth about a 1-gold unit at 2★ (both 3
-  gold); and no unit beats every other in a duel, so the class counters and roles still decide close fights. The Balance
-  Report editor tool checks these rules whenever units change.
+- **Act 1 slice:** about 24 units, 3 per class, costing 1–3 gold. Higher-cost units join in later Acts.
+- **One clear move per unit,** readable from its card. Example Rogues:
+  - *Cutpurse* (1 gold): steals 1 gold when it lands a killing blow.
+  - *Shadowstep* (2 gold): leaps to the farthest enemy in the back line at the start of the fight.
+  - *Backstabber* (3 gold): deals double damage to a target that is attacking someone else.
+- **The class is the shared identity** (counters, the class strip). Units of a class may share one drawing; the card
+  carries the difference. No variants that only change stats.
+- **Cost rule:** a unit's price shows in its strength. At the same team size and rank, a team of 3-gold units beats a
+  team of 1-gold units, and so does a team of 2-gold units. At equal gold, a 3-gold unit at rank 1 beats a 1-gold unit
+  trained with two copies in at least a third of the matchups. No unit wins all its duels at rank 1, so the class
+  counters and roles still decide close fights. The Balance Report editor tool checks these rules whenever units change.
 - **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
-  easy merges are to reach.
+  easy copies are to find.
 - **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone
   Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a price tier with no units, that tier's
   shop odds move to the next cheaper tier.
-- **Merging:** 3 copies of a unit become a 2★, and 3 of those become a 3★. Merges happen as soon as the 3rd copy is
-  owned, counting the board and the bench. Buying a unit that completes a merge works even with a full bench. Only
-  same-star copies merge: a 1★ and a 2★ never merge with each other. Merges are automatic, so the choice is the
-  purchase: a shop card that would complete a merge shows a ★★ / ★★★ badge, and hovering it says so. Copies from free
-  rewards (events, merchant) ask before merging.
+
+### Ranks
+
+All numbers in this section and the next are first numbers, tuned with the Balance Report.
+
+- Every owned unit has a **rank (1–9)** and its own XP, separate from the party XP that raises the party level. The rank
+  shows as a number badge on the unit and on its card, with an XP bar on the card.
+- **Fighting:** each fight a unit is on the board for gives it 2 XP, +1 on a win.
+- **Training:** buying a unit you already own puts the copy on the bench as its own unit. Dragging it onto another unit
+  of the same kind trains that unit: it gains 4 XP plus any XP the copy earned in fights, and the copy is used up. The
+  player chooses which unit gets trained, and whether to train at all. A shop card of a unit you own says so on hover
+  ("You own this: train it for +4 XP").
+- **XP to the next rank:** 4 + 3 × (rank − 1), i.e. 4, 7, 10, 13, 16, 19, 22, 25 (116 XP from rank 1 to 9).
+- **Power:** each rank adds 25% of the unit's rank-1 HP, attack damage and ability amounts (rank 9 = 3×).
+- **Targets the numbers are tuned to:** a unit fielded and winning from floor 1 is about rank 4 at the Act 1 boss, rank
+  6 at the Act 2 boss and rank 7–8 at the end. Rank 9 is a chase: a favourite unit fed several copies.
+- **Recruits** from the shop and rewards join at rank 1. Whether later recruits should join higher (for example a
+  little below the team's ranks) is decided in play tests once the whole run is built; the recruit rank is one tuning
+  value.
+- **Selling** a unit returns its price scaled by rank, on the same curve as its power: price × (rank + 3) / 4, rounded
+  down (rank 1 = its price, rank 5 = 2×, rank 9 = 3×). A rank 3 unit bought from the merchant at 3× sells for 1.5×, so
+  buying and selling never makes gold.
+
+### Wounds, deaths and hearts
+
+- **Win or draw:** units that fell are **Wounded**. A Wounded unit starts its next fight at half HP, then recovers.
+  Healing it before that fight costs 1 heart.
+- **Loss:** units that fell **die**. A Fallen screen lists them with their ranks; for each one the player pays hearts to
+  bring it back (Wounded) or lets it go. Cost by rank: 1 heart (ranks 1–3), 2 (ranks 4–6), 3 (ranks 7–9).
+- **The Act boss:** a draw counts as a loss. A loss or draw at the boss pays no gold, and the fight is retried after
+  another prep, so the boss can't be retried for income forever.
+- **Getting hearts back:** camps (+3 hearts) and events. Gear on a unit that dies returns to the inventory.
+- **No reward for losing:** losing never pays better than winning. A loss pays the floor income without the win bonus,
+  and costs units.
 
 ### The Act map
 
@@ -160,21 +220,36 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
   - **Fight:** a normal campaign fight, with prep first.
   - **Elite:** a harder fight that drops gear; the main source of gear in a run. Until gear exists (build step 5), an
     elite win offers a pick of 1 of 3 free units, one of them a higher-cost unit.
-  - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units already at 2★ for 3× their
+  - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units already at rank 3 for 3× their
     price.
-  - **Event:** a short story choice with a trade-off (e.g. lose a life for a strong unit).
-  - **Camp:** a safe stop. In Act 1: regain a life, or take +4 XP. From Act 2, upgrading one piece of gear is added.
-  - **Act boss:** ends each Act. It must be beaten: a loss or a draw costs a life, and the fight is retried after
-    another prep.
-- **Results:** a win earns the +2 gold bonus; a draw costs nothing and earns no bonus; a loss costs a life. A draw at
-  the Act boss counts as a loss for lives (it would otherwise be a free retry with income and XP), though it is still
-  recorded as a draw.
-- **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and stars). The boss is always
-  shown. Path choice can plan around counters.
+  - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
+  - **Camp:** a safe stop: restore 3 hearts, or take +4 party XP. Once gear exists, upgrading one piece of gear is
+    added.
+  - **Act boss:** ends each Act. It must be beaten: a draw counts as a loss, a loss pays no gold, and the fight is
+    retried after another prep.
+- **Results:** a win earns the +2 gold bonus and the units that fell are Wounded; a draw earns no bonus and the fallen
+  are Wounded; in a loss the fallen die unless the player brings them back with hearts. At the Act boss a draw counts
+  as a loss, though it is still recorded as a draw.
+- **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and ranks) and its threat. The
+  boss is always shown. Path choice can plan around counters.
 - **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop;
-  elites have their own early (floors 4–8) and late (floors 9–12) pools. A group's difficulty is its ratio (see
-  v3.0, item 45): early 40–70%, mid 55–80%, late 65–90%, elites 85–110%, the boss 95–115%.
-  Each group can demand a different answer (heavy armor, a fast backline dive, summoners).
+  elites have their own early (floors 4–8) and late (floors 9–12) pools. Enemy units use the same unit moves as the
+  player's roster.
+- **Every group threatens a position:** each group is built around one threat that a generic formation handles badly,
+  and the preview names it:
+  - *Dives your back line* (leapers, assassins)
+  - *Flanks an edge lane*
+  - *Punishes bunched units* (area damage)
+  - *Armored* or *Warded* (needs physical or magic damage)
+  - *Sustains* (healers to burst first)
+- **Enemy ranks rise within a stage:** each group lists its units for the first floor of its stage and how their ranks
+  rise on its later floors. The preview shows the ranks.
+- **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 40–70%, mid 55–80%, late 65–90%,
+  elites 85–110%, the boss 95–115%. Every group must sit in its band on both the first and the last floor of its
+  stage. The Balance Report's reference boards use the ranks a typical player has on that floor as well as the gold.
+- **Formation check:** the Balance Report tries each reference board in several formations (front-heavy, back-heavy,
+  spread, stacked on one edge). In every stage, each formation must lose to at least one group at the expected gold
+  and ranks.
 - **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
   start. Each boss has a twist that punishes one kind of build.
 - **Elite affixes:** elites roll a random affix (e.g. Enraged, Shielded) on top of their group, shown in the preview.
@@ -187,9 +262,10 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 
 ### Teaching and unlocks
 
-- **First run:** systems appear one at a time. Units, the shop and merging come first; the party level after a couple
-  of floors; gear at the first elite; then traits and counters. Forging starts in Act 2.
-- **Later runs:** everything is shown from floor 1 (forging still starts in Act 2).
+- **First run:** systems appear one at a time. Units, the shop and training come first; the party level after a couple
+  of floors; hearts and the Fallen screen at the first loss; gear at the first elite, with forging taught when gear
+  first appears; then traits and counters.
+- **Later runs:** everything is shown from floor 1.
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
   never add permanent power, so online stays fair: nobody's team is stronger just from playing longer.
 
@@ -199,7 +275,7 @@ Every random layer gives the player a choice (pick 1 of 3, with a reroll), and f
 comes before decisions, never inside combat.
 
 - **Leaders:** at the start of each run, pick 1 of 3 leaders. Each has a passive that bends the run's strategy (e.g.
-  "your Rogues leap twice", "the shop shows 4 cards", "start with a random 2★ unit"), and may later get its own gear
+  "your Rogues leap twice", "the shop shows 4 cards", "start with a rank 3 unit"), and may later get its own gear
   pool. New leaders are unlocked between runs. (Hearthstone Battlegrounds' heroes and The Bazaar's hero item pools are
   the models.)
 - **Boons:** three times per run (after floor 3, after the first elite win, and around floor 9), pick 1 of 3 run-wide
@@ -237,9 +313,10 @@ HUD (only in the Online Battle modal).
 
 ### Per-unit power
 
-$$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{StarMult}_{s_u} + \text{GearPower}_u\Big) \times \text{SynergyMod}_u$$
+$$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{RankMult}_{r_u} + \text{GearPower}_u\Big) \times \text{SynergyMod}_u$$
 
-- $\text{StarMult}_{s_u}$: 1★ = 1.00, 2★ = 2.15, 3★ = 4.50
+- $\text{RankMult}_{r_u}$: 1 + 0.25 × (rank − 1), so rank 1 = 1.00 and rank 9 = 3.00 (the same curve as a unit's power).
+  The scenario and dialog texts below still mention stars; they are reworded when online battles are built.
 - $\text{GearPower}_u$: sum of equipped Weapon, Armor and Trinket scores (Tier 1 stat gear, Tier 2 forged gear,
   ability-granting gear)
 - $\text{SynergyMod}_u$: 1.00 to 1.20 based on active class / origin traits on the board
@@ -318,7 +395,7 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
 
 ```
 +-----------------------------------------------------------------------------+
-| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Lives: 4] [Party Lv.3: 4/5]         |
+| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Hearts: 10] [Party Lv.3: 4/5]       |
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
 |          [Speed: 1x | 2x | 4x]                                    [FIGHT]  |
 +-----------------------------------+-----------------------------------------+
@@ -333,7 +410,7 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
 |                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
 |                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
 | RIGHT: UNIT & GEAR INSPECTOR      |             Clash / Midline             |
-| • [★★ Radiant Paladin]            +-----------------------------------------+
+| • [R3 Radiant Paladin]            +-----------------------------------------+
 | • [Wpn] [Arm] [Trinket] slots     | BENCH (8 slots) | ARMORY (Wpn/Arm/Trk)  |
 | • Base Skill + Gear Override      +-----------------------------------------+
 |                                   | SHOP: [Reroll 2g] [XP 4g] [3 Unit Cards]|
@@ -405,7 +482,10 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
 - **Animation states:** IDLE, WALK, ATTACK, CAST, HIT, DIE, with smooth tweening, a white hit-flash and a brief
   hit-stop on heavy hits.
 - **Facing:** units are drawn facing right; the enemy side shows them mirrored.
-- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and star badge (★★).
+- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar, a rank number badge, and a Wounded mark
+  on a unit that starts the fight wounded.
+- **Unit card:** rank, an XP bar, and the unit's move in one line.
+- **Fallen screen:** after a loss, lists the units that fell with their ranks and the hearts each costs to bring back.
 - **Gear pips:** 3 tiny slot pips (W / A / T) show in prep and on hover only, so fights stay readable.
 - **Fight recap:** after each fight, show each unit's damage dealt and taken and when each unit died, so a loss can be
   understood.
@@ -431,13 +511,13 @@ Assets/
       PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
       SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
       Matchmaker.cs          # progress-based queue matching + friend imbalance check
-    Run/                     # plain C#, no UnityEngine (own asmdef): shop rolls, gold, party level, star merges,
-                             # bench and board, later the dungeon map and lives
+    Run/                     # plain C#, no UnityEngine (own asmdef): shop rolls, gold, party level, ranks and
+                             # training, bench and board, the dungeon map, hearts, wounds and deaths
     Data/                    # ScriptableObject definitions: classes, origins, units, items, traits, enemy groups
     Game/                    # map, prep and battle playback components, VFX
     UI/                      # unit inspector, online battle modal, imbalance warning
   Scenes/                    # Map, and Battle (prep and combat share one screen)
-  Tests/EditMode/            # determinism, merges, TPV, matchmaking
+  Tests/EditMode/            # determinism, ranks, TPV, matchmaking
 ```
 
 ## 6. Build order
@@ -449,12 +529,16 @@ Assets/
 3. **Prep:** grid placement, bench, shop with reroll and freeze, class rotation, buying and selling, star merges, party
    level.
 4. **Act 1 run:** the branching map with all stop types, hand-made enemy groups, gold income, lives, save and resume.
+4c. **Ranks, hearts and death:** replace stars and automatic merging with ranks and training; replace lives with
+    hearts, wounds, the Fallen screen and the new run end; enemy ranks rising within a stage; the Balance Report
+    updated for ranks, both-floor bands and the formation check; a few placeholder units with new moves (a leaper and a
+    backstabber) and placeholder enemy groups with threats, so the formation check has something to measure.
 5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints. (Lore counters
    were built early, after Phase 3.)
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
-6. **Act 1 content and balance:** the ~16 Act 1 units, about 20 enemy groups, elites with random affixes, 12+ events,
-   and 2–3 possible Act 1 bosses, each with a twist.
+6. **Act 1 content and balance:** the ~24 Act 1 units (3 per class), about 20 threat-built enemy groups, elites with
+   random affixes, 12+ events, and 2–3 possible Act 1 bosses, each with a twist.
 7. **First-run teaching and unlocks between runs.**
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
    the progress-matched queue on a backend.
