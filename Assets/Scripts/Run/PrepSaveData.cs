@@ -12,7 +12,6 @@ namespace Autobattler.Run
     {
         public int gold;
         public int randomState;
-        public int nextAcquiredOrder;
         public int partyLevel;
         public int partyXp;
 
@@ -26,14 +25,13 @@ namespace Autobattler.Run
         public UnitSaveData[] units;
     }
 
-    /// <summary>One unit the player owns, as plain data: what it is, its stars, the gold spent on it, when it was acquired and its slot.</summary>
+    /// <summary>One unit the player owns, as plain data: what it is, its rank, its XP toward the next rank and its slot.</summary>
     [Serializable]
     public sealed class UnitSaveData
     {
         public string unitId;
-        public int starLevel;
-        public int goldSpent;
-        public int acquiredOrder;
+        public int rank;
+        public int xp;
 
         /// <summary>True for a bench slot (<see cref="benchIndex"/>), false for a board cell (<see cref="column"/>, <see cref="row"/>).</summary>
         public bool onBench;

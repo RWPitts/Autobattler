@@ -13,7 +13,7 @@ namespace Autobattler.Run.Tests
             return Event(
                 "shrine",
                 Choice("gold", EventEffect.Gold(4)),
-                Choice("bargain", EventEffect.Lives(-1), EventEffect.RandomUnit(2)),
+                Choice("bargain", EventEffect.Lives(-1), EventEffect.RandomUnit(3)),
                 Choice("pay", EventEffect.Gold(-3), EventEffect.Xp(4)));
         }
 
@@ -85,8 +85,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Lives, Is.EqualTo(3));
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit, Is.Not.Null);
-            Assert.That(unit.StarLevel, Is.EqualTo(2));
-            Assert.That(unit.GoldSpent, Is.EqualTo(0));
+            Assert.That(unit.Rank, Is.EqualTo(3));
             Assert.That(new List<UnitClass>(run.Prep.Classes), Does.Contain(unit.Entry.Class));
         }
 

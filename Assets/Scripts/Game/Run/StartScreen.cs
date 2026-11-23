@@ -55,8 +55,9 @@ namespace Autobattler
         {
             status = saveStatus;
             continueRun.style.display = status == SaveStatus.Valid ? DisplayStyle.Flex : DisplayStyle.None;
-            message.text = status == SaveStatus.Invalid ? GameText.Get("start.save_invalid") : string.Empty;
-            message.style.display = status == SaveStatus.Invalid ? DisplayStyle.Flex : DisplayStyle.None;
+            bool hasProblem = status == SaveStatus.Invalid || status == SaveStatus.OldVersion;
+            message.text = status == SaveStatus.OldVersion ? GameText.Get("start.save_old") : status == SaveStatus.Invalid ? GameText.Get("start.save_invalid") : string.Empty;
+            message.style.display = hasProblem ? DisplayStyle.Flex : DisplayStyle.None;
             confirm.Hide();
             screen.style.display = DisplayStyle.Flex;
         }

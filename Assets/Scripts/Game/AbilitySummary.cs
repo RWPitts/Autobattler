@@ -6,13 +6,13 @@ namespace Autobattler
 {
     /// <summary>
     /// Builds the inspector's one-line description of a unit's ability, such as "At 60 mana: 90 magic damage to an area
-    /// around the target", from the ability's effects. Amounts use the unit's star level. Every word comes from a
+    /// around the target", from the ability's effects. Amounts use the unit's rank. Every word comes from a
     /// Text.csv template (<c>ability.summary.*</c>, <c>ability.effect.*</c>), looked up through the function it is given.
     /// </summary>
     public static class AbilitySummary
     {
         /// <param name="text">Turns a text key into its template, such as <c>GameText.Get</c>.</param>
-        public static string Build(UnitDefinition definition, int starLevel, Func<string, string> text)
+        public static string Build(UnitDefinition definition, int rank, Func<string, string> text)
         {
             AbilityDefinition ability = definition.Ability;
             if (ability == null)
@@ -23,16 +23,16 @@ namespace Autobattler
             string description = null;
             foreach (AbilityEffect effect in ability.Effects)
             {
-                string phrase = Describe(effect, starLevel, text);
+                string phrase = Describe(effect, rank, text);
                 description = description == null ? phrase : Fill(text("ability.summary.then"), description, phrase);
             }
 
             return Fill(text("ability.summary.format"), definition.MaxMana, description);
         }
 
-        private static string Describe(AbilityEffect effect, int starLevel, Func<string, string> text)
+        private static string Describe(AbilityEffect effect, int rank, Func<string, string> text)
         {
-            int scaled = SimulationRules.ScaleByStars(effect.Amount, starLevel);
+            int scaled = SimulationRules.ScaleByRank(effect.Amount, rank);
             switch (effect.Kind)
             {
                 case AbilityEffectKind.Damage:

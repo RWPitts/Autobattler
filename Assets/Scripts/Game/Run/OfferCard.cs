@@ -6,8 +6,7 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// One unit on offer at the merchant or an elite reward: the unit's shape, price (or Free), name, class, star pips, a
-    /// merge badge when taking it would merge, and what pressing it does. It is built from the same card look as the
+    /// One unit on offer at the merchant or an elite reward: the unit's shape, price (or Free), name, class, rank badge and what pressing it does. It is built from the same card look as the
     /// shop's cards; a card whose unit was taken is shown empty.
     /// </summary>
     public sealed class OfferCard
@@ -21,9 +20,7 @@ namespace Autobattler
         private readonly Label price;
         private readonly Label name;
         private readonly Label unitClass;
-        private readonly VisualElement stars;
-        private readonly VisualElement badge;
-        private readonly VisualElement badgePips;
+        private readonly VisualElement rank;
         private readonly Label action;
 
         public OfferCard(Action clicked, Action<bool> hovered)
@@ -45,15 +42,11 @@ namespace Autobattler
 
             name = Label("card-name");
             unitClass = Label("card-class");
-            stars = Child("offer-stars");
-            badge = Child("card-badge");
-            badgePips = Child("card-badge-pips");
-            badge.Add(badgePips);
+            rank = Child("offer-rank");
             action = Label("offer-action");
             button.Add(name);
             button.Add(unitClass);
-            button.Add(stars);
-            button.Add(badge);
+            button.Add(rank);
             button.Add(action);
         }
 
@@ -65,11 +58,10 @@ namespace Autobattler
             button.AddToClassList(EMPTY_CLASS);
         }
 
-        /// <param name="mergeStar">The star level taking the unit would merge into (2 or 3), or 0 for none.</param>
         /// <param name="actionText">What pressing the card does ("Buy", "Take").</param>
         /// <param name="isBlocked">The unit cannot be taken now for lack of room: the action is shown dimmed (pressing it explains why).</param>
         /// <param name="isUnaffordable">The price is more than the player's gold: it is shown in red.</param>
-        public void Show(UnitAsset asset, UnitOffer offer, Color tint, int mergeStar, string actionText, bool isBlocked, bool isUnaffordable)
+        public void Show(UnitAsset asset, UnitOffer offer, Color tint, string actionText, bool isBlocked, bool isUnaffordable)
         {
             button.RemoveFromClassList(EMPTY_CLASS);
             button.EnableInClassList(BLOCKED_CLASS, isBlocked);
@@ -78,13 +70,7 @@ namespace Autobattler
             price.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
             name.text = GameText.Get(asset.NameKey);
             unitClass.text = ClassText.NameOf(asset.UnitClass);
-            UnitIcons.ShowStars(stars, offer.StarLevel);
-            badge.style.display = mergeStar > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            if (mergeStar > 0)
-            {
-                UnitIcons.ShowStars(badgePips, mergeStar);
-            }
-
+            UnitIcons.ShowRank(rank, offer.Rank);
             action.text = actionText;
         }
 

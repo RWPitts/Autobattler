@@ -13,7 +13,7 @@ namespace Autobattler.Tests
         private const string CONTENT_PATH = "Assets/Data/Run/Temp_RunContent.asset";
         private const int MIN_TEAM_SIZE = 3;
         private const int MAX_TEAM_SIZE = 6;
-        private const int MAX_COMPARED_STAR = 2;
+        private static readonly int[] COMPARED_RANKS = { 1, 4 };
 
         private BalanceFights fights;
 
@@ -26,41 +26,41 @@ namespace Autobattler.Tests
         }
 
         [TestCase(1)]
-        [TestCase(2)]
-        public void NoUnitWinsAllItsDuelsAndNoUnitLosesThemAll(int star)
+        [TestCase(4)]
+        public void NoUnitWinsAllItsDuelsAndNoUnitLosesThemAll(int rank)
         {
-            var matrix = new DuelMatrix(fights, star);
+            var matrix = new DuelMatrix(fights, rank);
 
             for (int unit = 0; unit < matrix.Entries.Count; unit++)
             {
-                string name = matrix.Entries[unit].Class + " at " + star + " star";
+                string name = matrix.Entries[unit].Class + " at rank " + rank;
                 Assert.Less(matrix.DuelsWon(unit), matrix.OpponentCount, name + " wins every duel");
                 Assert.Greater(matrix.DuelsWon(unit), 0, name + " wins no duel");
             }
         }
 
         [Test]
-        public void TeamsOfThreeGoldUnitsBeatTeamsOfOneGoldUnitsOfTheSameSizeAndStar()
+        public void TeamsOfThreeGoldUnitsBeatTeamsOfOneGoldUnitsOfTheSameSizeAndRank()
         {
             AssertTierTeamsWin(3, 1);
         }
 
         [Test]
-        public void TeamsOfTwoGoldUnitsBeatTeamsOfOneGoldUnitsOfTheSameSizeAndStar()
+        public void TeamsOfTwoGoldUnitsBeatTeamsOfOneGoldUnitsOfTheSameSizeAndRank()
         {
             AssertTierTeamsWin(2, 1);
         }
 
         [Test]
-        public void TeamsOfThreeGoldUnitsBeatTeamsOfTwoGoldUnitsOfTheSameSizeAndStar()
+        public void TeamsOfThreeGoldUnitsBeatTeamsOfTwoGoldUnitsOfTheSameSizeAndRank()
         {
             AssertTierTeamsWin(3, 2);
         }
 
         [Test]
-        public void AtEqualGoldAThreeGoldUnitAtOneStarBeatsAOneGoldUnitAtTwoStarsInAtLeastAThirdOfTheMatchups()
+        public void AtEqualGoldAThreeGoldUnitAtRankOneBeatsAOneGoldUnitTrainedWithTwoCopiesInAtLeastAThirdOfTheMatchups()
         {
-            var matchups = new CostMatchups(fights).DearOneStarVsCheapTwoStar();
+            var matchups = new CostMatchups(fights).DearRankOneVsCheapTrained();
 
             int won = 0;
             foreach (CostMatchup matchup in matchups)
@@ -75,14 +75,14 @@ namespace Autobattler.Tests
         private void AssertTierTeamsWin(int price, int againstPrice)
         {
             var costs = new CostMatchups(fights);
-            for (int star = 1; star <= MAX_COMPARED_STAR; star++)
+            foreach (int rank in COMPARED_RANKS)
             {
                 for (int size = MIN_TEAM_SIZE; size <= MAX_TEAM_SIZE; size++)
                 {
-                    TrialTally? tally = costs.TierTeams(price, againstPrice, size, star);
+                    TrialTally? tally = costs.TierTeams(price, againstPrice, size, rank);
 
                     Assert.IsTrue(tally.HasValue, "the catalog has no " + price + " or " + againstPrice + " gold unit");
-                    Assert.IsTrue(tally.Value.IsWon, price + " gold team lost to " + againstPrice + " gold team: " + size + " units, " + star + " star, " + tally.Value);
+                    Assert.IsTrue(tally.Value.IsWon, price + " gold team lost to " + againstPrice + " gold team: " + size + " units, rank " + rank + ", " + tally.Value);
                 }
             }
         }

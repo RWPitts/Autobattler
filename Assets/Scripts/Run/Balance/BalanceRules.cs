@@ -15,6 +15,12 @@ namespace Autobattler.Run
         /// <summary>The share of a player's gold that ends up in units (the rest goes on rerolls, XP and spare copies).</summary>
         public const int UNIT_SPEND_PERCENT = 70;
 
+        /// <summary>The XP a unit that is fielded for a won fight earns: 2 for being on the board and 1 for the win.</summary>
+        public const int WON_FIGHT_UNIT_XP = RunRules.FIGHT_UNIT_XP + RunRules.WIN_UNIT_XP;
+
+        /// <summary>The fights of a typical Act 1 path: about half the 13 floors are fights.</summary>
+        public const int TYPICAL_PATH_FIGHTS = 9;
+
         /// <summary>The ratio shown when no reference board beats a group.</summary>
         public const int NO_WINNING_BOARD_PERCENT = 999;
     }

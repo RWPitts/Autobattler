@@ -7,7 +7,7 @@ namespace Autobattler
 {
     /// <summary>
     /// One hand-made enemy team of the Act as an asset: which stops can draw it (normal fights of a stage, elites or the
-    /// boss) and its units, star levels and cells. <see cref="ToGroup"/> makes the run rules' plain <see cref="EnemyGroup"/>.
+    /// boss) and its units, ranks and cells. <see cref="ToGroup"/> makes the run rules' plain <see cref="EnemyGroup"/>.
     /// </summary>
     [CreateAssetMenu(fileName = "EnemyGroup", menuName = "Autobattler/Run/Enemy Group")]
     public sealed class EnemyGroupAsset : ScriptableObject
@@ -29,6 +29,12 @@ namespace Autobattler
         public GroupStage Stage => stage;
         public EnemyTeam Team => team;
 
+        /// <summary>The group's team as it is on a floor: every unit at the rank it has there.</summary>
+        public EnemyTeam TeamOnFloor(int floor)
+        {
+            return team.AtFloor(floor, RunRules.FirstFloorOfGroup(kind, stage));
+        }
+
         public EnemyGroup ToGroup()
         {
             var placements = new List<EnemyPlacement>();
@@ -39,7 +45,7 @@ namespace Autobattler
                     throw new InvalidOperationException("The enemy group " + name + " has a placement without a unit.");
                 }
 
-                placements.Add(new EnemyPlacement(entry.Unit.NameKey, entry.StarLevel, entry.Cell));
+                placements.Add(new EnemyPlacement(entry.Unit.NameKey, entry.Rank, entry.RiseEvery, entry.RiseStep, entry.Cell));
             }
 
             return new EnemyGroup(id, kind, stage, placements);

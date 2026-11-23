@@ -27,35 +27,35 @@
         <ui:VisualElement name="bench" class="bench">
             <ui:VisualElement name="bench-slot-0" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-1" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-2" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-3" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-4" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-5" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-6" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-7" class="bench-slot">
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="star-pips" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="shop-row" class="shop-row">
@@ -66,9 +66,6 @@
                 </ui:VisualElement>
                 <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
-                <ui:VisualElement name="card-badge" class="card-badge" picking-mode="Ignore">
-                    <ui:VisualElement name="card-badge-pips" class="card-badge-pips" picking-mode="Ignore" />
-                </ui:VisualElement>
             </ui:Button>
             <ui:Button name="shop-card-1" class="shop-card">
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
@@ -77,9 +74,6 @@
                 </ui:VisualElement>
                 <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
-                <ui:VisualElement name="card-badge" class="card-badge" picking-mode="Ignore">
-                    <ui:VisualElement name="card-badge-pips" class="card-badge-pips" picking-mode="Ignore" />
-                </ui:VisualElement>
             </ui:Button>
             <ui:Button name="shop-card-2" class="shop-card">
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
@@ -88,9 +82,6 @@
                 </ui:VisualElement>
                 <ui:Label name="card-name" class="card-name" picking-mode="Ignore" />
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
-                <ui:VisualElement name="card-badge" class="card-badge" picking-mode="Ignore">
-                    <ui:VisualElement name="card-badge-pips" class="card-badge-pips" picking-mode="Ignore" />
-                </ui:VisualElement>
             </ui:Button>
             <ui:Button name="reroll-button" class="shop-button">
                 <ui:Label name="reroll-title" class="shop-button-title" picking-mode="Ignore" />
@@ -106,6 +97,7 @@
             </ui:Button>
             <ui:Label name="sell-label" class="sell-label" picking-mode="Ignore" />
         </ui:VisualElement>
+        <ui:Label name="train-preview" class="train-preview" picking-mode="Ignore" />
         <ui:VisualElement name="effects-layer" class="effects-layer" picking-mode="Ignore" />
         <ui:Label name="levelup-label" class="levelup-label" picking-mode="Ignore" />
         <ui:Label name="toast" class="toast" picking-mode="Ignore" />
@@ -120,11 +112,15 @@
             <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
                 <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
                 <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
-                <ui:VisualElement class="inspector-star-row" picking-mode="Ignore">
-                    <ui:VisualElement name="inspector-pips" class="star-pips star-pips--inline" picking-mode="Ignore" />
-                    <ui:Label name="inspector-stars" class="inspector-class" picking-mode="Ignore" />
+                <ui:VisualElement class="inspector-rank-row" picking-mode="Ignore">
+                    <ui:VisualElement name="inspector-rank-badge" class="rank-holder rank-holder--inline" picking-mode="Ignore" />
+                    <ui:Label name="inspector-rank" class="inspector-class" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="inspector-xp" class="inspector-xp" picking-mode="Ignore">
+            <ui:VisualElement name="inspector-xp-fill" class="inspector-xp-fill" picking-mode="Ignore" />
+            <ui:Label name="inspector-xp-text" class="inspector-xp-text" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="inspector-counters" class="inspector-counters" picking-mode="Ignore">
             <ui:Label name="inspector-strong" class="inspector-counter" picking-mode="Ignore" />
@@ -153,7 +149,7 @@
         <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
         <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
-        <ui:Label name="inspector-merge" class="inspector-merge" picking-mode="Ignore" />
+        <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
         <ui:Button name="inspector-sell" class="sell-button" />
     </ui:VisualElement>
 </ui:UXML>

@@ -8,8 +8,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The panel of the merchant and of an elite reward: three units on offer as cards you can hover (the inspector shows
-    /// the unit) and press (buy, or take), your army under them, and Leave (or Skip). At a reward, taking a unit that
-    /// completes a merge asks first. A refused unit shows its reason.
+    /// the unit) and press (buy, or take), your army under them, and Leave (or Skip). A refused unit shows its reason.
     /// </summary>
     public sealed class OfferPanel
     {
@@ -20,7 +19,6 @@ namespace Autobattler
         private readonly List<OfferCard> cards = new List<OfferCard>();
         private readonly ArmyStrip army;
         private readonly UnitInspector inspector;
-        private readonly ConfirmDialog confirm;
         private readonly Toast toast;
         private readonly StopFeedback feedback;
         private readonly Action<float> hold;
@@ -31,7 +29,7 @@ namespace Autobattler
         private Slot? lastSlot;
 
         /// <param name="hold">Asks the screen to wait this many seconds before it moves on from the next change, so the feedback can be seen.</param>
-        public OfferPanel(VisualElement root, UnitInspector inspector, ConfirmDialog confirm, Toast toast, StopFeedback feedback, Action<float> hold, Color tint)
+        public OfferPanel(VisualElement root, UnitInspector inspector, Toast toast, StopFeedback feedback, Action<float> hold, Color tint)
         {
             panel = root.Q("offer-panel");
             title = panel.Q<Label>("offer-title");
@@ -39,7 +37,6 @@ namespace Autobattler
             leave = panel.Q<Button>("offer-leave");
             army = new ArmyStrip(panel.Q("army-strip"), panel.Q<Label>("army-title"));
             this.inspector = inspector;
-            this.confirm = confirm;
             this.toast = toast;
             this.feedback = feedback;
             this.hold = hold;
@@ -78,9 +75,8 @@ namespace Autobattler
                     continue;
                 }
 
-                int mergeStar = run.MergeStarIfTaken(i);
-                bool isBlocked = mergeStar == 0 && !run.Prep.Roster.HasFreeBenchSlot;
-                cards[i].Show(catalog.Get(offer.Entry.Id), offer, tint, mergeStar, actionText, isBlocked, run.Prep.Gold < offer.Price);
+                bool isBlocked = !run.Prep.Roster.HasFreeBenchSlot;
+                cards[i].Show(catalog.Get(offer.Entry.Id), offer, tint, actionText, isBlocked, run.Prep.Gold < offer.Price);
             }
 
             army.Show(run.Prep, catalog, tint);
@@ -103,7 +99,7 @@ namespace Autobattler
                 return;
             }
 
-            inspector.Show(InspectorSubject.Offer(catalog.Get(offer.Entry.Id), offer, tint, run.MergeStarIfTaken(index)));
+            inspector.Show(InspectorSubject.Offer(catalog.Get(offer.Entry.Id), offer, tint, run.Prep.Roster.Owns(offer.Entry)));
         }
 
         private void Choose(int index)
@@ -113,17 +109,10 @@ namespace Autobattler
                 return;
             }
 
-            int mergeStar = run.MergeStarIfTaken(index);
-            if (run.Phase == RunPhase.EliteReward && mergeStar > 0)
-            {
-                confirm.Ask(GameText.Format("reward.merge_confirm", mergeStar), GameText.Get("reward.merge_confirm.yes"), () => Take(index, mergeStar));
-                return;
-            }
-
-            Take(index, mergeStar);
+            Take(index);
         }
 
-        private void Take(int index, int mergeStar)
+        private void Take(int index)
         {
             Rect cardArea = cards[index].Element.worldBound;
             bool isPaid = run.Offers[index].Price > 0;
@@ -144,7 +133,7 @@ namespace Autobattler
 
             cards[index].ShowTaken();
             army.Show(run.Prep, catalog, tint);
-            feedback.UnitTaken(cardArea, isPaid, lastSlot.HasValue ? army.ElementOf(lastSlot.Value) : null, mergeStar);
+            feedback.UnitTaken(cardArea, isPaid, lastSlot.HasValue ? army.ElementOf(lastSlot.Value) : null);
         }
 
         private void Leave()
@@ -164,7 +153,7 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Remembers where the last unit taken in landed (its bench slot, or the slot a merge produced), to pop it.</summary>
+        /// <summary>Remembers which bench slot the last unit taken in landed in, to pop it.</summary>
         private void Watch(PrepState prep)
         {
             if (boundPrep == prep)
@@ -175,12 +164,10 @@ namespace Autobattler
             if (boundPrep != null)
             {
                 boundPrep.OnUnitBought -= HandleUnitBought;
-                boundPrep.OnMerged -= HandleMerged;
             }
 
             boundPrep = prep;
             boundPrep.OnUnitBought += HandleUnitBought;
-            boundPrep.OnMerged += HandleMerged;
         }
 
         private void HandleUnitBought(Slot slot)
@@ -188,9 +175,5 @@ namespace Autobattler
             lastSlot = slot;
         }
 
-        private void HandleMerged(MergeInfo merge)
-        {
-            lastSlot = merge.Target;
-        }
     }
 }

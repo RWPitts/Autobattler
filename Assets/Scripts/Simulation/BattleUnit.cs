@@ -10,12 +10,12 @@ namespace Autobattler.Simulation
             Id = id;
             Team = team;
             Definition = placement.Definition;
-            StarLevel = placement.StarLevel;
+            Rank = placement.Rank;
             Cell = placement.Cell;
             Ability = placement.AbilityOverride ?? Definition.Ability;
 
-            MaxHp = ScaleByStars(Definition.MaxHp);
-            AttackDamage = ScaleByStars(Definition.AttackDamage);
+            MaxHp = ScaleByRank(Definition.MaxHp);
+            AttackDamage = ScaleByRank(Definition.AttackDamage);
             Hp = MaxHp;
             IsAlive = true;
 
@@ -25,7 +25,7 @@ namespace Autobattler.Simulation
         public int Id { get; }
         public Team Team { get; }
         public UnitDefinition Definition { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
         public AbilityDefinition Ability { get; }
         public int MaxHp { get; }
         public int AttackDamage { get; }
@@ -48,10 +48,10 @@ namespace Autobattler.Simulation
 
         public bool IsManaFull => Ability != null && Definition.MaxMana > 0 && Mana >= Definition.MaxMana;
 
-        /// <summary>Scales a 1-star amount (HP, attack damage, ability damage or healing) to this unit's star level, rounding down.</summary>
-        public int ScaleByStars(int oneStarAmount)
+        /// <summary>Scales a rank 1 amount (HP, attack damage, ability damage or healing) to this unit's rank, rounding down.</summary>
+        public int ScaleByRank(int rankOneAmount)
         {
-            return SimulationRules.ScaleByStars(oneStarAmount, StarLevel);
+            return SimulationRules.ScaleByRank(rankOneAmount, Rank);
         }
 
         public void GainMana(int amount)

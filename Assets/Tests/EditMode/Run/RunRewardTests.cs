@@ -5,7 +5,7 @@ using static Autobattler.Run.Tests.RunTestPlay;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>What an elite win offers (a free pick of 3 units) and what the merchant sells (3 units at 2 stars for 3 times the price).</summary>
+    /// <summary>What an elite win offers (a free pick of 3 units) and what the merchant sells (3 units at rank 3 for 3 times the price).</summary>
     public class RunRewardTests
     {
         /// <summary>Quiet events, so no event on the way to a stop hands the player a unit or changes lives.</summary>
@@ -43,7 +43,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AnEliteWinOffersThreeFreeOneStarUnitsOfTheRunsClasses()
+        public void AnEliteWinOffersThreeFreeRecruitsOfTheRunsClasses()
         {
             for (int seed = 1; seed <= 30; seed++)
             {
@@ -54,7 +54,7 @@ namespace Autobattler.Run.Tests
                 foreach (UnitOffer offer in run.Offers)
                 {
                     Assert.That(classes, Does.Contain(offer.Entry.Class), "seed " + seed);
-                    Assert.That(offer.StarLevel, Is.EqualTo(1));
+                    Assert.That(offer.Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
                     Assert.That(offer.Price, Is.EqualTo(0));
                 }
             }
@@ -116,8 +116,7 @@ namespace Autobattler.Run.Tests
 
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit.Entry, Is.SameAs(offer.Entry));
-            Assert.That(unit.StarLevel, Is.EqualTo(1));
-            Assert.That(unit.GoldSpent, Is.EqualTo(0));
+            Assert.That(unit.Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.Offers, Is.Empty);
@@ -175,60 +174,28 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheMergePreviewNamesTheStarTheOfferWouldMakeAndTakingItMerges()
+        public void AnOfferForAUnitTheRunOwnsIsJustAnotherUnitOnTheBench()
         {
             RunState run = AtEliteReward();
             CatalogEntry entry = run.Offers[0].Entry;
             run.Prep.AcquireUnit(entry, 1, 0);
             run.Prep.AcquireUnit(entry, 1, 0);
 
-            Assert.That(run.MergeStarIfTaken(0), Is.EqualTo(2));
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(2), "asking changes nothing");
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(1));
-            Assert.That(run.Prep.Roster.Get(RunTestSupport.Bench(0)).StarLevel, Is.EqualTo(2));
+            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(3), "nothing merges");
+            Assert.That(run.Prep.Roster.Get(RunTestSupport.Bench(2)).Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
         }
 
         [Test]
-        public void ACascadingMergeIsPreviewedAsThreeStars()
-        {
-            RunState run = AtEliteReward();
-            CatalogEntry entry = run.Offers[0].Entry;
-            run.Prep.AcquireUnit(entry, 1, 0);
-            run.Prep.AcquireUnit(entry, 1, 0);
-            run.Prep.AcquireUnit(entry, 2, 0);
-            run.Prep.AcquireUnit(entry, 2, 0);
-
-            Assert.That(run.MergeStarIfTaken(0), Is.EqualTo(3));
-            run.TakeOffer(0);
-
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(1));
-            Assert.That(run.Prep.Roster.Get(RunTestSupport.Bench(0)).StarLevel, Is.EqualTo(3));
-        }
-
-        [Test]
-        public void ANonMergingOfferPreviewsAsZero()
-        {
-            RunState run = AtEliteReward();
-
-            Assert.That(run.MergeStarIfTaken(0), Is.EqualTo(0));
-            Assert.That(run.MergeStarIfTaken(-1), Is.EqualTo(0));
-            Assert.That(run.MergeStarIfTaken(5), Is.EqualTo(0));
-        }
-
-        [Test]
-        public void WithAFullBenchAnOfferNeedingASlotIsRefusedAndStaysOffered()
+        public void WithAFullBenchEveryOfferIsRefusedAndStaysOffered()
         {
             RunState run = AtEliteReward();
             FillBench(run, Content);
 
             for (int i = 0; i < 3; i++)
             {
-                if (run.MergeStarIfTaken(i) == 0)
-                {
-                    Assert.That(run.TakeOffer(i), Is.EqualTo(RunResult.BenchFull));
-                }
+                Assert.That(run.TakeOffer(i), Is.EqualTo(RunResult.BenchFull));
             }
 
             Assert.That(run.Phase, Is.EqualTo(RunPhase.EliteReward));
@@ -236,44 +203,19 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void WithAFullBenchAnOfferThatCompletesAMergeCanStillBeTaken()
-        {
-            RunState run = AtEliteReward();
-            CatalogEntry entry = run.Offers[0].Entry;
-            run.Prep.AcquireUnit(entry, 1, 0);
-            run.Prep.AcquireUnit(entry, 1, 0);
-            foreach (CatalogEntry other in Content.Units.Entries)
-            {
-                if (other != entry && run.Prep.Classes.Contains(other.Class) && run.Prep.Roster.HasFreeBenchSlot)
-                {
-                    run.Prep.AcquireUnit(other, 1, 0);
-                }
-            }
-
-            Assert.That(run.Prep.Roster.HasFreeBenchSlot, Is.False);
-            Assert.That(run.MergeStarIfTaken(0), Is.EqualTo(2));
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
-        }
-
-        [Test]
         public void AFullBenchOfferCanBeTakenAfterASlotIsFreed()
         {
             RunState run = AtEliteReward();
             FillBench(run, Content);
-            int index = 0;
-            while (run.MergeStarIfTaken(index) != 0)
-            {
-                index++;
-            }
 
-            Assert.That(run.TakeOffer(index), Is.EqualTo(RunResult.BenchFull));
+            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.BenchFull));
             run.Prep.SellUnit(RunTestSupport.Bench(7));
 
-            Assert.That(run.TakeOffer(index), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
         }
 
         [Test]
-        public void TheMerchantSellsThreeTwoStarUnitsAtThreeTimesTheirPrice()
+        public void TheMerchantSellsThreeRankThreeUnitsAtThreeTimesTheirPrice()
         {
             for (int seed = 1; seed <= 20; seed++)
             {
@@ -284,7 +226,7 @@ namespace Autobattler.Run.Tests
                 foreach (UnitOffer offer in run.Offers)
                 {
                     Assert.That(classes, Does.Contain(offer.Entry.Class));
-                    Assert.That(offer.StarLevel, Is.EqualTo(2));
+                    Assert.That(offer.Rank, Is.EqualTo(RunRules.MERCHANT_RANK));
                     Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Price));
                 }
             }
@@ -302,7 +244,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Prep.Gold, Is.EqualTo(gold - offer.Price));
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit.Entry, Is.SameAs(offer.Entry));
-            Assert.That(unit.StarLevel, Is.EqualTo(2));
+            Assert.That(unit.Rank, Is.EqualTo(RunRules.MERCHANT_RANK));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Merchant));
             Assert.That(run.Offers[0], Is.Null);
             Assert.That(OfferedCount(run), Is.EqualTo(2));
@@ -361,49 +303,28 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMerchantUnitThatCompletesAMergeIsPreviewedAndMerges()
+        public void AMerchantUnitSellsBackForHalfAgainItsCatalogPriceSoBuyingAndSellingNeverMakesGold()
         {
             RunState run = AtMerchant();
             CatalogEntry entry = run.Offers[0].Entry;
-            run.Prep.AcquireUnit(entry, 2, 0);
-            run.Prep.AcquireUnit(entry, 2, 0);
-
-            Assert.That(run.MergeStarIfTaken(0), Is.EqualTo(3));
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
-
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(1));
-            OwnedUnit merged = run.Prep.Roster.Get(RunTestSupport.Bench(0));
-            Assert.That(merged.StarLevel, Is.EqualTo(3));
-            Assert.That(merged.GoldSpent, Is.EqualTo(RunRules.MerchantPrice(entry.Price)));
-        }
-
-        [Test]
-        public void AMerchantUnitSellsForWhatItCost()
-        {
-            RunState run = AtMerchant();
-            UnitOffer offer = run.Offers[0];
             int gold = run.Prep.Gold;
-            run.TakeOffer(0);
 
+            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
             run.Prep.SellUnit(RunTestSupport.Bench(0));
 
-            Assert.That(run.Prep.Gold, Is.EqualTo(gold));
-            Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Price), "three copies' worth");
+            Assert.That(run.Prep.Gold, Is.EqualTo(gold - RunRules.MerchantPrice(entry.Price) + UnitXp.SellPrice(entry.Price, RunRules.MERCHANT_RANK)));
+            Assert.That(run.Prep.Gold, Is.LessThan(gold));
         }
 
+
         [Test]
-        public void WithAFullBenchAMerchantUnitIsRefusedUnlessItMerges()
+        public void WithAFullBenchAMerchantUnitIsRefused()
         {
             RunState run = AtMerchant();
             FillBench(run, Content);
-            int index = 0;
-            while (run.MergeStarIfTaken(index) != 0)
-            {
-                index++;
-            }
 
-            Assert.That(run.TakeOffer(index), Is.EqualTo(RunResult.BenchFull));
-            Assert.That(run.Offers[index], Is.Not.Null);
+            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.BenchFull));
+            Assert.That(run.Offers[0], Is.Not.Null);
         }
 
         private static int MostExpensiveOffer(RunState run)

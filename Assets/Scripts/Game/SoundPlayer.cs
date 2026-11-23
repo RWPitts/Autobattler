@@ -20,8 +20,8 @@ namespace Autobattler
         // The prep screen's sounds. New cues go at the end: the numbers are saved in the scene.
         Coin,
         CoinSell,
-        MergeChime,
-        MergeFanfare,
+        Train,
+        RankUp,
         LevelUp,
         Shuffle,
         Thud,

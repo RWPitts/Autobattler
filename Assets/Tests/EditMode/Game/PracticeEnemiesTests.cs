@@ -37,17 +37,17 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void OnlyTheLastTeamHasTwoStarUnits()
+        public void OnlyTheLastTeamHasRankFourUnits()
         {
             for (int round = 1; round <= enemies.Count; round++)
             {
-                bool hasTwoStar = false;
+                bool hasRankFour = false;
                 foreach (PlacementEntry placement in enemies.TeamForRound(round).Placements)
                 {
-                    hasTwoStar |= placement.StarLevel == 2;
+                    hasRankFour |= placement.Rank == 4;
                 }
 
-                Assert.AreEqual(round == enemies.Count, hasTwoStar, "round " + round);
+                Assert.AreEqual(round == enemies.Count, hasRankFour, "round " + round);
             }
         }
 

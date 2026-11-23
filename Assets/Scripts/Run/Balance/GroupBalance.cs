@@ -1,16 +1,17 @@
 namespace Autobattler.Run
 {
     /// <summary>
-    /// How hard one enemy group is: the gold of the cheapest reference board that beats it, as a share of the unit gold a
-    /// player has at the group's reference floor, and whether that share sits in the group's target band.
+    /// How hard one enemy group is on one floor: the gold of the cheapest reference board that beats it, as a share of
+    /// the unit gold a player has on that floor, and whether that share sits in the group's target band. The reference
+    /// boards' units have the fight XP of a unit fielded since floor 1.
     /// </summary>
     public sealed class GroupBalance
     {
-        public GroupBalance(EnemyGroup group, int referenceFloor, int expectedUnitGold, int boardSize, ReferenceWin win)
+        public GroupBalance(EnemyGroup group, int floor, int expectedUnitGold, int boardSize, ReferenceWin win)
         {
             Group = group;
             Band = BalanceTargets.BandOf(BalanceTargets.TierOf(group));
-            ReferenceFloor = referenceFloor;
+            Floor = floor;
             ExpectedUnitGold = expectedUnitGold;
             BoardSize = boardSize;
             Win = win;
@@ -18,10 +19,10 @@ namespace Autobattler.Run
 
         public EnemyGroup Group { get; }
         public BalanceBand Band { get; }
-        public int ReferenceFloor { get; }
+        public int Floor { get; }
         public int ExpectedUnitGold { get; }
 
-        /// <summary>The most units a player without bought XP can place on the reference floor.</summary>
+        /// <summary>The most units a player without bought XP can place on the floor.</summary>
         public int BoardSize { get; }
 
         /// <summary>The cheapest reference board that beats the group, or null when none does.</summary>

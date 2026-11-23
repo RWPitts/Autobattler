@@ -247,7 +247,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMerchantUnitsStarsGoldSpentAndPlaceSurviveTheSave()
+        public void AMerchantUnitsRankXpAndPlaceSurviveTheSave()
         {
             RunContent quiet = RunTestContent.Create(QuietEvent());
             RunState run = RunState.Start(quiet, 3);
@@ -260,8 +260,8 @@ namespace Autobattler.Run.Tests
             OwnedUnit unit = LoadFromJson(quiet, Json(run)).Prep.Roster.Get(RunTestSupport.Board(2, 2));
 
             Assert.That(unit.Entry.Id, Is.EqualTo(offer.Entry.Id));
-            Assert.That(unit.StarLevel, Is.EqualTo(2));
-            Assert.That(unit.GoldSpent, Is.EqualTo(offer.Price));
+            Assert.That(unit.Rank, Is.EqualTo(RunRules.MERCHANT_RANK));
+            Assert.That(unit.Xp, Is.EqualTo(0));
         }
 
         [Test]
@@ -350,7 +350,7 @@ namespace Autobattler.Run.Tests
             AssertRefused(unknownUnit);
 
             RunSaveData unknownOwned = SavedAtFirstPrep();
-            unknownOwned.prep.units = new[] { new UnitSaveData { unitId = "NoSuchUnit", starLevel = 1, onBench = true } };
+            unknownOwned.prep.units = new[] { new UnitSaveData { unitId = "NoSuchUnit", rank = 1, onBench = true } };
             AssertRefused(unknownOwned);
         }
 
@@ -405,27 +405,27 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ASaveWithUnitsInImpossibleSlotsIsRefused()
         {
-            UnitSaveData unit = new UnitSaveData { unitId = "Paladin1", starLevel = 1, onBench = true, benchIndex = 0 };
+            UnitSaveData unit = new UnitSaveData { unitId = "Paladin1", rank = 1, onBench = true, benchIndex = 0 };
 
             RunSaveData twoInOneSlot = SavedAtFirstPrep();
-            twoInOneSlot.prep.nextAcquiredOrder = 5;
             twoInOneSlot.prep.units = new[] { unit, unit };
             AssertRefused(twoInOneSlot);
 
             RunSaveData offTheBench = SavedAtFirstPrep();
-            offTheBench.prep.nextAcquiredOrder = 5;
-            offTheBench.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", starLevel = 1, onBench = true, benchIndex = 8 } };
+            offTheBench.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", rank = 1, onBench = true, benchIndex = 8 } };
             AssertRefused(offTheBench);
 
             RunSaveData enemyHalf = SavedAtFirstPrep();
-            enemyHalf.prep.nextAcquiredOrder = 5;
-            enemyHalf.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", starLevel = 1, onBench = false, column = 0, row = 3 } };
+            enemyHalf.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", rank = 1, onBench = false, column = 0, row = 3 } };
             AssertRefused(enemyHalf);
 
-            RunSaveData fourStars = SavedAtFirstPrep();
-            fourStars.prep.nextAcquiredOrder = 5;
-            fourStars.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", starLevel = 4, onBench = true } };
-            AssertRefused(fourStars);
+            RunSaveData rankTen = SavedAtFirstPrep();
+            rankTen.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", rank = 10, onBench = true } };
+            AssertRefused(rankTen);
+
+            RunSaveData xpPastTheRank = SavedAtFirstPrep();
+            xpPastTheRank.prep.units = new[] { new UnitSaveData { unitId = "Paladin1", rank = 1, xp = 4, onBench = true } };
+            AssertRefused(xpPastTheRank);
         }
 
         private static List<string> OfferIds(RunState run)
@@ -433,7 +433,7 @@ namespace Autobattler.Run.Tests
             var ids = new List<string>();
             foreach (UnitOffer offer in run.Offers)
             {
-                ids.Add(offer == null ? "-" : offer.Entry.Id + "@" + offer.StarLevel + "/" + offer.Price);
+                ids.Add(offer == null ? "-" : offer.Entry.Id + "@" + offer.Rank + "/" + offer.Price);
             }
 
             return ids;

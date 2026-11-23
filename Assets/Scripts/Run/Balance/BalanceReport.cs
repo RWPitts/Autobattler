@@ -7,14 +7,14 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The balance report as text: the unit stats, the duel matrix, the equal-gold and equal-size matchups, the expected
-    /// gold by floor and how hard every enemy group is against its target band. It fights with the game's class counters.
+    /// gold and unit rank by floor and how hard every enemy group is against its target band on the first and last floor of its stage. It fights with the game's class counters.
     /// </summary>
     public static class BalanceReport
     {
         private const int CELL_WIDTH = 7;
         private const int MIN_TEAM_SIZE = 3;
         private const int MAX_TEAM_SIZE = 6;
-        private const int MAX_COMPARED_STAR = 2;
+        private static readonly int[] COMPARED_RANKS = { 1, 4 };
 
         public static string Build(UnitCatalog units, Func<string, UnitDefinition> definitionOf, EnemyGroupCatalog groups)
         {
@@ -25,9 +25,9 @@ namespace Autobattler.Run
                 + BalanceRules.TRIALS + " trials of a matchup is a different formation of the same units; a matchup is won with "
                 + BalanceRules.WIN_TRIALS + " or more of them (shown wins-losses, then draws if any).");
             AddUnits(text, units, fights);
-            for (int star = 1; star <= MAX_COMPARED_STAR; star++)
+            foreach (int rank in COMPARED_RANKS)
             {
-                AddDuels(text, new DuelMatrix(fights, star));
+                AddDuels(text, new DuelMatrix(fights, rank));
             }
 
             var costs = new CostMatchups(fights);
@@ -35,13 +35,13 @@ namespace Autobattler.Run
             AddSameSizeTeams(text, costs);
             AddEconomy(text);
             var checker = new GroupBalanceChecker(fights);
-            AddGroups(text, checker, checker.CheckAll(groups));
+            AddGroups(text, checker.CheckAll(groups));
             return text.ToString();
         }
 
         private static void AddUnits(StringBuilder text, UnitCatalog units, BalanceFights fights)
         {
-            text.AppendLine().AppendLine("== Units (1 star) ==");
+            text.AppendLine().AppendLine("== Units (rank 1) ==");
             text.AppendLine(Pad("class", 10) + Pad("cost", 5) + Pad("hp", 6) + Pad("dmg", 6) + Pad("armor", 6) + Pad("res", 5)
                 + Pad("rng", 5) + Pad("atk", 5) + Pad("mana", 6) + "ability");
             foreach (CatalogEntry entry in units.Entries)
@@ -91,7 +91,7 @@ namespace Autobattler.Run
 
         private static void AddDuels(StringBuilder text, DuelMatrix matrix)
         {
-            text.AppendLine().AppendLine("== Duels at " + matrix.StarLevel + " star (row beats column: wins-losses of " + BalanceRules.TRIALS + " trials) ==");
+            text.AppendLine().AppendLine("== Duels at rank " + matrix.Rank + " (row beats column: wins-losses of " + BalanceRules.TRIALS + " trials) ==");
             var header = new StringBuilder(Pad(string.Empty, 10));
             foreach (CatalogEntry entry in matrix.Entries)
             {
@@ -113,9 +113,9 @@ namespace Autobattler.Run
 
         private static void AddEqualGold(StringBuilder text, CostMatchups costs)
         {
-            text.AppendLine().AppendLine("== Equal gold: 3 gold unit at 1 star vs 1 gold unit at 2 star (3 gold each) ==");
-            AddMatchups(text, costs.DearOneStarVsCheapTwoStar());
-            text.AppendLine().AppendLine("== Equal gold: one unit vs copies of a 1 gold unit (3 vs 3 copies, 2 vs 2 copies), all at 1 star ==");
+            text.AppendLine().AppendLine("== Equal gold: 3 gold unit at rank 1 vs 1 gold unit trained with two copies (3 gold each) ==");
+            AddMatchups(text, costs.DearRankOneVsCheapTrained());
+            text.AppendLine().AppendLine("== Equal gold: one unit vs copies of a 1 gold unit (3 vs 3 copies, 2 vs 2 copies), all at rank 1 ==");
             AddMatchups(text, costs.OneUnitVsCheapCopies());
         }
 
@@ -133,15 +133,15 @@ namespace Autobattler.Run
 
         private static void AddSameSizeTeams(StringBuilder text, CostMatchups costs)
         {
-            text.AppendLine().AppendLine("== Same-size, same-star teams by price (first beats second: wins-losses) ==");
-            for (int star = 1; star <= MAX_COMPARED_STAR; star++)
+            text.AppendLine().AppendLine("== Same-size, same-rank teams by price (first beats second: wins-losses) ==");
+            foreach (int rank in COMPARED_RANKS)
             {
                 for (int size = MIN_TEAM_SIZE; size <= MAX_TEAM_SIZE; size++)
                 {
-                    text.AppendLine(Pad(size + " units, " + star + " star", 18)
-                        + Pad("3g vs 1g " + Show(costs.TierTeams(3, 1, size, star)), 18)
-                        + Pad("2g vs 1g " + Show(costs.TierTeams(2, 1, size, star)), 18)
-                        + "3g vs 2g " + Show(costs.TierTeams(3, 2, size, star)));
+                    text.AppendLine(Pad(size + " units, rank " + rank, 18)
+                        + Pad("3g vs 1g " + Show(costs.TierTeams(3, 1, size, rank)), 18)
+                        + Pad("2g vs 1g " + Show(costs.TierTeams(2, 1, size, rank)), 18)
+                        + "3g vs 2g " + Show(costs.TierTeams(3, 2, size, rank)));
                 }
             }
         }
@@ -154,35 +154,53 @@ namespace Autobattler.Run
         private static void AddEconomy(StringBuilder text)
         {
             text.AppendLine().AppendLine("== Expected gold by floor (every earlier floor a won fight; " + BalanceRules.UNIT_SPEND_PERCENT + "% spent on units; board size without bought XP) ==");
-            text.AppendLine(Pad("floor", 7) + Pad("gold", 7) + Pad("unit gold", 11) + "board");
+            text.AppendLine(Pad("floor", 7) + Pad("gold", 7) + Pad("unit gold", 11) + Pad("board", 7) + Pad("fight xp", 10) + "rank");
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
                 text.AppendLine(Pad(floor.ToString(), 7) + Pad(BalanceEconomy.GoldBeforeFloor(floor).ToString(), 7)
-                    + Pad(BalanceEconomy.UnitGoldAtFloor(floor).ToString(), 11) + BalanceEconomy.BoardSizeAtFloor(floor));
+                    + Pad(BalanceEconomy.UnitGoldAtFloor(floor).ToString(), 11) + Pad(BalanceEconomy.BoardSizeAtFloor(floor).ToString(), 7)
+                    + Pad(BalanceEconomy.FightXpBeforeFloor(floor).ToString(), 10) + BalanceEconomy.FieldedUnitRankAtFloor(floor));
             }
+
+            text.AppendLine("rank: a unit fielded since floor 1 that won every fight (" + BalanceRules.WON_FIGHT_UNIT_XP + " XP each, every earlier floor a fight), no training copies. "
+                + "Rank at the Act 1 boss: " + BalanceEconomy.FieldedUnitRankAtFloor(RunRules.BOSS_FLOOR) + " here, "
+                + UnitXp.RankFor(BalanceRules.TYPICAL_PATH_FIGHTS * BalanceRules.WON_FIGHT_UNIT_XP) + " on a typical path of "
+                + BalanceRules.TYPICAL_PATH_FIGHTS + " fights (GDD target: about 4).");
         }
 
-        private static void AddGroups(StringBuilder text, GroupBalanceChecker checker, List<GroupBalance> results)
+        private static void AddGroups(StringBuilder text, List<GroupBalance> results)
         {
-            text.AppendLine().AppendLine("== Enemy groups: gold of the cheapest reference board that wins / expected unit gold at the group's middle floor ==");
-            text.AppendLine("(first and last: the same ratio on the first and the last floor the group can appear on, for information; only the middle floor counts for the band.)");
-            text.AppendLine(Pad("group", 18) + Pad("tier", 7) + Pad("floors", 8) + Pad("at", 4) + Pad("size", 5) + Pad("unit", 6) + Pad("win", 5)
-                + Pad("ratio", 7) + Pad("band", 9) + Pad("", 4) + Pad("first", 7) + Pad("last", 7) + "cheapest winning board");
+            text.AppendLine().AppendLine("== Enemy groups on the first and the last floor of their stage: gold of the cheapest reference board that wins / expected unit gold ==");
+            text.AppendLine("(a group must sit in its band on both floors. Board units show class and rank, with the training copies bought in brackets.)");
+            text.AppendLine(Pad("group", 18) + Pad("tier", 7) + Pad("band", 9) + Pad("floor", 6) + Pad("size", 5) + Pad("rank", 5) + Pad("unit", 6) + Pad("win", 5)
+                + Pad("ratio", 7) + Pad("", 4) + "cheapest winning board");
             int outside = 0;
             foreach (GroupBalance result in results)
             {
-                IReadOnlyList<int> floors = BalanceEconomy.FloorsOf(result.Group);
-                string range = floors.Count == 0 ? "-" : floors[0] + "-" + floors[floors.Count - 1];
                 string board = result.IsBeatable ? result.Win.Archetype.Name + ": " + BoardText(result.Win.Board) : "no reference board wins";
-                text.AppendLine(Pad(result.Group.Id, 18) + Pad(result.Band.Tier.ToString(), 7) + Pad(range, 8) + Pad(result.ReferenceFloor.ToString(), 4)
-                    + Pad(result.BoardSize.ToString(), 5) + Pad(result.ExpectedUnitGold.ToString(), 6)
-                    + Pad(result.IsBeatable ? result.Win.Gold.ToString() : "-", 5) + Pad(result.RatioPercent + "%", 7)
-                    + Pad(result.Band.MinPercent + "-" + result.Band.MaxPercent, 9) + Pad(result.IsInBand ? "ok" : "OUT", 4)
-                    + Pad(checker.RatioAtFloor(result.Group, floors[0]) + "%", 7) + Pad(checker.RatioAtFloor(result.Group, floors[floors.Count - 1]) + "%", 7) + board);
+                text.AppendLine(Pad(result.Group.Id, 18) + Pad(result.Band.Tier.ToString(), 7) + Pad(result.Band.MinPercent + "-" + result.Band.MaxPercent, 9)
+                    + Pad(result.Floor.ToString(), 6) + Pad(result.BoardSize.ToString(), 5) + Pad(GroupRanks(result), 5)
+                    + Pad(result.ExpectedUnitGold.ToString(), 6) + Pad(result.IsBeatable ? result.Win.Gold.ToString() : "-", 5)
+                    + Pad(result.RatioPercent + "%", 7) + Pad(result.IsInBand ? "ok" : "OUT", 4) + board);
                 outside += result.IsInBand ? 0 : 1;
             }
 
-            text.AppendLine(outside == 0 ? "Every group is inside its band." : outside + " group(s) outside their band.");
+            text.AppendLine(outside == 0 ? "Every group is inside its band on both floors." : outside + " group floor(s) outside their band.");
+        }
+
+        /// <summary>The ranks of the group's units on the floor: one number when they all share it, else lowest-highest.</summary>
+        private static string GroupRanks(GroupBalance result)
+        {
+            int lowest = SimulationRules.MAX_RANK;
+            int highest = 1;
+            foreach (EnemyPlacement placement in result.Group.Placements)
+            {
+                int rank = result.Group.RankAt(placement, result.Floor);
+                lowest = Math.Min(lowest, rank);
+                highest = Math.Max(highest, rank);
+            }
+
+            return lowest == highest ? lowest.ToString() : lowest + "-" + highest;
         }
 
         private static string BoardText(IReadOnlyList<BoardUnit> board)
@@ -190,7 +208,7 @@ namespace Autobattler.Run
             var parts = new List<string>();
             foreach (BoardUnit unit in board)
             {
-                parts.Add(unit.Entry.Class.ToString().Substring(0, 3) + unit.StarLevel);
+                parts.Add(unit.Entry.Class.ToString().Substring(0, 3) + unit.Rank + (unit.Copies > 0 ? "(" + unit.Copies + ")" : string.Empty));
             }
 
             return string.Join(" ", parts);

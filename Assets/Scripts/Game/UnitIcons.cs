@@ -3,10 +3,10 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>Draws a unit's shape and star pips on UI elements: the shop cards, bench slots, inspector and drag ghost.</summary>
+    /// <summary>Draws a unit's shape and rank badge on UI elements: the shop cards, bench slots, inspector and drag ghost.</summary>
     public static class UnitIcons
     {
-        private const string PIP_CLASS = "star-pip";
+        private const string BADGE_CLASS = "rank-badge";
 
         public static void ShowShape(VisualElement icon, Sprite sprite, Color tint)
         {
@@ -19,21 +19,29 @@ namespace Autobattler
             icon.style.backgroundImage = StyleKeyword.None;
         }
 
-        /// <summary>Shows <paramref name="stars"/> pips in a row; the container needs no other children.</summary>
-        public static void ShowStars(VisualElement pips, int stars)
+        /// <summary>Shows a round badge with the rank number inside the holder, or nothing for a rank of 0; the holder needs no other children.</summary>
+        public static void ShowRank(VisualElement holder, int rank)
         {
-            if (pips.childCount == stars)
+            if (rank <= 0)
             {
+                holder.Clear();
                 return;
             }
 
-            pips.Clear();
-            for (int i = 0; i < stars; i++)
+            if (holder.childCount == 0)
             {
-                var pip = new VisualElement { pickingMode = PickingMode.Ignore };
-                pip.AddToClassList(PIP_CLASS);
-                pips.Add(pip);
+                var badge = new Label { pickingMode = PickingMode.Ignore };
+                badge.AddToClassList(BADGE_CLASS);
+                holder.Add(badge);
             }
+
+            ((Label)holder[0]).text = rank.ToString();
+        }
+
+        /// <summary>The badge shown by <see cref="ShowRank"/> in a holder, or null when there is none.</summary>
+        public static VisualElement RankBadge(VisualElement holder)
+        {
+            return holder.childCount > 0 ? holder[0] : null;
         }
     }
 }

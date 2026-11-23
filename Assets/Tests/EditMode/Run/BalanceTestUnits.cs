@@ -30,13 +30,19 @@ namespace Autobattler.Run.Tests
             return new UnitDefinition(id, 200 + 150 * entry.Price, 10 + 8 * entry.Price, attackRange: range, classId: (int)entry.Class);
         }
 
-        /// <summary>An enemy group of the given units (id, star) standing in the enemy half, front row first.</summary>
-        public static EnemyGroup Group(string id, GroupKind kind, GroupStage stage, params (string unit, int star)[] units)
+        /// <summary>An enemy group of the given units (id, rank) standing in the enemy half, front row first. Their ranks never rise.</summary>
+        public static EnemyGroup Group(string id, GroupKind kind, GroupStage stage, params (string unit, int rank)[] units)
+        {
+            return RisingGroup(id, kind, stage, 0, 1, units);
+        }
+
+        /// <summary>Like <see cref="Group"/>, with every unit's rank rising by <paramref name="riseStep"/> every <paramref name="riseEvery"/> floors of the stage.</summary>
+        public static EnemyGroup RisingGroup(string id, GroupKind kind, GroupStage stage, int riseEvery, int riseStep, params (string unit, int rank)[] units)
         {
             var placements = new List<EnemyPlacement>();
             for (int i = 0; i < units.Length; i++)
             {
-                placements.Add(new EnemyPlacement(units[i].unit, units[i].star, new Cell(i % SimulationRules.COLUMNS, SimulationRules.ROWS_PER_TEAM + i / SimulationRules.COLUMNS)));
+                placements.Add(new EnemyPlacement(units[i].unit, units[i].rank, riseEvery, riseStep, new Cell(i % SimulationRules.COLUMNS, SimulationRules.ROWS_PER_TEAM + i / SimulationRules.COLUMNS)));
             }
 
             return new EnemyGroup(id, kind, stage, placements);

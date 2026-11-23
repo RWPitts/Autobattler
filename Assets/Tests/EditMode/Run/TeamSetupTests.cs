@@ -21,13 +21,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheBoardBecomesTeamAWithStarLevelsAndCellsKept()
+        public void TheBoardBecomesTeamAWithRanksAndCellsKept()
         {
             PrepState prep = NewPrep();
             string a = UnitId(prep, 0);
             string b = UnitId(prep, 1);
             string c = UnitId(prep, 2);
-            BuyUnits(prep, a, 3);
+            BuyUnits(prep, a, 2);
+            prep.TrainUnit(Bench(1), Bench(0));
             BuyUnits(prep, b, 1);
             BuyUnits(prep, c, 1);
             MoveOk(prep, Bench(0), Board(4, 1));
@@ -43,10 +44,10 @@ namespace Autobattler.Run.Tests
 
             Assert.That(team.Placements.Count, Is.EqualTo(2));
             Assert.That(team.Placements[0].Definition, Is.SameAs(definitions[a]));
-            Assert.That(team.Placements[0].StarLevel, Is.EqualTo(2));
+            Assert.That(team.Placements[0].Rank, Is.EqualTo(2));
             Assert.That(team.Placements[0].Cell, Is.EqualTo(new Cell(4, 1)));
             Assert.That(team.Placements[1].Definition, Is.SameAs(definitions[b]));
-            Assert.That(team.Placements[1].StarLevel, Is.EqualTo(1));
+            Assert.That(team.Placements[1].Rank, Is.EqualTo(1));
             Assert.That(team.Placements[1].Cell, Is.EqualTo(new Cell(2, 2)));
             Assert.That(asked, Is.EqualTo(new[] { a, b }), "benched units are left out");
         }

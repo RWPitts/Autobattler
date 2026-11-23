@@ -5,7 +5,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A hand-made enemy team of the Act. Plain data; the game layer builds it from an asset. The stage picks the pool of
+    /// A hand-made enemy team of the Act. Plain data; the game layer builds it from an asset. Each unit lists its rank on the first floor of the group's stage and how fast it rises, so the group is as hard on the last floor as on the first. The stage picks the pool of
     /// a normal group (Early, Mid or Late) and of an elite (Early for floors 4 to 8, Late for floors 9 to 12); the boss
     /// ignores it.
     /// </summary>
@@ -50,14 +50,26 @@ namespace Autobattler.Run
         public GroupStage Stage { get; }
         public IReadOnlyList<EnemyPlacement> Placements => placements;
 
-        /// <summary>The group as team B for a fight.</summary>
+        /// <summary>The first floor of the group's stage: its units have their starting ranks here.</summary>
+        public int FirstFloor => RunRules.FirstFloorOfGroup(Kind, Stage);
+
+        /// <summary>The last floor of the group's stage.</summary>
+        public int LastFloor => RunRules.LastFloorOfGroup(Kind, Stage);
+
+        /// <summary>The rank of one of the group's units on a floor.</summary>
+        public int RankAt(EnemyPlacement placement, int floor)
+        {
+            return placement.RankAt(floor, FirstFloor);
+        }
+
+        /// <summary>The group as team B for a fight on a floor, each unit at the rank it has there.</summary>
         /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
-        public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf)
+        public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf, int floor)
         {
             var team = new List<UnitPlacement>();
             foreach (EnemyPlacement placement in placements)
             {
-                team.Add(new UnitPlacement(definitionOf(placement.UnitId), placement.StarLevel, placement.Cell));
+                team.Add(new UnitPlacement(definitionOf(placement.UnitId), RankAt(placement, floor), placement.Cell));
             }
 
             return new TeamSetup(team);

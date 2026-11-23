@@ -14,7 +14,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AFreeUnitTakesTheFirstBenchSlotAndIsWorthNothingWhenSold()
+        public void AFreeUnitTakesTheFirstBenchSlotAndSellsForItsPrice()
         {
             PrepState prep = NewPrep(gold: 5);
             CatalogEntry entry = Entry(prep, 0);
@@ -23,25 +23,25 @@ namespace Autobattler.Run.Tests
 
             OwnedUnit unit = prep.Roster.Get(Bench(0));
             Assert.That(unit.Entry, Is.SameAs(entry));
-            Assert.That(unit.StarLevel, Is.EqualTo(1));
-            Assert.That(unit.GoldSpent, Is.EqualTo(0));
+            Assert.That(unit.Rank, Is.EqualTo(1));
+            Assert.That(unit.Xp, Is.EqualTo(0));
             Assert.That(prep.Gold, Is.EqualTo(5));
             prep.SellUnit(Bench(0));
-            Assert.That(prep.Gold, Is.EqualTo(5));
+            Assert.That(prep.Gold, Is.EqualTo(6), "a free unit still sells for its price scaled by rank");
         }
 
         [Test]
-        public void APaidUnitCostsItsPriceAndSellsForIt()
+        public void APaidUnitCostsItsPriceAndSellsForLessAtItsRank()
         {
             PrepState prep = NewPrep(gold: 20);
             CatalogEntry entry = Entry(prep, 0, 2);
 
-            Assert.That(prep.AcquireUnit(entry, 2, 6), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.AcquireUnit(entry, 3, 6), Is.EqualTo(PrepResult.Ok));
 
             Assert.That(prep.Gold, Is.EqualTo(14));
-            Assert.That(prep.Roster.Get(Bench(0)).StarLevel, Is.EqualTo(2));
+            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3));
             prep.SellUnit(Bench(0));
-            Assert.That(prep.Gold, Is.EqualTo(20));
+            Assert.That(prep.Gold, Is.EqualTo(17), "a rank 3 unit of price 2 sells for 2 x 6 / 4 = 3, so buying and selling never makes gold");
         }
 
         [Test]
@@ -50,7 +50,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep(gold: 3);
             int version = prep.Version;
 
-            Assert.That(prep.AcquireUnit(Entry(prep, 0), 2, 4), Is.EqualTo(PrepResult.NotEnoughGold));
+            Assert.That(prep.AcquireUnit(Entry(prep, 0), 3, 4), Is.EqualTo(PrepResult.NotEnoughGold));
 
             Assert.That(prep.Gold, Is.EqualTo(3));
             Assert.That(BenchCount(prep), Is.EqualTo(0));
@@ -58,17 +58,15 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AUnitNeedsABenchSlotUnlessItCompletesAMerge()
+        public void AUnitNeedsAFreeBenchSlotEvenWhenACopyIsOwned()
         {
             PrepState prep = NewPrep();
             FillBench(prep);
             int gold = prep.Gold;
 
             Assert.That(prep.AcquireUnit(Entry(prep, 2), 1, 0), Is.EqualTo(PrepResult.BenchFull));
+            Assert.That(prep.AcquireUnit(Entry(prep, 0), 1, 0), Is.EqualTo(PrepResult.BenchFull), "a copy of a unit owned twice is just another unit");
             Assert.That(prep.Gold, Is.EqualTo(gold));
-
-            Assert.That(prep.AcquireUnit(Entry(prep, 0), 1, 0), Is.EqualTo(PrepResult.Ok), "the third copy of a unit owned twice merges");
-            Assert.That(prep.Roster.Get(Bench(0)).StarLevel, Is.EqualTo(2));
         }
 
         [Test]
@@ -77,69 +75,33 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep();
             CatalogEntry entry = Entry(prep, 0);
             prep.AcquireUnit(entry, 1, 0);
-            prep.AcquireUnit(entry, 1, 0);
             int changes = 0;
             Slot? bought = null;
-            MergeInfo? merge = null;
             prep.OnChanged += () => changes++;
             prep.OnUnitBought += slot => bought = slot;
-            prep.OnMerged += info => merge = info;
 
             prep.AcquireUnit(entry, 1, 0);
 
             Assert.That(changes, Is.EqualTo(1));
-            Assert.That(bought, Is.Null, "it merged at once");
-            Assert.That(merge.Value.StarLevel, Is.EqualTo(2));
-
-            prep.AcquireUnit(Entry(prep, 1), 1, 0);
-            Assert.That(bought, Is.EqualTo(Bench(1)));
+            Assert.That(bought, Is.EqualTo(Bench(1)), "a copy of an owned unit is its own unit on the next free slot");
         }
 
         [Test]
-        public void TheMergePreviewTakesAStarLevel()
-        {
-            PrepState prep = NewPrep();
-            CatalogEntry entry = Entry(prep, 0);
-            prep.AcquireUnit(entry, 2, 0);
-            prep.AcquireUnit(entry, 2, 0);
-
-            Assert.That(prep.MergeStarIfAdded(entry, 2), Is.EqualTo(3));
-            Assert.That(prep.MergeStarIfAdded(entry, 1), Is.EqualTo(0));
-            Assert.That(prep.MergeStarIfAdded(entry, 3), Is.EqualTo(0), "a 3 star never merges");
-        }
-
-        [Test]
-        public void ThreeStarUnitsNeverMergeSoAFourStarCannotExist()
+        public void AUnitJoinsAtTheRankItIsGiven()
         {
             PrepState prep = NewPrep();
             CatalogEntry entry = Entry(prep, 0);
 
             for (int i = 0; i < 3; i++)
             {
-                Assert.That(prep.AcquireUnit(entry, 3, 0), Is.EqualTo(PrepResult.Ok));
+                Assert.That(prep.AcquireUnit(entry, 7, 0), Is.EqualTo(PrepResult.Ok));
             }
 
             Assert.That(BenchCount(prep), Is.EqualTo(3));
             for (int i = 0; i < 3; i++)
             {
-                Assert.That(prep.Roster.Get(Bench(i)).StarLevel, Is.EqualTo(3));
+                Assert.That(prep.Roster.Get(Bench(i)).Rank, Is.EqualTo(7));
             }
-        }
-
-        [Test]
-        public void ABenchFullOfThreeStarsCannotTakeAnotherOne()
-        {
-            PrepState prep = NewPrep();
-            FillBench(prep);
-            foreach (int slot in new[] { 0, 1 })
-            {
-                prep.SellUnit(Bench(slot));
-            }
-
-            CatalogEntry entry = Entry(prep, 2);
-            prep.AcquireUnit(entry, 3, 0);
-            prep.AcquireUnit(entry, 3, 0);
-            Assert.That(prep.AcquireUnit(entry, 3, 0), Is.EqualTo(PrepResult.BenchFull));
         }
 
         [Test]
@@ -192,26 +154,6 @@ namespace Autobattler.Run.Tests
 
             Assert.That(prep.Party.Level, Is.EqualTo(RunRules.MAX_PARTY_LEVEL));
             Assert.That(prep.Party.Xp, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void TheRosterAsksForRoomPerStarLevel()
-        {
-            PrepState prep = NewPrep();
-            CatalogEntry entry = Entry(prep, 0);
-            prep.AcquireUnit(entry, 2, 0);
-            prep.AcquireUnit(entry, 2, 0);
-            for (int rotationIndex = 1; rotationIndex <= 5; rotationIndex++)
-            {
-                prep.AcquireUnit(Entry(prep, rotationIndex), 1, 0);
-            }
-
-            prep.AcquireUnit(Entry(prep, 1), 1, 0);
-
-            Assert.That(prep.Roster.HasFreeBenchSlot, Is.False);
-            Assert.That(prep.Roster.CanAdd(entry, 2), Is.True, "a third 2 star merges");
-            Assert.That(prep.Roster.CanAdd(entry, 3), Is.False, "a 3 star has nothing to merge with");
-            Assert.That(prep.Roster.CanAdd(entry, 1), Is.False, "no 1 star copies to merge with");
         }
     }
 }

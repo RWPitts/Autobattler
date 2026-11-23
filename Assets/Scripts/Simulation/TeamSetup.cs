@@ -7,26 +7,26 @@ namespace Autobattler.Simulation
     public readonly struct UnitPlacement
     {
         /// <param name="abilityOverride">Replaces the definition's ability when set (the hook gear uses).</param>
-        public UnitPlacement(UnitDefinition definition, int starLevel, Cell cell, AbilityDefinition abilityOverride = null)
+        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, AbilityDefinition abilityOverride = null)
         {
             if (definition == null)
             {
                 throw new ArgumentNullException(nameof(definition));
             }
 
-            if (starLevel < 1 || starLevel > SimulationRules.MAX_STAR_LEVEL)
+            if (rank < 1 || rank > SimulationRules.MAX_RANK)
             {
-                throw new ArgumentOutOfRangeException(nameof(starLevel));
+                throw new ArgumentOutOfRangeException(nameof(rank));
             }
 
             Definition = definition;
-            StarLevel = starLevel;
+            Rank = rank;
             Cell = cell;
             AbilityOverride = abilityOverride;
         }
 
         public UnitDefinition Definition { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
         public Cell Cell { get; }
         public AbilityDefinition AbilityOverride { get; }
     }

@@ -9,7 +9,7 @@ namespace Autobattler
     /// <summary>
     /// The juice of the prep screen: every prep action answers with a few kinds of feedback (motion, sound, a number
     /// that ticks, particles) so the player sees and hears what happened. It only shows the state: it listens to the
-    /// <see cref="PrepState"/> events for what the rules decided (a landing, a merge, a level-up, a new shop) and is
+    /// <see cref="PrepState"/> events for what the rules decided (a landing, a training, a rank-up, a level-up, a new shop) and is
     /// told by <see cref="PrepCommands"/> about the actions the rules cannot describe (a sale, a move, a refusal).
     /// </summary>
     public sealed class PrepFeedback : IDisposable
@@ -22,12 +22,11 @@ namespace Autobattler
         private readonly SlotViews views;
         private readonly SoundPlayer sounds;
         private readonly PrepFeedbackSettings settings;
-        private readonly MergeEffect mergeEffect;
+        private readonly TrainEffect trainEffect;
         private readonly SellEffect sellEffect;
         private readonly LevelUpEffect levelUpEffect;
 
         private List<VisualElement> outgoingCards;
-        private int buyingCard = -1;
         private bool isLevelUpPending;
         private bool isShopRefreshPending;
 
@@ -41,12 +40,13 @@ namespace Autobattler
             this.views = views;
             this.sounds = sounds;
             this.settings = settings;
-            mergeEffect = new MergeEffect(effects, views, sounds, shake, root, settings.Merge);
+            trainEffect = new TrainEffect(effects, views, sounds, shake, root, settings.Train);
             sellEffect = new SellEffect(effects, topBar.Gold, settings.Sell);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
 
             loop.State.OnUnitBought += HandleUnitBought;
-            loop.State.OnMerged += HandleMerged;
+            loop.State.OnTrained += HandleTrained;
+            loop.State.OnRankedUp += HandleRankedUp;
             loop.State.OnLeveledUp += HandleLeveledUp;
             loop.State.OnShopRefreshed += HandleShopRefreshed;
         }
@@ -59,7 +59,8 @@ namespace Autobattler
             }
 
             loop.State.OnUnitBought -= HandleUnitBought;
-            loop.State.OnMerged -= HandleMerged;
+            loop.State.OnTrained -= HandleTrained;
+            loop.State.OnRankedUp -= HandleRankedUp;
             loop.State.OnLeveledUp -= HandleLeveledUp;
             loop.State.OnShopRefreshed -= HandleShopRefreshed;
         }
@@ -80,16 +81,9 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Call just before buying a card, so a merge it causes can pull a copy in from that card.</summary>
-        public void BuyingCard(int cardIndex)
-        {
-            buyingCard = cardIndex;
-        }
-
         /// <summary>A card was bought.</summary>
         public void CardBought()
         {
-            buyingCard = -1;
             sounds.Play(SoundCue.Coin);
         }
 
@@ -97,7 +91,7 @@ namespace Autobattler
         public void Sold(Slot slot, OwnedUnit unit)
         {
             sounds.Play(SoundCue.CoinSell);
-            sellEffect.Play(views.RectOf(slot), loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor, unit.GoldSpent);
+            sellEffect.Play(views.RectOf(slot), loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor, unit.SellPrice);
         }
 
         /// <summary>A unit moved (or swapped) from one slot to another.</summary>
@@ -174,10 +168,18 @@ namespace Autobattler
             views.Pop(slot);
         }
 
-        private void HandleMerged(MergeInfo merge)
+        private void HandleTrained(TrainInfo training)
         {
-            Rect? card = buyingCard >= 0 ? shop.CardRect(buyingCard) : (Rect?)null;
-            mergeEffect.Play(merge, loop.Catalog.Get(merge.Entry.Id).BodySprite, loop.PlayerColor, card);
+            trainEffect.Play(training, loop.Catalog.Get(training.Entry.Id).BodySprite, loop.PlayerColor);
+        }
+
+        /// <summary>A unit ranked up from the fight that just ended: its unit on the fight screen shows the new rank with a flourish.</summary>
+        private void HandleRankedUp(Slot slot, int rank)
+        {
+            if (loop.Phase != BattlePhase.Prep)
+            {
+                loop.ShowRankUp(slot.Cell, rank);
+            }
         }
 
         private void HandleLeveledUp(int level)

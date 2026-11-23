@@ -7,9 +7,9 @@ namespace Autobattler.Simulation.Tests
     {
         public const int ANY_UNIT = -2;
 
-        public static UnitPlacement Place(UnitDefinition definition, int column, int row, int starLevel = 1, AbilityDefinition abilityOverride = null)
+        public static UnitPlacement Place(UnitDefinition definition, int column, int row, int rank = 1, AbilityDefinition abilityOverride = null)
         {
-            return new UnitPlacement(definition, starLevel, new Cell(column, row), abilityOverride);
+            return new UnitPlacement(definition, rank, new Cell(column, row), abilityOverride);
         }
 
         public static TeamSetup TeamOf(params UnitPlacement[] placements)
@@ -30,7 +30,7 @@ namespace Autobattler.Simulation.Tests
         /// <summary>The setup reflected across the midline: row r becomes 5 - r, columns stay.</summary>
         public static TeamSetup Mirror(TeamSetup team)
         {
-            return new TeamSetup(team.Placements.Select(p => new UnitPlacement(p.Definition, p.StarLevel, MirrorCell(p.Cell), p.AbilityOverride)));
+            return new TeamSetup(team.Placements.Select(p => new UnitPlacement(p.Definition, p.Rank, MirrorCell(p.Cell), p.AbilityOverride)));
         }
 
         public static List<BattleEvent> EventsOf(BattleResult result, BattleEventType type, int unitId = ANY_UNIT)
@@ -38,7 +38,7 @@ namespace Autobattler.Simulation.Tests
             return result.Events.Where(e => e.Type == type && (unitId == ANY_UNIT || e.UnitId == unitId)).ToList();
         }
 
-        /// <summary>Random teams for the determinism and speed tests: n distinct cells in a half, a random unit type and star each.</summary>
+        /// <summary>Random teams for the determinism and speed tests: n distinct cells in a half, a random unit type and rank each.</summary>
         public static TeamSetup RandomTeam(SeededRandom random, int firstRow, int unitCount)
         {
             var cells = new List<Cell>();
@@ -57,7 +57,7 @@ namespace Autobattler.Simulation.Tests
                 int pick = random.NextInt(cells.Count);
                 Cell cell = cells[pick];
                 cells.RemoveAt(pick);
-                placements.Add(new UnitPlacement(types[random.NextInt(types.Count)], 1 + random.NextInt(SimulationRules.MAX_STAR_LEVEL), cell));
+                placements.Add(new UnitPlacement(types[random.NextInt(types.Count)], 1 + random.NextInt(SimulationRules.MAX_RANK), cell));
             }
 
             return new TeamSetup(placements);

@@ -5,12 +5,12 @@ namespace Autobattler.Simulation
     /// <summary>A unit's state when the fight ended. A dead unit keeps the cell it died on and 0 HP.</summary>
     public readonly struct UnitFinalState
     {
-        public UnitFinalState(int id, Team team, UnitDefinition definition, int starLevel, Cell cell, int hp, int maxHp, int mana, bool isAlive)
+        public UnitFinalState(int id, Team team, UnitDefinition definition, int rank, Cell cell, int hp, int maxHp, int mana, bool isAlive)
         {
             Id = id;
             Team = team;
             Definition = definition;
-            StarLevel = starLevel;
+            Rank = rank;
             Cell = cell;
             Hp = hp;
             MaxHp = maxHp;
@@ -21,7 +21,7 @@ namespace Autobattler.Simulation
         public int Id { get; }
         public Team Team { get; }
         public UnitDefinition Definition { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
         public Cell Cell { get; }
         public int Hp { get; }
         public int MaxHp { get; }

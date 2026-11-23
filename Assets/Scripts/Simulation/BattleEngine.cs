@@ -203,7 +203,7 @@ namespace Autobattler.Simulation
             for (int i = 0; i < finalStates.Length; i++)
             {
                 BattleUnit unit = state.Units[i];
-                finalStates[i] = new UnitFinalState(unit.Id, unit.Team, unit.Definition, unit.StarLevel, unit.Cell,
+                finalStates[i] = new UnitFinalState(unit.Id, unit.Team, unit.Definition, unit.Rank, unit.Cell,
                     Math.Max(0, unit.Hp), unit.MaxHp, unit.Mana, unit.IsAlive);
             }
 

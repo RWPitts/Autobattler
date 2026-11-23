@@ -37,10 +37,10 @@ namespace Autobattler.Run
             return BoardFormation.Place(units, 0, definitionOf, true);
         }
 
-        /// <summary>An enemy group as it is authored.</summary>
-        public TeamSetup EnemyTeam(EnemyGroup group)
+        /// <summary>An enemy group as it is on a floor: each unit at the rank it has there.</summary>
+        public TeamSetup EnemyTeam(EnemyGroup group, int floor)
         {
-            return group.BuildTeam(definitionOf);
+            return group.BuildTeam(definitionOf, floor);
         }
 
         /// <summary>Fights every trial and counts the first team's results.</summary>

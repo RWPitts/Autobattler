@@ -5,27 +5,30 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// What the inspector describes: a unit at a star level, with its shape and colour, one line of note under the
-    /// stats, and whether the player may sell it from there. Owned units, shop cards, enemy units and the units of a
-    /// fight all come through here, so the panel does not care where a unit came from.
+    /// What the inspector describes: a unit at a rank, with its shape and colour, one line of note under the stats, an
+    /// optional hint line, the XP bar of a unit the player owns, and whether the player may sell it from there. Owned
+    /// units, shop cards, enemy units and the units of a fight all come through here, so the panel does not care where
+    /// a unit came from.
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int starLevel, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, int mergeStar = 0, string mergeHintKey = "inspector.merge_hint")
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false)
         {
             Definition = definition;
-            StarLevel = starLevel;
+            Rank = rank;
             Sprite = sprite;
             Tint = tint;
             Note = note;
             IsEnemy = isEnemy;
             CanSell = canSell;
-            MergeStar = mergeStar;
-            MergeHintKey = mergeHintKey;
+            Hint = hint;
+            Xp = xp;
+            XpToNext = xpToNext;
+            ShowsXp = showsXp;
         }
 
         public UnitDefinition Definition { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
         public Sprite Sprite { get; }
         public Color Tint { get; }
 
@@ -38,42 +41,49 @@ namespace Autobattler
         /// <summary>Whether the panel offers a Sell button.</summary>
         public bool CanSell { get; }
 
-        /// <summary>For a shop card: the star level buying it would merge into (2 or 3), or 0 when it would not merge.</summary>
-        public int MergeStar { get; }
+        /// <summary>A line of advice under the note, such as that the player owns this unit and can train it. Null or empty for none.</summary>
+        public string Hint { get; }
 
-        /// <summary>The text key of the merge line (a bought unit says "Buying", a free reward "Taking").</summary>
-        public string MergeHintKey { get; }
+        /// <summary>Whether the panel shows an XP bar (only for a unit the player owns).</summary>
+        public bool ShowsXp { get; }
 
-        /// <summary>One of the player's units on the bench or board: it can be sold, and shows its refund.</summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint)
+        /// <summary>The unit's XP toward its next rank.</summary>
+        public int Xp { get; }
+
+        /// <summary>The XP the next rank needs; 0 at the maximum rank.</summary>
+        public int XpToNext { get; }
+
+        /// <summary>One of the player's units on the bench or board: it shows its refund and XP, and can be sold when <paramref name="canSell"/> (it is the selected one).</summary>
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell)
         {
-            return new InspectorSubject(asset.ToDefinition(), unit.StarLevel, asset.BodySprite, tint, GameText.Format("inspector.refund", unit.GoldSpent), false, true);
+            return new InspectorSubject(asset.ToDefinition(), unit.Rank, asset.BodySprite, tint, GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true);
         }
 
-        /// <summary>A shop card, as a 1-star unit with its price and the star level buying it would merge into (0 for none).</summary>
-        public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint, int mergeStar)
+        /// <summary>A shop card, as a recruit with its price; when the player already owns the unit, it says that buying it makes a copy to train with.</summary>
+        public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint, bool isOwned)
         {
-            return new InspectorSubject(asset.ToDefinition(), 1, asset.BodySprite, tint, GameText.Format("inspector.shop_card", card.Price), false, false, mergeStar);
+            string hint = isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP) : null;
+            return new InspectorSubject(asset.ToDefinition(), RunRules.RECRUIT_RANK, asset.BodySprite, tint, GameText.Format("inspector.shop_card", card.Price), false, false, hint);
         }
 
-        /// <summary>A unit a reward or the merchant offers, at its star level: it shows its price (or that it is free) and the merge taking it would cause.</summary>
-        public static InspectorSubject Offer(UnitAsset asset, UnitOffer offer, Color tint, int mergeStar)
+        /// <summary>A unit a reward or the merchant offers, at its rank: it shows its price (or that it is free), and what training with it would give when the player owns the unit.</summary>
+        public static InspectorSubject Offer(UnitAsset asset, UnitOffer offer, Color tint, bool isOwned)
         {
-            bool isFree = offer.Price == 0;
-            string note = isFree ? GameText.Get("inspector.offer_free") : GameText.Format("inspector.offer_cost", offer.Price);
-            return new InspectorSubject(asset.ToDefinition(), offer.StarLevel, asset.BodySprite, tint, note, false, false, mergeStar, isFree ? "reward.merge_confirm" : "inspector.merge_hint");
+            string note = offer.Price == 0 ? GameText.Get("inspector.offer_free") : GameText.Format("inspector.offer_cost", offer.Price);
+            string hint = isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(offer.Rank)) : null;
+            return new InspectorSubject(asset.ToDefinition(), offer.Rank, asset.BodySprite, tint, note, false, false, hint);
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>
-        public static InspectorSubject Enemy(UnitAsset asset, int starLevel, Color tint)
+        public static InspectorSubject Enemy(UnitAsset asset, int rank, Color tint)
         {
-            return new InspectorSubject(asset.ToDefinition(), starLevel, asset.BodySprite, tint, GameText.Get("inspector.enemy"), true, false);
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.BodySprite, tint, GameText.Get("inspector.enemy"), true, false);
         }
 
         /// <summary>A unit of the fight on screen (either team), read-only.</summary>
-        public static InspectorSubject FightUnit(UnitDefinition definition, int starLevel, Sprite sprite, Color tint, bool isEnemy)
+        public static InspectorSubject FightUnit(UnitDefinition definition, int rank, Sprite sprite, Color tint, bool isEnemy)
         {
-            return new InspectorSubject(definition, starLevel, sprite, tint, GameText.Get(isEnemy ? "inspector.enemy" : "inspector.yours"), isEnemy, false);
+            return new InspectorSubject(definition, rank, sprite, tint, GameText.Get(isEnemy ? "inspector.enemy" : "inspector.yours"), isEnemy, false);
         }
     }
 }

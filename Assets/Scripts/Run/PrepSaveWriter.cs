@@ -5,13 +5,12 @@ namespace Autobattler.Run
     /// <summary>Turns a <see cref="PrepState"/> into its <see cref="PrepSaveData"/>.</summary>
     internal static class PrepSaveWriter
     {
-        public static PrepSaveData Write(PrepState prep, int randomState, int nextAcquiredOrder)
+        public static PrepSaveData Write(PrepState prep, int randomState)
         {
             return new PrepSaveData
             {
                 gold = prep.Gold,
                 randomState = randomState,
-                nextAcquiredOrder = nextAcquiredOrder,
                 partyLevel = prep.Party.Level,
                 partyXp = prep.Party.Xp,
                 classes = WriteClasses(prep),
@@ -51,9 +50,8 @@ namespace Autobattler.Run
                 units.Add(new UnitSaveData
                 {
                     unitId = unit.Entry.Id,
-                    starLevel = unit.StarLevel,
-                    goldSpent = unit.GoldSpent,
-                    acquiredOrder = unit.AcquiredOrder,
+                    rank = unit.Rank,
+                    xp = unit.Xp,
                     onBench = slot.IsBench,
                     benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                     column = slot.IsBench ? 0 : slot.Cell.Column,

@@ -5,7 +5,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The player's prep screen state: gold, party level, shop, bench and board. Every change goes through its
+    /// The player's prep screen state: gold, party level, shop, bench and board (every unit with its own rank and XP). Every change goes through its
     /// methods, which return a <see cref="PrepResult"/> (nothing changes unless it is Ok). All randomness comes from
     /// one seeded generator, so the same seed and the same actions always give the same shops.
     /// </summary>
@@ -15,7 +15,6 @@ namespace Autobattler.Run
         private readonly Shop shop;
         private readonly Roster roster = new Roster();
         private readonly PartyLevel party = new PartyLevel();
-        private int nextAcquiredOrder;
 
         /// <param name="seed">Seeds the class rotation and every shop roll of the run.</param>
         public PrepState(UnitCatalog catalog, int seed, int startingGold = 0)
@@ -36,21 +35,20 @@ namespace Autobattler.Run
             shop.Restore(PrepSaveReader.ReadShopCards(catalog, data), data.shopFrozen);
             PrepSaveReader.ReadParty(party, data);
             PrepSaveReader.ReadUnits(roster, catalog, data);
-            nextAcquiredOrder = data.nextAcquiredOrder;
             Gold = data.gold;
         }
 
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
         public event Action OnChanged;
 
-        /// <summary>
-        /// Raised after <see cref="OnChanged"/> when a bought or received unit (<see cref="AcquireUnit"/>) took a bench
-        /// slot. Not raised when it merged at once (the unit never reached a slot): <see cref="OnMerged"/> reports that.
-        /// </summary>
+        /// <summary>Raised after <see cref="OnChanged"/> when a bought or received unit (<see cref="AcquireUnit"/>) took a bench slot.</summary>
         public event Action<Slot> OnUnitBought;
 
-        /// <summary>Raised after <see cref="OnChanged"/> once for every merge, lowest star level first, so a screen can show what happened.</summary>
-        public event Action<MergeInfo> OnMerged;
+        /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>), so a screen can show what happened.</summary>
+        public event Action<TrainInfo> OnTrained;
+
+        /// <summary>Raised after <see cref="OnChanged"/> for every unit on the board that ranked up from a fight (<see cref="CompleteFight"/>), with its slot and new rank.</summary>
+        public event Action<Slot, int> OnRankedUp;
 
         /// <summary>Raised after <see cref="OnChanged"/> with the new level whenever the party level goes up.</summary>
         public event Action<int> OnLeveledUp;
@@ -70,7 +68,7 @@ namespace Autobattler.Run
         public Shop Shop => shop;
         public Roster Roster => roster;
 
-        /// <summary>Buys a shop card (0 to 2) into the first free bench slot; the card slot stays empty until the next refresh.</summary>
+        /// <summary>Buys a shop card (0 to 2) into the first free bench slot, as a new unit of its own even when a copy is owned; the card slot stays empty until the next refresh.</summary>
         public PrepResult BuyCard(int cardIndex)
         {
             if (cardIndex < 0 || cardIndex >= RunRules.SHOP_SIZE)
@@ -89,23 +87,23 @@ namespace Autobattler.Run
                 return PrepResult.NotEnoughGold;
             }
 
-            if (!roster.CanAdd(card))
+            if (!roster.HasFreeBenchSlot)
             {
                 return PrepResult.BenchFull;
             }
 
             Gold -= card.Price;
             shop.TakeCard(cardIndex);
-            TakeIn(new OwnedUnit(card, 1, card.Price, nextAcquiredOrder++));
+            TakeIn(new OwnedUnit(card, RunRules.RECRUIT_RANK));
             return PrepResult.Ok;
         }
 
         /// <summary>
         /// Takes in a unit that did not come from the shop (an elite reward, the merchant, an event). It costs
-        /// <paramref name="price"/> gold (0 when free), which is also what selling it refunds. It needs a free bench
-        /// slot unless it completes a merge. Raises the same events as a bought card.
+        /// <paramref name="price"/> gold (0 when free) and joins at the given rank. It needs a free bench slot. Raises
+        /// the same events as a bought card.
         /// </summary>
-        public PrepResult AcquireUnit(CatalogEntry entry, int starLevel, int price)
+        public PrepResult AcquireUnit(CatalogEntry entry, int rank, int price)
         {
             if (price < 0)
             {
@@ -117,39 +115,17 @@ namespace Autobattler.Run
                 return PrepResult.NotEnoughGold;
             }
 
-            if (!roster.CanAdd(entry, starLevel))
+            if (!roster.HasFreeBenchSlot)
             {
                 return PrepResult.BenchFull;
             }
 
             Gold -= price;
-            TakeIn(new OwnedUnit(entry, starLevel, price, nextAcquiredOrder++));
+            TakeIn(new OwnedUnit(entry, rank));
             return PrepResult.Ok;
         }
 
-        /// <summary>The star level taking in a new copy of this unit (1 star unless said) would produce, like <see cref="MergeStarIfBought"/>: 0 when it merges with nothing.</summary>
-        public int MergeStarIfAdded(CatalogEntry entry, int starLevel)
-        {
-            return roster.MergeStarIfAdded(entry, starLevel);
-        }
-
-        /// <summary>
-        /// The star level buying a shop card would produce: 2 when it completes a merge, 3 when that merge completes
-        /// another, and 0 when it would not merge (or the card is empty or does not exist). It looks only at the units
-        /// owned, not at gold or bench room, and changes nothing.
-        /// </summary>
-        public int MergeStarIfBought(int cardIndex)
-        {
-            if (cardIndex < 0 || cardIndex >= RunRules.SHOP_SIZE)
-            {
-                return 0;
-            }
-
-            CatalogEntry card = shop.CardAt(cardIndex);
-            return card == null ? 0 : roster.MergeStarIfAdded(card);
-        }
-
-        /// <summary>Sells the unit in a slot for all the gold spent on it, merged copies included.</summary>
+        /// <summary>Sells the unit in a slot for its price scaled by its rank: price x (rank + 3) / 4, rounded down.</summary>
         public PrepResult SellUnit(Slot slot)
         {
             PrepResult check = Roster.Validate(slot);
@@ -165,7 +141,7 @@ namespace Autobattler.Run
             }
 
             roster.Remove(slot);
-            Gold += unit.GoldSpent;
+            Gold += unit.SellPrice;
             NotifyChanged();
             return PrepResult.Ok;
         }
@@ -186,6 +162,28 @@ namespace Autobattler.Run
         public PrepResult CheckMove(Slot from, Slot to)
         {
             return roster.CheckMove(from, to, party.BoardSize);
+        }
+
+        /// <summary>
+        /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/>, a unit of the same
+        /// kind in another slot: the target gains 4 XP plus all the XP the copy stood for, and the copy is used up.
+        /// </summary>
+        public PrepResult TrainUnit(Slot copy, Slot target)
+        {
+            PrepResult result = roster.Train(copy, target, out TrainInfo info);
+            if (result == PrepResult.Ok)
+            {
+                NotifyChanged();
+                OnTrained?.Invoke(info);
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="TrainUnit"/> would work and the reason when it would not; when it would, <paramref name="preview"/> says the XP and rank it would give. Changes nothing.</summary>
+        public PrepResult CheckTrain(Slot copy, Slot target, out TrainInfo preview)
+        {
+            return roster.CheckTrain(copy, target, out preview);
         }
 
         /// <summary>Pays for 3 new cards; it clears the freeze.</summary>
@@ -240,17 +238,24 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Call after each fight: +2 XP, then a free shop refresh (unless frozen). Gold income is separate
-        /// (<see cref="AddGold"/>), since the practice loop and the real run pay different amounts.
+        /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win), then a free shop refresh
+        /// (unless frozen). Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run
+        /// pay different amounts.
         /// </summary>
-        public void CompleteFight()
+        public void CompleteFight(FightOutcome outcome)
         {
             int levelBefore = party.Level;
             bool wasFrozen = shop.IsFrozen;
             party.AddXp(RunRules.FIGHT_XP);
+            List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
             shop.Refresh(party.Level);
             NotifyChanged();
             RaiseIfLeveledUp(levelBefore);
+            foreach ((Slot slot, int rank) in rankedUp)
+            {
+                OnRankedUp?.Invoke(slot, rank);
+            }
+
             if (!wasFrozen)
             {
                 OnShopRefreshed?.Invoke();
@@ -286,7 +291,7 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
-        /// <summary>The board as team A for a fight, each unit keeping its star level and cell.</summary>
+        /// <summary>The board as team A for a fight, each unit keeping its rank and cell.</summary>
         /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
         public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf)
         {
@@ -296,7 +301,7 @@ namespace Autobattler.Run
         /// <summary>Everything that has to be saved so that <see cref="Restore"/> gives back the same state, shop and random numbers included.</summary>
         public PrepSaveData Save()
         {
-            return PrepSaveWriter.Write(this, random.State, nextAcquiredOrder);
+            return PrepSaveWriter.Write(this, random.State);
         }
 
         /// <summary>Rebuilds a prep state from <see cref="Save"/>, refusing data that does not fit the catalog or the rules (<see cref="RunSaveException"/>).</summary>
@@ -308,17 +313,24 @@ namespace Autobattler.Run
 
         private void TakeIn(OwnedUnit unit)
         {
-            AddOutcome outcome = roster.Add(unit);
+            Slot landed = roster.Add(unit);
             NotifyChanged();
-            if (outcome.Landed.HasValue)
+            OnUnitBought?.Invoke(landed);
+        }
+
+        private List<(Slot Slot, int Rank)> GiveBoardXp(FightOutcome outcome)
+        {
+            int amount = RunRules.FIGHT_UNIT_XP + (outcome == FightOutcome.Win ? RunRules.WIN_UNIT_XP : 0);
+            var rankedUp = new List<(Slot, int)>();
+            foreach ((Slot slot, OwnedUnit unit) in roster.Occupied())
             {
-                OnUnitBought?.Invoke(outcome.Landed.Value);
+                if (!slot.IsBench && unit.AddXp(amount) > 0)
+                {
+                    rankedUp.Add((slot, unit.Rank));
+                }
             }
 
-            foreach (MergeInfo merge in outcome.Merges)
-            {
-                OnMerged?.Invoke(merge);
-            }
+            return rankedUp;
         }
 
         private void GainXp(int amount)

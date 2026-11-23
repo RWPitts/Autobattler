@@ -66,14 +66,14 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void AmountsFollowTheStarLevelButDurationsDoNot()
+        public void AmountsFollowTheRankButDurationsDoNot()
         {
             UnitDefinition unit = UnitWith(new AbilityDefinition("a", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Physical, 100), AbilityEffect.Stun(30)), 60);
 
-            string twoStar = Summary(unit, 2);
+            string rankTwo = Summary(unit, 2);
 
-            Assert.That(twoStar, Is.EqualTo("At 60 mana: " + SimulationRules.ScaleByStars(100, 2) + " physical damage, then stun for 1.5 s"));
-            Assert.That(Summary(unit, 3), Does.Contain(SimulationRules.ScaleByStars(100, 3) + " physical damage"));
+            Assert.That(rankTwo, Is.EqualTo("At 60 mana: " + SimulationRules.ScaleByRank(100, 2) + " physical damage, then stun for 1.5 s"));
+            Assert.That(Summary(unit, 3), Does.Contain(SimulationRules.ScaleByRank(100, 3) + " physical damage"));
         }
 
         [Test]

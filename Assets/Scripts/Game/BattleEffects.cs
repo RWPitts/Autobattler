@@ -54,6 +54,19 @@ namespace Autobattler
         [SerializeField, Tooltip("Burst colour when a unit is rooted.")]
         private Color rootColor = new Color(1f, 0.6f, 0.2f, 1f);
 
+        [Header("Rank-up")]
+        [SerializeField, Tooltip("Sparkle colour of a unit that ranks up from the fight.")]
+        private Color rankUpColor = new Color(1f, 0.9f, 0.4f, 1f);
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the rank badge of a unit that ranked up takes to pop.")]
+        private float rankUpPopSeconds = 0.35f;
+
+        [SerializeField, Min(1f), Tooltip("How big the rank badge gets at the peak of its pop (1.8 is 80 percent bigger).")]
+        private float rankUpPopOvershoot = 1.8f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a unit ranks up, in world units.")]
+        private float rankUpShakeStrength = 0.04f;
+
         /// <summary>Raised with the real seconds the playback clock should stand still.</summary>
         public event Action<float> OnHitStop;
 
@@ -92,6 +105,20 @@ namespace Autobattler
             numbers.ShowHeal(target, amount);
             bursts.Emit(BurstKind.Heal, target.Position, healColor);
             sounds.Play(SoundCue.Heal);
+        }
+
+        /// <summary>A unit ranked up from the fight: sparkles, a sound and a small shake, and a standing unit's badge shows the new rank and pops.</summary>
+        public void RankUp(UnitView unit, int rank)
+        {
+            if (unit.IsOnField)
+            {
+                unit.ShowRank(rank);
+                unit.PopRank(rankUpPopSeconds, rankUpPopOvershoot);
+            }
+
+            bursts.Emit(BurstKind.Heal, unit.Position, rankUpColor);
+            sounds.Play(SoundCue.RankUp);
+            shake.Shake(rankUpShakeStrength);
         }
 
         public void StatusApplied(UnitView target, StatusKind kind)

@@ -14,7 +14,7 @@ namespace Autobattler.Run
 
         public EventEffectKind Kind { get; }
 
-        /// <summary>Gold or lives (signed), XP, or the star level of the unit.</summary>
+        /// <summary>Gold or lives (signed), XP, or the rank of the unit.</summary>
         public int Amount { get; }
 
         public static EventEffect Gold(int amount)
@@ -37,14 +37,14 @@ namespace Autobattler.Run
             return new EventEffect(EventEffectKind.Xp, amount);
         }
 
-        public static EventEffect RandomUnit(int starLevel)
+        public static EventEffect RandomUnit(int rank)
         {
-            if (starLevel < 1 || starLevel > SimulationRules.MAX_STAR_LEVEL)
+            if (rank < 1 || rank > SimulationRules.MAX_RANK)
             {
-                throw new ArgumentOutOfRangeException(nameof(starLevel));
+                throw new ArgumentOutOfRangeException(nameof(rank));
             }
 
-            return new EventEffect(EventEffectKind.RandomUnit, starLevel);
+            return new EventEffect(EventEffectKind.RandomUnit, rank);
         }
     }
 }

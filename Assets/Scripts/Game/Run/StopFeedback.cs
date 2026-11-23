@@ -39,9 +39,6 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("How much bigger than its size a new unit swells before it settles.")]
         private float popOvershoot = 1.6f;
 
-        [SerializeField, Min(1f), Tooltip("Pixels across the ring around a merged unit grows to.")]
-        private float mergeRingSize = 120f;
-
         [SerializeField, Min(0.05f), Tooltip("Real seconds a refused card or button wobbles.")]
         private float refusedShakeSeconds = 0.3f;
 
@@ -64,7 +61,6 @@ namespace Autobattler
         public Color UnitColor => unitColor;
         public float PopSeconds => popSeconds;
         public float PopOvershoot => popOvershoot;
-        public float MergeRingSize => mergeRingSize;
         public float RefusedShakeSeconds => refusedShakeSeconds;
         public float RefusedShakePixels => refusedShakePixels;
         public float FloatSeconds => floatSeconds;
@@ -97,9 +93,9 @@ namespace Autobattler
         public float HoldSeconds => settings.HoldSeconds;
 
         /// <summary>A unit was bought (merchant) or taken (reward): particles from its card, a sound, and the unit pops into the army.</summary>
-        public void UnitTaken(Rect cardArea, bool isPaid, VisualElement armySlot, int mergeStar)
+        public void UnitTaken(Rect cardArea, bool isPaid, VisualElement armySlot)
         {
-            sounds.Play(mergeStar > 0 ? SoundCue.MergeChime : isPaid ? SoundCue.Coin : SoundCue.LevelUp);
+            sounds.Play(isPaid ? SoundCue.Coin : SoundCue.LevelUp);
             effects.Burst(cardArea.center, isPaid ? settings.GoldColor : settings.UnitColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
             if (armySlot == null)
             {
@@ -107,10 +103,6 @@ namespace Autobattler
             }
 
             PanelMotion.Pop(armySlot, settings.PopSeconds, settings.PopOvershoot);
-            if (mergeStar > 0)
-            {
-                effects.Ring(armySlot.worldBound.center, armySlot.worldBound.width, settings.MergeRingSize, settings.UnitColor, RING_SECONDS, RING_THICKNESS);
-            }
         }
 
         /// <summary>An event choice was taken: sounds and particles for what it did, from the button that was pressed.</summary>
@@ -135,9 +127,9 @@ namespace Autobattler
                 }
             }
 
-            if (choice.UnitStar > 0)
+            if (choice.UnitRank > 0)
             {
-                sounds.Play(SoundCue.MergeChime);
+                sounds.Play(SoundCue.LevelUp);
                 effects.Burst(center, settings.UnitColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
             }
         }

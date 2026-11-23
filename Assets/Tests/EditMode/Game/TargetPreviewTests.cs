@@ -10,9 +10,9 @@ namespace Autobattler.Tests
     {
         private static readonly UnitDefinition SHOOTER = new UnitDefinition("Shooter", maxHp: 1000000, attackDamage: 1, attackRange: 6);
 
-        private static UnitPlacement Place(int column, int row, int starLevel = 1)
+        private static UnitPlacement Place(int column, int row, int rank = 1)
         {
-            return new UnitPlacement(SHOOTER, starLevel, new Cell(column, row));
+            return new UnitPlacement(SHOOTER, rank, new Cell(column, row));
         }
 
         private static TeamSetup TeamOf(params UnitPlacement[] placements)
@@ -97,7 +97,7 @@ namespace Autobattler.Tests
             UnitPlacement swapped = moved.Placements.Single(p => p.Definition == tank);
             Assert.That(shooter.Cell, Is.EqualTo(new Cell(4, 2)));
             Assert.That(swapped.Cell, Is.EqualTo(new Cell(0, 0)));
-            Assert.That(swapped.StarLevel, Is.EqualTo(2), "the star level goes with the unit");
+            Assert.That(swapped.Rank, Is.EqualTo(2), "the rank goes with the unit");
         }
 
         [Test]
@@ -116,10 +116,10 @@ namespace Autobattler.Tests
         {
             TeamSetup player = TeamOf(Place(0, 0), Place(3, 1));
 
-            TeamSetup placed = HypotheticalPlacement.WithBenchUnitPlaced(player, Place(3, 1, starLevel: 3));
+            TeamSetup placed = HypotheticalPlacement.WithBenchUnitPlaced(player, Place(3, 1, rank: 3));
 
             Assert.That(placed.Placements.Count, Is.EqualTo(2));
-            Assert.That(placed.Placements.Single(p => p.Cell == new Cell(3, 1)).StarLevel, Is.EqualTo(3));
+            Assert.That(placed.Placements.Single(p => p.Cell == new Cell(3, 1)).Rank, Is.EqualTo(3));
         }
 
         [Test]

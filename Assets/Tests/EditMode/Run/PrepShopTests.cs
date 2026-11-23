@@ -35,7 +35,7 @@ namespace Autobattler.Run.Tests
 
             for (int fight = 0; fight < 35; fight++)
             {
-                prep.CompleteFight();
+                prep.CompleteFight(FightOutcome.Win);
             }
 
             var pricesAtLevelSix = new HashSet<int>();
@@ -64,7 +64,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Shop.CardAt(0), Is.Not.Null);
             Assert.That(prep.BuyCard(1), Is.EqualTo(PrepResult.EmptyCard));
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(prep.Shop.CardAt(1), Is.Not.Null);
         }
@@ -142,12 +142,12 @@ namespace Autobattler.Run.Tests
             string frozenCards = ShopText(prep).Replace(" frozen", "");
             Assert.That(frozenCards, Does.Contain("-"));
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(ShopText(prep), Is.EqualTo(frozenCards));
             Assert.That(prep.Shop.IsFrozen, Is.False);
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(prep.Shop.CardAt(1), Is.Not.Null);
         }
@@ -159,7 +159,7 @@ namespace Autobattler.Run.Tests
             prep.ToggleFreeze();
             string frozenCards = ShopText(prep).Replace(" frozen", "");
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(prep.Party.Level, Is.EqualTo(2));
             Assert.That(ShopText(prep), Is.EqualTo(frozenCards));
@@ -174,7 +174,7 @@ namespace Autobattler.Run.Tests
             prep.BuyCard(2);
             int goldBefore = prep.Gold;
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(prep.Gold, Is.EqualTo(goldBefore));
             for (int card = 0; card < RunRules.SHOP_SIZE; card++)

@@ -25,7 +25,7 @@ namespace Autobattler
         [SerializeField, Tooltip("Soft glow behind the body that flares when the unit casts.")]
         private SpriteRenderer glow;
 
-        [SerializeField, Tooltip("The bars and stars along the top of the unit's cell.")]
+        [SerializeField, Tooltip("The rank badge and bars along the top of the unit's cell.")]
         private UnitBars bars;
 
         [Header("Attack")]
@@ -98,7 +98,6 @@ namespace Autobattler
         private float stunTintAmount = 0.75f;
 
         private UnitDisplayState state;
-        private int starLevel;
         private int maxHp;
         private int maxMana;
         private Color teamColor;
@@ -142,17 +141,16 @@ namespace Autobattler
         public float HitLandsAt { get; private set; } = float.NegativeInfinity;
 
         /// <param name="maxMana">The mana needed to cast, or 0 for a unit with no ability (no mana bar).</param>
-        public void Initialize(Sprite sprite, Color color, int starLevel, int maxHp, int maxMana)
+        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana)
         {
             teamColor = color;
-            this.starLevel = starLevel;
             this.maxHp = maxHp;
             this.maxMana = maxMana;
             startPosition = transform.position;
             bodyRestScale = body.transform.localScale;
             bodyRestPosition = body.transform.localPosition;
             body.sprite = sprite;
-            bars.Initialize(starLevel, maxHp, maxMana);
+            bars.Initialize(rank, maxHp, maxMana);
             ResetToStart();
         }
 
@@ -194,10 +192,16 @@ namespace Autobattler
             bars.Refresh(state);
         }
 
-        /// <summary>The star pips pop in one after another (the prep screen's merge feedback), on real time.</summary>
-        public void PopStars(float staggerSeconds, float seconds, float overshoot)
+        /// <summary>Shows a new rank on the badge.</summary>
+        public void ShowRank(int rank)
         {
-            bars.PopStars(staggerSeconds, seconds, overshoot);
+            bars.ShowRank(rank);
+        }
+
+        /// <summary>The rank badge pops (the prep screen's rank-up feedback), on real time.</summary>
+        public void PopRank(float seconds, float overshoot)
+        {
+            bars.PopRank(seconds, overshoot);
         }
 
         public void NoteIncomingHit(float landTime)

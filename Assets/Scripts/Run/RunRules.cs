@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Every tuning number of the prep rules (shop, bench, party level, merging) and of the Act run (lives, income, map,
+    /// Every tuning number of the prep rules (shop, bench, party level, ranks and training) and of the Act run (lives, income, map,
     /// rewards, camps, saves), in one place. Money is whole gold and every chance and share is a whole percent, so the
     /// run code never needs fractions.
     /// </summary>
@@ -22,7 +22,20 @@ namespace Autobattler.Run
         public const int FIGHT_XP = 2;
 
         public const int BENCH_SLOTS = 8;
-        public const int MERGE_COPIES = 3;
+
+        // Unit ranks: XP to the next rank is RANK_XP_BASE + RANK_XP_STEP x (rank - 1). A unit gets FIGHT_UNIT_XP for every
+        // fight it is on the board for, and WIN_UNIT_XP more when the fight is won. Training with a copy gives TRAIN_XP
+        // (plus everything the copy stood for). Selling returns price x (rank + SELL_RANK_OFFSET) / SELL_RANK_DIVISOR.
+        public const int RANK_XP_BASE = 4;
+        public const int RANK_XP_STEP = 3;
+        public const int FIGHT_UNIT_XP = 2;
+        public const int WIN_UNIT_XP = 1;
+        public const int TRAIN_XP = 4;
+        public const int SELL_RANK_OFFSET = 3;
+        public const int SELL_RANK_DIVISOR = 4;
+
+        /// <summary>The rank every recruit (the shop, rewards and events) joins at. One tuning value, decided in play tests.</summary>
+        public const int RECRUIT_RANK = 1;
 
         public const int MAX_PARTY_LEVEL = 6;
 
@@ -73,14 +86,14 @@ namespace Autobattler.Run
 
         // Rewards, events and camps.
         public const int OFFER_SIZE = 3;
-        public const int MERCHANT_STAR = 2;
+        public const int MERCHANT_RANK = 3;
         public const int MERCHANT_PRICE_MULTIPLIER = 3;
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
         public const int CAMP_LIVES = 1;
         public const int CAMP_XP = 4;
 
-        public const int SAVE_VERSION = 1;
+        public const int SAVE_VERSION = 2;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
@@ -142,7 +155,35 @@ namespace Autobattler.Run
             return floor <= ELITE_EARLY_LAST_FLOOR ? GroupStage.Early : GroupStage.Late;
         }
 
-        /// <summary>What the merchant asks for a 2-star unit of a catalog price: three copies' worth.</summary>
+        /// <summary>The first floor a group of this kind and stage can appear on (an enemy group's ranks rise from there).</summary>
+        public static int FirstFloorOfGroup(GroupKind kind, GroupStage stage)
+        {
+            switch (kind)
+            {
+                case GroupKind.Boss:
+                    return BOSS_FLOOR;
+                case GroupKind.Elite:
+                    return stage == GroupStage.Early ? ELITE_FIRST_FLOOR : ELITE_EARLY_LAST_FLOOR + 1;
+                default:
+                    return stage == GroupStage.Early ? 1 : (stage == GroupStage.Mid ? EARLY_LAST_FLOOR + 1 : MID_LAST_FLOOR + 1);
+            }
+        }
+
+        /// <summary>The last floor a group of this kind and stage can appear on.</summary>
+        public static int LastFloorOfGroup(GroupKind kind, GroupStage stage)
+        {
+            switch (kind)
+            {
+                case GroupKind.Boss:
+                    return BOSS_FLOOR;
+                case GroupKind.Elite:
+                    return stage == GroupStage.Early ? ELITE_EARLY_LAST_FLOOR : ELITE_LAST_FLOOR;
+                default:
+                    return stage == GroupStage.Early ? EARLY_LAST_FLOOR : (stage == GroupStage.Mid ? MID_LAST_FLOOR : ACT_FLOORS);
+            }
+        }
+
+        /// <summary>What the merchant asks for a rank 3 unit of a catalog price: three copies' worth.</summary>
         public static int MerchantPrice(int unitPrice)
         {
             return unitPrice * MERCHANT_PRICE_MULTIPLIER;

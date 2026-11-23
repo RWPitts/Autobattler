@@ -38,45 +38,27 @@ namespace Autobattler.Run
             return level.BoardSize;
         }
 
-        /// <summary>The floors a group can appear on: its stage's floors for a normal group, the floors of its pool for an elite, the boss floor for the boss.</summary>
-        public static IReadOnlyList<int> FloorsOf(EnemyGroup group)
+        /// <summary>The XP a unit fielded for every earlier floor, each a won fight, has earned in fights on this floor.</summary>
+        public static int FightXpBeforeFloor(int floor)
         {
-            var floors = new List<int>();
-            switch (group.Kind)
-            {
-                case GroupKind.Boss:
-                    floors.Add(RunRules.BOSS_FLOOR);
-                    break;
-                case GroupKind.Elite:
-                    for (int floor = RunRules.ELITE_FIRST_FLOOR; floor <= RunRules.ELITE_LAST_FLOOR; floor++)
-                    {
-                        if (RunRules.EliteStageOfFloor(floor) == group.Stage)
-                        {
-                            floors.Add(floor);
-                        }
-                    }
-
-                    break;
-                default:
-                    for (int floor = 1; floor <= RunRules.ACT_FLOORS; floor++)
-                    {
-                        if (RunRules.StageOfFloor(floor) == group.Stage)
-                        {
-                            floors.Add(floor);
-                        }
-                    }
-
-                    break;
-            }
-
-            return floors;
+            return (floor - 1) * BalanceRules.WON_FIGHT_UNIT_XP;
         }
 
-        /// <summary>The middle floor of the group's floors, where its gold and board size are measured.</summary>
-        public static int ReferenceFloorOf(EnemyGroup group)
+        /// <summary>The rank of a unit that has been fielded and won since floor 1, on this floor (no training copies).</summary>
+        public static int FieldedUnitRankAtFloor(int floor)
         {
-            IReadOnlyList<int> floors = FloorsOf(group);
-            return floors.Count == 0 ? RunRules.BOSS_FLOOR : floors[floors.Count / 2];
+            return UnitXp.RankFor(FightXpBeforeFloor(floor));
+        }
+
+        /// <summary>
+        /// The floors a group is measured on: the first and the last floor of its stage (a boss has one floor). Its ratio
+        /// must sit in its band on both.
+        /// </summary>
+        public static IReadOnlyList<int> MeasuredFloorsOf(EnemyGroup group)
+        {
+            return group.FirstFloor == group.LastFloor
+                ? new[] { group.FirstFloor }
+                : new[] { group.FirstFloor, group.LastFloor };
         }
     }
 }

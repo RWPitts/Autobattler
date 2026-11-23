@@ -1,5 +1,5 @@
 /* The run's screens (Map.uxml): the start screen, the map, the stop panels and the end screen. Laid out for 1920x1080.
-   It builds on Prep.uss (chips, shop cards, star pips, the inspector, the toast) and Hearts.uss. */
+   It builds on Prep.uss (chips, shop cards, rank badges, the inspector, the toast) and Hearts.uss. */
 
 .run-root {
     position: absolute;
@@ -337,7 +337,7 @@
     color: rgb(160, 168, 190);
 }
 
-.team-pips {
+.team-rank {
     flex-direction: row;
     width: 66px;
     justify-content: flex-end;
@@ -546,15 +546,18 @@
     height: 70px;
 }
 
-.offer-stars {
+.offer-rank {
     flex-direction: row;
-    margin-top: 6px;
+    margin-top: 2px;
 }
 
-.offer-stars .star-pip {
-    width: 14px;
-    height: 14px;
-    margin: 0 4px 0 2px;
+.offer-rank .rank-badge {
+    min-width: 22px;
+    height: 22px;
+    padding: 0 4px;
+    font-size: 15px;
+    border-width: 1px;
+    border-radius: 11px;
 }
 
 .offer-action {
@@ -617,14 +620,17 @@
     margin-bottom: 14px;
 }
 
-.army-slot .star-pips {
-    bottom: 5px;
+.army-slot .rank-holder {
+    bottom: 3px;
 }
 
-.army-slot .star-pip {
-    width: 9px;
-    height: 9px;
-    margin: 0 2px;
+.army-slot .rank-badge {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 13px;
+    border-width: 1px;
+    border-radius: 9px;
 }
 
 /* Confirm */
@@ -678,12 +684,3 @@
     width: 600px;
 }
 
-.float-text {
-    position: absolute;
-    width: 360px;
-    margin-left: -180px;
-    font-size: 40px;
-    color: rgb(150, 205, 255);
-    -unity-font-style: bold;
-    -unity-text-align: middle-center;
-}

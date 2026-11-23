@@ -8,9 +8,9 @@ namespace Autobattler.Run.Tests
     /// <summary>The plain-data definitions the game layer fills from assets (enemy groups, events), the content a run needs, and how a fight's result becomes the run's outcome.</summary>
     public class RunContentTests
     {
-        private static EnemyPlacement Placement(string id = "Paladin1", int star = 1, int column = 3, int row = 4)
+        private static EnemyPlacement Placement(string id = "Paladin1", int rank = 1, int column = 3, int row = 4, int riseEvery = 0, int riseStep = 1)
         {
-            return new EnemyPlacement(id, star, new Cell(column, row));
+            return new EnemyPlacement(id, rank, riseEvery, riseStep, new Cell(column, row));
         }
 
         [TestCase(3)]
@@ -30,11 +30,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AnEnemyNeedsAUnitAValidStarLevelAndAColumnOnTheBoard()
+        public void AnEnemyNeedsAUnitAValidRankAndAColumnOnTheBoard()
         {
             Assert.Throws<ArgumentException>(() => Placement(id: ""));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(star: 0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(star: 4));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(rank: 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(rank: 10));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(riseEvery: -1));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(riseStep: 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => Placement(column: 7));
             Assert.Throws<ArgumentOutOfRangeException>(() => Placement(column: -1));
         }
@@ -48,18 +50,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AGroupBuildsTeamBWithEachEnemysStarsAndCell()
+        public void AGroupBuildsTeamBWithEachEnemysRankOnTheFloorAndCell()
         {
-            var group = new EnemyGroup("g", GroupKind.Elite, GroupStage.Late, new[] { Placement("Paladin1", 2, 1, 3), Placement("Ranger1", 3, 5, 5) });
+            var group = new EnemyGroup("g", GroupKind.Elite, GroupStage.Late, new[] { Placement("Paladin1", 4, 1, 3), Placement("Ranger1", 7, 5, 5) });
 
-            TeamSetup team = group.BuildTeam(id => new UnitDefinition(id, 100, 10));
+            TeamSetup team = group.BuildTeam(id => new UnitDefinition(id, 100, 10), 9);
 
             Assert.That(team.Placements.Count, Is.EqualTo(2));
             Assert.That(team.Placements[0].Definition.Name, Is.EqualTo("Paladin1"));
-            Assert.That(team.Placements[0].StarLevel, Is.EqualTo(2));
+            Assert.That(team.Placements[0].Rank, Is.EqualTo(4));
             Assert.That(team.Placements[0].Cell, Is.EqualTo(new Cell(1, 3)));
             Assert.That(team.Placements[1].Definition.Name, Is.EqualTo("Ranger1"));
-            Assert.That(team.Placements[1].StarLevel, Is.EqualTo(3));
+            Assert.That(team.Placements[1].Rank, Is.EqualTo(7));
             Assert.That(team.Placements[1].Cell, Is.EqualTo(new Cell(5, 5)));
         }
 
@@ -145,8 +147,8 @@ namespace Autobattler.Run.Tests
 
             Assert.That(choice.GoldChange, Is.EqualTo(-3));
             Assert.That(choice.LivesChange, Is.EqualTo(-1));
-            Assert.That(choice.UnitStar, Is.EqualTo(3));
-            Assert.That(RunTestContent.Choice("none").UnitStar, Is.EqualTo(0));
+            Assert.That(choice.UnitRank, Is.EqualTo(3));
+            Assert.That(RunTestContent.Choice("none").UnitRank, Is.EqualTo(0));
             Assert.Throws<ArgumentException>(() => RunTestContent.Choice("two", EventEffect.RandomUnit(1), EventEffect.RandomUnit(2)));
             Assert.Throws<ArgumentException>(() => RunTestContent.Choice(""));
         }
@@ -160,7 +162,7 @@ namespace Autobattler.Run.Tests
             Assert.That(EventEffect.RandomUnit(2).Amount, Is.EqualTo(2));
             Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.Xp(0));
             Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.RandomUnit(0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.RandomUnit(4));
+            Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.RandomUnit(10));
         }
 
         [Test]

@@ -13,5 +13,7 @@ namespace Autobattler.Run
         EmptyCard,
         EmptySlot,
         MaxLevel,
+        NotSameUnit,
+        MaxRank,
     }
 }

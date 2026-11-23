@@ -6,7 +6,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The 8 bench slots under the board. A slot shows the unit on it and tells the drag code which slot a pointer is
-    /// over; it also plays the small motions of a unit arriving (pop, squash, star pips).
+    /// over; it also plays the small motions of a unit arriving (pop, squash, rank badge).
     /// </summary>
     public sealed class BenchView
     {
@@ -84,12 +84,12 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Hides or shows the unit on a slot (its shape and star pips), so an effect can bring it in later.</summary>
+        /// <summary>Hides or shows the unit on a slot (its shape and rank badge), so an effect can bring it in later.</summary>
         public void SetHeld(Slot slot, bool isHeld)
         {
             Visibility visibility = isHeld ? Visibility.Hidden : Visibility.Visible;
             slots[slot.BenchIndex].Icon.style.visibility = visibility;
-            slots[slot.BenchIndex].Pips.style.visibility = visibility;
+            slots[slot.BenchIndex].Rank.style.visibility = visibility;
         }
 
         /// <summary>The unit in a slot grows from nothing, a little past its size, and settles.</summary>
@@ -99,13 +99,13 @@ namespace Autobattler
             PanelMotion.Pop(elements.Icon, settings.PopSeconds, settings.PopOvershoot, delaySeconds);
         }
 
-        /// <summary>The star pips of a slot pop in one after another, the first at once.</summary>
-        public void PopPips(Slot slot, float staggerSeconds, float popSeconds, float overshoot)
+        /// <summary>The rank badge of a slot pops: it grows from nothing, past its size, and settles.</summary>
+        public void PopRank(Slot slot, float popSeconds, float overshoot)
         {
-            VisualElement pips = slots[slot.BenchIndex].Pips;
-            for (int i = 0; i < pips.childCount; i++)
+            VisualElement badge = UnitIcons.RankBadge(slots[slot.BenchIndex].Rank);
+            if (badge != null)
             {
-                PanelMotion.Pop(pips[i], popSeconds, overshoot, i * staggerSeconds);
+                PanelMotion.Pop(badge, popSeconds, overshoot);
             }
         }
 
@@ -127,12 +127,12 @@ namespace Autobattler
                 if (unit == null)
                 {
                     UnitIcons.ClearShape(elements.Icon);
-                    UnitIcons.ShowStars(elements.Pips, 0);
+                    UnitIcons.ShowRank(elements.Rank, 0);
                     continue;
                 }
 
                 UnitIcons.ShowShape(elements.Icon, loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor);
-                UnitIcons.ShowStars(elements.Pips, unit.StarLevel);
+                UnitIcons.ShowRank(elements.Rank, unit.Rank);
             }
         }
 
@@ -142,12 +142,12 @@ namespace Autobattler
             {
                 Root = root;
                 Icon = root.Q("slot-icon");
-                Pips = root.Q("slot-pips");
+                Rank = root.Q("slot-rank");
             }
 
             public VisualElement Root { get; }
             public VisualElement Icon { get; }
-            public VisualElement Pips { get; }
+            public VisualElement Rank { get; }
         }
     }
 }

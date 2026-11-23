@@ -200,28 +200,36 @@
     margin-bottom: 10px;
 }
 
-.star-pips {
+/* The rank badge: a round chip with the unit's rank number (bench slots, the inspector, the army strip, offers, the enemy preview) */
+
+.rank-holder {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 8px;
+    bottom: 6px;
     flex-direction: row;
     justify-content: center;
 }
 
-.star-pips--inline {
+.rank-holder--inline {
     position: relative;
     bottom: 0;
     width: auto;
     margin-right: 10px;
 }
 
-.star-pip {
-    width: 12px;
-    height: 12px;
-    margin: 0 3px;
-    background-color: rgb(255, 214, 64);
-    rotate: 45deg;
+.rank-badge {
+    min-width: 28px;
+    height: 28px;
+    padding: 0 6px;
+    font-size: 20px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-color: rgb(18, 20, 28);
+    border-width: 2px;
+    border-color: rgb(255, 214, 64);
+    border-radius: 14px;
 }
 
 /* Shop row */
@@ -401,9 +409,36 @@
     color: rgb(160, 168, 190);
 }
 
-.inspector-star-row {
+.inspector-rank-row {
     flex-direction: row;
     align-items: center;
+}
+
+/* The XP bar of an owned unit: a dark track with a gold fill and the XP in numbers over it */
+
+.inspector-xp {
+    height: 26px;
+    margin-bottom: 10px;
+    justify-content: center;
+    background-color: rgb(34, 38, 52);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.inspector-xp-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 0;
+    background-color: rgb(176, 138, 24);
+}
+
+.inspector-xp-text {
+    font-size: 18px;
+    color: rgb(240, 240, 245);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }
 
 .stat-row {
@@ -561,35 +596,7 @@
     border-color: rgb(150, 200, 255);
 }
 
-/* The merge badge on a shop card that would complete a merge: a gold-rimmed pill of 2 or 3 star pips */
-
-.card-badge {
-    position: absolute;
-    left: 10px;
-    top: -18px;
-    display: none;
-    height: 32px;
-    padding: 0 10px;
-    align-items: center;
-    justify-content: center;
-    background-color: rgb(18, 20, 28);
-    border-width: 2px;
-    border-color: rgb(255, 214, 64);
-    border-radius: 16px;
-}
-
-.card-badge-pips {
-    flex-direction: row;
-    align-items: center;
-}
-
-.card-badge .star-pip {
-    width: 14px;
-    height: 14px;
-    margin: 0 5px;
-}
-
-/* Inspector: what the shown unit is strong and weak against, and what buying a shop card would merge into */
+/* Inspector: what the shown unit is strong and weak against, and what training it with a copy would do */
 
 .inspector-counters {
     margin-bottom: 8px;
@@ -600,10 +607,41 @@
     color: rgb(200, 206, 220);
 }
 
-.inspector-merge {
+.inspector-hint {
     display: none;
     margin-top: 6px;
     font-size: 24px;
     color: rgb(255, 214, 64);
     -unity-font-style: bold;
+    white-space: normal;
+}
+
+/* The training preview over the unit a dragged copy would train: "+4 XP → Rank 2" */
+
+.train-preview {
+    position: absolute;
+    display: none;
+    width: 260px;
+    height: 44px;
+    translate: -50% -100%;
+    font-size: 26px;
+    color: rgb(255, 214, 64);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    background-color: rgb(18, 20, 28);
+    border-width: 2px;
+    border-color: rgb(255, 214, 64);
+    border-radius: 10px;
+}
+
+/* A short number that rises from a point and fades ("+4 XP") */
+
+.float-text {
+    position: absolute;
+    width: 360px;
+    margin-left: -180px;
+    font-size: 40px;
+    color: rgb(150, 205, 255);
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
 }

@@ -1,18 +1,21 @@
 using System;
 using Autobattler.Run;
+using Autobattler.Simulation;
 using UnityEngine;
 
 namespace Autobattler
 {
     /// <summary>
-    /// Decides which unit the inspector shows. During prep: the shop card under the pointer, else an enemy unit the
-    /// player clicked, else the selected unit of their own. During a fight and its result: the unit the player clicked.
-    /// Everything but the player's own unit is read-only. It only chooses what to show; it changes no game state.
+    /// Decides which unit the inspector shows. During prep: the shop card under the pointer, else the board unit under
+    /// the pointer (the player's or the enemy's), else a unit the player clicked, else the selected unit of their own.
+    /// During a fight and its result: the unit the player clicked. Everything but the player's own selected unit is
+    /// read-only. It only chooses what to show; it changes no game state.
     /// </summary>
     public sealed class InspectionController
     {
         private readonly BattleFlow loop;
         private readonly UnitSelection selection;
+        private readonly BoardFocus focus;
         private readonly UnitInspector inspector;
         private int hoveredCard = -1;
         private InspectorSubject? pinned;
@@ -23,10 +26,11 @@ namespace Autobattler
         /// <summary>What the inspector shows right now, or null when it is hidden.</summary>
         public InspectorSubject? Shown { get; private set; }
 
-        public InspectionController(BattleFlow loop, UnitSelection selection, UnitInspector inspector, ShopView shop)
+        public InspectionController(BattleFlow loop, UnitSelection selection, BoardFocus focus, UnitInspector inspector, ShopView shop)
         {
             this.loop = loop;
             this.selection = selection;
+            this.focus = focus;
             this.inspector = inspector;
             shop.OnCardHovered += SetHoveredCard;
         }
@@ -83,7 +87,16 @@ namespace Autobattler
                 CatalogEntry card = loop.State.Shop.CardAt(hoveredCard);
                 if (card != null)
                 {
-                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.MergeStarIfBought(hoveredCard));
+                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.Owns(card));
+                }
+            }
+
+            if (focus.HoveredCell.HasValue)
+            {
+                InspectorSubject? hovered = UnitAt(focus.HoveredCell.Value);
+                if (hovered.HasValue)
+                {
+                    return hovered;
                 }
             }
 
@@ -92,8 +105,33 @@ namespace Autobattler
                 return pinned;
             }
 
-            OwnedUnit owned = selection.HasSelection ? loop.State.Roster.Get(selection.Slot) : null;
-            return owned == null ? (InspectorSubject?)null : InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor);
+            return selection.HasSelection ? Owned(selection.Slot) : null;
+        }
+
+        /// <summary>The unit standing on a board cell, the player's or the enemy's, or null when the cell is empty. The player's is only sellable when it is also the selected one.</summary>
+        private InspectorSubject? UnitAt(Cell cell)
+        {
+            if (cell.Row < SimulationRules.ROWS_PER_TEAM)
+            {
+                return Owned(Slot.Board(cell));
+            }
+
+            foreach (PlacementEntry placement in loop.Enemy.Placements)
+            {
+                if (placement.Cell == cell)
+                {
+                    return InspectorSubject.Enemy(placement.Unit, placement.Rank, loop.EnemyColor);
+                }
+            }
+
+            return null;
+        }
+
+        private InspectorSubject? Owned(Slot slot)
+        {
+            OwnedUnit owned = loop.State.Roster.Get(slot);
+            bool isSelected = selection.HasSelection && selection.Slot.Equals(slot);
+            return owned == null ? (InspectorSubject?)null : InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor, isSelected);
         }
     }
 }

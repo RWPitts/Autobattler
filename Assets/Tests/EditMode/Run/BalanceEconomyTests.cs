@@ -36,49 +36,40 @@ namespace Autobattler.Run.Tests
         [TestCase(GroupStage.Early, 1, 4)]
         [TestCase(GroupStage.Mid, 5, 9)]
         [TestCase(GroupStage.Late, 10, 13)]
-        public void ANormalGroupAppearsOnTheFloorsOfItsStage(GroupStage stage, int first, int last)
+        public void ANormalGroupIsMeasuredOnTheFirstAndLastFloorOfItsStage(GroupStage stage, int first, int last)
         {
             EnemyGroup group = BalanceTestUnits.Group("g", GroupKind.Normal, stage, ("paladin", 1));
 
-            Assert.That(BalanceEconomy.FloorsOf(group)[0], Is.EqualTo(first));
-            Assert.That(BalanceEconomy.FloorsOf(group)[BalanceEconomy.FloorsOf(group).Count - 1], Is.EqualTo(last));
+            Assert.That(BalanceEconomy.MeasuredFloorsOf(group), Is.EqualTo(new[] { first, last }));
         }
 
         [TestCase(GroupStage.Early, 4, 8)]
         [TestCase(GroupStage.Late, 9, 12)]
-        public void AnEliteAppearsOnTheFloorsOfItsPool(GroupStage pool, int first, int last)
+        public void AnEliteIsMeasuredOnTheFirstAndLastFloorOfItsPool(GroupStage pool, int first, int last)
         {
             EnemyGroup group = BalanceTestUnits.Group("e", GroupKind.Elite, pool, ("paladin", 1));
 
-            Assert.That(BalanceEconomy.FloorsOf(group)[0], Is.EqualTo(first));
-            Assert.That(BalanceEconomy.FloorsOf(group)[BalanceEconomy.FloorsOf(group).Count - 1], Is.EqualTo(last));
+            Assert.That(BalanceEconomy.MeasuredFloorsOf(group), Is.EqualTo(new[] { first, last }));
         }
 
         [Test]
-        public void TheBossAppearsOnTheBossFloorOnly()
+        public void TheBossIsMeasuredOnTheBossFloorOnly()
         {
             EnemyGroup boss = BalanceTestUnits.Group("b", GroupKind.Boss, GroupStage.Late, ("paladin", 1));
 
-            Assert.That(BalanceEconomy.FloorsOf(boss), Is.EqualTo(new[] { RunRules.BOSS_FLOOR }));
+            Assert.That(BalanceEconomy.MeasuredFloorsOf(boss), Is.EqualTo(new[] { RunRules.BOSS_FLOOR }));
         }
 
-        [TestCase(GroupStage.Early, 3)]
-        [TestCase(GroupStage.Mid, 7)]
-        [TestCase(GroupStage.Late, 12)]
-        public void AGroupIsMeasuredOnTheMiddleFloorOfItsStage(GroupStage stage, int floor)
+        [TestCase(1, 0, 1)]
+        [TestCase(2, 3, 1)]
+        [TestCase(3, 6, 2)]
+        [TestCase(5, 12, 3)]
+        [TestCase(14, 39, 5)]
+        public void AUnitFieldedAndWinningSinceFloorOneEarnsThreeXpPerFightAndHasTheRankThatBuys(int floor, int xp, int rank)
         {
-            EnemyGroup group = BalanceTestUnits.Group("g", GroupKind.Normal, stage, ("paladin", 1));
-
-            Assert.That(BalanceEconomy.ReferenceFloorOf(group), Is.EqualTo(floor));
+            Assert.That(BalanceEconomy.FightXpBeforeFloor(floor), Is.EqualTo(xp));
+            Assert.That(BalanceEconomy.FieldedUnitRankAtFloor(floor), Is.EqualTo(rank));
         }
 
-        [TestCase(GroupStage.Early, 6)]
-        [TestCase(GroupStage.Late, 11)]
-        public void AnEliteIsMeasuredOnTheMiddleFloorOfItsPool(GroupStage pool, int floor)
-        {
-            EnemyGroup group = BalanceTestUnits.Group("e", GroupKind.Elite, pool, ("paladin", 1));
-
-            Assert.That(BalanceEconomy.ReferenceFloorOf(group), Is.EqualTo(floor));
-        }
     }
 }

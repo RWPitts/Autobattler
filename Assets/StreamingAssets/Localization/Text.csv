@@ -54,7 +54,7 @@ toggle.on,ON
 toggle.off,OFF
 shop.reroll,Reroll
 shop.freeze,Freeze
-shop.xp,Buy XP
+shop.xp,Party XP
 shop.sell_preview,Sell for {0}g
 board.enemy,Enemy team
 board.yours,Your team
@@ -64,13 +64,15 @@ prep.error.not_enough_gold,Not enough gold
 prep.error.bench_full,Bench full
 prep.error.board_full,Board full
 prep.error.max_level,Already at the highest level
+prep.error.max_rank,This unit is already at the highest rank
+prep.error.cannot_train,These two units cannot train each other
 prep.error.invalid,That can't be done
 inspector.stat.hp,HP
 inspector.stat.attack,Attack
 inspector.stat.range,Range
 inspector.stat.armor,Armor
 inspector.stat.magic_resist,Magic resist
-inspector.star_level,{0}-star
+inspector.rank,Rank {0}
 inspector.attack_value,{0} {1}
 inspector.refund,Sells for {0}g
 inspector.sell,Sell
@@ -91,13 +93,17 @@ prep.level_up,Level up!
 inspector.yours,Your unit
 inspector.counter_strong,Strong vs {0}
 inspector.counter_weak,Weak vs {0}
-inspector.merge_hint,Buying merges into a {0}★
+inspector.train_hint,You own this: train it for +{0} XP
+train.preview,+{0} XP → Rank {1}
+train.xp_gained,+{0} XP
+rank.up,Rank {0}!
 targets.button,Show targets: {0}
 start.title,Shattered Realms
 start.subtitle,Act 1
 start.new_run,New Run
 start.continue,Continue
 start.save_invalid,Your saved run could not be loaded. You can start a new run.
+start.save_old,Your saved run is from an older version of the game and cannot continue. Start a new run to play.
 confirm.new_run,Start a new run? Your saved run will be lost.
 confirm.new_run.yes,New Run
 common.cancel,Cancel
@@ -114,7 +120,7 @@ stop.merchant,Merchant
 stop.camp,Camp
 stop.boss,Boss
 stop.hint.event,Something strange awaits. You pick how to deal with it.
-stop.hint.merchant,Buy two-star units with your gold.
+stop.hint.merchant,Buy rank 3 units with your gold.
 stop.hint.camp,"Rest to regain a life, or train for XP."
 preview.title_fight,Enemy team
 preview.title_elite,Elite team
@@ -130,8 +136,6 @@ reward.subtitle,"Take one unit, or skip."
 reward.take,Take
 reward.skip,Skip
 reward.free,Free
-reward.merge_confirm,Taking this merges into a {0}★
-reward.merge_confirm.yes,Take it
 army.title,"Your army: {0}/{1} on the board, {2}/{3} on the bench"
 inspector.offer_cost,Costs {0} gold
 inspector.offer_free,A free reward
@@ -156,7 +160,7 @@ result.gold_gained,+{0} gold
 result.life_lost,You lost a life
 event.temp_blood_altar.title,Blood Altar
 event.temp_blood_altar.text,"A cracked altar hums with hungry power. It pays well, but only in blood."
-event.temp_blood_altar.choice_0,"Offer your blood: lose a life, gain a random 2★ unit"
+event.temp_blood_altar.choice_0,"Offer your blood: lose a life, gain a random rank 3 unit"
 event.temp_blood_altar.choice_1,Leave
 event.temp_scholar.title,Wandering Scholar
 event.temp_scholar.text,"A scholar offers a crash course in tactics, for a fee."
@@ -165,7 +169,7 @@ event.temp_scholar.choice_1,Leave
 event.temp_old_chest.title,Abandoned Chest
 event.temp_old_chest.text,"A chest sits in the road, half open. You can only carry so much."
 event.temp_old_chest.choice_0,Take the coins: gain 6 gold
-event.temp_old_chest.choice_1,Take the recruit hiding inside: gain a random 1★ unit
+event.temp_old_chest.choice_1,Take the recruit hiding inside: gain a random rank 1 unit
 event.temp_cursed_hoard.title,Cursed Hoard
 event.temp_cursed_hoard.text,"Gold glitters in a ruined vault, but the walls whisper threats."
 event.temp_cursed_hoard.choice_0,"Take it all: gain 12 gold, lose a life"

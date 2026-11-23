@@ -92,7 +92,7 @@ namespace Autobattler
             BuildLegend(root.Q("legend"));
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
-            offerPanel = new OfferPanel(root, inspector, confirm, toast, feedback, Hold, map.PlayerColor);
+            offerPanel = new OfferPanel(root, inspector, toast, feedback, Hold, map.PlayerColor);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
 
             menus.Attach(this);
@@ -137,7 +137,7 @@ namespace Autobattler
             if (!session.TryContinue(out string problem))
             {
                 Debug.LogWarning("The saved run could not be loaded: " + problem);
-                startScreen.Show(SaveStatus.Invalid);
+                startScreen.Show(session.CheckSave());
                 return;
             }
 

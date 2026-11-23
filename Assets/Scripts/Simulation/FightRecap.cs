@@ -11,12 +11,12 @@ namespace Autobattler.Simulation
     {
         public const int NOT_DEAD = -1;
 
-        public UnitRecap(int id, Team team, string name, int starLevel, int damageDealt, int damageTaken, int healingDone, int deathTick)
+        public UnitRecap(int id, Team team, string name, int rank, int damageDealt, int damageTaken, int healingDone, int deathTick)
         {
             Id = id;
             Team = team;
             Name = name;
-            StarLevel = starLevel;
+            Rank = rank;
             DamageDealt = damageDealt;
             DamageTaken = damageTaken;
             HealingDone = healingDone;
@@ -29,7 +29,7 @@ namespace Autobattler.Simulation
         /// <summary>The unit definition's name (the name text key when the unit comes from a UnitAsset).</summary>
         public string Name { get; }
 
-        public int StarLevel { get; }
+        public int Rank { get; }
         public int DamageDealt { get; }
         public int DamageTaken { get; }
         public int HealingDone { get; }
@@ -88,7 +88,7 @@ namespace Autobattler.Simulation
             var teamB = new List<UnitRecap>();
             foreach (UnitFinalState unit in result.Units)
             {
-                var recap = new UnitRecap(unit.Id, unit.Team, unit.Definition.Name, unit.StarLevel, dealt[unit.Id], taken[unit.Id], healing[unit.Id], deathTicks[unit.Id]);
+                var recap = new UnitRecap(unit.Id, unit.Team, unit.Definition.Name, unit.Rank, dealt[unit.Id], taken[unit.Id], healing[unit.Id], deathTicks[unit.Id]);
                 (unit.Team == Team.TeamA ? teamA : teamB).Add(recap);
             }
 

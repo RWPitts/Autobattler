@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 using NUnit.Framework;
 
@@ -57,8 +58,8 @@ namespace Autobattler.Run.Tests
             EnemyGroup weak = BalanceTestUnits.Group("weak", GroupKind.Normal, GroupStage.Early, ("barbarian", 1));
             EnemyGroup strong = BalanceTestUnits.Group("strong", GroupKind.Normal, GroupStage.Early, ("paladin", 2), ("barbarian", 2), ("ranger", 2), ("wizard", 2));
 
-            GroupBalance weakResult = checker.Check(weak);
-            GroupBalance strongResult = checker.Check(strong);
+            GroupBalance weakResult = checker.Check(weak, 1);
+            GroupBalance strongResult = checker.Check(strong, 1);
 
             Assert.That(weakResult.IsBeatable, Is.True);
             Assert.That(strongResult.Win == null || strongResult.Win.Gold > weakResult.Win.Gold, Is.True);
@@ -70,10 +71,10 @@ namespace Autobattler.Run.Tests
             var units = new List<(string, int)>();
             for (int i = 0; i < 14; i++)
             {
-                units.Add(("paladin", 3));
+                units.Add(("paladin", 9));
             }
 
-            GroupBalance result = new GroupBalanceChecker(Fights()).Check(BalanceTestUnits.Group("wall", GroupKind.Boss, GroupStage.Late, units.ToArray()));
+            GroupBalance result = new GroupBalanceChecker(Fights()).Check(BalanceTestUnits.Group("wall", GroupKind.Boss, GroupStage.Late, units.ToArray()), RunRules.BOSS_FLOOR);
 
             Assert.That(result.IsBeatable, Is.False);
             Assert.That(result.RatioPercent, Is.EqualTo(BalanceRules.NO_WINNING_BOARD_PERCENT));
@@ -84,14 +85,38 @@ namespace Autobattler.Run.Tests
         public void TheRatioIsTheWinningBoardsGoldOverTheExpectedUnitGoldRounded()
         {
             EnemyGroup group = BalanceTestUnits.Group("g", GroupKind.Normal, GroupStage.Early, ("paladin", 1));
-            var win = new ReferenceWin(ReferenceArchetype.All[0], new[] { new BoardUnit(CATALOG.Find("paladin"), 1), new BoardUnit(CATALOG.Find("barbarian"), 2) });
+            var win = new ReferenceWin(ReferenceArchetype.All[0], new[] { new BoardUnit(CATALOG.Find("paladin"), 1), new BoardUnit(CATALOG.Find("barbarian"), 2, 2) });
 
             var result = new GroupBalance(group, 3, 17, 4, win);
 
-            Assert.That(win.Gold, Is.EqualTo(5), "2 gold and 3 gold");
+            Assert.That(win.Gold, Is.EqualTo(5), "2 gold for the paladin, 1 gold and two training copies for the barbarian");
             Assert.That(result.RatioPercent, Is.EqualTo(29), "5 over 17 is 29.4 percent");
             Assert.That(result.IsInBand, Is.False, "below the 40 to 70 band");
             Assert.That(new GroupBalance(group, 3, 10, 4, win).IsInBand, Is.True, "50 percent");
+        }
+
+        [Test]
+        public void EveryGroupIsCheckedOnTheFirstAndTheLastFloorOfItsStageAndTheBossOnItsOne()
+        {
+            var groups = new EnemyGroupCatalog(new[]
+            {
+                BalanceTestUnits.RisingGroup("early", GroupKind.Normal, GroupStage.Early, 1, 1, ("barbarian", 1)),
+                BalanceTestUnits.Group("boss", GroupKind.Boss, GroupStage.Late, ("paladin", 5)),
+            });
+
+            List<GroupBalance> results = new GroupBalanceChecker(Fights()).CheckAll(groups);
+
+            Assert.That(results.Select(r => (r.Group.Id, r.Floor)), Is.EqualTo(new[] { ("early", 1), ("early", 4), ("boss", RunRules.BOSS_FLOOR) }));
+        }
+
+        [Test]
+        public void ARisingGroupIsMeasuredAtTheRanksItHasOnEachFloor()
+        {
+            EnemyGroup group = BalanceTestUnits.RisingGroup("early", GroupKind.Normal, GroupStage.Early, 1, 1, ("barbarian", 1));
+            var fights = Fights();
+
+            Assert.That(fights.EnemyTeam(group, 1).Placements[0].Rank, Is.EqualTo(1));
+            Assert.That(fights.EnemyTeam(group, 4).Placements[0].Rank, Is.EqualTo(4));
         }
 
         [Test]
@@ -105,9 +130,10 @@ namespace Autobattler.Run.Tests
 
             string report = BalanceReport.Build(CATALOG, BalanceTestUnits.Definition, groups);
 
-            Assert.That(report, Does.Contain("== Units (1 star) =="));
-            Assert.That(report, Does.Contain("== Duels at 1 star").And.Contain("== Duels at 2 star"));
-            Assert.That(report, Does.Contain("== Equal gold").And.Contain("== Same-size, same-star teams"));
+            Assert.That(report, Does.Contain("== Units (rank 1) =="));
+            Assert.That(report, Does.Contain("== Duels at rank 1").And.Contain("== Duels at rank 4"));
+            Assert.That(report, Does.Contain("== Equal gold").And.Contain("== Same-size, same-rank teams"));
+            Assert.That(report, Does.Contain("Rank at the Act 1 boss"));
             Assert.That(report, Does.Contain("== Expected gold by floor").And.Contain("== Enemy groups"));
             Assert.That(report, Does.Contain("one").And.Contain("two"));
             Assert.That(BalanceReport.Build(CATALOG, BalanceTestUnits.Definition, groups), Is.EqualTo(report));

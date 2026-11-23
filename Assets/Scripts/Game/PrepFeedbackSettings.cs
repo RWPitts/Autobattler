@@ -36,8 +36,8 @@ namespace Autobattler
         [SerializeField, Tooltip("A sold unit turning into coins.")]
         private SellFeedbackSettings sell = new SellFeedbackSettings();
 
-        [SerializeField, Tooltip("A merge to 2 or 3 stars.")]
-        private MergeFeedbackSettings merge = new MergeFeedbackSettings();
+        [SerializeField, Tooltip("Training a unit with a copy, and the rank-up it can cause.")]
+        private TrainFeedbackSettings train = new TrainFeedbackSettings();
 
         [SerializeField, Tooltip("A party level-up.")]
         private LevelUpSettings levelUp = new LevelUpSettings();
@@ -50,7 +50,7 @@ namespace Autobattler
         public PlacementSettings Placement => placement;
         public ShopFeedbackSettings Shop => shop;
         public SellFeedbackSettings Sell => sell;
-        public MergeFeedbackSettings Merge => merge;
+        public TrainFeedbackSettings Train => train;
         public LevelUpSettings LevelUp => levelUp;
         public FailureFeedbackSettings Failure => failure;
     }

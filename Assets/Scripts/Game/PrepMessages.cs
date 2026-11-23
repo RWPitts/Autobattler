@@ -23,6 +23,10 @@ namespace Autobattler
                     return "prep.error.board_full";
                 case PrepResult.MaxLevel:
                     return "prep.error.max_level";
+                case PrepResult.MaxRank:
+                    return "prep.error.max_rank";
+                case PrepResult.NotSameUnit:
+                    return "prep.error.cannot_train";
                 case PrepResult.InvalidCell:
                 case PrepResult.InvalidBenchSlot:
                 case PrepResult.InvalidCard:

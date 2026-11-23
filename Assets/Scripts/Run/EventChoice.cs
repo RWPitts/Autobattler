@@ -27,12 +27,12 @@ namespace Autobattler.Run
                         LivesChange += effect.Amount;
                         break;
                     case EventEffectKind.RandomUnit:
-                        if (UnitStar != 0)
+                        if (UnitRank != 0)
                         {
                             throw new ArgumentException("A choice gives at most one unit.", nameof(effects));
                         }
 
-                        UnitStar = effect.Amount;
+                        UnitRank = effect.Amount;
                         break;
                 }
             }
@@ -49,7 +49,7 @@ namespace Autobattler.Run
         /// <summary>The total lives change of the choice.</summary>
         public int LivesChange { get; }
 
-        /// <summary>The star level of the random unit the choice gives, or 0 when it gives none.</summary>
-        public int UnitStar { get; }
+        /// <summary>The rank of the random unit the choice gives, or 0 when it gives none.</summary>
+        public int UnitRank { get; }
     }
 }

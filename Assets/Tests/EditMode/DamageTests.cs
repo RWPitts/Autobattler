@@ -104,13 +104,14 @@ namespace Autobattler.Simulation.Tests
         }
 
         [TestCase(1, 1000, 100)]
-        [TestCase(2, 1800, 180)]
-        [TestCase(3, 3240, 324)]
-        public void StarLevelsScaleHpAndAttackDamage(int starLevel, int expectedMaxHp, int expectedDamage)
+        [TestCase(2, 1250, 125)]
+        [TestCase(3, 1500, 150)]
+        [TestCase(9, 3000, 300)]
+        public void RanksScaleHpAndAttackDamage(int rank, int expectedMaxHp, int expectedDamage)
         {
             var scaled = TestUnits.Melee(maxHp: 1000, attackDamage: 100, critEvery: 0, armor: 0);
 
-            BattleResult result = Fight(TeamOf(Place(scaled, 3, 2, starLevel)), TeamOf(Place(TestUnits.Melee(), 3, 3)));
+            BattleResult result = Fight(TeamOf(Place(scaled, 3, 2, rank)), TeamOf(Place(TestUnits.Melee(), 3, 3)));
 
             Assert.That(result.Units[0].MaxHp, Is.EqualTo(expectedMaxHp));
             Assert.That(EventsOf(result, BattleEventType.Damaged, 1)[0].Amount, Is.EqualTo(expectedDamage));

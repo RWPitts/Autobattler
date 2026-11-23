@@ -83,7 +83,7 @@ namespace Autobattler
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, new UnitInspector(documentRoot, selection, commands, previewSettings.CounterGlow), shop);
+            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, previewSettings.CounterGlow), shop);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
@@ -99,7 +99,7 @@ namespace Autobattler
             state.OnChanged += HandleStateChanged;
             loop.OnPhaseChanged += HandlePhaseChanged;
             selection.OnChanged += Refresh;
-            focus.OnChanged += RefreshBoardPreviews;
+            focus.OnChanged += inspection.Refresh;
             inspection.OnChanged += RefreshBoardPreviews;
             HandlePhaseChanged();
         }

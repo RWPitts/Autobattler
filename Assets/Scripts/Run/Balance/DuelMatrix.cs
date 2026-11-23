@@ -2,15 +2,15 @@ using System.Collections.Generic;
 
 namespace Autobattler.Run
 {
-    /// <summary>Every catalog unit fighting every other one alone, at the same star level.</summary>
+    /// <summary>Every catalog unit fighting every other one alone, at the same rank.</summary>
     public sealed class DuelMatrix
     {
         private readonly TrialTally[,] tallies;
 
-        public DuelMatrix(BalanceFights fights, int starLevel)
+        public DuelMatrix(BalanceFights fights, int rank)
         {
             Entries = fights.Catalog.Entries;
-            StarLevel = starLevel;
+            Rank = rank;
             tallies = new TrialTally[Entries.Count, Entries.Count];
             for (int a = 0; a < Entries.Count; a++)
             {
@@ -18,8 +18,8 @@ namespace Autobattler.Run
                 {
                     if (a != b)
                     {
-                        var first = new[] { new BoardUnit(Entries[a], starLevel) };
-                        var second = new[] { new BoardUnit(Entries[b], starLevel) };
+                        var first = new[] { new BoardUnit(Entries[a], rank) };
+                        var second = new[] { new BoardUnit(Entries[b], rank) };
                         tallies[a, b] = fights.Fight(first, fights.EnemyTeam(second));
                     }
                 }
@@ -27,7 +27,7 @@ namespace Autobattler.Run
         }
 
         public IReadOnlyList<CatalogEntry> Entries { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
 
         /// <summary>The trials unit a won, drew and lost against unit b (both indices into <see cref="Entries"/>).</summary>
         public TrialTally Result(int a, int b)

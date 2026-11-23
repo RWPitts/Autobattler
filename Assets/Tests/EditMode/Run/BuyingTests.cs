@@ -15,8 +15,8 @@ namespace Autobattler.Run.Tests
             OwnedUnit unit = prep.Roster.Get(Bench(0));
             Assert.That(prep.Gold, Is.EqualTo(8));
             Assert.That(unit.Entry.Price, Is.EqualTo(2));
-            Assert.That(unit.StarLevel, Is.EqualTo(1));
-            Assert.That(unit.GoldSpent, Is.EqualTo(2));
+            Assert.That(unit.Rank, Is.EqualTo(1));
+            Assert.That(unit.SellPrice, Is.EqualTo(2));
             Assert.That(prep.Roster.Get(Bench(1)), Is.Null);
         }
 
@@ -84,7 +84,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AFullBenchStillAllowsABuyThatCompletesAMerge()
+        public void AFullBenchBlocksBuyingACopyOfAnOwnedUnitToo()
         {
             PrepState prep = NewPrep();
             FillBench(prep);
@@ -92,14 +92,27 @@ namespace Autobattler.Run.Tests
             int card = FindCard(prep, id);
             int gold = prep.Gold;
 
-            Assert.That(prep.BuyCard(card), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.BuyCard(card), Is.EqualTo(PrepResult.BenchFull));
 
-            Assert.That(prep.Gold, Is.EqualTo(gold - 1));
-            OwnedUnit merged = prep.Roster.Get(Bench(0));
-            Assert.That(merged.Entry.Id, Is.EqualTo(id));
-            Assert.That(merged.StarLevel, Is.EqualTo(2));
-            Assert.That(prep.Roster.Get(Bench(6)), Is.Null);
-            Assert.That(BenchCount(prep), Is.EqualTo(RunRules.BENCH_SLOTS - 1));
+            Assert.That(prep.Gold, Is.EqualTo(gold));
+            Assert.That(BenchCount(prep), Is.EqualTo(RunRules.BENCH_SLOTS));
+        }
+
+        [Test]
+        public void BuyingAnOwnedUnitPutsTheCopyOnTheBenchAsItsOwnUnit()
+        {
+            PrepState prep = NewPrep();
+            string id = UnitId(prep, 0);
+            BuyUnits(prep, id, 3);
+
+            Assert.That(BenchCount(prep), Is.EqualTo(3));
+            for (int i = 0; i < 3; i++)
+            {
+                OwnedUnit unit = prep.Roster.Get(Bench(i));
+                Assert.That(unit.Entry.Id, Is.EqualTo(id));
+                Assert.That(unit.Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
+                Assert.That(unit.Xp, Is.EqualTo(0));
+            }
         }
     }
 }

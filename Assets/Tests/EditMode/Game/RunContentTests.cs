@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using NUnit.Framework;
@@ -53,42 +54,71 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EarlyGroupsAreTwoOrThreeOneStarUnits()
+        public void EarlyGroupsAreTwoOrThreeUnitsStartingAtRankOneOrTwo()
         {
             foreach (EnemyGroup group in content.Groups.NormalGroups(GroupStage.Early))
             {
                 Assert.That(group.Placements.Count, Is.InRange(2, 3), group.Id);
-                Assert.AreEqual(group.Placements.Count, CountStars(group, 1), group.Id);
+                Assert.That(group.Placements.All(placement => placement.Rank <= 2), Is.True, group.Id);
             }
         }
 
         [Test]
-        public void MidGroupsAreThreeToFiveUnitsWithSomeTwoStars()
+        public void MidGroupsAreThreeToFiveUnits()
         {
             foreach (EnemyGroup group in content.Groups.NormalGroups(GroupStage.Mid))
             {
                 Assert.That(group.Placements.Count, Is.InRange(3, 5), group.Id);
-                Assert.That(CountStars(group, 2), Is.GreaterThanOrEqualTo(1), group.Id);
-                Assert.AreEqual(0, CountStars(group, 3), group.Id);
             }
         }
 
         [Test]
-        public void LateGroupsAreFiveOrSixUnitsWithSeveralTwoStars()
+        public void LateGroupsAreFiveOrSixUnits()
         {
             foreach (EnemyGroup group in content.Groups.NormalGroups(GroupStage.Late))
             {
                 Assert.That(group.Placements.Count, Is.InRange(5, 6), group.Id);
-                Assert.That(CountStars(group, 2), Is.GreaterThanOrEqualTo(2), group.Id);
             }
         }
 
         [Test]
-        public void TheBossIsSixOrSevenUnitsMostlyThreeStars()
+        public void TheBossIsSixOrSevenUnits()
         {
             EnemyGroup boss = content.Groups.BossGroups()[0];
             Assert.That(boss.Placements.Count, Is.InRange(6, 7));
-            Assert.Greater(CountStars(boss, 3) * 2, boss.Placements.Count);
+        }
+
+        [Test]
+        public void TheTeamTheScreensShowOnAFloorHasTheRanksTheFightUsesThere()
+        {
+            foreach (EnemyGroup group in content.Groups.Groups)
+            {
+                EnemyGroupAsset groupAsset = asset.Groups.Get(group.Id);
+                for (int floor = group.FirstFloor; floor <= group.LastFloor; floor++)
+                {
+                    EnemyTeam shown = groupAsset.TeamOnFloor(floor);
+                    TeamSetup fought = group.BuildTeam(asset.Units.DefinitionOf, floor);
+                    for (int i = 0; i < group.Placements.Count; i++)
+                    {
+                        Assert.AreEqual(fought.Placements[i].Rank, shown.Placements[i].Rank, group.Id + " floor " + floor + " unit " + i);
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void EveryNormalAndEliteGroupIsStrongerOnTheLastFloorOfItsStageThanOnTheFirst()
+        {
+            foreach (EnemyGroup group in content.Groups.Groups)
+            {
+                if (group.Kind == GroupKind.Boss)
+                {
+                    continue;
+                }
+
+                bool rises = group.Placements.Any(placement => group.RankAt(placement, group.LastFloor) > group.RankAt(placement, group.FirstFloor));
+                Assert.That(rises, Is.True, group.Id + " never gets harder within its stage");
+            }
         }
 
         [Test]
@@ -122,10 +152,10 @@ namespace Autobattler.Tests
         [Test]
         public void TheEventsOfThePlanExist()
         {
-            Assert.IsTrue(AnyChoice(choice => choice.LivesChange == -1 && choice.UnitStar == 2), "lose a life, gain a random 2-star unit");
+            Assert.IsTrue(AnyChoice(choice => choice.LivesChange == -1 && choice.UnitRank == 3), "lose a life, gain a random rank 3 unit");
             Assert.IsTrue(AnyChoice(choice => choice.GoldChange == -5 && HasXp(choice, 6)), "pay 5 gold for 6 XP");
-            Assert.IsTrue(AnyChoice(choice => choice.GoldChange == 6 && choice.UnitStar == 0), "take 6 gold");
-            Assert.IsTrue(AnyChoice(choice => choice.UnitStar == 1 && choice.GoldChange == 0), "take a random 1-star unit");
+            Assert.IsTrue(AnyChoice(choice => choice.GoldChange == 6 && choice.UnitRank == 0), "take 6 gold");
+            Assert.IsTrue(AnyChoice(choice => choice.UnitRank == RunRules.RECRUIT_RANK && choice.GoldChange == 0), "take a random rank 1 unit");
         }
 
         [Test]
@@ -171,20 +201,6 @@ namespace Autobattler.Tests
                     }
                 }
             }
-        }
-
-        private static int CountStars(EnemyGroup group, int stars)
-        {
-            int count = 0;
-            foreach (EnemyPlacement placement in group.Placements)
-            {
-                if (placement.StarLevel == stars)
-                {
-                    count++;
-                }
-            }
-
-            return count;
         }
 
         private static bool HasXp(EventChoice choice, int amount)

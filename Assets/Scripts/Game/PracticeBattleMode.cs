@@ -13,6 +13,7 @@ namespace Autobattler
         private readonly int runSeed;
         private readonly int goldPerRound;
         private int round = 1;
+        private FightOutcome lastOutcome = FightOutcome.Draw;
 
         public PracticeBattleMode(UnitCatalogAsset catalog, PracticeEnemies enemies, int runSeed, int startingGold, int goldPerRound)
         {
@@ -37,13 +38,14 @@ namespace Autobattler
 
         public RunFightSummary? FightEnded(BattleResult result)
         {
+            lastOutcome = FightOutcomes.Of(result);
             return null;
         }
 
         public bool Continue()
         {
             State.AddGold(goldPerRound);
-            State.CompleteFight();
+            State.CompleteFight(lastOutcome);
             round++;
             return true;
         }

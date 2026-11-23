@@ -17,32 +17,45 @@ namespace Autobattler.Run.Tests
         [TestCase(1)]
         [TestCase(2)]
         [TestCase(3)]
-        public void AUnitCostsItsPriceTimesTheCopiesMergedIntoIt(int price)
+        public void AUnitCostsItsPriceAndAgainForEveryTrainingCopy(int price)
         {
             var entry = new CatalogEntry("x", price, UnitClass.Rogue);
 
             Assert.That(new BoardUnit(entry, 1).Gold, Is.EqualTo(price));
-            Assert.That(new BoardUnit(entry, 2).Gold, Is.EqualTo(price * 3));
-            Assert.That(new BoardUnit(entry, 3).Gold, Is.EqualTo(price * 9));
-        }
-
-        [TestCase(0)]
-        [TestCase(4)]
-        public void AUnitNeedsAStarLevelOfOneToThree(int star)
-        {
-            Assert.Throws<ArgumentOutOfRangeException>(() => new BoardUnit(CATALOG.Entries[0], star));
+            Assert.That(new BoardUnit(entry, 2, 1).Gold, Is.EqualTo(price * 2));
+            Assert.That(new BoardUnit(entry, 3, 4).Gold, Is.EqualTo(price * 5));
         }
 
         [Test]
-        public void EveryArchetypeGrowsInGoldFromOneUnitToAFullBoardOfThreeStars()
+        public void ATrainedUnitsRankFollowsTheXpOfItsCopiesAndItsFights()
+        {
+            var entry = new CatalogEntry("x", 1, UnitClass.Rogue);
+
+            Assert.That(BoardUnit.Trained(entry, 0, 0).Rank, Is.EqualTo(1));
+            Assert.That(BoardUnit.Trained(entry, 2, 0).Rank, Is.EqualTo(2), "two copies are 8 XP");
+            Assert.That(BoardUnit.Trained(entry, 2, 3).Rank, Is.EqualTo(3), "8 XP and 3 from a fight is 11, rank 3");
+            Assert.That(BoardUnit.Trained(entry, 2, 0).Copies, Is.EqualTo(2));
+        }
+
+        [TestCase(0)]
+        [TestCase(10)]
+        public void AUnitNeedsARankOfOneToNine(int rank)
+        {
+            Assert.Throws<ArgumentOutOfRangeException>(() => new BoardUnit(CATALOG.Entries[0], rank));
+        }
+
+        [Test]
+        public void EveryArchetypeGrowsInGoldFromOneUnitToAFullBoardOfTrainedUnits()
         {
             foreach (ReferenceArchetype archetype in ReferenceArchetype.All)
             {
-                List<BoardUnit[]> path = archetype.PurchasePath(CATALOG, 6).ToList();
+                List<BoardUnit[]> path = archetype.PurchasePath(CATALOG, 6, 0).ToList();
 
                 Assert.That(path[0].Length, Is.EqualTo(1), archetype.Name);
-                Assert.That(path.Count, Is.EqualTo(6 + 6 + 6), archetype.Name + ": 6 purchases, 6 two-star upgrades, 6 three-star upgrades");
-                Assert.That(path[path.Count - 1].All(unit => unit.StarLevel == 3), Is.True, archetype.Name);
+                Assert.That(path[5].Length, Is.EqualTo(6), archetype.Name + ": six purchases fill the board");
+                Assert.That(path[5].All(unit => unit.Copies == 0), Is.True, archetype.Name);
+                Assert.That(path[6].Count(unit => unit.Copies == 1), Is.EqualTo(1), archetype.Name + ": then one training copy at a time");
+                Assert.That(path[path.Count - 1].All(unit => unit.Copies > 0), Is.True, archetype.Name);
                 for (int i = 1; i < path.Count; i++)
                 {
                     Assert.That(Gold(path[i]), Is.GreaterThan(Gold(path[i - 1])), archetype.Name + " step " + i);
@@ -51,11 +64,21 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void EveryUnitOfABoardHasTheFightXpOfAUnitFieldedSinceFloorOne()
+        {
+            ReferenceArchetype archetype = ReferenceArchetype.All[0];
+
+            BoardUnit[] board = archetype.PurchasePath(CATALOG, 3, 12).First(b => b.Length == 3);
+
+            Assert.That(board.All(unit => unit.Rank == 3), Is.True, "12 XP is rank 3");
+        }
+
+        [Test]
         public void ABoardNeverHoldsMoreUnitsThanTheBoardSize()
         {
             foreach (ReferenceArchetype archetype in ReferenceArchetype.All)
             {
-                foreach (BoardUnit[] board in archetype.PurchasePath(CATALOG, 4))
+                foreach (BoardUnit[] board in archetype.PurchasePath(CATALOG, 4, 0))
                 {
                     Assert.That(board.Length, Is.LessThanOrEqualTo(4), archetype.Name);
                 }
@@ -68,7 +91,7 @@ namespace Autobattler.Run.Tests
             var withoutCleric = new UnitCatalog(CATALOG.Entries.Where(entry => entry.Class != UnitClass.Cleric));
             var archetype = new ReferenceArchetype("test", UnitClass.Paladin, UnitClass.Cleric, UnitClass.Ranger);
 
-            BoardUnit[] full = archetype.PurchasePath(withoutCleric, 6).First(board => board.Length == 2);
+            BoardUnit[] full = archetype.PurchasePath(withoutCleric, 6, 0).First(board => board.Length == 2);
 
             Assert.That(full.Select(unit => unit.Entry.Class), Is.EqualTo(new[] { UnitClass.Paladin, UnitClass.Ranger }));
         }

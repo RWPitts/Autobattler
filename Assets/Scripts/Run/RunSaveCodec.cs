@@ -1,4 +1,5 @@
 using System;
+using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
@@ -12,7 +13,7 @@ namespace Autobattler.Run
             {
                 saved[i] = offers[i] == null
                     ? new OfferSaveData { unitId = string.Empty }
-                    : new OfferSaveData { unitId = offers[i].Entry.Id, starLevel = offers[i].StarLevel, price = offers[i].Price };
+                    : new OfferSaveData { unitId = offers[i].Entry.Id, rank = offers[i].Rank, price = offers[i].Price };
             }
 
             return saved;
@@ -33,8 +34,8 @@ namespace Autobattler.Run
 
                 CatalogEntry entry = content.Units.Find(saved.unitId);
                 RunSaveException.Require(entry != null, "A saved offer is not in the catalog: " + saved.unitId + ".");
-                RunSaveException.Require(saved.starLevel >= 1 && saved.price >= 0, "A saved offer has impossible numbers.");
-                offers[i] = new UnitOffer(entry, saved.starLevel, saved.price);
+                RunSaveException.Require(saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK && saved.price >= 0, "A saved offer has impossible numbers.");
+                offers[i] = new UnitOffer(entry, saved.rank, saved.price);
             }
 
             return offers;

@@ -1185,7 +1185,6 @@ MonoBehaviour:
     unitColor: {r: 0.5, g: 1, b: 0.6, a: 1}
     popSeconds: 0.4
     popOvershoot: 1.6
-    mergeRingSize: 120
     refusedShakeSeconds: 0.3
     refusedShakePixels: 8
     floatSeconds: 0.9

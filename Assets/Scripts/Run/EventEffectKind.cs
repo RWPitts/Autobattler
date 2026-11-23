@@ -11,7 +11,7 @@ namespace Autobattler.Run
         /// <summary>Party XP gained.</summary>
         Xp,
 
-        /// <summary>A random unit of the run's classes, at the star level in the amount.</summary>
+        /// <summary>A random unit of the run's classes, at the rank in the amount.</summary>
         RandomUnit,
     }
 }

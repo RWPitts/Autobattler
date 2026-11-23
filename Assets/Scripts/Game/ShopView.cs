@@ -22,7 +22,6 @@ namespace Autobattler
         private readonly VisualElement row;
         private readonly Label sellLabel;
         private readonly Card[] cards = new Card[RunRules.SHOP_SIZE];
-        private readonly int[] badgeStars = new int[RunRules.SHOP_SIZE];
         private readonly Button rerollButton;
         private readonly Label rerollPrice;
         private readonly Button freezeButton;
@@ -98,7 +97,6 @@ namespace Autobattler
             for (int i = 0; i < cards.Length; i++)
             {
                 ShowCard(cards[i], state.Shop.CardAt(i), state.Gold, state.Shop.IsFrozen);
-                ShowBadge(i, state.MergeStarIfBought(i));
             }
 
             rerollButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.REROLL_COST);
@@ -190,23 +188,6 @@ namespace Autobattler
             PanelMotion.Pulse(button, settings.ButtonPopSeconds, settings.ButtonPopScale);
         }
 
-        /// <summary>Shows the merge badge of a card (2 or 3 star pips) when buying it would complete a merge, and hides it for 0. It pops in when it appears or changes.</summary>
-        private void ShowBadge(int index, int stars)
-        {
-            Card card = cards[index];
-            card.Badge.style.display = stars > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            if (stars > 0)
-            {
-                UnitIcons.ShowStars(card.BadgePips, stars);
-                if (badgeStars[index] != stars)
-                {
-                    PanelMotion.Pop(card.Badge, settings.BadgePopSeconds, settings.BadgePopOvershoot);
-                }
-            }
-
-            badgeStars[index] = stars;
-        }
-
         private void ShowCard(Card card, CatalogEntry entry, int gold, bool isFrozen)
         {
             card.Button.EnableInClassList(EMPTY_CLASS, entry == null);
@@ -233,8 +214,6 @@ namespace Autobattler
                 Name = button.Q<Label>("card-name");
                 Class = button.Q<Label>("card-class");
                 Price = button.Q<Label>("card-price");
-                Badge = button.Q("card-badge");
-                BadgePips = button.Q("card-badge-pips");
             }
 
             public Button Button { get; }
@@ -242,8 +221,6 @@ namespace Autobattler
             public Label Name { get; }
             public Label Class { get; }
             public Label Price { get; }
-            public VisualElement Badge { get; }
-            public VisualElement BadgePips { get; }
 
             /// <summary>Tints the card icy while the shop is frozen, or puts its normal look back.</summary>
             public void SetFrost(bool isFrozen, ShopFeedbackSettings settings)
@@ -280,11 +257,6 @@ namespace Autobattler
                 copy.Add(top);
                 copy.Add(Copy(Name, "card-name"));
                 copy.Add(Copy(Class, "card-class"));
-                if (Badge.style.display == DisplayStyle.Flex)
-                {
-                    copy.Add(CopyBadge());
-                }
-
                 Rect area = Button.worldBound;
                 copy.style.left = area.x;
                 copy.style.top = area.y;
@@ -292,18 +264,6 @@ namespace Autobattler
                 copy.style.height = area.height;
                 effects.Adopt(copy);
                 return copy;
-            }
-
-            private VisualElement CopyBadge()
-            {
-                var badge = new VisualElement();
-                badge.AddToClassList("card-badge");
-                badge.style.display = DisplayStyle.Flex;
-                var pips = new VisualElement();
-                pips.AddToClassList("card-badge-pips");
-                UnitIcons.ShowStars(pips, BadgePips.childCount);
-                badge.Add(pips);
-                return badge;
             }
 
             private static Label Copy(Label source, string styleClass)

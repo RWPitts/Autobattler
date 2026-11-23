@@ -1,17 +1,17 @@
-using System;
 using System.Collections.Generic;
-using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
     /// <summary>
     /// A way of building a board: classes in the order a player buys them (the first is the front line). A board is built
     /// from the first catalog unit of each class, and <see cref="PurchasePath"/> lists the boards it grows through as gold
-    /// is added: first one more 1-star unit at a time until the board is full, then every unit to 2 stars one by one in
-    /// the same order, then to 3 stars.
+    /// is added: first one more unit at a time until the board is full, then one training copy per unit, round after round.
     /// </summary>
     public sealed class ReferenceArchetype
     {
+        /// <summary>The most training copies a unit gets on a purchase path (more than any board needs to reach the top rank).</summary>
+        private const int MAX_COPIES = 20;
+
         private static readonly ReferenceArchetype[] ALL =
         {
             new ReferenceArchetype("Front line + damage", UnitClass.Paladin, UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Rogue, UnitClass.Warlock, UnitClass.Cleric),
@@ -34,8 +34,11 @@ namespace Autobattler.Run
 
         public string Name { get; }
 
-        /// <summary>The boards this archetype grows through, from cheapest to dearest, for a board of at most this many units.</summary>
-        public IEnumerable<BoardUnit[]> PurchasePath(UnitCatalog catalog, int boardSize)
+        /// <summary>
+        /// The boards this archetype grows through, from cheapest to dearest, for a board of at most this many units.
+        /// Every unit has already earned <paramref name="fightXp"/> XP in fights (what a unit fielded since floor 1 has).
+        /// </summary>
+        public IEnumerable<BoardUnit[]> PurchasePath(UnitCatalog catalog, int boardSize, int fightXp)
         {
             var entries = new List<CatalogEntry>();
             foreach (UnitClass unitClass in classes)
@@ -47,19 +50,18 @@ namespace Autobattler.Run
                 }
             }
 
-            var stars = new int[entries.Count];
+            var copies = new int[entries.Count];
             for (int count = 1; count <= entries.Count; count++)
             {
-                stars[count - 1] = 1;
-                yield return Board(entries, stars, count);
+                yield return Board(entries, copies, count, fightXp);
             }
 
-            for (int star = 2; star <= SimulationRules.MAX_STAR_LEVEL; star++)
+            for (int copy = 1; copy <= MAX_COPIES; copy++)
             {
                 for (int i = 0; i < entries.Count; i++)
                 {
-                    stars[i] = star;
-                    yield return Board(entries, stars, entries.Count);
+                    copies[i] = copy;
+                    yield return Board(entries, copies, entries.Count, fightXp);
                 }
             }
         }
@@ -77,12 +79,12 @@ namespace Autobattler.Run
             return null;
         }
 
-        private static BoardUnit[] Board(List<CatalogEntry> entries, int[] stars, int count)
+        private static BoardUnit[] Board(List<CatalogEntry> entries, int[] copies, int count, int fightXp)
         {
             var board = new BoardUnit[count];
             for (int i = 0; i < count; i++)
             {
-                board[i] = new BoardUnit(entries[i], stars[i]);
+                board[i] = BoardUnit.Trained(entries[i], copies[i], fightXp);
             }
 
             return board;

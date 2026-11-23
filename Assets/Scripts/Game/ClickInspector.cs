@@ -67,7 +67,7 @@ namespace Autobattler
                 {
                     if (placement.Cell == cell)
                     {
-                        subject = InspectorSubject.Enemy(placement.Unit, placement.StarLevel, loop.EnemyColor);
+                        subject = InspectorSubject.Enemy(placement.Unit, placement.Rank, loop.EnemyColor);
                         return true;
                     }
                 }
@@ -81,7 +81,7 @@ namespace Autobattler
         {
             if (playback.TryPickUnit(board.PanelToWorld(panelPoint), out FightUnitInfo unit))
             {
-                subject = InspectorSubject.FightUnit(unit.Definition, unit.StarLevel, unit.Sprite, unit.Color, unit.IsEnemy);
+                subject = InspectorSubject.FightUnit(unit.Definition, unit.Rank, unit.Sprite, unit.Color, unit.IsEnemy);
                 return true;
             }
 

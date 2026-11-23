@@ -40,7 +40,7 @@ namespace Autobattler.Run
     public sealed class OfferSaveData
     {
         public string unitId;
-        public int starLevel;
+        public int rank;
         public int price;
     }
 }

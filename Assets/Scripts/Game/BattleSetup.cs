@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace Autobattler
 {
-    /// <summary>A matchup: the units of both teams with their star levels and cells, and the seed of the fight.</summary>
+    /// <summary>A matchup: the units of both teams with their ranks and cells, and the seed of the fight.</summary>
     [CreateAssetMenu(fileName = "BattleSetup", menuName = "Autobattler/Battle Setup")]
     public sealed class BattleSetup : ScriptableObject
     {

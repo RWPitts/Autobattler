@@ -139,6 +139,19 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void ASaveFromAnOlderVersionIsReportedAsOldAndCannotContinue()
+        {
+            RunSaveData data = RunState.Start(contentAsset.BuildContent(), SEED).Save();
+            data.version = RunRules.SAVE_VERSION - 1;
+            store.Write(data);
+
+            Assert.AreEqual(SaveStatus.OldVersion, session.CheckSave());
+            Assert.IsFalse(session.TryContinue(out string _));
+            Assert.That(() => session.StartNew(SEED), Throws.Nothing, "a new run replaces the old file");
+            Assert.AreEqual(SaveStatus.Valid, session.CheckSave());
+        }
+
+        [Test]
         public void ASaveWithAnUnknownEnemyGroupIsInvalid()
         {
             RunSaveData data = RunState.Start(contentAsset.BuildContent(), SEED).Save();

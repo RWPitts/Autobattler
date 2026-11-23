@@ -73,11 +73,15 @@
                 <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
                     <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
                     <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
-                    <ui:VisualElement class="inspector-star-row" picking-mode="Ignore">
-                        <ui:VisualElement name="inspector-pips" class="star-pips star-pips--inline" picking-mode="Ignore" />
-                        <ui:Label name="inspector-stars" class="inspector-class" picking-mode="Ignore" />
+                    <ui:VisualElement class="inspector-rank-row" picking-mode="Ignore">
+                        <ui:VisualElement name="inspector-rank-badge" class="rank-holder rank-holder--inline" picking-mode="Ignore" />
+                        <ui:Label name="inspector-rank" class="inspector-class" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="inspector-xp" class="inspector-xp" picking-mode="Ignore">
+                <ui:VisualElement name="inspector-xp-fill" class="inspector-xp-fill" picking-mode="Ignore" />
+                <ui:Label name="inspector-xp-text" class="inspector-xp-text" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="inspector-counters" class="inspector-counters" picking-mode="Ignore">
                 <ui:Label name="inspector-strong" class="inspector-counter" picking-mode="Ignore" />
@@ -106,7 +110,7 @@
             <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
             <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
             <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
-            <ui:Label name="inspector-merge" class="inspector-merge" picking-mode="Ignore" />
+            <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
             <ui:Button name="inspector-sell" class="sell-button" />
         </ui:VisualElement>
         <ui:VisualElement name="confirm-overlay" class="overlay overlay--confirm">

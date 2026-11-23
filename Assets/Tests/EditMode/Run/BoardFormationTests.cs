@@ -8,9 +8,9 @@ namespace Autobattler.Run.Tests
     {
         private static readonly UnitCatalog CATALOG = BalanceTestUnits.Catalog();
 
-        private static BoardUnit Unit(string id, int star = 1)
+        private static BoardUnit Unit(string id, int rank = 1)
         {
-            return new BoardUnit(CATALOG.Find(id), star);
+            return new BoardUnit(CATALOG.Find(id), rank);
         }
 
         [Test]
@@ -38,12 +38,12 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void StarLevelsAreKept()
+        public void RanksAreKept()
         {
-            TeamSetup team = BoardFormation.Place(new[] { Unit("paladin", 2), Unit("ranger", 3) }, 0, BalanceTestUnits.Definition, false);
+            TeamSetup team = BoardFormation.Place(new[] { Unit("paladin", 2), Unit("ranger", 7) }, 0, BalanceTestUnits.Definition, false);
 
-            Assert.That(team.Placements[0].StarLevel, Is.EqualTo(2));
-            Assert.That(team.Placements[1].StarLevel, Is.EqualTo(3));
+            Assert.That(team.Placements[0].Rank, Is.EqualTo(2));
+            Assert.That(team.Placements[1].Rank, Is.EqualTo(7));
         }
 
         [Test]

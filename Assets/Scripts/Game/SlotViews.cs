@@ -67,16 +67,16 @@ namespace Autobattler
             }
         }
 
-        /// <summary>The unit's star pips pop in one after another.</summary>
-        public void PopStars(Slot slot, float staggerSeconds, float seconds, float overshoot)
+        /// <summary>The unit's rank badge pops.</summary>
+        public void PopRank(Slot slot, float seconds, float overshoot)
         {
             if (slot.IsBench)
             {
-                bench.PopPips(slot, staggerSeconds, seconds, overshoot);
+                bench.PopRank(slot, seconds, overshoot);
             }
             else
             {
-                boardView.PopStars(slot.Cell, staggerSeconds, seconds, overshoot);
+                boardView.PopRank(slot.Cell, seconds, overshoot);
             }
         }
     }

@@ -22,9 +22,9 @@ namespace Autobattler.Run.Tests
             prep.BuyCard(0);
             Note();
             prep.ToggleFreeze();
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
             Note();
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
             Note();
             prep.BuyXp();
             prep.BuyXp();
@@ -33,7 +33,7 @@ namespace Autobattler.Run.Tests
             {
                 prep.Reroll();
                 prep.BuyCard(i % RunRules.SHOP_SIZE);
-                prep.CompleteFight();
+                prep.CompleteFight(FightOutcome.Win);
                 Note();
             }
 
@@ -88,7 +88,7 @@ namespace Autobattler.Run.Tests
             ExpectOneChange();
             Assert.That(prep.BuyXp(), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
             ExpectOneChange();
             prep.AddGold(1);
             ExpectOneChange();

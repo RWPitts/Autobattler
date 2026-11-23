@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>Fills a side card with an enemy team: a title, then one row per unit (its shape, name, class and stars), front row first.</summary>
+    /// <summary>Fills a side card with an enemy team: a title, then one row per unit (its shape, name, class and rank), front row first.</summary>
     public static class EnemyTeamCard
     {
         public static void Fill(VisualElement card, string title, EnemyTeam team, Color tint)
@@ -55,10 +55,10 @@ namespace Autobattler
             unitClass.AddToClassList("team-class");
             row.Add(unitClass);
 
-            var pips = new VisualElement { pickingMode = PickingMode.Ignore };
-            pips.AddToClassList("team-pips");
-            UnitIcons.ShowStars(pips, placement.StarLevel);
-            row.Add(pips);
+            var rank = new VisualElement { pickingMode = PickingMode.Ignore };
+            rank.AddToClassList("team-rank");
+            UnitIcons.ShowRank(rank, placement.Rank);
+            row.Add(rank);
             return row;
         }
     }

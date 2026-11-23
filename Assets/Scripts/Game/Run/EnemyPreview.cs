@@ -6,7 +6,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The map's two enemy cards: the boss's team, always visible, and the card for the stop the pointer is on (a fight
-    /// or elite shows its enemy team; any other stop shows a line about what it is).
+    /// or elite shows its enemy team with the ranks it has on that stop's floor; any other stop shows a line about what it is).
     /// </summary>
     public sealed class EnemyPreview
     {
@@ -26,7 +26,7 @@ namespace Autobattler
         /// <summary>Fills the boss card with the boss's team.</summary>
         public void ShowBoss(ActMap map)
         {
-            EnemyTeamCard.Fill(bossCard, GameText.Get("preview.title_boss"), groups.Get(map.Boss.GroupId).Team, tint);
+            EnemyTeamCard.Fill(bossCard, GameText.Get("preview.title_boss"), groups.Get(map.Boss.GroupId).TeamOnFloor(RunRules.BOSS_FLOOR), tint);
         }
 
         /// <summary>Shows the card of a stop: its enemy team, or a hint about it.</summary>
@@ -35,7 +35,7 @@ namespace Autobattler
             if (stop.HasEnemy)
             {
                 string titleKey = stop.Type == StopType.Elite ? "preview.title_elite" : stop.Type == StopType.Boss ? "preview.title_boss" : "preview.title_fight";
-                EnemyTeamCard.Fill(hoverCard, GameText.Get(titleKey), groups.Get(stop.GroupId).Team, tint);
+                EnemyTeamCard.Fill(hoverCard, GameText.Get(titleKey), groups.Get(stop.GroupId).TeamOnFloor(stop.Id.Floor), tint);
             }
             else
             {

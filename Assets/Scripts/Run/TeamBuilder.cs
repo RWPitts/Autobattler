@@ -24,7 +24,7 @@ namespace Autobattler.Run
                     OwnedUnit unit = roster.Get(Slot.Board(cell));
                     if (unit != null)
                     {
-                        placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id), unit.StarLevel, cell));
+                        placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id), unit.Rank, cell));
                     }
                 }
             }

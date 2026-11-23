@@ -20,7 +20,8 @@ namespace Autobattler.Simulation
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 
-        public const int MAX_STAR_LEVEL = 3;
+        public const int MAX_RANK = 9;
+        public const int RANK_STEP_PERMILLE = 250;
         public const int MAX_CLASSES = 16;
 
         public const int DEFAULT_ATTACK_RANGE = 1;
@@ -29,18 +30,16 @@ namespace Autobattler.Simulation
         public const int DEFAULT_CRIT_EVERY = 4;
         public const int DEFAULT_MAX_MANA = 100;
 
-        private static readonly int[] STAR_MULTIPLIERS_PERMILLE = { 1000, 1800, 3240 };
-
-        /// <summary>The HP and attack damage multiplier of a star level (1 to 3), in thousandths.</summary>
-        public static int StarMultiplierPermille(int starLevel)
+        /// <summary>The HP and attack damage multiplier of a rank (1 to 9), in thousandths: 1000 plus 250 for every rank above the first.</summary>
+        public static int RankMultiplierPermille(int rank)
         {
-            return STAR_MULTIPLIERS_PERMILLE[starLevel - 1];
+            return PERMILLE + RANK_STEP_PERMILLE * (rank - 1);
         }
 
-        /// <summary>Scales a 1-star amount (HP, attack damage, ability damage or healing) to a star level (1 to 3), rounding down.</summary>
-        public static int ScaleByStars(int oneStarAmount, int starLevel)
+        /// <summary>Scales a rank 1 amount (HP, attack damage, ability damage or healing) to a rank (1 to 9), rounding down.</summary>
+        public static int ScaleByRank(int rankOneAmount, int rank)
         {
-            return (int)((long)oneStarAmount * StarMultiplierPermille(starLevel) / PERMILLE);
+            return (int)((long)rankOneAmount * RankMultiplierPermille(rank) / PERMILLE);
         }
     }
 }

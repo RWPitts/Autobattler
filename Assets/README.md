@@ -17,11 +17,11 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | `Data/Run/` | The Act's placeholder content (Phase 4b): 14 `Temp_EnemyGroup_*` assets (3 early, 3 mid and 3 late normal groups, 4 elites: 2 in the early pool for floors 4 to 8 and 2 in the late pool for floors 9 to 12, and 1 boss; tuned to the balance report's target bands) with `Temp_EnemyGroupCatalog`, 4 `Temp_Event_*` assets with `Temp_EventCatalog`, and `Temp_RunContent`, which ties them to `Temp_UnitCatalog`. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 8 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is a 5v5 that the tests simulate; the scene no longer plays it. |
-| `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart and its two broken halves, plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
-| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, merge chime, merge fanfare, level up, shuffle, thud, ice, XP gain and error (the prep screen), and life lost, life gained, stop arrive, run victory and run defeat (the run screens), and menu open, menu close and menu click (the pause menu and options). |
+| `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart and its two broken halves, the digits 1 to 9 of the world rank badge (`Temp_RankDigit1` to `9`), plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
+| `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, cast, heal, status and death (the fight), and coin, coin sell, train chime, rank up, level up, shuffle, thud, ice, XP gain and error (the prep screen), and life lost, life gained, stop arrive, run victory and run defeat (the run screens), and menu open, menu close and menu click (the pause menu and options). |
 | `Audio/GameMixer.mixer` | The audio mixer: `Master` with `SFX` under it, with the volumes exposed as `MasterVolume` and `SfxVolume`. `SoundPlayer` plays through SFX; a Music group can be added under Master later. |
 | `Shaders/` | `SpriteFlash`: an unlit 2D sprite shader (and its material) with a Flash Amount property that tints a sprite toward white; the unit bodies use it. |
-| `Prefabs/Battle/` | `UnitView`: the unit prefab the battle scene spawns (body, cast glow, root ring, and the bars and stars along the top of the unit's cell). |
+| `Prefabs/Battle/` | `UnitView`: the unit prefab the battle scene spawns (body, cast glow, root ring, and the rank badge and bars along the top of the unit's cell). |
 | `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme. Both documents share the panel settings; the result screen's document sorts above the prep one. The prep top bar has a lives chip and the result card a run row (gold gained, hearts) that only show in a run. |
 | `UI/Shared/` | The pause menu and the options, used by both scenes: `Menus.uxml` (the document: a dimmed backdrop, the pause card, the options card and a confirm card) built from the templates `PauseMenu.uxml` and `OptionsMenu.uxml`, with `Menus.uss` (the shared look: cards, buttons, toggles) and one small USS for each template. Both scenes hold it in a `MenuUI` object that sorts above the scene's own UI. |
 | `StreamingAssets/Localization/` | `Text.csv`: every player-facing string, read through `GameText.Get(key)`. |
@@ -37,10 +37,10 @@ tick, the ordered event list and each unit's final state. There are no `float` o
 
 | File | Job |
 | --- | --- |
-| `SimulationRules.cs` | Every tuning constant: board size, tick rate, time limit, mana, crit and star numbers. |
+| `SimulationRules.cs` | Every tuning constant: board size, tick rate, time limit, mana, crit and rank numbers (rank 1 to 9 scale HP, attack damage and ability amounts by 1000 + 250 x (rank - 1) thousandths). |
 | `SeededRandom.cs` | mulberry32 random numbers. |
 | `Cell.cs`, `Team.cs`, `DamageType.cs`, `StatusKind.cs` | Small shared types. |
-| `UnitDefinition.cs`, `TeamSetup.cs` | The data a fight takes in: unit stats, and the (unit, star level, cell) placements of a team. |
+| `UnitDefinition.cs`, `TeamSetup.cs` | The data a fight takes in: unit stats, and the (unit, rank, cell) placements of a team. |
 | `AbilityDefinition.cs`, `AbilityEffect.cs` | Ability data: a targeting mode plus a list of building blocks (damage, area damage, heal, leap, stun, root). |
 | `CounterTable.cs` | The (attacker class, defender class) damage multipliers, in thousandths. |
 | `BattleEngine.cs` | The tick loop (the only public entry point besides the first-target query). |
@@ -70,11 +70,11 @@ screen shake) runs on real time.
 | --- | --- |
 | `GameText.cs`, `GameTextTable.cs` | `GameText.Get(key)` reads `Text.csv`; the table parses it (quotes, CRLF, English fallback, `#key` for unknown keys). |
 | `UnitAsset.cs`, `AbilityEffectEntry.cs` | A unit as data (class, shop cost, stats, ability); `ToDefinition()` makes the simulation's `UnitDefinition`. |
-| `BattleSetup.cs`, `PlacementEntry.cs` | A matchup: placements (unit, star level, column, row) for both teams and a seed. `PlacementEntry` is also how the enemy teams are written. |
+| `BattleSetup.cs`, `PlacementEntry.cs` | A matchup: placements (unit, rank, column, row) for both teams and a seed. `PlacementEntry` is also how the enemy teams are written (an enemy group's entries also say how often their rank rises and by how many ranks). |
 | `BoardLayout.cs` | Board cell to world position (side view: team A's rows on the left, lanes 0-6 top to bottom, cells 1 wide x 0.75 tall, board centred). |
 | `BattlePlayback.cs`, `UnitStart.cs` | `Play(result, starts)` spawns the units (each start is a sprite and a cell), runs the clock and the speed; `Replay()` plays it again, `Stop()` clears it away. |
 | `PlaybackDirector.cs` | Turns events into view actions: moves, leaps, lunges, projectiles, delayed hits, deaths. |
-| `UnitView.cs`, `UnitBars.cs`, `UnitDisplayState.cs` | One unit's look and body animations; its HP, mana and star bars (along the top edge of its own cell); the HP and mana it shows. `UnitView.ResetToStart()` readies it for a replay. |
+| `UnitView.cs`, `UnitBars.cs`, `UnitDisplayState.cs` | One unit's look and body animations; its rank badge (a digit sprite on a gold disc), HP and mana bars (along the top edge of its own cell); the HP and mana it shows. `UnitView.ResetToStart()` readies it for a replay. |
 | `TimedEffect.cs`, `BattleTime.cs` | A short effect on the playback clock; the one place ticks become seconds. |
 | `ProjectileLauncher.cs` | Flies the ranged units' visual-only projectiles. |
 | `SpeedPanel.cs` | Wires the speed buttons in `Battle.uxml` to the playback. |
@@ -95,28 +95,31 @@ every action returns a `PrepResult` (`Ok`, or the reason it was refused, with no
 from one `SeededRandom` made from the run's seed, so the same seed and the same actions always give the same class
 rotation and shops. State can only change through `PrepState`: the mutators on the shop, roster and party level are
 internal. `Version` goes up (and `OnChanged` fires) on every successful action, so the screen knows when to redraw.
-Right after `OnChanged`, four more events say what the rules decided, so a screen can show it: `OnUnitBought` (the bench
-slot a bought unit took), `OnMerged` (one `MergeInfo` per merge, lowest star first), `OnLeveledUp` (the new level) and
-`OnShopRefreshed` (a reroll, or the free refresh after a fight unless frozen). `CheckMove` asks whether a move would work,
-without doing it.
+Right after `OnChanged`, five more events say what the rules decided, so a screen can show it: `OnUnitBought` (the bench
+slot a bought unit took), `OnTrained` (one `TrainInfo`: the copy's slot, the target's slot, the XP and the ranks before and
+after), `OnRankedUp` (the slot and new rank of a board unit that ranked up from a fight), `OnLeveledUp` (the new level) and
+`OnShopRefreshed` (a reroll, or the free refresh after a fight unless frozen). `CheckMove` and `CheckTrain` ask whether a
+move or a training would work, without doing it (`CheckTrain` also says the XP and rank the training would give).
 
 | File (`Scripts/Run/`) | Job |
 | --- | --- |
-| `RunRules.cs` | Every tuning number: shop size, reroll and XP prices, bench size, merge size, and the party level table (board size, XP to next, shop odds). |
+| `RunRules.cs` | Every tuning number: shop size, reroll and XP prices, bench size, the rank and XP numbers (XP to the next rank, fight XP, training XP, the sell curve, the recruit and merchant ranks), and the party level table (board size, XP to next, shop odds). |
 | `ClassCounters.cs` | The class counter wheel and its two multipliers (1200 and 800 thousandths), and the simulation's `CounterTable` built from them. |
-| `PrepState.cs` | The actions: `BuyCard`, `SellUnit`, `MoveUnit`, `Reroll`, `ToggleFreeze`, `BuyXp`, `CompleteFight`, `AddGold`, `BuildTeam`, and the question `MergeStarIfBought` (what buying a shop card would merge into). |
+| `PrepState.cs` | The actions: `BuyCard`, `SellUnit`, `MoveUnit`, `Reroll`, `ToggleFreeze`, `BuyXp`, `TrainUnit` and `CheckTrain`, `CompleteFight(outcome)` (party XP, and 2 XP for every unit on the board, 3 for a win), `AddGold`, `BuildTeam`. |
 | `Shop.cs`, `ShopRoller.cs` | The 3 cards (freeze, bought slots stay empty) and the roll: a price tier by the level's odds, then a unit uniformly from that tier. A tier with no units hands its odds to the next cheaper stocked tier, or else the next pricier one. |
 | `ClassRotation.cs` | Picks the 6 of 8 classes the run's shop sells. |
-| `Roster.cs` | The 8 bench slots and the player's half of the board (rows 0-2, columns 0-6): placing, swapping, the board limit, and merging 3 copies into one star higher (cascading to 3 stars). |
+| `Roster.cs` | The 8 bench slots and the player's half of the board (rows 0-2, columns 0-6): placing, swapping, the board limit, and training a unit with a copy of the same kind. |
 | `PartyLevel.cs` | Level and XP (leftover XP carries over; level 6 keeps none). |
 | `TeamBuilder.cs` | The board as a `TeamSetup` for team A. |
 | `UnitCatalog.cs`, `CatalogEntry.cs`, `UnitClass.cs` | What the shop can sell (id, price 1-3 gold, class) and the 8 classes. |
-| `OwnedUnit.cs`, `Slot.cs`, `PrepResult.cs` | A unit the player owns (catalog entry, stars, gold spent), a bench slot or board cell, and the result of an action. |
-| `MergeInfo.cs`, `AddOutcome.cs` | What a merge did (the new star level, the slot it landed in, the slots of the copies, whether one was just bought) and what taking in a bought unit did (where it landed, its merges). |
+| `OwnedUnit.cs`, `Slot.cs`, `PrepResult.cs` | A unit the player owns (catalog entry, rank 1 to 9, XP toward the next rank, and what it sells for), a bench slot or board cell, and the result of an action. |
+| `UnitXp.cs`, `TrainInfo.cs` | The rank and XP arithmetic (XP to the next rank 4 + 3 x (rank - 1), overflow carries, nothing kept at rank 9, the sell price price x (rank + 3) / 4), and what a training did or would do (the copy, the target, the XP, the ranks before and after). |
 
-Merging: the merged unit takes the board spot of the earliest-acquired copy that is on the board, else the bench slot
-of the earliest-acquired copy, and its refund value is all the gold spent on its copies. A merged unit counts as
-acquired when its earliest copy was.
+Ranks and training: every owned unit is its own individual with a rank and XP. Buying a unit you already own puts the
+copy on the bench (it needs a free bench slot). Training a unit with a copy of the same kind gives it the training XP (4)
+plus everything the copy stood for (the XP it took to reach the copy's rank, plus its own XP) and uses the copy up.
+Every unit on the board at a fight earns 2 XP, 3 for a win; units on the bench earn nothing. Party XP (the XP button, camps)
+is separate. Selling returns the price scaled by rank.
 
 ## Practice loop and prep screen (Phase 3b)
 
@@ -143,7 +146,7 @@ the middle.
 | `UnitDragger.cs`, `BoardPicker.cs`, `UnitSelection.cs` | Mouse control: press selects, dragging moves a copy of the unit's shape with the pointer, dropping moves, swaps or (on the shop row) sells; which cell or slot is under a point; the selected slot. |
 | `PrepCommands.cs`, `PrepMessages.cs`, `Toast.cs` | The prep actions the controls call (they also tell the feedback what happened) and the short message shown for a refused one (text keys `prep.error.*`). |
 | `PrepBoardView.cs` | Draws the player's board units and the enemy preview as `UnitView`s, and redraws when the prep state changes; it also hides, pops and squashes a board unit for the feedback. |
-| `UnitIcons.cs`, `ClassText.cs` | Draws a unit's shape and star pips on UI elements; the class names (`class.*` keys). |
+| `UnitIcons.cs`, `ClassText.cs` | Draws a unit's shape and rank badge on UI elements; the class names (`class.*` keys). |
 
 ## Prep feedback and inspecting (the polish pass after Phase 3b)
 
@@ -158,8 +161,9 @@ particles, rings, flashes and ghost copies of units over them).
 | --- | --- |
 | Buy | the unit pops into its bench slot, a coin sound, the gold number counts down and flashes red |
 | Sell | the unit shrinks away, coins fly to the gold counter (which flashes green as they land), a higher coin sound |
-| Merge to 2 stars | the copies pull together into the merged unit's place (0.3 s), a flash, ring and particle burst, a rising chime, the star pips pop in one by one |
-| Merge to 3 stars | the same, bigger, with a fanfare and a small shake of the camera and the UI. When the same purchase caused a 2-star merge first, that merge pulls and bursts first, and the 3-star one starts after it |
+| Train | the copy flies into the unit it trains (0.3 s) and the unit pulses, a flash, a ring and particles, a chime, a rising "+4 XP" |
+| Rank up (from training) | the same, bigger, and the rank badge pops, its own sound, a small shake of the camera and the UI, a rising "Rank 2!" |
+| Rank up (from a fight) | when the fight ends, each unit that ranked up gets sparkles and the rank-up sound where it stands or fell, and a unit still standing shows the new rank on its badge, which pops |
 | Level up | the XP bar fills, flashes and starts again, "Level up!" pops, a chime, the units counter and level chip pulse. If it happens after a fight, it plays when prep appears |
 | Reroll | copies of the old cards slide out to the left while the new ones slide in from the right, staggered, a shuffle sound |
 | Move or place | the cell or slot under the dragged unit is green when the drop is allowed and red when not (also over the enemy half); the landing squashes the unit, a thud |
@@ -170,17 +174,17 @@ particles, rings, flashes and ghost copies of units over them).
 | File (`Scripts/Game/`) | Job |
 | --- | --- |
 | `PrepFeedback.cs`, `PrepFeedbackSettings.cs` | Routes each action or event to its effects; the settings group every tuning value by action (each group is a small `[Serializable]` class next to the code that uses it). |
-| `MergeEffect.cs`, `SellEffect.cs`, `LevelUpEffect.cs` | The three bigger effects, each with its settings. |
+| `TrainEffect.cs`, `SellEffect.cs`, `LevelUpEffect.cs` | The three bigger effects, each with its settings. |
 | `GoldCounter.cs`, `XpBar.cs` | The gold number (counts and flashes) and the XP bar (fills, flashes, plays a level-up). |
 | `PanelEffects.cs`, `PanelMotion.cs`, `PanelTween.cs`, `Easing.cs` | The toolkit: particles, flying coins, rings, flashes and ghost copies in the effects layer; pop, squash, pulse and shake of one element; a real-time tween; easing curves. |
-| `SlotViews.cs`, `PlacementSettings.cs` | A bench slot and a board cell treated alike (rectangle, hide, pop, squash, star pips), and how arrivals and drop highlights look. |
-| `InspectorSubject.cs`, `InspectionController.cs`, `ClickInspector.cs` | What the inspector shows (an owned unit, a shop card, an enemy unit, a unit of the fight), which one wins (hovered card, then a clicked enemy, then the selection; during a fight only the clicked unit), and the click handling for enemies and fight units. |
-| `AbilitySummary.cs` | The one-line ability text ("At 60 mana: 90 magic damage to an area around the target"), built from the ability's effects with `Text.csv` templates, amounts scaled by the unit's stars. |
+| `SlotViews.cs`, `PlacementSettings.cs` | A bench slot and a board cell treated alike (rectangle, hide, pop, squash, rank badge), and how arrivals and drop highlights look. |
+| `InspectorSubject.cs`, `InspectionController.cs`, `ClickInspector.cs` | What the inspector shows (an owned unit, a shop card, an enemy unit, a unit of the fight), which one wins (the shop card under the pointer, then the board unit under the pointer, yours or the enemy's, then a clicked enemy, then the selection; during a fight only the clicked unit), and the click handling for enemies and fight units. |
+| `AbilitySummary.cs` | The one-line ability text ("At 60 mana: 90 magic damage to an area around the target"), built from the ability's effects with `Text.csv` templates, amounts scaled by the unit's rank. |
 | `FightUnitInfo.cs` | A unit of the fight as the inspector needs it; `BattlePlayback.TryPickUnit` finds one near a world point. |
 
 New sounds are in `SoundCue` (the new cues were appended; the scene's `SoundPlayer` holds their clips).
 
-## Counters, merge badges and target previews (after the prep polish)
+## Counters, training and target previews (after the prep polish)
 
 Four additions the first play-through asked for (GDD v2.5).
 
@@ -190,10 +194,10 @@ pair is neutral. `ClassCounters` (in `Scripts/Run/`) holds the wheel and both mu
 simulation's `CounterTable`; `BattleFlow.StartFight` hands that table to `BattleEngine.Simulate`, and a replay plays the
 same result again. The inspector shows two rows, "Strong vs X" and "Weak vs Y", with the class names in the glow colours.
 
-**Merge badges.** `PrepState.MergeStarIfBought(cardIndex)` says what buying a shop card would produce: 2 stars, 3 when the
-merge cascades, 0 when it merges with nothing. It changes nothing and ignores gold. A shop card that would merge wears a
-badge of 2 or 3 star pips (`ShopView`), which pops in when it appears or changes and is redrawn after every buy, sell and
-reroll; hovering the card adds "Buying merges into a 2★" to the inspector. Merges stay automatic.
+**Training.** Dragging a bench or board unit onto another unit of the same kind trains that unit (`UnitDragger`): while the
+pointer is over it a label shows "+N XP → Rank R" (`PrepState.CheckTrain`), and releasing calls `PrepState.TrainUnit`.
+Dropping on anything else moves or swaps as before. Hovering a shop card (or an offer) of a unit you own adds "You own this:
+train it for +4 XP" to the inspector; the card of an owned unit shows its rank and an XP bar.
 
 **First-target preview.** `FirstTargets.Of(teamA, teamB)` (simulation) gives each unit's first target using the engine's own
 `Targeting`. During prep, hovering any unit draws a team-coloured line (dot, line, arrowhead) from it to that target; while
@@ -206,10 +210,9 @@ lines of one direction that would lie exactly on top of each other take a furthe
 **Counter glow.** The unit under the pointer, else the one the inspector shows (a selected unit, a clicked enemy, a hovered
 shop card), makes the units of the other team it is strong against glow green and the ones it is weak against glow grey.
 
-**Cascading merges.** When one purchase causes a 2-star merge and then a 3-star merge, `MergeEffect` plays them in order:
-the 2-star copies pull in and burst, the 2-star unit stands there for a moment (a ghost that the next merge pulls), then the
-3-star pull, burst and shake play. The screen already shows the finished state, so ghosts stand in for the copies that are
-gone until their merge's turn.
+**Hover on the board.** During prep, pointing at any board unit, yours or the enemy's, shows it on the card like a shop
+card does (`InspectionController`: the shop card under the pointer, then the board unit under the pointer, then a clicked
+unit, then the selection). Fights stay click-to-pin.
 
 | File | Job |
 | --- | --- |
@@ -234,8 +237,8 @@ action as before). Every action returns a `RunResult` (`Ok`, or the reason it wa
 | --- | --- | --- |
 | `ChooseStop` | on the map: `Choices` are the stops to move to (all of floor 1 at the start, else the current stop's `Links`) | `MoveTo(stop)` |
 | `Prep` | at a fight, elite or boss, preparing; `CurrentGroup` is the enemy, `FightSeed` the simulation seed | `Prep` actions, then `ResolveFight(outcome)` |
-| `EliteReward` | picking 1 of 3 free units after an elite win (`Offers`) | `MergeStarIfTaken(i)`, `TakeOffer(i)` or `SkipReward()` |
-| `Merchant` | at the merchant (`Offers`: 3 two-star units at 3x price; a bought one becomes null) | `MergeStarIfTaken(i)`, `TakeOffer(i)` as often as gold allows, `LeaveMerchant()` |
+| `EliteReward` | picking 1 of 3 free units after an elite win (`Offers`) | `TakeOffer(i)` or `SkipReward()` |
+| `Merchant` | at the merchant (`Offers`: 3 rank 3 units at 3x price; a bought one becomes null) | `TakeOffer(i)` as often as gold allows, `LeaveMerchant()` |
 | `Event` | at an event (`CurrentEvent`) | `CheckEventChoice(i)` (Ok, or why it is unavailable), `ChooseEvent(i)` |
 | `Camp` | at a camp | `CampRest()` (+1 life, up to 4) or `CampTrain()` (+4 XP) |
 | `Over` | done: `Status` is `Won` or `Lost` | end screen: `FloorReached`, `FightsWon`, `FightsLost`, `FightsDrawn` |
@@ -285,19 +288,17 @@ rerolled; when the run ends the game deletes its save.
 | `RunPhase.cs`, `RunStatus.cs`, `RunResult.cs`, `FightOutcome.cs`, `FightOutcomes.cs` | The enums the screens switch on, and the mapping from a simulated fight (team A is the player) to the run's outcome. |
 | `StopId.cs`, `StopType.cs`, `MapStop.cs`, `ActMap.cs` | The map: a stop's floor and position, its type (Fight, Elite, Merchant, Event, Camp, Boss), its enemy group id or event id and links; the 14 floors, with `Stop`, `Floor`, `Boss`, `Contains`. |
 | `ActMapGenerator.cs`, `MapBlueprint.cs`, `MapLinker.cs`, `StopTypePlanner.cs`, `ElitePlacer.cs`, `ElitePaths.cs`, `StopContentAssigner.cs`, `EventDeck.cs`, `MapChecker.cs` | The generator and its steps (see above). |
-| `EnemyGroup.cs`, `EnemyPlacement.cs`, `EnemyGroupCatalog.cs`, `GroupKind.cs`, `GroupStage.cs` | Enemy groups as plain data (id, kind, stage, placements of catalog id, star and cell in rows 3-5; `BuildTeam`) and the catalog that pools them. |
-| `EventDefinition.cs`, `EventChoice.cs`, `EventEffect.cs`, `EventEffectKind.cs`, `EventCatalog.cs` | Events as plain data: id, title and text keys, 2 or 3 choices, each with effects (gold, lives, XP, a random unit at a star level). |
+| `EnemyGroup.cs`, `EnemyPlacement.cs`, `EnemyGroupCatalog.cs`, `GroupKind.cs`, `GroupStage.cs` | Enemy groups as plain data (id, kind, stage, placements of catalog id, starting rank, rise-every floors, rise-step ranks and cell in rows 3-5; `BuildTeam(definitionOf, floor)` puts each unit at the rank it has on that floor: the starting rank plus the rise step for every rise-every floors since the first floor of the group's stage, at most 9) and the catalog that pools them. |
+| `EventDefinition.cs`, `EventChoice.cs`, `EventEffect.cs`, `EventEffectKind.cs`, `EventCatalog.cs` | Events as plain data: id, title and text keys, 2 or 3 choices, each with effects (gold, lives, XP, a random unit at a rank). |
 | `RunContent.cs` | The units, groups and events a run draws from (refuses content with an empty pool). |
 | `OfferRoller.cs`, `UnitOffer.cs` | The elite reward (3 free units of the run's classes, one from the highest price tier they have), the merchant's 3 units, and an event's random unit. |
 | `RunSeeds.cs` | The derived random streams. |
 | `RunSaveData.cs`, `MapSaveData.cs`, `PrepSaveData.cs`, `RunSaveCodec.cs`, `PrepSaveWriter.cs`, `PrepSaveReader.cs`, `RunSaveException.cs` | The save data and its checks. |
 
-`PrepState` gained `AcquireUnit(entry, star, price)` (a unit that is not a shop card: free, or paid for, with the price as its refund
-value; the same events as a buy), `MergeStarIfAdded(entry, star)`, `SpendGold`, `AddXp`, `Save` and `Restore`; the roster's merge check
-now takes a star level, and a 3-star unit never merges (so no 4-star exists).
+`PrepState` gained `AcquireUnit(entry, rank, price)` (a unit that is not a shop card: free, or paid for; the same events as a buy),
+`SpendGold`, `AddXp`, `Save` and `Restore`.
 
-Rule choices the plan did not spell out: a free unit (elite reward, event) has 0 gold spent, so selling it refunds nothing unless it
-merged with bought copies; an event choice that gives a unit is unavailable while the bench has no free slot; an event choice is judged
+Rule choices the plan did not spell out: a free unit (elite reward, event) sells for its catalog price scaled by rank like any unit; an event choice that gives a unit is unavailable while the bench has no free slot; an event choice is judged
 on the total of its gold and lives changes; a camp's rest at full lives, or its XP at the top party level, is allowed and does nothing.
 
 ## Run screens (Phase 4b)
@@ -313,13 +314,13 @@ picture of the answer.
 **Content.** The enemy groups, the events and the units are assets that convert to the 4a plain data:
 `RunContentAsset.BuildContent()` makes the `RunContent`. `EnemyGroupAsset` holds a group's id, kind, stage and team (the same
 `EnemyTeam` the practice loop uses, so the unit sprites come with it); `EventAsset` holds an event's text keys and its choices
-(each with effects: gold, lives, XP, a random unit at a star level). Everything under `Data/Run/` is a `Temp_` placeholder; the
+(each with effects: gold, lives, XP, a random unit at a rank). Everything under `Data/Run/` is a `Temp_` placeholder; the
 elites are drawn from an early pool (floors 4 to 8) and a late pool (floors 9 to 12), so a late elite can't show up at the first elite floor.
 
 **Saving.** `RunSession` writes `run.json` (`RunSaveStore`, `JsonUtility`) in `Application.persistentDataPath/saves` at every
 save point, and at once when a new run starts, and deletes it when the run ends. The folder is a constructor argument: tests
 install their own session on a scratch folder (`RunSession.Install`) and never touch the real one. The start screen shows
-Continue when `CheckSave()` says the file loads, and a message (and no Continue) when it is there but `RunState.Load` refuses it.
+Continue when `CheckSave()` says the file loads, and a message (and no Continue) when it is there but `RunState.Load` refuses it, or when it is from an older version of the game (`SaveStatus.OldVersion`: the ranks and XP of v2 saves make a v1 run unusable, so starting a new run replaces the file).
 A New Run over a valid save asks first.
 
 **The battle flow.** `BattleFlow` (the practice loop's component, renamed) is what the prep screen reads: the prep state, the
@@ -335,7 +336,7 @@ loads the Map (or stays in prep for the boss). The top bar shows "Floor N" and t
 | Losing a life | the heart breaks in two (the halves fall and turn, shards fly), a crack sound, the screen wobbles; on the result card of a lost fight, after a short delay, with a "You lost a life" note |
 | Gaining a life | the heart refills with a pop, a ring and sparkles, a rising sound |
 | Arriving at a stop | the link fills in from the last stop, a sound, the stop pulses with a ring and particles; the stops you can pick pulse all the time |
-| Buying at the merchant, taking a reward | particles from the card, a coin (or chime) sound, the unit pops into your army, the gold counts down; a merge adds a ring; a refused unit buzzes, wobbles and shows its reason |
+| Buying at the merchant, taking a reward | particles from the card, a coin (or chime) sound, the unit pops into your army, the gold counts down; a refused unit buzzes, wobbles and shows its reason |
 | An event choice, training | sounds and particles by what it did, "+4 XP" rising from the button; unavailable choices are greyed with their reason |
 | Winning or losing the run | the banner pops, a fanfare or a sad sound, waves of confetti or ash |
 
@@ -345,28 +346,28 @@ loads the Map (or stays in prep for the boss). The top bar shows "Floor N" and t
 | `Run/RunSession.cs`, `Run/RunSaveStore.cs` | The active run across scenes and its save file. |
 | `Run/RunContentAsset.cs`, `Run/EnemyGroupAsset.cs`, `Run/EnemyGroupCatalogAsset.cs`, `Run/EventAsset.cs`, `Run/EventChoiceEntry.cs`, `Run/EventEffectEntry.cs`, `Run/EventCatalogAsset.cs` | The content assets and their conversion to the 4a plain data. |
 | `Run/MapScene.cs` | The Map scene's controller: builds the screens, shows the one the run's phase asks for, plays the arrival at a stop, and holds the screen for a moment after an action so its feedback can be seen. |
-| `Run/StartScreen.cs`, `Run/ConfirmDialog.cs`, `Run/EndScreen.cs` | The start screen, the "are you sure" card (a new run over a save, a merge at a reward), and the end screens. |
+| `Run/StartScreen.cs`, `Run/ConfirmDialog.cs`, `Run/EndScreen.cs` | The start screen, the "are you sure" card (a new run over a save), and the end screens. |
 | `Run/MapView.cs`, `Run/MapLayout.cs`, `Run/MapLayoutSettings.cs`, `Run/MapScroller.cs`, `Run/MapLinksLayer.cs`, `Run/StopKinds.cs`, `Run/EnemyPreview.cs`, `Run/EnemyTeamCard.cs` | The map: where each stop is drawn (plain maths from `MapLayoutSettings`' spacing fields: 14 floors one above the other with clear space between them, the stops of a floor spread evenly in order so links never cross or run through another stop), the scroll view it sits in (`MapScroller`: opens on the player's floor, glides up as the player advances, scrolls with the wheel and by dragging the empty map; the legend, boss card, preview and top bar stay fixed), the links (`Painter2D`), the stop kinds' names and style classes, and the boss card and the hover card with an enemy team (shape, name, class, stars). |
 | `Run/RunTopBar.cs`, `Run/LivesView.cs` | The floor, the hearts and the gold of the Map; the hearts row (also used in the prep top bar and on the result card). |
-| `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp, the merchant and the elite reward (three unit cards with the merge badge, the hover inspector, your army under them), and the messages for refused actions. |
+| `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp, the merchant and the elite reward (three unit cards with a rank badge, the hover inspector, your army under them), and the messages for refused actions. |
 | `Run/StopFeedback.cs`, `Run/PanelFloatText.cs` | What the stop panels play when the player acts; the rising text. |
 
 The inspector (`UnitInspector`) also has a constructor without the Sell button, and `InspectorSubject.Offer` describes a unit on
-offer (price or "A free reward", and the merge it would cause). The Battle scene's prep screen releases everything it hooked on
+offer (price or "A free reward", its rank, and what training with it would give when you own the unit). The Battle scene's prep screen releases everything it hooked on
 the run's prep state or on the shared panel when the scene unloads (`PrepScreen.OnDestroy`), because both outlive the scene.
 
 | Folder | What is in it |
 | --- | --- |
-| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, map, panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, star pips and the toast) and `Hearts.uss` (the hearts, shared with the prep top bar and the result card). |
+| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, map, panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, rank badges and the toast) and `Hearts.uss` (the hearts, shared with the prep top bar and the result card). |
 | `Scenes/Map.unity` | The Map scene: a camera, the event system, the sounds and `MapUI` (the UI document and `MapScene`). |
 
 ## Balance report (the fix pass after the design review)
 
 The `Autobattler/Balance Report` menu button (`Scripts/Editor/BalanceReportMenu.cs`) loads the run content assets, runs `BalanceReport.Build` and prints the result to the Console and to `Temp/BalanceReport.txt` (not committed). The measuring is plain C# in `Scripts/Run/Balance/` (no `float` or `double`), so the tests call it too. The simulation has no random rule yet, so a matchup's 5 "trials" are 5 formations of the first team (centred, shifted a column either way, spread, spread and mirrored), and a matchup is won with 3 or more of them. Fights use the game's class counters.
 
-- **Duel matrix:** every unit against every other, alone, at equal stars (1 and 2).
-- **Equal gold:** a 3 gold unit at 1 star against each 1 gold unit at 2 stars; one unit against copies of a 1 gold unit; teams of the same size and star made of units of one price.
-- **Enemy groups:** for each group, the gold of the cheapest *reference board* that beats it, divided by the *expected unit gold* at the group's middle floor. Expected unit gold is the starting gold plus the income of every earlier floor as a won fight, 70% of it spent on units (a 2 star costs 3 times its price, a 3 star 9 times). A reference board is built by an archetype (`ReferenceArchetype`: six class lists such as "Front line + damage" or "1 gold core"; the first catalog unit of each class), bought in order: 1 star units one by one until the board is full, then every unit to 2 stars, then to 3 stars. The board size is the one a player who buys no XP has on that floor (3, 4, 5 or 6). The boards are placed by range (melee in front, range 2 to 3 behind, longer range at the back, `BoardFormation`). The cheapest winning gold over all archetypes is the group's required gold.
+- **Duel matrix:** every unit against every other, alone, at equal ranks (1 and 4).
+- **Equal gold:** a 3 gold unit at rank 1 against each 1 gold unit trained with two copies (8 XP, rank 2); one unit against copies of a 1 gold unit; teams of the same size and rank made of units of one price.
+- **Enemy groups:** for each group, on the first and the last floor of its stage (a boss has one floor), the gold of the cheapest *reference board* that beats it, divided by the *expected unit gold* on that floor. Both floors must be inside the band. The group's units have the ranks they have on that floor (`EnemyGroup.BuildTeam(definitionOf, floor)`). Expected unit gold is the starting gold plus the income of every earlier floor as a won fight, 70% of it spent on units. A reference board is built by an archetype (`ReferenceArchetype`: six class lists such as "Front line + damage" or "1 gold core"; the first catalog unit of each class), bought in order: one more unit at a time until the board is full (each at the rank that the fight XP of a unit fielded and winning since floor 1 gives, 3 XP per earlier floor), then one training copy per unit, round after round (each copy costs the unit's price again and adds 4 XP, so ranks rise as `UnitXp` says). The board size is the one a player who buys no XP has on that floor (3, 4, 5 or 6). The boards are placed by range (melee in front, range 2 to 3 behind, longer range at the back, `BoardFormation`). The cheapest winning gold over all archetypes is the group's required gold. The report also prints the rank of a unit fielded and winning since floor 1 on every floor (rank 5 at the Act 1 boss if every floor is a fight, rank 4 on a typical path of 9 fights; the GDD aims at about 4).
 - **Target bands** (required gold over expected unit gold): Early 40 to 70%, Mid 55 to 80%, Late 65 to 90%, Elites 85 to 110%, Boss 95 to 115% (`BalanceTargets`).
 
 ## Pause menu and options (the second fix-pass hand-off)

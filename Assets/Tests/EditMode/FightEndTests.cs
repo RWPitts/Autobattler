@@ -115,12 +115,12 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void StarLevelOutsideOneToThreeIsRejected()
+        public void RankOutsideOneToNineIsRejected()
         {
             var unit = TestUnits.Melee();
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => Place(unit, 3, 2, starLevel: 0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Place(unit, 3, 2, starLevel: 4));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Place(unit, 3, 2, rank: 0));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Place(unit, 3, 2, rank: 10));
         }
     }
 }

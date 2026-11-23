@@ -6,17 +6,17 @@ namespace Autobattler
     /// <summary>A unit of the fight on screen, as the inspector needs it: its stats, star level, shape, colour and side.</summary>
     public readonly struct FightUnitInfo
     {
-        public FightUnitInfo(UnitDefinition definition, int starLevel, Sprite sprite, Color color, bool isEnemy)
+        public FightUnitInfo(UnitDefinition definition, int rank, Sprite sprite, Color color, bool isEnemy)
         {
             Definition = definition;
-            StarLevel = starLevel;
+            Rank = rank;
             Sprite = sprite;
             Color = color;
             IsEnemy = isEnemy;
         }
 
         public UnitDefinition Definition { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
         public Sprite Sprite { get; }
         public Color Color { get; }
 

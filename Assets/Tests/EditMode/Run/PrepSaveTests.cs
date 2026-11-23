@@ -24,7 +24,7 @@ namespace Autobattler.Run.Tests
             return PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)));
         }
 
-        /// <summary>A prep state in a busy state: bought, merged, moved, frozen and levelled.</summary>
+        /// <summary>A prep state in a busy state: bought, trained, fought, moved, frozen and levelled.</summary>
         private static PrepState Busy()
         {
             PrepState prep = NewTiered();
@@ -36,6 +36,8 @@ namespace Autobattler.Run.Tests
             BuyUnits(prep, prep.Classes[2] + "1", 2);
             prep.MoveUnit(Bench(0), Board(4, 1));
             prep.MoveUnit(Bench(1), Board(0, 2));
+            prep.TrainUnit(Bench(2), Board(4, 1));
+            prep.CompleteFight(FightOutcome.Win);
             prep.BuyCard(FindCard(prep, prep.Classes[3] + "1"));
             prep.ToggleFreeze();
             return prep;
@@ -66,20 +68,23 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void EveryUnitKeepsItsStarsGoldSpentAndSlot()
+        public void EveryUnitKeepsItsRankXpAndSlot()
         {
             PrepState prep = Busy();
 
             PrepState restored = Restored(prep);
 
-            foreach (Slot slot in new[] { Bench(0), Bench(1), Bench(2), Bench(5), Board(4, 1), Board(0, 2) })
+            foreach (Slot slot in new[] { Bench(0), Bench(2), Bench(3), Bench(5), Board(4, 1), Board(0, 2) })
             {
                 OwnedUnit original = prep.Roster.Get(slot);
                 OwnedUnit back = restored.Roster.Get(slot);
                 Assert.That(back?.Entry.Id, Is.EqualTo(original?.Entry.Id), slot.ToString());
-                Assert.That(back?.StarLevel, Is.EqualTo(original?.StarLevel), slot.ToString());
-                Assert.That(back?.GoldSpent, Is.EqualTo(original?.GoldSpent), slot.ToString());
+                Assert.That(back?.Rank, Is.EqualTo(original?.Rank), slot.ToString());
+                Assert.That(back?.Xp, Is.EqualTo(original?.Xp), slot.ToString());
             }
+
+            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(2), "the trained unit");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(3), "its XP from the fight won");
 
             Assert.That(restored.Roster.BoardCount, Is.EqualTo(prep.Roster.BoardCount));
         }
@@ -107,8 +112,8 @@ namespace Autobattler.Run.Tests
                 prep.Reroll();
                 restored.Reroll();
                 Assert.That(ShopText(restored), Is.EqualTo(ShopText(prep)), "reroll " + i);
-                prep.CompleteFight();
-                restored.CompleteFight();
+                prep.CompleteFight(FightOutcome.Win);
+                restored.CompleteFight(FightOutcome.Win);
                 Assert.That(ShopText(restored), Is.EqualTo(ShopText(prep)), "refresh " + i);
             }
 
@@ -116,21 +121,21 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMergeAfterARestoreLandsWhereItWouldHaveInTheOriginal()
+        public void ATrainingAfterARestoreGivesTheSameResultAsInTheOriginal()
         {
             PrepState prep = NewTiered();
             string first = prep.Classes[0] + "1";
-            BuyUnits(prep, first, 1);
-            BuyUnits(prep, prep.Classes[1] + "1", 1);
-            BuyUnits(prep, first, 1);
-            prep.MoveUnit(Bench(2), Board(1, 1));
+            BuyUnits(prep, first, 2);
+            prep.MoveUnit(Bench(0), Board(1, 1));
+            prep.CompleteFight(FightOutcome.Win);
             PrepState restored = Restored(prep);
 
-            BuyUnits(prep, first, 1);
-            BuyUnits(restored, first, 1);
+            prep.TrainUnit(Bench(1), Board(1, 1));
+            restored.TrainUnit(Bench(1), Board(1, 1));
 
             Assert.That(Json(restored), Is.EqualTo(Json(prep)));
-            Assert.That(restored.Roster.Get(Board(1, 1))?.StarLevel, Is.EqualTo(2), "the merge took the board spot of the earliest copy on the board");
+            Assert.That(restored.Roster.Get(Board(1, 1))?.Rank, Is.EqualTo(2));
+            Assert.That(restored.Roster.Get(Board(1, 1))?.Xp, Is.EqualTo(3), "3 from the fight, 4 from training: 7 XP is rank 2 with 3 over");
         }
 
         [Test]

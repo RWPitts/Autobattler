@@ -5,8 +5,8 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Draws the units that rewards hand out, always from the run's classes: an elite's 3 free 1-star units (one of
-    /// them from the highest price tier the classes have), the merchant's 3 units at 2 stars, and an event's random unit.
+    /// Draws the units that rewards hand out, always from the run's classes: an elite's 3 free recruits (one of
+    /// them from the highest price tier the classes have), the merchant's 3 units at rank 3, and an event's random unit.
     /// The 3 units of an offer differ whenever the classes have enough units.
     /// </summary>
     internal sealed class OfferRoller
@@ -27,7 +27,7 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>3 free 1-star units, one of the highest price tier, in a random order. Empty when the classes have no units.</summary>
+        /// <summary>3 free recruits, one of the highest price tier, in a random order. Empty when the classes have no units.</summary>
         public UnitOffer[] EliteOffers(SeededRandom random)
         {
             if (units.Count == 0)
@@ -49,10 +49,10 @@ namespace Autobattler.Run
             others.Remove(guaranteed);
             List<CatalogEntry> picks = Draw(others, RunRules.OFFER_SIZE - 1, random);
             picks.Insert(random.NextInt(RunRules.OFFER_SIZE), guaranteed);
-            return ToOffers(picks, 1, entry => 0);
+            return ToOffers(picks, RunRules.RECRUIT_RANK, entry => 0);
         }
 
-        /// <summary>3 units at 2 stars, each priced at 3 times its catalog price. Empty when the classes have no units.</summary>
+        /// <summary>3 units at rank 3, each priced at 3 times its catalog price. Empty when the classes have no units.</summary>
         public UnitOffer[] MerchantOffers(SeededRandom random)
         {
             if (units.Count == 0)
@@ -61,7 +61,7 @@ namespace Autobattler.Run
             }
 
             List<CatalogEntry> picks = Draw(new List<CatalogEntry>(units), RunRules.OFFER_SIZE, random);
-            return ToOffers(picks, RunRules.MERCHANT_STAR, entry => RunRules.MerchantPrice(entry.Price));
+            return ToOffers(picks, RunRules.MERCHANT_RANK, entry => RunRules.MerchantPrice(entry.Price));
         }
 
         /// <summary>One unit of the run's classes at any price, or null when there are none.</summary>
@@ -89,12 +89,12 @@ namespace Autobattler.Run
             return picks;
         }
 
-        private static UnitOffer[] ToOffers(List<CatalogEntry> picks, int starLevel, Func<CatalogEntry, int> priceOf)
+        private static UnitOffer[] ToOffers(List<CatalogEntry> picks, int rank, Func<CatalogEntry, int> priceOf)
         {
             var offers = new UnitOffer[picks.Count];
             for (int i = 0; i < offers.Length; i++)
             {
-                offers[i] = new UnitOffer(picks[i], starLevel, priceOf(picks[i]));
+                offers[i] = new UnitOffer(picks[i], rank, priceOf(picks[i]));
             }
 
             return offers;

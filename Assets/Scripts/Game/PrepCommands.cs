@@ -26,7 +26,6 @@ namespace Autobattler
 
         public PrepResult Buy(int cardIndex)
         {
-            feedback?.BuyingCard(cardIndex);
             PrepResult result = Report(state.BuyCard(cardIndex));
             if (result == PrepResult.Ok)
             {
@@ -57,6 +56,12 @@ namespace Autobattler
             }
 
             return result;
+        }
+
+        /// <summary>Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/>; the training effect plays from the state's event.</summary>
+        public PrepResult Train(Slot copy, Slot target)
+        {
+            return Report(state.TrainUnit(copy, target));
         }
 
         public PrepResult Reroll()

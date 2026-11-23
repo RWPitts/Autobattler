@@ -6,7 +6,7 @@ namespace Autobattler.Run.Tests
     public class SellingTests
     {
         [Test]
-        public void SellingRefundsAllTheGoldSpentAndEmptiesTheSlot()
+        public void SellingARankOneUnitRefundsItsPriceAndEmptiesTheSlot()
         {
             PrepState prep = NewPrep(price: 3, gold: 10);
             prep.BuyCard(0);
@@ -34,36 +34,37 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Roster.BoardCount, Is.EqualTo(0));
         }
 
-        [Test]
-        public void AMergedUnitRefundsTheGoldOfEveryCopy()
+        // Price x (rank + 3) / 4, rounded down: rank 1 returns the price, rank 5 twice it, rank 9 three times it.
+        [TestCase(1, 1, 1)]
+        [TestCase(1, 5, 2)]
+        [TestCase(1, 9, 3)]
+        [TestCase(2, 3, 3)]
+        [TestCase(3, 2, 3)]
+        [TestCase(3, 4, 5)]
+        public void ARankedUnitSellsForItsPriceScaledByRank(int price, int rank, int expectedRefund)
         {
-            PrepState prep = NewPrep(price: 2);
-            string id = UnitId(prep, 0);
-            BuyUnits(prep, id, 3);
-            OwnedUnit twoStar = prep.Roster.Get(Bench(0));
-            Assert.That(twoStar.StarLevel, Is.EqualTo(2));
-            Assert.That(twoStar.GoldSpent, Is.EqualTo(6));
+            PrepState prep = NewPrep(price: price);
+            prep.AcquireUnit(new CatalogEntry(UnitId(prep, 0), price, prep.Classes[0]), rank, 0);
             int gold = prep.Gold;
 
             prep.SellUnit(Bench(0));
 
-            Assert.That(prep.Gold, Is.EqualTo(gold + 6));
+            Assert.That(prep.Gold, Is.EqualTo(gold + expectedRefund));
         }
 
         [Test]
-        public void AThreeStarRefundsAllNineCopies()
+        public void BuyingAThirdCopyAndSellingItNeverMakesGold()
         {
             PrepState prep = NewPrep(price: 2);
-            BuyUnits(prep, UnitId(prep, 0), 9);
-            OwnedUnit threeStar = prep.Roster.Get(Bench(0));
-            Assert.That(threeStar.StarLevel, Is.EqualTo(3));
-            Assert.That(threeStar.GoldSpent, Is.EqualTo(18));
+            BuyUnits(prep, UnitId(prep, 0), 3);
+            Assert.That(BenchCount(prep), Is.EqualTo(3), "copies are separate units, nothing merges");
             int gold = prep.Gold;
 
             prep.SellUnit(Bench(0));
+            prep.SellUnit(Bench(1));
+            prep.SellUnit(Bench(2));
 
-            Assert.That(prep.Gold, Is.EqualTo(gold + 18));
-            Assert.That(BenchCount(prep), Is.EqualTo(0));
+            Assert.That(prep.Gold, Is.EqualTo(gold + 6));
         }
 
         [Test]

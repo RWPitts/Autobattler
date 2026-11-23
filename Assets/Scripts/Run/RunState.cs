@@ -168,7 +168,7 @@ namespace Autobattler.Run
         /// <summary>
         /// Ends the fight of the current stop with the player's result. It pays <see cref="RunRules.FightGold"/>, takes a
         /// life for a loss (and for a draw at the boss, so the boss can't be farmed), and completes the fight in the prep
-        /// state (+2 XP and a shop refresh). Then: the boss won ends
+        /// state (party and unit XP and a shop refresh). Then: the boss won ends
         /// the run Won; 0 lives ends it Lost; after an elite win the player picks a reward; after a boss loss or draw
         /// the player preps for the boss again; after any other fight the player is back on the map.
         /// </summary>
@@ -183,7 +183,7 @@ namespace Autobattler.Run
             Prep.AddGold(RunRules.FightGold(stop.Id.Floor, outcome));
             bool isBoss = stop.Type == StopType.Boss;
             RecordOutcome(outcome, isBoss);
-            Prep.CompleteFight();
+            Prep.CompleteFight(outcome);
 
             if (isBoss && outcome == FightOutcome.Win)
             {
@@ -213,19 +213,8 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// The star level taking an offered unit would produce (2 when it completes a merge, 3 when that completes
-        /// another), or 0 when it merges with nothing. Screens ask "Taking this merges into a 2 star" before
-        /// <see cref="TakeOffer"/>, which is the confirmation. Changes nothing.
-        /// </summary>
-        public int MergeStarIfTaken(int offerIndex)
-        {
-            bool exists = offerIndex >= 0 && offerIndex < offers.Length && offers[offerIndex] != null;
-            return exists ? Prep.MergeStarIfAdded(offers[offerIndex].Entry, offers[offerIndex].StarLevel) : 0;
-        }
-
-        /// <summary>
         /// Takes an offered unit. At an elite reward it is free and ends the reward; at the merchant it costs the offer's
-        /// price and the player may keep buying. A unit needs a bench slot unless it completes a merge.
+        /// price and the player may keep buying. A unit needs a free bench slot.
         /// </summary>
         public RunResult TakeOffer(int offerIndex)
         {
@@ -245,7 +234,7 @@ namespace Autobattler.Run
                 return RunResult.AlreadyTaken;
             }
 
-            PrepResult result = Prep.AcquireUnit(offer.Entry, offer.StarLevel, offer.Price);
+            PrepResult result = Prep.AcquireUnit(offer.Entry, offer.Rank, offer.Price);
             if (result != PrepResult.Ok)
             {
                 return ToRunResult(result);
@@ -301,7 +290,7 @@ namespace Autobattler.Run
                 return RunResult.NotEnoughGold;
             }
 
-            return choice.UnitStar > 0 && !Prep.Roster.HasFreeBenchSlot ? RunResult.BenchFull : RunResult.Ok;
+            return choice.UnitRank > 0 && !Prep.Roster.HasFreeBenchSlot ? RunResult.BenchFull : RunResult.Ok;
         }
 
         /// <summary>Takes an event choice: its gold and lives changes, XP and random unit, then back to the map.</summary>
@@ -436,12 +425,12 @@ namespace Autobattler.Run
             }
         }
 
-        private void GiveRandomUnit(int starLevel)
+        private void GiveRandomUnit(int rank)
         {
             CatalogEntry unit = offerRoller.RandomUnit(rewardRandom);
             if (unit != null)
             {
-                Prep.AcquireUnit(unit, starLevel, 0);
+                Prep.AcquireUnit(unit, rank, 0);
             }
         }
 

@@ -4,12 +4,13 @@ using UnityEngine;
 
 namespace Autobattler
 {
-    /// <summary>Whether the save file can be continued: there is none, it loads, or it is there but cannot be loaded.</summary>
+    /// <summary>Whether the save file can be continued: there is none, it loads, it is from an older version of the game, or it is there but cannot be loaded.</summary>
     public enum SaveStatus
     {
         None,
         Valid,
         Invalid,
+        OldVersion,
     }
 
     /// <summary>
@@ -67,6 +68,11 @@ namespace Autobattler
             if (!store.Exists)
             {
                 return SaveStatus.None;
+            }
+
+            if (store.TryRead(out RunSaveData data, out string _) && data.version < RunRules.SAVE_VERSION)
+            {
+                return SaveStatus.OldVersion;
             }
 
             return TryLoad(out RunState _, out string _) ? SaveStatus.Valid : SaveStatus.Invalid;

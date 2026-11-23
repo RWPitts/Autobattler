@@ -72,10 +72,10 @@ namespace Autobattler
             UnitIcons.ShowShape(icon, catalog.Get(unit.Entry.Id).BodySprite, tint);
             element.Add(icon);
 
-            var pips = new VisualElement { pickingMode = PickingMode.Ignore };
-            pips.AddToClassList("star-pips");
-            UnitIcons.ShowStars(pips, unit.StarLevel);
-            element.Add(pips);
+            var rank = new VisualElement { pickingMode = PickingMode.Ignore };
+            rank.AddToClassList("rank-holder");
+            UnitIcons.ShowRank(rank, unit.Rank);
+            element.Add(rank);
 
             strip.Add(element);
             elements[slot] = element;

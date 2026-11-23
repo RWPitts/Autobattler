@@ -47,7 +47,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Roster.BoardCount, Is.EqualTo(3));
             Assert.That(prep.Version, Is.EqualTo(version));
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
             Assert.That(prep.Party.BoardSize, Is.EqualTo(4));
             MoveOk(prep, Bench(3), Board(3, 0));
             Assert.That(prep.MoveUnit(Bench(4), Board(4, 0)), Is.EqualTo(PrepResult.BoardFull));

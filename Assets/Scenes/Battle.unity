@@ -1932,8 +1932,6 @@ MonoBehaviour:
       frostSparkleSeconds: 0.35
       buttonPopScale: 1.12
       buttonPopSeconds: 0.2
-      badgePopSeconds: 0.25
-      badgePopOvershoot: 1.4
     sell:
       dissolveSeconds: 0.2
       maxCoins: 5
@@ -1942,9 +1940,8 @@ MonoBehaviour:
       flySeconds: 0.35
       staggerSeconds: 0.04
       arcPixels: 70
-    merge:
+    train:
       pullSeconds: 0.3
-      cardCopySize: 72
       flashSeconds: 0.25
       burstColor: {r: 1, g: 0.92, b: 0.5, a: 1}
       flashAlpha: 0.8
@@ -1956,15 +1953,6 @@ MonoBehaviour:
       particleSpeed: 420
       particleSize: 14
       particleSeconds: 0.45
-      cascadePauseSeconds: 0.4
-      carriedPopSeconds: 0.2
-      pipPopSeconds: 0.2
-      pipStaggerSeconds: 0.09
-      pipOvershoot: 1.5
-      threeStarMultiplier: 1.6
-      threeStarShake: 0.08
-      threeStarUiShakePixels: 8
-      threeStarUiShakeSeconds: 0.25
     levelUp:
       popupSeconds: 0.9
       popupOvershoot: 1.3

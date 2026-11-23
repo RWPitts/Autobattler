@@ -63,7 +63,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Party.Xp, Is.EqualTo(0));
             Assert.That(prep.Gold, Is.EqualTo(4));
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(prep.Party.Xp, Is.EqualTo(2));
             Assert.That(prep.Gold, Is.EqualTo(4));
@@ -78,7 +78,7 @@ namespace Autobattler.Run.Tests
             int[] fightsForLevel = { 0, 0, 1, 4, 9, 19, 35 };
             for (int fight = 1; fight <= 35; fight++)
             {
-                prep.CompleteFight();
+                prep.CompleteFight(FightOutcome.Win);
 
                 int expectedLevel = 1;
                 for (int level = 2; level <= RunRules.MAX_PARTY_LEVEL; level++)
@@ -99,7 +99,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep(gold: 20);
             for (int fight = 0; fight < 35; fight++)
             {
-                prep.CompleteFight();
+                prep.CompleteFight(FightOutcome.Win);
             }
 
             Assert.That(prep.Party.IsMax, Is.True);
@@ -111,7 +111,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Party.Level, Is.EqualTo(RunRules.MAX_PARTY_LEVEL));
             Assert.That(prep.Version, Is.EqualTo(version));
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
             Assert.That(prep.Party.Level, Is.EqualTo(RunRules.MAX_PARTY_LEVEL));
             Assert.That(prep.Party.Xp, Is.EqualTo(0));
         }

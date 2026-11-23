@@ -43,6 +43,7 @@ namespace Autobattler
         private Color teamBColor = new Color(1f, 0.35f, 0.35f, 1f);
 
         private readonly List<UnitView> views = new List<UnitView>();
+        private readonly List<Cell> startCells = new List<Cell>();
         private BattleResult result;
         private PlaybackDirector director;
         private float delayLeft;
@@ -125,8 +126,21 @@ namespace Autobattler
             }
 
             UnitFinalState state = result.Units[nearest];
-            unit = new FightUnitInfo(state.Definition, state.StarLevel, views[nearest].BodySprite, views[nearest].TeamColor, state.Team == Team.TeamB);
+            unit = new FightUnitInfo(state.Definition, state.Rank, views[nearest].BodySprite, views[nearest].TeamColor, state.Team == Team.TeamB);
             return true;
+        }
+
+        /// <summary>The player's unit that started the fight on this board cell gets a rank-up flourish: sparkles and a sound where it stands or fell, and if it is still standing its badge shows the new rank and pops.</summary>
+        public void RankUp(Cell boardCell, int rank)
+        {
+            for (int i = 0; i < views.Count; i++)
+            {
+                if (result.Units[i].Team == Team.TeamA && startCells[i] == boardCell)
+                {
+                    effects.RankUp(views[i], rank);
+                    return;
+                }
+            }
         }
 
         /// <summary>Removes the fight from the screen: its units, projectiles and feedback.</summary>
@@ -140,6 +154,7 @@ namespace Autobattler
             }
 
             views.Clear();
+            startCells.Clear();
             projectiles.Clear();
             effects.Clear();
         }
@@ -203,8 +218,9 @@ namespace Autobattler
 
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
-                view.Initialize(starts[i].Sprite, color, unit.StarLevel, unit.MaxHp, maxMana);
+                view.Initialize(starts[i].Sprite, color, unit.Rank, unit.MaxHp, maxMana);
                 views.Add(view);
+                startCells.Add(starts[i].Cell);
             }
         }
 

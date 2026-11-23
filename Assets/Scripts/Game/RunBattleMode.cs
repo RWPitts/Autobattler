@@ -19,7 +19,7 @@ namespace Autobattler
         {
             this.run = run;
             this.content = content;
-            enemy = content.Groups.Get(run.CurrentGroup.Id).Team;
+            enemy = EnemyOfCurrentGroup();
         }
 
         public PrepState State => run.Prep;
@@ -35,7 +35,7 @@ namespace Autobattler
                 // The group is only known while preparing; after the result the last one stays.
                 if (run.Phase == RunPhase.Prep)
                 {
-                    enemy = content.Groups.Get(run.CurrentGroup.Id).Team;
+                    enemy = EnemyOfCurrentGroup();
                 }
 
                 return enemy;
@@ -44,7 +44,13 @@ namespace Autobattler
 
         public TeamSetup BuildEnemyTeam()
         {
-            return run.CurrentGroup.BuildTeam(Catalog.DefinitionOf);
+            return run.CurrentGroup.BuildTeam(Catalog.DefinitionOf, run.CurrentStop.Id.Floor);
+        }
+
+        /// <summary>The current stop's group as it is on the stop's floor: every unit at the rank it has there.</summary>
+        private EnemyTeam EnemyOfCurrentGroup()
+        {
+            return content.Groups.Get(run.CurrentGroup.Id).TeamOnFloor(run.CurrentStop.Id.Floor);
         }
 
         public RunFightSummary? FightEnded(BattleResult result)

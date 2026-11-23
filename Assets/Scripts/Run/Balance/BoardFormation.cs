@@ -38,7 +38,7 @@ namespace Autobattler.Run
                 {
                     int column = columns[mirrored ? depths[depth].Count - 1 - i : i];
                     (BoardUnit unit, UnitDefinition definition) = depths[depth][i];
-                    placements.Add(new UnitPlacement(definition, unit.StarLevel, new Cell(column, row)));
+                    placements.Add(new UnitPlacement(definition, unit.Rank, new Cell(column, row)));
                 }
             }
 

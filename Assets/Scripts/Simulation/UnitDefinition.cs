@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The 1-star stats of one kind of unit. Intervals and cooldowns are in ticks, armor and magic resist reduce
+    /// The rank 1 stats of one kind of unit. Intervals and cooldowns are in ticks, armor and magic resist reduce
     /// damage as damage * 100 / (100 + resist), and classId indexes the counter table.
     /// </summary>
     public sealed class UnitDefinition

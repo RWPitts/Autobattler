@@ -39,7 +39,7 @@ namespace Autobattler.Run
 
         public static void CheckCounters(PrepSaveData data)
         {
-            RunSaveException.Require(data.gold >= 0 && data.nextAcquiredOrder >= 0, "The saved gold or unit counter is negative.");
+            RunSaveException.Require(data.gold >= 0, "The saved gold is negative.");
         }
 
         /// <summary>Checks the party level and its XP against the level table, then sets the party.</summary>
@@ -60,14 +60,14 @@ namespace Autobattler.Run
                 RunSaveException.Require(saved != null, "A saved unit is missing.");
                 CatalogEntry entry = catalog.Find(saved.unitId);
                 RunSaveException.Require(entry != null, "A saved unit is not in the catalog: " + saved.unitId + ".");
-                bool numbersFit = saved.starLevel >= 1 && saved.starLevel <= SimulationRules.MAX_STAR_LEVEL
-                    && saved.goldSpent >= 0 && saved.acquiredOrder >= 0 && saved.acquiredOrder < data.nextAcquiredOrder;
+                bool numbersFit = saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK
+                    && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1);
                 RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
 
                 Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
                 RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
                 RunSaveException.Require(roster.Get(slot) == null, "Two saved units share a slot.");
-                roster.Place(slot, new OwnedUnit(entry, saved.starLevel, saved.goldSpent, saved.acquiredOrder));
+                roster.Place(slot, new OwnedUnit(entry, saved.rank, saved.xp));
             }
         }
     }

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// The cluster along the top edge of a unit's own cell, drawn with sprites: stars, an HP bar with a tick every
+    /// The cluster along the top edge of a unit's own cell, drawn with sprites: a rank badge, an HP bar with a tick every
     /// 250 HP, and a mana bar. This object sits at the cell's centre; the layout hangs from the cell's top edge, so
     /// the bars never reach into the cell above. Colours live on the sprites in the prefab; this class only places and
     /// sizes them.
@@ -28,8 +28,14 @@ namespace Autobattler
         [SerializeField, Tooltip("The mana bar's fill.")]
         private SpriteRenderer manaFill;
 
-        [SerializeField, Tooltip("The star badge: one pip per star level (up to 3), first pip first.")]
-        private SpriteRenderer[] starPips;
+        [SerializeField, Tooltip("The round backing of the rank badge. The digit is its child, so popping the badge pops both.")]
+        private SpriteRenderer rankBack;
+
+        [SerializeField, Tooltip("The rank number drawn on the badge: its sprite is swapped for the unit's rank.")]
+        private SpriteRenderer rankDigit;
+
+        [SerializeField, Tooltip("The digit sprites for ranks 1 to 9, rank 1 first.")]
+        private Sprite[] rankDigits;
 
         [Header("Layout")]
         [SerializeField, Min(0.1f), Tooltip("Width of both bars in world units (a cell is 1).")]
@@ -41,20 +47,20 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Height of the mana bar in world units.")]
         private float manaBarHeight = 0.06f;
 
-        [SerializeField, Min(0f), Tooltip("Space between the pips, the HP bar and the mana bar.")]
+        [SerializeField, Min(0f), Tooltip("Space between the rank badge, the HP bar and the mana bar.")]
         private float gap = 0.02f;
 
-        [SerializeField, Min(0f), Tooltip("Space between the cell's top edge and the first row (the star pips).")]
+        [SerializeField, Min(0f), Tooltip("Space between the cell's top edge and the first row (the rank badge).")]
         private float topInset = 0.02f;
 
         [SerializeField, Min(0.01f), Tooltip("Width of one HP tick mark in world units.")]
         private float tickWidth = 0.02f;
 
-        [SerializeField, Min(0.01f), Tooltip("Size of one star pip in world units.")]
-        private float pipSize = 0.09f;
+        [SerializeField, Min(0.01f), Tooltip("Diameter of the rank badge in world units.")]
+        private float rankSize = 0.21f;
 
-        [SerializeField, Min(0.01f), Tooltip("Distance between pip centres in world units.")]
-        private float pipSpacing = 0.12f;
+        [SerializeField, Range(0.1f, 1f), Tooltip("How much of the badge's diameter the digit fills.")]
+        private float digitFill = 0.75f;
 
         [Header("Tuning")]
         [SerializeField, Min(1), Tooltip("An HP tick mark is drawn every this many HP, so a bigger unit shows more segments.")]
@@ -64,19 +70,19 @@ namespace Autobattler
         private bool hasMana;
 
         /// <summary>Lays the bars out for a unit. A <paramref name="maxMana"/> of 0 hides the mana bar.</summary>
-        public void Initialize(int starLevel, int maxHp, int maxMana)
+        public void Initialize(int rank, int maxHp, int maxMana)
         {
             hasMana = maxMana > 0;
             float top = BoardLayout.UNIT_SIZE / 2f - topInset;
-            float pipY = top - pipSize / 2f;
-            float hpY = top - pipSize - gap - hpBarHeight / 2f;
-            float manaY = top - pipSize - gap - hpBarHeight - gap - manaBarHeight / 2f;
+            float rankY = top - rankSize / 2f;
+            float hpY = top - rankSize - gap - hpBarHeight / 2f;
+            float manaY = top - rankSize - gap - hpBarHeight - gap - manaBarHeight / 2f;
 
             PlaceBack(hpBack, hpY, hpBarHeight);
             manaBack.gameObject.SetActive(hasMana);
             manaFill.gameObject.SetActive(hasMana);
             PlaceBack(manaBack, manaY, manaBarHeight);
-            LayoutStars(starLevel, pipY);
+            LayoutRank(rank, rankY);
             LayoutTicks(maxHp, hpY);
         }
 
@@ -89,45 +95,39 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Pops the shown star pips in one after another: each grows from nothing past its size and settles, the first at once. Runs on real time.</summary>
-        public void PopStars(float staggerSeconds, float seconds, float overshoot)
+        /// <summary>Pops the rank badge: it grows from nothing past its size and settles. Runs on real time.</summary>
+        public void PopRank(float seconds, float overshoot)
         {
-            StartCoroutine(PopStarsRoutine(staggerSeconds, seconds, overshoot));
+            StartCoroutine(PopRankRoutine(seconds, overshoot));
         }
 
-        private IEnumerator PopStarsRoutine(float staggerSeconds, float seconds, float overshoot)
+        private IEnumerator PopRankRoutine(float seconds, float overshoot)
         {
             float start = Time.unscaledTime;
-            float last = 0f;
-            while (last < 1f)
+            float progress = 0f;
+            while (progress < 1f)
             {
-                last = 1f;
-                for (int i = 0; i < starPips.Length; i++)
-                {
-                    if (!starPips[i].gameObject.activeSelf)
-                    {
-                        continue;
-                    }
-
-                    float progress = Mathf.Clamp01((Time.unscaledTime - start - i * staggerSeconds) / Mathf.Max(seconds, 0.0001f));
-                    starPips[i].transform.localScale = new Vector3(pipSize, pipSize, 1f) * Easing.Pop(progress, overshoot);
-                    last = Mathf.Min(last, progress);
-                }
-
+                progress = Mathf.Clamp01((Time.unscaledTime - start) / Mathf.Max(seconds, 0.0001f));
+                rankBack.transform.localScale = new Vector3(rankSize, rankSize, 1f) * Easing.Pop(progress, overshoot);
                 yield return null;
             }
         }
 
-        private void LayoutStars(int starLevel, float pipY)
+        private void LayoutRank(int rank, float rankY)
         {
-            for (int i = 0; i < starPips.Length; i++)
-            {
-                bool shown = i < starLevel;
-                starPips[i].gameObject.SetActive(shown);
-                float x = (i - (starLevel - 1) / 2f) * pipSpacing;
-                starPips[i].transform.localPosition = new Vector3(x, pipY, 0f);
-                starPips[i].transform.localScale = new Vector3(pipSize, pipSize, 1f);
-            }
+            rankBack.transform.localPosition = new Vector3(0f, rankY, 0f);
+            rankBack.transform.localScale = new Vector3(rankSize, rankSize, 1f);
+            rankDigit.transform.localPosition = Vector3.zero;
+
+            // The digit is a child of the badge, so its scale is relative to the badge's.
+            rankDigit.transform.localScale = new Vector3(digitFill, digitFill, 1f);
+            ShowRank(rank);
+        }
+
+        /// <summary>Draws a rank's digit on the badge.</summary>
+        public void ShowRank(int rank)
+        {
+            rankDigit.sprite = rankDigits[Mathf.Clamp(rank, 1, rankDigits.Length) - 1];
         }
 
         private void LayoutTicks(int maxHp, float hpY)

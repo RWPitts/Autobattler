@@ -11,7 +11,7 @@ namespace Autobattler
         [SerializeField, Tooltip("What the effect does: change gold or lives, give XP, or give a random unit.")]
         private EventEffectKind kind;
 
-        [SerializeField, Tooltip("Gold or lives (negative for a cost), the XP given, or the star level (1 to 3) of the random unit.")]
+        [SerializeField, Tooltip("Gold or lives (negative for a cost), the XP given, or the rank (1 to 9) of the random unit.")]
         private int amount;
 
         public EventEffectKind Kind => kind;

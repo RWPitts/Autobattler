@@ -4,11 +4,11 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The events a screen listens to for what a prep action did (a landing, a merge, a level-up, a new shop), and the no-change move check.</summary>
+    /// <summary>The events a screen listens to for what a prep action did (a landing, a training, a rank-up, a level-up, a new shop), and the no-change move check.</summary>
     public class PrepEventTests
     {
         private readonly List<Slot> bought = new List<Slot>();
-        private readonly List<MergeInfo> merges = new List<MergeInfo>();
+        private readonly List<TrainInfo> trained = new List<TrainInfo>();
         private readonly List<int> levelUps = new List<int>();
         private int shopRefreshes;
 
@@ -16,75 +16,53 @@ namespace Autobattler.Run.Tests
         public void ClearLogs()
         {
             bought.Clear();
-            merges.Clear();
+            trained.Clear();
             levelUps.Clear();
             shopRefreshes = 0;
         }
 
         [Test]
-        public void ABuyIntoAFreeSlotReportsThatSlotAndNoMerge()
+        public void ABuyIntoAFreeSlotReportsThatSlotAndNoTraining()
         {
             PrepState prep = Listen(NewPrep());
 
             BuyUnits(prep, UnitId(prep, 0), 2);
 
             Assert.That(bought, Is.EqualTo(new[] { Bench(0), Bench(1) }));
-            Assert.That(merges, Is.Empty);
+            Assert.That(trained, Is.Empty);
         }
 
         [Test]
-        public void TheThirdCopyReportsAMergeAndNoLanding()
+        public void EveryCopyOfAnOwnedUnitLandsOnItsOwnSlot()
         {
             PrepState prep = Listen(NewPrep());
-            string id = UnitId(prep, 0);
 
-            BuyUnits(prep, id, 3);
+            BuyUnits(prep, UnitId(prep, 0), 3);
 
-            Assert.That(bought.Count, Is.EqualTo(2));
-            Assert.That(merges.Count, Is.EqualTo(1));
-            MergeInfo merge = merges[0];
-            Assert.That(merge.Entry.Id, Is.EqualTo(id));
-            Assert.That(merge.StarLevel, Is.EqualTo(2));
-            Assert.That(merge.Target, Is.EqualTo(Bench(0)));
-            Assert.That(merge.Sources, Is.EqualTo(new[] { Bench(0), Bench(1) }));
-            Assert.That(merge.IncludesBoughtCard, Is.True);
+            Assert.That(bought, Is.EqualTo(new[] { Bench(0), Bench(1), Bench(2) }));
+            Assert.That(trained, Is.Empty, "copies wait on the bench until the player trains with them");
         }
 
         [Test]
-        public void AMergeTakesTheBoardCellOfACopyThatStandsOnTheBoard()
+        public void TrainingReportsTheCopyTheTargetAndTheXpWithoutALanding()
         {
             PrepState prep = NewPrep();
             string id = UnitId(prep, 0);
             BuyUnits(prep, id, 2);
-            MoveOk(prep, Bench(1), Board(2, 1));
+            MoveOk(prep, Bench(0), Board(2, 1));
             Listen(prep);
 
-            BuyUnits(prep, id, 1);
+            prep.TrainUnit(Bench(1), Board(2, 1));
 
-            Assert.That(merges.Count, Is.EqualTo(1));
-            Assert.That(merges[0].Target, Is.EqualTo(Board(2, 1)));
-            Assert.That(merges[0].Sources, Is.EquivalentTo(new[] { Bench(0), Board(2, 1) }));
+            Assert.That(trained.Count, Is.EqualTo(1));
+            Assert.That(trained[0].Entry.Id, Is.EqualTo(id));
+            Assert.That(trained[0].Copy, Is.EqualTo(Bench(1)));
+            Assert.That(trained[0].Target, Is.EqualTo(Board(2, 1)));
+            Assert.That(trained[0].XpGained, Is.EqualTo(RunRules.TRAIN_XP));
+            Assert.That(trained[0].RankedUp, Is.True);
+            Assert.That(bought, Is.Empty);
         }
 
-        [Test]
-        public void NineCopiesReportThreeTwoStarMergesThenAThreeStarFromThreeSlots()
-        {
-            PrepState prep = Listen(NewPrep());
-
-            BuyUnits(prep, UnitId(prep, 0), 9);
-
-            var stars = new List<int>();
-            foreach (MergeInfo merge in merges)
-            {
-                stars.Add(merge.StarLevel);
-            }
-
-            Assert.That(stars, Is.EqualTo(new[] { 2, 2, 2, 3 }));
-            MergeInfo last = merges[3];
-            Assert.That(last.Sources.Count, Is.EqualTo(3));
-            Assert.That(last.IncludesBoughtCard, Is.False);
-            Assert.That(last.Target, Is.EqualTo(Bench(0)));
-        }
 
         [Test]
         public void RefusedActionsRaiseNothing()
@@ -96,7 +74,7 @@ namespace Autobattler.Run.Tests
             prep.BuyXp();
 
             Assert.That(bought, Is.Empty);
-            Assert.That(merges, Is.Empty);
+            Assert.That(trained, Is.Empty);
             Assert.That(levelUps, Is.Empty);
             Assert.That(shopRefreshes, Is.EqualTo(0));
         }
@@ -118,7 +96,7 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = Listen(NewPrep());
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(levelUps, Is.EqualTo(new[] { 2 }));
             Assert.That(shopRefreshes, Is.EqualTo(1));
@@ -130,7 +108,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = Listen(NewPrep());
             prep.ToggleFreeze();
 
-            prep.CompleteFight();
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(shopRefreshes, Is.EqualTo(0));
         }
@@ -171,7 +149,7 @@ namespace Autobattler.Run.Tests
         private PrepState Listen(PrepState prep)
         {
             prep.OnUnitBought += slot => bought.Add(slot);
-            prep.OnMerged += merge => merges.Add(merge);
+            prep.OnTrained += info => trained.Add(info);
             prep.OnLeveledUp += level => levelUps.Add(level);
             prep.OnShopRefreshed += () => shopRefreshes++;
             return prep;

@@ -56,7 +56,7 @@ namespace Autobattler.Run.Tests
         {
             return new[]
             {
-                Event("wanderer", Choice("take-gold", EventEffect.Gold(4)), Choice("bargain", EventEffect.Lives(-1), EventEffect.RandomUnit(2))),
+                Event("wanderer", Choice("take-gold", EventEffect.Gold(4)), Choice("bargain", EventEffect.Lives(-1), EventEffect.RandomUnit(3))),
                 Event("altar", Choice("pay", EventEffect.Gold(-3), EventEffect.Xp(4)), Choice("walk-away")),
                 Event("spring", Choice("drink", EventEffect.Lives(1)), Choice("bottle", EventEffect.Gold(-2), EventEffect.Lives(1))),
                 Event("ghost", Choice("accept", EventEffect.RandomUnit(1)), Choice("decline", EventEffect.Gold(2))),
@@ -79,7 +79,7 @@ namespace Autobattler.Run.Tests
             var placements = new List<EnemyPlacement>();
             for (int i = 0; i < size; i++)
             {
-                placements.Add(new EnemyPlacement(unitIds[i], 1 + i % SimulationRules.MAX_STAR_LEVEL, new Cell(2 + i, SimulationRules.ROWS - 1)));
+                placements.Add(new EnemyPlacement(unitIds[i], 1 + i % 3, 0, 1, new Cell(2 + i, SimulationRules.ROWS - 1)));
             }
 
             return new EnemyGroup(id, kind, stage, placements);

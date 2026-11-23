@@ -13,17 +13,11 @@ namespace Autobattler.Run
             this.fights = fights;
         }
 
-        /// <summary>Measures one group at its reference floor.</summary>
-        public GroupBalance Check(EnemyGroup group)
-        {
-            return Check(group, BalanceEconomy.ReferenceFloorOf(group));
-        }
-
-        /// <summary>Measures one group on a given floor: the gold and board size a player has there.</summary>
+        /// <summary>Measures one group on a given floor: the group's ranks, and the gold, board size and fight XP a player has there.</summary>
         public GroupBalance Check(EnemyGroup group, int floor)
         {
             int boardSize = BalanceEconomy.BoardSizeAtFloor(floor);
-            ReferenceWin win = CheapestWin(fights.EnemyTeam(group), boardSize);
+            ReferenceWin win = CheapestWin(fights.EnemyTeam(group, floor), boardSize, BalanceEconomy.FightXpBeforeFloor(floor));
             return new GroupBalance(group, floor, BalanceEconomy.UnitGoldAtFloor(floor), boardSize, win);
         }
 
@@ -33,24 +27,28 @@ namespace Autobattler.Run
             return Check(group, floor).RatioPercent;
         }
 
+        /// <summary>Every group on the first and the last floor of its stage (one entry for a boss), in catalog order.</summary>
         public List<GroupBalance> CheckAll(EnemyGroupCatalog groups)
         {
             var results = new List<GroupBalance>();
             foreach (EnemyGroup group in groups.Groups)
             {
-                results.Add(Check(group));
+                foreach (int floor in BalanceEconomy.MeasuredFloorsOf(group))
+                {
+                    results.Add(Check(group, floor));
+                }
             }
 
             return results;
         }
 
         /// <summary>The cheapest board, over every archetype's purchase path, that wins a majority of the trials. Null when none does.</summary>
-        public ReferenceWin CheapestWin(TeamSetup enemy, int boardSize)
+        public ReferenceWin CheapestWin(TeamSetup enemy, int boardSize, int fightXp)
         {
             ReferenceWin best = null;
             foreach (ReferenceArchetype archetype in ReferenceArchetype.All)
             {
-                foreach (BoardUnit[] board in archetype.PurchasePath(fights.Catalog, boardSize))
+                foreach (BoardUnit[] board in archetype.PurchasePath(fights.Catalog, boardSize, fightXp))
                 {
                     var candidate = new ReferenceWin(archetype, board);
                     if (best != null && candidate.Gold >= best.Gold)

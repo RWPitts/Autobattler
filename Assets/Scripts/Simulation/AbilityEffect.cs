@@ -26,8 +26,8 @@ namespace Autobattler.Simulation
         public DamageType DamageType { get; }
 
         /// <summary>
-        /// Damage or healing for those effects, as the 1-star amount (the caster's star level scales it like attack
-        /// damage), and the duration in ticks for stun and root (which stars do not scale).
+        /// Damage or healing for those effects, as the rank 1 amount (the caster's rank scales it like attack
+        /// damage), and the duration in ticks for stun and root (which ranks do not scale).
         /// </summary>
         public int Amount { get; }
 

@@ -3,36 +3,42 @@ using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
-    /// <summary>One unit of a reference board: a catalog unit at a star level.</summary>
+    /// <summary>
+    /// One unit of a reference board: a catalog unit at a rank, and the training copies bought for it (each costs the
+    /// unit's price again and is worth <see cref="RunRules.TRAIN_XP"/> XP).
+    /// </summary>
     public readonly struct BoardUnit
     {
-        public BoardUnit(CatalogEntry entry, int starLevel)
+        public BoardUnit(CatalogEntry entry, int rank, int copies = 0)
         {
-            if (starLevel < 1 || starLevel > SimulationRules.MAX_STAR_LEVEL)
+            if (rank < 1 || rank > SimulationRules.MAX_RANK)
             {
-                throw new ArgumentOutOfRangeException(nameof(starLevel));
+                throw new ArgumentOutOfRangeException(nameof(rank));
+            }
+
+            if (copies < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(copies));
             }
 
             Entry = entry ?? throw new ArgumentNullException(nameof(entry));
-            StarLevel = starLevel;
+            Rank = rank;
+            Copies = copies;
         }
 
         public CatalogEntry Entry { get; }
-        public int StarLevel { get; }
+        public int Rank { get; }
 
-        /// <summary>The gold the unit cost: its price times the copies merged into it (1, 3 or 9).</summary>
-        public int Gold
+        /// <summary>The training copies bought for the unit on top of the unit itself.</summary>
+        public int Copies { get; }
+
+        /// <summary>The gold the unit cost: its price for the unit and again for every training copy.</summary>
+        public int Gold => Entry.Price * (1 + Copies);
+
+        /// <summary>A unit that has earned some XP in fights and been trained with copies: its rank follows from all of that XP.</summary>
+        public static BoardUnit Trained(CatalogEntry entry, int copies, int fightXp)
         {
-            get
-            {
-                int copies = 1;
-                for (int star = 1; star < StarLevel; star++)
-                {
-                    copies *= RunRules.MERGE_COPIES;
-                }
-
-                return Entry.Price * copies;
-            }
+            return new BoardUnit(entry, UnitXp.RankFor(fightXp + copies * RunRules.TRAIN_XP), copies);
         }
     }
 }

@@ -17,15 +17,21 @@ MonoBehaviour:
   stage: 0
   team:
     placements:
-    - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
-      starLevel: 1
+    - unit: {fileID: 11400000, guid: 93cd884f61c1be6270cda86026f5d2eb, type: 2}
+      rank: 1
+      riseEvery: 1
+      riseStep: 2
       column: 3
       row: 3
-    - unit: {fileID: 11400000, guid: 29ff23a42b5a24c46a30d2f87cfafe83, type: 2}
-      starLevel: 1
-      column: 2
-      row: 4
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      starLevel: 1
+    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
+      rank: 1
+      riseEvery: 1
+      riseStep: 2
       column: 3
       row: 4
+    - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
+      rank: 1
+      riseEvery: 1
+      riseStep: 2
+      column: 3
+      row: 5
