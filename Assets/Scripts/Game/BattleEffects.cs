@@ -90,10 +90,10 @@ namespace Autobattler
             player.Advance(clock);
         }
 
-        /// <summary>Plays a library effect once at <paramref name="anchor"/>, facing as if it came from <paramref name="source"/>. False when the name is empty or unknown.</summary>
-        public bool PlayEffect(string effectName, Vector3 anchor, Vector3 source, float startTime, float sizeScale = 1f)
+        /// <summary>Plays a library effect once for an action by the unit at <paramref name="source"/> (of team colour <paramref name="teamColor"/>) on <paramref name="place"/>. False when the name is empty or unknown.</summary>
+        public bool PlayEffect(string effectName, Vector3 place, Vector3 source, float startTime, Color teamColor, float sizeScale = 1f)
         {
-            return player.PlayAt(effectName, anchor, source, startTime, sizeScale);
+            return player.PlayAt(effectName, place, source, startTime, teamColor, sizeScale);
         }
 
         /// <summary>Flies a library effect from one point to another. False when the name is empty or unknown.</summary>
@@ -141,7 +141,7 @@ namespace Autobattler
         {
             numbers.ShowHeal(target, amount);
             bursts.Emit(BurstKind.Heal, target.Position, healColor);
-            player.PlayNow(EffectNames.HEAL, target.Position, target.Position);
+            player.PlayNow(EffectNames.HEAL, target.Position);
             sounds.Play(SoundCue.Heal);
         }
 
@@ -155,7 +155,7 @@ namespace Autobattler
             }
 
             bursts.Emit(BurstKind.Heal, unit.Position, rankUpColor);
-            player.PlayNow(EffectNames.RANK_UP, unit.Position, unit.Position);
+            player.PlayNow(EffectNames.RANK_UP, unit.Position);
             sounds.Play(SoundCue.RankUp);
             shake.Shake(rankUpShakeStrength);
         }
@@ -189,7 +189,7 @@ namespace Autobattler
         {
             StatusEnded(unit, StatusKind.Stun);
             StatusEnded(unit, StatusKind.Root);
-            player.PlayNow(EffectNames.DEATH, unit.Position, unit.Position);
+            player.PlayNow(EffectNames.DEATH, unit.Position);
             bursts.Emit(BurstKind.Death, unit.Position, unit.TeamColor);
             sounds.Play(SoundCue.Death);
             shake.Shake(deathShakeStrength);

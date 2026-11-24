@@ -99,6 +99,32 @@ namespace Autobattler.Tests
             }
         }
 
+        [Test]
+        public void AMeleeUnitsSwingStartsAtTheAttackerAndShowsWhichSideItBelongsTo()
+        {
+            foreach (string guid in AssetDatabase.FindAssets("t:UnitAsset", new[] { "Assets/Data/Units" }))
+            {
+                var unit = AssetDatabase.LoadAssetAtPath<UnitAsset>(AssetDatabase.GUIDToAssetPath(guid));
+                if (unit.ToDefinition().AttackRange > 1)
+                {
+                    continue;
+                }
+
+                foreach (string name in new[] { unit.Effects.AttackEffect, unit.Effects.AbilityProjectile })
+                {
+                    if (string.IsNullOrEmpty(name))
+                    {
+                        continue;
+                    }
+
+                    EffectEntry swing = Entry(name);
+                    Assert.AreEqual(EffectAnchor.Source, swing.Anchor, unit.name + "'s swing " + name + " must start at the attacker, not on its victim.");
+                    Assert.That(swing.Reach, Is.GreaterThan(0f), name + " must reach toward the target.");
+                    Assert.AreEqual(EffectFacing.AimAtTarget, swing.Facing, name + " must turn toward the target.");
+                }
+            }
+        }
+
         private EffectEntry Entry(string name)
         {
             Assert.IsTrue(library.TryGet(name, out EffectEntry entry), "Missing the library entry " + name);

@@ -34,6 +34,15 @@ namespace Autobattler
         [SerializeField, Tooltip("True draws the effect under the unit it sits on, for something at its feet.")]
         private bool behindUnits;
 
+        [SerializeField, Tooltip("Where a one-shot is drawn: on the place the action lands, or on the unit that acts (a swing starts at the attacker).")]
+        private EffectAnchor anchor;
+
+        [SerializeField, Min(0f), Tooltip("Source anchor only: how far, in cells, the picture is moved from the acting unit toward where it acts. 0.5 puts a thrust midway between the two.")]
+        private float reach;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far the picture's colours are pulled toward the acting unit's team colour (0 leaves them as drawn, 1 is the team colour), so both sides' swings can be told apart.")]
+        private float teamTint;
+
         public string Name => name;
         public Sprite[] Frames => frames;
         public float FramesPerSecond => framesPerSecond;
@@ -43,6 +52,9 @@ namespace Autobattler
         public bool Loop => loop;
         public EffectFacing Facing => facing;
         public bool BehindUnits => behindUnits;
+        public EffectAnchor Anchor => anchor;
+        public float Reach => reach;
+        public float TeamTint => teamTint;
 
         /// <summary>How long one pass through the frames takes at 1x speed.</summary>
         public float Seconds => frames == null || frames.Length == 0 ? 0f : frames.Length / framesPerSecond;

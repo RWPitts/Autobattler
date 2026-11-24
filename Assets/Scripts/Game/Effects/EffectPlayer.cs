@@ -28,24 +28,32 @@ namespace Autobattler
         private float now;
         private int nextHandle;
 
-        /// <summary>Plays <paramref name="effectName"/> once at <paramref name="anchor"/>, facing as if the action came from <paramref name="source"/>. False when the name is empty or unknown.</summary>
+        /// <summary>
+        /// Plays <paramref name="effectName"/> once for an action by the unit at <paramref name="source"/> on
+        /// <paramref name="place"/>: drawn on the place, or (a source-anchored swing) on the source moved toward the place,
+        /// and facing from one toward the other. False when the name is empty or unknown.
+        /// </summary>
         /// <param name="startTime">Playback clock seconds the effect began (a past time plays it from part way in).</param>
+        /// <param name="teamColor">The acting unit's team colour, which an entry with a team tint is pulled toward.</param>
         /// <param name="sizeScale">Multiplies the entry's size, for an area ability's radius.</param>
-        public bool PlayAt(string effectName, Vector3 anchor, Vector3 source, float startTime, float sizeScale = 1f)
+        public bool PlayAt(string effectName, Vector3 place, Vector3 source, float startTime, Color teamColor, float sizeScale = 1f)
         {
             if (!TryTake(effectName, out EffectEntry entry))
             {
                 return false;
             }
 
-            Add(new Playing(entry, anchor, anchor, source, startTime, 0f, sizeScale, null, NO_HANDLE));
+            Vector3 way = place - source;
+            Vector3 at = entry.Anchor == EffectAnchor.Source && way.sqrMagnitude > 0.0001f ? source + way.normalized * entry.Reach : place;
+            Color tint = entry.Tint * Color.Lerp(Color.white, teamColor, entry.TeamTint);
+            Add(new Playing(entry, at, place, source, startTime, 0f, sizeScale, tint, null, NO_HANDLE));
             return true;
         }
 
-        /// <summary>Plays an effect from the playback clock as it stands now.</summary>
-        public bool PlayNow(string effectName, Vector3 anchor, Vector3 source, float sizeScale = 1f)
+        /// <summary>Plays an effect on a place from the playback clock as it stands now, with no acting unit (a status, a death, a rank-up).</summary>
+        public bool PlayNow(string effectName, Vector3 place, float sizeScale = 1f)
         {
-            return PlayAt(effectName, anchor, source, now, sizeScale);
+            return PlayAt(effectName, place, place, now, Color.white, sizeScale);
         }
 
         /// <summary>Flies a looping picture from one point to another over <paramref name="seconds"/> of playback time, turned toward where it goes. False when the name is empty or unknown.</summary>
@@ -56,7 +64,7 @@ namespace Autobattler
                 return false;
             }
 
-            Add(new Playing(entry, from, to, from, startTime, Mathf.Max(0.01f, seconds), 1f, null, NO_HANDLE));
+            Add(new Playing(entry, from, to, from, startTime, Mathf.Max(0.01f, seconds), 1f, entry.Tint, null, NO_HANDLE));
             return true;
         }
 
@@ -69,7 +77,7 @@ namespace Autobattler
             }
 
             int handle = nextHandle++;
-            Add(new Playing(entry, unit.Position, unit.Position, unit.Position, now, 0f, 1f, unit, handle));
+            Add(new Playing(entry, unit.Position, unit.Position, unit.Position, now, 0f, 1f, entry.Tint, unit, handle));
             return handle;
         }
 
@@ -122,7 +130,7 @@ namespace Autobattler
             effect.Renderer = pictureRenderer;
             EffectTiming.Face(effect.Entry.Facing, effect.Source, effect.To, out bool mirror, out float degrees);
             pictureRenderer.flipX = mirror;
-            pictureRenderer.color = effect.Entry.Tint;
+            pictureRenderer.color = effect.Tint;
             pictureRenderer.transform.rotation = Quaternion.Euler(0f, 0f, degrees);
             pictureRenderer.enabled = false;
             pictureRenderer.gameObject.SetActive(true);
@@ -180,7 +188,7 @@ namespace Autobattler
 
         private sealed class Playing
         {
-            public Playing(EffectEntry entry, Vector3 from, Vector3 to, Vector3 source, float start, float seconds, float sizeScale, UnitView follows, int handle)
+            public Playing(EffectEntry entry, Vector3 from, Vector3 to, Vector3 source, float start, float seconds, float sizeScale, Color tint, UnitView follows, int handle)
             {
                 Entry = entry;
                 From = from;
@@ -189,6 +197,7 @@ namespace Autobattler
                 Start = start;
                 Seconds = seconds;
                 SizeScale = sizeScale;
+                Tint = tint;
                 Follows = follows;
                 Handle = handle;
             }
@@ -200,6 +209,7 @@ namespace Autobattler
             public float Start { get; }
             public float Seconds { get; }
             public float SizeScale { get; }
+            public Color Tint { get; }
             public UnitView Follows { get; }
             public int Handle { get; }
             public SpriteRenderer Renderer { get; set; }

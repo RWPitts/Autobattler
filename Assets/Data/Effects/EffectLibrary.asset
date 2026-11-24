@@ -29,12 +29,15 @@ MonoBehaviour:
     - {fileID: -169314865378594819, guid: e602aafba199b2e4383d9fbe56f5ca08, type: 3}
     - {fileID: -200444494077762827, guid: e602aafba199b2e4383d9fbe56f5ca08, type: 3}
     framesPerSecond: 45
-    size: 1.8
+    size: 2
     tint: {r: 1, g: 1, b: 1, a: 1}
-    offset: {x: 0, y: -0.3}
+    offset: {x: 0, y: 0}
     loop: 0
-    facing: 1
+    facing: 2
     behindUnits: 0
+    anchor: 1
+    reach: 0.35
+    teamTint: 0.6
   - name: slash_barbarian
     frames:
     - {fileID: 715826308, guid: dc84052200f31a04ca24709a57b905fd, type: 3}
@@ -51,12 +54,15 @@ MonoBehaviour:
     - {fileID: 8059402625255533235, guid: dc84052200f31a04ca24709a57b905fd, type: 3}
     - {fileID: 7409084130017537782, guid: dc84052200f31a04ca24709a57b905fd, type: 3}
     framesPerSecond: 45
-    size: 1.8
+    size: 2
     tint: {r: 1, g: 0.55, b: 0.3, a: 1}
-    offset: {x: 0, y: -0.3}
+    offset: {x: 0, y: 0}
     loop: 0
-    facing: 1
+    facing: 2
     behindUnits: 0
+    anchor: 1
+    reach: 0.35
+    teamTint: 0.5
   - name: slash_cleave
     frames:
     - {fileID: -459618063, guid: be87522d462f317429c8f51f8f88a007, type: 3}
@@ -73,12 +79,15 @@ MonoBehaviour:
     - {fileID: -2918811950420641311, guid: be87522d462f317429c8f51f8f88a007, type: 3}
     - {fileID: 8735224964487048931, guid: be87522d462f317429c8f51f8f88a007, type: 3}
     framesPerSecond: 40
-    size: 2.6
+    size: 2.8
     tint: {r: 1, g: 0.6, b: 0.3, a: 0.9}
-    offset: {x: 0, y: -0.35}
+    offset: {x: 0, y: 0}
     loop: 0
-    facing: 1
+    facing: 2
     behindUnits: 0
+    anchor: 1
+    reach: 0.4
+    teamTint: 0.5
   - name: stab
     frames:
     - {fileID: -1815239761, guid: 0d3dc7f51f8dca54dacc5a0816e7f8ad, type: 3}
@@ -101,6 +110,9 @@ MonoBehaviour:
     loop: 0
     facing: 2
     behindUnits: 0
+    anchor: 1
+    reach: 0.5
+    teamTint: 0.6
   - name: stab_crimson
     frames:
     - {fileID: -1815239761, guid: 0d3dc7f51f8dca54dacc5a0816e7f8ad, type: 3}
@@ -123,6 +135,9 @@ MonoBehaviour:
     loop: 0
     facing: 2
     behindUnits: 0
+    anchor: 1
+    reach: 0.5
+    teamTint: 0
   - name: cut_impact
     frames:
     - {fileID: 888984579, guid: 870ed276d99621f47a000d40ba219d4c, type: 3}
@@ -145,6 +160,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: hit_impact
     frames:
     - {fileID: 365200919, guid: 76283d06546d03f44a1323bf53a40e6d, type: 3}
@@ -167,6 +185,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: punch
     frames:
     - {fileID: 1716490105, guid: d20dd12323ace8049b280ad2d3b41579, type: 3}
@@ -189,6 +210,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: shockwave
     frames:
     - {fileID: 1849781187, guid: d80ee68643351604a8f1a50e72078026, type: 3}
@@ -211,6 +235,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: blood
     frames:
     - {fileID: 687796740, guid: 4e40a0680528d6e4099c3195abb636c5, type: 3}
@@ -273,6 +300,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: orb_light
     frames:
     - {fileID: -1638610279, guid: aba7697db8669c740bcf11146990cfc8, type: 3}
@@ -335,6 +365,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: impact_light
     frames:
     - {fileID: -249824957, guid: f7b18e25b6c9b54499c4ad78fa823375, type: 3}
@@ -397,6 +430,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: orb_darkness
     frames:
     - {fileID: -1506633716, guid: 257893bc6ad938d43a7b251c7efdd893, type: 3}
@@ -459,6 +495,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: impact_darkness
     frames:
     - {fileID: -82469680, guid: cebf999bbc0bc3a4a8e72590aa98081b, type: 3}
@@ -521,6 +560,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: orb_shadow
     frames:
     - {fileID: -1589840412, guid: 73ea4cc090bf0bf4e9542d8585357a41, type: 3}
@@ -583,6 +625,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: impact_shadow
     frames:
     - {fileID: -663090475, guid: fa06a197695ef744fa6edb662a065bde, type: 3}
@@ -645,6 +690,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: orb_energy
     frames:
     - {fileID: 566543436, guid: 3c385afaff9808d428d2fce62bc2be1b, type: 3}
@@ -707,6 +755,9 @@ MonoBehaviour:
     loop: 1
     facing: 2
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: impact_energy
     frames:
     - {fileID: 1635982945, guid: 4896c4b73acc07645b49a66804b93ea9, type: 3}
@@ -769,6 +820,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: orb_wind
     frames:
     - {fileID: 1735980010, guid: 81531a8ce41288a408cfe3cb9ca601f0, type: 3}
@@ -831,6 +885,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: impact_wind
     frames:
     - {fileID: 683817973, guid: e2e2978742613134fa8340e38f3ff9f0, type: 3}
@@ -893,6 +950,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: fireball
     frames:
     - {fileID: 1263125994, guid: 1ad3a37b80f3b6f41a43ba958b88d43c, type: 3}
@@ -955,6 +1015,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: explosion_fire
     frames:
     - {fileID: -495138207, guid: b6a43f3f331c0344abdc05d4a34fdea2, type: 3}
@@ -1017,6 +1080,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: impact_poison
     frames:
     - {fileID: -1052658986, guid: 613495d587a68b94c95c983b4e9714b7, type: 3}
@@ -1079,6 +1145,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: smoke_puff
     frames:
     - {fileID: -2121546196, guid: e7a1c00a57d7a1e4ca8d9db225bf520b, type: 3}
@@ -1141,6 +1210,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: stun
     frames:
     - {fileID: 2147212321, guid: 2f7ad83c3f855f34ea9c49c29158b303, type: 3}
@@ -1203,6 +1275,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: root
     frames:
     - {fileID: -772154519, guid: 6c649192d38efe946a29a2b4a3e77294, type: 3}
@@ -1265,6 +1340,9 @@ MonoBehaviour:
     loop: 1
     facing: 0
     behindUnits: 1
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: death
     frames:
     - {fileID: -985462375, guid: 9b40baeed7c5ad14f92df136e37991d9, type: 3}
@@ -1327,6 +1405,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: heal
     frames:
     - {fileID: -2025268806, guid: 381c93891989c604aa9e3593edb7b236, type: 3}
@@ -1389,6 +1470,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: heart_buff
     frames:
     - {fileID: -1030130161, guid: 9ddbc3bfdbc3bb94a93aa17cd4ae1ef1, type: 3}
@@ -1451,6 +1535,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: rank_up
     frames:
     - {fileID: -1280779010, guid: 4908bf8334a890d4aac3b6ea0a2ec54b, type: 3}
@@ -1513,6 +1600,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: train
     frames:
     - {fileID: -1087454168, guid: 0da9dc5cbb30f2d4ab0db8d1db86fe1d, type: 3}
@@ -1575,6 +1665,9 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0
   - name: hearts
     frames:
     - {fileID: 418050595, guid: 09ddabe8d4435ea48ae3182d007d9c88, type: 3}
@@ -1637,3 +1730,6 @@ MonoBehaviour:
     loop: 0
     facing: 0
     behindUnits: 0
+    anchor: 0
+    reach: 0
+    teamTint: 0

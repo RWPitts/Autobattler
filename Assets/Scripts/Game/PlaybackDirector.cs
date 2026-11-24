@@ -111,7 +111,8 @@ namespace Autobattler
                 view.LeapTo(destination, time);
                 float landTime = view.AirborneUntil;
                 string landing = looks[battleEvent.UnitId].AbilityImpact;
-                Schedule(landTime, () => effects.PlayEffect(landing, destination, destination, landTime));
+                Color team = view.TeamColor;
+                Schedule(landTime, () => effects.PlayEffect(landing, destination, destination, landTime, team));
             }
             else
             {
@@ -136,7 +137,7 @@ namespace Autobattler
             else
             {
                 attacker.Lunge(target.Position, time);
-                effects.PlayEffect(look.AttackEffect, target.Position, attacker.Position, time);
+                effects.PlayEffect(look.AttackEffect, target.Position, attacker.Position, time, attacker.TeamColor);
             }
         }
 
@@ -149,7 +150,7 @@ namespace Autobattler
             castTicks[battleEvent.UnitId] = battleEvent.Tick;
 
             UnitEffects look = looks[battleEvent.UnitId];
-            effects.PlayEffect(look.AbilityCast, caster.Position, caster.Position, time);
+            effects.PlayEffect(look.AbilityCast, caster.Position, caster.Position, time, caster.TeamColor);
 
             AbilityDefinition ability = result.Units[battleEvent.UnitId].Definition.Ability;
             if (ability == null || ability.HasLeap)
@@ -166,7 +167,7 @@ namespace Autobattler
             }
             else if (isStrike)
             {
-                effects.PlayEffect(look.AbilityProjectile, target.Position, caster.Position, time);
+                effects.PlayEffect(look.AbilityProjectile, target.Position, caster.Position, time, caster.TeamColor);
             }
 
             int areaRadius = isStrike ? LargestAreaRadius(ability) : 0;
@@ -174,7 +175,7 @@ namespace Autobattler
             float landTime = time + (firesAtTarget ? projectileSeconds : 0f);
             Schedule(landTime, () =>
             {
-                bool shown = effects.PlayEffect(look.AbilityImpact, target.Position, caster.Position, landTime, areaScale);
+                bool shown = effects.PlayEffect(look.AbilityImpact, target.Position, caster.Position, landTime, caster.TeamColor, areaScale);
                 if (areaRadius > 0 && !shown)
                 {
                     effects.CastArea(target.Position, areaRadius, caster.TeamColor);
@@ -219,7 +220,7 @@ namespace Autobattler
                 victim.ApplyToDisplay(battleEvent);
                 victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
                 effects.Hit(victim, battleEvent);
-                effects.PlayEffect(impact, victim.Position, attacker.Position, landTime);
+                effects.PlayEffect(impact, victim.Position, attacker.Position, landTime, attacker.TeamColor);
             });
         }
 

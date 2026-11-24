@@ -95,7 +95,10 @@ the simulation's own HP and mana.
 Attacks and abilities look different per class, as data. `EffectLibrary` (`Data/Effects/EffectLibrary.asset`) maps an effect name to a flipbook:
 its frames (the sprites of one sheet in `Art/VFX/`), frames per second, size (how many cells wide a frame is drawn; the art fills only part
 of a frame, so it is bigger than the effect looks), tint, offset, whether it loops (statuses), its facing (none, mirrored to the attacker's
-side for a slash, or aimed at the target for a stab or a bolt) and whether it is drawn under the units (at their feet). Each `UnitAsset` has a
+side, or aimed at the target for a stab or a bolt), whether it is drawn under the units (at their feet), where it is drawn (on the target, or for
+a melee swing on the attacker moved `reach` cells toward the target, so the swing starts at the unit that makes it) and how far it is tinted toward the acting unit's
+team colour (`teamTint`, so both sides' swings can be told apart). The slash sheets sweep clockwise around the middle of the frame, so a swing is centred on the attacker, not on the victim.
+Each `UnitAsset` has a
 `UnitEffects` block naming the library entries of its attacks; everything else the game asks for has a fixed name in `EffectNames`.
 
 | `UnitEffects` field | Plays |
