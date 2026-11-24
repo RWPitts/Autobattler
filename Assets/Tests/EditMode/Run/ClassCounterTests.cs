@@ -76,6 +76,30 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void WithTheWheelOffFightsDealNormalDamageForEveryPair()
+        {
+            Assert.That(ClassCounters.IsOn, Is.False);
+            CounterTable table = ClassCounters.ForFights();
+            for (int attacker = 0; attacker <= (int)UnitClass.Monster; attacker++)
+            {
+                for (int defender = 0; defender <= (int)UnitClass.Monster; defender++)
+                {
+                    Assert.That(table.GetPermille(attacker, defender), Is.EqualTo(1000), attacker + " vs " + defender);
+                }
+            }
+        }
+
+        [Test]
+        public void WithTheWheelOffNoClassHasCountersAndTheMonsterNeverDoes()
+        {
+            Assert.That(ClassCounters.HasCounters(UnitClass.Monster), Is.False);
+            foreach (UnitClass unitClass in ALL_CLASSES)
+            {
+                Assert.That(ClassCounters.HasCounters(unitClass), Is.False, unitClass.ToString());
+            }
+        }
+
+        [Test]
         public void TheSimulationTableAgreesWithTheWheelForEveryPair()
         {
             CounterTable table = ClassCounters.BuildTable();

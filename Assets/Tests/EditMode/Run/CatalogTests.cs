@@ -46,11 +46,12 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ThereAreEightClassesNumberedFromZero()
+        public void ThereAreEightShopClassesNumberedFromZeroAndMonsterAfterThem()
         {
-            Assert.That(Enum.GetValues(typeof(UnitClass)).Length, Is.EqualTo(RunRules.CLASS_COUNT));
+            Assert.That(Enum.GetValues(typeof(UnitClass)).Length, Is.EqualTo(RunRules.CLASS_COUNT + 1));
             Assert.That((int)UnitClass.Paladin, Is.EqualTo(0));
             Assert.That((int)UnitClass.Barbarian, Is.EqualTo(RunRules.CLASS_COUNT - 1));
+            Assert.That((int)UnitClass.Monster, Is.EqualTo(RunRules.CLASS_COUNT));
         }
     }
 }

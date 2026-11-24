@@ -4,6 +4,7 @@ using Autobattler.Run;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
 
 namespace Autobattler.Tests
 {
@@ -142,6 +143,52 @@ namespace Autobattler.Tests
 
             Assert.AreEqual(1, team.Placements.Count);
             Assert.AreEqual(BattleEventType.FightEnded, result.Events[result.Events.Count - 1].Type);
+        }
+
+        [Test]
+        public void AMonsterResolvesThroughDefinitionOfButIsNeverSold()
+        {
+            var shopUnit = ScriptableObject.CreateInstance<UnitAsset>();
+            var monster = ScriptableObject.CreateInstance<UnitAsset>();
+            var catalog = ScriptableObject.CreateInstance<UnitCatalogAsset>();
+            try
+            {
+                Configure(shopUnit, "unit.test_shop.name", UnitClass.Paladin, 500);
+                Configure(monster, "unit.test_monster.name", UnitClass.Monster, 777);
+                var serialized = new SerializedObject(catalog);
+                AddTo(serialized.FindProperty("units"), shopUnit);
+                AddTo(serialized.FindProperty("monsters"), monster);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+
+                Assert.AreEqual(500, catalog.DefinitionOf("unit.test_shop.name").MaxHp);
+                Assert.AreEqual(777, catalog.DefinitionOf("unit.test_monster.name").MaxHp);
+                Assert.AreEqual((int)UnitClass.Monster, catalog.DefinitionOf("unit.test_monster.name").ClassId);
+                Assert.AreEqual(1, catalog.BuildCatalog().Entries.Count);
+                Assert.IsNull(catalog.BuildCatalog().Find("unit.test_monster.name"));
+                Assert.Throws<KeyNotFoundException>(() => catalog.Get("unit.test_monster.name"));
+                Assert.Throws<KeyNotFoundException>(() => catalog.DefinitionOf("unit.test_missing.name"));
+            }
+            finally
+            {
+                Object.DestroyImmediate(catalog);
+                Object.DestroyImmediate(monster);
+                Object.DestroyImmediate(shopUnit);
+            }
+        }
+
+        private static void Configure(UnitAsset unit, string nameKey, UnitClass unitClass, int maxHp)
+        {
+            var serialized = new SerializedObject(unit);
+            serialized.FindProperty("nameKey").stringValue = nameKey;
+            serialized.FindProperty("unitClass").enumValueIndex = (int)unitClass;
+            serialized.FindProperty("maxHp").intValue = maxHp;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void AddTo(SerializedProperty list, UnitAsset unit)
+        {
+            list.arraySize++;
+            list.GetArrayElementAtIndex(list.arraySize - 1).objectReferenceValue = unit;
         }
     }
 }

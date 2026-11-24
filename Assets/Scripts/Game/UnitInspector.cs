@@ -20,6 +20,7 @@ namespace Autobattler
         private readonly Label nameLabel;
         private readonly Label classLabel;
         private readonly Label rankLabel;
+        private readonly VisualElement countersRow;
         private readonly Label strongLabel;
         private readonly Label weakLabel;
         private readonly VisualElement rankBadge;
@@ -69,6 +70,7 @@ namespace Autobattler
             nameLabel = panel.Q<Label>("inspector-name");
             classLabel = panel.Q<Label>("inspector-class");
             rankLabel = panel.Q<Label>("inspector-rank");
+            countersRow = panel.Q("inspector-counters");
             strongLabel = panel.Q<Label>("inspector-strong");
             weakLabel = panel.Q<Label>("inspector-weak");
             rankBadge = panel.Q("inspector-rank-badge");
@@ -119,8 +121,14 @@ namespace Autobattler
             rankLabel.text = GameText.Format("inspector.rank", rank);
             ShowXp(unit);
             var unitClass = (UnitClass)definition.ClassId;
-            strongLabel.text = GameText.Format("inspector.counter_strong", Colored(ClassText.NameOf(ClassCounters.StrongVs(unitClass)), counterColors.StrongColor));
-            weakLabel.text = GameText.Format("inspector.counter_weak", Colored(ClassText.NameOf(ClassCounters.WeakVs(unitClass)), counterColors.WeakColor));
+            bool hasCounters = ClassCounters.HasCounters(unitClass);
+            countersRow.style.display = hasCounters ? DisplayStyle.Flex : DisplayStyle.None;
+            if (hasCounters)
+            {
+                strongLabel.text = GameText.Format("inspector.counter_strong", Colored(ClassText.NameOf(ClassCounters.StrongVs(unitClass)), counterColors.StrongColor));
+                weakLabel.text = GameText.Format("inspector.counter_weak", Colored(ClassText.NameOf(ClassCounters.WeakVs(unitClass)), counterColors.WeakColor));
+            }
+
             hpValue.text = SimulationRules.ScaleByRank(definition.MaxHp, rank).ToString();
             string damageType = GameText.Get(definition.AttackDamageType == DamageType.Magic ? "damage.magic" : "damage.physical");
             attackValue.text = GameText.Format("inspector.attack_value", SimulationRules.ScaleByRank(definition.AttackDamage, rank), damageType);

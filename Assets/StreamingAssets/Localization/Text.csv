@@ -42,6 +42,7 @@ class.cleric,Cleric
 class.ranger,Ranger
 class.warlock,Warlock
 class.barbarian,Barbarian
+class.monster,Monster
 continue.button,Continue
 fight.button,FIGHT
 round.label,Round {0}

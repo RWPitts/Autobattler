@@ -38,7 +38,7 @@ namespace Autobattler
         public void Refresh()
         {
             var wanted = new Dictionary<Cell, bool>();
-            if (loop.Phase == BattlePhase.Prep && TryGetFocus(out bool isEnemy, out UnitClass focusClass))
+            if (loop.Phase == BattlePhase.Prep && TryGetFocus(out bool isEnemy, out UnitClass focusClass) && ClassCounters.HasCounters(focusClass))
             {
                 UnitClass strongVs = ClassCounters.StrongVs(focusClass);
                 UnitClass weakVs = ClassCounters.WeakVs(focusClass);

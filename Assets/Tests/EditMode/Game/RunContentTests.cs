@@ -107,13 +107,13 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EveryEnemyIsAUnitOfTheCatalogStandingInTheEnemyHalf()
+        public void EveryEnemyIsAUnitOrMonsterOfTheCatalogStandingInTheEnemyHalf()
         {
             foreach (EnemyGroup group in content.Groups.Groups)
             {
                 foreach (EnemyPlacement placement in group.Placements)
                 {
-                    Assert.IsNotNull(content.Units.Find(placement.UnitId), group.Id + ": " + placement.UnitId);
+                    Assert.DoesNotThrow(() => asset.Units.DefinitionOf(placement.UnitId), group.Id + ": " + placement.UnitId);
                     Assert.That(placement.Cell.Row, Is.InRange(SimulationRules.ROWS_PER_TEAM, SimulationRules.ROWS - 1), group.Id);
                 }
             }

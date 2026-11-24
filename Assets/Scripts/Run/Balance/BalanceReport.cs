@@ -18,7 +18,7 @@ namespace Autobattler.Run
 
         public static string Build(UnitCatalog units, Func<string, UnitDefinition> definitionOf, EnemyGroupCatalog groups)
         {
-            var fights = new BalanceFights(units, definitionOf, ClassCounters.BuildTable());
+            var fights = new BalanceFights(units, definitionOf, ClassCounters.ForFights());
             var text = new StringBuilder();
             text.AppendLine("BALANCE REPORT");
             text.AppendLine("Fights use the game's class counters. The simulation has no random rule yet, so each of the "

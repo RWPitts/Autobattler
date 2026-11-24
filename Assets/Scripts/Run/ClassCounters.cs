@@ -25,6 +25,21 @@ namespace Autobattler.Run
             UnitClass.Wizard,
         };
 
+        /// <summary>Whether the wheel is on in fights. It is off for the monster-enemy test: every pair deals normal damage.</summary>
+        public static bool IsOn => false;
+
+        /// <summary>Whether counters exist for this class: the wheel is on and the class is on it.</summary>
+        public static bool HasCounters(UnitClass unitClass)
+        {
+            return IsOn && Array.IndexOf(WHEEL, unitClass) >= 0;
+        }
+
+        /// <summary>The counter table fights use: the wheel while it is on, otherwise none (every pair deals normal damage).</summary>
+        public static CounterTable ForFights()
+        {
+            return IsOn ? BuildTable() : CounterTable.NONE;
+        }
+
         /// <summary>The class this class deals extra damage to (and takes less damage from).</summary>
         public static UnitClass StrongVs(UnitClass unitClass)
         {

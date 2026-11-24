@@ -20,7 +20,7 @@ namespace Autobattler.Tests
         {
             var content = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
             Assert.IsNotNull(content, "Missing " + CONTENT_PATH);
-            var fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf, ClassCounters.BuildTable());
+            var fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf, ClassCounters.ForFights());
             results = new GroupBalanceChecker(fights).CheckAll(content.Groups.BuildCatalog());
         }
 
@@ -41,7 +41,7 @@ namespace Autobattler.Tests
         public void EveryFormationLosesToAtLeastOneGroupOfEveryStageOnBothFloorsOfTheStage()
         {
             var content = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
-            var fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf, ClassCounters.BuildTable());
+            var fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf, ClassCounters.ForFights());
             List<FormationResult> formationResults = new FormationCheck(fights).CheckAll(content.Groups.BuildCatalog());
 
             Assert.That(formationResults.Count, Is.EqualTo(5 * 2 * 4), "5 stages, 2 floors, 4 formations");
