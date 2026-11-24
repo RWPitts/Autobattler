@@ -1,0 +1,2487 @@
+fileFormatVersion: 2
+guid: b6a43f3f331c0344abdc05d4a34fdea2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6355528620378120696
+    second: Explosion_Fire_0
+  - first:
+      213: -6761811158098504638
+    second: Explosion_Fire_1
+  - first:
+      213: -5206805793038179834
+    second: Explosion_Fire_2
+  - first:
+      213: -1705994619220420639
+    second: Explosion_Fire_3
+  - first:
+      213: 2064036012459292265
+    second: Explosion_Fire_4
+  - first:
+      213: 1381452927210476948
+    second: Explosion_Fire_5
+  - first:
+      213: 8424341867407310977
+    second: Explosion_Fire_6
+  - first:
+      213: 8614302925553232341
+    second: Explosion_Fire_7
+  - first:
+      213: 8267835259619708102
+    second: Explosion_Fire_8
+  - first:
+      213: -688774311982658746
+    second: Explosion_Fire_9
+  - first:
+      213: 3674981783201118350
+    second: Explosion_Fire_10
+  - first:
+      213: 4466026870052759222
+    second: Explosion_Fire_11
+  - first:
+      213: -2828842075796173808
+    second: Explosion_Fire_12
+  - first:
+      213: 6630837344003597083
+    second: Explosion_Fire_13
+  - first:
+      213: 1471899084060580628
+    second: Explosion_Fire_14
+  - first:
+      213: -2046063051353013619
+    second: Explosion_Fire_15
+  - first:
+      213: -8976236795846734180
+    second: Explosion_Fire_16
+  - first:
+      213: -9019262146566914752
+    second: Explosion_Fire_17
+  - first:
+      213: -6226348933679310211
+    second: Explosion_Fire_18
+  - first:
+      213: -133983714348605066
+    second: Explosion_Fire_19
+  - first:
+      213: 281672758858664870
+    second: Explosion_Fire_20
+  - first:
+      213: 6976976986415036091
+    second: Explosion_Fire_21
+  - first:
+      213: -2458114347067368635
+    second: Explosion_Fire_22
+  - first:
+      213: -8569034138066187210
+    second: Explosion_Fire_23
+  - first:
+      213: 963390903009381313
+    second: Explosion_Fire_24
+  - first:
+      213: 3141660019479371448
+    second: Explosion_Fire_25
+  - first:
+      213: 1728056360532363036
+    second: Explosion_Fire_26
+  - first:
+      213: -4307270304569980071
+    second: Explosion_Fire_27
+  - first:
+      213: 7076194287765382561
+    second: Explosion_Fire_28
+  - first:
+      213: 4801346594526763717
+    second: Explosion_Fire_29
+  - first:
+      213: -3951009765030386684
+    second: Explosion_Fire_30
+  - first:
+      213: 655021513466386627
+    second: Explosion_Fire_31
+  - first:
+      213: -25229478938168951
+    second: Explosion_Fire_32
+  - first:
+      213: 1220388459908521975
+    second: Explosion_Fire_33
+  - first:
+      213: 825893787902012248
+    second: Explosion_Fire_34
+  - first:
+      213: -9129772189538099076
+    second: Explosion_Fire_35
+  - first:
+      213: 1595546786140631227
+    second: Explosion_Fire_36
+  - first:
+      213: -918684277553549569
+    second: Explosion_Fire_37
+  - first:
+      213: 9090262705177111842
+    second: Explosion_Fire_38
+  - first:
+      213: 6918879990623969218
+    second: Explosion_Fire_39
+  - first:
+      213: 215355177892635215
+    second: Explosion_Fire_40
+  - first:
+      213: 7705113259012134188
+    second: Explosion_Fire_41
+  - first:
+      213: 2366600595162692188
+    second: Explosion_Fire_42
+  - first:
+      213: -5921395868523381032
+    second: Explosion_Fire_43
+  - first:
+      213: -4001968742464098279
+    second: Explosion_Fire_44
+  - first:
+      213: -5959278682818692137
+    second: Explosion_Fire_45
+  - first:
+      213: 5484309871955260910
+    second: Explosion_Fire_46
+  - first:
+      213: 3841479806256523336
+    second: Explosion_Fire_47
+  - first:
+      213: 8612307620166692644
+    second: Explosion_Fire_48
+  - first:
+      213: -5690688337878997491
+    second: Explosion_Fire_49
+  - first:
+      213: 3086425312576231259
+    second: Explosion_Fire_50
+  - first:
+      213: -5152191510090368121
+    second: Explosion_Fire_51
+  - first:
+      213: 7764841358319942644
+    second: Explosion_Fire_52
+  - first:
+      213: -8409057365834460033
+    second: Explosion_Fire_53
+  - first:
+      213: 8223597807323535998
+    second: Explosion_Fire_54
+  - first:
+      213: 7319770093113704222
+    second: Explosion_Fire_55
+  - first:
+      213: 2260697516127418552
+    second: Explosion_Fire_56
+  - first:
+      213: 5916306502937857208
+    second: Explosion_Fire_57
+  - first:
+      213: 5311233518957737904
+    second: Explosion_Fire_58
+  - first:
+      213: 5709502062351610402
+    second: Explosion_Fire_59
+  - first:
+      213: -7098059908583956369
+    second: Explosion_Fire_60
+  - first:
+      213: -2626385637692783606
+    second: Explosion_Fire_61
+  - first:
+      213: -1575616056540233330
+    second: Explosion_Fire_62
+  - first:
+      213: -371461081854707414
+    second: Explosion_Fire_63
+  - first:
+      213: -4867539848596564614
+    second: Explosion_Fire_64
+  - first:
+      213: 8510510828221707567
+    second: Explosion_Fire_65
+  - first:
+      213: -4790919492251697686
+    second: Explosion_Fire_66
+  - first:
+      213: 250689764616867853
+    second: Explosion_Fire_67
+  - first:
+      213: -2394557110607927535
+    second: Explosion_Fire_68
+  - first:
+      213: 5985492851139409178
+    second: Explosion_Fire_69
+  - first:
+      213: 4234787087453233418
+    second: Explosion_Fire_70
+  - first:
+      213: 1091723368177260761
+    second: Explosion_Fire_71
+  - first:
+      213: 8328207314862041088
+    second: Explosion_Fire_72
+  - first:
+      213: -768292419805598837
+    second: Explosion_Fire_73
+  - first:
+      213: -5579624345468925957
+    second: Explosion_Fire_74
+  - first:
+      213: -5065760198575802568
+    second: Explosion_Fire_75
+  - first:
+      213: 9068485666334265094
+    second: Explosion_Fire_76
+  - first:
+      213: 2576135201619720043
+    second: Explosion_Fire_77
+  - first:
+      213: -7584129746893477049
+    second: Explosion_Fire_78
+  - first:
+      213: 929940203834833268
+    second: Explosion_Fire_79
+  - first:
+      213: 4595745429646107871
+    second: Explosion_Fire_80
+  - first:
+      213: -262209854273645093
+    second: Explosion_Fire_81
+  - first:
+      213: 6603086944007537769
+    second: Explosion_Fire_82
+  - first:
+      213: -1344939520551301416
+    second: Explosion_Fire_83
+  - first:
+      213: -2717599192986358807
+    second: Explosion_Fire_84
+  - first:
+      213: 3533953097852779153
+    second: Explosion_Fire_85
+  - first:
+      213: 3985610253612803952
+    second: Explosion_Fire_86
+  - first:
+      213: -1909343143210055246
+    second: Explosion_Fire_87
+  - first:
+      213: 974536624194130201
+    second: Explosion_Fire_88
+  - first:
+      213: -5844882556363070924
+    second: Explosion_Fire_89
+  - first:
+      213: -6378221267435889160
+    second: Explosion_Fire_90
+  - first:
+      213: -1272530784557761225
+    second: Explosion_Fire_91
+  - first:
+      213: -3754682969522792710
+    second: Explosion_Fire_92
+  - first:
+      213: -1551472663882836628
+    second: Explosion_Fire_93
+  - first:
+      213: -2497097905338935830
+    second: Explosion_Fire_94
+  - first:
+      213: 561677883336434168
+    second: Explosion_Fire_95
+  - first:
+      213: -4108921173995920318
+    second: Explosion_Fire_96
+  - first:
+      213: 4139945965615529091
+    second: Explosion_Fire_97
+  - first:
+      213: -6951320549110759079
+    second: Explosion_Fire_98
+  - first:
+      213: 1227543332068228639
+    second: Explosion_Fire_99
+  - first:
+      213: -7713322140627342983
+    second: Explosion_Fire_100
+  - first:
+      213: -4502905993599275696
+    second: Explosion_Fire_101
+  - first:
+      213: 8992657053498334568
+    second: Explosion_Fire_102
+  - first:
+      213: 8255442092688047304
+    second: Explosion_Fire_103
+  - first:
+      213: 3820526832520821909
+    second: Explosion_Fire_104
+  - first:
+      213: 3233703080820500482
+    second: Explosion_Fire_105
+  - first:
+      213: 6324948457671075698
+    second: Explosion_Fire_106
+  - first:
+      213: 5943001126951298867
+    second: Explosion_Fire_107
+  - first:
+      213: 4579503813455015746
+    second: Explosion_Fire_108
+  - first:
+      213: 4281593578738850843
+    second: Explosion_Fire_109
+  - first:
+      213: 6054952851447301314
+    second: Explosion_Fire_110
+  - first:
+      213: 6848372154225027882
+    second: Explosion_Fire_111
+  - first:
+      213: 914420495146018304
+    second: Explosion_Fire_112
+  - first:
+      213: 2619597433848274669
+    second: Explosion_Fire_113
+  - first:
+      213: -2133472013270416253
+    second: Explosion_Fire_114
+  - first:
+      213: -8139544895284340300
+    second: Explosion_Fire_115
+  - first:
+      213: -2350011587602938880
+    second: Explosion_Fire_116
+  - first:
+      213: 574977657109194458
+    second: Explosion_Fire_117
+  - first:
+      213: 5246272977612449213
+    second: Explosion_Fire_118
+  - first:
+      213: 1004427886868404647
+    second: Explosion_Fire_119
+  - first:
+      213: 4013188245401273471
+    second: Explosion_Fire_120
+  - first:
+      213: 1445994186426622800
+    second: Explosion_Fire_121
+  - first:
+      213: 8134835201566477954
+    second: Explosion_Fire_122
+  - first:
+      213: 3279119245244180149
+    second: Explosion_Fire_123
+  - first:
+      213: -4235675566595558514
+    second: Explosion_Fire_124
+  - first:
+      213: 55283771697364426
+    second: Explosion_Fire_125
+  - first:
+      213: 6938098137602667338
+    second: Explosion_Fire_126
+  - first:
+      213: -4499644483329711752
+    second: Explosion_Fire_127
+  - first:
+      213: -1716120169929490231
+    second: Explosion_Fire_128
+  - first:
+      213: 4924772276230817414
+    second: Explosion_Fire_129
+  - first:
+      213: 5210745956246480557
+    second: Explosion_Fire_130
+  - first:
+      213: -2135640985508825499
+    second: Explosion_Fire_131
+  - first:
+      213: 6768977326861421185
+    second: Explosion_Fire_132
+  - first:
+      213: 2445091415604348845
+    second: Explosion_Fire_133
+  - first:
+      213: 4266992032084104311
+    second: Explosion_Fire_134
+  - first:
+      213: 2048707775048201169
+    second: Explosion_Fire_135
+  - first:
+      213: -6966114612540375014
+    second: Explosion_Fire_136
+  - first:
+      213: -6095142435527445911
+    second: Explosion_Fire_137
+  - first:
+      213: -1100396045224403956
+    second: Explosion_Fire_138
+  - first:
+      213: -1287988297180623583
+    second: Explosion_Fire_139
+  - first:
+      213: 1306646706646603693
+    second: Explosion_Fire_140
+  - first:
+      213: 4138453409798353581
+    second: Explosion_Fire_141
+  - first:
+      213: -4668384042009916454
+    second: Explosion_Fire_142
+  - first:
+      213: -1461124588789438911
+    second: Explosion_Fire_143
+  - first:
+      213: 4065051434717121681
+    second: Explosion_Fire_144
+  - first:
+      213: 1500346920884290524
+    second: Explosion_Fire_145
+  - first:
+      213: -6428061525222885229
+    second: Explosion_Fire_146
+  - first:
+      213: -9195126987344524014
+    second: Explosion_Fire_147
+  - first:
+      213: 7028099371111408061
+    second: Explosion_Fire_148
+  - first:
+      213: 3517651716816557593
+    second: Explosion_Fire_149
+  - first:
+      213: 200062626889324847
+    second: Explosion_Fire_150
+  - first:
+      213: 5839549407570400910
+    second: Explosion_Fire_151
+  - first:
+      213: 9169931571446786931
+    second: Explosion_Fire_152
+  - first:
+      213: -3637312391486458392
+    second: Explosion_Fire_153
+  - first:
+      213: -8406629013611199902
+    second: Explosion_Fire_154
+  - first:
+      213: 528461094961283142
+    second: Explosion_Fire_155
+  - first:
+      213: 7878162561829408308
+    second: Explosion_Fire_156
+  - first:
+      213: -1426171726738553497
+    second: Explosion_Fire_157
+  - first:
+      213: 5975317132568166239
+    second: Explosion_Fire_158
+  - first:
+      213: 7560580134584667015
+    second: Explosion_Fire_159
+  - first:
+      213: 8956339723657210111
+    second: Explosion_Fire_160
+  - first:
+      213: 6955462553949451738
+    second: Explosion_Fire_161
+  - first:
+      213: 5897934869712617031
+    second: Explosion_Fire_162
+  - first:
+      213: -2778543733678186254
+    second: Explosion_Fire_163
+  - first:
+      213: 3958480316515451392
+    second: Explosion_Fire_164
+  - first:
+      213: -6082978312746958053
+    second: Explosion_Fire_165
+  - first:
+      213: 6865269170066586931
+    second: Explosion_Fire_166
+  - first:
+      213: 8799573741686797743
+    second: Explosion_Fire_167
+  - first:
+      213: -8282690555977744198
+    second: Explosion_Fire_168
+  - first:
+      213: -7349253400835823016
+    second: Explosion_Fire_169
+  - first:
+      213: 9114167666985414233
+    second: Explosion_Fire_170
+  - first:
+      213: 6273104892508862692
+    second: Explosion_Fire_171
+  - first:
+      213: 5064208000060666872
+    second: Explosion_Fire_172
+  - first:
+      213: -5647587997400093224
+    second: Explosion_Fire_173
+  - first:
+      213: -4584186363547340558
+    second: Explosion_Fire_174
+  - first:
+      213: -5234267234194677864
+    second: Explosion_Fire_175
+  - first:
+      213: -8983082543979769736
+    second: Explosion_Fire_176
+  - first:
+      213: -2877888013898173417
+    second: Explosion_Fire_177
+  - first:
+      213: -6883300166313196750
+    second: Explosion_Fire_178
+  - first:
+      213: -7205150392664856973
+    second: Explosion_Fire_179
+  - first:
+      213: 8626987324286791831
+    second: Explosion_Fire_180
+  - first:
+      213: 4463986411447542309
+    second: Explosion_Fire_181
+  - first:
+      213: -6594691755004335801
+    second: Explosion_Fire_182
+  - first:
+      213: 5383655676289731994
+    second: Explosion_Fire_183
+  - first:
+      213: 5702540993976034770
+    second: Explosion_Fire_184
+  - first:
+      213: 7233914356762139545
+    second: Explosion_Fire_185
+  - first:
+      213: -3750733547554983758
+    second: Explosion_Fire_186
+  - first:
+      213: -7508535680786343854
+    second: Explosion_Fire_187
+  - first:
+      213: -5766947549117691853
+    second: Explosion_Fire_188
+  - first:
+      213: 2880004735147264481
+    second: Explosion_Fire_189
+  - first:
+      213: -808166926192921843
+    second: Explosion_Fire_190
+  - first:
+      213: 2943480188804019321
+    second: Explosion_Fire_191
+  - first:
+      213: -2671738310765499885
+    second: Explosion_Fire_192
+  - first:
+      213: -3599807066468616930
+    second: Explosion_Fire_193
+  - first:
+      213: 3806989924029045720
+    second: Explosion_Fire_194
+  - first:
+      213: -3202032058305618051
+    second: Explosion_Fire_195
+  - first:
+      213: -2853421923047266338
+    second: Explosion_Fire_196
+  - first:
+      213: 8194734374037860960
+    second: Explosion_Fire_197
+  - first:
+      213: 731640666365073925
+    second: Explosion_Fire_198
+  - first:
+      213: 1425750292236610415
+    second: Explosion_Fire_199
+  - first:
+      213: 8991048420523242351
+    second: Explosion_Fire_200
+  - first:
+      213: -2250458940898243572
+    second: Explosion_Fire_201
+  - first:
+      213: 1666584626317197180
+    second: Explosion_Fire_202
+  - first:
+      213: -4099332022210188746
+    second: Explosion_Fire_203
+  - first:
+      213: -9211682432886698437
+    second: Explosion_Fire_204
+  - first:
+      213: 3330455286941601831
+    second: Explosion_Fire_205
+  - first:
+      213: -6548972597340423112
+    second: Explosion_Fire_206
+  - first:
+      213: -9128072367376152592
+    second: Explosion_Fire_207
+  - first:
+      213: 7611246260204099877
+    second: Explosion_Fire_208
+  - first:
+      213: -1680992905093429069
+    second: Explosion_Fire_209
+  - first:
+      213: -1156467271694842190
+    second: Explosion_Fire_210
+  - first:
+      213: -4183427300935426588
+    second: Explosion_Fire_211
+  - first:
+      213: -5675782741517477249
+    second: Explosion_Fire_212
+  - first:
+      213: 193889106977095747
+    second: Explosion_Fire_213
+  - first:
+      213: -7183617262583337001
+    second: Explosion_Fire_214
+  - first:
+      213: -6687137451505729345
+    second: Explosion_Fire_215
+  - first:
+      213: 1301602919302974854
+    second: Explosion_Fire_216
+  - first:
+      213: -527913205423480755
+    second: Explosion_Fire_217
+  - first:
+      213: -5175547179966862647
+    second: Explosion_Fire_218
+  - first:
+      213: 4019522055957152080
+    second: Explosion_Fire_219
+  - first:
+      213: -5839271511785020828
+    second: Explosion_Fire_220
+  - first:
+      213: 5059799663286835605
+    second: Explosion_Fire_221
+  - first:
+      213: 3106781121483308223
+    second: Explosion_Fire_222
+  - first:
+      213: 2154036277655733384
+    second: Explosion_Fire_223
+  - first:
+      213: -2907829592623153589
+    second: Explosion_Fire_224
+  - first:
+      213: -955932562935934440
+    second: Explosion_Fire_225
+  - first:
+      213: -7559855126408445012
+    second: Explosion_Fire_226
+  - first:
+      213: 161435628990312046
+    second: Explosion_Fire_227
+  - first:
+      213: 5140824307751098190
+    second: Explosion_Fire_228
+  - first:
+      213: -1260700737879574730
+    second: Explosion_Fire_229
+  - first:
+      213: -5543511807497324786
+    second: Explosion_Fire_230
+  - first:
+      213: -1050295317998370758
+    second: Explosion_Fire_231
+  - first:
+      213: 1212559671113218225
+    second: Explosion_Fire_232
+  - first:
+      213: 5816121898017342417
+    second: Explosion_Fire_233
+  - first:
+      213: 8688561409353053624
+    second: Explosion_Fire_234
+  - first:
+      213: -2618512836119957400
+    second: Explosion_Fire_235
+  - first:
+      213: -3264691788753218685
+    second: Explosion_Fire_236
+  - first:
+      213: 2855296467905932573
+    second: Explosion_Fire_237
+  - first:
+      213: 6443962708501563009
+    second: Explosion_Fire_238
+  - first:
+      213: -5929849613146570896
+    second: Explosion_Fire_239
+  - first:
+      213: 1321405372573926768
+    second: Explosion_Fire_240
+  - first:
+      213: 2024521680195469362
+    second: Explosion_Fire_241
+  - first:
+      213: 3491947849005140973
+    second: Explosion_Fire_242
+  - first:
+      213: 2990063306668712354
+    second: Explosion_Fire_243
+  - first:
+      213: 329716618344764785
+    second: Explosion_Fire_244
+  - first:
+      213: 6264614091718582924
+    second: Explosion_Fire_245
+  - first:
+      213: 8599768075954733012
+    second: Explosion_Fire_246
+  - first:
+      213: -6453297807300753337
+    second: Explosion_Fire_247
+  - first:
+      213: 4033264789291645190
+    second: Explosion_Fire_248
+  - first:
+      213: 5073315415777835618
+    second: Explosion_Fire_249
+  - first:
+      213: -3846602879071431500
+    second: Explosion_Fire_250
+  - first:
+      213: 1640969892252958795
+    second: Explosion_Fire_251
+  - first:
+      213: -6079152347517324879
+    second: Explosion_Fire_252
+  - first:
+      213: -3050340592790150803
+    second: Explosion_Fire_253
+  - first:
+      213: 6669050931804305287
+    second: Explosion_Fire_254
+  - first:
+      213: -5321192867921100452
+    second: Explosion_Fire_255
+  - first:
+      213: 1705521643578909912
+    second: Explosion_Fire_256
+  - first:
+      213: 4113320808916014114
+    second: Explosion_Fire_257
+  - first:
+      213: 8365542784494297809
+    second: Explosion_Fire_258
+  - first:
+      213: -1799745609476710994
+    second: Explosion_Fire_259
+  - first:
+      213: 5799950487193577197
+    second: Explosion_Fire_260
+  - first:
+      213: 7963527029347880723
+    second: Explosion_Fire_261
+  - first:
+      213: -6962529312115358076
+    second: Explosion_Fire_262
+  - first:
+      213: -3210256825301007869
+    second: Explosion_Fire_263
+  - first:
+      213: 8993070908878258823
+    second: Explosion_Fire_264
+  - first:
+      213: -4801265063241760315
+    second: Explosion_Fire_265
+  - first:
+      213: 2604302986515543384
+    second: Explosion_Fire_266
+  - first:
+      213: 6144634022447826344
+    second: Explosion_Fire_267
+  - first:
+      213: -5626859578786106798
+    second: Explosion_Fire_268
+  - first:
+      213: -3139935345801798084
+    second: Explosion_Fire_269
+  - first:
+      213: -4852065031313576142
+    second: Explosion_Fire_270
+  - first:
+      213: -6246252167749608986
+    second: Explosion_Fire_271
+  - first:
+      213: 3345726334322898939
+    second: Explosion_Fire_272
+  - first:
+      213: -8326290382192499080
+    second: Explosion_Fire_273
+  - first:
+      213: -3205756258042516739
+    second: Explosion_Fire_274
+  - first:
+      213: 84775979733209036
+    second: Explosion_Fire_275
+  - first:
+      213: -1356022591005049452
+    second: Explosion_Fire_276
+  - first:
+      213: 1498459274955356255
+    second: Explosion_Fire_277
+  - first:
+      213: -814928929129305906
+    second: Explosion_Fire_278
+  - first:
+      213: -7014168597432583329
+    second: Explosion_Fire_279
+  - first:
+      213: -7927756090278454060
+    second: Explosion_Fire_280
+  - first:
+      213: 7132171416702524544
+    second: Explosion_Fire_281
+  - first:
+      213: -1380695316300522398
+    second: Explosion_Fire_282
+  - first:
+      213: 2545000359613656495
+    second: Explosion_Fire_283
+  - first:
+      213: 3918529964364144841
+    second: Explosion_Fire_284
+  - first:
+      213: -664833886339450813
+    second: Explosion_Fire_285
+  - first:
+      213: -4940100642995616930
+    second: Explosion_Fire_286
+  - first:
+      213: -3393623427787592641
+    second: Explosion_Fire_287
+  - first:
+      213: -1140445170715926785
+    second: Explosion_Fire_288
+  - first:
+      213: -2278900803515245195
+    second: Explosion_Fire_289
+  - first:
+      213: -7133740729407393819
+    second: Explosion_Fire_290
+  - first:
+      213: 8183403626309599536
+    second: Explosion_Fire_291
+  - first:
+      213: -7864033038006494417
+    second: Explosion_Fire_292
+  - first:
+      213: -9192447813368982059
+    second: Explosion_Fire_293
+  - first:
+      213: -4386866470171867283
+    second: Explosion_Fire_294
+  - first:
+      213: -7180515892201024526
+    second: Explosion_Fire_295
+  - first:
+      213: 914545705119095505
+    second: Explosion_Fire_296
+  - first:
+      213: 7367570938712465848
+    second: Explosion_Fire_297
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Explosion_Fire_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e64bc02b176b4dc4e923dd1808119d77
+      internalID: -495138207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_01
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09be7fdfe15f1f64f989ebb7d4a88829
+      internalID: 713084824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_02
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8485cd3e487e9e42adf2c616a4bc9fe
+      internalID: -1054322427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_03
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 59ea525b9df0eb641a60993c7a51a93c
+      internalID: -1324976174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_04
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d4a608679c2d9e4cb903e8a1296daad
+      internalID: -1945085235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_05
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ed90745649e3e4ab3bd2d3da549a1a
+      internalID: 251620329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_06
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53f50f1fd044a114f9ffd3564aad4dcf
+      internalID: -1841803693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_07
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1344
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff4f44212e659024dbaee9a8e7579f7d
+      internalID: -1577516386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0022a6d75303aa448b02f69b11716e56
+      internalID: -4477084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_09
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f27431200c4540e46ad907d5cb13dc1c
+      internalID: 1635514705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d994091f4b966b4880492709f154c02
+      internalID: 3674981783201118350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b00c672485c75844a999f48555ef43d
+      internalID: 4466026870052759222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8958b7acd5473b428f9592a2a467211
+      internalID: -2828842075796173808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_13
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1010170fe2de0a46a397b4c905417f7
+      internalID: 6630837344003597083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_14
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4eef89088d1010409d97482e125df80
+      internalID: 1471899084060580628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_15
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1152
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a70fb5f5087ee234eaff10cd3bf697f1
+      internalID: -2046063051353013619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11beec7258be5c64387e65408af023f7
+      internalID: -8976236795846734180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1bc82a07ff178f45bcdc4998458b229
+      internalID: -9019262146566914752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fcb505dd90311440aea37bd2d988a63
+      internalID: -6226348933679310211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff6718db9cfd1644b9d2702b1fa475f
+      internalID: -133983714348605066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_20
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbd58fd2e7f828a4bad63ed9c5dd270e
+      internalID: 281672758858664870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_21
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fd62e7e0a86c96438d82db911be8890
+      internalID: 6976976986415036091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_22
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb34fa88603bf0f498fdf1e151a5868c
+      internalID: -2458114347067368635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_23
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 960
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e9344ac8d5c1a341bc65ac6ebf823ec
+      internalID: -8569034138066187210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96dcfe0313b44414c8818885e1d55b62
+      internalID: 963390903009381313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47f5258eb4119b341a545965c71731bd
+      internalID: 3141660019479371448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ff7bbe8b6a3cf34ba90bbed6779c40f
+      internalID: 1728056360532363036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_27
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdab05c43e1ed5d47b32d2efca89a58f
+      internalID: -4307270304569980071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_28
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc344902fd651864796738e2dd6c469e
+      internalID: 7076194287765382561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_29
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c457bd8df1783b94ea42159931236aa2
+      internalID: 4801346594526763717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_30
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f262c3af5bad2da46a63b6afc6730484
+      internalID: -3951009765030386684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_31
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 768
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb01120535725324eb1d7be2a82b63a9
+      internalID: 655021513466386627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5c3afbbb7c34ab47944faabb77f8ce3
+      internalID: -25229478938168951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f997b40492ab64397d5b6f377aae7f
+      internalID: 1220388459908521975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_34
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8267096516233b2439c1b058606062d3
+      internalID: 825893787902012248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_35
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68c0957316d8c4546b8180a9ef237418
+      internalID: -9129772189538099076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_36
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8df6df939f07a94f8387ec70e3f0d57
+      internalID: 1595546786140631227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_37
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: facbd634909a0e54599799c857f82324
+      internalID: -918684277553549569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_38
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa09b4b92769cc6449342df51dcee6b7
+      internalID: 9090262705177111842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_39
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23d2d24a60e36f040b4b5c45df2e84f9
+      internalID: 6918879990623969218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa63e1bda23ec2b4084a12381360ae2d
+      internalID: 215355177892635215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_41
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dfa9d0b06564c34f83ae93d44f0e730
+      internalID: 7705113259012134188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb3ddb13f3855794b9f060ec8984e4da
+      internalID: 2366600595162692188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_43
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c30ebc4fa79a8a745bf4f4ddc78280ef
+      internalID: -5921395868523381032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_44
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77e98e3ced779f9489b0985d3356776a
+      internalID: -4001968742464098279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_45
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725c4c2f7ed562842971f0cb5da4d532
+      internalID: -5959278682818692137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_46
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2a929465a898454c81678f48cbb7f7b
+      internalID: 5484309871955260910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_47
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b83854ca901344797e1b9f88de37e2
+      internalID: 3841479806256523336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16708ca6f395ac341b3ff9d2c6d26c83
+      internalID: 8612307620166692644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_49
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62c44cfac06eb784f9b660cde33e901b
+      internalID: -5690688337878997491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_50
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f79dea9c4c911b41a84c389a53f343b
+      internalID: 3086425312576231259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_51
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: defddad7c9fb9854ab9a7013d26c7e02
+      internalID: -5152191510090368121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Explosion_Fire_52
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8064b78ebca48e478b10e24929722bc
+      internalID: 7764841358319942644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4620ab6dc54d5564088e41b401541e30
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Explosion_Fire_0: -6355528620378120696
+      Explosion_Fire_00: -495138207
+      Explosion_Fire_01: 713084824
+      Explosion_Fire_02: -1054322427
+      Explosion_Fire_03: -1324976174
+      Explosion_Fire_04: -1945085235
+      Explosion_Fire_05: 251620329
+      Explosion_Fire_06: -1841803693
+      Explosion_Fire_07: -1577516386
+      Explosion_Fire_08: -4477084
+      Explosion_Fire_09: 1635514705
+      Explosion_Fire_1: -6761811158098504638
+      Explosion_Fire_10: 3674981783201118350
+      Explosion_Fire_100: -7713322140627342983
+      Explosion_Fire_101: -4502905993599275696
+      Explosion_Fire_102: 8992657053498334568
+      Explosion_Fire_103: 8255442092688047304
+      Explosion_Fire_104: 3820526832520821909
+      Explosion_Fire_105: 3233703080820500482
+      Explosion_Fire_106: 6324948457671075698
+      Explosion_Fire_107: 5943001126951298867
+      Explosion_Fire_108: 4579503813455015746
+      Explosion_Fire_109: 4281593578738850843
+      Explosion_Fire_11: 4466026870052759222
+      Explosion_Fire_110: 6054952851447301314
+      Explosion_Fire_111: 6848372154225027882
+      Explosion_Fire_112: 914420495146018304
+      Explosion_Fire_113: 2619597433848274669
+      Explosion_Fire_114: -2133472013270416253
+      Explosion_Fire_115: -8139544895284340300
+      Explosion_Fire_116: -2350011587602938880
+      Explosion_Fire_117: 574977657109194458
+      Explosion_Fire_118: 5246272977612449213
+      Explosion_Fire_119: 1004427886868404647
+      Explosion_Fire_12: -2828842075796173808
+      Explosion_Fire_120: 4013188245401273471
+      Explosion_Fire_121: 1445994186426622800
+      Explosion_Fire_122: 8134835201566477954
+      Explosion_Fire_123: 3279119245244180149
+      Explosion_Fire_124: -4235675566595558514
+      Explosion_Fire_125: 55283771697364426
+      Explosion_Fire_126: 6938098137602667338
+      Explosion_Fire_127: -4499644483329711752
+      Explosion_Fire_128: -1716120169929490231
+      Explosion_Fire_129: 4924772276230817414
+      Explosion_Fire_13: 6630837344003597083
+      Explosion_Fire_130: 5210745956246480557
+      Explosion_Fire_131: -2135640985508825499
+      Explosion_Fire_132: 6768977326861421185
+      Explosion_Fire_133: 2445091415604348845
+      Explosion_Fire_134: 4266992032084104311
+      Explosion_Fire_135: 2048707775048201169
+      Explosion_Fire_136: -6966114612540375014
+      Explosion_Fire_137: -6095142435527445911
+      Explosion_Fire_138: -1100396045224403956
+      Explosion_Fire_139: -1287988297180623583
+      Explosion_Fire_14: 1471899084060580628
+      Explosion_Fire_140: 1306646706646603693
+      Explosion_Fire_141: 4138453409798353581
+      Explosion_Fire_142: -4668384042009916454
+      Explosion_Fire_143: -1461124588789438911
+      Explosion_Fire_144: 4065051434717121681
+      Explosion_Fire_145: 1500346920884290524
+      Explosion_Fire_146: -6428061525222885229
+      Explosion_Fire_147: -9195126987344524014
+      Explosion_Fire_148: 7028099371111408061
+      Explosion_Fire_149: 3517651716816557593
+      Explosion_Fire_15: -2046063051353013619
+      Explosion_Fire_150: 200062626889324847
+      Explosion_Fire_151: 5839549407570400910
+      Explosion_Fire_152: 9169931571446786931
+      Explosion_Fire_153: -3637312391486458392
+      Explosion_Fire_154: -8406629013611199902
+      Explosion_Fire_155: 528461094961283142
+      Explosion_Fire_156: 7878162561829408308
+      Explosion_Fire_157: -1426171726738553497
+      Explosion_Fire_158: 5975317132568166239
+      Explosion_Fire_159: 7560580134584667015
+      Explosion_Fire_16: -8976236795846734180
+      Explosion_Fire_160: 8956339723657210111
+      Explosion_Fire_161: 6955462553949451738
+      Explosion_Fire_162: 5897934869712617031
+      Explosion_Fire_163: -2778543733678186254
+      Explosion_Fire_164: 3958480316515451392
+      Explosion_Fire_165: -6082978312746958053
+      Explosion_Fire_166: 6865269170066586931
+      Explosion_Fire_167: 8799573741686797743
+      Explosion_Fire_168: -8282690555977744198
+      Explosion_Fire_169: -7349253400835823016
+      Explosion_Fire_17: -9019262146566914752
+      Explosion_Fire_170: 9114167666985414233
+      Explosion_Fire_171: 6273104892508862692
+      Explosion_Fire_172: 5064208000060666872
+      Explosion_Fire_173: -5647587997400093224
+      Explosion_Fire_174: -4584186363547340558
+      Explosion_Fire_175: -5234267234194677864
+      Explosion_Fire_176: -8983082543979769736
+      Explosion_Fire_177: -2877888013898173417
+      Explosion_Fire_178: -6883300166313196750
+      Explosion_Fire_179: -7205150392664856973
+      Explosion_Fire_18: -6226348933679310211
+      Explosion_Fire_180: 8626987324286791831
+      Explosion_Fire_181: 4463986411447542309
+      Explosion_Fire_182: -6594691755004335801
+      Explosion_Fire_183: 5383655676289731994
+      Explosion_Fire_184: 5702540993976034770
+      Explosion_Fire_185: 7233914356762139545
+      Explosion_Fire_186: -3750733547554983758
+      Explosion_Fire_187: -7508535680786343854
+      Explosion_Fire_188: -5766947549117691853
+      Explosion_Fire_189: 2880004735147264481
+      Explosion_Fire_19: -133983714348605066
+      Explosion_Fire_190: -808166926192921843
+      Explosion_Fire_191: 2943480188804019321
+      Explosion_Fire_192: -2671738310765499885
+      Explosion_Fire_193: -3599807066468616930
+      Explosion_Fire_194: 3806989924029045720
+      Explosion_Fire_195: -3202032058305618051
+      Explosion_Fire_196: -2853421923047266338
+      Explosion_Fire_197: 8194734374037860960
+      Explosion_Fire_198: 731640666365073925
+      Explosion_Fire_199: 1425750292236610415
+      Explosion_Fire_2: -5206805793038179834
+      Explosion_Fire_20: 281672758858664870
+      Explosion_Fire_200: 8991048420523242351
+      Explosion_Fire_201: -2250458940898243572
+      Explosion_Fire_202: 1666584626317197180
+      Explosion_Fire_203: -4099332022210188746
+      Explosion_Fire_204: -9211682432886698437
+      Explosion_Fire_205: 3330455286941601831
+      Explosion_Fire_206: -6548972597340423112
+      Explosion_Fire_207: -9128072367376152592
+      Explosion_Fire_208: 7611246260204099877
+      Explosion_Fire_209: -1680992905093429069
+      Explosion_Fire_21: 6976976986415036091
+      Explosion_Fire_210: -1156467271694842190
+      Explosion_Fire_211: -4183427300935426588
+      Explosion_Fire_212: -5675782741517477249
+      Explosion_Fire_213: 193889106977095747
+      Explosion_Fire_214: -7183617262583337001
+      Explosion_Fire_215: -6687137451505729345
+      Explosion_Fire_216: 1301602919302974854
+      Explosion_Fire_217: -527913205423480755
+      Explosion_Fire_218: -5175547179966862647
+      Explosion_Fire_219: 4019522055957152080
+      Explosion_Fire_22: -2458114347067368635
+      Explosion_Fire_220: -5839271511785020828
+      Explosion_Fire_221: 5059799663286835605
+      Explosion_Fire_222: 3106781121483308223
+      Explosion_Fire_223: 2154036277655733384
+      Explosion_Fire_224: -2907829592623153589
+      Explosion_Fire_225: -955932562935934440
+      Explosion_Fire_226: -7559855126408445012
+      Explosion_Fire_227: 161435628990312046
+      Explosion_Fire_228: 5140824307751098190
+      Explosion_Fire_229: -1260700737879574730
+      Explosion_Fire_23: -8569034138066187210
+      Explosion_Fire_230: -5543511807497324786
+      Explosion_Fire_231: -1050295317998370758
+      Explosion_Fire_232: 1212559671113218225
+      Explosion_Fire_233: 5816121898017342417
+      Explosion_Fire_234: 8688561409353053624
+      Explosion_Fire_235: -2618512836119957400
+      Explosion_Fire_236: -3264691788753218685
+      Explosion_Fire_237: 2855296467905932573
+      Explosion_Fire_238: 6443962708501563009
+      Explosion_Fire_239: -5929849613146570896
+      Explosion_Fire_24: 963390903009381313
+      Explosion_Fire_240: 1321405372573926768
+      Explosion_Fire_241: 2024521680195469362
+      Explosion_Fire_242: 3491947849005140973
+      Explosion_Fire_243: 2990063306668712354
+      Explosion_Fire_244: 329716618344764785
+      Explosion_Fire_245: 6264614091718582924
+      Explosion_Fire_246: 8599768075954733012
+      Explosion_Fire_247: -6453297807300753337
+      Explosion_Fire_248: 4033264789291645190
+      Explosion_Fire_249: 5073315415777835618
+      Explosion_Fire_25: 3141660019479371448
+      Explosion_Fire_250: -3846602879071431500
+      Explosion_Fire_251: 1640969892252958795
+      Explosion_Fire_252: -6079152347517324879
+      Explosion_Fire_253: -3050340592790150803
+      Explosion_Fire_254: 6669050931804305287
+      Explosion_Fire_255: -5321192867921100452
+      Explosion_Fire_256: 1705521643578909912
+      Explosion_Fire_257: 4113320808916014114
+      Explosion_Fire_258: 8365542784494297809
+      Explosion_Fire_259: -1799745609476710994
+      Explosion_Fire_26: 1728056360532363036
+      Explosion_Fire_260: 5799950487193577197
+      Explosion_Fire_261: 7963527029347880723
+      Explosion_Fire_262: -6962529312115358076
+      Explosion_Fire_263: -3210256825301007869
+      Explosion_Fire_264: 8993070908878258823
+      Explosion_Fire_265: -4801265063241760315
+      Explosion_Fire_266: 2604302986515543384
+      Explosion_Fire_267: 6144634022447826344
+      Explosion_Fire_268: -5626859578786106798
+      Explosion_Fire_269: -3139935345801798084
+      Explosion_Fire_27: -4307270304569980071
+      Explosion_Fire_270: -4852065031313576142
+      Explosion_Fire_271: -6246252167749608986
+      Explosion_Fire_272: 3345726334322898939
+      Explosion_Fire_273: -8326290382192499080
+      Explosion_Fire_274: -3205756258042516739
+      Explosion_Fire_275: 84775979733209036
+      Explosion_Fire_276: -1356022591005049452
+      Explosion_Fire_277: 1498459274955356255
+      Explosion_Fire_278: -814928929129305906
+      Explosion_Fire_279: -7014168597432583329
+      Explosion_Fire_28: 7076194287765382561
+      Explosion_Fire_280: -7927756090278454060
+      Explosion_Fire_281: 7132171416702524544
+      Explosion_Fire_282: -1380695316300522398
+      Explosion_Fire_283: 2545000359613656495
+      Explosion_Fire_284: 3918529964364144841
+      Explosion_Fire_285: -664833886339450813
+      Explosion_Fire_286: -4940100642995616930
+      Explosion_Fire_287: -3393623427787592641
+      Explosion_Fire_288: -1140445170715926785
+      Explosion_Fire_289: -2278900803515245195
+      Explosion_Fire_29: 4801346594526763717
+      Explosion_Fire_290: -7133740729407393819
+      Explosion_Fire_291: 8183403626309599536
+      Explosion_Fire_292: -7864033038006494417
+      Explosion_Fire_293: -9192447813368982059
+      Explosion_Fire_294: -4386866470171867283
+      Explosion_Fire_295: -7180515892201024526
+      Explosion_Fire_296: 914545705119095505
+      Explosion_Fire_297: 7367570938712465848
+      Explosion_Fire_3: -1705994619220420639
+      Explosion_Fire_30: -3951009765030386684
+      Explosion_Fire_31: 655021513466386627
+      Explosion_Fire_32: -25229478938168951
+      Explosion_Fire_33: 1220388459908521975
+      Explosion_Fire_34: 825893787902012248
+      Explosion_Fire_35: -9129772189538099076
+      Explosion_Fire_36: 1595546786140631227
+      Explosion_Fire_37: -918684277553549569
+      Explosion_Fire_38: 9090262705177111842
+      Explosion_Fire_39: 6918879990623969218
+      Explosion_Fire_4: 2064036012459292265
+      Explosion_Fire_40: 215355177892635215
+      Explosion_Fire_41: 7705113259012134188
+      Explosion_Fire_42: 2366600595162692188
+      Explosion_Fire_43: -5921395868523381032
+      Explosion_Fire_44: -4001968742464098279
+      Explosion_Fire_45: -5959278682818692137
+      Explosion_Fire_46: 5484309871955260910
+      Explosion_Fire_47: 3841479806256523336
+      Explosion_Fire_48: 8612307620166692644
+      Explosion_Fire_49: -5690688337878997491
+      Explosion_Fire_5: 1381452927210476948
+      Explosion_Fire_50: 3086425312576231259
+      Explosion_Fire_51: -5152191510090368121
+      Explosion_Fire_52: 7764841358319942644
+      Explosion_Fire_53: -8409057365834460033
+      Explosion_Fire_54: 8223597807323535998
+      Explosion_Fire_55: 7319770093113704222
+      Explosion_Fire_56: 2260697516127418552
+      Explosion_Fire_57: 5916306502937857208
+      Explosion_Fire_58: 5311233518957737904
+      Explosion_Fire_59: 5709502062351610402
+      Explosion_Fire_6: 8424341867407310977
+      Explosion_Fire_60: -7098059908583956369
+      Explosion_Fire_61: -2626385637692783606
+      Explosion_Fire_62: -1575616056540233330
+      Explosion_Fire_63: -371461081854707414
+      Explosion_Fire_64: -4867539848596564614
+      Explosion_Fire_65: 8510510828221707567
+      Explosion_Fire_66: -4790919492251697686
+      Explosion_Fire_67: 250689764616867853
+      Explosion_Fire_68: -2394557110607927535
+      Explosion_Fire_69: 5985492851139409178
+      Explosion_Fire_7: 8614302925553232341
+      Explosion_Fire_70: 4234787087453233418
+      Explosion_Fire_71: 1091723368177260761
+      Explosion_Fire_72: 8328207314862041088
+      Explosion_Fire_73: -768292419805598837
+      Explosion_Fire_74: -5579624345468925957
+      Explosion_Fire_75: -5065760198575802568
+      Explosion_Fire_76: 9068485666334265094
+      Explosion_Fire_77: 2576135201619720043
+      Explosion_Fire_78: -7584129746893477049
+      Explosion_Fire_79: 929940203834833268
+      Explosion_Fire_8: 8267835259619708102
+      Explosion_Fire_80: 4595745429646107871
+      Explosion_Fire_81: -262209854273645093
+      Explosion_Fire_82: 6603086944007537769
+      Explosion_Fire_83: -1344939520551301416
+      Explosion_Fire_84: -2717599192986358807
+      Explosion_Fire_85: 3533953097852779153
+      Explosion_Fire_86: 3985610253612803952
+      Explosion_Fire_87: -1909343143210055246
+      Explosion_Fire_88: 974536624194130201
+      Explosion_Fire_89: -5844882556363070924
+      Explosion_Fire_9: -688774311982658746
+      Explosion_Fire_90: -6378221267435889160
+      Explosion_Fire_91: -1272530784557761225
+      Explosion_Fire_92: -3754682969522792710
+      Explosion_Fire_93: -1551472663882836628
+      Explosion_Fire_94: -2497097905338935830
+      Explosion_Fire_95: 561677883336434168
+      Explosion_Fire_96: -4108921173995920318
+      Explosion_Fire_97: 4139945965615529091
+      Explosion_Fire_98: -6951320549110759079
+      Explosion_Fire_99: 1227543332068228639
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

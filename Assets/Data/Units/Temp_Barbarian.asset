@@ -27,6 +27,7 @@ MonoBehaviour:
   moveInterval: 10
   critEvery: 4
   maxMana: 70
+  passive: 0
   abilityNameKey: ability.temp_cleave.name
   abilityTargeting: 0
   abilityEffects:
@@ -34,3 +35,9 @@ MonoBehaviour:
     damageType: 0
     amount: 55
     radius: 1
+  effects:
+    attackEffect: slash_barbarian
+    attackImpact: 
+    abilityCast: 
+    abilityProjectile: slash_cleave
+    abilityImpact: shockwave

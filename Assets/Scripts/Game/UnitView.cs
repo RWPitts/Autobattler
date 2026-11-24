@@ -411,10 +411,16 @@ namespace Autobattler
             }
         }
 
+        /// <summary>The sorting order of a living unit's body at height <paramref name="y"/>: units lower on the screen draw in front.</summary>
+        public static int BodySortingOrderAt(float y)
+        {
+            return BODY_SORTING_ORDER - Mathf.RoundToInt(y * SORTING_STEPS_PER_CELL);
+        }
+
         /// <summary>Units lower on the screen draw in front, and a dying unit draws behind the living.</summary>
         private void UpdateSorting()
         {
-            int order = BODY_SORTING_ORDER - Mathf.RoundToInt(transform.position.y * SORTING_STEPS_PER_CELL);
+            int order = BodySortingOrderAt(transform.position.y);
             body.sortingOrder = isDying ? order - SORTING_STEPS_PER_CELL * 2 : order;
             rootRing.sortingOrder = body.sortingOrder - 1;
             glow.sortingOrder = body.sortingOrder - 2;

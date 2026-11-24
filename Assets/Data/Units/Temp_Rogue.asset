@@ -27,6 +27,7 @@ MonoBehaviour:
   moveInterval: 8
   critEvery: 4
   maxMana: 50
+  passive: 0
   abilityNameKey: ability.temp_backline_leap.name
   abilityTargeting: 2
   abilityEffects:
@@ -38,3 +39,9 @@ MonoBehaviour:
     damageType: 0
     amount: 150
     radius: 0
+  effects:
+    attackEffect: stab
+    attackImpact: cut_impact
+    abilityCast: smoke_puff
+    abilityProjectile: 
+    abilityImpact: smoke_puff

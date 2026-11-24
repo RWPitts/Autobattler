@@ -1,0 +1,2095 @@
+fileFormatVersion: 2
+guid: 613495d587a68b94c95c983b4e9714b7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5691951488311339282
+    second: Impact_Poison_Lv1_0
+  - first:
+      213: 6613300196838906363
+    second: Impact_Poison_Lv1_1
+  - first:
+      213: 6734518073368334816
+    second: Impact_Poison_Lv1_2
+  - first:
+      213: 1809227678773177978
+    second: Impact_Poison_Lv1_3
+  - first:
+      213: -3222906884332036867
+    second: Impact_Poison_Lv1_4
+  - first:
+      213: 2029394191043789195
+    second: Impact_Poison_Lv1_5
+  - first:
+      213: -4508670901284276524
+    second: Impact_Poison_Lv1_6
+  - first:
+      213: 683358570553486666
+    second: Impact_Poison_Lv1_7
+  - first:
+      213: 4496386164794703560
+    second: Impact_Poison_Lv1_8
+  - first:
+      213: -6909286813291626517
+    second: Impact_Poison_Lv1_9
+  - first:
+      213: 6976465937067133422
+    second: Impact_Poison_Lv1_10
+  - first:
+      213: 69879504361332982
+    second: Impact_Poison_Lv1_11
+  - first:
+      213: -6817444920363680255
+    second: Impact_Poison_Lv1_12
+  - first:
+      213: -3926097189107354177
+    second: Impact_Poison_Lv1_13
+  - first:
+      213: -6328359673579700205
+    second: Impact_Poison_Lv1_14
+  - first:
+      213: 7605135941172231799
+    second: Impact_Poison_Lv1_15
+  - first:
+      213: -3937989868820589471
+    second: Impact_Poison_Lv1_16
+  - first:
+      213: 6093321872129873283
+    second: Impact_Poison_Lv1_17
+  - first:
+      213: -561694195164709631
+    second: Impact_Poison_Lv1_18
+  - first:
+      213: 8827029528832035097
+    second: Impact_Poison_Lv1_19
+  - first:
+      213: 7561979739337934653
+    second: Impact_Poison_Lv1_20
+  - first:
+      213: -1886668853779224156
+    second: Impact_Poison_Lv1_21
+  - first:
+      213: -532250746021196404
+    second: Impact_Poison_Lv1_22
+  - first:
+      213: 5375196773849926856
+    second: Impact_Poison_Lv1_23
+  - first:
+      213: 3549512816560697830
+    second: Impact_Poison_Lv1_24
+  - first:
+      213: -5287406303843416907
+    second: Impact_Poison_Lv1_25
+  - first:
+      213: -3915934860637371592
+    second: Impact_Poison_Lv1_26
+  - first:
+      213: 4590852245982757504
+    second: Impact_Poison_Lv1_27
+  - first:
+      213: 2109735961181158426
+    second: Impact_Poison_Lv1_28
+  - first:
+      213: -6882791566387824381
+    second: Impact_Poison_Lv1_29
+  - first:
+      213: 5006802275758015747
+    second: Impact_Poison_Lv1_30
+  - first:
+      213: 4931058955483191097
+    second: Impact_Poison_Lv1_31
+  - first:
+      213: -566724779841509164
+    second: Impact_Poison_Lv1_32
+  - first:
+      213: -478351545293289821
+    second: Impact_Poison_Lv1_33
+  - first:
+      213: -412005977396634802
+    second: Impact_Poison_Lv1_34
+  - first:
+      213: 8111802253579420594
+    second: Impact_Poison_Lv1_35
+  - first:
+      213: 435129351041788666
+    second: Impact_Poison_Lv1_36
+  - first:
+      213: -3327190773064086251
+    second: Impact_Poison_Lv1_37
+  - first:
+      213: -7147582384139070841
+    second: Impact_Poison_Lv1_38
+  - first:
+      213: -3954171130764034340
+    second: Impact_Poison_Lv1_39
+  - first:
+      213: 3684080983923966339
+    second: Impact_Poison_Lv1_40
+  - first:
+      213: 5212237018582488901
+    second: Impact_Poison_Lv1_41
+  - first:
+      213: 6810379579838564028
+    second: Impact_Poison_Lv1_42
+  - first:
+      213: 4778325067822183570
+    second: Impact_Poison_Lv1_43
+  - first:
+      213: 6818242043515095678
+    second: Impact_Poison_Lv1_44
+  - first:
+      213: 7292046550142310599
+    second: Impact_Poison_Lv1_45
+  - first:
+      213: -557669894006671530
+    second: Impact_Poison_Lv1_46
+  - first:
+      213: 5270054495434635774
+    second: Impact_Poison_Lv1_47
+  - first:
+      213: 3989600197906201269
+    second: Impact_Poison_Lv1_48
+  - first:
+      213: 7736256036860324723
+    second: Impact_Poison_Lv1_49
+  - first:
+      213: 439595122495158645
+    second: Impact_Poison_Lv1_50
+  - first:
+      213: -9201340054946425671
+    second: Impact_Poison_Lv1_51
+  - first:
+      213: -267283996197701352
+    second: Impact_Poison_Lv1_52
+  - first:
+      213: -7116197114827073347
+    second: Impact_Poison_Lv1_53
+  - first:
+      213: 8405837804652559792
+    second: Impact_Poison_Lv1_54
+  - first:
+      213: 7645332957514203855
+    second: Impact_Poison_Lv1_55
+  - first:
+      213: 7489407818746210071
+    second: Impact_Poison_Lv1_56
+  - first:
+      213: 7393146425189300535
+    second: Impact_Poison_Lv1_57
+  - first:
+      213: 4207240039437041769
+    second: Impact_Poison_Lv1_58
+  - first:
+      213: -5025366716074036333
+    second: Impact_Poison_Lv1_59
+  - first:
+      213: -4379171448533057823
+    second: Impact_Poison_Lv1_60
+  - first:
+      213: -5284098850508651359
+    second: Impact_Poison_Lv1_61
+  - first:
+      213: -1744039168921970628
+    second: Impact_Poison_Lv1_62
+  - first:
+      213: -1209620887843333093
+    second: Impact_Poison_Lv1_63
+  - first:
+      213: -4209266130216286543
+    second: Impact_Poison_Lv1_64
+  - first:
+      213: 3191600285584360864
+    second: Impact_Poison_Lv1_65
+  - first:
+      213: -6112318479205463939
+    second: Impact_Poison_Lv1_66
+  - first:
+      213: 1599997873659559135
+    second: Impact_Poison_Lv1_67
+  - first:
+      213: -7948233466795233933
+    second: Impact_Poison_Lv1_68
+  - first:
+      213: -3882980369557886053
+    second: Impact_Poison_Lv1_69
+  - first:
+      213: 17512021206987779
+    second: Impact_Poison_Lv1_70
+  - first:
+      213: -2561975433740633249
+    second: Impact_Poison_Lv1_71
+  - first:
+      213: 5399083697919177
+    second: Impact_Poison_Lv1_72
+  - first:
+      213: 3278207855473768097
+    second: Impact_Poison_Lv1_73
+  - first:
+      213: -5480021774738884941
+    second: Impact_Poison_Lv1_74
+  - first:
+      213: -2436477393306096229
+    second: Impact_Poison_Lv1_75
+  - first:
+      213: -3491861706771166022
+    second: Impact_Poison_Lv1_76
+  - first:
+      213: 4423088832857952957
+    second: Impact_Poison_Lv1_77
+  - first:
+      213: -2921953236754243765
+    second: Impact_Poison_Lv1_78
+  - first:
+      213: 8102740741064168178
+    second: Impact_Poison_Lv1_79
+  - first:
+      213: -7228760434356807040
+    second: Impact_Poison_Lv1_80
+  - first:
+      213: 4464817274075851866
+    second: Impact_Poison_Lv1_81
+  - first:
+      213: 1241668312385143875
+    second: Impact_Poison_Lv1_82
+  - first:
+      213: -3948796268614373223
+    second: Impact_Poison_Lv1_83
+  - first:
+      213: -1667390671552651124
+    second: Impact_Poison_Lv1_84
+  - first:
+      213: -8411743587199362247
+    second: Impact_Poison_Lv1_85
+  - first:
+      213: 3657361580508411888
+    second: Impact_Poison_Lv1_86
+  - first:
+      213: -2238850610226730275
+    second: Impact_Poison_Lv1_87
+  - first:
+      213: -2179364067149231365
+    second: Impact_Poison_Lv1_88
+  - first:
+      213: -5355255677548455364
+    second: Impact_Poison_Lv1_89
+  - first:
+      213: -8685604130909615240
+    second: Impact_Poison_Lv1_90
+  - first:
+      213: -6618313939624317119
+    second: Impact_Poison_Lv1_91
+  - first:
+      213: -7895829699839557709
+    second: Impact_Poison_Lv1_92
+  - first:
+      213: 133521347828090541
+    second: Impact_Poison_Lv1_93
+  - first:
+      213: 3530288795453261270
+    second: Impact_Poison_Lv1_94
+  - first:
+      213: 3047342739223605385
+    second: Impact_Poison_Lv1_95
+  - first:
+      213: 1717837976622485143
+    second: Impact_Poison_Lv1_96
+  - first:
+      213: 2164419655747239310
+    second: Impact_Poison_Lv1_97
+  - first:
+      213: -327819735341331768
+    second: Impact_Poison_Lv1_98
+  - first:
+      213: 5890880838470406847
+    second: Impact_Poison_Lv1_99
+  - first:
+      213: -3186273560359018627
+    second: Impact_Poison_Lv1_100
+  - first:
+      213: 5957866245808123355
+    second: Impact_Poison_Lv1_101
+  - first:
+      213: 2366071698847845540
+    second: Impact_Poison_Lv1_102
+  - first:
+      213: -398928902334202265
+    second: Impact_Poison_Lv1_103
+  - first:
+      213: 9095557946710047419
+    second: Impact_Poison_Lv1_104
+  - first:
+      213: -969800995781787357
+    second: Impact_Poison_Lv1_105
+  - first:
+      213: 3898354908196605249
+    second: Impact_Poison_Lv1_106
+  - first:
+      213: -407518125001272688
+    second: Impact_Poison_Lv1_107
+  - first:
+      213: 8638734039911834614
+    second: Impact_Poison_Lv1_108
+  - first:
+      213: -3133831574856915578
+    second: Impact_Poison_Lv1_109
+  - first:
+      213: -6938198086903288604
+    second: Impact_Poison_Lv1_110
+  - first:
+      213: -7561853471962389921
+    second: Impact_Poison_Lv1_111
+  - first:
+      213: -6288551328386990530
+    second: Impact_Poison_Lv1_112
+  - first:
+      213: -2012720991194718406
+    second: Impact_Poison_Lv1_113
+  - first:
+      213: -2811487174353110372
+    second: Impact_Poison_Lv1_114
+  - first:
+      213: 6162721963341713272
+    second: Impact_Poison_Lv1_115
+  - first:
+      213: -4502865344568317231
+    second: Impact_Poison_Lv1_116
+  - first:
+      213: 5857519128575266566
+    second: Impact_Poison_Lv1_117
+  - first:
+      213: -3373186566344819050
+    second: Impact_Poison_Lv1_118
+  - first:
+      213: -7907551262113124702
+    second: Impact_Poison_Lv1_119
+  - first:
+      213: 3140173756670305619
+    second: Impact_Poison_Lv1_120
+  - first:
+      213: 3995084827040393069
+    second: Impact_Poison_Lv1_121
+  - first:
+      213: 996253864171953774
+    second: Impact_Poison_Lv1_122
+  - first:
+      213: 4934619215923014759
+    second: Impact_Poison_Lv1_123
+  - first:
+      213: -7453479887790857019
+    second: Impact_Poison_Lv1_124
+  - first:
+      213: -9006013717607067851
+    second: Impact_Poison_Lv1_125
+  - first:
+      213: -8502148231421170325
+    second: Impact_Poison_Lv1_126
+  - first:
+      213: 2161807769952750920
+    second: Impact_Poison_Lv1_127
+  - first:
+      213: -4888801195024546729
+    second: Impact_Poison_Lv1_128
+  - first:
+      213: -986413540308477337
+    second: Impact_Poison_Lv1_129
+  - first:
+      213: 6045770499364937607
+    second: Impact_Poison_Lv1_130
+  - first:
+      213: -5549237549055540722
+    second: Impact_Poison_Lv1_131
+  - first:
+      213: -4627307823828122525
+    second: Impact_Poison_Lv1_132
+  - first:
+      213: 3597812294639576977
+    second: Impact_Poison_Lv1_133
+  - first:
+      213: 1482218350899453706
+    second: Impact_Poison_Lv1_134
+  - first:
+      213: -9124747632041541484
+    second: Impact_Poison_Lv1_135
+  - first:
+      213: 1646069357931785509
+    second: Impact_Poison_Lv1_136
+  - first:
+      213: 7870908704959011666
+    second: Impact_Poison_Lv1_137
+  - first:
+      213: -3481993815109842506
+    second: Impact_Poison_Lv1_138
+  - first:
+      213: 1516822372053662659
+    second: Impact_Poison_Lv1_139
+  - first:
+      213: -8358707949817241877
+    second: Impact_Poison_Lv1_140
+  - first:
+      213: -5025832724713175178
+    second: Impact_Poison_Lv1_141
+  - first:
+      213: 451285413191767085
+    second: Impact_Poison_Lv1_142
+  - first:
+      213: -6854514770748570609
+    second: Impact_Poison_Lv1_143
+  - first:
+      213: 7490150979170393903
+    second: Impact_Poison_Lv1_144
+  - first:
+      213: -3329803675159102281
+    second: Impact_Poison_Lv1_145
+  - first:
+      213: -8427719697526293749
+    second: Impact_Poison_Lv1_146
+  - first:
+      213: -5598814088707373124
+    second: Impact_Poison_Lv1_147
+  - first:
+      213: -6754393389617992490
+    second: Impact_Poison_Lv1_148
+  - first:
+      213: 1198168718592584405
+    second: Impact_Poison_Lv1_149
+  - first:
+      213: -5511308596459485779
+    second: Impact_Poison_Lv1_150
+  - first:
+      213: -3693517570617782618
+    second: Impact_Poison_Lv1_151
+  - first:
+      213: -6892941592373029902
+    second: Impact_Poison_Lv1_152
+  - first:
+      213: 3117012976913409793
+    second: Impact_Poison_Lv1_153
+  - first:
+      213: -2999195706953210100
+    second: Impact_Poison_Lv1_154
+  - first:
+      213: -5127970932548401869
+    second: Impact_Poison_Lv1_155
+  - first:
+      213: 4665986391269404759
+    second: Impact_Poison_Lv1_156
+  - first:
+      213: 4951336345555938769
+    second: Impact_Poison_Lv1_157
+  - first:
+      213: -9073865342224004123
+    second: Impact_Poison_Lv1_158
+  - first:
+      213: -844652456712147282
+    second: Impact_Poison_Lv1_159
+  - first:
+      213: 5292057549345761553
+    second: Impact_Poison_Lv1_160
+  - first:
+      213: -6471474287925355976
+    second: Impact_Poison_Lv1_161
+  - first:
+      213: 3168154472330000929
+    second: Impact_Poison_Lv1_162
+  - first:
+      213: 7164416077595649612
+    second: Impact_Poison_Lv1_163
+  - first:
+      213: -4221789903771142765
+    second: Impact_Poison_Lv1_164
+  - first:
+      213: 8450006256023819679
+    second: Impact_Poison_Lv1_165
+  - first:
+      213: -1230777004745150286
+    second: Impact_Poison_Lv1_166
+  - first:
+      213: 8523382333186651347
+    second: Impact_Poison_Lv1_167
+  - first:
+      213: 4501847919763321719
+    second: Impact_Poison_Lv1_168
+  - first:
+      213: 6204427530570745255
+    second: Impact_Poison_Lv1_169
+  - first:
+      213: 4345300868297342739
+    second: Impact_Poison_Lv1_170
+  - first:
+      213: 8469857762609606449
+    second: Impact_Poison_Lv1_171
+  - first:
+      213: -2195582251255564355
+    second: Impact_Poison_Lv1_172
+  - first:
+      213: 3432337225455635639
+    second: Impact_Poison_Lv1_173
+  - first:
+      213: -1414078985727127772
+    second: Impact_Poison_Lv1_174
+  - first:
+      213: -2775732615422855077
+    second: Impact_Poison_Lv1_175
+  - first:
+      213: 6807632695548364695
+    second: Impact_Poison_Lv1_176
+  - first:
+      213: 631036553864980842
+    second: Impact_Poison_Lv1_177
+  - first:
+      213: -6331009504426132791
+    second: Impact_Poison_Lv1_178
+  - first:
+      213: -6282152660022230122
+    second: Impact_Poison_Lv1_179
+  - first:
+      213: -3225679608830236436
+    second: Impact_Poison_Lv1_180
+  - first:
+      213: -6945938613263408059
+    second: Impact_Poison_Lv1_181
+  - first:
+      213: 9143391160904935396
+    second: Impact_Poison_Lv1_182
+  - first:
+      213: 4774136202379598888
+    second: Impact_Poison_Lv1_183
+  - first:
+      213: 2826243214764833077
+    second: Impact_Poison_Lv1_184
+  - first:
+      213: -8902236873891730395
+    second: Impact_Poison_Lv1_185
+  - first:
+      213: 1811542853804897051
+    second: Impact_Poison_Lv1_186
+  - first:
+      213: 6069785661373555168
+    second: Impact_Poison_Lv1_187
+  - first:
+      213: -3465397681630198620
+    second: Impact_Poison_Lv1_188
+  - first:
+      213: 7022956023961021552
+    second: Impact_Poison_Lv1_189
+  - first:
+      213: 8853106840503490529
+    second: Impact_Poison_Lv1_190
+  - first:
+      213: -3491692818811257479
+    second: Impact_Poison_Lv1_191
+  - first:
+      213: 3335782151759760196
+    second: Impact_Poison_Lv1_192
+  - first:
+      213: 8301419798950169729
+    second: Impact_Poison_Lv1_193
+  - first:
+      213: -8378520853792572636
+    second: Impact_Poison_Lv1_194
+  - first:
+      213: 8134433265666766755
+    second: Impact_Poison_Lv1_195
+  - first:
+      213: 2086814671329373485
+    second: Impact_Poison_Lv1_196
+  - first:
+      213: -1073491969300801037
+    second: Impact_Poison_Lv1_197
+  - first:
+      213: -7284308798741721704
+    second: Impact_Poison_Lv1_198
+  - first:
+      213: -2653308838592776887
+    second: Impact_Poison_Lv1_199
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bba03671db086b34f9b9584175d53467
+      internalID: -1052658986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7dccaaf4f7a76b4d8aad2a20e793e08
+      internalID: 635484871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7d30ae6553e80043b7af796bbe2a5f0
+      internalID: -331989978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a674c0a5b9c52a246ad31f253e4c70c5
+      internalID: 1279798212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe429f46f3b895d4189065978d58dd11
+      internalID: 873948625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4be0fccb4e7b73449939f5fdd54d14f5
+      internalID: 818177624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 789a839195046694caf0a5383130ae76
+      internalID: -427719891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd5cc843eb2bd954da9756985126d22c
+      internalID: 1568970126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36cd01e6e53554e49915d60141c53435
+      internalID: -1119944072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 387f5daaf06ab9846936dbcda3809371
+      internalID: -846096836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e42f4a35f41ae4c47817bb5948d49eaf
+      internalID: 6976465937067133422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34202f9459f270b4c89d9844d337f95e
+      internalID: 69879504361332982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f8e37825b57a2a4caf467d09ae8f35d
+      internalID: -6817444920363680255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2b5bc249f58d744a2d4cd6e8732f10
+      internalID: -3926097189107354177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7c9b24c804fe31498f675055d48dc79
+      internalID: -6328359673579700205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b710ce628863734f8ea897c7a929087
+      internalID: 7605135941172231799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7717cd7fce13c9a478661379efa4af7b
+      internalID: -3937989868820589471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86b28c616084f904983a98d6d1da91ab
+      internalID: 6093321872129873283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e384cab5e4a8e646a782f19b0a5b1e6
+      internalID: -561694195164709631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bacdaa6b98d2bf45a1020644fd378e5
+      internalID: 8827029528832035097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3467ecfabfdd6e44a8b7a48818007322
+      internalID: 7561979739337934653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcc3abac3cf4c7748a28f082e0e06a0f
+      internalID: -1886668853779224156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89de5c93c1234ff498d64ee331352938
+      internalID: -532250746021196404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 430ddd690a01c7e4ca349cffd1df4114
+      internalID: 5375196773849926856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e85f4563e7613640bf72461ac787c70
+      internalID: 3549512816560697830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bd8dc95d7934374cb4476b1e66bac34
+      internalID: -5287406303843416907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 901404a9217cfe24d9bb6c7e637f5280
+      internalID: -3915934860637371592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83b01120d363290458bfabe3f31af19b
+      internalID: 4590852245982757504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9aa0d857b8479f47ae4fc325972ca3f
+      internalID: 2109735961181158426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbd19d89c4d1e5d4da920cf013a68d32
+      internalID: -6882791566387824381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e97ebd90a3331824997db77329b88043
+      internalID: 5006802275758015747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e19ca0a0518c41f4c93f804ebbdf80e5
+      internalID: 4931058955483191097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97742ee3fe2ca33459e6f92067c5841e
+      internalID: -566724779841509164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bf5fbdf4c07d2c41a04ca4298c9115f
+      internalID: -478351545293289821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afab330bd659a0b48b967be1972be18b
+      internalID: -412005977396634802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92af849a10954143ae463b14ab926ab
+      internalID: 8111802253579420594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c3a94e5bbfb3134b8bf77beb06a7316
+      internalID: 435129351041788666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31af5e8fdedbc6e49984ff6b70700fc5
+      internalID: -3327190773064086251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3930ad31d97f75642bcc9e8b69387e15
+      internalID: -7147582384139070841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae0b9a286a0481a47b99bc779df74c91
+      internalID: -3954171130764034340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1638e8c049ac1e94fa4d8f547a994c44
+      internalID: 3684080983923966339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c24e30cddb8c3cb4fbb66f7d8b5dedce
+      internalID: 5212237018582488901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eda998a4cb9a564489df2ff4fa2d486
+      internalID: 6810379579838564028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12aebc64b365760418303a54d569970b
+      internalID: 4778325067822183570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa5787c5b6e7d694c9a8cfb48ead7772
+      internalID: 6818242043515095678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f875f9bc00163e4f91442c553d4bd22
+      internalID: 7292046550142310599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98f701a62edde824ea15e2a802848d8a
+      internalID: -557669894006671530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcb3d2eb4b756a644b0f2ed3d1215e85
+      internalID: 5270054495434635774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6678d759bfa3d7446a98892115d8c1e7
+      internalID: 3989600197906201269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b0b591d998fdb844bf57d8541c2c62b
+      internalID: 7736256036860324723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec5fe06cacb1e0b4a9c6a29071042e98
+      internalID: 439595122495158645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0ba80b7d61c6bd4aa7353e4c316e21c
+      internalID: -9201340054946425671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Poison_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee838307f312b14092a3d69bdf4e7c5
+      internalID: -267283996197701352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8f89026e46c9aeb49b5e940927c0ec8f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Poison_Lv1_0: 5691951488311339282
+      Impact_Poison_Lv1_00: -1052658986
+      Impact_Poison_Lv1_01: 635484871
+      Impact_Poison_Lv1_02: -331989978
+      Impact_Poison_Lv1_03: 1279798212
+      Impact_Poison_Lv1_04: 873948625
+      Impact_Poison_Lv1_05: 818177624
+      Impact_Poison_Lv1_06: -427719891
+      Impact_Poison_Lv1_07: 1568970126
+      Impact_Poison_Lv1_08: -1119944072
+      Impact_Poison_Lv1_09: -846096836
+      Impact_Poison_Lv1_1: 6613300196838906363
+      Impact_Poison_Lv1_10: 6976465937067133422
+      Impact_Poison_Lv1_100: -3186273560359018627
+      Impact_Poison_Lv1_101: 5957866245808123355
+      Impact_Poison_Lv1_102: 2366071698847845540
+      Impact_Poison_Lv1_103: -398928902334202265
+      Impact_Poison_Lv1_104: 9095557946710047419
+      Impact_Poison_Lv1_105: -969800995781787357
+      Impact_Poison_Lv1_106: 3898354908196605249
+      Impact_Poison_Lv1_107: -407518125001272688
+      Impact_Poison_Lv1_108: 8638734039911834614
+      Impact_Poison_Lv1_109: -3133831574856915578
+      Impact_Poison_Lv1_11: 69879504361332982
+      Impact_Poison_Lv1_110: -6938198086903288604
+      Impact_Poison_Lv1_111: -7561853471962389921
+      Impact_Poison_Lv1_112: -6288551328386990530
+      Impact_Poison_Lv1_113: -2012720991194718406
+      Impact_Poison_Lv1_114: -2811487174353110372
+      Impact_Poison_Lv1_115: 6162721963341713272
+      Impact_Poison_Lv1_116: -4502865344568317231
+      Impact_Poison_Lv1_117: 5857519128575266566
+      Impact_Poison_Lv1_118: -3373186566344819050
+      Impact_Poison_Lv1_119: -7907551262113124702
+      Impact_Poison_Lv1_12: -6817444920363680255
+      Impact_Poison_Lv1_120: 3140173756670305619
+      Impact_Poison_Lv1_121: 3995084827040393069
+      Impact_Poison_Lv1_122: 996253864171953774
+      Impact_Poison_Lv1_123: 4934619215923014759
+      Impact_Poison_Lv1_124: -7453479887790857019
+      Impact_Poison_Lv1_125: -9006013717607067851
+      Impact_Poison_Lv1_126: -8502148231421170325
+      Impact_Poison_Lv1_127: 2161807769952750920
+      Impact_Poison_Lv1_128: -4888801195024546729
+      Impact_Poison_Lv1_129: -986413540308477337
+      Impact_Poison_Lv1_13: -3926097189107354177
+      Impact_Poison_Lv1_130: 6045770499364937607
+      Impact_Poison_Lv1_131: -5549237549055540722
+      Impact_Poison_Lv1_132: -4627307823828122525
+      Impact_Poison_Lv1_133: 3597812294639576977
+      Impact_Poison_Lv1_134: 1482218350899453706
+      Impact_Poison_Lv1_135: -9124747632041541484
+      Impact_Poison_Lv1_136: 1646069357931785509
+      Impact_Poison_Lv1_137: 7870908704959011666
+      Impact_Poison_Lv1_138: -3481993815109842506
+      Impact_Poison_Lv1_139: 1516822372053662659
+      Impact_Poison_Lv1_14: -6328359673579700205
+      Impact_Poison_Lv1_140: -8358707949817241877
+      Impact_Poison_Lv1_141: -5025832724713175178
+      Impact_Poison_Lv1_142: 451285413191767085
+      Impact_Poison_Lv1_143: -6854514770748570609
+      Impact_Poison_Lv1_144: 7490150979170393903
+      Impact_Poison_Lv1_145: -3329803675159102281
+      Impact_Poison_Lv1_146: -8427719697526293749
+      Impact_Poison_Lv1_147: -5598814088707373124
+      Impact_Poison_Lv1_148: -6754393389617992490
+      Impact_Poison_Lv1_149: 1198168718592584405
+      Impact_Poison_Lv1_15: 7605135941172231799
+      Impact_Poison_Lv1_150: -5511308596459485779
+      Impact_Poison_Lv1_151: -3693517570617782618
+      Impact_Poison_Lv1_152: -6892941592373029902
+      Impact_Poison_Lv1_153: 3117012976913409793
+      Impact_Poison_Lv1_154: -2999195706953210100
+      Impact_Poison_Lv1_155: -5127970932548401869
+      Impact_Poison_Lv1_156: 4665986391269404759
+      Impact_Poison_Lv1_157: 4951336345555938769
+      Impact_Poison_Lv1_158: -9073865342224004123
+      Impact_Poison_Lv1_159: -844652456712147282
+      Impact_Poison_Lv1_16: -3937989868820589471
+      Impact_Poison_Lv1_160: 5292057549345761553
+      Impact_Poison_Lv1_161: -6471474287925355976
+      Impact_Poison_Lv1_162: 3168154472330000929
+      Impact_Poison_Lv1_163: 7164416077595649612
+      Impact_Poison_Lv1_164: -4221789903771142765
+      Impact_Poison_Lv1_165: 8450006256023819679
+      Impact_Poison_Lv1_166: -1230777004745150286
+      Impact_Poison_Lv1_167: 8523382333186651347
+      Impact_Poison_Lv1_168: 4501847919763321719
+      Impact_Poison_Lv1_169: 6204427530570745255
+      Impact_Poison_Lv1_17: 6093321872129873283
+      Impact_Poison_Lv1_170: 4345300868297342739
+      Impact_Poison_Lv1_171: 8469857762609606449
+      Impact_Poison_Lv1_172: -2195582251255564355
+      Impact_Poison_Lv1_173: 3432337225455635639
+      Impact_Poison_Lv1_174: -1414078985727127772
+      Impact_Poison_Lv1_175: -2775732615422855077
+      Impact_Poison_Lv1_176: 6807632695548364695
+      Impact_Poison_Lv1_177: 631036553864980842
+      Impact_Poison_Lv1_178: -6331009504426132791
+      Impact_Poison_Lv1_179: -6282152660022230122
+      Impact_Poison_Lv1_18: -561694195164709631
+      Impact_Poison_Lv1_180: -3225679608830236436
+      Impact_Poison_Lv1_181: -6945938613263408059
+      Impact_Poison_Lv1_182: 9143391160904935396
+      Impact_Poison_Lv1_183: 4774136202379598888
+      Impact_Poison_Lv1_184: 2826243214764833077
+      Impact_Poison_Lv1_185: -8902236873891730395
+      Impact_Poison_Lv1_186: 1811542853804897051
+      Impact_Poison_Lv1_187: 6069785661373555168
+      Impact_Poison_Lv1_188: -3465397681630198620
+      Impact_Poison_Lv1_189: 7022956023961021552
+      Impact_Poison_Lv1_19: 8827029528832035097
+      Impact_Poison_Lv1_190: 8853106840503490529
+      Impact_Poison_Lv1_191: -3491692818811257479
+      Impact_Poison_Lv1_192: 3335782151759760196
+      Impact_Poison_Lv1_193: 8301419798950169729
+      Impact_Poison_Lv1_194: -8378520853792572636
+      Impact_Poison_Lv1_195: 8134433265666766755
+      Impact_Poison_Lv1_196: 2086814671329373485
+      Impact_Poison_Lv1_197: -1073491969300801037
+      Impact_Poison_Lv1_198: -7284308798741721704
+      Impact_Poison_Lv1_199: -2653308838592776887
+      Impact_Poison_Lv1_2: 6734518073368334816
+      Impact_Poison_Lv1_20: 7561979739337934653
+      Impact_Poison_Lv1_21: -1886668853779224156
+      Impact_Poison_Lv1_22: -532250746021196404
+      Impact_Poison_Lv1_23: 5375196773849926856
+      Impact_Poison_Lv1_24: 3549512816560697830
+      Impact_Poison_Lv1_25: -5287406303843416907
+      Impact_Poison_Lv1_26: -3915934860637371592
+      Impact_Poison_Lv1_27: 4590852245982757504
+      Impact_Poison_Lv1_28: 2109735961181158426
+      Impact_Poison_Lv1_29: -6882791566387824381
+      Impact_Poison_Lv1_3: 1809227678773177978
+      Impact_Poison_Lv1_30: 5006802275758015747
+      Impact_Poison_Lv1_31: 4931058955483191097
+      Impact_Poison_Lv1_32: -566724779841509164
+      Impact_Poison_Lv1_33: -478351545293289821
+      Impact_Poison_Lv1_34: -412005977396634802
+      Impact_Poison_Lv1_35: 8111802253579420594
+      Impact_Poison_Lv1_36: 435129351041788666
+      Impact_Poison_Lv1_37: -3327190773064086251
+      Impact_Poison_Lv1_38: -7147582384139070841
+      Impact_Poison_Lv1_39: -3954171130764034340
+      Impact_Poison_Lv1_4: -3222906884332036867
+      Impact_Poison_Lv1_40: 3684080983923966339
+      Impact_Poison_Lv1_41: 5212237018582488901
+      Impact_Poison_Lv1_42: 6810379579838564028
+      Impact_Poison_Lv1_43: 4778325067822183570
+      Impact_Poison_Lv1_44: 6818242043515095678
+      Impact_Poison_Lv1_45: 7292046550142310599
+      Impact_Poison_Lv1_46: -557669894006671530
+      Impact_Poison_Lv1_47: 5270054495434635774
+      Impact_Poison_Lv1_48: 3989600197906201269
+      Impact_Poison_Lv1_49: 7736256036860324723
+      Impact_Poison_Lv1_5: 2029394191043789195
+      Impact_Poison_Lv1_50: 439595122495158645
+      Impact_Poison_Lv1_51: -9201340054946425671
+      Impact_Poison_Lv1_52: -267283996197701352
+      Impact_Poison_Lv1_53: -7116197114827073347
+      Impact_Poison_Lv1_54: 8405837804652559792
+      Impact_Poison_Lv1_55: 7645332957514203855
+      Impact_Poison_Lv1_56: 7489407818746210071
+      Impact_Poison_Lv1_57: 7393146425189300535
+      Impact_Poison_Lv1_58: 4207240039437041769
+      Impact_Poison_Lv1_59: -5025366716074036333
+      Impact_Poison_Lv1_6: -4508670901284276524
+      Impact_Poison_Lv1_60: -4379171448533057823
+      Impact_Poison_Lv1_61: -5284098850508651359
+      Impact_Poison_Lv1_62: -1744039168921970628
+      Impact_Poison_Lv1_63: -1209620887843333093
+      Impact_Poison_Lv1_64: -4209266130216286543
+      Impact_Poison_Lv1_65: 3191600285584360864
+      Impact_Poison_Lv1_66: -6112318479205463939
+      Impact_Poison_Lv1_67: 1599997873659559135
+      Impact_Poison_Lv1_68: -7948233466795233933
+      Impact_Poison_Lv1_69: -3882980369557886053
+      Impact_Poison_Lv1_7: 683358570553486666
+      Impact_Poison_Lv1_70: 17512021206987779
+      Impact_Poison_Lv1_71: -2561975433740633249
+      Impact_Poison_Lv1_72: 5399083697919177
+      Impact_Poison_Lv1_73: 3278207855473768097
+      Impact_Poison_Lv1_74: -5480021774738884941
+      Impact_Poison_Lv1_75: -2436477393306096229
+      Impact_Poison_Lv1_76: -3491861706771166022
+      Impact_Poison_Lv1_77: 4423088832857952957
+      Impact_Poison_Lv1_78: -2921953236754243765
+      Impact_Poison_Lv1_79: 8102740741064168178
+      Impact_Poison_Lv1_8: 4496386164794703560
+      Impact_Poison_Lv1_80: -7228760434356807040
+      Impact_Poison_Lv1_81: 4464817274075851866
+      Impact_Poison_Lv1_82: 1241668312385143875
+      Impact_Poison_Lv1_83: -3948796268614373223
+      Impact_Poison_Lv1_84: -1667390671552651124
+      Impact_Poison_Lv1_85: -8411743587199362247
+      Impact_Poison_Lv1_86: 3657361580508411888
+      Impact_Poison_Lv1_87: -2238850610226730275
+      Impact_Poison_Lv1_88: -2179364067149231365
+      Impact_Poison_Lv1_89: -5355255677548455364
+      Impact_Poison_Lv1_9: -6909286813291626517
+      Impact_Poison_Lv1_90: -8685604130909615240
+      Impact_Poison_Lv1_91: -6618313939624317119
+      Impact_Poison_Lv1_92: -7895829699839557709
+      Impact_Poison_Lv1_93: 133521347828090541
+      Impact_Poison_Lv1_94: 3530288795453261270
+      Impact_Poison_Lv1_95: 3047342739223605385
+      Impact_Poison_Lv1_96: 1717837976622485143
+      Impact_Poison_Lv1_97: 2164419655747239310
+      Impact_Poison_Lv1_98: -327819735341331768
+      Impact_Poison_Lv1_99: 5890880838470406847
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

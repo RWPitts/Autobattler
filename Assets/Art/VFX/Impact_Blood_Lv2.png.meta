@@ -1,0 +1,1659 @@
+fileFormatVersion: 2
+guid: 4e40a0680528d6e4099c3195abb636c5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8813201513599076041
+    second: Impact_Blood_Lv2_0
+  - first:
+      213: -2179800284178985398
+    second: Impact_Blood_Lv2_1
+  - first:
+      213: -2786557482409153571
+    second: Impact_Blood_Lv2_2
+  - first:
+      213: -3994434624558964605
+    second: Impact_Blood_Lv2_3
+  - first:
+      213: -1975861791165586591
+    second: Impact_Blood_Lv2_4
+  - first:
+      213: -7474149266150471896
+    second: Impact_Blood_Lv2_5
+  - first:
+      213: 1320725130378197467
+    second: Impact_Blood_Lv2_6
+  - first:
+      213: -1162138218582076091
+    second: Impact_Blood_Lv2_7
+  - first:
+      213: -4892311366931497630
+    second: Impact_Blood_Lv2_8
+  - first:
+      213: -8515919727373782814
+    second: Impact_Blood_Lv2_9
+  - first:
+      213: -6432508694548540185
+    second: Impact_Blood_Lv2_10
+  - first:
+      213: -389591504352737615
+    second: Impact_Blood_Lv2_11
+  - first:
+      213: -4636261088859520789
+    second: Impact_Blood_Lv2_12
+  - first:
+      213: -8166788410380599230
+    second: Impact_Blood_Lv2_13
+  - first:
+      213: 1074963084878663829
+    second: Impact_Blood_Lv2_14
+  - first:
+      213: 4523000459926101701
+    second: Impact_Blood_Lv2_15
+  - first:
+      213: 289227819307656900
+    second: Impact_Blood_Lv2_16
+  - first:
+      213: 9060232364798787312
+    second: Impact_Blood_Lv2_17
+  - first:
+      213: -3031126216914277803
+    second: Impact_Blood_Lv2_18
+  - first:
+      213: -5982689941082137114
+    second: Impact_Blood_Lv2_19
+  - first:
+      213: 4249343714846154053
+    second: Impact_Blood_Lv2_20
+  - first:
+      213: -4856609310638342512
+    second: Impact_Blood_Lv2_21
+  - first:
+      213: -5454987765846260183
+    second: Impact_Blood_Lv2_22
+  - first:
+      213: -1266349920436994060
+    second: Impact_Blood_Lv2_23
+  - first:
+      213: -925929882193158331
+    second: Impact_Blood_Lv2_24
+  - first:
+      213: 974253312207764844
+    second: Impact_Blood_Lv2_25
+  - first:
+      213: 2249775938742506822
+    second: Impact_Blood_Lv2_26
+  - first:
+      213: 3034045646912128910
+    second: Impact_Blood_Lv2_27
+  - first:
+      213: -2096025226745080182
+    second: Impact_Blood_Lv2_28
+  - first:
+      213: 8394795862873893899
+    second: Impact_Blood_Lv2_29
+  - first:
+      213: -5125329088289611701
+    second: Impact_Blood_Lv2_30
+  - first:
+      213: -3534542515488005222
+    second: Impact_Blood_Lv2_31
+  - first:
+      213: -470186618215338841
+    second: Impact_Blood_Lv2_32
+  - first:
+      213: 673534619325439437
+    second: Impact_Blood_Lv2_33
+  - first:
+      213: 7137589857845690249
+    second: Impact_Blood_Lv2_34
+  - first:
+      213: 7900336172936375083
+    second: Impact_Blood_Lv2_35
+  - first:
+      213: -242073998443045820
+    second: Impact_Blood_Lv2_36
+  - first:
+      213: 6724955847263270395
+    second: Impact_Blood_Lv2_37
+  - first:
+      213: -7160899569511812018
+    second: Impact_Blood_Lv2_38
+  - first:
+      213: 7759636360381055189
+    second: Impact_Blood_Lv2_39
+  - first:
+      213: -4594931767978167395
+    second: Impact_Blood_Lv2_40
+  - first:
+      213: -1238851116425926530
+    second: Impact_Blood_Lv2_41
+  - first:
+      213: 1343431872740876142
+    second: Impact_Blood_Lv2_42
+  - first:
+      213: 4673659705228359101
+    second: Impact_Blood_Lv2_43
+  - first:
+      213: 2713218861420457617
+    second: Impact_Blood_Lv2_44
+  - first:
+      213: 5163472785608352121
+    second: Impact_Blood_Lv2_45
+  - first:
+      213: -1966255439127233343
+    second: Impact_Blood_Lv2_46
+  - first:
+      213: -1866346072779177296
+    second: Impact_Blood_Lv2_47
+  - first:
+      213: -2142037328495805959
+    second: Impact_Blood_Lv2_48
+  - first:
+      213: 2794105264309717379
+    second: Impact_Blood_Lv2_49
+  - first:
+      213: 4987602721797893497
+    second: Impact_Blood_Lv2_50
+  - first:
+      213: 4862873560343571744
+    second: Impact_Blood_Lv2_51
+  - first:
+      213: 2176845625089297112
+    second: Impact_Blood_Lv2_52
+  - first:
+      213: 1469015320058062643
+    second: Impact_Blood_Lv2_53
+  - first:
+      213: -3045512346677749739
+    second: Impact_Blood_Lv2_54
+  - first:
+      213: 8258293969743491478
+    second: Impact_Blood_Lv2_55
+  - first:
+      213: 4965448413171075687
+    second: Impact_Blood_Lv2_56
+  - first:
+      213: 5015905173527237754
+    second: Impact_Blood_Lv2_57
+  - first:
+      213: -1078166379888677155
+    second: Impact_Blood_Lv2_58
+  - first:
+      213: -3259433822839700877
+    second: Impact_Blood_Lv2_59
+  - first:
+      213: 6231860869066808958
+    second: Impact_Blood_Lv2_60
+  - first:
+      213: -4946747282017441155
+    second: Impact_Blood_Lv2_61
+  - first:
+      213: -2087637880878511607
+    second: Impact_Blood_Lv2_62
+  - first:
+      213: -3727977258309697895
+    second: Impact_Blood_Lv2_63
+  - first:
+      213: 4708793852668788904
+    second: Impact_Blood_Lv2_64
+  - first:
+      213: -2077686245933244907
+    second: Impact_Blood_Lv2_65
+  - first:
+      213: -1265854835790005348
+    second: Impact_Blood_Lv2_66
+  - first:
+      213: 5752729221212120347
+    second: Impact_Blood_Lv2_67
+  - first:
+      213: 4550414807960749083
+    second: Impact_Blood_Lv2_68
+  - first:
+      213: -1917436727455951527
+    second: Impact_Blood_Lv2_69
+  - first:
+      213: 3044581765438125141
+    second: Impact_Blood_Lv2_70
+  - first:
+      213: -2249083894985525105
+    second: Impact_Blood_Lv2_71
+  - first:
+      213: -2656862388415313355
+    second: Impact_Blood_Lv2_72
+  - first:
+      213: -2498074007249080295
+    second: Impact_Blood_Lv2_73
+  - first:
+      213: 768460117516941815
+    second: Impact_Blood_Lv2_74
+  - first:
+      213: -4359629602600279358
+    second: Impact_Blood_Lv2_75
+  - first:
+      213: -3812480284403112097
+    second: Impact_Blood_Lv2_76
+  - first:
+      213: 8594130046493900550
+    second: Impact_Blood_Lv2_77
+  - first:
+      213: -4298012225243404032
+    second: Impact_Blood_Lv2_78
+  - first:
+      213: -7095272076959348877
+    second: Impact_Blood_Lv2_79
+  - first:
+      213: 6322092770431001679
+    second: Impact_Blood_Lv2_80
+  - first:
+      213: 2009328952211206575
+    second: Impact_Blood_Lv2_81
+  - first:
+      213: -833975250205432226
+    second: Impact_Blood_Lv2_82
+  - first:
+      213: -6778969052139777827
+    second: Impact_Blood_Lv2_83
+  - first:
+      213: 3295257614903952241
+    second: Impact_Blood_Lv2_84
+  - first:
+      213: 3015150426702123433
+    second: Impact_Blood_Lv2_85
+  - first:
+      213: 2316960161656467973
+    second: Impact_Blood_Lv2_86
+  - first:
+      213: -5271239635549041417
+    second: Impact_Blood_Lv2_87
+  - first:
+      213: 1245819610919083587
+    second: Impact_Blood_Lv2_88
+  - first:
+      213: 1284763911472055263
+    second: Impact_Blood_Lv2_89
+  - first:
+      213: -3172300835303548874
+    second: Impact_Blood_Lv2_90
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 492a42ca8fcc46c4ea341f87e70741f7
+      internalID: 687796740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e771674fa4313c24e8374a781091edf8
+      internalID: -1117474037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f2618241408272499bf3c5c56cb9dfd
+      internalID: -260897858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de7b4090dcd7371499b91c8ffa9e747b
+      internalID: 281111334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 888a279f27d9dcc49a455174eabd4994
+      internalID: 545106961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e13d88d6eb6295446a80c3673324b80c
+      internalID: 1299166805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 714494f14937eff41999ef9fd283af6a
+      internalID: -1306490729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee9adac8da1be754aa780458cfdba356
+      internalID: -1739436243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d0ae9d28cb0ead4aa2f0bfab69e9f21
+      internalID: -1634580382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20422248bd3374a40aa7300b5741c0f5
+      internalID: 1106633980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d25c54e3440a224a96d8938cef1b639
+      internalID: -6432508694548540185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abd8930b6ec14a54bb6d66cafaad189e
+      internalID: -389591504352737615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f08a402ca08f9074aab5f0c0c32f6046
+      internalID: -4636261088859520789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f2c3a851b2255f43a994d4011193f81
+      internalID: -8166788410380599230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7f1dde044bc9f440b09835dee7c4c26
+      internalID: 1074963084878663829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9222743224b832f45a4e8198be270e7f
+      internalID: 4523000459926101701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18168402abca0b04583f977a3c258e1b
+      internalID: 289227819307656900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82815a28ab2a1f9478bbc657018ef68d
+      internalID: 9060232364798787312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e172e41d2d6389488a54628435cbd9e
+      internalID: -3031126216914277803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a353cd50f62a7c458072721b359818a
+      internalID: -5982689941082137114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92022982cbf7764478722a0953957219
+      internalID: 4249343714846154053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe4be648948dce741ba0cb56a522aa4e
+      internalID: -4856609310638342512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3c59bb240f6fea4aa557f5a18d6681f
+      internalID: -5454987765846260183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b4af33c75fcbfd4a812ff6e19254866
+      internalID: -1266349920436994060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5627449d3323bba439e8a57de52a83f6
+      internalID: -925929882193158331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 126900c1128fbb44ea757ebad305aab4
+      internalID: 974253312207764844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 463ff7db3997d7544966de2ec3210b5b
+      internalID: 2249775938742506822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17bfa7949416726429e3e7c2f2f431d8
+      internalID: 3034045646912128910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94256ce4be4719e48a89aa99485a99fc
+      internalID: -2096025226745080182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95182202225d1b649adfcbcbb1b14005
+      internalID: 8394795862873893899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2279b063463a68b42b62586d77cb2f91
+      internalID: -5125329088289611701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b348c2d5ee7f4114eb17aad39d05db5e
+      internalID: -3534542515488005222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7ffbd0a9c872484393b365d1a0d5bb3
+      internalID: -470186618215338841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5d0db398a2cf9f47a8bab10b568359c
+      internalID: 673534619325439437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce6f620bc6d3778458a2d86aca3231f6
+      internalID: 7137589857845690249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c9b31dfeb15ba54da988fb3d150bd13
+      internalID: 7900336172936375083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3567f2bf133fd84b930bf9a76461ad1
+      internalID: -242073998443045820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36d61bbe735d79b4da77a42339c65834
+      internalID: 6724955847263270395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c61ab51681d4f40a53508155894aad
+      internalID: -7160899569511812018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 166e1dab4c421804a90e066539d19813
+      internalID: 7759636360381055189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bb60b5034759894180de48c91809445
+      internalID: -4594931767978167395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e9088cfde255594385623bf3149b8a8
+      internalID: -1238851116425926530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f0a84dbc8f234d42bc1d6542536ece9
+      internalID: 1343431872740876142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d52f9de480a069459214ac577343c52
+      internalID: 4673659705228359101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34d7691c2f69e4d4a82e2159e7b573bb
+      internalID: 2713218861420457617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb28c4fded5c1742bdcdd1021e38173
+      internalID: 5163472785608352121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2674c4e5858c24844827e73a074d0f28
+      internalID: -1966255439127233343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 041a4c2f45d5c264f83e07318ad275dd
+      internalID: -1866346072779177296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07e24b9e3e3175a4fa39f88f3d40048c
+      internalID: -2142037328495805959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d272a7efc5e30a49a8a49b6936ab619
+      internalID: 2794105264309717379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18dc761803205384cb306905d69269f0
+      internalID: 4987602721797893497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adf4e45369c2ff4478c15bc23a04c3c9
+      internalID: 4862873560343571744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Blood_Lv2_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc5abd956d7df5041a2620c0fd07c83a
+      internalID: 2176845625089297112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 8623300dfb7056d4482a51c36887ec0e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Blood_Lv2_0: -8813201513599076041
+      Impact_Blood_Lv2_00: 687796740
+      Impact_Blood_Lv2_01: -1117474037
+      Impact_Blood_Lv2_02: -260897858
+      Impact_Blood_Lv2_03: 281111334
+      Impact_Blood_Lv2_04: 545106961
+      Impact_Blood_Lv2_05: 1299166805
+      Impact_Blood_Lv2_06: -1306490729
+      Impact_Blood_Lv2_07: -1739436243
+      Impact_Blood_Lv2_08: -1634580382
+      Impact_Blood_Lv2_09: 1106633980
+      Impact_Blood_Lv2_1: -2179800284178985398
+      Impact_Blood_Lv2_10: -6432508694548540185
+      Impact_Blood_Lv2_11: -389591504352737615
+      Impact_Blood_Lv2_12: -4636261088859520789
+      Impact_Blood_Lv2_13: -8166788410380599230
+      Impact_Blood_Lv2_14: 1074963084878663829
+      Impact_Blood_Lv2_15: 4523000459926101701
+      Impact_Blood_Lv2_16: 289227819307656900
+      Impact_Blood_Lv2_17: 9060232364798787312
+      Impact_Blood_Lv2_18: -3031126216914277803
+      Impact_Blood_Lv2_19: -5982689941082137114
+      Impact_Blood_Lv2_2: -2786557482409153571
+      Impact_Blood_Lv2_20: 4249343714846154053
+      Impact_Blood_Lv2_21: -4856609310638342512
+      Impact_Blood_Lv2_22: -5454987765846260183
+      Impact_Blood_Lv2_23: -1266349920436994060
+      Impact_Blood_Lv2_24: -925929882193158331
+      Impact_Blood_Lv2_25: 974253312207764844
+      Impact_Blood_Lv2_26: 2249775938742506822
+      Impact_Blood_Lv2_27: 3034045646912128910
+      Impact_Blood_Lv2_28: -2096025226745080182
+      Impact_Blood_Lv2_29: 8394795862873893899
+      Impact_Blood_Lv2_3: -3994434624558964605
+      Impact_Blood_Lv2_30: -5125329088289611701
+      Impact_Blood_Lv2_31: -3534542515488005222
+      Impact_Blood_Lv2_32: -470186618215338841
+      Impact_Blood_Lv2_33: 673534619325439437
+      Impact_Blood_Lv2_34: 7137589857845690249
+      Impact_Blood_Lv2_35: 7900336172936375083
+      Impact_Blood_Lv2_36: -242073998443045820
+      Impact_Blood_Lv2_37: 6724955847263270395
+      Impact_Blood_Lv2_38: -7160899569511812018
+      Impact_Blood_Lv2_39: 7759636360381055189
+      Impact_Blood_Lv2_4: -1975861791165586591
+      Impact_Blood_Lv2_40: -4594931767978167395
+      Impact_Blood_Lv2_41: -1238851116425926530
+      Impact_Blood_Lv2_42: 1343431872740876142
+      Impact_Blood_Lv2_43: 4673659705228359101
+      Impact_Blood_Lv2_44: 2713218861420457617
+      Impact_Blood_Lv2_45: 5163472785608352121
+      Impact_Blood_Lv2_46: -1966255439127233343
+      Impact_Blood_Lv2_47: -1866346072779177296
+      Impact_Blood_Lv2_48: -2142037328495805959
+      Impact_Blood_Lv2_49: 2794105264309717379
+      Impact_Blood_Lv2_5: -7474149266150471896
+      Impact_Blood_Lv2_50: 4987602721797893497
+      Impact_Blood_Lv2_51: 4862873560343571744
+      Impact_Blood_Lv2_52: 2176845625089297112
+      Impact_Blood_Lv2_53: 1469015320058062643
+      Impact_Blood_Lv2_54: -3045512346677749739
+      Impact_Blood_Lv2_55: 8258293969743491478
+      Impact_Blood_Lv2_56: 4965448413171075687
+      Impact_Blood_Lv2_57: 5015905173527237754
+      Impact_Blood_Lv2_58: -1078166379888677155
+      Impact_Blood_Lv2_59: -3259433822839700877
+      Impact_Blood_Lv2_6: 1320725130378197467
+      Impact_Blood_Lv2_60: 6231860869066808958
+      Impact_Blood_Lv2_61: -4946747282017441155
+      Impact_Blood_Lv2_62: -2087637880878511607
+      Impact_Blood_Lv2_63: -3727977258309697895
+      Impact_Blood_Lv2_64: 4708793852668788904
+      Impact_Blood_Lv2_65: -2077686245933244907
+      Impact_Blood_Lv2_66: -1265854835790005348
+      Impact_Blood_Lv2_67: 5752729221212120347
+      Impact_Blood_Lv2_68: 4550414807960749083
+      Impact_Blood_Lv2_69: -1917436727455951527
+      Impact_Blood_Lv2_7: -1162138218582076091
+      Impact_Blood_Lv2_70: 3044581765438125141
+      Impact_Blood_Lv2_71: -2249083894985525105
+      Impact_Blood_Lv2_72: -2656862388415313355
+      Impact_Blood_Lv2_73: -2498074007249080295
+      Impact_Blood_Lv2_74: 768460117516941815
+      Impact_Blood_Lv2_75: -4359629602600279358
+      Impact_Blood_Lv2_76: -3812480284403112097
+      Impact_Blood_Lv2_77: 8594130046493900550
+      Impact_Blood_Lv2_78: -4298012225243404032
+      Impact_Blood_Lv2_79: -7095272076959348877
+      Impact_Blood_Lv2_8: -4892311366931497630
+      Impact_Blood_Lv2_80: 6322092770431001679
+      Impact_Blood_Lv2_81: 2009328952211206575
+      Impact_Blood_Lv2_82: -833975250205432226
+      Impact_Blood_Lv2_83: -6778969052139777827
+      Impact_Blood_Lv2_84: 3295257614903952241
+      Impact_Blood_Lv2_85: 3015150426702123433
+      Impact_Blood_Lv2_86: 2316960161656467973
+      Impact_Blood_Lv2_87: -5271239635549041417
+      Impact_Blood_Lv2_88: 1245819610919083587
+      Impact_Blood_Lv2_89: 1284763911472055263
+      Impact_Blood_Lv2_9: -8515919727373782814
+      Impact_Blood_Lv2_90: -3172300835303548874
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -154,6 +154,7 @@ namespace Autobattler
             effects.Flash(target, flash, settings.FlashSeconds);
             effects.Ring(target.center, settings.RingStartSize, settings.RingEndSize * bigger, settings.BurstColor, settings.RingSeconds, settings.RingThickness);
             effects.Burst(target.center, settings.BurstColor, Mathf.RoundToInt(settings.ParticleCount * bigger), settings.ParticleSpeed, settings.ParticleSize, settings.ParticleSeconds * bigger);
+            effects.Play(rankedUp ? EffectNames.RANK_UP : EffectNames.TRAIN, target.center, target.width);
             floatText.Show(target.center, GameText.Format("train.xp_gained", training.XpGained), settings.BurstColor);
             sounds.Play(rankedUp ? SoundCue.RankUp : SoundCue.Train);
 

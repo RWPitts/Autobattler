@@ -1,0 +1,1567 @@
+fileFormatVersion: 2
+guid: 1ad3a37b80f3b6f41a43ba958b88d43c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6280236003227877306
+    second: Projectile_Fire_Ball_Lv3_0
+  - first:
+      213: -7756739859705017725
+    second: Projectile_Fire_Ball_Lv3_1
+  - first:
+      213: 3139283357615156026
+    second: Projectile_Fire_Ball_Lv3_2
+  - first:
+      213: -8932948694613571077
+    second: Projectile_Fire_Ball_Lv3_3
+  - first:
+      213: 7373119158590762778
+    second: Projectile_Fire_Ball_Lv3_4
+  - first:
+      213: -6500832304545304081
+    second: Projectile_Fire_Ball_Lv3_5
+  - first:
+      213: 4146264281743787929
+    second: Projectile_Fire_Ball_Lv3_6
+  - first:
+      213: -3803534315113361422
+    second: Projectile_Fire_Ball_Lv3_7
+  - first:
+      213: 5205527765412283340
+    second: Projectile_Fire_Ball_Lv3_8
+  - first:
+      213: -5596964926724993837
+    second: Projectile_Fire_Ball_Lv3_9
+  - first:
+      213: -7694578841843335472
+    second: Projectile_Fire_Ball_Lv3_10
+  - first:
+      213: -6606929032925883446
+    second: Projectile_Fire_Ball_Lv3_11
+  - first:
+      213: -5132093525526556593
+    second: Projectile_Fire_Ball_Lv3_12
+  - first:
+      213: 696967764747136662
+    second: Projectile_Fire_Ball_Lv3_13
+  - first:
+      213: -679538340925750537
+    second: Projectile_Fire_Ball_Lv3_14
+  - first:
+      213: 5903278637084444922
+    second: Projectile_Fire_Ball_Lv3_15
+  - first:
+      213: -8114784387939086729
+    second: Projectile_Fire_Ball_Lv3_16
+  - first:
+      213: 9022966192465677611
+    second: Projectile_Fire_Ball_Lv3_17
+  - first:
+      213: -1042212112623808670
+    second: Projectile_Fire_Ball_Lv3_18
+  - first:
+      213: -1181737316191017778
+    second: Projectile_Fire_Ball_Lv3_19
+  - first:
+      213: -2914062059141845086
+    second: Projectile_Fire_Ball_Lv3_20
+  - first:
+      213: 8764234031445322621
+    second: Projectile_Fire_Ball_Lv3_21
+  - first:
+      213: -4241481706715296592
+    second: Projectile_Fire_Ball_Lv3_22
+  - first:
+      213: 6446575419296156548
+    second: Projectile_Fire_Ball_Lv3_23
+  - first:
+      213: 424723927299084439
+    second: Projectile_Fire_Ball_Lv3_24
+  - first:
+      213: 5252043833966183375
+    second: Projectile_Fire_Ball_Lv3_25
+  - first:
+      213: -3873453833756865161
+    second: Projectile_Fire_Ball_Lv3_26
+  - first:
+      213: -6292818825667328267
+    second: Projectile_Fire_Ball_Lv3_27
+  - first:
+      213: -3563680798015144076
+    second: Projectile_Fire_Ball_Lv3_28
+  - first:
+      213: 4780603495670402823
+    second: Projectile_Fire_Ball_Lv3_29
+  - first:
+      213: 3629066588424011239
+    second: Projectile_Fire_Ball_Lv3_30
+  - first:
+      213: 9110920676515989549
+    second: Projectile_Fire_Ball_Lv3_31
+  - first:
+      213: 88908706206086136
+    second: Projectile_Fire_Ball_Lv3_32
+  - first:
+      213: -3897781815806596550
+    second: Projectile_Fire_Ball_Lv3_33
+  - first:
+      213: -7409225393691731546
+    second: Projectile_Fire_Ball_Lv3_34
+  - first:
+      213: 4698893214702089824
+    second: Projectile_Fire_Ball_Lv3_35
+  - first:
+      213: -1366907095038597644
+    second: Projectile_Fire_Ball_Lv3_36
+  - first:
+      213: 147273100063889788
+    second: Projectile_Fire_Ball_Lv3_37
+  - first:
+      213: -2267566551830170576
+    second: Projectile_Fire_Ball_Lv3_38
+  - first:
+      213: -3847670538137043532
+    second: Projectile_Fire_Ball_Lv3_39
+  - first:
+      213: -83221516422081170
+    second: Projectile_Fire_Ball_Lv3_40
+  - first:
+      213: -804887642500539298
+    second: Projectile_Fire_Ball_Lv3_41
+  - first:
+      213: -8170463819857997331
+    second: Projectile_Fire_Ball_Lv3_42
+  - first:
+      213: -8146265754993645663
+    second: Projectile_Fire_Ball_Lv3_43
+  - first:
+      213: -1301107249580597773
+    second: Projectile_Fire_Ball_Lv3_44
+  - first:
+      213: 1460942209968204832
+    second: Projectile_Fire_Ball_Lv3_45
+  - first:
+      213: -1429357518568939465
+    second: Projectile_Fire_Ball_Lv3_46
+  - first:
+      213: 6499826918635069993
+    second: Projectile_Fire_Ball_Lv3_47
+  - first:
+      213: 8020021503795453726
+    second: Projectile_Fire_Ball_Lv3_48
+  - first:
+      213: 8197247286268733802
+    second: Projectile_Fire_Ball_Lv3_49
+  - first:
+      213: -3916287933473867736
+    second: Projectile_Fire_Ball_Lv3_50
+  - first:
+      213: -7477501914775590105
+    second: Projectile_Fire_Ball_Lv3_51
+  - first:
+      213: -378476123786020408
+    second: Projectile_Fire_Ball_Lv3_52
+  - first:
+      213: 3940360813166408013
+    second: Projectile_Fire_Ball_Lv3_53
+  - first:
+      213: 8007086122637146625
+    second: Projectile_Fire_Ball_Lv3_54
+  - first:
+      213: -8440229850472219786
+    second: Projectile_Fire_Ball_Lv3_55
+  - first:
+      213: -3888053781294368756
+    second: Projectile_Fire_Ball_Lv3_56
+  - first:
+      213: -2993768311955809833
+    second: Projectile_Fire_Ball_Lv3_57
+  - first:
+      213: 5003010356425005688
+    second: Projectile_Fire_Ball_Lv3_58
+  - first:
+      213: 8799228777530797472
+    second: Projectile_Fire_Ball_Lv3_59
+  - first:
+      213: 6670265998637201338
+    second: Projectile_Fire_Ball_Lv3_60
+  - first:
+      213: -5696852185074936220
+    second: Projectile_Fire_Ball_Lv3_61
+  - first:
+      213: 7644070327745525462
+    second: Projectile_Fire_Ball_Lv3_62
+  - first:
+      213: 3397579841258938710
+    second: Projectile_Fire_Ball_Lv3_63
+  - first:
+      213: -7858097949425477596
+    second: Projectile_Fire_Ball_Lv3_64
+  - first:
+      213: 8752270647985352824
+    second: Projectile_Fire_Ball_Lv3_65
+  - first:
+      213: -7434007133287220867
+    second: Projectile_Fire_Ball_Lv3_66
+  - first:
+      213: 7830339584669386078
+    second: Projectile_Fire_Ball_Lv3_67
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d91406e1b52540943a00b8f7f29e0832
+      internalID: 1263125994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e581f8643825d104e848dede8c2788d3
+      internalID: 480092427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3819629c23569a64bbb16f6b3d35a999
+      internalID: 1148483825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f7f774b3ae580446aea970c2b5faf40
+      internalID: 2027599378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 448d1f3f1a19ccb47b9d1ca4e340f041
+      internalID: -43176048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76af8ea8d823ac249ae7bc73442d7e52
+      internalID: 274572783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bf78ef1ab7e11f45a24086c1ea9f056
+      internalID: -2139187408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abce4e21757686a4ea5994d2858daec8
+      internalID: -1831562661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a817c5d18da3664cada76ccbea94ca4
+      internalID: -2120848147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23f1ee69dd4fa7540a90033f9f0b2ace
+      internalID: -998397002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d523c08258d00442b427d7c3edac48f
+      internalID: -7694578841843335472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66e076668cbe6641846a37a9fc89969
+      internalID: -6606929032925883446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3860714d719c7ec45aa325cb0635bd0d
+      internalID: -5132093525526556593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58377da8ced31134a8d0630f64d6b7ee
+      internalID: 696967764747136662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c34f82c85eef698419f5f1f1cb1b7c72
+      internalID: -679538340925750537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29d2020619729be49bf562fbda2d64a6
+      internalID: 5903278637084444922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 621b65108396363408ce6c9083e52d6f
+      internalID: -8114784387939086729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14a8e65695a34634897f07cb11cad16d
+      internalID: 9022966192465677611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e24013486d0a8647adbedab696be2d8
+      internalID: -1042212112623808670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bdfe601f5a48b345955df341697aa35
+      internalID: -1181737316191017778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7080caa775b4bfa4aaf4a9befcd4db00
+      internalID: -2914062059141845086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50eb558f4d158cd41bd5d19f3510d909
+      internalID: 8764234031445322621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: debbde34724ec704e8e6d3d9ef5d2ab4
+      internalID: -4241481706715296592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e555e810ab8df48a71b8879a40860e
+      internalID: 6446575419296156548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef1de91f298143249a07f15864d600cc
+      internalID: 424723927299084439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22aeb94b714f6264bb031ecaac869450
+      internalID: 5252043833966183375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5837abd1c55cea4f8dd03f2256b5c26
+      internalID: -3873453833756865161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d710440135031454ab3548724a4a4980
+      internalID: -6292818825667328267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f75800f14fb28747afd1be020ccdb74
+      internalID: -3563680798015144076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4971c160cf09644e9ae02ff8a95d762
+      internalID: 4780603495670402823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8ff4bf0cbfe9e14daa8f9eb84e01410
+      internalID: 3629066588424011239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7ec968eb2bcce4596f9898ceb24823
+      internalID: 9110920676515989549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67fd4f0fcbda18a4e8d46496c21d63d6
+      internalID: 88908706206086136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1ae29e400b16fa4a9e5966c13e9e627
+      internalID: -3897781815806596550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aeac8c386234ad42899fe41c2203e0f
+      internalID: -7409225393691731546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b359cbed2e4f3f44b7a58b841284e1d
+      internalID: 4698893214702089824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23471d693e39f454db7815f419842afe
+      internalID: -1366907095038597644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42043c05097b4714087e9d4aa17aa3a7
+      internalID: 147273100063889788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b375a0a4135e2364991a7b159f7972a2
+      internalID: -2267566551830170576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 459652d450871f5429dd3a01579c95c2
+      internalID: -3847670538137043532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73aa8519524647a4fadd28efed8f565a
+      internalID: -83221516422081170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c0b2106aed38334085f2341a8c244c3
+      internalID: -804887642500539298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36d690ea473995044bc520ac646f05de
+      internalID: -8170463819857997331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ccf9b3e0a5aa594ab127f1a24c0f063
+      internalID: -8146265754993645663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96aa3c29bfc3ef94aa36e6b6459b4d66
+      internalID: -1301107249580597773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74cab0bb787d8bf4a8302046cb6d2033
+      internalID: 1460942209968204832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b62b5c1b4f4bbb44fb7bb32058479808
+      internalID: -1429357518568939465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e333d309395d6bd4ab483b61a74ad751
+      internalID: 6499826918635069993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d60a89787d24e784e83b04ca8a8e755a
+      internalID: 8020021503795453726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234286270fa2a8643b451494a319970e
+      internalID: 8197247286268733802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0fa1d91d00b4a24ebcb0f6984fefda6
+      internalID: -3916287933473867736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 631f85a771bda4049b82b7357d4247bb
+      internalID: -7477501914775590105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Fire_Ball_Lv3_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7086902aac50ef40b0c0a4616e6915c
+      internalID: -378476123786020408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ec90240f7e498264c9bacf8fa8686c76
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Projectile_Fire_Ball_Lv3_0: -6280236003227877306
+      Projectile_Fire_Ball_Lv3_00: 1263125994
+      Projectile_Fire_Ball_Lv3_01: 480092427
+      Projectile_Fire_Ball_Lv3_02: 1148483825
+      Projectile_Fire_Ball_Lv3_03: 2027599378
+      Projectile_Fire_Ball_Lv3_04: -43176048
+      Projectile_Fire_Ball_Lv3_05: 274572783
+      Projectile_Fire_Ball_Lv3_06: -2139187408
+      Projectile_Fire_Ball_Lv3_07: -1831562661
+      Projectile_Fire_Ball_Lv3_08: -2120848147
+      Projectile_Fire_Ball_Lv3_09: -998397002
+      Projectile_Fire_Ball_Lv3_1: -7756739859705017725
+      Projectile_Fire_Ball_Lv3_10: -7694578841843335472
+      Projectile_Fire_Ball_Lv3_11: -6606929032925883446
+      Projectile_Fire_Ball_Lv3_12: -5132093525526556593
+      Projectile_Fire_Ball_Lv3_13: 696967764747136662
+      Projectile_Fire_Ball_Lv3_14: -679538340925750537
+      Projectile_Fire_Ball_Lv3_15: 5903278637084444922
+      Projectile_Fire_Ball_Lv3_16: -8114784387939086729
+      Projectile_Fire_Ball_Lv3_17: 9022966192465677611
+      Projectile_Fire_Ball_Lv3_18: -1042212112623808670
+      Projectile_Fire_Ball_Lv3_19: -1181737316191017778
+      Projectile_Fire_Ball_Lv3_2: 3139283357615156026
+      Projectile_Fire_Ball_Lv3_20: -2914062059141845086
+      Projectile_Fire_Ball_Lv3_21: 8764234031445322621
+      Projectile_Fire_Ball_Lv3_22: -4241481706715296592
+      Projectile_Fire_Ball_Lv3_23: 6446575419296156548
+      Projectile_Fire_Ball_Lv3_24: 424723927299084439
+      Projectile_Fire_Ball_Lv3_25: 5252043833966183375
+      Projectile_Fire_Ball_Lv3_26: -3873453833756865161
+      Projectile_Fire_Ball_Lv3_27: -6292818825667328267
+      Projectile_Fire_Ball_Lv3_28: -3563680798015144076
+      Projectile_Fire_Ball_Lv3_29: 4780603495670402823
+      Projectile_Fire_Ball_Lv3_3: -8932948694613571077
+      Projectile_Fire_Ball_Lv3_30: 3629066588424011239
+      Projectile_Fire_Ball_Lv3_31: 9110920676515989549
+      Projectile_Fire_Ball_Lv3_32: 88908706206086136
+      Projectile_Fire_Ball_Lv3_33: -3897781815806596550
+      Projectile_Fire_Ball_Lv3_34: -7409225393691731546
+      Projectile_Fire_Ball_Lv3_35: 4698893214702089824
+      Projectile_Fire_Ball_Lv3_36: -1366907095038597644
+      Projectile_Fire_Ball_Lv3_37: 147273100063889788
+      Projectile_Fire_Ball_Lv3_38: -2267566551830170576
+      Projectile_Fire_Ball_Lv3_39: -3847670538137043532
+      Projectile_Fire_Ball_Lv3_4: 7373119158590762778
+      Projectile_Fire_Ball_Lv3_40: -83221516422081170
+      Projectile_Fire_Ball_Lv3_41: -804887642500539298
+      Projectile_Fire_Ball_Lv3_42: -8170463819857997331
+      Projectile_Fire_Ball_Lv3_43: -8146265754993645663
+      Projectile_Fire_Ball_Lv3_44: -1301107249580597773
+      Projectile_Fire_Ball_Lv3_45: 1460942209968204832
+      Projectile_Fire_Ball_Lv3_46: -1429357518568939465
+      Projectile_Fire_Ball_Lv3_47: 6499826918635069993
+      Projectile_Fire_Ball_Lv3_48: 8020021503795453726
+      Projectile_Fire_Ball_Lv3_49: 8197247286268733802
+      Projectile_Fire_Ball_Lv3_5: -6500832304545304081
+      Projectile_Fire_Ball_Lv3_50: -3916287933473867736
+      Projectile_Fire_Ball_Lv3_51: -7477501914775590105
+      Projectile_Fire_Ball_Lv3_52: -378476123786020408
+      Projectile_Fire_Ball_Lv3_53: 3940360813166408013
+      Projectile_Fire_Ball_Lv3_54: 8007086122637146625
+      Projectile_Fire_Ball_Lv3_55: -8440229850472219786
+      Projectile_Fire_Ball_Lv3_56: -3888053781294368756
+      Projectile_Fire_Ball_Lv3_57: -2993768311955809833
+      Projectile_Fire_Ball_Lv3_58: 5003010356425005688
+      Projectile_Fire_Ball_Lv3_59: 8799228777530797472
+      Projectile_Fire_Ball_Lv3_6: 4146264281743787929
+      Projectile_Fire_Ball_Lv3_60: 6670265998637201338
+      Projectile_Fire_Ball_Lv3_61: -5696852185074936220
+      Projectile_Fire_Ball_Lv3_62: 7644070327745525462
+      Projectile_Fire_Ball_Lv3_63: 3397579841258938710
+      Projectile_Fire_Ball_Lv3_64: -7858097949425477596
+      Projectile_Fire_Ball_Lv3_65: 8752270647985352824
+      Projectile_Fire_Ball_Lv3_66: -7434007133287220867
+      Projectile_Fire_Ball_Lv3_67: 7830339584669386078
+      Projectile_Fire_Ball_Lv3_7: -3803534315113361422
+      Projectile_Fire_Ball_Lv3_8: 5205527765412283340
+      Projectile_Fire_Ball_Lv3_9: -5596964926724993837
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

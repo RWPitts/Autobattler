@@ -44,6 +44,7 @@ namespace Autobattler
 
         private readonly List<UnitView> views = new List<UnitView>();
         private readonly List<Cell> startCells = new List<Cell>();
+        private readonly List<UnitEffects> looks = new List<UnitEffects>();
         private BattleResult result;
         private PlaybackDirector director;
         private float delayLeft;
@@ -155,6 +156,7 @@ namespace Autobattler
 
             views.Clear();
             startCells.Clear();
+            looks.Clear();
             projectiles.Clear();
             effects.Clear();
         }
@@ -195,7 +197,7 @@ namespace Autobattler
 
         private void BeginPlayback()
         {
-            director = new PlaybackDirector(result, views, projectiles, effects, projectileSeconds);
+            director = new PlaybackDirector(result, views, looks, projectiles, effects, projectileSeconds);
             director.OnFightEnded += () => OnFightEnded?.Invoke(result);
             clock = 0f;
             hitStopLeft = 0f;
@@ -221,6 +223,7 @@ namespace Autobattler
                 view.Initialize(starts[i].Sprite, color, unit.Rank, unit.MaxHp, maxMana, starts[i].IsWounded);
                 views.Add(view);
                 startCells.Add(starts[i].Cell);
+                looks.Add(starts[i].Effects);
             }
         }
 
@@ -232,6 +235,7 @@ namespace Autobattler
             }
 
             projectiles.Advance(clock);
+            effects.Advance(clock);
         }
     }
 }

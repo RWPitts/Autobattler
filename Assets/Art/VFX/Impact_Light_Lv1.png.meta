@@ -1,0 +1,1911 @@
+fileFormatVersion: 2
+guid: f7b18e25b6c9b54499c4ad78fa823375
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3686340729518661008
+    second: Impact_Light_Lv1_0
+  - first:
+      213: 4624464832018244076
+    second: Impact_Light_Lv1_1
+  - first:
+      213: 6963637425151421719
+    second: Impact_Light_Lv1_2
+  - first:
+      213: -1138807141354118526
+    second: Impact_Light_Lv1_3
+  - first:
+      213: -3029241287006932950
+    second: Impact_Light_Lv1_4
+  - first:
+      213: -1989350252242382752
+    second: Impact_Light_Lv1_5
+  - first:
+      213: 5281758781043336613
+    second: Impact_Light_Lv1_6
+  - first:
+      213: -5554128941922749193
+    second: Impact_Light_Lv1_7
+  - first:
+      213: 3801135259990515849
+    second: Impact_Light_Lv1_8
+  - first:
+      213: 494935930989224756
+    second: Impact_Light_Lv1_9
+  - first:
+      213: -5664511003208272677
+    second: Impact_Light_Lv1_10
+  - first:
+      213: -3460796409764830027
+    second: Impact_Light_Lv1_11
+  - first:
+      213: 5403493667864900539
+    second: Impact_Light_Lv1_12
+  - first:
+      213: 8239046193378575811
+    second: Impact_Light_Lv1_13
+  - first:
+      213: -5803486369444910717
+    second: Impact_Light_Lv1_14
+  - first:
+      213: 764826552116443603
+    second: Impact_Light_Lv1_15
+  - first:
+      213: 4987065465506779665
+    second: Impact_Light_Lv1_16
+  - first:
+      213: 8669272072800795158
+    second: Impact_Light_Lv1_17
+  - first:
+      213: 2375020330115794013
+    second: Impact_Light_Lv1_18
+  - first:
+      213: -8449605471825597080
+    second: Impact_Light_Lv1_19
+  - first:
+      213: 177539387447022241
+    second: Impact_Light_Lv1_20
+  - first:
+      213: 8925311533097958546
+    second: Impact_Light_Lv1_21
+  - first:
+      213: 6959227356413192957
+    second: Impact_Light_Lv1_22
+  - first:
+      213: -6186908304909202082
+    second: Impact_Light_Lv1_23
+  - first:
+      213: -2428552075897159248
+    second: Impact_Light_Lv1_24
+  - first:
+      213: -6742514270779115833
+    second: Impact_Light_Lv1_25
+  - first:
+      213: -4883343635845821681
+    second: Impact_Light_Lv1_26
+  - first:
+      213: -8378135154294588334
+    second: Impact_Light_Lv1_27
+  - first:
+      213: 2354795569300685260
+    second: Impact_Light_Lv1_28
+  - first:
+      213: 6275455168536455366
+    second: Impact_Light_Lv1_29
+  - first:
+      213: 1119643788102948480
+    second: Impact_Light_Lv1_30
+  - first:
+      213: -2454612761477252672
+    second: Impact_Light_Lv1_31
+  - first:
+      213: -8936985568822804319
+    second: Impact_Light_Lv1_32
+  - first:
+      213: -5979265618314852064
+    second: Impact_Light_Lv1_33
+  - first:
+      213: 8241949553351631488
+    second: Impact_Light_Lv1_34
+  - first:
+      213: 6472653393317266648
+    second: Impact_Light_Lv1_35
+  - first:
+      213: -3302419314871282824
+    second: Impact_Light_Lv1_36
+  - first:
+      213: -8237897108423326238
+    second: Impact_Light_Lv1_37
+  - first:
+      213: -6064813106487184995
+    second: Impact_Light_Lv1_38
+  - first:
+      213: 2953796432995071684
+    second: Impact_Light_Lv1_39
+  - first:
+      213: 4577686006397665830
+    second: Impact_Light_Lv1_40
+  - first:
+      213: -1684137665624678472
+    second: Impact_Light_Lv1_41
+  - first:
+      213: 3156636631973535468
+    second: Impact_Light_Lv1_42
+  - first:
+      213: -3948012664624412494
+    second: Impact_Light_Lv1_43
+  - first:
+      213: -7817764284817023358
+    second: Impact_Light_Lv1_44
+  - first:
+      213: 1374391970690245787
+    second: Impact_Light_Lv1_45
+  - first:
+      213: -1936509933859507392
+    second: Impact_Light_Lv1_46
+  - first:
+      213: -3201097457025941650
+    second: Impact_Light_Lv1_47
+  - first:
+      213: 4614710371635457126
+    second: Impact_Light_Lv1_48
+  - first:
+      213: -5996893117753476373
+    second: Impact_Light_Lv1_49
+  - first:
+      213: 6065074621419270774
+    second: Impact_Light_Lv1_50
+  - first:
+      213: 7986983075780044940
+    second: Impact_Light_Lv1_51
+  - first:
+      213: 8172950387474214250
+    second: Impact_Light_Lv1_52
+  - first:
+      213: 728018738513115376
+    second: Impact_Light_Lv1_53
+  - first:
+      213: -7168884330525243279
+    second: Impact_Light_Lv1_54
+  - first:
+      213: 3703488193842779338
+    second: Impact_Light_Lv1_55
+  - first:
+      213: 4776288127243598136
+    second: Impact_Light_Lv1_56
+  - first:
+      213: 6107565484453035746
+    second: Impact_Light_Lv1_57
+  - first:
+      213: 8704468027906555064
+    second: Impact_Light_Lv1_58
+  - first:
+      213: -1535896807591777935
+    second: Impact_Light_Lv1_59
+  - first:
+      213: -522797078318578111
+    second: Impact_Light_Lv1_60
+  - first:
+      213: -4155674627623027671
+    second: Impact_Light_Lv1_61
+  - first:
+      213: 760126384658744201
+    second: Impact_Light_Lv1_62
+  - first:
+      213: 2840123350795442375
+    second: Impact_Light_Lv1_63
+  - first:
+      213: 1329041732005258161
+    second: Impact_Light_Lv1_64
+  - first:
+      213: -5078907799051392731
+    second: Impact_Light_Lv1_65
+  - first:
+      213: -5024688287372271356
+    second: Impact_Light_Lv1_66
+  - first:
+      213: 3391472687624791468
+    second: Impact_Light_Lv1_67
+  - first:
+      213: -1431397410466286419
+    second: Impact_Light_Lv1_68
+  - first:
+      213: -5862801300366210120
+    second: Impact_Light_Lv1_69
+  - first:
+      213: -7539009763997879504
+    second: Impact_Light_Lv1_70
+  - first:
+      213: 1561503649674173696
+    second: Impact_Light_Lv1_71
+  - first:
+      213: -4263707931742903637
+    second: Impact_Light_Lv1_72
+  - first:
+      213: 3399350949940072365
+    second: Impact_Light_Lv1_73
+  - first:
+      213: -8594802318455822416
+    second: Impact_Light_Lv1_74
+  - first:
+      213: 850948895249281890
+    second: Impact_Light_Lv1_75
+  - first:
+      213: -5035919429548450307
+    second: Impact_Light_Lv1_76
+  - first:
+      213: 7711427295951958585
+    second: Impact_Light_Lv1_77
+  - first:
+      213: -7593138772156434106
+    second: Impact_Light_Lv1_78
+  - first:
+      213: 2887657322510069332
+    second: Impact_Light_Lv1_79
+  - first:
+      213: 5711128668227135980
+    second: Impact_Light_Lv1_80
+  - first:
+      213: 3213372595365709596
+    second: Impact_Light_Lv1_81
+  - first:
+      213: 3883038485333677906
+    second: Impact_Light_Lv1_82
+  - first:
+      213: -2860597140773031248
+    second: Impact_Light_Lv1_83
+  - first:
+      213: -5222841215437834515
+    second: Impact_Light_Lv1_84
+  - first:
+      213: 322254033102669360
+    second: Impact_Light_Lv1_85
+  - first:
+      213: 7679370977639935881
+    second: Impact_Light_Lv1_86
+  - first:
+      213: -5459527288285787595
+    second: Impact_Light_Lv1_87
+  - first:
+      213: -6368085568855355426
+    second: Impact_Light_Lv1_88
+  - first:
+      213: 4063790392989621679
+    second: Impact_Light_Lv1_89
+  - first:
+      213: -1856061909692401138
+    second: Impact_Light_Lv1_90
+  - first:
+      213: -4731703474616886274
+    second: Impact_Light_Lv1_91
+  - first:
+      213: -158559201646812268
+    second: Impact_Light_Lv1_92
+  - first:
+      213: -6846459348260264210
+    second: Impact_Light_Lv1_93
+  - first:
+      213: 7069201865709046496
+    second: Impact_Light_Lv1_94
+  - first:
+      213: 3292883278078994043
+    second: Impact_Light_Lv1_95
+  - first:
+      213: -8696810959413793534
+    second: Impact_Light_Lv1_96
+  - first:
+      213: -1809697765816749105
+    second: Impact_Light_Lv1_97
+  - first:
+      213: 4097435896406156860
+    second: Impact_Light_Lv1_98
+  - first:
+      213: -2213572752497179654
+    second: Impact_Light_Lv1_99
+  - first:
+      213: -8138266207571493496
+    second: Impact_Light_Lv1_100
+  - first:
+      213: 224159653748956188
+    second: Impact_Light_Lv1_101
+  - first:
+      213: 3525654177424802155
+    second: Impact_Light_Lv1_102
+  - first:
+      213: 4615238244841635970
+    second: Impact_Light_Lv1_103
+  - first:
+      213: -9144416883104416336
+    second: Impact_Light_Lv1_104
+  - first:
+      213: 6817777756849438154
+    second: Impact_Light_Lv1_105
+  - first:
+      213: -465595320193272455
+    second: Impact_Light_Lv1_106
+  - first:
+      213: -7362987974543050359
+    second: Impact_Light_Lv1_107
+  - first:
+      213: -7025237155177020203
+    second: Impact_Light_Lv1_108
+  - first:
+      213: 2069218518757354377
+    second: Impact_Light_Lv1_109
+  - first:
+      213: -2709746373438169716
+    second: Impact_Light_Lv1_110
+  - first:
+      213: -8477433968980858171
+    second: Impact_Light_Lv1_111
+  - first:
+      213: -5245180147506755413
+    second: Impact_Light_Lv1_112
+  - first:
+      213: 696833034700955256
+    second: Impact_Light_Lv1_113
+  - first:
+      213: 7065901329601278283
+    second: Impact_Light_Lv1_114
+  - first:
+      213: 6795489273754710924
+    second: Impact_Light_Lv1_115
+  - first:
+      213: -438118019152779301
+    second: Impact_Light_Lv1_116
+  - first:
+      213: 7924272133745511554
+    second: Impact_Light_Lv1_117
+  - first:
+      213: -2120143328772914650
+    second: Impact_Light_Lv1_118
+  - first:
+      213: 8983420450168352376
+    second: Impact_Light_Lv1_119
+  - first:
+      213: 4342674950660408637
+    second: Impact_Light_Lv1_120
+  - first:
+      213: -627208763846749593
+    second: Impact_Light_Lv1_121
+  - first:
+      213: 8026884379005128500
+    second: Impact_Light_Lv1_122
+  - first:
+      213: 6050753219474921532
+    second: Impact_Light_Lv1_123
+  - first:
+      213: -7966815029775236380
+    second: Impact_Light_Lv1_124
+  - first:
+      213: 4288537352358708814
+    second: Impact_Light_Lv1_125
+  - first:
+      213: 5186370513526634375
+    second: Impact_Light_Lv1_126
+  - first:
+      213: -7257530258704696499
+    second: Impact_Light_Lv1_127
+  - first:
+      213: -6967176329043825715
+    second: Impact_Light_Lv1_128
+  - first:
+      213: -1552355503690289998
+    second: Impact_Light_Lv1_129
+  - first:
+      213: 2207678342469569366
+    second: Impact_Light_Lv1_130
+  - first:
+      213: 8473432523378137150
+    second: Impact_Light_Lv1_131
+  - first:
+      213: 3170867116625382614
+    second: Impact_Light_Lv1_132
+  - first:
+      213: -8713795049308581242
+    second: Impact_Light_Lv1_133
+  - first:
+      213: -8986811826750376258
+    second: Impact_Light_Lv1_134
+  - first:
+      213: -2912219283004216367
+    second: Impact_Light_Lv1_135
+  - first:
+      213: 4848203947116696393
+    second: Impact_Light_Lv1_136
+  - first:
+      213: -5744113717126945125
+    second: Impact_Light_Lv1_137
+  - first:
+      213: -5941792513904587731
+    second: Impact_Light_Lv1_138
+  - first:
+      213: -4171392687147206682
+    second: Impact_Light_Lv1_139
+  - first:
+      213: 4025908318102860882
+    second: Impact_Light_Lv1_140
+  - first:
+      213: -6493361616621337240
+    second: Impact_Light_Lv1_141
+  - first:
+      213: -4057424161800992087
+    second: Impact_Light_Lv1_142
+  - first:
+      213: 6659255388184249623
+    second: Impact_Light_Lv1_143
+  - first:
+      213: -2470045267829220585
+    second: Impact_Light_Lv1_144
+  - first:
+      213: 4239361164625670612
+    second: Impact_Light_Lv1_145
+  - first:
+      213: -5593024085731809735
+    second: Impact_Light_Lv1_146
+  - first:
+      213: -2432092779726194981
+    second: Impact_Light_Lv1_147
+  - first:
+      213: -697930998977409939
+    second: Impact_Light_Lv1_148
+  - first:
+      213: 6940508934472983443
+    second: Impact_Light_Lv1_149
+  - first:
+      213: 6936236716475060709
+    second: Impact_Light_Lv1_150
+  - first:
+      213: 7829934271514744159
+    second: Impact_Light_Lv1_151
+  - first:
+      213: 3604631519401920337
+    second: Impact_Light_Lv1_152
+  - first:
+      213: 7595950823604593907
+    second: Impact_Light_Lv1_153
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9848e798e013f5a4d8168bcd9cedf6f8
+      internalID: -249824957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0696b999236c85498adaccbf24e88c4
+      internalID: -595589567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d05954fadf7145d4e8ec0dcd7690c789
+      internalID: 902944677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 609b02fcbe5876049a644d62b3ec6f3a
+      internalID: -2088683117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76fb8c914f99e404593941e55b718db9
+      internalID: -1636195413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 211520814c97ab840a2430ec5860cbc7
+      internalID: 1273257467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce47ac8ae3215064d8624ed95415a7c2
+      internalID: 642246318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85fc64b3d25f2e944bd64ab4567c62d9
+      internalID: 670275524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e66af10e9fd8c544daeeb438dbf7f756
+      internalID: -1575752565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d58cb515cdc27a1459f7cf8481585145
+      internalID: -211989956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acaa7cdf47d77fc4d889b90f58b142a0
+      internalID: -5664511003208272677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71161eeff61b253449c06cb7397e53da
+      internalID: -3460796409764830027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1602f7a9e962e8e4280aad3fda4f3ade
+      internalID: 5403493667864900539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78582dd59381ca24a82ce712b19ca4fd
+      internalID: 8239046193378575811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c93d7658aec123b4aa61a991d6da9b88
+      internalID: -5803486369444910717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66677cdacfe120d4ba57da4cecd9acec
+      internalID: 764826552116443603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e4652712f226f9428b55597b8eec908
+      internalID: 4987065465506779665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8505064dcd12fe43b8250fcad5ae612
+      internalID: 8669272072800795158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f74bbfe3f11e08140b77c9db43607b42
+      internalID: 2375020330115794013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd3687df492027b42911c07cc1c376ba
+      internalID: -8449605471825597080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7db7a5531d678f848be8d79f4b075df6
+      internalID: 177539387447022241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1677d631065d24e438b5806351f17dbc
+      internalID: 8925311533097958546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61fcd63052693d1409f77d68a0e55376
+      internalID: 6959227356413192957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5482d45eccf18543a68f1743df2f5f9
+      internalID: -6186908304909202082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29c103314dc8ff941bf41ebc3906f310
+      internalID: -2428552075897159248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62b804af0df9f84479785b83b96189cd
+      internalID: -6742514270779115833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01b8c87959d8c234cb6e0e550305d929
+      internalID: -4883343635845821681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c96fd5c54461c084bbbcc6d918665441
+      internalID: -8378135154294588334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d59f2884ed26ed64e96ea7e62099331a
+      internalID: 2354795569300685260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c40133c44ec88c746896b0c5573e1edc
+      internalID: 6275455168536455366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86eb42205e8a40d4db49fcb07f2915f5
+      internalID: 1119643788102948480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0fb0535adefd2c44a80b97f082bb99f0
+      internalID: -2454612761477252672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 836f24068cd7db44f912cfbe017683e5
+      internalID: -8936985568822804319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b813fd33fc81754395927dde3b507c1
+      internalID: -5979265618314852064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19e74cd8c95d48846be1240aaf3860f8
+      internalID: 8241949553351631488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 69dc5ebea565eff478164b8b7e476596
+      internalID: 6472653393317266648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c4816bd0852131499d4dba1297a5c00
+      internalID: -3302419314871282824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0074437ccc676074abb589f6fdf0a89e
+      internalID: -8237897108423326238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3ea76e3e2f15db4ea00c4ae32815048
+      internalID: -6064813106487184995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: febd7d11298ea6146ba5e56f21b7dc31
+      internalID: 2953796432995071684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b451983335f730a41a24124803388d60
+      internalID: 4577686006397665830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee3738244dceb64bac1e7245391221d
+      internalID: -1684137665624678472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 239b87468a51c9740b1470abc2528c77
+      internalID: 3156636631973535468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c43a5810f9908d24dbfed21bd5a0c272
+      internalID: -3948012664624412494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfc641c8f750ee942bd42c57281ffb31
+      internalID: -7817764284817023358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 415de636edc909344a3bb28a7e37cf3e
+      internalID: 1374391970690245787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dadb15acd3c2b1745a2e4b77eb618b60
+      internalID: -1936509933859507392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d275f876b7b28a94a8e25d9c5a720c69
+      internalID: -3201097457025941650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76e6720cc6c7e314d95a8af3d6d17935
+      internalID: 4614710371635457126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a3e52a2d9ff7941a38fbed082b428d
+      internalID: -5996893117753476373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9c453db86d36484a94158d13e1dad63
+      internalID: 6065074621419270774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a925b4ab095b2f846aff313e425e1b92
+      internalID: 7986983075780044940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Light_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3441deb2749303c489637e110b538510
+      internalID: 8172950387474214250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5ed620a63bfd295468acc37a61b3dc80
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Light_Lv1_0: 3686340729518661008
+      Impact_Light_Lv1_00: -249824957
+      Impact_Light_Lv1_01: -595589567
+      Impact_Light_Lv1_02: 902944677
+      Impact_Light_Lv1_03: -2088683117
+      Impact_Light_Lv1_04: -1636195413
+      Impact_Light_Lv1_05: 1273257467
+      Impact_Light_Lv1_06: 642246318
+      Impact_Light_Lv1_07: 670275524
+      Impact_Light_Lv1_08: -1575752565
+      Impact_Light_Lv1_09: -211989956
+      Impact_Light_Lv1_1: 4624464832018244076
+      Impact_Light_Lv1_10: -5664511003208272677
+      Impact_Light_Lv1_100: -8138266207571493496
+      Impact_Light_Lv1_101: 224159653748956188
+      Impact_Light_Lv1_102: 3525654177424802155
+      Impact_Light_Lv1_103: 4615238244841635970
+      Impact_Light_Lv1_104: -9144416883104416336
+      Impact_Light_Lv1_105: 6817777756849438154
+      Impact_Light_Lv1_106: -465595320193272455
+      Impact_Light_Lv1_107: -7362987974543050359
+      Impact_Light_Lv1_108: -7025237155177020203
+      Impact_Light_Lv1_109: 2069218518757354377
+      Impact_Light_Lv1_11: -3460796409764830027
+      Impact_Light_Lv1_110: -2709746373438169716
+      Impact_Light_Lv1_111: -8477433968980858171
+      Impact_Light_Lv1_112: -5245180147506755413
+      Impact_Light_Lv1_113: 696833034700955256
+      Impact_Light_Lv1_114: 7065901329601278283
+      Impact_Light_Lv1_115: 6795489273754710924
+      Impact_Light_Lv1_116: -438118019152779301
+      Impact_Light_Lv1_117: 7924272133745511554
+      Impact_Light_Lv1_118: -2120143328772914650
+      Impact_Light_Lv1_119: 8983420450168352376
+      Impact_Light_Lv1_12: 5403493667864900539
+      Impact_Light_Lv1_120: 4342674950660408637
+      Impact_Light_Lv1_121: -627208763846749593
+      Impact_Light_Lv1_122: 8026884379005128500
+      Impact_Light_Lv1_123: 6050753219474921532
+      Impact_Light_Lv1_124: -7966815029775236380
+      Impact_Light_Lv1_125: 4288537352358708814
+      Impact_Light_Lv1_126: 5186370513526634375
+      Impact_Light_Lv1_127: -7257530258704696499
+      Impact_Light_Lv1_128: -6967176329043825715
+      Impact_Light_Lv1_129: -1552355503690289998
+      Impact_Light_Lv1_13: 8239046193378575811
+      Impact_Light_Lv1_130: 2207678342469569366
+      Impact_Light_Lv1_131: 8473432523378137150
+      Impact_Light_Lv1_132: 3170867116625382614
+      Impact_Light_Lv1_133: -8713795049308581242
+      Impact_Light_Lv1_134: -8986811826750376258
+      Impact_Light_Lv1_135: -2912219283004216367
+      Impact_Light_Lv1_136: 4848203947116696393
+      Impact_Light_Lv1_137: -5744113717126945125
+      Impact_Light_Lv1_138: -5941792513904587731
+      Impact_Light_Lv1_139: -4171392687147206682
+      Impact_Light_Lv1_14: -5803486369444910717
+      Impact_Light_Lv1_140: 4025908318102860882
+      Impact_Light_Lv1_141: -6493361616621337240
+      Impact_Light_Lv1_142: -4057424161800992087
+      Impact_Light_Lv1_143: 6659255388184249623
+      Impact_Light_Lv1_144: -2470045267829220585
+      Impact_Light_Lv1_145: 4239361164625670612
+      Impact_Light_Lv1_146: -5593024085731809735
+      Impact_Light_Lv1_147: -2432092779726194981
+      Impact_Light_Lv1_148: -697930998977409939
+      Impact_Light_Lv1_149: 6940508934472983443
+      Impact_Light_Lv1_15: 764826552116443603
+      Impact_Light_Lv1_150: 6936236716475060709
+      Impact_Light_Lv1_151: 7829934271514744159
+      Impact_Light_Lv1_152: 3604631519401920337
+      Impact_Light_Lv1_153: 7595950823604593907
+      Impact_Light_Lv1_16: 4987065465506779665
+      Impact_Light_Lv1_17: 8669272072800795158
+      Impact_Light_Lv1_18: 2375020330115794013
+      Impact_Light_Lv1_19: -8449605471825597080
+      Impact_Light_Lv1_2: 6963637425151421719
+      Impact_Light_Lv1_20: 177539387447022241
+      Impact_Light_Lv1_21: 8925311533097958546
+      Impact_Light_Lv1_22: 6959227356413192957
+      Impact_Light_Lv1_23: -6186908304909202082
+      Impact_Light_Lv1_24: -2428552075897159248
+      Impact_Light_Lv1_25: -6742514270779115833
+      Impact_Light_Lv1_26: -4883343635845821681
+      Impact_Light_Lv1_27: -8378135154294588334
+      Impact_Light_Lv1_28: 2354795569300685260
+      Impact_Light_Lv1_29: 6275455168536455366
+      Impact_Light_Lv1_3: -1138807141354118526
+      Impact_Light_Lv1_30: 1119643788102948480
+      Impact_Light_Lv1_31: -2454612761477252672
+      Impact_Light_Lv1_32: -8936985568822804319
+      Impact_Light_Lv1_33: -5979265618314852064
+      Impact_Light_Lv1_34: 8241949553351631488
+      Impact_Light_Lv1_35: 6472653393317266648
+      Impact_Light_Lv1_36: -3302419314871282824
+      Impact_Light_Lv1_37: -8237897108423326238
+      Impact_Light_Lv1_38: -6064813106487184995
+      Impact_Light_Lv1_39: 2953796432995071684
+      Impact_Light_Lv1_4: -3029241287006932950
+      Impact_Light_Lv1_40: 4577686006397665830
+      Impact_Light_Lv1_41: -1684137665624678472
+      Impact_Light_Lv1_42: 3156636631973535468
+      Impact_Light_Lv1_43: -3948012664624412494
+      Impact_Light_Lv1_44: -7817764284817023358
+      Impact_Light_Lv1_45: 1374391970690245787
+      Impact_Light_Lv1_46: -1936509933859507392
+      Impact_Light_Lv1_47: -3201097457025941650
+      Impact_Light_Lv1_48: 4614710371635457126
+      Impact_Light_Lv1_49: -5996893117753476373
+      Impact_Light_Lv1_5: -1989350252242382752
+      Impact_Light_Lv1_50: 6065074621419270774
+      Impact_Light_Lv1_51: 7986983075780044940
+      Impact_Light_Lv1_52: 8172950387474214250
+      Impact_Light_Lv1_53: 728018738513115376
+      Impact_Light_Lv1_54: -7168884330525243279
+      Impact_Light_Lv1_55: 3703488193842779338
+      Impact_Light_Lv1_56: 4776288127243598136
+      Impact_Light_Lv1_57: 6107565484453035746
+      Impact_Light_Lv1_58: 8704468027906555064
+      Impact_Light_Lv1_59: -1535896807591777935
+      Impact_Light_Lv1_6: 5281758781043336613
+      Impact_Light_Lv1_60: -522797078318578111
+      Impact_Light_Lv1_61: -4155674627623027671
+      Impact_Light_Lv1_62: 760126384658744201
+      Impact_Light_Lv1_63: 2840123350795442375
+      Impact_Light_Lv1_64: 1329041732005258161
+      Impact_Light_Lv1_65: -5078907799051392731
+      Impact_Light_Lv1_66: -5024688287372271356
+      Impact_Light_Lv1_67: 3391472687624791468
+      Impact_Light_Lv1_68: -1431397410466286419
+      Impact_Light_Lv1_69: -5862801300366210120
+      Impact_Light_Lv1_7: -5554128941922749193
+      Impact_Light_Lv1_70: -7539009763997879504
+      Impact_Light_Lv1_71: 1561503649674173696
+      Impact_Light_Lv1_72: -4263707931742903637
+      Impact_Light_Lv1_73: 3399350949940072365
+      Impact_Light_Lv1_74: -8594802318455822416
+      Impact_Light_Lv1_75: 850948895249281890
+      Impact_Light_Lv1_76: -5035919429548450307
+      Impact_Light_Lv1_77: 7711427295951958585
+      Impact_Light_Lv1_78: -7593138772156434106
+      Impact_Light_Lv1_79: 2887657322510069332
+      Impact_Light_Lv1_8: 3801135259990515849
+      Impact_Light_Lv1_80: 5711128668227135980
+      Impact_Light_Lv1_81: 3213372595365709596
+      Impact_Light_Lv1_82: 3883038485333677906
+      Impact_Light_Lv1_83: -2860597140773031248
+      Impact_Light_Lv1_84: -5222841215437834515
+      Impact_Light_Lv1_85: 322254033102669360
+      Impact_Light_Lv1_86: 7679370977639935881
+      Impact_Light_Lv1_87: -5459527288285787595
+      Impact_Light_Lv1_88: -6368085568855355426
+      Impact_Light_Lv1_89: 4063790392989621679
+      Impact_Light_Lv1_9: 494935930989224756
+      Impact_Light_Lv1_90: -1856061909692401138
+      Impact_Light_Lv1_91: -4731703474616886274
+      Impact_Light_Lv1_92: -158559201646812268
+      Impact_Light_Lv1_93: -6846459348260264210
+      Impact_Light_Lv1_94: 7069201865709046496
+      Impact_Light_Lv1_95: 3292883278078994043
+      Impact_Light_Lv1_96: -8696810959413793534
+      Impact_Light_Lv1_97: -1809697765816749105
+      Impact_Light_Lv1_98: 4097435896406156860
+      Impact_Light_Lv1_99: -2213572752497179654
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

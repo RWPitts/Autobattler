@@ -27,6 +27,7 @@ MonoBehaviour:
   moveInterval: 10
   critEvery: 4
   maxMana: 60
+  passive: 0
   abilityNameKey: ability.temp_fireball.name
   abilityTargeting: 0
   abilityEffects:
@@ -34,3 +35,9 @@ MonoBehaviour:
     damageType: 1
     amount: 200
     radius: 1
+  effects:
+    attackEffect: orb_energy
+    attackImpact: impact_energy
+    abilityCast: 
+    abilityProjectile: fireball
+    abilityImpact: explosion_fire

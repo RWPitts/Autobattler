@@ -1,0 +1,1727 @@
+fileFormatVersion: 2
+guid: 9b40baeed7c5ad14f92df136e37991d9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1410476303362300500
+    second: Smoke_Cloud_Burst_Thick_v1_A_0
+  - first:
+      213: 8461725484496518961
+    second: Smoke_Cloud_Burst_Thick_v1_A_1
+  - first:
+      213: -9119282507528679643
+    second: Smoke_Cloud_Burst_Thick_v1_A_2
+  - first:
+      213: -2755933605305591646
+    second: Smoke_Cloud_Burst_Thick_v1_A_3
+  - first:
+      213: 7449276930491057738
+    second: Smoke_Cloud_Burst_Thick_v1_A_4
+  - first:
+      213: -8004597169712319902
+    second: Smoke_Cloud_Burst_Thick_v1_A_5
+  - first:
+      213: 7364586974969936711
+    second: Smoke_Cloud_Burst_Thick_v1_A_6
+  - first:
+      213: -2704169796881835605
+    second: Smoke_Cloud_Burst_Thick_v1_A_7
+  - first:
+      213: 8823438822451531542
+    second: Smoke_Cloud_Burst_Thick_v1_A_8
+  - first:
+      213: 1983996493267812926
+    second: Smoke_Cloud_Burst_Thick_v1_A_9
+  - first:
+      213: -999154806929038241
+    second: Smoke_Cloud_Burst_Thick_v1_A_10
+  - first:
+      213: 7423790635155916592
+    second: Smoke_Cloud_Burst_Thick_v1_A_11
+  - first:
+      213: 471569695220644289
+    second: Smoke_Cloud_Burst_Thick_v1_A_12
+  - first:
+      213: -1266052058777212208
+    second: Smoke_Cloud_Burst_Thick_v1_A_13
+  - first:
+      213: -4685398821551158660
+    second: Smoke_Cloud_Burst_Thick_v1_A_14
+  - first:
+      213: -5387735825679275280
+    second: Smoke_Cloud_Burst_Thick_v1_A_15
+  - first:
+      213: -2043324376301371834
+    second: Smoke_Cloud_Burst_Thick_v1_A_16
+  - first:
+      213: -3875636237230076471
+    second: Smoke_Cloud_Burst_Thick_v1_A_17
+  - first:
+      213: -7349411669318465407
+    second: Smoke_Cloud_Burst_Thick_v1_A_18
+  - first:
+      213: -1956465694657755958
+    second: Smoke_Cloud_Burst_Thick_v1_A_19
+  - first:
+      213: -8481351711354244968
+    second: Smoke_Cloud_Burst_Thick_v1_A_20
+  - first:
+      213: 8335108272352801065
+    second: Smoke_Cloud_Burst_Thick_v1_A_21
+  - first:
+      213: -1364577653374472374
+    second: Smoke_Cloud_Burst_Thick_v1_A_22
+  - first:
+      213: -2981077090399945469
+    second: Smoke_Cloud_Burst_Thick_v1_A_23
+  - first:
+      213: 3276403819756997942
+    second: Smoke_Cloud_Burst_Thick_v1_A_24
+  - first:
+      213: -5453786567905191643
+    second: Smoke_Cloud_Burst_Thick_v1_A_25
+  - first:
+      213: 8897338805915413525
+    second: Smoke_Cloud_Burst_Thick_v1_A_26
+  - first:
+      213: -8481854698873537064
+    second: Smoke_Cloud_Burst_Thick_v1_A_27
+  - first:
+      213: 6492776761237443298
+    second: Smoke_Cloud_Burst_Thick_v1_A_28
+  - first:
+      213: 6054093419675617214
+    second: Smoke_Cloud_Burst_Thick_v1_A_29
+  - first:
+      213: 1796224379869424941
+    second: Smoke_Cloud_Burst_Thick_v1_A_30
+  - first:
+      213: -6608327287437635694
+    second: Smoke_Cloud_Burst_Thick_v1_A_31
+  - first:
+      213: 7297094844324885626
+    second: Smoke_Cloud_Burst_Thick_v1_A_32
+  - first:
+      213: 9154859856877214491
+    second: Smoke_Cloud_Burst_Thick_v1_A_33
+  - first:
+      213: 7581385334679575879
+    second: Smoke_Cloud_Burst_Thick_v1_A_34
+  - first:
+      213: 4234141297398435196
+    second: Smoke_Cloud_Burst_Thick_v1_A_35
+  - first:
+      213: -5679114496576345937
+    second: Smoke_Cloud_Burst_Thick_v1_A_36
+  - first:
+      213: 3144377547330232119
+    second: Smoke_Cloud_Burst_Thick_v1_A_37
+  - first:
+      213: -767926385302215686
+    second: Smoke_Cloud_Burst_Thick_v1_A_38
+  - first:
+      213: -4505791707425938536
+    second: Smoke_Cloud_Burst_Thick_v1_A_39
+  - first:
+      213: -2145743452184383161
+    second: Smoke_Cloud_Burst_Thick_v1_A_40
+  - first:
+      213: -5772859449561756792
+    second: Smoke_Cloud_Burst_Thick_v1_A_41
+  - first:
+      213: -4495580727184780123
+    second: Smoke_Cloud_Burst_Thick_v1_A_42
+  - first:
+      213: -7054704659548083737
+    second: Smoke_Cloud_Burst_Thick_v1_A_43
+  - first:
+      213: -3108676499254916863
+    second: Smoke_Cloud_Burst_Thick_v1_A_44
+  - first:
+      213: -7670802490712510110
+    second: Smoke_Cloud_Burst_Thick_v1_A_45
+  - first:
+      213: -8064555778566202896
+    second: Smoke_Cloud_Burst_Thick_v1_A_46
+  - first:
+      213: 9144444967941361235
+    second: Smoke_Cloud_Burst_Thick_v1_A_47
+  - first:
+      213: 2365758025154954268
+    second: Smoke_Cloud_Burst_Thick_v1_A_48
+  - first:
+      213: -1625260809958029364
+    second: Smoke_Cloud_Burst_Thick_v1_A_49
+  - first:
+      213: 4945990986101540636
+    second: Smoke_Cloud_Burst_Thick_v1_A_50
+  - first:
+      213: 7721735354575761110
+    second: Smoke_Cloud_Burst_Thick_v1_A_51
+  - first:
+      213: -1418529579128992664
+    second: Smoke_Cloud_Burst_Thick_v1_A_52
+  - first:
+      213: 5720109956508261980
+    second: Smoke_Cloud_Burst_Thick_v1_A_53
+  - first:
+      213: 3898058656386698503
+    second: Smoke_Cloud_Burst_Thick_v1_A_54
+  - first:
+      213: -2926827678814330561
+    second: Smoke_Cloud_Burst_Thick_v1_A_55
+  - first:
+      213: 8291733719835187583
+    second: Smoke_Cloud_Burst_Thick_v1_A_56
+  - first:
+      213: 2927839203715469253
+    second: Smoke_Cloud_Burst_Thick_v1_A_57
+  - first:
+      213: 8117243957825222744
+    second: Smoke_Cloud_Burst_Thick_v1_A_58
+  - first:
+      213: 9179409350317063208
+    second: Smoke_Cloud_Burst_Thick_v1_A_59
+  - first:
+      213: -8220955002015271978
+    second: Smoke_Cloud_Burst_Thick_v1_A_60
+  - first:
+      213: 4831435441308295640
+    second: Smoke_Cloud_Burst_Thick_v1_A_61
+  - first:
+      213: 488457887211167003
+    second: Smoke_Cloud_Burst_Thick_v1_A_62
+  - first:
+      213: 4868268472065411094
+    second: Smoke_Cloud_Burst_Thick_v1_A_63
+  - first:
+      213: -7636490428487632086
+    second: Smoke_Cloud_Burst_Thick_v1_A_64
+  - first:
+      213: 4969344352153965505
+    second: Smoke_Cloud_Burst_Thick_v1_A_65
+  - first:
+      213: 8764331931538305590
+    second: Smoke_Cloud_Burst_Thick_v1_A_66
+  - first:
+      213: -5306263713098696962
+    second: Smoke_Cloud_Burst_Thick_v1_A_67
+  - first:
+      213: 1897709224356634419
+    second: Smoke_Cloud_Burst_Thick_v1_A_68
+  - first:
+      213: 587032010032867070
+    second: Smoke_Cloud_Burst_Thick_v1_A_69
+  - first:
+      213: -3821214391753370700
+    second: Smoke_Cloud_Burst_Thick_v1_A_70
+  - first:
+      213: -5489759035075870836
+    second: Smoke_Cloud_Burst_Thick_v1_A_71
+  - first:
+      213: 9049348027717010489
+    second: Smoke_Cloud_Burst_Thick_v1_A_72
+  - first:
+      213: 3938922458103251592
+    second: Smoke_Cloud_Burst_Thick_v1_A_73
+  - first:
+      213: -2123035191411884193
+    second: Smoke_Cloud_Burst_Thick_v1_A_74
+  - first:
+      213: -8590970953453412444
+    second: Smoke_Cloud_Burst_Thick_v1_A_75
+  - first:
+      213: 1930251811146494351
+    second: Smoke_Cloud_Burst_Thick_v1_A_76
+  - first:
+      213: 4911274440326339018
+    second: Smoke_Cloud_Burst_Thick_v1_A_77
+  - first:
+      213: 8961982174622968988
+    second: Smoke_Cloud_Burst_Thick_v1_A_78
+  - first:
+      213: -1143064896592016415
+    second: Smoke_Cloud_Burst_Thick_v1_A_79
+  - first:
+      213: 2920807872945279718
+    second: Smoke_Cloud_Burst_Thick_v1_A_80
+  - first:
+      213: -8365995558504631430
+    second: Smoke_Cloud_Burst_Thick_v1_A_81
+  - first:
+      213: -6791854059114990982
+    second: Smoke_Cloud_Burst_Thick_v1_A_82
+  - first:
+      213: -7222739178312969076
+    second: Smoke_Cloud_Burst_Thick_v1_A_83
+  - first:
+      213: 8549430211252178726
+    second: Smoke_Cloud_Burst_Thick_v1_A_84
+  - first:
+      213: 7385761891772744024
+    second: Smoke_Cloud_Burst_Thick_v1_A_85
+  - first:
+      213: -3008015927920419228
+    second: Smoke_Cloud_Burst_Thick_v1_A_86
+  - first:
+      213: -5544683306205888687
+    second: Smoke_Cloud_Burst_Thick_v1_A_87
+  - first:
+      213: -7198067920613974589
+    second: Smoke_Cloud_Burst_Thick_v1_A_88
+  - first:
+      213: 8730325348735207905
+    second: Smoke_Cloud_Burst_Thick_v1_A_89
+  - first:
+      213: -5202157247077481788
+    second: Smoke_Cloud_Burst_Thick_v1_A_90
+  - first:
+      213: -4105556317585926529
+    second: Smoke_Cloud_Burst_Thick_v1_A_91
+  - first:
+      213: -3279524607712654692
+    second: Smoke_Cloud_Burst_Thick_v1_A_92
+  - first:
+      213: 1559354585009405489
+    second: Smoke_Cloud_Burst_Thick_v1_A_93
+  - first:
+      213: 8269577280976070109
+    second: Smoke_Cloud_Burst_Thick_v1_A_94
+  - first:
+      213: -1619538769452111115
+    second: Smoke_Cloud_Burst_Thick_v1_A_95
+  - first:
+      213: 1517835658302548037
+    second: Smoke_Cloud_Burst_Thick_v1_A_96
+  - first:
+      213: -7933529947729283838
+    second: Smoke_Cloud_Burst_Thick_v1_A_97
+  - first:
+      213: -7602155101655226654
+    second: Smoke_Cloud_Burst_Thick_v1_A_98
+  - first:
+      213: 8002386180710418416
+    second: Smoke_Cloud_Burst_Thick_v1_A_99
+  - first:
+      213: -9141185562930873853
+    second: Smoke_Cloud_Burst_Thick_v1_A_100
+  - first:
+      213: -4292657239577456725
+    second: Smoke_Cloud_Burst_Thick_v1_A_101
+  - first:
+      213: 5156950196127974531
+    second: Smoke_Cloud_Burst_Thick_v1_A_102
+  - first:
+      213: 9005603888264989107
+    second: Smoke_Cloud_Burst_Thick_v1_A_103
+  - first:
+      213: -2962160550482351196
+    second: Smoke_Cloud_Burst_Thick_v1_A_104
+  - first:
+      213: 8319703299069709890
+    second: Smoke_Cloud_Burst_Thick_v1_A_105
+  - first:
+      213: -6371659880310192850
+    second: Smoke_Cloud_Burst_Thick_v1_A_106
+  - first:
+      213: -3003107589389920682
+    second: Smoke_Cloud_Burst_Thick_v1_A_107
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b94c562b557ce0c4990ab95464ea4aa3
+      internalID: -985462375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93497af7ce7a69c408ce16eef5c5aab5
+      internalID: -1420283218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3925690a9d80bd845a012880043e0785
+      internalID: -683322473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e2a0f0eb8b8a4d419f938feaf7db8b5
+      internalID: 2028311242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8edc5816c071a9b4db04c83b15023358
+      internalID: -229911708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fede3c75a3ce7cb43bee0aafadeafb68
+      internalID: -2092706396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40955cc81172da34a8f13facc43425d3
+      internalID: -132084445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 220834637a6dc7245939b4979b2e77f5
+      internalID: -393692475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2ce7fdcbc3aad94abe41e9c67068198
+      internalID: 1543045077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4caf61f306cd08342919989e4c11e301
+      internalID: 1409078490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a47ee2f7db415a347bbffa2043170082
+      internalID: -999154806929038241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab98cf7decb7983488a883fc6ba566d2
+      internalID: 7423790635155916592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2b56eb491e7ba46a1c4f9c9e71af8a
+      internalID: 471569695220644289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98aa3261f536a2245ba74df96a6c30c4
+      internalID: -1266052058777212208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76c4da530373fca46a46be23bb2eaf4e
+      internalID: -4685398821551158660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b788cd7657849e47887949d9e6e12ea
+      internalID: -5387735825679275280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d68b0deec0700b4480ac4afa9c50f61
+      internalID: -2043324376301371834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ed43c2e908970d4d8008a6c7a5b71e3
+      internalID: -3875636237230076471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a60a8b8d03f3213408d1e4b4b0cedd62
+      internalID: -7349411669318465407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 846f2daa067bd2c4ab736a9586f5438b
+      internalID: -1956465694657755958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63832338d4a1d904995cf8410d077a1d
+      internalID: -8481351711354244968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30ebfa56b760c8e4eb2850631d50e586
+      internalID: 8335108272352801065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3075e4dbba333a14394b4c17fb443e1c
+      internalID: -1364577653374472374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5aef9fcec11daf347a8fba5e041d34e6
+      internalID: -2981077090399945469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 399e6975c3130f24d96224fccd4b59dc
+      internalID: 3276403819756997942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a5faaad9c808f245b19bff9b159ada2
+      internalID: -5453786567905191643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d56ed0d0eed227b46b4e5c1a909c3bf9
+      internalID: 8897338805915413525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ea6e562171c2974daae02cc477e8d77
+      internalID: -8481854698873537064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0e9605f3d18ca49ab58ab2f84a6993
+      internalID: 6492776761237443298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf5f1e1d261e0c14a8a2fee248bd54d2
+      internalID: 6054093419675617214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7d0d3abc322e5e459d222a1e12af146
+      internalID: 1796224379869424941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f7ed4adc6ad3f34f92cf57b6b33bdf7
+      internalID: -6608327287437635694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac3a47c6f923e9d4391640404daf52f3
+      internalID: 7297094844324885626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 217a632608f34284ba03fb62ebd4b3fe
+      internalID: 9154859856877214491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c86587a80fdd3b468537c17f6475007
+      internalID: 7581385334679575879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2766c462f56e3b24c87d2e7664f2e30c
+      internalID: 4234141297398435196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8935b724f523804b85e7ef0ed794bb2
+      internalID: -5679114496576345937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7fad5999ea6ffc439e2fbdee291c1ab
+      internalID: 3144377547330232119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbc61d099f71414499991012b8b7f075
+      internalID: -767926385302215686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37fd21c13c1032443b0992b8639c6c2b
+      internalID: -4505791707425938536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f242affb01de1846888390cc50082f3
+      internalID: -2145743452184383161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 905020fd4ac5e7d46b018e938ae233d5
+      internalID: -5772859449561756792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8d2427eec7406c479e876d3454840e1
+      internalID: -4495580727184780123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8b622aca8e09684faf204758b84d2c6
+      internalID: -7054704659548083737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201edeec732b59c47a327efc357e831f
+      internalID: -3108676499254916863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea8db3b180fe75f459c67cf458ec39a4
+      internalID: -7670802490712510110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e623001b46a1e8e47b577fc09055be9c
+      internalID: -8064555778566202896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb67fc35f0512054ab37fd9b122da677
+      internalID: 9144444967941361235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee44eb4690839c543b3b14007d978de5
+      internalID: 2365758025154954268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 675d37a62d54dd94d83d2466a9158fd6
+      internalID: -1625260809958029364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8168a9153c00c9149aa9785d471d7e1e
+      internalID: 4945990986101540636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47635c28b2dfb8d4f949e86ab4f9020f
+      internalID: 7721735354575761110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Smoke_Cloud_Burst_Thick_v1_A_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa906cb2bd6415042953594b48cec909
+      internalID: -1418529579128992664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cc2605a2bd5e65c41ad0050a175bdb16
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Smoke_Cloud_Burst_Thick_v1_A_0: -1410476303362300500
+      Smoke_Cloud_Burst_Thick_v1_A_00: -985462375
+      Smoke_Cloud_Burst_Thick_v1_A_01: -1420283218
+      Smoke_Cloud_Burst_Thick_v1_A_02: -683322473
+      Smoke_Cloud_Burst_Thick_v1_A_03: 2028311242
+      Smoke_Cloud_Burst_Thick_v1_A_04: -229911708
+      Smoke_Cloud_Burst_Thick_v1_A_05: -2092706396
+      Smoke_Cloud_Burst_Thick_v1_A_06: -132084445
+      Smoke_Cloud_Burst_Thick_v1_A_07: -393692475
+      Smoke_Cloud_Burst_Thick_v1_A_08: 1543045077
+      Smoke_Cloud_Burst_Thick_v1_A_09: 1409078490
+      Smoke_Cloud_Burst_Thick_v1_A_1: 8461725484496518961
+      Smoke_Cloud_Burst_Thick_v1_A_10: -999154806929038241
+      Smoke_Cloud_Burst_Thick_v1_A_100: -9141185562930873853
+      Smoke_Cloud_Burst_Thick_v1_A_101: -4292657239577456725
+      Smoke_Cloud_Burst_Thick_v1_A_102: 5156950196127974531
+      Smoke_Cloud_Burst_Thick_v1_A_103: 9005603888264989107
+      Smoke_Cloud_Burst_Thick_v1_A_104: -2962160550482351196
+      Smoke_Cloud_Burst_Thick_v1_A_105: 8319703299069709890
+      Smoke_Cloud_Burst_Thick_v1_A_106: -6371659880310192850
+      Smoke_Cloud_Burst_Thick_v1_A_107: -3003107589389920682
+      Smoke_Cloud_Burst_Thick_v1_A_11: 7423790635155916592
+      Smoke_Cloud_Burst_Thick_v1_A_12: 471569695220644289
+      Smoke_Cloud_Burst_Thick_v1_A_13: -1266052058777212208
+      Smoke_Cloud_Burst_Thick_v1_A_14: -4685398821551158660
+      Smoke_Cloud_Burst_Thick_v1_A_15: -5387735825679275280
+      Smoke_Cloud_Burst_Thick_v1_A_16: -2043324376301371834
+      Smoke_Cloud_Burst_Thick_v1_A_17: -3875636237230076471
+      Smoke_Cloud_Burst_Thick_v1_A_18: -7349411669318465407
+      Smoke_Cloud_Burst_Thick_v1_A_19: -1956465694657755958
+      Smoke_Cloud_Burst_Thick_v1_A_2: -9119282507528679643
+      Smoke_Cloud_Burst_Thick_v1_A_20: -8481351711354244968
+      Smoke_Cloud_Burst_Thick_v1_A_21: 8335108272352801065
+      Smoke_Cloud_Burst_Thick_v1_A_22: -1364577653374472374
+      Smoke_Cloud_Burst_Thick_v1_A_23: -2981077090399945469
+      Smoke_Cloud_Burst_Thick_v1_A_24: 3276403819756997942
+      Smoke_Cloud_Burst_Thick_v1_A_25: -5453786567905191643
+      Smoke_Cloud_Burst_Thick_v1_A_26: 8897338805915413525
+      Smoke_Cloud_Burst_Thick_v1_A_27: -8481854698873537064
+      Smoke_Cloud_Burst_Thick_v1_A_28: 6492776761237443298
+      Smoke_Cloud_Burst_Thick_v1_A_29: 6054093419675617214
+      Smoke_Cloud_Burst_Thick_v1_A_3: -2755933605305591646
+      Smoke_Cloud_Burst_Thick_v1_A_30: 1796224379869424941
+      Smoke_Cloud_Burst_Thick_v1_A_31: -6608327287437635694
+      Smoke_Cloud_Burst_Thick_v1_A_32: 7297094844324885626
+      Smoke_Cloud_Burst_Thick_v1_A_33: 9154859856877214491
+      Smoke_Cloud_Burst_Thick_v1_A_34: 7581385334679575879
+      Smoke_Cloud_Burst_Thick_v1_A_35: 4234141297398435196
+      Smoke_Cloud_Burst_Thick_v1_A_36: -5679114496576345937
+      Smoke_Cloud_Burst_Thick_v1_A_37: 3144377547330232119
+      Smoke_Cloud_Burst_Thick_v1_A_38: -767926385302215686
+      Smoke_Cloud_Burst_Thick_v1_A_39: -4505791707425938536
+      Smoke_Cloud_Burst_Thick_v1_A_4: 7449276930491057738
+      Smoke_Cloud_Burst_Thick_v1_A_40: -2145743452184383161
+      Smoke_Cloud_Burst_Thick_v1_A_41: -5772859449561756792
+      Smoke_Cloud_Burst_Thick_v1_A_42: -4495580727184780123
+      Smoke_Cloud_Burst_Thick_v1_A_43: -7054704659548083737
+      Smoke_Cloud_Burst_Thick_v1_A_44: -3108676499254916863
+      Smoke_Cloud_Burst_Thick_v1_A_45: -7670802490712510110
+      Smoke_Cloud_Burst_Thick_v1_A_46: -8064555778566202896
+      Smoke_Cloud_Burst_Thick_v1_A_47: 9144444967941361235
+      Smoke_Cloud_Burst_Thick_v1_A_48: 2365758025154954268
+      Smoke_Cloud_Burst_Thick_v1_A_49: -1625260809958029364
+      Smoke_Cloud_Burst_Thick_v1_A_5: -8004597169712319902
+      Smoke_Cloud_Burst_Thick_v1_A_50: 4945990986101540636
+      Smoke_Cloud_Burst_Thick_v1_A_51: 7721735354575761110
+      Smoke_Cloud_Burst_Thick_v1_A_52: -1418529579128992664
+      Smoke_Cloud_Burst_Thick_v1_A_53: 5720109956508261980
+      Smoke_Cloud_Burst_Thick_v1_A_54: 3898058656386698503
+      Smoke_Cloud_Burst_Thick_v1_A_55: -2926827678814330561
+      Smoke_Cloud_Burst_Thick_v1_A_56: 8291733719835187583
+      Smoke_Cloud_Burst_Thick_v1_A_57: 2927839203715469253
+      Smoke_Cloud_Burst_Thick_v1_A_58: 8117243957825222744
+      Smoke_Cloud_Burst_Thick_v1_A_59: 9179409350317063208
+      Smoke_Cloud_Burst_Thick_v1_A_6: 7364586974969936711
+      Smoke_Cloud_Burst_Thick_v1_A_60: -8220955002015271978
+      Smoke_Cloud_Burst_Thick_v1_A_61: 4831435441308295640
+      Smoke_Cloud_Burst_Thick_v1_A_62: 488457887211167003
+      Smoke_Cloud_Burst_Thick_v1_A_63: 4868268472065411094
+      Smoke_Cloud_Burst_Thick_v1_A_64: -7636490428487632086
+      Smoke_Cloud_Burst_Thick_v1_A_65: 4969344352153965505
+      Smoke_Cloud_Burst_Thick_v1_A_66: 8764331931538305590
+      Smoke_Cloud_Burst_Thick_v1_A_67: -5306263713098696962
+      Smoke_Cloud_Burst_Thick_v1_A_68: 1897709224356634419
+      Smoke_Cloud_Burst_Thick_v1_A_69: 587032010032867070
+      Smoke_Cloud_Burst_Thick_v1_A_7: -2704169796881835605
+      Smoke_Cloud_Burst_Thick_v1_A_70: -3821214391753370700
+      Smoke_Cloud_Burst_Thick_v1_A_71: -5489759035075870836
+      Smoke_Cloud_Burst_Thick_v1_A_72: 9049348027717010489
+      Smoke_Cloud_Burst_Thick_v1_A_73: 3938922458103251592
+      Smoke_Cloud_Burst_Thick_v1_A_74: -2123035191411884193
+      Smoke_Cloud_Burst_Thick_v1_A_75: -8590970953453412444
+      Smoke_Cloud_Burst_Thick_v1_A_76: 1930251811146494351
+      Smoke_Cloud_Burst_Thick_v1_A_77: 4911274440326339018
+      Smoke_Cloud_Burst_Thick_v1_A_78: 8961982174622968988
+      Smoke_Cloud_Burst_Thick_v1_A_79: -1143064896592016415
+      Smoke_Cloud_Burst_Thick_v1_A_8: 8823438822451531542
+      Smoke_Cloud_Burst_Thick_v1_A_80: 2920807872945279718
+      Smoke_Cloud_Burst_Thick_v1_A_81: -8365995558504631430
+      Smoke_Cloud_Burst_Thick_v1_A_82: -6791854059114990982
+      Smoke_Cloud_Burst_Thick_v1_A_83: -7222739178312969076
+      Smoke_Cloud_Burst_Thick_v1_A_84: 8549430211252178726
+      Smoke_Cloud_Burst_Thick_v1_A_85: 7385761891772744024
+      Smoke_Cloud_Burst_Thick_v1_A_86: -3008015927920419228
+      Smoke_Cloud_Burst_Thick_v1_A_87: -5544683306205888687
+      Smoke_Cloud_Burst_Thick_v1_A_88: -7198067920613974589
+      Smoke_Cloud_Burst_Thick_v1_A_89: 8730325348735207905
+      Smoke_Cloud_Burst_Thick_v1_A_9: 1983996493267812926
+      Smoke_Cloud_Burst_Thick_v1_A_90: -5202157247077481788
+      Smoke_Cloud_Burst_Thick_v1_A_91: -4105556317585926529
+      Smoke_Cloud_Burst_Thick_v1_A_92: -3279524607712654692
+      Smoke_Cloud_Burst_Thick_v1_A_93: 1559354585009405489
+      Smoke_Cloud_Burst_Thick_v1_A_94: 8269577280976070109
+      Smoke_Cloud_Burst_Thick_v1_A_95: -1619538769452111115
+      Smoke_Cloud_Burst_Thick_v1_A_96: 1517835658302548037
+      Smoke_Cloud_Burst_Thick_v1_A_97: -7933529947729283838
+      Smoke_Cloud_Burst_Thick_v1_A_98: -7602155101655226654
+      Smoke_Cloud_Burst_Thick_v1_A_99: 8002386180710418416
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

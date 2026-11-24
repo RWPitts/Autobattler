@@ -18,14 +18,52 @@ namespace Autobattler
         private const float DRIFT_FADE_START = 0.4f;
 
         private readonly VisualElement layer;
+        private readonly EffectLibrary library;
         private readonly List<Particle> particles = new List<Particle>();
         private readonly Stack<VisualElement> spare = new Stack<VisualElement>();
         private IVisualElementScheduledItem driver;
         private float lastTime;
 
-        public PanelEffects(VisualElement layer)
+        /// <param name="library">Where <see cref="Play"/> finds its effects; null for a layer that only draws the plain effects.</param>
+        public PanelEffects(VisualElement layer, EffectLibrary library = null)
         {
             this.layer = layer;
+            this.library = library;
+        }
+
+        /// <summary>
+        /// Plays a library effect once as a flipbook over <paramref name="center"/>. One size unit of the entry is
+        /// <paramref name="unitPixels"/> pixels (pass the width of the slot or icon it sits on). Does nothing for an
+        /// empty or unknown name, or when the layer has no library.
+        /// </summary>
+        public void Play(string effectName, Vector2 center, float unitPixels)
+        {
+            if (library == null || !library.TryGet(effectName, out EffectEntry entry) || entry.Frames == null || entry.Frames.Length == 0)
+            {
+                return;
+            }
+
+            VisualElement picture = Take();
+            Vector2 shifted = center + new Vector2(entry.Offset.x, -entry.Offset.y) * unitPixels;
+            Place(picture, shifted, entry.Size * unitPixels);
+            picture.style.backgroundColor = Color.clear;
+            picture.style.unityBackgroundImageTintColor = entry.Tint;
+            SetRadius(picture, 0f);
+
+            int shown = -1;
+            PanelTween.Run(
+                picture,
+                entry.Seconds,
+                progress =>
+                {
+                    int frame = Mathf.Min(Mathf.FloorToInt(progress * entry.Frames.Length), entry.Frames.Length - 1);
+                    if (frame != shown)
+                    {
+                        shown = frame;
+                        picture.style.backgroundImage = new StyleBackground(entry.Frames[frame]);
+                    }
+                },
+                () => Recycle(picture));
         }
 
         /// <summary>Throws <paramref name="count"/> small round particles out from a point; they slow down, shrink and fade over <paramref name="seconds"/>.</summary>
@@ -121,6 +159,7 @@ namespace Autobattler
             element.style.scale = StyleKeyword.Null;
             element.style.translate = StyleKeyword.Null;
             element.style.backgroundImage = StyleKeyword.Null;
+            element.style.unityBackgroundImageTintColor = StyleKeyword.Null;
             element.style.borderTopWidth = element.style.borderBottomWidth = element.style.borderLeftWidth = element.style.borderRightWidth = 0f;
             layer.Add(element);
             return element;

@@ -1,0 +1,1619 @@
+fileFormatVersion: 2
+guid: e2e2978742613134fa8340e38f3ff9f0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 451484307484410638
+    second: Impact_Wind_Lv1_0
+  - first:
+      213: -5750970880474784700
+    second: Impact_Wind_Lv1_1
+  - first:
+      213: 4791748437116337816
+    second: Impact_Wind_Lv1_2
+  - first:
+      213: 1888484227253361838
+    second: Impact_Wind_Lv1_3
+  - first:
+      213: -5547354647715045255
+    second: Impact_Wind_Lv1_4
+  - first:
+      213: -8488883730086795959
+    second: Impact_Wind_Lv1_5
+  - first:
+      213: -6542702643498384525
+    second: Impact_Wind_Lv1_6
+  - first:
+      213: 4888586487869585507
+    second: Impact_Wind_Lv1_7
+  - first:
+      213: 3642704834791147931
+    second: Impact_Wind_Lv1_8
+  - first:
+      213: 1958640745536835452
+    second: Impact_Wind_Lv1_9
+  - first:
+      213: -9220252835906843181
+    second: Impact_Wind_Lv1_10
+  - first:
+      213: -3650238244459463407
+    second: Impact_Wind_Lv1_11
+  - first:
+      213: -2071315874951744954
+    second: Impact_Wind_Lv1_12
+  - first:
+      213: -7917973079524587865
+    second: Impact_Wind_Lv1_13
+  - first:
+      213: 5011692251301351486
+    second: Impact_Wind_Lv1_14
+  - first:
+      213: 5070008437795919262
+    second: Impact_Wind_Lv1_15
+  - first:
+      213: -4960436456250991254
+    second: Impact_Wind_Lv1_16
+  - first:
+      213: 1585651719341504403
+    second: Impact_Wind_Lv1_17
+  - first:
+      213: 4159389815262831222
+    second: Impact_Wind_Lv1_18
+  - first:
+      213: -4800401110569482764
+    second: Impact_Wind_Lv1_19
+  - first:
+      213: -6779697667415943091
+    second: Impact_Wind_Lv1_20
+  - first:
+      213: -1371322950577417649
+    second: Impact_Wind_Lv1_21
+  - first:
+      213: 8769188405708386474
+    second: Impact_Wind_Lv1_22
+  - first:
+      213: -4633102591030975453
+    second: Impact_Wind_Lv1_23
+  - first:
+      213: -8683887999474931648
+    second: Impact_Wind_Lv1_24
+  - first:
+      213: 6320421339761161945
+    second: Impact_Wind_Lv1_25
+  - first:
+      213: 2852309690457139810
+    second: Impact_Wind_Lv1_26
+  - first:
+      213: 7302064588019752274
+    second: Impact_Wind_Lv1_27
+  - first:
+      213: 3541912049108148640
+    second: Impact_Wind_Lv1_28
+  - first:
+      213: 8077550169949099163
+    second: Impact_Wind_Lv1_29
+  - first:
+      213: 2018929345391666758
+    second: Impact_Wind_Lv1_30
+  - first:
+      213: 3246044202899984763
+    second: Impact_Wind_Lv1_31
+  - first:
+      213: -237655395439559145
+    second: Impact_Wind_Lv1_32
+  - first:
+      213: 2419008045171151196
+    second: Impact_Wind_Lv1_33
+  - first:
+      213: 8243444511359332250
+    second: Impact_Wind_Lv1_34
+  - first:
+      213: 5859365024619417547
+    second: Impact_Wind_Lv1_35
+  - first:
+      213: 6406039464038032292
+    second: Impact_Wind_Lv1_36
+  - first:
+      213: 2466981283400261545
+    second: Impact_Wind_Lv1_37
+  - first:
+      213: 8892011586659852121
+    second: Impact_Wind_Lv1_38
+  - first:
+      213: -312725359573044974
+    second: Impact_Wind_Lv1_39
+  - first:
+      213: 1361977955370226803
+    second: Impact_Wind_Lv1_40
+  - first:
+      213: -8240081405937539947
+    second: Impact_Wind_Lv1_41
+  - first:
+      213: 3879199778047025802
+    second: Impact_Wind_Lv1_42
+  - first:
+      213: 2498831755067333879
+    second: Impact_Wind_Lv1_43
+  - first:
+      213: -2810337547900111124
+    second: Impact_Wind_Lv1_44
+  - first:
+      213: -668409362176047020
+    second: Impact_Wind_Lv1_45
+  - first:
+      213: -2644738389463041576
+    second: Impact_Wind_Lv1_46
+  - first:
+      213: -801356992160866010
+    second: Impact_Wind_Lv1_47
+  - first:
+      213: 6540787457257657840
+    second: Impact_Wind_Lv1_48
+  - first:
+      213: -4691779971864684219
+    second: Impact_Wind_Lv1_49
+  - first:
+      213: -6886043470007744458
+    second: Impact_Wind_Lv1_50
+  - first:
+      213: 71106113411800462
+    second: Impact_Wind_Lv1_51
+  - first:
+      213: 1040665862976826793
+    second: Impact_Wind_Lv1_52
+  - first:
+      213: -6607759759108389433
+    second: Impact_Wind_Lv1_53
+  - first:
+      213: -6217130927584569253
+    second: Impact_Wind_Lv1_54
+  - first:
+      213: 6971493430844309931
+    second: Impact_Wind_Lv1_55
+  - first:
+      213: 438150360414339682
+    second: Impact_Wind_Lv1_56
+  - first:
+      213: 1009321562115537248
+    second: Impact_Wind_Lv1_57
+  - first:
+      213: 2023324241582783694
+    second: Impact_Wind_Lv1_58
+  - first:
+      213: 3466263392824241143
+    second: Impact_Wind_Lv1_59
+  - first:
+      213: -8875387469074239388
+    second: Impact_Wind_Lv1_60
+  - first:
+      213: -8519083972990757751
+    second: Impact_Wind_Lv1_61
+  - first:
+      213: -6035906087775708082
+    second: Impact_Wind_Lv1_62
+  - first:
+      213: -4262180117694539563
+    second: Impact_Wind_Lv1_63
+  - first:
+      213: -8434814481652005426
+    second: Impact_Wind_Lv1_64
+  - first:
+      213: 3430188352453597619
+    second: Impact_Wind_Lv1_65
+  - first:
+      213: 5473528539259401765
+    second: Impact_Wind_Lv1_66
+  - first:
+      213: -6142751968018652540
+    second: Impact_Wind_Lv1_67
+  - first:
+      213: -4545391161992284080
+    second: Impact_Wind_Lv1_68
+  - first:
+      213: 6942681320698269283
+    second: Impact_Wind_Lv1_69
+  - first:
+      213: 2652282198757182266
+    second: Impact_Wind_Lv1_70
+  - first:
+      213: -1390833299564812151
+    second: Impact_Wind_Lv1_71
+  - first:
+      213: 9093000204716438785
+    second: Impact_Wind_Lv1_72
+  - first:
+      213: -5998479890877602605
+    second: Impact_Wind_Lv1_73
+  - first:
+      213: -3305330080780506091
+    second: Impact_Wind_Lv1_74
+  - first:
+      213: 6910756345234844629
+    second: Impact_Wind_Lv1_75
+  - first:
+      213: -8619422204585442912
+    second: Impact_Wind_Lv1_76
+  - first:
+      213: -4546934095825055386
+    second: Impact_Wind_Lv1_77
+  - first:
+      213: -5391501871443426645
+    second: Impact_Wind_Lv1_78
+  - first:
+      213: -7715908173818043891
+    second: Impact_Wind_Lv1_79
+  - first:
+      213: -5471224623553889107
+    second: Impact_Wind_Lv1_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d27981d9de05ed7489c4d20892fe2410
+      internalID: 683817973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 152840193306b134ab1e36863a110f43
+      internalID: -1169072673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67a826becbce32741ac013e816a8623d
+      internalID: 1047296350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6eef7884c0ac701468f5e53d23c9f147
+      internalID: -637178946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e056be1e2cb4fb4b8072c07b9046175
+      internalID: -602696897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a407e06c641a7df43ba42f2e8fb6fd8e
+      internalID: -206470109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 505e92aaf3c4d244c9c74bd133020879
+      internalID: -69039615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9576b52b117817543b33c3acb3b3edf1
+      internalID: -1986107664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a53cb5c1c1c78442b70d7b09a1b6b12
+      internalID: 1086201710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475a88b7e6487f84aa4f44bdf70ccd53
+      internalID: -753602825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11acfc0ff1b5ae14c935b696c807689a
+      internalID: -9220252835906843181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97019bbdd60467d4fa97fd08f5b26847
+      internalID: -3650238244459463407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e07f52faf233074daabf92a679a98cd
+      internalID: -2071315874951744954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00676e72d421f2844a9fed9888367630
+      internalID: -7917973079524587865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8277574db2135df498f638e92e2a514d
+      internalID: 5011692251301351486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13f3fce02aa237341b9d42bfb896fd5d
+      internalID: 5070008437795919262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ed5d0dcbf56c32b429933995ffa63687
+      internalID: -4960436456250991254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 749672654e75cab42b039656818b5a4f
+      internalID: 1585651719341504403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e84026e8c402de2439c5476edd914ce9
+      internalID: 4159389815262831222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ccf5b6264b65e54bb9059797c7066c1
+      internalID: -4800401110569482764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1023718c33cc3ec418dccb1f54269732
+      internalID: -6779697667415943091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbae0fe562d906d48b1fc6d5a8c7e9d9
+      internalID: -1371322950577417649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab805a02f40573240855929b4f2ccd54
+      internalID: 8769188405708386474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73818ab867db9554fbf93ee2e24a522d
+      internalID: -4633102591030975453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0269d9aa130a2fb4c8431fa775c86028
+      internalID: -8683887999474931648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87e7966cd68419e49bf446597181f832
+      internalID: 6320421339761161945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28f296419b8bf4b4fb4acd6c71f59a26
+      internalID: 2852309690457139810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 266c397436396554189dd6572edcb1af
+      internalID: 7302064588019752274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3688ed57689cf9f498710ef9dcec666f
+      internalID: 3541912049108148640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3aa7def9cc3abd46b0a62c62af623ec
+      internalID: 8077550169949099163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3ad43166e0dbe141be3115d9f7907c2
+      internalID: 2018929345391666758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 164cfa0ecec7f4b40b9a9d6aa57ad307
+      internalID: 3246044202899984763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b0b9b9b5505ff64296987a23241af05
+      internalID: -237655395439559145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 435ef5f2308ece945a7cb42bc0b24bdb
+      internalID: 2419008045171151196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65784457b8d91b7469331fce74975860
+      internalID: 8243444511359332250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 381470b694ab6eb4795802babef05c50
+      internalID: 5859365024619417547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79b48eddd864519479e201837a8f1186
+      internalID: 6406039464038032292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2475a34be9458fa4190ae5ef7921e134
+      internalID: 2466981283400261545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc6499a90adaed344986d1c4670a340f
+      internalID: 8892011586659852121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7b563db2231309429d60964a6326b6c
+      internalID: -312725359573044974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9066454098d368e42999a205826bd526
+      internalID: 1361977955370226803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b83c53dde2a8ca4f951665c4ae01b7d
+      internalID: -8240081405937539947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac48c4a44f75c0b4596d688f2809dee1
+      internalID: 3879199778047025802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fbb9b79887b6dc499f16f3094ec45e6
+      internalID: 2498831755067333879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c15446b603d4b9a48b92e44d0e412a7f
+      internalID: -2810337547900111124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 118a2875f440468428d7555b977baa72
+      internalID: -668409362176047020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2fc55868ff2567342ad4169e07fe29ea
+      internalID: -2644738389463041576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 657affb6434c71a4096901636152f1f1
+      internalID: -801356992160866010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1560e71d5990e6d4b84952ef929494a8
+      internalID: 6540787457257657840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13944dac7110f654c9ee527fe98bae65
+      internalID: -4691779971864684219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaaa5427c8da8ce4ea861fa3bdabe400
+      internalID: -6886043470007744458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2cb7dd205c56e26438233ccbbbb375e4
+      internalID: 71106113411800462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Wind_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40989e163cd631c449e09beb68bdb2ca
+      internalID: 1040665862976826793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 82721689d4b6227429efcf522fbeefd8
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Wind_Lv1_0: 451484307484410638
+      Impact_Wind_Lv1_00: 683817973
+      Impact_Wind_Lv1_01: -1169072673
+      Impact_Wind_Lv1_02: 1047296350
+      Impact_Wind_Lv1_03: -637178946
+      Impact_Wind_Lv1_04: -602696897
+      Impact_Wind_Lv1_05: -206470109
+      Impact_Wind_Lv1_06: -69039615
+      Impact_Wind_Lv1_07: -1986107664
+      Impact_Wind_Lv1_08: 1086201710
+      Impact_Wind_Lv1_09: -753602825
+      Impact_Wind_Lv1_1: -5750970880474784700
+      Impact_Wind_Lv1_10: -9220252835906843181
+      Impact_Wind_Lv1_11: -3650238244459463407
+      Impact_Wind_Lv1_12: -2071315874951744954
+      Impact_Wind_Lv1_13: -7917973079524587865
+      Impact_Wind_Lv1_14: 5011692251301351486
+      Impact_Wind_Lv1_15: 5070008437795919262
+      Impact_Wind_Lv1_16: -4960436456250991254
+      Impact_Wind_Lv1_17: 1585651719341504403
+      Impact_Wind_Lv1_18: 4159389815262831222
+      Impact_Wind_Lv1_19: -4800401110569482764
+      Impact_Wind_Lv1_2: 4791748437116337816
+      Impact_Wind_Lv1_20: -6779697667415943091
+      Impact_Wind_Lv1_21: -1371322950577417649
+      Impact_Wind_Lv1_22: 8769188405708386474
+      Impact_Wind_Lv1_23: -4633102591030975453
+      Impact_Wind_Lv1_24: -8683887999474931648
+      Impact_Wind_Lv1_25: 6320421339761161945
+      Impact_Wind_Lv1_26: 2852309690457139810
+      Impact_Wind_Lv1_27: 7302064588019752274
+      Impact_Wind_Lv1_28: 3541912049108148640
+      Impact_Wind_Lv1_29: 8077550169949099163
+      Impact_Wind_Lv1_3: 1888484227253361838
+      Impact_Wind_Lv1_30: 2018929345391666758
+      Impact_Wind_Lv1_31: 3246044202899984763
+      Impact_Wind_Lv1_32: -237655395439559145
+      Impact_Wind_Lv1_33: 2419008045171151196
+      Impact_Wind_Lv1_34: 8243444511359332250
+      Impact_Wind_Lv1_35: 5859365024619417547
+      Impact_Wind_Lv1_36: 6406039464038032292
+      Impact_Wind_Lv1_37: 2466981283400261545
+      Impact_Wind_Lv1_38: 8892011586659852121
+      Impact_Wind_Lv1_39: -312725359573044974
+      Impact_Wind_Lv1_4: -5547354647715045255
+      Impact_Wind_Lv1_40: 1361977955370226803
+      Impact_Wind_Lv1_41: -8240081405937539947
+      Impact_Wind_Lv1_42: 3879199778047025802
+      Impact_Wind_Lv1_43: 2498831755067333879
+      Impact_Wind_Lv1_44: -2810337547900111124
+      Impact_Wind_Lv1_45: -668409362176047020
+      Impact_Wind_Lv1_46: -2644738389463041576
+      Impact_Wind_Lv1_47: -801356992160866010
+      Impact_Wind_Lv1_48: 6540787457257657840
+      Impact_Wind_Lv1_49: -4691779971864684219
+      Impact_Wind_Lv1_5: -8488883730086795959
+      Impact_Wind_Lv1_50: -6886043470007744458
+      Impact_Wind_Lv1_51: 71106113411800462
+      Impact_Wind_Lv1_52: 1040665862976826793
+      Impact_Wind_Lv1_53: -6607759759108389433
+      Impact_Wind_Lv1_54: -6217130927584569253
+      Impact_Wind_Lv1_55: 6971493430844309931
+      Impact_Wind_Lv1_56: 438150360414339682
+      Impact_Wind_Lv1_57: 1009321562115537248
+      Impact_Wind_Lv1_58: 2023324241582783694
+      Impact_Wind_Lv1_59: 3466263392824241143
+      Impact_Wind_Lv1_6: -6542702643498384525
+      Impact_Wind_Lv1_60: -8875387469074239388
+      Impact_Wind_Lv1_61: -8519083972990757751
+      Impact_Wind_Lv1_62: -6035906087775708082
+      Impact_Wind_Lv1_63: -4262180117694539563
+      Impact_Wind_Lv1_64: -8434814481652005426
+      Impact_Wind_Lv1_65: 3430188352453597619
+      Impact_Wind_Lv1_66: 5473528539259401765
+      Impact_Wind_Lv1_67: -6142751968018652540
+      Impact_Wind_Lv1_68: -4545391161992284080
+      Impact_Wind_Lv1_69: 6942681320698269283
+      Impact_Wind_Lv1_7: 4888586487869585507
+      Impact_Wind_Lv1_70: 2652282198757182266
+      Impact_Wind_Lv1_71: -1390833299564812151
+      Impact_Wind_Lv1_72: 9093000204716438785
+      Impact_Wind_Lv1_73: -5998479890877602605
+      Impact_Wind_Lv1_74: -3305330080780506091
+      Impact_Wind_Lv1_75: 6910756345234844629
+      Impact_Wind_Lv1_76: -8619422204585442912
+      Impact_Wind_Lv1_77: -4546934095825055386
+      Impact_Wind_Lv1_78: -5391501871443426645
+      Impact_Wind_Lv1_79: -7715908173818043891
+      Impact_Wind_Lv1_8: 3642704834791147931
+      Impact_Wind_Lv1_80: -5471224623553889107
+      Impact_Wind_Lv1_9: 1958640745536835452
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

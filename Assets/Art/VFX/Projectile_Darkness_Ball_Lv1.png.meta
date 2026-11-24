@@ -1,0 +1,1559 @@
+fileFormatVersion: 2
+guid: 257893bc6ad938d43a7b251c7efdd893
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6957161462873496673
+    second: Projectile_Darkness_Ball_Lv1_0
+  - first:
+      213: 1815252859531739075
+    second: Projectile_Darkness_Ball_Lv1_1
+  - first:
+      213: -8157518470219276459
+    second: Projectile_Darkness_Ball_Lv1_2
+  - first:
+      213: -1023767189240066390
+    second: Projectile_Darkness_Ball_Lv1_3
+  - first:
+      213: 6517422637357236141
+    second: Projectile_Darkness_Ball_Lv1_4
+  - first:
+      213: -7127963038816602769
+    second: Projectile_Darkness_Ball_Lv1_5
+  - first:
+      213: -7432944358036560906
+    second: Projectile_Darkness_Ball_Lv1_6
+  - first:
+      213: 5445996899060835030
+    second: Projectile_Darkness_Ball_Lv1_7
+  - first:
+      213: -6518807283887983185
+    second: Projectile_Darkness_Ball_Lv1_8
+  - first:
+      213: 9026487964918925801
+    second: Projectile_Darkness_Ball_Lv1_9
+  - first:
+      213: -4673492494451999331
+    second: Projectile_Darkness_Ball_Lv1_10
+  - first:
+      213: -486427780068301459
+    second: Projectile_Darkness_Ball_Lv1_11
+  - first:
+      213: -4994387752432610991
+    second: Projectile_Darkness_Ball_Lv1_12
+  - first:
+      213: 5506171410606620469
+    second: Projectile_Darkness_Ball_Lv1_13
+  - first:
+      213: 2751510521595821266
+    second: Projectile_Darkness_Ball_Lv1_14
+  - first:
+      213: -5844557684670986955
+    second: Projectile_Darkness_Ball_Lv1_15
+  - first:
+      213: 7251771832594411744
+    second: Projectile_Darkness_Ball_Lv1_16
+  - first:
+      213: 6240077784920357222
+    second: Projectile_Darkness_Ball_Lv1_17
+  - first:
+      213: -1067195753867650909
+    second: Projectile_Darkness_Ball_Lv1_18
+  - first:
+      213: -7575112588221465490
+    second: Projectile_Darkness_Ball_Lv1_19
+  - first:
+      213: 2212121361629295275
+    second: Projectile_Darkness_Ball_Lv1_20
+  - first:
+      213: 8677835222294593636
+    second: Projectile_Darkness_Ball_Lv1_21
+  - first:
+      213: 3899922239064279665
+    second: Projectile_Darkness_Ball_Lv1_22
+  - first:
+      213: -8740848438874909072
+    second: Projectile_Darkness_Ball_Lv1_23
+  - first:
+      213: 3272439556026987329
+    second: Projectile_Darkness_Ball_Lv1_24
+  - first:
+      213: 5762415387917607954
+    second: Projectile_Darkness_Ball_Lv1_25
+  - first:
+      213: 8441201691104365507
+    second: Projectile_Darkness_Ball_Lv1_26
+  - first:
+      213: 8147518045319884037
+    second: Projectile_Darkness_Ball_Lv1_27
+  - first:
+      213: -7683701276262914134
+    second: Projectile_Darkness_Ball_Lv1_28
+  - first:
+      213: 1121674560637205195
+    second: Projectile_Darkness_Ball_Lv1_29
+  - first:
+      213: -1405776978923359351
+    second: Projectile_Darkness_Ball_Lv1_30
+  - first:
+      213: -3220427889131896508
+    second: Projectile_Darkness_Ball_Lv1_31
+  - first:
+      213: 9093407969171661325
+    second: Projectile_Darkness_Ball_Lv1_32
+  - first:
+      213: -4921740405375076416
+    second: Projectile_Darkness_Ball_Lv1_33
+  - first:
+      213: -5141868414693326096
+    second: Projectile_Darkness_Ball_Lv1_34
+  - first:
+      213: 5967976502549026382
+    second: Projectile_Darkness_Ball_Lv1_35
+  - first:
+      213: 8427446005908900785
+    second: Projectile_Darkness_Ball_Lv1_36
+  - first:
+      213: -6913352040587414796
+    second: Projectile_Darkness_Ball_Lv1_37
+  - first:
+      213: 8813571767954532242
+    second: Projectile_Darkness_Ball_Lv1_38
+  - first:
+      213: -286774461264331378
+    second: Projectile_Darkness_Ball_Lv1_39
+  - first:
+      213: -3124342213031912261
+    second: Projectile_Darkness_Ball_Lv1_40
+  - first:
+      213: 6641690380537545144
+    second: Projectile_Darkness_Ball_Lv1_41
+  - first:
+      213: -7699739776155477988
+    second: Projectile_Darkness_Ball_Lv1_42
+  - first:
+      213: 8511210014991798669
+    second: Projectile_Darkness_Ball_Lv1_43
+  - first:
+      213: 7755423756798512126
+    second: Projectile_Darkness_Ball_Lv1_44
+  - first:
+      213: 8967017197591534924
+    second: Projectile_Darkness_Ball_Lv1_45
+  - first:
+      213: 7774738401476374580
+    second: Projectile_Darkness_Ball_Lv1_46
+  - first:
+      213: 6675240656023780726
+    second: Projectile_Darkness_Ball_Lv1_47
+  - first:
+      213: -4118836614876586806
+    second: Projectile_Darkness_Ball_Lv1_48
+  - first:
+      213: 3808444999970229965
+    second: Projectile_Darkness_Ball_Lv1_49
+  - first:
+      213: -7647135002972760643
+    second: Projectile_Darkness_Ball_Lv1_50
+  - first:
+      213: 6819571964062621769
+    second: Projectile_Darkness_Ball_Lv1_51
+  - first:
+      213: 2903735566298032313
+    second: Projectile_Darkness_Ball_Lv1_52
+  - first:
+      213: -8867640102402887074
+    second: Projectile_Darkness_Ball_Lv1_53
+  - first:
+      213: 3455479767196318401
+    second: Projectile_Darkness_Ball_Lv1_54
+  - first:
+      213: -5032005180395609608
+    second: Projectile_Darkness_Ball_Lv1_55
+  - first:
+      213: 1190616484411999798
+    second: Projectile_Darkness_Ball_Lv1_56
+  - first:
+      213: -8015086105654768642
+    second: Projectile_Darkness_Ball_Lv1_57
+  - first:
+      213: 385050609523215964
+    second: Projectile_Darkness_Ball_Lv1_58
+  - first:
+      213: -4068449129470852939
+    second: Projectile_Darkness_Ball_Lv1_59
+  - first:
+      213: -7350758210471676443
+    second: Projectile_Darkness_Ball_Lv1_60
+  - first:
+      213: -492625850729323451
+    second: Projectile_Darkness_Ball_Lv1_61
+  - first:
+      213: 648580710227853473
+    second: Projectile_Darkness_Ball_Lv1_62
+  - first:
+      213: 4016588714992125079
+    second: Projectile_Darkness_Ball_Lv1_63
+  - first:
+      213: 950392805287957914
+    second: Projectile_Darkness_Ball_Lv1_64
+  - first:
+      213: -2883363549380228175
+    second: Projectile_Darkness_Ball_Lv1_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 042909dfaa9c6994dbd10f6af5228c7d
+      internalID: -1506633716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18829e9e89ffa3e40a65641119d0c9c7
+      internalID: -575212564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63b26875de70880428c0677926cbd581
+      internalID: 1118504787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f67ca0df2fe01ef439dfc9fbe1e7a064
+      internalID: -1801195992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01653a56c9cb56478ccead19d6bed2a
+      internalID: -660414450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e18fc60c11209394092c8d50a7d2818d
+      internalID: -317087611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96b7d14c7ed3e614293d3bba31a9952b
+      internalID: 122543403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d099f07c360f7f84b8ed4d0842ea6b22
+      internalID: 994957329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c33c37df9d3748a41bd8b205d6eb37b8
+      internalID: 59354381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee76bb7a2f0b80341ae3c940a2c45e0d
+      internalID: -1190599397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d5130c6d2d49914faa19ca35d066fa5
+      internalID: -4673492494451999331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f60b2777cab1a748aed59069b85b292
+      internalID: -486427780068301459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de7248e1363897e4c83b3a318d9c4249
+      internalID: -4994387752432610991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b0f58cc75c5fd842a9a82c401cb7fb6
+      internalID: 5506171410606620469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22a4050481f56cc45ad49401eb7dca93
+      internalID: 2751510521595821266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34cf13071cbe7f743b935f10e2dc4296
+      internalID: -5844557684670986955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d3603ebc95f29149baa40cf56c7b04e
+      internalID: 7251771832594411744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80c8282d8dee59046b82abc6778184e7
+      internalID: 6240077784920357222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6d9f6cf460fffb44984d0d0f0e47c21
+      internalID: -1067195753867650909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 17bc74af10934664aa190ca61f151a92
+      internalID: -7575112588221465490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 387ef8a2607c3e8409ab9e3c48b5638d
+      internalID: 2212121361629295275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f452e149b56d6e14580fd4de05e117e9
+      internalID: 8677835222294593636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0936d7cef0ec6a49b8b26d4e6b91f86
+      internalID: 3899922239064279665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 931241f016ebf504288707e9e3f6b220
+      internalID: -8740848438874909072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f40e77847d2189d429ffd4ff24e3c450
+      internalID: 3272439556026987329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5721f1c01e9d5044f9ec1d258a5f8732
+      internalID: 5762415387917607954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 775b4a7d25a56f04e9555646f3033a35
+      internalID: 8441201691104365507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2a23398cbe37c34686888787e020655
+      internalID: 8147518045319884037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b686849bc79d8654d81158667e161d1b
+      internalID: -7683701276262914134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ed719680c95aa64c82e565c3ed64844
+      internalID: 1121674560637205195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd22210292f45ce4b8d9c4e846a4821c
+      internalID: -1405776978923359351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e11354079d41544293a7fb2ce437d4b
+      internalID: -3220427889131896508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b45d49893ca56e4192a646698cdf0ae
+      internalID: 9093407969171661325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dbd39ffc58b5f34185e1bacdae671da
+      internalID: -4921740405375076416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a709df01da927c84791456adcbe85b08
+      internalID: -5141868414693326096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cac9ca9b6008564bb815c3689fbada2
+      internalID: 5967976502549026382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75739a707f20eb3489e4cbc0811330a0
+      internalID: 8427446005908900785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b21b289d90cab942a3824bc7eb6b1f2
+      internalID: -6913352040587414796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a15fd5a4918bf494480a883861c3197f
+      internalID: 8813571767954532242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0cb55e5c252d8e949a4fa11081ec4800
+      internalID: -286774461264331378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea01b4ca589226a45bee1da10afb9c7b
+      internalID: -3124342213031912261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f631778c9a53f70438137f9756090509
+      internalID: 6641690380537545144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2576a7e89d6e2640bb1f7ad1d09f8d5
+      internalID: -7699739776155477988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee8c513367418c447abbd9278259255c
+      internalID: 8511210014991798669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c9d188bfbb7dc94eb1463e07d434f90
+      internalID: 7755423756798512126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a1eb7e4d0434b040a683df0f3498f6d
+      internalID: 8967017197591534924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 766eb5239d110604fb654f119aaa3ce1
+      internalID: 7774738401476374580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e387da5f943d6154780fa8af3f6f84fd
+      internalID: 6675240656023780726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c839dd714e27ea4facd5eff5a3c0801
+      internalID: -4118836614876586806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 475d963bd07e79844800469ccb00dc28
+      internalID: 3808444999970229965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baa2d6cd2a4d23245b0f508f67dc0425
+      internalID: -7647135002972760643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c701ed9a59b832f4a857d962c253b24e
+      internalID: 6819571964062621769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Darkness_Ball_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eaea18a6775b75a4a96014f88050ee9c
+      internalID: 2903735566298032313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 024b0739c0f6e3442b6e83b841133753
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Projectile_Darkness_Ball_Lv1_0: 6957161462873496673
+      Projectile_Darkness_Ball_Lv1_00: -1506633716
+      Projectile_Darkness_Ball_Lv1_01: -575212564
+      Projectile_Darkness_Ball_Lv1_02: 1118504787
+      Projectile_Darkness_Ball_Lv1_03: -1801195992
+      Projectile_Darkness_Ball_Lv1_04: -660414450
+      Projectile_Darkness_Ball_Lv1_05: -317087611
+      Projectile_Darkness_Ball_Lv1_06: 122543403
+      Projectile_Darkness_Ball_Lv1_07: 994957329
+      Projectile_Darkness_Ball_Lv1_08: 59354381
+      Projectile_Darkness_Ball_Lv1_09: -1190599397
+      Projectile_Darkness_Ball_Lv1_1: 1815252859531739075
+      Projectile_Darkness_Ball_Lv1_10: -4673492494451999331
+      Projectile_Darkness_Ball_Lv1_11: -486427780068301459
+      Projectile_Darkness_Ball_Lv1_12: -4994387752432610991
+      Projectile_Darkness_Ball_Lv1_13: 5506171410606620469
+      Projectile_Darkness_Ball_Lv1_14: 2751510521595821266
+      Projectile_Darkness_Ball_Lv1_15: -5844557684670986955
+      Projectile_Darkness_Ball_Lv1_16: 7251771832594411744
+      Projectile_Darkness_Ball_Lv1_17: 6240077784920357222
+      Projectile_Darkness_Ball_Lv1_18: -1067195753867650909
+      Projectile_Darkness_Ball_Lv1_19: -7575112588221465490
+      Projectile_Darkness_Ball_Lv1_2: -8157518470219276459
+      Projectile_Darkness_Ball_Lv1_20: 2212121361629295275
+      Projectile_Darkness_Ball_Lv1_21: 8677835222294593636
+      Projectile_Darkness_Ball_Lv1_22: 3899922239064279665
+      Projectile_Darkness_Ball_Lv1_23: -8740848438874909072
+      Projectile_Darkness_Ball_Lv1_24: 3272439556026987329
+      Projectile_Darkness_Ball_Lv1_25: 5762415387917607954
+      Projectile_Darkness_Ball_Lv1_26: 8441201691104365507
+      Projectile_Darkness_Ball_Lv1_27: 8147518045319884037
+      Projectile_Darkness_Ball_Lv1_28: -7683701276262914134
+      Projectile_Darkness_Ball_Lv1_29: 1121674560637205195
+      Projectile_Darkness_Ball_Lv1_3: -1023767189240066390
+      Projectile_Darkness_Ball_Lv1_30: -1405776978923359351
+      Projectile_Darkness_Ball_Lv1_31: -3220427889131896508
+      Projectile_Darkness_Ball_Lv1_32: 9093407969171661325
+      Projectile_Darkness_Ball_Lv1_33: -4921740405375076416
+      Projectile_Darkness_Ball_Lv1_34: -5141868414693326096
+      Projectile_Darkness_Ball_Lv1_35: 5967976502549026382
+      Projectile_Darkness_Ball_Lv1_36: 8427446005908900785
+      Projectile_Darkness_Ball_Lv1_37: -6913352040587414796
+      Projectile_Darkness_Ball_Lv1_38: 8813571767954532242
+      Projectile_Darkness_Ball_Lv1_39: -286774461264331378
+      Projectile_Darkness_Ball_Lv1_4: 6517422637357236141
+      Projectile_Darkness_Ball_Lv1_40: -3124342213031912261
+      Projectile_Darkness_Ball_Lv1_41: 6641690380537545144
+      Projectile_Darkness_Ball_Lv1_42: -7699739776155477988
+      Projectile_Darkness_Ball_Lv1_43: 8511210014991798669
+      Projectile_Darkness_Ball_Lv1_44: 7755423756798512126
+      Projectile_Darkness_Ball_Lv1_45: 8967017197591534924
+      Projectile_Darkness_Ball_Lv1_46: 7774738401476374580
+      Projectile_Darkness_Ball_Lv1_47: 6675240656023780726
+      Projectile_Darkness_Ball_Lv1_48: -4118836614876586806
+      Projectile_Darkness_Ball_Lv1_49: 3808444999970229965
+      Projectile_Darkness_Ball_Lv1_5: -7127963038816602769
+      Projectile_Darkness_Ball_Lv1_50: -7647135002972760643
+      Projectile_Darkness_Ball_Lv1_51: 6819571964062621769
+      Projectile_Darkness_Ball_Lv1_52: 2903735566298032313
+      Projectile_Darkness_Ball_Lv1_53: -8867640102402887074
+      Projectile_Darkness_Ball_Lv1_54: 3455479767196318401
+      Projectile_Darkness_Ball_Lv1_55: -5032005180395609608
+      Projectile_Darkness_Ball_Lv1_56: 1190616484411999798
+      Projectile_Darkness_Ball_Lv1_57: -8015086105654768642
+      Projectile_Darkness_Ball_Lv1_58: 385050609523215964
+      Projectile_Darkness_Ball_Lv1_59: -4068449129470852939
+      Projectile_Darkness_Ball_Lv1_6: -7432944358036560906
+      Projectile_Darkness_Ball_Lv1_60: -7350758210471676443
+      Projectile_Darkness_Ball_Lv1_61: -492625850729323451
+      Projectile_Darkness_Ball_Lv1_62: 648580710227853473
+      Projectile_Darkness_Ball_Lv1_63: 4016588714992125079
+      Projectile_Darkness_Ball_Lv1_64: 950392805287957914
+      Projectile_Darkness_Ball_Lv1_65: -2883363549380228175
+      Projectile_Darkness_Ball_Lv1_7: 5445996899060835030
+      Projectile_Darkness_Ball_Lv1_8: -6518807283887983185
+      Projectile_Darkness_Ball_Lv1_9: 9026487964918925801
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

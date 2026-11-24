@@ -1,0 +1,1551 @@
+fileFormatVersion: 2
+guid: 3c385afaff9808d428d2fce62bc2be1b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3830749932158462125
+    second: Projectile_Energy_Ball_0
+  - first:
+      213: 5571704255342836605
+    second: Projectile_Energy_Ball_1
+  - first:
+      213: 8137997095230721982
+    second: Projectile_Energy_Ball_2
+  - first:
+      213: 2566008167108257842
+    second: Projectile_Energy_Ball_3
+  - first:
+      213: 6543590676680378214
+    second: Projectile_Energy_Ball_4
+  - first:
+      213: -7327828546107365827
+    second: Projectile_Energy_Ball_5
+  - first:
+      213: 4154013584881060007
+    second: Projectile_Energy_Ball_6
+  - first:
+      213: 7193719461049541152
+    second: Projectile_Energy_Ball_7
+  - first:
+      213: 6169012742662686473
+    second: Projectile_Energy_Ball_8
+  - first:
+      213: -1362462126599806137
+    second: Projectile_Energy_Ball_9
+  - first:
+      213: -3540334719035827605
+    second: Projectile_Energy_Ball_10
+  - first:
+      213: 1896718854160521289
+    second: Projectile_Energy_Ball_11
+  - first:
+      213: 7511454897262335249
+    second: Projectile_Energy_Ball_12
+  - first:
+      213: 1340726771039251014
+    second: Projectile_Energy_Ball_13
+  - first:
+      213: 8039745967254346750
+    second: Projectile_Energy_Ball_14
+  - first:
+      213: 6208294435894720067
+    second: Projectile_Energy_Ball_15
+  - first:
+      213: -9206884187981343227
+    second: Projectile_Energy_Ball_16
+  - first:
+      213: 440020299360093879
+    second: Projectile_Energy_Ball_17
+  - first:
+      213: 2815898979963334045
+    second: Projectile_Energy_Ball_18
+  - first:
+      213: -6217762039364713986
+    second: Projectile_Energy_Ball_19
+  - first:
+      213: -7407802834128924298
+    second: Projectile_Energy_Ball_20
+  - first:
+      213: -5701174335590301963
+    second: Projectile_Energy_Ball_21
+  - first:
+      213: -5621146661662061140
+    second: Projectile_Energy_Ball_22
+  - first:
+      213: -6181015669685810847
+    second: Projectile_Energy_Ball_23
+  - first:
+      213: -3201729858360788617
+    second: Projectile_Energy_Ball_24
+  - first:
+      213: -2875698686156527749
+    second: Projectile_Energy_Ball_25
+  - first:
+      213: 2601104271181726228
+    second: Projectile_Energy_Ball_26
+  - first:
+      213: -7171568300289173399
+    second: Projectile_Energy_Ball_27
+  - first:
+      213: 8962889033346739249
+    second: Projectile_Energy_Ball_28
+  - first:
+      213: 9187049434965455028
+    second: Projectile_Energy_Ball_29
+  - first:
+      213: -530146941144084462
+    second: Projectile_Energy_Ball_30
+  - first:
+      213: -4351743295538805762
+    second: Projectile_Energy_Ball_31
+  - first:
+      213: -4772554614947378188
+    second: Projectile_Energy_Ball_32
+  - first:
+      213: -972902603619957461
+    second: Projectile_Energy_Ball_33
+  - first:
+      213: -5518611338152397798
+    second: Projectile_Energy_Ball_34
+  - first:
+      213: 3644932999727868590
+    second: Projectile_Energy_Ball_35
+  - first:
+      213: 5117654407082686574
+    second: Projectile_Energy_Ball_36
+  - first:
+      213: 4657531340674440212
+    second: Projectile_Energy_Ball_37
+  - first:
+      213: 2473402354217615530
+    second: Projectile_Energy_Ball_38
+  - first:
+      213: -2228021732497738786
+    second: Projectile_Energy_Ball_39
+  - first:
+      213: -412701667392229233
+    second: Projectile_Energy_Ball_40
+  - first:
+      213: 7886245647209669205
+    second: Projectile_Energy_Ball_41
+  - first:
+      213: -8720428083881906152
+    second: Projectile_Energy_Ball_42
+  - first:
+      213: 5259067808706781201
+    second: Projectile_Energy_Ball_43
+  - first:
+      213: 3710333326193604303
+    second: Projectile_Energy_Ball_44
+  - first:
+      213: -8359470261758359209
+    second: Projectile_Energy_Ball_45
+  - first:
+      213: -5608026998484844894
+    second: Projectile_Energy_Ball_46
+  - first:
+      213: 9161284482371441002
+    second: Projectile_Energy_Ball_47
+  - first:
+      213: -7788357435536583617
+    second: Projectile_Energy_Ball_48
+  - first:
+      213: -6590336727762811199
+    second: Projectile_Energy_Ball_49
+  - first:
+      213: -1325661459978904023
+    second: Projectile_Energy_Ball_50
+  - first:
+      213: 2221842113113894326
+    second: Projectile_Energy_Ball_51
+  - first:
+      213: 8469755230051052119
+    second: Projectile_Energy_Ball_52
+  - first:
+      213: 3693350703445173077
+    second: Projectile_Energy_Ball_53
+  - first:
+      213: 1543699142134186768
+    second: Projectile_Energy_Ball_54
+  - first:
+      213: -8103952834971217373
+    second: Projectile_Energy_Ball_55
+  - first:
+      213: 1599557049191920010
+    second: Projectile_Energy_Ball_56
+  - first:
+      213: -6194917324162218866
+    second: Projectile_Energy_Ball_57
+  - first:
+      213: -9199989231575785614
+    second: Projectile_Energy_Ball_58
+  - first:
+      213: -3054067668427840097
+    second: Projectile_Energy_Ball_59
+  - first:
+      213: -108964448929754200
+    second: Projectile_Energy_Ball_60
+  - first:
+      213: -1627363398436332129
+    second: Projectile_Energy_Ball_61
+  - first:
+      213: 8915779905023329545
+    second: Projectile_Energy_Ball_62
+  - first:
+      213: 2848941575049438049
+    second: Projectile_Energy_Ball_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a177cab5363434b96e0b4a3780a313
+      internalID: 566543436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12977ef9a6729ec42a7163f45250cd83
+      internalID: 2010814912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46295ee5b1c143d43b8e5fddea25aea6
+      internalID: -80524642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cab2c79546ac4f4d9130064a9461655
+      internalID: -1665615903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: badefdcdf1276964d8bf71c312b0ba23
+      internalID: 1154821752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b767b7a54fc2b8c4d99d112fbb89f302
+      internalID: -805525999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1391f2fe2a8201f4792abb6557ad11c9
+      internalID: -1640808831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb0470c4ae1891b42bb744df01a1cf6a
+      internalID: 2113364870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62255bd1c5f6ead41aac8f829679abca
+      internalID: -1871656634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4c43e8f6ca1da49a4f72c32e526cc5
+      internalID: 1513223573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85adbcb16e007ef478a97542a94c7aa8
+      internalID: -3540334719035827605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b3286ce6b8c94a43ad5c27363e4adc7
+      internalID: 1896718854160521289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e1b8eb3425c149f40953a11e8ae99070
+      internalID: 7511454897262335249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95d4828cad1631947a3ad75bfb230965
+      internalID: 1340726771039251014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e61c38e5e524f14fa1b61d88684dddd
+      internalID: 8039745967254346750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b14871d25ec634f4bab3ce7826acaaef
+      internalID: 6208294435894720067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0ca2a902c66e5f4a8dfd42e29d27c6e
+      internalID: -9206884187981343227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9eb9243783f67418a472c9e012df52
+      internalID: 440020299360093879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b0c1e24a6f41ca49970ca7e0780df3e
+      internalID: 2815898979963334045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 165c912458475a746a30f2518641eeea
+      internalID: -6217762039364713986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf0613179fad1d0449cff4252259eb18
+      internalID: -7407802834128924298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83a42463736602b4e88d54b53e30e00c
+      internalID: -5701174335590301963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b49c4d2ba35ed247ab362d65daf7400
+      internalID: -5621146661662061140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97396199d3d0cc8439cd2e5d5f8e4765
+      internalID: -6181015669685810847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0f9a3eca4340f747ac075103b79e924
+      internalID: -3201729858360788617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae4adc29b56e41f4b9a2e91b39e5753b
+      internalID: -2875698686156527749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d17845e54a177b4dbd3d8334621402b
+      internalID: 2601104271181726228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb75563caddc4294d93b73acc0d8c7b4
+      internalID: -7171568300289173399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de6875caa49746b408f39c9d672b0e5c
+      internalID: 8962889033346739249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f38a47c38b533243bb3f3bb36ef0bb7
+      internalID: 9187049434965455028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f087906b1e5da374b8fe7482e502781e
+      internalID: -530146941144084462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a67959542dfb8246a3b114ee6a22d26
+      internalID: -4351743295538805762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1eab4cc28b851949bd9b57c6f3807fd
+      internalID: -4772554614947378188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93e499c7af5e35a4d9f80f117cc2b6b5
+      internalID: -972902603619957461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 158fd570ed85a33478a7ceae0ba877eb
+      internalID: -5518611338152397798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20bfcd8778bca0747a7864685dd1cc22
+      internalID: 3644932999727868590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 571de5cdc97170841b6f654408a9cf40
+      internalID: 5117654407082686574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb5eb96d175a0c2488cfba73c5ef2514
+      internalID: 4657531340674440212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a07fa2745f93194bbc9eed603aa2310
+      internalID: 2473402354217615530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2f536509432d3824c9a156043cd4f4db
+      internalID: -2228021732497738786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dda045d82651c5438c3feebce6eb0d7
+      internalID: -412701667392229233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b87b999d760739c48b3108355167bf81
+      internalID: 7886245647209669205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 956ef98bedfb7164c93e9259f8ae2a13
+      internalID: -8720428083881906152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a21de9dc066ab848a1942a6eec2a005
+      internalID: 5259067808706781201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05c4eeea4e51f8f47a39e368c221ed71
+      internalID: 3710333326193604303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ff113ee3f9d41841ab20e705b77587f
+      internalID: -8359470261758359209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2219bf2b729f46489610b02e3ea227e
+      internalID: -5608026998484844894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b2a883724f49064aa7a6cf3b390568a
+      internalID: 9161284482371441002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 739c8d20276bf3343b4611e2a34c2397
+      internalID: -7788357435536583617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39ed44a1fd291f743887b68bc2302de6
+      internalID: -6590336727762811199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcf2eff028dd9dd4e96d92ea0e2a80a1
+      internalID: -1325661459978904023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db6a9d8e6b057064e963dd1b9587f6f6
+      internalID: 2221842113113894326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Energy_Ball_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 619cc21efb7740c43a83a5b363d9e8c5
+      internalID: 8469755230051052119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dfe329628396c754c9462f2212bffa0e
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Projectile_Energy_Ball_0: 3830749932158462125
+      Projectile_Energy_Ball_00: 566543436
+      Projectile_Energy_Ball_01: 2010814912
+      Projectile_Energy_Ball_02: -80524642
+      Projectile_Energy_Ball_03: -1665615903
+      Projectile_Energy_Ball_04: 1154821752
+      Projectile_Energy_Ball_05: -805525999
+      Projectile_Energy_Ball_06: -1640808831
+      Projectile_Energy_Ball_07: 2113364870
+      Projectile_Energy_Ball_08: -1871656634
+      Projectile_Energy_Ball_09: 1513223573
+      Projectile_Energy_Ball_1: 5571704255342836605
+      Projectile_Energy_Ball_10: -3540334719035827605
+      Projectile_Energy_Ball_11: 1896718854160521289
+      Projectile_Energy_Ball_12: 7511454897262335249
+      Projectile_Energy_Ball_13: 1340726771039251014
+      Projectile_Energy_Ball_14: 8039745967254346750
+      Projectile_Energy_Ball_15: 6208294435894720067
+      Projectile_Energy_Ball_16: -9206884187981343227
+      Projectile_Energy_Ball_17: 440020299360093879
+      Projectile_Energy_Ball_18: 2815898979963334045
+      Projectile_Energy_Ball_19: -6217762039364713986
+      Projectile_Energy_Ball_2: 8137997095230721982
+      Projectile_Energy_Ball_20: -7407802834128924298
+      Projectile_Energy_Ball_21: -5701174335590301963
+      Projectile_Energy_Ball_22: -5621146661662061140
+      Projectile_Energy_Ball_23: -6181015669685810847
+      Projectile_Energy_Ball_24: -3201729858360788617
+      Projectile_Energy_Ball_25: -2875698686156527749
+      Projectile_Energy_Ball_26: 2601104271181726228
+      Projectile_Energy_Ball_27: -7171568300289173399
+      Projectile_Energy_Ball_28: 8962889033346739249
+      Projectile_Energy_Ball_29: 9187049434965455028
+      Projectile_Energy_Ball_3: 2566008167108257842
+      Projectile_Energy_Ball_30: -530146941144084462
+      Projectile_Energy_Ball_31: -4351743295538805762
+      Projectile_Energy_Ball_32: -4772554614947378188
+      Projectile_Energy_Ball_33: -972902603619957461
+      Projectile_Energy_Ball_34: -5518611338152397798
+      Projectile_Energy_Ball_35: 3644932999727868590
+      Projectile_Energy_Ball_36: 5117654407082686574
+      Projectile_Energy_Ball_37: 4657531340674440212
+      Projectile_Energy_Ball_38: 2473402354217615530
+      Projectile_Energy_Ball_39: -2228021732497738786
+      Projectile_Energy_Ball_4: 6543590676680378214
+      Projectile_Energy_Ball_40: -412701667392229233
+      Projectile_Energy_Ball_41: 7886245647209669205
+      Projectile_Energy_Ball_42: -8720428083881906152
+      Projectile_Energy_Ball_43: 5259067808706781201
+      Projectile_Energy_Ball_44: 3710333326193604303
+      Projectile_Energy_Ball_45: -8359470261758359209
+      Projectile_Energy_Ball_46: -5608026998484844894
+      Projectile_Energy_Ball_47: 9161284482371441002
+      Projectile_Energy_Ball_48: -7788357435536583617
+      Projectile_Energy_Ball_49: -6590336727762811199
+      Projectile_Energy_Ball_5: -7327828546107365827
+      Projectile_Energy_Ball_50: -1325661459978904023
+      Projectile_Energy_Ball_51: 2221842113113894326
+      Projectile_Energy_Ball_52: 8469755230051052119
+      Projectile_Energy_Ball_53: 3693350703445173077
+      Projectile_Energy_Ball_54: 1543699142134186768
+      Projectile_Energy_Ball_55: -8103952834971217373
+      Projectile_Energy_Ball_56: 1599557049191920010
+      Projectile_Energy_Ball_57: -6194917324162218866
+      Projectile_Energy_Ball_58: -9199989231575785614
+      Projectile_Energy_Ball_59: -3054067668427840097
+      Projectile_Energy_Ball_6: 4154013584881060007
+      Projectile_Energy_Ball_60: -108964448929754200
+      Projectile_Energy_Ball_61: -1627363398436332129
+      Projectile_Energy_Ball_62: 8915779905023329545
+      Projectile_Energy_Ball_63: 2848941575049438049
+      Projectile_Energy_Ball_7: 7193719461049541152
+      Projectile_Energy_Ball_8: 6169012742662686473
+      Projectile_Energy_Ball_9: -1362462126599806137
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

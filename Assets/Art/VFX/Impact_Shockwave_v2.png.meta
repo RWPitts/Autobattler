@@ -1,0 +1,679 @@
+fileFormatVersion: 2
+guid: d80ee68643351604a8f1a50e72078026
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7008179539627754489
+    second: Impact_Shockwave_v2_0
+  - first:
+      213: -4854422970308788198
+    second: Impact_Shockwave_v2_1
+  - first:
+      213: -7689387439698653134
+    second: Impact_Shockwave_v2_2
+  - first:
+      213: 8170087659136192303
+    second: Impact_Shockwave_v2_3
+  - first:
+      213: 3990751947793772726
+    second: Impact_Shockwave_v2_4
+  - first:
+      213: 781599731729161182
+    second: Impact_Shockwave_v2_5
+  - first:
+      213: 68888862044922716
+    second: Impact_Shockwave_v2_6
+  - first:
+      213: -3136686468861287589
+    second: Impact_Shockwave_v2_7
+  - first:
+      213: -7984189562203839723
+    second: Impact_Shockwave_v2_8
+  - first:
+      213: 8768656874673937400
+    second: Impact_Shockwave_v2_9
+  - first:
+      213: -2086492656776670192
+    second: Impact_Shockwave_v2_10
+  - first:
+      213: 4729701188514662814
+    second: Impact_Shockwave_v2_11
+  - first:
+      213: 1544073799842962123
+    second: Impact_Shockwave_v2_12
+  - first:
+      213: -4584178947055531545
+    second: Impact_Shockwave_v2_13
+  - first:
+      213: -8171186292273997035
+    second: Impact_Shockwave_v2_14
+  - first:
+      213: -6096843752292012325
+    second: Impact_Shockwave_v2_15
+  - first:
+      213: -4598576668658880857
+    second: Impact_Shockwave_v2_16
+  - first:
+      213: -7573609538407615038
+    second: Impact_Shockwave_v2_17
+  - first:
+      213: 7925904149937279921
+    second: Impact_Shockwave_v2_18
+  - first:
+      213: 3120580501687255149
+    second: Impact_Shockwave_v2_19
+  - first:
+      213: -7528736735731634802
+    second: Impact_Shockwave_v2_20
+  - first:
+      213: -8685010018406625617
+    second: Impact_Shockwave_v2_21
+  - first:
+      213: -5030823789316978223
+    second: Impact_Shockwave_v2_22
+  - first:
+      213: -3047127626748872059
+    second: Impact_Shockwave_v2_23
+  - first:
+      213: -3705137368258910589
+    second: Impact_Shockwave_v2_24
+  - first:
+      213: -4680535826037971908
+    second: Impact_Shockwave_v2_25
+  - first:
+      213: 8489461930571869732
+    second: Impact_Shockwave_v2_26
+  - first:
+      213: -1699895535880197921
+    second: Impact_Shockwave_v2_27
+  - first:
+      213: 5590946267823036606
+    second: Impact_Shockwave_v2_28
+  - first:
+      213: -112725402895688953
+    second: Impact_Shockwave_v2_29
+  - first:
+      213: 5368148559656265629
+    second: Impact_Shockwave_v2_30
+  - first:
+      213: 8981363032065791812
+    second: Impact_Shockwave_v2_31
+  - first:
+      213: 1168360846734446341
+    second: Impact_Shockwave_v2_32
+  - first:
+      213: 412172136627545288
+    second: Impact_Shockwave_v2_33
+  - first:
+      213: -2127165717991657401
+    second: Impact_Shockwave_v2_34
+  - first:
+      213: 1076779140670612576
+    second: Impact_Shockwave_v2_35
+  - first:
+      213: -4772603045793749475
+    second: Impact_Shockwave_v2_36
+  - first:
+      213: 7783087689071046636
+    second: Impact_Shockwave_v2_37
+  - first:
+      213: -5033515879328222900
+    second: Impact_Shockwave_v2_38
+  - first:
+      213: -7557256195617014340
+    second: Impact_Shockwave_v2_39
+  - first:
+      213: 5892918117852475084
+    second: Impact_Shockwave_v2_40
+  - first:
+      213: -7239367854773363570
+    second: Impact_Shockwave_v2_41
+  - first:
+      213: 312649965077110991
+    second: Impact_Shockwave_v2_42
+  - first:
+      213: 6139234972387705125
+    second: Impact_Shockwave_v2_43
+  - first:
+      213: -4072512775280453164
+    second: Impact_Shockwave_v2_44
+  - first:
+      213: -8809856268573620022
+    second: Impact_Shockwave_v2_45
+  - first:
+      213: 2843431102940284679
+    second: Impact_Shockwave_v2_46
+  - first:
+      213: 3238287862184345821
+    second: Impact_Shockwave_v2_47
+  - first:
+      213: 9182718657925408042
+    second: Impact_Shockwave_v2_48
+  - first:
+      213: -821101125139959807
+    second: Impact_Shockwave_v2_49
+  - first:
+      213: 922061523228974296
+    second: Impact_Shockwave_v2_50
+  - first:
+      213: -8396914735354471255
+    second: Impact_Shockwave_v2_51
+  - first:
+      213: 5450447014115085850
+    second: Impact_Shockwave_v2_52
+  - first:
+      213: 7878994726585946049
+    second: Impact_Shockwave_v2_53
+  - first:
+      213: 8941062468651579257
+    second: Impact_Shockwave_v2_54
+  - first:
+      213: -8082225836931200335
+    second: Impact_Shockwave_v2_55
+  - first:
+      213: -1612894729614299156
+    second: Impact_Shockwave_v2_56
+  - first:
+      213: 4602656583319744242
+    second: Impact_Shockwave_v2_57
+  - first:
+      213: -2348053783334544112
+    second: Impact_Shockwave_v2_58
+  - first:
+      213: -2030821129114342616
+    second: Impact_Shockwave_v2_59
+  - first:
+      213: 3930318456307233457
+    second: Impact_Shockwave_v2_60
+  - first:
+      213: 6096495949292601530
+    second: Impact_Shockwave_v2_61
+  - first:
+      213: 3785449652235585173
+    second: Impact_Shockwave_v2_62
+  - first:
+      213: -8474904031602959689
+    second: Impact_Shockwave_v2_63
+  - first:
+      213: 7365685166281721779
+    second: Impact_Shockwave_v2_64
+  - first:
+      213: 5055557093481571968
+    second: Impact_Shockwave_v2_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b54f4b4eadbbdb446a7c60588bb8d9c8
+      internalID: 1849781187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2799fe0372ce8249a0bfba9b677b7b1
+      internalID: -221306673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc65b283c7dc6c8449a8dbc33c112ebe
+      internalID: -488070536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5205a0cef380347468948a0362688a9b
+      internalID: -257259418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 297217d924caba440a37584f1ae61cb2
+      internalID: 2126479913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_05
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a23dcb8f3b39a5e48950ce1e9b7e6fad
+      internalID: 652200632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_06
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19777a95d8476b04a933da5285107d33
+      internalID: -1366793382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_07
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d494e5a0f612e1544b3eeb1c609a7b7b
+      internalID: 120293812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1eb15a81ea1dce47a3d7340e30d1cb0
+      internalID: -1054731725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_09
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3957f24116f7f974fb40966bce1a7747
+      internalID: 1846250433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8461e499ca5db643bab165c20bdd4eb
+      internalID: -2086492656776670192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73d5e9866b40af40b0b84e7718ca4af
+      internalID: 4729701188514662814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shockwave_v2_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3045abd837966de4eb4205f0c51553a6
+      internalID: 1544073799842962123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7402fb29dbfbb1a45bf7591c1436a7b2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Shockwave_v2_0: -7008179539627754489
+      Impact_Shockwave_v2_00: 1849781187
+      Impact_Shockwave_v2_01: -221306673
+      Impact_Shockwave_v2_02: -488070536
+      Impact_Shockwave_v2_03: -257259418
+      Impact_Shockwave_v2_04: 2126479913
+      Impact_Shockwave_v2_05: 652200632
+      Impact_Shockwave_v2_06: -1366793382
+      Impact_Shockwave_v2_07: 120293812
+      Impact_Shockwave_v2_08: -1054731725
+      Impact_Shockwave_v2_09: 1846250433
+      Impact_Shockwave_v2_1: -4854422970308788198
+      Impact_Shockwave_v2_10: -2086492656776670192
+      Impact_Shockwave_v2_11: 4729701188514662814
+      Impact_Shockwave_v2_12: 1544073799842962123
+      Impact_Shockwave_v2_13: -4584178947055531545
+      Impact_Shockwave_v2_14: -8171186292273997035
+      Impact_Shockwave_v2_15: -6096843752292012325
+      Impact_Shockwave_v2_16: -4598576668658880857
+      Impact_Shockwave_v2_17: -7573609538407615038
+      Impact_Shockwave_v2_18: 7925904149937279921
+      Impact_Shockwave_v2_19: 3120580501687255149
+      Impact_Shockwave_v2_2: -7689387439698653134
+      Impact_Shockwave_v2_20: -7528736735731634802
+      Impact_Shockwave_v2_21: -8685010018406625617
+      Impact_Shockwave_v2_22: -5030823789316978223
+      Impact_Shockwave_v2_23: -3047127626748872059
+      Impact_Shockwave_v2_24: -3705137368258910589
+      Impact_Shockwave_v2_25: -4680535826037971908
+      Impact_Shockwave_v2_26: 8489461930571869732
+      Impact_Shockwave_v2_27: -1699895535880197921
+      Impact_Shockwave_v2_28: 5590946267823036606
+      Impact_Shockwave_v2_29: -112725402895688953
+      Impact_Shockwave_v2_3: 8170087659136192303
+      Impact_Shockwave_v2_30: 5368148559656265629
+      Impact_Shockwave_v2_31: 8981363032065791812
+      Impact_Shockwave_v2_32: 1168360846734446341
+      Impact_Shockwave_v2_33: 412172136627545288
+      Impact_Shockwave_v2_34: -2127165717991657401
+      Impact_Shockwave_v2_35: 1076779140670612576
+      Impact_Shockwave_v2_36: -4772603045793749475
+      Impact_Shockwave_v2_37: 7783087689071046636
+      Impact_Shockwave_v2_38: -5033515879328222900
+      Impact_Shockwave_v2_39: -7557256195617014340
+      Impact_Shockwave_v2_4: 3990751947793772726
+      Impact_Shockwave_v2_40: 5892918117852475084
+      Impact_Shockwave_v2_41: -7239367854773363570
+      Impact_Shockwave_v2_42: 312649965077110991
+      Impact_Shockwave_v2_43: 6139234972387705125
+      Impact_Shockwave_v2_44: -4072512775280453164
+      Impact_Shockwave_v2_45: -8809856268573620022
+      Impact_Shockwave_v2_46: 2843431102940284679
+      Impact_Shockwave_v2_47: 3238287862184345821
+      Impact_Shockwave_v2_48: 9182718657925408042
+      Impact_Shockwave_v2_49: -821101125139959807
+      Impact_Shockwave_v2_5: 781599731729161182
+      Impact_Shockwave_v2_50: 922061523228974296
+      Impact_Shockwave_v2_51: -8396914735354471255
+      Impact_Shockwave_v2_52: 5450447014115085850
+      Impact_Shockwave_v2_53: 7878994726585946049
+      Impact_Shockwave_v2_54: 8941062468651579257
+      Impact_Shockwave_v2_55: -8082225836931200335
+      Impact_Shockwave_v2_56: -1612894729614299156
+      Impact_Shockwave_v2_57: 4602656583319744242
+      Impact_Shockwave_v2_58: -2348053783334544112
+      Impact_Shockwave_v2_59: -2030821129114342616
+      Impact_Shockwave_v2_6: 68888862044922716
+      Impact_Shockwave_v2_60: 3930318456307233457
+      Impact_Shockwave_v2_61: 6096495949292601530
+      Impact_Shockwave_v2_62: 3785449652235585173
+      Impact_Shockwave_v2_63: -8474904031602959689
+      Impact_Shockwave_v2_64: 7365685166281721779
+      Impact_Shockwave_v2_65: 5055557093481571968
+      Impact_Shockwave_v2_7: -3136686468861287589
+      Impact_Shockwave_v2_8: -7984189562203839723
+      Impact_Shockwave_v2_9: 8768656874673937400
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

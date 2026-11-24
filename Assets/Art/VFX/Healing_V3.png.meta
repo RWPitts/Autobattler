@@ -1,0 +1,1703 @@
+fileFormatVersion: 2
+guid: 381c93891989c604aa9e3593edb7b236
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3441456122946599019
+    second: Healing_V3_0
+  - first:
+      213: 5395108063353835848
+    second: Healing_V3_1
+  - first:
+      213: 5423833922748221097
+    second: Healing_V3_2
+  - first:
+      213: -8988022062501777740
+    second: Healing_V3_3
+  - first:
+      213: -3423588907711996500
+    second: Healing_V3_4
+  - first:
+      213: 980184226964455038
+    second: Healing_V3_5
+  - first:
+      213: -8469353798275914750
+    second: Healing_V3_6
+  - first:
+      213: 5568711782081608063
+    second: Healing_V3_7
+  - first:
+      213: -2067885125061219754
+    second: Healing_V3_8
+  - first:
+      213: 7942075980983870968
+    second: Healing_V3_9
+  - first:
+      213: -4535571092985801410
+    second: Healing_V3_10
+  - first:
+      213: 41413856279334809
+    second: Healing_V3_11
+  - first:
+      213: -5638211917436134554
+    second: Healing_V3_12
+  - first:
+      213: 839338398356813801
+    second: Healing_V3_13
+  - first:
+      213: -1125950172140415617
+    second: Healing_V3_14
+  - first:
+      213: -6743321270456638455
+    second: Healing_V3_15
+  - first:
+      213: -9028257761385446331
+    second: Healing_V3_16
+  - first:
+      213: -6457884087124186522
+    second: Healing_V3_17
+  - first:
+      213: 2713910477802023292
+    second: Healing_V3_18
+  - first:
+      213: 7379410380956490558
+    second: Healing_V3_19
+  - first:
+      213: -5560655416572950709
+    second: Healing_V3_20
+  - first:
+      213: 288416705593440212
+    second: Healing_V3_21
+  - first:
+      213: -7596149991455833586
+    second: Healing_V3_22
+  - first:
+      213: 5196302799163496058
+    second: Healing_V3_23
+  - first:
+      213: 2980415456173779392
+    second: Healing_V3_24
+  - first:
+      213: 3292278800835044580
+    second: Healing_V3_25
+  - first:
+      213: 4613104858347540298
+    second: Healing_V3_26
+  - first:
+      213: 5918789753480890064
+    second: Healing_V3_27
+  - first:
+      213: -7215046830794741935
+    second: Healing_V3_28
+  - first:
+      213: -5858483975523372784
+    second: Healing_V3_29
+  - first:
+      213: 6050051989659086140
+    second: Healing_V3_30
+  - first:
+      213: 3356047076807826726
+    second: Healing_V3_31
+  - first:
+      213: -2188532701371936582
+    second: Healing_V3_32
+  - first:
+      213: -6014079179126396354
+    second: Healing_V3_33
+  - first:
+      213: -9161941895461398198
+    second: Healing_V3_34
+  - first:
+      213: -4165449690068455130
+    second: Healing_V3_35
+  - first:
+      213: 6151383427713168609
+    second: Healing_V3_36
+  - first:
+      213: -2099628859679607538
+    second: Healing_V3_37
+  - first:
+      213: 2619027850937565341
+    second: Healing_V3_38
+  - first:
+      213: -2170181488725762107
+    second: Healing_V3_39
+  - first:
+      213: -7391866290395038290
+    second: Healing_V3_40
+  - first:
+      213: -2752786824472022510
+    second: Healing_V3_41
+  - first:
+      213: 2908607669028128102
+    second: Healing_V3_42
+  - first:
+      213: 859760137640981171
+    second: Healing_V3_43
+  - first:
+      213: -5664773001107703104
+    second: Healing_V3_44
+  - first:
+      213: -3819908145585547756
+    second: Healing_V3_45
+  - first:
+      213: 7940764730312168560
+    second: Healing_V3_46
+  - first:
+      213: -5799094351814959780
+    second: Healing_V3_47
+  - first:
+      213: 7994634538636296968
+    second: Healing_V3_48
+  - first:
+      213: 8171324635628967888
+    second: Healing_V3_49
+  - first:
+      213: -4735893520922552332
+    second: Healing_V3_50
+  - first:
+      213: -2523279221100615249
+    second: Healing_V3_51
+  - first:
+      213: -5943304468121397904
+    second: Healing_V3_52
+  - first:
+      213: -3792146472449927709
+    second: Healing_V3_53
+  - first:
+      213: -5819890632643385526
+    second: Healing_V3_54
+  - first:
+      213: -4146278465113066980
+    second: Healing_V3_55
+  - first:
+      213: -1707028550238724555
+    second: Healing_V3_56
+  - first:
+      213: -642713637280101050
+    second: Healing_V3_57
+  - first:
+      213: 9134080601820945936
+    second: Healing_V3_58
+  - first:
+      213: 2080309128121745121
+    second: Healing_V3_59
+  - first:
+      213: -5102481512437837602
+    second: Healing_V3_60
+  - first:
+      213: -2013937461574693243
+    second: Healing_V3_61
+  - first:
+      213: 3965577896158471504
+    second: Healing_V3_62
+  - first:
+      213: 1087652580953470852
+    second: Healing_V3_63
+  - first:
+      213: -1063065592656231019
+    second: Healing_V3_64
+  - first:
+      213: -8777881929844876736
+    second: Healing_V3_65
+  - first:
+      213: -6446386557871001971
+    second: Healing_V3_66
+  - first:
+      213: -457345718406461315
+    second: Healing_V3_67
+  - first:
+      213: -5158381570387952691
+    second: Healing_V3_68
+  - first:
+      213: 183525095944373968
+    second: Healing_V3_69
+  - first:
+      213: 7485722693743162608
+    second: Healing_V3_70
+  - first:
+      213: 344290372081093340
+    second: Healing_V3_71
+  - first:
+      213: -1317420166442588209
+    second: Healing_V3_72
+  - first:
+      213: 1944319733433112950
+    second: Healing_V3_73
+  - first:
+      213: 3490802122664536575
+    second: Healing_V3_74
+  - first:
+      213: 4844756582224118596
+    second: Healing_V3_75
+  - first:
+      213: 4331800114927578763
+    second: Healing_V3_76
+  - first:
+      213: -3644209888122056109
+    second: Healing_V3_77
+  - first:
+      213: 6599876574261018992
+    second: Healing_V3_78
+  - first:
+      213: 4618946367286404859
+    second: Healing_V3_79
+  - first:
+      213: -5924802590583019290
+    second: Healing_V3_80
+  - first:
+      213: 5879261066222451600
+    second: Healing_V3_81
+  - first:
+      213: 5798912989081197555
+    second: Healing_V3_82
+  - first:
+      213: -4954120717585563519
+    second: Healing_V3_83
+  - first:
+      213: -558951683240030333
+    second: Healing_V3_84
+  - first:
+      213: -3560921815347997451
+    second: Healing_V3_85
+  - first:
+      213: 7184710259301065819
+    second: Healing_V3_86
+  - first:
+      213: -8522505976808162491
+    second: Healing_V3_87
+  - first:
+      213: 3830719409155120056
+    second: Healing_V3_88
+  - first:
+      213: -2587803928388712992
+    second: Healing_V3_89
+  - first:
+      213: -4575414838005287527
+    second: Healing_V3_90
+  - first:
+      213: 6117675860619606453
+    second: Healing_V3_91
+  - first:
+      213: -5669418328834153546
+    second: Healing_V3_92
+  - first:
+      213: -806773607133398187
+    second: Healing_V3_93
+  - first:
+      213: -7562275665765297905
+    second: Healing_V3_94
+  - first:
+      213: -2001308722314107442
+    second: Healing_V3_95
+  - first:
+      213: -6105919489673812791
+    second: Healing_V3_96
+  - first:
+      213: -3330865535683955432
+    second: Healing_V3_97
+  - first:
+      213: 2524833406877210778
+    second: Healing_V3_98
+  - first:
+      213: -1573280621378844793
+    second: Healing_V3_99
+  - first:
+      213: -3755957599535110440
+    second: Healing_V3_100
+  - first:
+      213: 1661419905516364188
+    second: Healing_V3_101
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Healing_V3_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db52cd6e1b841c64ebd3f4f3407ba112
+      internalID: -2025268806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5c264427474be64da4e32ba2b5b964f
+      internalID: 1206020478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9fb8b3a5d94092b45bba7fd9407d2607
+      internalID: 1602021261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 398ecdcd39171884ea78796becba4ef0
+      internalID: 180545980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b2a5fcd5eb33bc4f94762856d17d6d2
+      internalID: 242465861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2784da8094dff4a47893a58087b9106b
+      internalID: 1119720024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97bb6f00cac4d6a428ae0f324090c1c1
+      internalID: -1255592817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c583a479767c241805396db2b6030e
+      internalID: -93280843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48deebfd733a793438c3e4241b207117
+      internalID: -937398811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 715f936e869879441a21f60981a53f0c
+      internalID: 1784790550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de5415e433c89614b89cc029bafe2ec9
+      internalID: -4535571092985801410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00fca5d279e81c14895bc577f10b2d5a
+      internalID: 41413856279334809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f71f4262da6ea4f449c8d3f04b1a2543
+      internalID: -5638211917436134554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f909b3a8601a09845a34dcebd98b5cb8
+      internalID: 839338398356813801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03f13a1c5350ea4408a0aa78df8d05ae
+      internalID: -1125950172140415617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f19a571095aabc64abb34b77559847ae
+      internalID: -6743321270456638455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87f0b5a95b49b7f42be7ee8a2ff1fcc6
+      internalID: -9028257761385446331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a73a26cfca23dfb46898d28e665a17c0
+      internalID: -6457884087124186522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a977ac6cf0e07146a6c9e862077258e
+      internalID: 2713910477802023292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eccd619a6c07b3444aa6ce4ccdc418e3
+      internalID: 7379410380956490558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7523f10278caa1c49b1724fc01cdcd96
+      internalID: -5560655416572950709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df24e18e39a53124fbc73c0faad5eee6
+      internalID: 288416705593440212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f729b14b0291c5a4db41e60b0845509c
+      internalID: -7596149991455833586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2ec02d660795db4db95f776ab68b2a6
+      internalID: 5196302799163496058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc69d59f5b7415c4287cb69555f824c9
+      internalID: 2980415456173779392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f99eeaf19f715040b4e34f8c23576a5
+      internalID: 3292278800835044580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 941ae42f5b2ec6343ba8d7da6b151a06
+      internalID: 4613104858347540298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0942ee8fb11860a49ad2896a6e3c121b
+      internalID: 5918789753480890064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6bd6889a3fbbd9844b7b860cb6451b59
+      internalID: -7215046830794741935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c099145a2f586614d8905ae421c69023
+      internalID: -5858483975523372784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f086c5b5d89743041be1d7266ad718fa
+      internalID: 6050051989659086140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0638dee6743fa7c43a5345ff6d619286
+      internalID: 3356047076807826726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bcd8d0878c809ca4d8c2007021cd2974
+      internalID: -2188532701371936582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 811c7d60b7532bc458f32b438c091ef1
+      internalID: -6014079179126396354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26cc88f861c70bb40a58ae7784de0aaa
+      internalID: -9161941895461398198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bc723ea574584e4195f17e5f690eb27
+      internalID: -4165449690068455130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c32c0348cd7f73b45ad388aeac2a12e7
+      internalID: 6151383427713168609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 034170298c021274fa3bc7539fe6b715
+      internalID: -2099628859679607538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a7f0cb273f08334b96e2d94d44df09b
+      internalID: 2619027850937565341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 532bd5ddd5bc922479161a481997fac2
+      internalID: -2170181488725762107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39729b127d28a094f9ac2fbcffb6adc4
+      internalID: -7391866290395038290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f8167ccf07e70e4580f05c0a29a8d84
+      internalID: -2752786824472022510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b3b89d6822de304585167877e8667a4
+      internalID: 2908607669028128102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a36389b2c1385e46a83611ae9a77dd0
+      internalID: 859760137640981171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d98c025ef4e75264bb828b468ff8c847
+      internalID: -5664773001107703104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fad525878cd3a1c4e9a0eef26f14b2fd
+      internalID: -3819908145585547756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea9851f26cbb7e24ea7431d0b817b319
+      internalID: 7940764730312168560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56ace4c1df8cfd6409714d007dbc08db
+      internalID: -5799094351814959780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae8e102da392e7c498071db39191f531
+      internalID: 7994634538636296968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24bd72e5b9c1bfe46b2f743d78312af3
+      internalID: 8171324635628967888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96df2e38406565742b1a0e178d595529
+      internalID: -4735893520922552332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8266959b8096b8745b391ba3078fc9b7
+      internalID: -2523279221100615249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Healing_V3_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ce989072366a1b4f9eac22836f4daf4
+      internalID: -5943304468121397904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ca08dcc2cae25cd4b9d5e5737bb4d5a0
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Healing_V3_0: 3441456122946599019
+      Healing_V3_00: -2025268806
+      Healing_V3_01: 1206020478
+      Healing_V3_02: 1602021261
+      Healing_V3_03: 180545980
+      Healing_V3_04: 242465861
+      Healing_V3_05: 1119720024
+      Healing_V3_06: -1255592817
+      Healing_V3_07: -93280843
+      Healing_V3_08: -937398811
+      Healing_V3_09: 1784790550
+      Healing_V3_1: 5395108063353835848
+      Healing_V3_10: -4535571092985801410
+      Healing_V3_100: -3755957599535110440
+      Healing_V3_101: 1661419905516364188
+      Healing_V3_11: 41413856279334809
+      Healing_V3_12: -5638211917436134554
+      Healing_V3_13: 839338398356813801
+      Healing_V3_14: -1125950172140415617
+      Healing_V3_15: -6743321270456638455
+      Healing_V3_16: -9028257761385446331
+      Healing_V3_17: -6457884087124186522
+      Healing_V3_18: 2713910477802023292
+      Healing_V3_19: 7379410380956490558
+      Healing_V3_2: 5423833922748221097
+      Healing_V3_20: -5560655416572950709
+      Healing_V3_21: 288416705593440212
+      Healing_V3_22: -7596149991455833586
+      Healing_V3_23: 5196302799163496058
+      Healing_V3_24: 2980415456173779392
+      Healing_V3_25: 3292278800835044580
+      Healing_V3_26: 4613104858347540298
+      Healing_V3_27: 5918789753480890064
+      Healing_V3_28: -7215046830794741935
+      Healing_V3_29: -5858483975523372784
+      Healing_V3_3: -8988022062501777740
+      Healing_V3_30: 6050051989659086140
+      Healing_V3_31: 3356047076807826726
+      Healing_V3_32: -2188532701371936582
+      Healing_V3_33: -6014079179126396354
+      Healing_V3_34: -9161941895461398198
+      Healing_V3_35: -4165449690068455130
+      Healing_V3_36: 6151383427713168609
+      Healing_V3_37: -2099628859679607538
+      Healing_V3_38: 2619027850937565341
+      Healing_V3_39: -2170181488725762107
+      Healing_V3_4: -3423588907711996500
+      Healing_V3_40: -7391866290395038290
+      Healing_V3_41: -2752786824472022510
+      Healing_V3_42: 2908607669028128102
+      Healing_V3_43: 859760137640981171
+      Healing_V3_44: -5664773001107703104
+      Healing_V3_45: -3819908145585547756
+      Healing_V3_46: 7940764730312168560
+      Healing_V3_47: -5799094351814959780
+      Healing_V3_48: 7994634538636296968
+      Healing_V3_49: 8171324635628967888
+      Healing_V3_5: 980184226964455038
+      Healing_V3_50: -4735893520922552332
+      Healing_V3_51: -2523279221100615249
+      Healing_V3_52: -5943304468121397904
+      Healing_V3_53: -3792146472449927709
+      Healing_V3_54: -5819890632643385526
+      Healing_V3_55: -4146278465113066980
+      Healing_V3_56: -1707028550238724555
+      Healing_V3_57: -642713637280101050
+      Healing_V3_58: 9134080601820945936
+      Healing_V3_59: 2080309128121745121
+      Healing_V3_6: -8469353798275914750
+      Healing_V3_60: -5102481512437837602
+      Healing_V3_61: -2013937461574693243
+      Healing_V3_62: 3965577896158471504
+      Healing_V3_63: 1087652580953470852
+      Healing_V3_64: -1063065592656231019
+      Healing_V3_65: -8777881929844876736
+      Healing_V3_66: -6446386557871001971
+      Healing_V3_67: -457345718406461315
+      Healing_V3_68: -5158381570387952691
+      Healing_V3_69: 183525095944373968
+      Healing_V3_7: 5568711782081608063
+      Healing_V3_70: 7485722693743162608
+      Healing_V3_71: 344290372081093340
+      Healing_V3_72: -1317420166442588209
+      Healing_V3_73: 1944319733433112950
+      Healing_V3_74: 3490802122664536575
+      Healing_V3_75: 4844756582224118596
+      Healing_V3_76: 4331800114927578763
+      Healing_V3_77: -3644209888122056109
+      Healing_V3_78: 6599876574261018992
+      Healing_V3_79: 4618946367286404859
+      Healing_V3_8: -2067885125061219754
+      Healing_V3_80: -5924802590583019290
+      Healing_V3_81: 5879261066222451600
+      Healing_V3_82: 5798912989081197555
+      Healing_V3_83: -4954120717585563519
+      Healing_V3_84: -558951683240030333
+      Healing_V3_85: -3560921815347997451
+      Healing_V3_86: 7184710259301065819
+      Healing_V3_87: -8522505976808162491
+      Healing_V3_88: 3830719409155120056
+      Healing_V3_89: -2587803928388712992
+      Healing_V3_9: 7942075980983870968
+      Healing_V3_90: -4575414838005287527
+      Healing_V3_91: 6117675860619606453
+      Healing_V3_92: -5669418328834153546
+      Healing_V3_93: -806773607133398187
+      Healing_V3_94: -7562275665765297905
+      Healing_V3_95: -2001308722314107442
+      Healing_V3_96: -6105919489673812791
+      Healing_V3_97: -3330865535683955432
+      Healing_V3_98: 2524833406877210778
+      Healing_V3_99: -1573280621378844793
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,12 +1,15 @@
 using System;
+using System.Collections.Generic;
 using Autobattler.Simulation;
 using UnityEngine;
 
 namespace Autobattler
 {
     /// <summary>
-    /// The world-space feedback of the battle screen: sounds, floating numbers, particle bursts, rings, screen shake
-    /// and hit-stop. The director calls one method per moment of the fight; the unit's own body animations (flash,
+    /// The world-space feedback of the battle screen: sounds, floating numbers, particle bursts, rings, the library's
+    /// flipbook effects, screen shake and hit-stop. The director calls one method per moment of the fight (a unit's
+    /// own attack looks come from its <see cref="UnitEffects"/>; the status, death, heal and rank-up looks are the
+    /// <see cref="EffectNames"/> entries); the unit's own body animations (flash,
     /// knockback, squash, glow, collapse) stay in <see cref="UnitView"/>. Hit-stop is only requested here
     /// (<see cref="OnHitStop"/>): the playback decides how to pause its clock.
     /// </summary>
@@ -27,6 +30,9 @@ namespace Autobattler
 
         [SerializeField, Tooltip("Draws the growing ring of area abilities.")]
         private CastRings rings;
+
+        [SerializeField, Tooltip("Plays the flipbook effects of the effect library: slashes, projectiles, impacts and status loops.")]
+        private EffectPlayer player;
 
         [Header("Crit and death")]
         [SerializeField, Min(0f), Tooltip("Real seconds the fight freezes on a crit and on a death. The same at every speed.")]
@@ -73,8 +79,28 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a unit ranks up, in world units.")]
         private float rankUpShakeStrength = 0.04f;
 
+        private readonly Dictionary<(UnitView, StatusKind), int> statusLoops = new Dictionary<(UnitView, StatusKind), int>();
+
         /// <summary>Raised with the real seconds the playback clock should stand still.</summary>
         public event Action<float> OnHitStop;
+
+        /// <summary>Moves the library effects to playback time <paramref name="clock"/>.</summary>
+        public void Advance(float clock)
+        {
+            player.Advance(clock);
+        }
+
+        /// <summary>Plays a library effect once at <paramref name="anchor"/>, facing as if it came from <paramref name="source"/>. False when the name is empty or unknown.</summary>
+        public bool PlayEffect(string effectName, Vector3 anchor, Vector3 source, float startTime, float sizeScale = 1f)
+        {
+            return player.PlayAt(effectName, anchor, source, startTime, sizeScale);
+        }
+
+        /// <summary>Flies a library effect from one point to another. False when the name is empty or unknown.</summary>
+        public bool FlyEffect(string effectName, Vector3 from, Vector3 to, float startTime, float seconds)
+        {
+            return player.Fly(effectName, from, to, startTime, seconds);
+        }
 
         public void Attack()
         {
@@ -115,6 +141,7 @@ namespace Autobattler
         {
             numbers.ShowHeal(target, amount);
             bursts.Emit(BurstKind.Heal, target.Position, healColor);
+            player.PlayNow(EffectNames.HEAL, target.Position, target.Position);
             sounds.Play(SoundCue.Heal);
         }
 
@@ -128,6 +155,7 @@ namespace Autobattler
             }
 
             bursts.Emit(BurstKind.Heal, unit.Position, rankUpColor);
+            player.PlayNow(EffectNames.RANK_UP, unit.Position, unit.Position);
             sounds.Play(SoundCue.RankUp);
             shake.Shake(rankUpShakeStrength);
         }
@@ -136,10 +164,32 @@ namespace Autobattler
         {
             bursts.Emit(BurstKind.StatusApplied, target.Position, kind == StatusKind.Stun ? stunColor : rootColor);
             sounds.Play(SoundCue.StatusApplied);
+
+            if (!statusLoops.ContainsKey((target, kind)))
+            {
+                int handle = player.Follow(kind == StatusKind.Stun ? EffectNames.STUN : EffectNames.ROOT, target);
+                if (handle != EffectPlayer.NO_HANDLE)
+                {
+                    statusLoops[(target, kind)] = handle;
+                }
+            }
+        }
+
+        /// <summary>A status wore off: its looping effect stops.</summary>
+        public void StatusEnded(UnitView target, StatusKind kind)
+        {
+            if (statusLoops.TryGetValue((target, kind), out int handle))
+            {
+                player.Stop(handle);
+                statusLoops.Remove((target, kind));
+            }
         }
 
         public void Death(UnitView unit)
         {
+            StatusEnded(unit, StatusKind.Stun);
+            StatusEnded(unit, StatusKind.Root);
+            player.PlayNow(EffectNames.DEATH, unit.Position, unit.Position);
             bursts.Emit(BurstKind.Death, unit.Position, unit.TeamColor);
             sounds.Play(SoundCue.Death);
             shake.Shake(deathShakeStrength);
@@ -154,6 +204,8 @@ namespace Autobattler
             numbers.Clear();
             bursts.Clear();
             rings.Clear();
+            player.Clear();
+            statusLoops.Clear();
         }
     }
 }

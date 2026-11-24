@@ -27,6 +27,7 @@ MonoBehaviour:
   moveInterval: 10
   critEvery: 4
   maxMana: 100
+  passive: 0
   abilityNameKey: ability.temp_bash.name
   abilityTargeting: 0
   abilityEffects:
@@ -34,3 +35,9 @@ MonoBehaviour:
     damageType: 0
     amount: 30
     radius: 0
+  effects:
+    attackEffect: slash_paladin
+    attackImpact: 
+    abilityCast: 
+    abilityProjectile: 
+    abilityImpact: punch

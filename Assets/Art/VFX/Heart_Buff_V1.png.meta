@@ -1,0 +1,2011 @@
+fileFormatVersion: 2
+guid: 9ddbc3bfdbc3bb94a93aa17cd4ae1ef1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6987390561097502708
+    second: Heart_Buff_V1_0
+  - first:
+      213: 6200127010011011708
+    second: Heart_Buff_V1_1
+  - first:
+      213: 7017557058238687057
+    second: Heart_Buff_V1_2
+  - first:
+      213: 8548511612172533157
+    second: Heart_Buff_V1_3
+  - first:
+      213: 808459724598727567
+    second: Heart_Buff_V1_4
+  - first:
+      213: -6281815486820632584
+    second: Heart_Buff_V1_5
+  - first:
+      213: -156911607453644662
+    second: Heart_Buff_V1_6
+  - first:
+      213: 2455913323425761264
+    second: Heart_Buff_V1_7
+  - first:
+      213: -5443248517831633982
+    second: Heart_Buff_V1_8
+  - first:
+      213: -4314191456693398776
+    second: Heart_Buff_V1_9
+  - first:
+      213: 9026360567239643223
+    second: Heart_Buff_V1_10
+  - first:
+      213: 6540132722110661826
+    second: Heart_Buff_V1_11
+  - first:
+      213: -4782991392662208796
+    second: Heart_Buff_V1_12
+  - first:
+      213: -1666791902535397687
+    second: Heart_Buff_V1_13
+  - first:
+      213: -2029574668555006174
+    second: Heart_Buff_V1_14
+  - first:
+      213: -8586700103911027019
+    second: Heart_Buff_V1_15
+  - first:
+      213: -7453856770733166713
+    second: Heart_Buff_V1_16
+  - first:
+      213: -5022964566870082759
+    second: Heart_Buff_V1_17
+  - first:
+      213: -3700819070580126881
+    second: Heart_Buff_V1_18
+  - first:
+      213: 24536932961939769
+    second: Heart_Buff_V1_19
+  - first:
+      213: -5964932077698418103
+    second: Heart_Buff_V1_20
+  - first:
+      213: -4066828089752583464
+    second: Heart_Buff_V1_21
+  - first:
+      213: -6812285738965575516
+    second: Heart_Buff_V1_22
+  - first:
+      213: -2102192991987277736
+    second: Heart_Buff_V1_23
+  - first:
+      213: 8564620866714999676
+    second: Heart_Buff_V1_24
+  - first:
+      213: 5499842692052467338
+    second: Heart_Buff_V1_25
+  - first:
+      213: 6554852145992836068
+    second: Heart_Buff_V1_26
+  - first:
+      213: -3151127127060912234
+    second: Heart_Buff_V1_27
+  - first:
+      213: -241228046490758001
+    second: Heart_Buff_V1_28
+  - first:
+      213: -5503053359332785961
+    second: Heart_Buff_V1_29
+  - first:
+      213: -5686414969787454936
+    second: Heart_Buff_V1_30
+  - first:
+      213: -2675707050009812741
+    second: Heart_Buff_V1_31
+  - first:
+      213: 5116677713443433976
+    second: Heart_Buff_V1_32
+  - first:
+      213: 8641637751976479451
+    second: Heart_Buff_V1_33
+  - first:
+      213: -7815740468852896216
+    second: Heart_Buff_V1_34
+  - first:
+      213: -1702323786913122172
+    second: Heart_Buff_V1_35
+  - first:
+      213: -1737078847610796279
+    second: Heart_Buff_V1_36
+  - first:
+      213: -7987889104954585221
+    second: Heart_Buff_V1_37
+  - first:
+      213: 7197349282970590377
+    second: Heart_Buff_V1_38
+  - first:
+      213: -1374614666601437586
+    second: Heart_Buff_V1_39
+  - first:
+      213: -9215442506877269827
+    second: Heart_Buff_V1_40
+  - first:
+      213: -3975556361282122198
+    second: Heart_Buff_V1_41
+  - first:
+      213: -2159052265971375267
+    second: Heart_Buff_V1_42
+  - first:
+      213: 1391410097814874570
+    second: Heart_Buff_V1_43
+  - first:
+      213: 1116668201505127589
+    second: Heart_Buff_V1_44
+  - first:
+      213: 3941209066492820150
+    second: Heart_Buff_V1_45
+  - first:
+      213: 1209565248623207916
+    second: Heart_Buff_V1_46
+  - first:
+      213: 2585982191881817662
+    second: Heart_Buff_V1_47
+  - first:
+      213: -7929477751317304714
+    second: Heart_Buff_V1_48
+  - first:
+      213: 7696852401618584620
+    second: Heart_Buff_V1_49
+  - first:
+      213: -2653802906712414790
+    second: Heart_Buff_V1_50
+  - first:
+      213: 5908912231916063721
+    second: Heart_Buff_V1_51
+  - first:
+      213: -4165065002488384560
+    second: Heart_Buff_V1_52
+  - first:
+      213: 407181352337514107
+    second: Heart_Buff_V1_53
+  - first:
+      213: 1891612122351184026
+    second: Heart_Buff_V1_54
+  - first:
+      213: 1948377996047270331
+    second: Heart_Buff_V1_55
+  - first:
+      213: 2055444424811172285
+    second: Heart_Buff_V1_56
+  - first:
+      213: -1812239318381964914
+    second: Heart_Buff_V1_57
+  - first:
+      213: 5075294571323188004
+    second: Heart_Buff_V1_58
+  - first:
+      213: 5335630501878150694
+    second: Heart_Buff_V1_59
+  - first:
+      213: -3856395370100701357
+    second: Heart_Buff_V1_60
+  - first:
+      213: -1815438086429181348
+    second: Heart_Buff_V1_61
+  - first:
+      213: -7976451193370306609
+    second: Heart_Buff_V1_62
+  - first:
+      213: 6345023404077672691
+    second: Heart_Buff_V1_63
+  - first:
+      213: -1505029316771090405
+    second: Heart_Buff_V1_64
+  - first:
+      213: -6283113780956323077
+    second: Heart_Buff_V1_65
+  - first:
+      213: 4455950044541012314
+    second: Heart_Buff_V1_66
+  - first:
+      213: -2359368342856631480
+    second: Heart_Buff_V1_67
+  - first:
+      213: 7202828546680607420
+    second: Heart_Buff_V1_68
+  - first:
+      213: -1877173112298922710
+    second: Heart_Buff_V1_69
+  - first:
+      213: -5698443358388864230
+    second: Heart_Buff_V1_70
+  - first:
+      213: 317165262939497570
+    second: Heart_Buff_V1_71
+  - first:
+      213: -5499948573381180052
+    second: Heart_Buff_V1_72
+  - first:
+      213: 3521069340235468555
+    second: Heart_Buff_V1_73
+  - first:
+      213: -2763050788045687699
+    second: Heart_Buff_V1_74
+  - first:
+      213: 3690889566819500817
+    second: Heart_Buff_V1_75
+  - first:
+      213: 6290526207630643265
+    second: Heart_Buff_V1_76
+  - first:
+      213: 217619098897432979
+    second: Heart_Buff_V1_77
+  - first:
+      213: 6695989429443737704
+    second: Heart_Buff_V1_78
+  - first:
+      213: -8255136677174854824
+    second: Heart_Buff_V1_79
+  - first:
+      213: 7704462811515750866
+    second: Heart_Buff_V1_80
+  - first:
+      213: 5501958893102657054
+    second: Heart_Buff_V1_81
+  - first:
+      213: 5869737267161892314
+    second: Heart_Buff_V1_82
+  - first:
+      213: 3738164608964744294
+    second: Heart_Buff_V1_83
+  - first:
+      213: -4046186956492478160
+    second: Heart_Buff_V1_84
+  - first:
+      213: 8034067166843102370
+    second: Heart_Buff_V1_85
+  - first:
+      213: -5582431463564091073
+    second: Heart_Buff_V1_86
+  - first:
+      213: -6051736306213057075
+    second: Heart_Buff_V1_87
+  - first:
+      213: 5356321493347805898
+    second: Heart_Buff_V1_88
+  - first:
+      213: 5419220230691366931
+    second: Heart_Buff_V1_89
+  - first:
+      213: 2389212996217442440
+    second: Heart_Buff_V1_90
+  - first:
+      213: -4097082536602414532
+    second: Heart_Buff_V1_91
+  - first:
+      213: 684153796903909612
+    second: Heart_Buff_V1_92
+  - first:
+      213: -6532767767888369403
+    second: Heart_Buff_V1_93
+  - first:
+      213: -669048387616389673
+    second: Heart_Buff_V1_94
+  - first:
+      213: -44419413629368448
+    second: Heart_Buff_V1_95
+  - first:
+      213: -3845438207048677439
+    second: Heart_Buff_V1_96
+  - first:
+      213: -5329783099907260632
+    second: Heart_Buff_V1_97
+  - first:
+      213: -9109801640268775098
+    second: Heart_Buff_V1_98
+  - first:
+      213: -7108308092948415595
+    second: Heart_Buff_V1_99
+  - first:
+      213: 5016476853910482721
+    second: Heart_Buff_V1_100
+  - first:
+      213: -8646011548236084353
+    second: Heart_Buff_V1_101
+  - first:
+      213: -8419052801153049703
+    second: Heart_Buff_V1_102
+  - first:
+      213: -1890205474988699392
+    second: Heart_Buff_V1_103
+  - first:
+      213: 4770184781893620683
+    second: Heart_Buff_V1_104
+  - first:
+      213: 7076085058160106557
+    second: Heart_Buff_V1_105
+  - first:
+      213: -5528622903313740554
+    second: Heart_Buff_V1_106
+  - first:
+      213: -4016207416896189991
+    second: Heart_Buff_V1_107
+  - first:
+      213: -3620256602968644559
+    second: Heart_Buff_V1_108
+  - first:
+      213: -2315207325005894442
+    second: Heart_Buff_V1_109
+  - first:
+      213: -8343038112246847701
+    second: Heart_Buff_V1_110
+  - first:
+      213: 7131688939251859296
+    second: Heart_Buff_V1_111
+  - first:
+      213: 7152326517063702447
+    second: Heart_Buff_V1_112
+  - first:
+      213: -4603889959824620592
+    second: Heart_Buff_V1_113
+  - first:
+      213: -2493213946490379009
+    second: Heart_Buff_V1_114
+  - first:
+      213: -5896345332709893750
+    second: Heart_Buff_V1_115
+  - first:
+      213: -7098958901642932875
+    second: Heart_Buff_V1_116
+  - first:
+      213: 1962300667146573352
+    second: Heart_Buff_V1_117
+  - first:
+      213: -931658798834472804
+    second: Heart_Buff_V1_118
+  - first:
+      213: 3182325063732241508
+    second: Heart_Buff_V1_119
+  - first:
+      213: 1429064651353318158
+    second: Heart_Buff_V1_120
+  - first:
+      213: -3474837771675915675
+    second: Heart_Buff_V1_121
+  - first:
+      213: -9079194814284610397
+    second: Heart_Buff_V1_122
+  - first:
+      213: 6741560704433003059
+    second: Heart_Buff_V1_123
+  - first:
+      213: 5507476419698359960
+    second: Heart_Buff_V1_124
+  - first:
+      213: -2543071215939019213
+    second: Heart_Buff_V1_125
+  - first:
+      213: -7153355029840808252
+    second: Heart_Buff_V1_126
+  - first:
+      213: 2198562924412566719
+    second: Heart_Buff_V1_127
+  - first:
+      213: -8120644376144635796
+    second: Heart_Buff_V1_128
+  - first:
+      213: -2455471300686940819
+    second: Heart_Buff_V1_129
+  - first:
+      213: -3084927846826065008
+    second: Heart_Buff_V1_130
+  - first:
+      213: -6314560722369198130
+    second: Heart_Buff_V1_131
+  - first:
+      213: 4856971876387309844
+    second: Heart_Buff_V1_132
+  - first:
+      213: 8769153530798495728
+    second: Heart_Buff_V1_133
+  - first:
+      213: 1654102248329966312
+    second: Heart_Buff_V1_134
+  - first:
+      213: 6187997541576627435
+    second: Heart_Buff_V1_135
+  - first:
+      213: 349997166539841000
+    second: Heart_Buff_V1_136
+  - first:
+      213: -257383746696740564
+    second: Heart_Buff_V1_137
+  - first:
+      213: -7678769360662810244
+    second: Heart_Buff_V1_138
+  - first:
+      213: 1737284376775609651
+    second: Heart_Buff_V1_139
+  - first:
+      213: -1898501095230491447
+    second: Heart_Buff_V1_140
+  - first:
+      213: -4950875576381290185
+    second: Heart_Buff_V1_141
+  - first:
+      213: -8835007987265940891
+    second: Heart_Buff_V1_142
+  - first:
+      213: 6529482597752184024
+    second: Heart_Buff_V1_143
+  - first:
+      213: -1913911869475682193
+    second: Heart_Buff_V1_144
+  - first:
+      213: -7606875378321516477
+    second: Heart_Buff_V1_145
+  - first:
+      213: -4958536611038956654
+    second: Heart_Buff_V1_146
+  - first:
+      213: 8904394308676140795
+    second: Heart_Buff_V1_147
+  - first:
+      213: -8408646310358521825
+    second: Heart_Buff_V1_148
+  - first:
+      213: -5654419508138151621
+    second: Heart_Buff_V1_149
+  - first:
+      213: -7620356515183480205
+    second: Heart_Buff_V1_150
+  - first:
+      213: -5019506234970507474
+    second: Heart_Buff_V1_151
+  - first:
+      213: -6813323037471185046
+    second: Heart_Buff_V1_152
+  - first:
+      213: 2593434577546444811
+    second: Heart_Buff_V1_153
+  - first:
+      213: 6073784191879432657
+    second: Heart_Buff_V1_154
+  - first:
+      213: 5815747370476219473
+    second: Heart_Buff_V1_155
+  - first:
+      213: -1722417979251340896
+    second: Heart_Buff_V1_156
+  - first:
+      213: -4351273348220914449
+    second: Heart_Buff_V1_157
+  - first:
+      213: 2987465972697616056
+    second: Heart_Buff_V1_158
+  - first:
+      213: 9130944928526577985
+    second: Heart_Buff_V1_159
+  - first:
+      213: 8217532426632380483
+    second: Heart_Buff_V1_160
+  - first:
+      213: 2404850160591182951
+    second: Heart_Buff_V1_161
+  - first:
+      213: 6216606566707163943
+    second: Heart_Buff_V1_162
+  - first:
+      213: -2258063923746497627
+    second: Heart_Buff_V1_163
+  - first:
+      213: -8982678938271085725
+    second: Heart_Buff_V1_164
+  - first:
+      213: 4602747147144062858
+    second: Heart_Buff_V1_165
+  - first:
+      213: 4026384174474179725
+    second: Heart_Buff_V1_166
+  - first:
+      213: -5680286092551337701
+    second: Heart_Buff_V1_167
+  - first:
+      213: -4660192685208174995
+    second: Heart_Buff_V1_168
+  - first:
+      213: 792788344579506632
+    second: Heart_Buff_V1_169
+  - first:
+      213: -5374300980467374233
+    second: Heart_Buff_V1_170
+  - first:
+      213: -4008940604666884357
+    second: Heart_Buff_V1_171
+  - first:
+      213: -8489197154240645164
+    second: Heart_Buff_V1_172
+  - first:
+      213: -6014988902466344874
+    second: Heart_Buff_V1_173
+  - first:
+      213: 6843388395493690483
+    second: Heart_Buff_V1_174
+  - first:
+      213: 6112750302665453660
+    second: Heart_Buff_V1_175
+  - first:
+      213: -191820458967427785
+    second: Heart_Buff_V1_176
+  - first:
+      213: 6110274988275184053
+    second: Heart_Buff_V1_177
+  - first:
+      213: 5517791473465641477
+    second: Heart_Buff_V1_178
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Heart_Buff_V1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50e98459cdaef1c4c89ddf71e7d29129
+      internalID: -1030130161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcbe127cfab3ede42a4c9795c0b9d8b8
+      internalID: 427188272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 11c76026d9a50294788c779e0f5f52f0
+      internalID: 1003107051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9958e8ace8f27a34ea645f166320f89f
+      internalID: -1074618021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04e0feab0f6f594419dd362ce7264534
+      internalID: 2069057043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e904a8c1e15baad4db37724c7bb7b224
+      internalID: 1059510262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1040c2f3c7884674db7b2569b53c276d
+      internalID: 143959643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28348c54ba9e84c42a0a3dd97055068b
+      internalID: -831416748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09092e3a3b6935e458b5244d2b6b2089
+      internalID: 907606312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8a83c0533dabecf409cf8c928624f8a4
+      internalID: 2137963179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ee681ca1deb42340b9e23acd95e84e1
+      internalID: 9026360567239643223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3092a94cb287e6d44bde8d23e78949aa
+      internalID: 6540132722110661826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3818014f610b133428f2e9889154db44
+      internalID: -4782991392662208796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0a122592b4668d41bb8536f40e76e08
+      internalID: -1666791902535397687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1371ffdedc2ec4e4b88787e86eaf17c4
+      internalID: -2029574668555006174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd675273002d5cc40a6cfc02c43a09d4
+      internalID: -8586700103911027019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7badc465634de44d864fb91bc7dd872
+      internalID: -7453856770733166713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e04264bf68ce654795746137fb03203
+      internalID: -5022964566870082759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6121713ef8c5665409595c554d52e3b4
+      internalID: -3700819070580126881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd18731bb1d25d644a81815d60ec997b
+      internalID: 24536932961939769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4afbb11c99c46a24f9531c72f4675930
+      internalID: -5964932077698418103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0dfaf46b9c87cde48b6088f7f051da14
+      internalID: -4066828089752583464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d044287b6735b8e4291f84f40aac2a4b
+      internalID: -6812285738965575516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0859d8dba9318094c8ec89b3c8abf381
+      internalID: -2102192991987277736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 001d5681e6f73d74d8df188ed666368c
+      internalID: 8564620866714999676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32c398ec7e6eb2a4597ffb59da034b80
+      internalID: 5499842692052467338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba6510ebc5960504981a9efe9a5e1f2d
+      internalID: 6554852145992836068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6e15bddb75821d4e9ebfe8c06072ecf
+      internalID: -3151127127060912234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 432dc689e84ecf74b90976785bbc12bb
+      internalID: -241228046490758001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9816adcdfc598446908fcfaad14cbd5
+      internalID: -5503053359332785961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23bc7d2e7f951644da2c69ae2f1024e2
+      internalID: -5686414969787454936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4695a486feba4c446b993f1220e88fb0
+      internalID: -2675707050009812741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac1bc34cf5f3b7a4fa561ed6e0f796e0
+      internalID: 5116677713443433976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0411e0e50fc2504cafb7d9c3a949bd5
+      internalID: 8641637751976479451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35925ea27e960724aa49350438f1d58e
+      internalID: -7815740468852896216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eed33dd98b5a4842a6547736d21e02f
+      internalID: -1702323786913122172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 457ff9d77c9134a42a9b4a0b185fe548
+      internalID: -1737078847610796279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5bb77c2022e4b2342813b573f788528f
+      internalID: -7987889104954585221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c306ef058b3bb3a4e84d2182e5efe9b6
+      internalID: 7197349282970590377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8027259c69f967449af0683bd026f40f
+      internalID: -1374614666601437586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 905f2bfd0e71ebf4c9dcde7f442de3ec
+      internalID: -9215442506877269827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3fccd67f4f9c7d4a8ba28ba54008abe
+      internalID: -3975556361282122198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b7bd5470c4dedf741acd35e3224b4da6
+      internalID: -2159052265971375267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82801dc91e908ff419bd37ddb49570d2
+      internalID: 1391410097814874570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15192471b9202d64c98c7a65bca31866
+      internalID: 1116668201505127589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbb53f1d93d4da5479ab6d2d1078cbc0
+      internalID: 3941209066492820150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 728e54c5369669e4a9aed967ba3deb73
+      internalID: 1209565248623207916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdc21985a34f6a44ba310702953445d1
+      internalID: 2585982191881817662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b09b465ccafb66c419fb52158b1be3c5
+      internalID: -7929477751317304714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfbe00c650fd9af4097beeaa7946fe23
+      internalID: 7696852401618584620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e9b11d5f83034d44aed25b4a3a10feb
+      internalID: -2653802906712414790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9b2f47b8a9d9114aaa8dd724a2855eb
+      internalID: 5908912231916063721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Buff_V1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6da0d6d5b21bc3f4ba8d89f2d1c0109f
+      internalID: -4165065002488384560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e175d1534c2fd77459f5b7aea0538f11
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Heart_Buff_V1_0: -6987390561097502708
+      Heart_Buff_V1_00: -1030130161
+      Heart_Buff_V1_01: 427188272
+      Heart_Buff_V1_02: 1003107051
+      Heart_Buff_V1_03: -1074618021
+      Heart_Buff_V1_04: 2069057043
+      Heart_Buff_V1_05: 1059510262
+      Heart_Buff_V1_06: 143959643
+      Heart_Buff_V1_07: -831416748
+      Heart_Buff_V1_08: 907606312
+      Heart_Buff_V1_09: 2137963179
+      Heart_Buff_V1_1: 6200127010011011708
+      Heart_Buff_V1_10: 9026360567239643223
+      Heart_Buff_V1_100: 5016476853910482721
+      Heart_Buff_V1_101: -8646011548236084353
+      Heart_Buff_V1_102: -8419052801153049703
+      Heart_Buff_V1_103: -1890205474988699392
+      Heart_Buff_V1_104: 4770184781893620683
+      Heart_Buff_V1_105: 7076085058160106557
+      Heart_Buff_V1_106: -5528622903313740554
+      Heart_Buff_V1_107: -4016207416896189991
+      Heart_Buff_V1_108: -3620256602968644559
+      Heart_Buff_V1_109: -2315207325005894442
+      Heart_Buff_V1_11: 6540132722110661826
+      Heart_Buff_V1_110: -8343038112246847701
+      Heart_Buff_V1_111: 7131688939251859296
+      Heart_Buff_V1_112: 7152326517063702447
+      Heart_Buff_V1_113: -4603889959824620592
+      Heart_Buff_V1_114: -2493213946490379009
+      Heart_Buff_V1_115: -5896345332709893750
+      Heart_Buff_V1_116: -7098958901642932875
+      Heart_Buff_V1_117: 1962300667146573352
+      Heart_Buff_V1_118: -931658798834472804
+      Heart_Buff_V1_119: 3182325063732241508
+      Heart_Buff_V1_12: -4782991392662208796
+      Heart_Buff_V1_120: 1429064651353318158
+      Heart_Buff_V1_121: -3474837771675915675
+      Heart_Buff_V1_122: -9079194814284610397
+      Heart_Buff_V1_123: 6741560704433003059
+      Heart_Buff_V1_124: 5507476419698359960
+      Heart_Buff_V1_125: -2543071215939019213
+      Heart_Buff_V1_126: -7153355029840808252
+      Heart_Buff_V1_127: 2198562924412566719
+      Heart_Buff_V1_128: -8120644376144635796
+      Heart_Buff_V1_129: -2455471300686940819
+      Heart_Buff_V1_13: -1666791902535397687
+      Heart_Buff_V1_130: -3084927846826065008
+      Heart_Buff_V1_131: -6314560722369198130
+      Heart_Buff_V1_132: 4856971876387309844
+      Heart_Buff_V1_133: 8769153530798495728
+      Heart_Buff_V1_134: 1654102248329966312
+      Heart_Buff_V1_135: 6187997541576627435
+      Heart_Buff_V1_136: 349997166539841000
+      Heart_Buff_V1_137: -257383746696740564
+      Heart_Buff_V1_138: -7678769360662810244
+      Heart_Buff_V1_139: 1737284376775609651
+      Heart_Buff_V1_14: -2029574668555006174
+      Heart_Buff_V1_140: -1898501095230491447
+      Heart_Buff_V1_141: -4950875576381290185
+      Heart_Buff_V1_142: -8835007987265940891
+      Heart_Buff_V1_143: 6529482597752184024
+      Heart_Buff_V1_144: -1913911869475682193
+      Heart_Buff_V1_145: -7606875378321516477
+      Heart_Buff_V1_146: -4958536611038956654
+      Heart_Buff_V1_147: 8904394308676140795
+      Heart_Buff_V1_148: -8408646310358521825
+      Heart_Buff_V1_149: -5654419508138151621
+      Heart_Buff_V1_15: -8586700103911027019
+      Heart_Buff_V1_150: -7620356515183480205
+      Heart_Buff_V1_151: -5019506234970507474
+      Heart_Buff_V1_152: -6813323037471185046
+      Heart_Buff_V1_153: 2593434577546444811
+      Heart_Buff_V1_154: 6073784191879432657
+      Heart_Buff_V1_155: 5815747370476219473
+      Heart_Buff_V1_156: -1722417979251340896
+      Heart_Buff_V1_157: -4351273348220914449
+      Heart_Buff_V1_158: 2987465972697616056
+      Heart_Buff_V1_159: 9130944928526577985
+      Heart_Buff_V1_16: -7453856770733166713
+      Heart_Buff_V1_160: 8217532426632380483
+      Heart_Buff_V1_161: 2404850160591182951
+      Heart_Buff_V1_162: 6216606566707163943
+      Heart_Buff_V1_163: -2258063923746497627
+      Heart_Buff_V1_164: -8982678938271085725
+      Heart_Buff_V1_165: 4602747147144062858
+      Heart_Buff_V1_166: 4026384174474179725
+      Heart_Buff_V1_167: -5680286092551337701
+      Heart_Buff_V1_168: -4660192685208174995
+      Heart_Buff_V1_169: 792788344579506632
+      Heart_Buff_V1_17: -5022964566870082759
+      Heart_Buff_V1_170: -5374300980467374233
+      Heart_Buff_V1_171: -4008940604666884357
+      Heart_Buff_V1_172: -8489197154240645164
+      Heart_Buff_V1_173: -6014988902466344874
+      Heart_Buff_V1_174: 6843388395493690483
+      Heart_Buff_V1_175: 6112750302665453660
+      Heart_Buff_V1_176: -191820458967427785
+      Heart_Buff_V1_177: 6110274988275184053
+      Heart_Buff_V1_178: 5517791473465641477
+      Heart_Buff_V1_18: -3700819070580126881
+      Heart_Buff_V1_19: 24536932961939769
+      Heart_Buff_V1_2: 7017557058238687057
+      Heart_Buff_V1_20: -5964932077698418103
+      Heart_Buff_V1_21: -4066828089752583464
+      Heart_Buff_V1_22: -6812285738965575516
+      Heart_Buff_V1_23: -2102192991987277736
+      Heart_Buff_V1_24: 8564620866714999676
+      Heart_Buff_V1_25: 5499842692052467338
+      Heart_Buff_V1_26: 6554852145992836068
+      Heart_Buff_V1_27: -3151127127060912234
+      Heart_Buff_V1_28: -241228046490758001
+      Heart_Buff_V1_29: -5503053359332785961
+      Heart_Buff_V1_3: 8548511612172533157
+      Heart_Buff_V1_30: -5686414969787454936
+      Heart_Buff_V1_31: -2675707050009812741
+      Heart_Buff_V1_32: 5116677713443433976
+      Heart_Buff_V1_33: 8641637751976479451
+      Heart_Buff_V1_34: -7815740468852896216
+      Heart_Buff_V1_35: -1702323786913122172
+      Heart_Buff_V1_36: -1737078847610796279
+      Heart_Buff_V1_37: -7987889104954585221
+      Heart_Buff_V1_38: 7197349282970590377
+      Heart_Buff_V1_39: -1374614666601437586
+      Heart_Buff_V1_4: 808459724598727567
+      Heart_Buff_V1_40: -9215442506877269827
+      Heart_Buff_V1_41: -3975556361282122198
+      Heart_Buff_V1_42: -2159052265971375267
+      Heart_Buff_V1_43: 1391410097814874570
+      Heart_Buff_V1_44: 1116668201505127589
+      Heart_Buff_V1_45: 3941209066492820150
+      Heart_Buff_V1_46: 1209565248623207916
+      Heart_Buff_V1_47: 2585982191881817662
+      Heart_Buff_V1_48: -7929477751317304714
+      Heart_Buff_V1_49: 7696852401618584620
+      Heart_Buff_V1_5: -6281815486820632584
+      Heart_Buff_V1_50: -2653802906712414790
+      Heart_Buff_V1_51: 5908912231916063721
+      Heart_Buff_V1_52: -4165065002488384560
+      Heart_Buff_V1_53: 407181352337514107
+      Heart_Buff_V1_54: 1891612122351184026
+      Heart_Buff_V1_55: 1948377996047270331
+      Heart_Buff_V1_56: 2055444424811172285
+      Heart_Buff_V1_57: -1812239318381964914
+      Heart_Buff_V1_58: 5075294571323188004
+      Heart_Buff_V1_59: 5335630501878150694
+      Heart_Buff_V1_6: -156911607453644662
+      Heart_Buff_V1_60: -3856395370100701357
+      Heart_Buff_V1_61: -1815438086429181348
+      Heart_Buff_V1_62: -7976451193370306609
+      Heart_Buff_V1_63: 6345023404077672691
+      Heart_Buff_V1_64: -1505029316771090405
+      Heart_Buff_V1_65: -6283113780956323077
+      Heart_Buff_V1_66: 4455950044541012314
+      Heart_Buff_V1_67: -2359368342856631480
+      Heart_Buff_V1_68: 7202828546680607420
+      Heart_Buff_V1_69: -1877173112298922710
+      Heart_Buff_V1_7: 2455913323425761264
+      Heart_Buff_V1_70: -5698443358388864230
+      Heart_Buff_V1_71: 317165262939497570
+      Heart_Buff_V1_72: -5499948573381180052
+      Heart_Buff_V1_73: 3521069340235468555
+      Heart_Buff_V1_74: -2763050788045687699
+      Heart_Buff_V1_75: 3690889566819500817
+      Heart_Buff_V1_76: 6290526207630643265
+      Heart_Buff_V1_77: 217619098897432979
+      Heart_Buff_V1_78: 6695989429443737704
+      Heart_Buff_V1_79: -8255136677174854824
+      Heart_Buff_V1_8: -5443248517831633982
+      Heart_Buff_V1_80: 7704462811515750866
+      Heart_Buff_V1_81: 5501958893102657054
+      Heart_Buff_V1_82: 5869737267161892314
+      Heart_Buff_V1_83: 3738164608964744294
+      Heart_Buff_V1_84: -4046186956492478160
+      Heart_Buff_V1_85: 8034067166843102370
+      Heart_Buff_V1_86: -5582431463564091073
+      Heart_Buff_V1_87: -6051736306213057075
+      Heart_Buff_V1_88: 5356321493347805898
+      Heart_Buff_V1_89: 5419220230691366931
+      Heart_Buff_V1_9: -4314191456693398776
+      Heart_Buff_V1_90: 2389212996217442440
+      Heart_Buff_V1_91: -4097082536602414532
+      Heart_Buff_V1_92: 684153796903909612
+      Heart_Buff_V1_93: -6532767767888369403
+      Heart_Buff_V1_94: -669048387616389673
+      Heart_Buff_V1_95: -44419413629368448
+      Heart_Buff_V1_96: -3845438207048677439
+      Heart_Buff_V1_97: -5329783099907260632
+      Heart_Buff_V1_98: -9109801640268775098
+      Heart_Buff_V1_99: -7108308092948415595
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

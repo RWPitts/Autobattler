@@ -1,0 +1,619 @@
+fileFormatVersion: 2
+guid: d20dd12323ace8049b280ad2d3b41579
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2711404721598729041
+    second: Impact_Punch_0
+  - first:
+      213: 3516171207728541051
+    second: Impact_Punch_1
+  - first:
+      213: 7104690218151222919
+    second: Impact_Punch_2
+  - first:
+      213: 6392497365803006493
+    second: Impact_Punch_3
+  - first:
+      213: 1772812876005324489
+    second: Impact_Punch_4
+  - first:
+      213: 2361706538060431671
+    second: Impact_Punch_5
+  - first:
+      213: 5452739998454459462
+    second: Impact_Punch_6
+  - first:
+      213: 1045600389944033610
+    second: Impact_Punch_7
+  - first:
+      213: 3704416664942937753
+    second: Impact_Punch_8
+  - first:
+      213: -5415088138382426721
+    second: Impact_Punch_9
+  - first:
+      213: -4472402356455126132
+    second: Impact_Punch_10
+  - first:
+      213: 489069386374003457
+    second: Impact_Punch_11
+  - first:
+      213: -9028878516170423855
+    second: Impact_Punch_12
+  - first:
+      213: -709700275128035658
+    second: Impact_Punch_13
+  - first:
+      213: -8133904664733222359
+    second: Impact_Punch_14
+  - first:
+      213: -2001431628932379129
+    second: Impact_Punch_15
+  - first:
+      213: 5146658805660575249
+    second: Impact_Punch_16
+  - first:
+      213: 4850890732650546132
+    second: Impact_Punch_17
+  - first:
+      213: -1199959859318162226
+    second: Impact_Punch_18
+  - first:
+      213: -4630746894764532408
+    second: Impact_Punch_19
+  - first:
+      213: 4035943865624587840
+    second: Impact_Punch_20
+  - first:
+      213: -1177804796563225778
+    second: Impact_Punch_21
+  - first:
+      213: -9124343037045190392
+    second: Impact_Punch_22
+  - first:
+      213: 654128992384748298
+    second: Impact_Punch_23
+  - first:
+      213: -1044026126481369321
+    second: Impact_Punch_24
+  - first:
+      213: -8184911643255100351
+    second: Impact_Punch_25
+  - first:
+      213: 6693274511489072205
+    second: Impact_Punch_26
+  - first:
+      213: -2443325591649203025
+    second: Impact_Punch_27
+  - first:
+      213: 3871695334916660899
+    second: Impact_Punch_28
+  - first:
+      213: 7489181575220205586
+    second: Impact_Punch_29
+  - first:
+      213: 2034484265415526850
+    second: Impact_Punch_30
+  - first:
+      213: -3715763076680852034
+    second: Impact_Punch_31
+  - first:
+      213: 5796998735034970457
+    second: Impact_Punch_32
+  - first:
+      213: 8478340571380584304
+    second: Impact_Punch_33
+  - first:
+      213: -6093742387126395360
+    second: Impact_Punch_34
+  - first:
+      213: -3042803740285498234
+    second: Impact_Punch_35
+  - first:
+      213: 1893179071694895498
+    second: Impact_Punch_36
+  - first:
+      213: 3076598899784775879
+    second: Impact_Punch_37
+  - first:
+      213: -2059407978871247617
+    second: Impact_Punch_38
+  - first:
+      213: 998638800978115874
+    second: Impact_Punch_39
+  - first:
+      213: -2560441008525981668
+    second: Impact_Punch_40
+  - first:
+      213: 538028983731181771
+    second: Impact_Punch_41
+  - first:
+      213: -6521499912659944270
+    second: Impact_Punch_42
+  - first:
+      213: 5602759223498562222
+    second: Impact_Punch_43
+  - first:
+      213: -8725299762694395474
+    second: Impact_Punch_44
+  - first:
+      213: -2365278301071246894
+    second: Impact_Punch_45
+  - first:
+      213: -8529937812387556613
+    second: Impact_Punch_46
+  - first:
+      213: 1256966260593604272
+    second: Impact_Punch_47
+  - first:
+      213: 7863652316725322985
+    second: Impact_Punch_48
+  - first:
+      213: 3021042052169613282
+    second: Impact_Punch_49
+  - first:
+      213: 8241965153290928322
+    second: Impact_Punch_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Punch_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e0e2571137f1294fa649d8942d9b801
+      internalID: 1716490105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9eb74a75f85e9684994f90c47d07cf36
+      internalID: -77419944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b2d8057ba731ee4787954cf1c70ae15
+      internalID: -2121193263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e54247e43522d947ad87e64d8301f37
+      internalID: -130973700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57e599e26cb8bfe448eb5cce13e6a23e
+      internalID: -1404435022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00c8ee67859a93e439abbd98957a704c
+      internalID: -1324403658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c25f277eaaace2f43b64f20e8670115d
+      internalID: 1149057441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8751c706de2fb74cbbba6e844d5d8b3
+      internalID: -2056677540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cba77bb52ce6f574691b93563a8497df
+      internalID: -1542165949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04ec63539dc574541b907cace013e0ba
+      internalID: -737819542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4705366d01168384c8cfb1b4ed46858e
+      internalID: -4472402356455126132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3d5675e2a7cf9644a374f0bcba45949
+      internalID: 489069386374003457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Punch_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36e8b7d4dd1107740b0c28d8e8fa49cf
+      internalID: -9028878516170423855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 79c63e277f1914544b9bacf35abec040
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Punch_0: 2711404721598729041
+      Impact_Punch_00: 1716490105
+      Impact_Punch_01: -77419944
+      Impact_Punch_02: -2121193263
+      Impact_Punch_03: -130973700
+      Impact_Punch_04: -1404435022
+      Impact_Punch_05: -1324403658
+      Impact_Punch_06: 1149057441
+      Impact_Punch_07: -2056677540
+      Impact_Punch_08: -1542165949
+      Impact_Punch_09: -737819542
+      Impact_Punch_1: 3516171207728541051
+      Impact_Punch_10: -4472402356455126132
+      Impact_Punch_11: 489069386374003457
+      Impact_Punch_12: -9028878516170423855
+      Impact_Punch_13: -709700275128035658
+      Impact_Punch_14: -8133904664733222359
+      Impact_Punch_15: -2001431628932379129
+      Impact_Punch_16: 5146658805660575249
+      Impact_Punch_17: 4850890732650546132
+      Impact_Punch_18: -1199959859318162226
+      Impact_Punch_19: -4630746894764532408
+      Impact_Punch_2: 7104690218151222919
+      Impact_Punch_20: 4035943865624587840
+      Impact_Punch_21: -1177804796563225778
+      Impact_Punch_22: -9124343037045190392
+      Impact_Punch_23: 654128992384748298
+      Impact_Punch_24: -1044026126481369321
+      Impact_Punch_25: -8184911643255100351
+      Impact_Punch_26: 6693274511489072205
+      Impact_Punch_27: -2443325591649203025
+      Impact_Punch_28: 3871695334916660899
+      Impact_Punch_29: 7489181575220205586
+      Impact_Punch_3: 6392497365803006493
+      Impact_Punch_30: 2034484265415526850
+      Impact_Punch_31: -3715763076680852034
+      Impact_Punch_32: 5796998735034970457
+      Impact_Punch_33: 8478340571380584304
+      Impact_Punch_34: -6093742387126395360
+      Impact_Punch_35: -3042803740285498234
+      Impact_Punch_36: 1893179071694895498
+      Impact_Punch_37: 3076598899784775879
+      Impact_Punch_38: -2059407978871247617
+      Impact_Punch_39: 998638800978115874
+      Impact_Punch_4: 1772812876005324489
+      Impact_Punch_40: -2560441008525981668
+      Impact_Punch_41: 538028983731181771
+      Impact_Punch_42: -6521499912659944270
+      Impact_Punch_43: 5602759223498562222
+      Impact_Punch_44: -8725299762694395474
+      Impact_Punch_45: -2365278301071246894
+      Impact_Punch_46: -8529937812387556613
+      Impact_Punch_47: 1256966260593604272
+      Impact_Punch_48: 7863652316725322985
+      Impact_Punch_49: 3021042052169613282
+      Impact_Punch_5: 2361706538060431671
+      Impact_Punch_50: 8241965153290928322
+      Impact_Punch_6: 5452739998454459462
+      Impact_Punch_7: 1045600389944033610
+      Impact_Punch_8: 3704416664942937753
+      Impact_Punch_9: -5415088138382426721
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

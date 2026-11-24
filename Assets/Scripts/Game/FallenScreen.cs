@@ -84,6 +84,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Plays the sounds of bringing a unit back and letting one go.")]
         private SoundPlayer sounds;
 
+        [SerializeField, Tooltip("The effect library the screen's flipbook effects come from.")]
+        private EffectLibrary effectLibrary;
+
         [Header("Tuning")]
         [SerializeField, Tooltip("A unit coming back and a unit let go.")]
         private FallenFeedbackSettings feedback = new FallenFeedbackSettings();
@@ -105,7 +108,7 @@ namespace Autobattler
             overlay = root.Q("fallen-overlay");
             rowsHolder = root.Q("fallen-rows");
             hint = root.Q<Label>("fallen-hint");
-            effects = new PanelEffects(root.Q("fallen-effects"));
+            effects = new PanelEffects(root.Q("fallen-effects"), effectLibrary);
             heartsView = new HeartsView(root.Q("fallen-hearts"), hearts, effects);
             root.Q<Label>("fallen-title").text = GameText.Get("fallen.title");
             root.Q<Label>("fallen-text").text = GameText.Get("fallen.text");
@@ -238,6 +241,7 @@ namespace Autobattler
             Rect area = row.Icon.worldBound;
             effects.Flash(area, feedback.BackColor, feedback.BackFlashSeconds);
             effects.Burst(area.center, feedback.BackColor, feedback.BackSparkleCount, feedback.BackSparkleSpeed, feedback.BackSparkleSize, feedback.BackSparkleSeconds);
+            effects.Play(EffectNames.HEARTS, area.center, area.width);
             Refresh();
             PanelMotion.Pop(row.Icon, feedback.BackPopSeconds, feedback.BackPopOvershoot);
         }

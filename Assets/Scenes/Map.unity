@@ -1113,6 +1113,7 @@ MonoBehaviour:
   content: {fileID: 11400000, guid: 726945667a0f1974781b160f7eb1172a, type: 2}
   newRunSeed: 0
   sounds: {fileID: 1970219295}
+  effectLibrary: {fileID: 11400000, guid: 5e0b675d24440004393ba48eea096f97, type: 2}
   menus: {fileID: 32194367}
   toastSeconds: 1.8
   map:

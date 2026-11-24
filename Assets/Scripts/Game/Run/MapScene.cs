@@ -27,6 +27,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Plays the run screens' sounds.")]
         private SoundPlayer sounds;
 
+        [SerializeField, Tooltip("The effect library the screen's flipbook effects come from.")]
+        private EffectLibrary effectLibrary;
+
         [SerializeField, Tooltip("The pause menu and the options, which this scene hosts (Esc, and the start screen's Options button).")]
         private GameMenus menus;
 
@@ -78,7 +81,7 @@ namespace Autobattler
             mapScreen = root.Q("map-screen");
             hint = root.Q<Label>("map-hint");
 
-            var effects = new PanelEffects(root.Q("effects-layer"));
+            var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
             var confirm = new ConfirmDialog(root, menus.Layers);
             var feedback = new StopFeedback(effects, sounds, stopFeedback);

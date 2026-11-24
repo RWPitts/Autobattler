@@ -31,3 +31,9 @@ MonoBehaviour:
   abilityNameKey: 
   abilityTargeting: 0
   abilityEffects: []
+  effects:
+    attackEffect: stab_crimson
+    attackImpact: blood
+    abilityCast: 
+    abilityProjectile: 
+    abilityImpact: 

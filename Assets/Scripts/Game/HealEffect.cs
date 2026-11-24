@@ -50,6 +50,8 @@ namespace Autobattler
         {
             effects.Flash(area, settings.FlashColor, settings.FlashSeconds);
             effects.Burst(area.center, settings.FlashColor, settings.SparkleCount, settings.SparkleSpeed, settings.SparkleSize, settings.SparkleSeconds);
+            effects.Play(EffectNames.HEAL, area.center, area.width);
+            effects.Play(EffectNames.HEART_BUFF, area.center, area.width);
         }
     }
 }

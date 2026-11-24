@@ -28,6 +28,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Plays the sounds of the prep feedback.")]
         private SoundPlayer sounds;
 
+        [SerializeField, Tooltip("The effect library the screen's flipbook effects come from.")]
+        private EffectLibrary effectLibrary;
+
         [SerializeField, Tooltip("Shakes the camera on the biggest moments of the prep feedback.")]
         private ScreenShake shake;
 
@@ -82,7 +85,7 @@ namespace Autobattler
             selection = new UnitSelection();
             board = new BoardPicker(root, worldCamera);
             focus = new BoardFocus();
-            var effects = new PanelEffects(root.Q("effects-layer"));
+            var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);

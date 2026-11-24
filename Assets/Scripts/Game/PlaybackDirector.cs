@@ -9,26 +9,32 @@ namespace Autobattler
     /// Plays a finished fight's event list on the playback clock. It only reads the result and drives the views, so
     /// it can never change who wins. Events act when the clock reaches their tick; a ranged hit lands after its
     /// projectile has flown, and a death waits for the last hit on that unit. Alongside each view action it asks
-    /// <see cref="BattleEffects"/> for the matching sound, numbers and particles, and it raises
-    /// <see cref="OnFightEnded"/> when the clock reaches the FightEnded event.
+    /// <see cref="BattleEffects"/> for the matching sound, numbers, particles and library effects (the units' own
+    /// looks, <see cref="UnitEffects"/>), and it raises <see cref="OnFightEnded"/> when the clock reaches the
+    /// FightEnded event.
     /// </summary>
     public sealed class PlaybackDirector
     {
         private readonly BattleResult result;
         private readonly IReadOnlyList<UnitView> views;
+        private readonly IReadOnlyList<UnitEffects> looks;
         private readonly ProjectileLauncher projectiles;
         private readonly BattleEffects effects;
         private readonly float projectileSeconds;
         private readonly List<ScheduledAction> scheduled = new List<ScheduledAction>();
+        private readonly int[] castTicks;
         private int nextEvent;
 
-        public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds)
+        public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, IReadOnlyList<UnitEffects> looks, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds)
         {
             this.result = result;
             this.views = views;
+            this.looks = looks;
             this.projectiles = projectiles;
             this.effects = effects;
             this.projectileSeconds = projectileSeconds;
+            castTicks = new int[views.Count];
+            Array.Fill(castTicks, -1);
         }
 
         /// <summary>Raised once, when playback reaches the end of the fight.</summary>
@@ -84,6 +90,7 @@ namespace Autobattler
                     break;
                 case BattleEventType.StatusEnded:
                     views[battleEvent.UnitId].SetStatus(battleEvent.Status, false);
+                    effects.StatusEnded(views[battleEvent.UnitId], battleEvent.Status);
                     break;
                 case BattleEventType.Died:
                     HandleDied(battleEvent, time);
@@ -102,6 +109,9 @@ namespace Autobattler
             if (cellsCovered > 1)
             {
                 view.LeapTo(destination, time);
+                float landTime = view.AirborneUntil;
+                string landing = looks[battleEvent.UnitId].AbilityImpact;
+                Schedule(landTime, () => effects.PlayEffect(landing, destination, destination, landTime));
             }
             else
             {
@@ -114,17 +124,19 @@ namespace Autobattler
         {
             UnitView attacker = views[battleEvent.UnitId];
             UnitView target = views[battleEvent.OtherUnitId];
+            UnitEffects look = looks[battleEvent.UnitId];
             attacker.ApplyToDisplay(battleEvent);
             attacker.WindUp(time);
             effects.Attack();
 
             if (IsRanged(battleEvent.UnitId))
             {
-                projectiles.Launch(attacker.Position, target.Position, attacker.TeamColor, time, projectileSeconds);
+                Deliver(look.AttackEffect, attacker, target, time);
             }
             else
             {
                 attacker.Lunge(target.Position, time);
+                effects.PlayEffect(look.AttackEffect, target.Position, attacker.Position, time);
             }
         }
 
@@ -134,20 +146,48 @@ namespace Autobattler
             caster.ApplyToDisplay(battleEvent);
             caster.PulseCast(time);
             effects.Cast();
+            castTicks[battleEvent.UnitId] = battleEvent.Tick;
+
+            UnitEffects look = looks[battleEvent.UnitId];
+            effects.PlayEffect(look.AbilityCast, caster.Position, caster.Position, time);
 
             AbilityDefinition ability = result.Units[battleEvent.UnitId].Definition.Ability;
-            UnitView target = views[battleEvent.OtherUnitId];
-            bool firesAtTarget = ability != null && ability.Targeting == AbilityTargeting.CurrentTarget && IsRanged(battleEvent.UnitId);
-            if (firesAtTarget)
+            if (ability == null || ability.HasLeap)
             {
-                projectiles.Launch(caster.Position, target.Position, caster.TeamColor, time, projectileSeconds);
+                return;
             }
 
-            int areaRadius = ability != null && ability.Targeting == AbilityTargeting.CurrentTarget ? LargestAreaRadius(ability) : 0;
-            if (areaRadius > 0)
+            UnitView target = views[battleEvent.OtherUnitId];
+            bool isStrike = ability.Targeting == AbilityTargeting.CurrentTarget;
+            bool firesAtTarget = isStrike && IsRanged(battleEvent.UnitId);
+            if (firesAtTarget)
             {
-                float landTime = time + (firesAtTarget ? projectileSeconds : 0f);
-                Schedule(landTime, () => effects.CastArea(target.Position, areaRadius, caster.TeamColor));
+                Deliver(look.AbilityProjectile, caster, target, time);
+            }
+            else if (isStrike)
+            {
+                effects.PlayEffect(look.AbilityProjectile, target.Position, caster.Position, time);
+            }
+
+            int areaRadius = isStrike ? LargestAreaRadius(ability) : 0;
+            float areaScale = areaRadius > 0 ? (areaRadius * 2 + 1) / 3f : 1f;
+            float landTime = time + (firesAtTarget ? projectileSeconds : 0f);
+            Schedule(landTime, () =>
+            {
+                bool shown = effects.PlayEffect(look.AbilityImpact, target.Position, caster.Position, landTime, areaScale);
+                if (areaRadius > 0 && !shown)
+                {
+                    effects.CastArea(target.Position, areaRadius, caster.TeamColor);
+                }
+            });
+        }
+
+        /// <summary>Sends a ranged unit's shot to its target: its library projectile, or the arrow when it names none.</summary>
+        private void Deliver(string projectileName, UnitView from, UnitView to, float time)
+        {
+            if (!effects.FlyEffect(projectileName, from.Position, to.Position, time, projectileSeconds))
+            {
+                projectiles.Launch(from.Position, to.Position, from.TeamColor, time, projectileSeconds);
             }
         }
 
@@ -169,6 +209,7 @@ namespace Autobattler
         {
             UnitView victim = views[battleEvent.UnitId];
             UnitView attacker = views[battleEvent.OtherUnitId];
+            string impact = castTicks[battleEvent.OtherUnitId] == battleEvent.Tick ? null : looks[battleEvent.OtherUnitId].AttackImpact;
             float landTime = time + (IsRanged(battleEvent.OtherUnitId) ? projectileSeconds : 0f);
             landTime = Mathf.Max(landTime, views[battleEvent.OtherUnitId].AirborneUntil);
 
@@ -178,6 +219,7 @@ namespace Autobattler
                 victim.ApplyToDisplay(battleEvent);
                 victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
                 effects.Hit(victim, battleEvent);
+                effects.PlayEffect(impact, victim.Position, attacker.Position, landTime);
             });
         }
 

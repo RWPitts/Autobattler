@@ -1,0 +1,1815 @@
+fileFormatVersion: 2
+guid: 09ddabe8d4435ea48ae3182d007d9c88
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8616433267999612534
+    second: Heart_Bursts_Center_V1_0
+  - first:
+      213: -1070380819968805652
+    second: Heart_Bursts_Center_V1_1
+  - first:
+      213: 3908434616583992151
+    second: Heart_Bursts_Center_V1_2
+  - first:
+      213: 7022079619303227520
+    second: Heart_Bursts_Center_V1_3
+  - first:
+      213: 9356872048211699
+    second: Heart_Bursts_Center_V1_4
+  - first:
+      213: -4541227010630655609
+    second: Heart_Bursts_Center_V1_5
+  - first:
+      213: -5383402551158088639
+    second: Heart_Bursts_Center_V1_6
+  - first:
+      213: 2872143412577912702
+    second: Heart_Bursts_Center_V1_7
+  - first:
+      213: -2836523235721866440
+    second: Heart_Bursts_Center_V1_8
+  - first:
+      213: 6254716545239293395
+    second: Heart_Bursts_Center_V1_9
+  - first:
+      213: 6964553081970567994
+    second: Heart_Bursts_Center_V1_10
+  - first:
+      213: 2483474572371401548
+    second: Heart_Bursts_Center_V1_11
+  - first:
+      213: -1639151720353320109
+    second: Heart_Bursts_Center_V1_12
+  - first:
+      213: 4442733965002332460
+    second: Heart_Bursts_Center_V1_13
+  - first:
+      213: -3569276153424860438
+    second: Heart_Bursts_Center_V1_14
+  - first:
+      213: -654920046070680978
+    second: Heart_Bursts_Center_V1_15
+  - first:
+      213: -4140673226300483209
+    second: Heart_Bursts_Center_V1_16
+  - first:
+      213: -4488965247573222478
+    second: Heart_Bursts_Center_V1_17
+  - first:
+      213: 7210444998370648675
+    second: Heart_Bursts_Center_V1_18
+  - first:
+      213: -5957047032267808664
+    second: Heart_Bursts_Center_V1_19
+  - first:
+      213: 1025452853957802911
+    second: Heart_Bursts_Center_V1_20
+  - first:
+      213: -4404373389405203944
+    second: Heart_Bursts_Center_V1_21
+  - first:
+      213: 6597283840968161384
+    second: Heart_Bursts_Center_V1_22
+  - first:
+      213: 197040450570665401
+    second: Heart_Bursts_Center_V1_23
+  - first:
+      213: 2835608807968673015
+    second: Heart_Bursts_Center_V1_24
+  - first:
+      213: 6511009768563491035
+    second: Heart_Bursts_Center_V1_25
+  - first:
+      213: 5848221841633111616
+    second: Heart_Bursts_Center_V1_26
+  - first:
+      213: -8110387789065912169
+    second: Heart_Bursts_Center_V1_27
+  - first:
+      213: 3628302194067806399
+    second: Heart_Bursts_Center_V1_28
+  - first:
+      213: -9030613899113640961
+    second: Heart_Bursts_Center_V1_29
+  - first:
+      213: 7080532417540895258
+    second: Heart_Bursts_Center_V1_30
+  - first:
+      213: 3715481094238549572
+    second: Heart_Bursts_Center_V1_31
+  - first:
+      213: 2700821346905388883
+    second: Heart_Bursts_Center_V1_32
+  - first:
+      213: -1846703652976695716
+    second: Heart_Bursts_Center_V1_33
+  - first:
+      213: 4712206716342582291
+    second: Heart_Bursts_Center_V1_34
+  - first:
+      213: -3800366884176074688
+    second: Heart_Bursts_Center_V1_35
+  - first:
+      213: 2004158946762475990
+    second: Heart_Bursts_Center_V1_36
+  - first:
+      213: 5596044873192435921
+    second: Heart_Bursts_Center_V1_37
+  - first:
+      213: 1207318256564443823
+    second: Heart_Bursts_Center_V1_38
+  - first:
+      213: 8485940738493533457
+    second: Heart_Bursts_Center_V1_39
+  - first:
+      213: -4616984863764504426
+    second: Heart_Bursts_Center_V1_40
+  - first:
+      213: 2283204367715345696
+    second: Heart_Bursts_Center_V1_41
+  - first:
+      213: 8488563123250106194
+    second: Heart_Bursts_Center_V1_42
+  - first:
+      213: -5286969216306051238
+    second: Heart_Bursts_Center_V1_43
+  - first:
+      213: 147230972051563994
+    second: Heart_Bursts_Center_V1_44
+  - first:
+      213: 1773418987805305404
+    second: Heart_Bursts_Center_V1_45
+  - first:
+      213: 8749834620911159966
+    second: Heart_Bursts_Center_V1_46
+  - first:
+      213: -933838454925530364
+    second: Heart_Bursts_Center_V1_47
+  - first:
+      213: 2571587223679265556
+    second: Heart_Bursts_Center_V1_48
+  - first:
+      213: -2515785169742189280
+    second: Heart_Bursts_Center_V1_49
+  - first:
+      213: 3943679843132074761
+    second: Heart_Bursts_Center_V1_50
+  - first:
+      213: 3094031028670425206
+    second: Heart_Bursts_Center_V1_51
+  - first:
+      213: -1266892849935267697
+    second: Heart_Bursts_Center_V1_52
+  - first:
+      213: -2316059794255616069
+    second: Heart_Bursts_Center_V1_53
+  - first:
+      213: -572688856870951459
+    second: Heart_Bursts_Center_V1_54
+  - first:
+      213: -7978569261704788628
+    second: Heart_Bursts_Center_V1_55
+  - first:
+      213: 5898414233358768539
+    second: Heart_Bursts_Center_V1_56
+  - first:
+      213: -1975606833553998970
+    second: Heart_Bursts_Center_V1_57
+  - first:
+      213: 8882748325835659321
+    second: Heart_Bursts_Center_V1_58
+  - first:
+      213: 8283169555278690594
+    second: Heart_Bursts_Center_V1_59
+  - first:
+      213: 367202366628116280
+    second: Heart_Bursts_Center_V1_60
+  - first:
+      213: 6805418111725806463
+    second: Heart_Bursts_Center_V1_61
+  - first:
+      213: 6503419322029496666
+    second: Heart_Bursts_Center_V1_62
+  - first:
+      213: 5647762175004103433
+    second: Heart_Bursts_Center_V1_63
+  - first:
+      213: 5978668504060238178
+    second: Heart_Bursts_Center_V1_64
+  - first:
+      213: 8892733518931184393
+    second: Heart_Bursts_Center_V1_65
+  - first:
+      213: -3661541430019113719
+    second: Heart_Bursts_Center_V1_66
+  - first:
+      213: 6296308210226133311
+    second: Heart_Bursts_Center_V1_67
+  - first:
+      213: -6513726138852243189
+    second: Heart_Bursts_Center_V1_68
+  - first:
+      213: 3741839845248541076
+    second: Heart_Bursts_Center_V1_69
+  - first:
+      213: -7414946706106456189
+    second: Heart_Bursts_Center_V1_70
+  - first:
+      213: 6001588822061828112
+    second: Heart_Bursts_Center_V1_71
+  - first:
+      213: -5059783249850087799
+    second: Heart_Bursts_Center_V1_72
+  - first:
+      213: -3116427762760955809
+    second: Heart_Bursts_Center_V1_73
+  - first:
+      213: -8879759086369117814
+    second: Heart_Bursts_Center_V1_74
+  - first:
+      213: 4141833062929844559
+    second: Heart_Bursts_Center_V1_75
+  - first:
+      213: 155986515275924090
+    second: Heart_Bursts_Center_V1_76
+  - first:
+      213: 1032382253401232596
+    second: Heart_Bursts_Center_V1_77
+  - first:
+      213: -6221489605543539861
+    second: Heart_Bursts_Center_V1_78
+  - first:
+      213: 643631450022685706
+    second: Heart_Bursts_Center_V1_79
+  - first:
+      213: 4312810089890975280
+    second: Heart_Bursts_Center_V1_80
+  - first:
+      213: 7059925183069653630
+    second: Heart_Bursts_Center_V1_81
+  - first:
+      213: 8997040150589197192
+    second: Heart_Bursts_Center_V1_82
+  - first:
+      213: -3419372656976506887
+    second: Heart_Bursts_Center_V1_83
+  - first:
+      213: -9102710942546488958
+    second: Heart_Bursts_Center_V1_84
+  - first:
+      213: -4347650506090185591
+    second: Heart_Bursts_Center_V1_85
+  - first:
+      213: -1488958788755043800
+    second: Heart_Bursts_Center_V1_86
+  - first:
+      213: 8955727099052671532
+    second: Heart_Bursts_Center_V1_87
+  - first:
+      213: -4308852150650229779
+    second: Heart_Bursts_Center_V1_88
+  - first:
+      213: -4628063107154265513
+    second: Heart_Bursts_Center_V1_89
+  - first:
+      213: -7104006266654576189
+    second: Heart_Bursts_Center_V1_90
+  - first:
+      213: -2822079729795885779
+    second: Heart_Bursts_Center_V1_91
+  - first:
+      213: -4936210935058943899
+    second: Heart_Bursts_Center_V1_92
+  - first:
+      213: 5210446544442141621
+    second: Heart_Bursts_Center_V1_93
+  - first:
+      213: 5122159860754472012
+    second: Heart_Bursts_Center_V1_94
+  - first:
+      213: -4482033532849964901
+    second: Heart_Bursts_Center_V1_95
+  - first:
+      213: -4011838502509794977
+    second: Heart_Bursts_Center_V1_96
+  - first:
+      213: 486899844810725688
+    second: Heart_Bursts_Center_V1_97
+  - first:
+      213: -3565259304051454083
+    second: Heart_Bursts_Center_V1_98
+  - first:
+      213: -2032238681719541060
+    second: Heart_Bursts_Center_V1_99
+  - first:
+      213: -2338941526393201153
+    second: Heart_Bursts_Center_V1_100
+  - first:
+      213: 3529682268009939182
+    second: Heart_Bursts_Center_V1_101
+  - first:
+      213: -8254343012347719970
+    second: Heart_Bursts_Center_V1_102
+  - first:
+      213: 8528772388843963224
+    second: Heart_Bursts_Center_V1_103
+  - first:
+      213: -763766413576338537
+    second: Heart_Bursts_Center_V1_104
+  - first:
+      213: -1343316423993220932
+    second: Heart_Bursts_Center_V1_105
+  - first:
+      213: 3877043840293294174
+    second: Heart_Bursts_Center_V1_106
+  - first:
+      213: 3714874249392664671
+    second: Heart_Bursts_Center_V1_107
+  - first:
+      213: -5536661342780757079
+    second: Heart_Bursts_Center_V1_108
+  - first:
+      213: 1380897328411866837
+    second: Heart_Bursts_Center_V1_109
+  - first:
+      213: 2195162044956083971
+    second: Heart_Bursts_Center_V1_110
+  - first:
+      213: 7410527593471948871
+    second: Heart_Bursts_Center_V1_111
+  - first:
+      213: -8059483725856516948
+    second: Heart_Bursts_Center_V1_112
+  - first:
+      213: -8116355406548245897
+    second: Heart_Bursts_Center_V1_113
+  - first:
+      213: 543307937318103890
+    second: Heart_Bursts_Center_V1_114
+  - first:
+      213: -7925544868370146930
+    second: Heart_Bursts_Center_V1_115
+  - first:
+      213: -7235918844400973079
+    second: Heart_Bursts_Center_V1_116
+  - first:
+      213: -1158562723556433663
+    second: Heart_Bursts_Center_V1_117
+  - first:
+      213: -5204864580364144506
+    second: Heart_Bursts_Center_V1_118
+  - first:
+      213: -8345430677196953688
+    second: Heart_Bursts_Center_V1_119
+  - first:
+      213: -5033644334119512605
+    second: Heart_Bursts_Center_V1_120
+  - first:
+      213: -2860572695848022265
+    second: Heart_Bursts_Center_V1_121
+  - first:
+      213: -5662155384945528200
+    second: Heart_Bursts_Center_V1_122
+  - first:
+      213: -2501348488234243223
+    second: Heart_Bursts_Center_V1_123
+  - first:
+      213: -4317122247342169975
+    second: Heart_Bursts_Center_V1_124
+  - first:
+      213: -7506620684630376871
+    second: Heart_Bursts_Center_V1_125
+  - first:
+      213: -7758015983778243367
+    second: Heart_Bursts_Center_V1_126
+  - first:
+      213: 698135678426664146
+    second: Heart_Bursts_Center_V1_127
+  - first:
+      213: 4238282052503787183
+    second: Heart_Bursts_Center_V1_128
+  - first:
+      213: 957096038872666950
+    second: Heart_Bursts_Center_V1_129
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76a3c860d3a125047b41cc8768f89bc3
+      internalID: 418050595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 828e61ff38c0a9142b278f67b9f34ba7
+      internalID: 1447244290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba9a151d88f510747af9945e1413a011
+      internalID: -575295507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 343a301d2f2247d45b4dcb5dd65a8b62
+      internalID: 966777529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 88a509473cb78c7409b7a925ab6ed17a
+      internalID: -1140829943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f2fbb731bd045b49bc7d84575a63fe6
+      internalID: -265014157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6726c9bf0758b3f4fa714631ee268603
+      internalID: -406102613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e4a9d3baaa46dbc46b84dbcaff769285
+      internalID: -358448211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddfa04447b45dd143847af2dd783e842
+      internalID: 309005388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db8c40cdcc17b5240921219553f623f5
+      internalID: -995823496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a183f17b240f99545b253f8861fcb138
+      internalID: 6964553081970567994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ad07189ff7fc424ba2668d691cbbdfc
+      internalID: 2483474572371401548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6027c04465053142b9205a4236bf88e
+      internalID: -1639151720353320109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e6e1828d261fe64e91a6695d034f352
+      internalID: 4442733965002332460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74fd651ff28f5794fad7e54f4d0cafc3
+      internalID: -3569276153424860438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9afdd70c7fd86e45b35dea648e4f472
+      internalID: -654920046070680978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 384899515abb7264993c7bfe75812eff
+      internalID: -4140673226300483209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30091efe95c9f644698ac17c81a6ad32
+      internalID: -4488965247573222478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa06598d31148744fa17ccd721c6c6dd
+      internalID: 7210444998370648675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39fd8844260e9c147b025a2f2d249b21
+      internalID: -5957047032267808664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71bb9b08f1ea5f34fbb05b01f858f0bd
+      internalID: 1025452853957802911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a95ac230e3f537147a15c044a129e1d5
+      internalID: -4404373389405203944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c576b862dab5c845887c588e8254633
+      internalID: 6597283840968161384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66f012606c9983045888f07383487aad
+      internalID: 197040450570665401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afa8ec27ee78eb24d9decfe8ae766364
+      internalID: 2835608807968673015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a13ef6a5b6b47d42825c53d0f8369b7
+      internalID: 6511009768563491035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95d28226688fcec47a75cc8e34529c51
+      internalID: 5848221841633111616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 027a9bbd4e2782d49bd0fcfede65bb52
+      internalID: -8110387789065912169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27baba6630bff0b46a3181d395e7db73
+      internalID: 3628302194067806399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b6da3315b4a3ce143acf06b3b2b7e9f4
+      internalID: -9030613899113640961
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc96b190d3419b447a7d09f02edb0c54
+      internalID: 7080532417540895258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae4de436bd6b6b47965a2c0d580ee6c
+      internalID: 3715481094238549572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98a031bf92e9e53479a60ee98da17463
+      internalID: 2700821346905388883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 39767176a56215d45b2378ecb3942821
+      internalID: -1846703652976695716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1c459b900070ba45a1870226b5ca47f
+      internalID: 4712206716342582291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3fed4681172e174f8b5bd8229864e42
+      internalID: -3800366884176074688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a10d2907322508c4d9989439cfe77b31
+      internalID: 2004158946762475990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26639154d2c4f7b45a1f783ab3d40ab1
+      internalID: 5596044873192435921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a87aaa5fd120dfd4184fd58a1e8dabef
+      internalID: 1207318256564443823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d16a7a0bd997c644e924a8a57f04b9b5
+      internalID: 8485940738493533457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d35a26f9f727554886b2bf4782564c9
+      internalID: -4616984863764504426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b919594808510994aaf1b4457821646c
+      internalID: 2283204367715345696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95f3e7d64e3090d43839cfbc0165912f
+      internalID: 8488563123250106194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bfc302e065a312419f4e45f0c43b804
+      internalID: -5286969216306051238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8b347922cf017643bd062ea64acb87e
+      internalID: 147230972051563994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1893190eeffa6354489cca0687e8fdb4
+      internalID: 1773418987805305404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13f7fbaef013e674990894fd0259a4e0
+      internalID: 8749834620911159966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54fd337b7eb7c7140861eafb49c2b2da
+      internalID: -933838454925530364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7a1f9fabdef10ee479b9fd8002655959
+      internalID: 2571587223679265556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 825b3317716f0e34a87172f9097c1e88
+      internalID: -2515785169742189280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d04c904378296ee4083cbf2dbdd197e3
+      internalID: 3943679843132074761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f901f831026d094ea7df7f6d34c2ec4
+      internalID: 3094031028670425206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Heart_Bursts_Center_V1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 448bce4c82c125344a41bd4551e27ee3
+      internalID: -1266892849935267697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 922d887a57d1c564badf63b39f4cedea
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Heart_Bursts_Center_V1_0: 8616433267999612534
+      Heart_Bursts_Center_V1_00: 418050595
+      Heart_Bursts_Center_V1_01: 1447244290
+      Heart_Bursts_Center_V1_02: -575295507
+      Heart_Bursts_Center_V1_03: 966777529
+      Heart_Bursts_Center_V1_04: -1140829943
+      Heart_Bursts_Center_V1_05: -265014157
+      Heart_Bursts_Center_V1_06: -406102613
+      Heart_Bursts_Center_V1_07: -358448211
+      Heart_Bursts_Center_V1_08: 309005388
+      Heart_Bursts_Center_V1_09: -995823496
+      Heart_Bursts_Center_V1_1: -1070380819968805652
+      Heart_Bursts_Center_V1_10: 6964553081970567994
+      Heart_Bursts_Center_V1_100: -2338941526393201153
+      Heart_Bursts_Center_V1_101: 3529682268009939182
+      Heart_Bursts_Center_V1_102: -8254343012347719970
+      Heart_Bursts_Center_V1_103: 8528772388843963224
+      Heart_Bursts_Center_V1_104: -763766413576338537
+      Heart_Bursts_Center_V1_105: -1343316423993220932
+      Heart_Bursts_Center_V1_106: 3877043840293294174
+      Heart_Bursts_Center_V1_107: 3714874249392664671
+      Heart_Bursts_Center_V1_108: -5536661342780757079
+      Heart_Bursts_Center_V1_109: 1380897328411866837
+      Heart_Bursts_Center_V1_11: 2483474572371401548
+      Heart_Bursts_Center_V1_110: 2195162044956083971
+      Heart_Bursts_Center_V1_111: 7410527593471948871
+      Heart_Bursts_Center_V1_112: -8059483725856516948
+      Heart_Bursts_Center_V1_113: -8116355406548245897
+      Heart_Bursts_Center_V1_114: 543307937318103890
+      Heart_Bursts_Center_V1_115: -7925544868370146930
+      Heart_Bursts_Center_V1_116: -7235918844400973079
+      Heart_Bursts_Center_V1_117: -1158562723556433663
+      Heart_Bursts_Center_V1_118: -5204864580364144506
+      Heart_Bursts_Center_V1_119: -8345430677196953688
+      Heart_Bursts_Center_V1_12: -1639151720353320109
+      Heart_Bursts_Center_V1_120: -5033644334119512605
+      Heart_Bursts_Center_V1_121: -2860572695848022265
+      Heart_Bursts_Center_V1_122: -5662155384945528200
+      Heart_Bursts_Center_V1_123: -2501348488234243223
+      Heart_Bursts_Center_V1_124: -4317122247342169975
+      Heart_Bursts_Center_V1_125: -7506620684630376871
+      Heart_Bursts_Center_V1_126: -7758015983778243367
+      Heart_Bursts_Center_V1_127: 698135678426664146
+      Heart_Bursts_Center_V1_128: 4238282052503787183
+      Heart_Bursts_Center_V1_129: 957096038872666950
+      Heart_Bursts_Center_V1_13: 4442733965002332460
+      Heart_Bursts_Center_V1_14: -3569276153424860438
+      Heart_Bursts_Center_V1_15: -654920046070680978
+      Heart_Bursts_Center_V1_16: -4140673226300483209
+      Heart_Bursts_Center_V1_17: -4488965247573222478
+      Heart_Bursts_Center_V1_18: 7210444998370648675
+      Heart_Bursts_Center_V1_19: -5957047032267808664
+      Heart_Bursts_Center_V1_2: 3908434616583992151
+      Heart_Bursts_Center_V1_20: 1025452853957802911
+      Heart_Bursts_Center_V1_21: -4404373389405203944
+      Heart_Bursts_Center_V1_22: 6597283840968161384
+      Heart_Bursts_Center_V1_23: 197040450570665401
+      Heart_Bursts_Center_V1_24: 2835608807968673015
+      Heart_Bursts_Center_V1_25: 6511009768563491035
+      Heart_Bursts_Center_V1_26: 5848221841633111616
+      Heart_Bursts_Center_V1_27: -8110387789065912169
+      Heart_Bursts_Center_V1_28: 3628302194067806399
+      Heart_Bursts_Center_V1_29: -9030613899113640961
+      Heart_Bursts_Center_V1_3: 7022079619303227520
+      Heart_Bursts_Center_V1_30: 7080532417540895258
+      Heart_Bursts_Center_V1_31: 3715481094238549572
+      Heart_Bursts_Center_V1_32: 2700821346905388883
+      Heart_Bursts_Center_V1_33: -1846703652976695716
+      Heart_Bursts_Center_V1_34: 4712206716342582291
+      Heart_Bursts_Center_V1_35: -3800366884176074688
+      Heart_Bursts_Center_V1_36: 2004158946762475990
+      Heart_Bursts_Center_V1_37: 5596044873192435921
+      Heart_Bursts_Center_V1_38: 1207318256564443823
+      Heart_Bursts_Center_V1_39: 8485940738493533457
+      Heart_Bursts_Center_V1_4: 9356872048211699
+      Heart_Bursts_Center_V1_40: -4616984863764504426
+      Heart_Bursts_Center_V1_41: 2283204367715345696
+      Heart_Bursts_Center_V1_42: 8488563123250106194
+      Heart_Bursts_Center_V1_43: -5286969216306051238
+      Heart_Bursts_Center_V1_44: 147230972051563994
+      Heart_Bursts_Center_V1_45: 1773418987805305404
+      Heart_Bursts_Center_V1_46: 8749834620911159966
+      Heart_Bursts_Center_V1_47: -933838454925530364
+      Heart_Bursts_Center_V1_48: 2571587223679265556
+      Heart_Bursts_Center_V1_49: -2515785169742189280
+      Heart_Bursts_Center_V1_5: -4541227010630655609
+      Heart_Bursts_Center_V1_50: 3943679843132074761
+      Heart_Bursts_Center_V1_51: 3094031028670425206
+      Heart_Bursts_Center_V1_52: -1266892849935267697
+      Heart_Bursts_Center_V1_53: -2316059794255616069
+      Heart_Bursts_Center_V1_54: -572688856870951459
+      Heart_Bursts_Center_V1_55: -7978569261704788628
+      Heart_Bursts_Center_V1_56: 5898414233358768539
+      Heart_Bursts_Center_V1_57: -1975606833553998970
+      Heart_Bursts_Center_V1_58: 8882748325835659321
+      Heart_Bursts_Center_V1_59: 8283169555278690594
+      Heart_Bursts_Center_V1_6: -5383402551158088639
+      Heart_Bursts_Center_V1_60: 367202366628116280
+      Heart_Bursts_Center_V1_61: 6805418111725806463
+      Heart_Bursts_Center_V1_62: 6503419322029496666
+      Heart_Bursts_Center_V1_63: 5647762175004103433
+      Heart_Bursts_Center_V1_64: 5978668504060238178
+      Heart_Bursts_Center_V1_65: 8892733518931184393
+      Heart_Bursts_Center_V1_66: -3661541430019113719
+      Heart_Bursts_Center_V1_67: 6296308210226133311
+      Heart_Bursts_Center_V1_68: -6513726138852243189
+      Heart_Bursts_Center_V1_69: 3741839845248541076
+      Heart_Bursts_Center_V1_7: 2872143412577912702
+      Heart_Bursts_Center_V1_70: -7414946706106456189
+      Heart_Bursts_Center_V1_71: 6001588822061828112
+      Heart_Bursts_Center_V1_72: -5059783249850087799
+      Heart_Bursts_Center_V1_73: -3116427762760955809
+      Heart_Bursts_Center_V1_74: -8879759086369117814
+      Heart_Bursts_Center_V1_75: 4141833062929844559
+      Heart_Bursts_Center_V1_76: 155986515275924090
+      Heart_Bursts_Center_V1_77: 1032382253401232596
+      Heart_Bursts_Center_V1_78: -6221489605543539861
+      Heart_Bursts_Center_V1_79: 643631450022685706
+      Heart_Bursts_Center_V1_8: -2836523235721866440
+      Heart_Bursts_Center_V1_80: 4312810089890975280
+      Heart_Bursts_Center_V1_81: 7059925183069653630
+      Heart_Bursts_Center_V1_82: 8997040150589197192
+      Heart_Bursts_Center_V1_83: -3419372656976506887
+      Heart_Bursts_Center_V1_84: -9102710942546488958
+      Heart_Bursts_Center_V1_85: -4347650506090185591
+      Heart_Bursts_Center_V1_86: -1488958788755043800
+      Heart_Bursts_Center_V1_87: 8955727099052671532
+      Heart_Bursts_Center_V1_88: -4308852150650229779
+      Heart_Bursts_Center_V1_89: -4628063107154265513
+      Heart_Bursts_Center_V1_9: 6254716545239293395
+      Heart_Bursts_Center_V1_90: -7104006266654576189
+      Heart_Bursts_Center_V1_91: -2822079729795885779
+      Heart_Bursts_Center_V1_92: -4936210935058943899
+      Heart_Bursts_Center_V1_93: 5210446544442141621
+      Heart_Bursts_Center_V1_94: 5122159860754472012
+      Heart_Bursts_Center_V1_95: -4482033532849964901
+      Heart_Bursts_Center_V1_96: -4011838502509794977
+      Heart_Bursts_Center_V1_97: 486899844810725688
+      Heart_Bursts_Center_V1_98: -3565259304051454083
+      Heart_Bursts_Center_V1_99: -2032238681719541060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1559 @@
+fileFormatVersion: 2
+guid: cebf999bbc0bc3a4a8e72590aa98081b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8780407547237057118
+    second: Impact_Darkness_Lv1_0
+  - first:
+      213: -6827626513119225719
+    second: Impact_Darkness_Lv1_1
+  - first:
+      213: -1485218097773405419
+    second: Impact_Darkness_Lv1_2
+  - first:
+      213: -287309978247742541
+    second: Impact_Darkness_Lv1_3
+  - first:
+      213: -2461937351490061672
+    second: Impact_Darkness_Lv1_4
+  - first:
+      213: -5737760551246327321
+    second: Impact_Darkness_Lv1_5
+  - first:
+      213: -5514741385940099754
+    second: Impact_Darkness_Lv1_6
+  - first:
+      213: -7232176748117902990
+    second: Impact_Darkness_Lv1_7
+  - first:
+      213: 1800797945688990315
+    second: Impact_Darkness_Lv1_8
+  - first:
+      213: -399078323663790818
+    second: Impact_Darkness_Lv1_9
+  - first:
+      213: -2604613643233784335
+    second: Impact_Darkness_Lv1_10
+  - first:
+      213: -1919957774065610534
+    second: Impact_Darkness_Lv1_11
+  - first:
+      213: -2282347597610321933
+    second: Impact_Darkness_Lv1_12
+  - first:
+      213: -6080141693743735037
+    second: Impact_Darkness_Lv1_13
+  - first:
+      213: -3890110279359219806
+    second: Impact_Darkness_Lv1_14
+  - first:
+      213: 1720831163179805400
+    second: Impact_Darkness_Lv1_15
+  - first:
+      213: -4236669442626346951
+    second: Impact_Darkness_Lv1_16
+  - first:
+      213: 1425518247381313858
+    second: Impact_Darkness_Lv1_17
+  - first:
+      213: 2990801090664163193
+    second: Impact_Darkness_Lv1_18
+  - first:
+      213: 3380095032539289669
+    second: Impact_Darkness_Lv1_19
+  - first:
+      213: 5703542467261304879
+    second: Impact_Darkness_Lv1_20
+  - first:
+      213: 1071447990923870894
+    second: Impact_Darkness_Lv1_21
+  - first:
+      213: -6835575574197636471
+    second: Impact_Darkness_Lv1_22
+  - first:
+      213: 496635592438744569
+    second: Impact_Darkness_Lv1_23
+  - first:
+      213: -264422979492090541
+    second: Impact_Darkness_Lv1_24
+  - first:
+      213: 1993990512891210775
+    second: Impact_Darkness_Lv1_25
+  - first:
+      213: -1412527052793506517
+    second: Impact_Darkness_Lv1_26
+  - first:
+      213: 8594545091763938844
+    second: Impact_Darkness_Lv1_27
+  - first:
+      213: 2826562161011271712
+    second: Impact_Darkness_Lv1_28
+  - first:
+      213: -102897237491634055
+    second: Impact_Darkness_Lv1_29
+  - first:
+      213: 5960687927941440756
+    second: Impact_Darkness_Lv1_30
+  - first:
+      213: 701284932112146348
+    second: Impact_Darkness_Lv1_31
+  - first:
+      213: 7492453313037886310
+    second: Impact_Darkness_Lv1_32
+  - first:
+      213: -7141541401898665201
+    second: Impact_Darkness_Lv1_33
+  - first:
+      213: -3459414816454171565
+    second: Impact_Darkness_Lv1_34
+  - first:
+      213: 2555508059662012316
+    second: Impact_Darkness_Lv1_35
+  - first:
+      213: 7301930537839848428
+    second: Impact_Darkness_Lv1_36
+  - first:
+      213: -6809054789979992557
+    second: Impact_Darkness_Lv1_37
+  - first:
+      213: -7870127751115724390
+    second: Impact_Darkness_Lv1_38
+  - first:
+      213: -8871582856932935177
+    second: Impact_Darkness_Lv1_39
+  - first:
+      213: -977839016379516983
+    second: Impact_Darkness_Lv1_40
+  - first:
+      213: 927870524224398556
+    second: Impact_Darkness_Lv1_41
+  - first:
+      213: -5758561749677740766
+    second: Impact_Darkness_Lv1_42
+  - first:
+      213: -238622984594476977
+    second: Impact_Darkness_Lv1_43
+  - first:
+      213: 921583460592577915
+    second: Impact_Darkness_Lv1_44
+  - first:
+      213: -2316299125558789762
+    second: Impact_Darkness_Lv1_45
+  - first:
+      213: 5659306703904709781
+    second: Impact_Darkness_Lv1_46
+  - first:
+      213: -862810663481142120
+    second: Impact_Darkness_Lv1_47
+  - first:
+      213: -6504521680929410051
+    second: Impact_Darkness_Lv1_48
+  - first:
+      213: 7751109805538535593
+    second: Impact_Darkness_Lv1_49
+  - first:
+      213: 1887317815231377837
+    second: Impact_Darkness_Lv1_50
+  - first:
+      213: -7047386189459445848
+    second: Impact_Darkness_Lv1_51
+  - first:
+      213: -7220760792997420998
+    second: Impact_Darkness_Lv1_52
+  - first:
+      213: -5501395421984370505
+    second: Impact_Darkness_Lv1_53
+  - first:
+      213: 178108293010482185
+    second: Impact_Darkness_Lv1_54
+  - first:
+      213: -4082204876283794598
+    second: Impact_Darkness_Lv1_55
+  - first:
+      213: -3557405131515084754
+    second: Impact_Darkness_Lv1_56
+  - first:
+      213: 4201743228991799019
+    second: Impact_Darkness_Lv1_57
+  - first:
+      213: -570729192453438862
+    second: Impact_Darkness_Lv1_58
+  - first:
+      213: -5455209551332479669
+    second: Impact_Darkness_Lv1_59
+  - first:
+      213: -2894775536645847695
+    second: Impact_Darkness_Lv1_60
+  - first:
+      213: -6858179469729540755
+    second: Impact_Darkness_Lv1_61
+  - first:
+      213: -2167050302573384696
+    second: Impact_Darkness_Lv1_62
+  - first:
+      213: -9077853963300041669
+    second: Impact_Darkness_Lv1_63
+  - first:
+      213: -8834646733006791899
+    second: Impact_Darkness_Lv1_64
+  - first:
+      213: 7947384998625332770
+    second: Impact_Darkness_Lv1_65
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7565918a50626a43b77ba12453d2591
+      internalID: -82469680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 520bbef9dcd0400408362e2349bb2c84
+      internalID: 1947848088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe9657e58b110b149b8bb82e23fe2486
+      internalID: 1185529372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4654a25edee9ad44a159a9a58405d17
+      internalID: -1120718163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fbdb4de950e7ac49a7299661973fcdb
+      internalID: -1701674750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54f84412c32908f429da67cd4d81028d
+      internalID: 1145910491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0334589dfc246848b6f6778ea7aa20b
+      internalID: -2003911003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e180f2822d7382f4dbdbe23f4d949bc6
+      internalID: 1297851889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: acc0f3e5e116d404991f34a6729bc4fc
+      internalID: 1204125718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67e5ab85e3dd18a40be2f916020ace9a
+      internalID: 322561424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 426293219a3d6184eb65109f6293de91
+      internalID: -2604613643233784335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a17ff80aef1acb48909563a3ed323d0
+      internalID: -1919957774065610534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0360a4f068684ed4a999a78c241522b8
+      internalID: -2282347597610321933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15abe0e21583bd74091befdfabe79dd1
+      internalID: -6080141693743735037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d04405db571e930498e9c5312992b03f
+      internalID: -3890110279359219806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 689c96a16ab89764491a7a3341192f04
+      internalID: 1720831163179805400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 046538782c922024998b045230210b71
+      internalID: -4236669442626346951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2db94de3aba88314e85a03e0d81b9f5e
+      internalID: 1425518247381313858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90809e56bfbd44845ae10a30111280ac
+      internalID: 2990801090664163193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 293b6f916b20b0343af3da852996880a
+      internalID: 3380095032539289669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd98ae95deea6dc40a0ea4b6a3f2d37d
+      internalID: 5703542467261304879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c93a4e2f9e365a4db92ffb6c7a610b6
+      internalID: 1071447990923870894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fc699a6bfacdea4ebf4b8587fd62d24
+      internalID: -6835575574197636471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 834a398b89fc39c45a0c9225aa5590f1
+      internalID: 496635592438744569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2bf661ddfdc30644b71e0ffa7f642a3
+      internalID: -264422979492090541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 528e3c7963d6ec3488345c3c193b4a56
+      internalID: 1993990512891210775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ac4681ac16cfcf4eb595cdb4b2207a4
+      internalID: -1412527052793506517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddb05bd6de6b5b343949939646e3e287
+      internalID: 8594545091763938844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a094bdc04563d44690d4253bc5d4b7a
+      internalID: 2826562161011271712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4802190deb0f2794cb21cd06c7a901b8
+      internalID: -102897237491634055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e0b0ba5d614d664f8796f137c317b45
+      internalID: 5960687927941440756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bd6ea46d97bee44995340c03dfb70f5
+      internalID: 701284932112146348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 477618ba5952eff408aea82c6f2c9791
+      internalID: 7492453313037886310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f9384e5f59f57e4f8ab62b3058925f4
+      internalID: -7141541401898665201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b00487dea64ba0741a7785a7dc7e8895
+      internalID: -3459414816454171565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4de622aa0455343408e9284f9c767500
+      internalID: 2555508059662012316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2d35446b2ae8ba4bb9edc18f76b54d2
+      internalID: 7301930537839848428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e022a4f450341b340b441e07f42288b5
+      internalID: -6809054789979992557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdcd4f3ed1d8f55448d38cc502eb9488
+      internalID: -7870127751115724390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3d9d228424c14a4da73f61e073127ef
+      internalID: -8871582856932935177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d13270fab9d5ca4db87fa9120dbcf39
+      internalID: -977839016379516983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f9f273937f9074fbd998b78c251dcf
+      internalID: 927870524224398556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2c2ffa0e642f9143a1949521697e4e5
+      internalID: -5758561749677740766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fcb786ec61fcf145b1747cbe5f85868
+      internalID: -238622984594476977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1be5a9668ee73f42af610e9d6e151de
+      internalID: 921583460592577915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d17c06d1555a51a499d4125d04f26890
+      internalID: -2316299125558789762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c38defacfc534eb40983bff0eac8b1b9
+      internalID: 5659306703904709781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0167ebdd733c2924fbd929a716b0517b
+      internalID: -862810663481142120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd45c6b5b85a6a1478c739f29a54e44b
+      internalID: -6504521680929410051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f6dc610fc6f7a3458d2fe1737cb78ae
+      internalID: 7751109805538535593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 234a9199dcd515e4f81b73e0aade4131
+      internalID: 1887317815231377837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9c495855263e8d44bd3d37b56fd61df
+      internalID: -7047386189459445848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Darkness_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b207eeb45f34e184ebe644a3da07dc6b
+      internalID: -7220760792997420998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 6b41cb7e62d5b9c48b1f29c699f197b9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Darkness_Lv1_0: -8780407547237057118
+      Impact_Darkness_Lv1_00: -82469680
+      Impact_Darkness_Lv1_01: 1947848088
+      Impact_Darkness_Lv1_02: 1185529372
+      Impact_Darkness_Lv1_03: -1120718163
+      Impact_Darkness_Lv1_04: -1701674750
+      Impact_Darkness_Lv1_05: 1145910491
+      Impact_Darkness_Lv1_06: -2003911003
+      Impact_Darkness_Lv1_07: 1297851889
+      Impact_Darkness_Lv1_08: 1204125718
+      Impact_Darkness_Lv1_09: 322561424
+      Impact_Darkness_Lv1_1: -6827626513119225719
+      Impact_Darkness_Lv1_10: -2604613643233784335
+      Impact_Darkness_Lv1_11: -1919957774065610534
+      Impact_Darkness_Lv1_12: -2282347597610321933
+      Impact_Darkness_Lv1_13: -6080141693743735037
+      Impact_Darkness_Lv1_14: -3890110279359219806
+      Impact_Darkness_Lv1_15: 1720831163179805400
+      Impact_Darkness_Lv1_16: -4236669442626346951
+      Impact_Darkness_Lv1_17: 1425518247381313858
+      Impact_Darkness_Lv1_18: 2990801090664163193
+      Impact_Darkness_Lv1_19: 3380095032539289669
+      Impact_Darkness_Lv1_2: -1485218097773405419
+      Impact_Darkness_Lv1_20: 5703542467261304879
+      Impact_Darkness_Lv1_21: 1071447990923870894
+      Impact_Darkness_Lv1_22: -6835575574197636471
+      Impact_Darkness_Lv1_23: 496635592438744569
+      Impact_Darkness_Lv1_24: -264422979492090541
+      Impact_Darkness_Lv1_25: 1993990512891210775
+      Impact_Darkness_Lv1_26: -1412527052793506517
+      Impact_Darkness_Lv1_27: 8594545091763938844
+      Impact_Darkness_Lv1_28: 2826562161011271712
+      Impact_Darkness_Lv1_29: -102897237491634055
+      Impact_Darkness_Lv1_3: -287309978247742541
+      Impact_Darkness_Lv1_30: 5960687927941440756
+      Impact_Darkness_Lv1_31: 701284932112146348
+      Impact_Darkness_Lv1_32: 7492453313037886310
+      Impact_Darkness_Lv1_33: -7141541401898665201
+      Impact_Darkness_Lv1_34: -3459414816454171565
+      Impact_Darkness_Lv1_35: 2555508059662012316
+      Impact_Darkness_Lv1_36: 7301930537839848428
+      Impact_Darkness_Lv1_37: -6809054789979992557
+      Impact_Darkness_Lv1_38: -7870127751115724390
+      Impact_Darkness_Lv1_39: -8871582856932935177
+      Impact_Darkness_Lv1_4: -2461937351490061672
+      Impact_Darkness_Lv1_40: -977839016379516983
+      Impact_Darkness_Lv1_41: 927870524224398556
+      Impact_Darkness_Lv1_42: -5758561749677740766
+      Impact_Darkness_Lv1_43: -238622984594476977
+      Impact_Darkness_Lv1_44: 921583460592577915
+      Impact_Darkness_Lv1_45: -2316299125558789762
+      Impact_Darkness_Lv1_46: 5659306703904709781
+      Impact_Darkness_Lv1_47: -862810663481142120
+      Impact_Darkness_Lv1_48: -6504521680929410051
+      Impact_Darkness_Lv1_49: 7751109805538535593
+      Impact_Darkness_Lv1_5: -5737760551246327321
+      Impact_Darkness_Lv1_50: 1887317815231377837
+      Impact_Darkness_Lv1_51: -7047386189459445848
+      Impact_Darkness_Lv1_52: -7220760792997420998
+      Impact_Darkness_Lv1_53: -5501395421984370505
+      Impact_Darkness_Lv1_54: 178108293010482185
+      Impact_Darkness_Lv1_55: -4082204876283794598
+      Impact_Darkness_Lv1_56: -3557405131515084754
+      Impact_Darkness_Lv1_57: 4201743228991799019
+      Impact_Darkness_Lv1_58: -570729192453438862
+      Impact_Darkness_Lv1_59: -5455209551332479669
+      Impact_Darkness_Lv1_6: -5514741385940099754
+      Impact_Darkness_Lv1_60: -2894775536645847695
+      Impact_Darkness_Lv1_61: -6858179469729540755
+      Impact_Darkness_Lv1_62: -2167050302573384696
+      Impact_Darkness_Lv1_63: -9077853963300041669
+      Impact_Darkness_Lv1_64: -8834646733006791899
+      Impact_Darkness_Lv1_65: 7947384998625332770
+      Impact_Darkness_Lv1_7: -7232176748117902990
+      Impact_Darkness_Lv1_8: 1800797945688990315
+      Impact_Darkness_Lv1_9: -399078323663790818
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

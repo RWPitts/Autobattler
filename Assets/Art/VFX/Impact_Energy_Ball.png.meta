@@ -1,0 +1,1663 @@
+fileFormatVersion: 2
+guid: 4896c4b73acc07645b49a66804b93ea9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6684786165928043031
+    second: Impact_Energy_Ball_0
+  - first:
+      213: -5174301170453894771
+    second: Impact_Energy_Ball_1
+  - first:
+      213: 5340303638014514481
+    second: Impact_Energy_Ball_2
+  - first:
+      213: -4162369446215681312
+    second: Impact_Energy_Ball_3
+  - first:
+      213: -180168933649661613
+    second: Impact_Energy_Ball_4
+  - first:
+      213: 8419513605022151427
+    second: Impact_Energy_Ball_5
+  - first:
+      213: 6689424562737710077
+    second: Impact_Energy_Ball_6
+  - first:
+      213: 671907574462256911
+    second: Impact_Energy_Ball_7
+  - first:
+      213: 8154956975986666320
+    second: Impact_Energy_Ball_8
+  - first:
+      213: 5334293788165435340
+    second: Impact_Energy_Ball_9
+  - first:
+      213: -248819506931829774
+    second: Impact_Energy_Ball_10
+  - first:
+      213: -2784412051579459186
+    second: Impact_Energy_Ball_11
+  - first:
+      213: 4723844730721043634
+    second: Impact_Energy_Ball_12
+  - first:
+      213: -151183147949422355
+    second: Impact_Energy_Ball_13
+  - first:
+      213: -6164276056199279662
+    second: Impact_Energy_Ball_14
+  - first:
+      213: -5609254044257406544
+    second: Impact_Energy_Ball_15
+  - first:
+      213: -4228758014499604999
+    second: Impact_Energy_Ball_16
+  - first:
+      213: -1470193730428657855
+    second: Impact_Energy_Ball_17
+  - first:
+      213: -1957068640108481483
+    second: Impact_Energy_Ball_18
+  - first:
+      213: 2617096228817839604
+    second: Impact_Energy_Ball_19
+  - first:
+      213: 1363636897349143417
+    second: Impact_Energy_Ball_20
+  - first:
+      213: -4165650038896826761
+    second: Impact_Energy_Ball_21
+  - first:
+      213: -6449112196336490531
+    second: Impact_Energy_Ball_22
+  - first:
+      213: -7814094792186007410
+    second: Impact_Energy_Ball_23
+  - first:
+      213: 848712652966133789
+    second: Impact_Energy_Ball_24
+  - first:
+      213: 2580166057610841285
+    second: Impact_Energy_Ball_25
+  - first:
+      213: -2154486374655617414
+    second: Impact_Energy_Ball_26
+  - first:
+      213: 8804640443806653520
+    second: Impact_Energy_Ball_27
+  - first:
+      213: 9215172593110581378
+    second: Impact_Energy_Ball_28
+  - first:
+      213: 3561032214568841435
+    second: Impact_Energy_Ball_29
+  - first:
+      213: -2777395081422822706
+    second: Impact_Energy_Ball_30
+  - first:
+      213: -5368954739724557629
+    second: Impact_Energy_Ball_31
+  - first:
+      213: 889296135943914819
+    second: Impact_Energy_Ball_32
+  - first:
+      213: 6080927576361034774
+    second: Impact_Energy_Ball_33
+  - first:
+      213: -1603155031608159673
+    second: Impact_Energy_Ball_34
+  - first:
+      213: -2680774977153984166
+    second: Impact_Energy_Ball_35
+  - first:
+      213: 7659719576840147419
+    second: Impact_Energy_Ball_36
+  - first:
+      213: 5760634291622445547
+    second: Impact_Energy_Ball_37
+  - first:
+      213: 1732091094713749954
+    second: Impact_Energy_Ball_38
+  - first:
+      213: -1853217726845744568
+    second: Impact_Energy_Ball_39
+  - first:
+      213: -6828012643042161780
+    second: Impact_Energy_Ball_40
+  - first:
+      213: -8951292876203280030
+    second: Impact_Energy_Ball_41
+  - first:
+      213: 8299327574687345631
+    second: Impact_Energy_Ball_42
+  - first:
+      213: -1817448851081864365
+    second: Impact_Energy_Ball_43
+  - first:
+      213: -300882115264245456
+    second: Impact_Energy_Ball_44
+  - first:
+      213: -6475158948067904181
+    second: Impact_Energy_Ball_45
+  - first:
+      213: -2318272671071287436
+    second: Impact_Energy_Ball_46
+  - first:
+      213: -6688709154933075296
+    second: Impact_Energy_Ball_47
+  - first:
+      213: -1135808431738918092
+    second: Impact_Energy_Ball_48
+  - first:
+      213: 6353668173328287248
+    second: Impact_Energy_Ball_49
+  - first:
+      213: 8949673095159243861
+    second: Impact_Energy_Ball_50
+  - first:
+      213: 4205017068531658582
+    second: Impact_Energy_Ball_51
+  - first:
+      213: 8501170424538002988
+    second: Impact_Energy_Ball_52
+  - first:
+      213: -6774163126069982480
+    second: Impact_Energy_Ball_53
+  - first:
+      213: 1190245463341754340
+    second: Impact_Energy_Ball_54
+  - first:
+      213: -6606056259245592468
+    second: Impact_Energy_Ball_55
+  - first:
+      213: -112994061255432453
+    second: Impact_Energy_Ball_56
+  - first:
+      213: -2772404226721044506
+    second: Impact_Energy_Ball_57
+  - first:
+      213: 8595008556150596755
+    second: Impact_Energy_Ball_58
+  - first:
+      213: -2672354509340841425
+    second: Impact_Energy_Ball_59
+  - first:
+      213: 9012117477690202974
+    second: Impact_Energy_Ball_60
+  - first:
+      213: 522690092586251794
+    second: Impact_Energy_Ball_61
+  - first:
+      213: -3181172396198325215
+    second: Impact_Energy_Ball_62
+  - first:
+      213: -6347162915617467093
+    second: Impact_Energy_Ball_63
+  - first:
+      213: -753348816719627885
+    second: Impact_Energy_Ball_64
+  - first:
+      213: -261797239508053600
+    second: Impact_Energy_Ball_65
+  - first:
+      213: -5338599198683441671
+    second: Impact_Energy_Ball_66
+  - first:
+      213: 8303343314638165048
+    second: Impact_Energy_Ball_67
+  - first:
+      213: 5953274071349338241
+    second: Impact_Energy_Ball_68
+  - first:
+      213: 4806666429928380578
+    second: Impact_Energy_Ball_69
+  - first:
+      213: -4067507591720714496
+    second: Impact_Energy_Ball_70
+  - first:
+      213: 6420059260236829967
+    second: Impact_Energy_Ball_71
+  - first:
+      213: -6206623347747373865
+    second: Impact_Energy_Ball_72
+  - first:
+      213: 1408909014345948475
+    second: Impact_Energy_Ball_73
+  - first:
+      213: 5363954189749111045
+    second: Impact_Energy_Ball_74
+  - first:
+      213: 5996803106036552735
+    second: Impact_Energy_Ball_75
+  - first:
+      213: -5805345564618839434
+    second: Impact_Energy_Ball_76
+  - first:
+      213: 3820799477265909591
+    second: Impact_Energy_Ball_77
+  - first:
+      213: 9118682220812628957
+    second: Impact_Energy_Ball_78
+  - first:
+      213: -7339034498552428363
+    second: Impact_Energy_Ball_79
+  - first:
+      213: 8693658726342476041
+    second: Impact_Energy_Ball_80
+  - first:
+      213: -1462312695224834689
+    second: Impact_Energy_Ball_81
+  - first:
+      213: -8562481388101181538
+    second: Impact_Energy_Ball_82
+  - first:
+      213: -5973150838706748882
+    second: Impact_Energy_Ball_83
+  - first:
+      213: 7270810888650108105
+    second: Impact_Energy_Ball_84
+  - first:
+      213: 5839157712516507684
+    second: Impact_Energy_Ball_85
+  - first:
+      213: 404467671152519738
+    second: Impact_Energy_Ball_86
+  - first:
+      213: -8853482047026274362
+    second: Impact_Energy_Ball_87
+  - first:
+      213: 9140323718510094776
+    second: Impact_Energy_Ball_88
+  - first:
+      213: -5675760947759373367
+    second: Impact_Energy_Ball_89
+  - first:
+      213: 5696051267848888360
+    second: Impact_Energy_Ball_90
+  - first:
+      213: -7167018601198981107
+    second: Impact_Energy_Ball_91
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26551903b87a0354ea172ee769458bb4
+      internalID: 1635982945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab04f5381d0499e4cb596f1bb781bb2d
+      internalID: -942691388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9bcb3e7ae49d5249b6a43912d0d53c5
+      internalID: 319209918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce241ecd503103c4c9362f6309243cd0
+      internalID: -1271579275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7f7dfc88ee8c444da743aaa55b4c3fe
+      internalID: -1386664289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83480688f525e52429625a026732dd0d
+      internalID: 519272899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8335cdca14b7bd46a4351c739e0abad
+      internalID: -2113598610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8dcce0504ea77894eb0b05fe92dbbd0b
+      internalID: 1271654787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4ad5a7cffd429874491059ef180385a9
+      internalID: 1236507742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fdbf33d080e5474dbfadab337290f6c
+      internalID: 1033278253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bb0732999189a234b9615a95add5375e
+      internalID: -248819506931829774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 619a29382dd2fb84eb5926721d61a006
+      internalID: -2784412051579459186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d5cc2443816d7c4a823c06a0f872980
+      internalID: 4723844730721043634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7205e8b4c4344074e89438b54c7a3ee7
+      internalID: -151183147949422355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a8f5b328f55f0144bf731441743737a
+      internalID: -6164276056199279662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c615e48fa912f54b983448aef705923
+      internalID: -5609254044257406544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04f3676c63dd62743aaa0c73f0b33a9b
+      internalID: -4228758014499604999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b07c7eefe6829a408af223825c597aa
+      internalID: -1470193730428657855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e85b19f357c6e9409c7eafacd533e00
+      internalID: -1957068640108481483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f520ce239588a94daefa473a3e7a667
+      internalID: 2617096228817839604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0148b2115b4a52459cbf3b4de3afd5c
+      internalID: 1363636897349143417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06a1f98f349ea6f4ebf0b67bc6a90d71
+      internalID: -4165650038896826761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 308082706f2af494ab44c2be4624f223
+      internalID: -6449112196336490531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ae33ee41f1de05047a38a85a3746e9aa
+      internalID: -7814094792186007410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcdc9fda5f3fd7f46aedaf26d375336f
+      internalID: 848712652966133789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec6ca6183edf1aa498c6ba8b8ba1c490
+      internalID: 2580166057610841285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3858cee0c453b14b8dfb2bc58292ca6
+      internalID: -2154486374655617414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fa6cc0fe72c6a549823c3eee4507e23
+      internalID: 8804640443806653520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 620fe53399bd7e14f9440f58382dcf0b
+      internalID: 9215172593110581378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2817fd3f32d93d1408c5f27169c279a7
+      internalID: 3561032214568841435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc9324c04f71d294cb4f91f2fd3a1cc0
+      internalID: -2777395081422822706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e3754bca7a25fa4f9552491c84b0e18
+      internalID: -5368954739724557629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d3092c24f52e034a83d63ba83bb45f1
+      internalID: 889296135943914819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a360ffaac2771fd43bdbe5299028d77c
+      internalID: 6080927576361034774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7355af2f51696345915d05b446024e6
+      internalID: -1603155031608159673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48fdc65f647133a46b70145d697542e8
+      internalID: -2680774977153984166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef17870dcd395cd43a20e83982d3c63e
+      internalID: 7659719576840147419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ca54423bca972d4d9fbfdb5927e78fe
+      internalID: 5760634291622445547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7a1235f763149642a8b008b6b204f6a
+      internalID: 1732091094713749954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 653b0bc2ac8cd1b4fa1a5a49f9fc6a8f
+      internalID: -1853217726845744568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c52e95622f4e4645b0ec9caac2b9711
+      internalID: -6828012643042161780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e27c7074280cea6498b624aa2d7ef63d
+      internalID: -8951292876203280030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b9d31b66914e4b4a8b5c8f5e863de24
+      internalID: 8299327574687345631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec499070d6829f44dbeb8bce51b1233f
+      internalID: -1817448851081864365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e281e7c92f681e545ab92dcc81fe867c
+      internalID: -300882115264245456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0906de07a17a35244ac925194b7cd8bd
+      internalID: -6475158948067904181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 714bb9bdec639dd4fa494ce532f36950
+      internalID: -2318272671071287436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a405fc931e5954c46baca5f489e2cf2f
+      internalID: -6688709154933075296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f7b9be8ff3c2a142ae1d1aa34b3b6a0
+      internalID: -1135808431738918092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45f7ecde6266ba24aa20c5a2ffb2a9aa
+      internalID: 6353668173328287248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c42070aef1bca64a834d4e5ba1d6dda
+      internalID: 8949673095159243861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01ad1faf98e8336478126bd6a46847fa
+      internalID: 4205017068531658582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Energy_Ball_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2878ddf56d1961b448fa19b714b350f4
+      internalID: 8501170424538002988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b777b7b2fde881240b8a8f0a963177f2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Energy_Ball_0: -6684786165928043031
+      Impact_Energy_Ball_00: 1635982945
+      Impact_Energy_Ball_01: -942691388
+      Impact_Energy_Ball_02: 319209918
+      Impact_Energy_Ball_03: -1271579275
+      Impact_Energy_Ball_04: -1386664289
+      Impact_Energy_Ball_05: 519272899
+      Impact_Energy_Ball_06: -2113598610
+      Impact_Energy_Ball_07: 1271654787
+      Impact_Energy_Ball_08: 1236507742
+      Impact_Energy_Ball_09: 1033278253
+      Impact_Energy_Ball_1: -5174301170453894771
+      Impact_Energy_Ball_10: -248819506931829774
+      Impact_Energy_Ball_11: -2784412051579459186
+      Impact_Energy_Ball_12: 4723844730721043634
+      Impact_Energy_Ball_13: -151183147949422355
+      Impact_Energy_Ball_14: -6164276056199279662
+      Impact_Energy_Ball_15: -5609254044257406544
+      Impact_Energy_Ball_16: -4228758014499604999
+      Impact_Energy_Ball_17: -1470193730428657855
+      Impact_Energy_Ball_18: -1957068640108481483
+      Impact_Energy_Ball_19: 2617096228817839604
+      Impact_Energy_Ball_2: 5340303638014514481
+      Impact_Energy_Ball_20: 1363636897349143417
+      Impact_Energy_Ball_21: -4165650038896826761
+      Impact_Energy_Ball_22: -6449112196336490531
+      Impact_Energy_Ball_23: -7814094792186007410
+      Impact_Energy_Ball_24: 848712652966133789
+      Impact_Energy_Ball_25: 2580166057610841285
+      Impact_Energy_Ball_26: -2154486374655617414
+      Impact_Energy_Ball_27: 8804640443806653520
+      Impact_Energy_Ball_28: 9215172593110581378
+      Impact_Energy_Ball_29: 3561032214568841435
+      Impact_Energy_Ball_3: -4162369446215681312
+      Impact_Energy_Ball_30: -2777395081422822706
+      Impact_Energy_Ball_31: -5368954739724557629
+      Impact_Energy_Ball_32: 889296135943914819
+      Impact_Energy_Ball_33: 6080927576361034774
+      Impact_Energy_Ball_34: -1603155031608159673
+      Impact_Energy_Ball_35: -2680774977153984166
+      Impact_Energy_Ball_36: 7659719576840147419
+      Impact_Energy_Ball_37: 5760634291622445547
+      Impact_Energy_Ball_38: 1732091094713749954
+      Impact_Energy_Ball_39: -1853217726845744568
+      Impact_Energy_Ball_4: -180168933649661613
+      Impact_Energy_Ball_40: -6828012643042161780
+      Impact_Energy_Ball_41: -8951292876203280030
+      Impact_Energy_Ball_42: 8299327574687345631
+      Impact_Energy_Ball_43: -1817448851081864365
+      Impact_Energy_Ball_44: -300882115264245456
+      Impact_Energy_Ball_45: -6475158948067904181
+      Impact_Energy_Ball_46: -2318272671071287436
+      Impact_Energy_Ball_47: -6688709154933075296
+      Impact_Energy_Ball_48: -1135808431738918092
+      Impact_Energy_Ball_49: 6353668173328287248
+      Impact_Energy_Ball_5: 8419513605022151427
+      Impact_Energy_Ball_50: 8949673095159243861
+      Impact_Energy_Ball_51: 4205017068531658582
+      Impact_Energy_Ball_52: 8501170424538002988
+      Impact_Energy_Ball_53: -6774163126069982480
+      Impact_Energy_Ball_54: 1190245463341754340
+      Impact_Energy_Ball_55: -6606056259245592468
+      Impact_Energy_Ball_56: -112994061255432453
+      Impact_Energy_Ball_57: -2772404226721044506
+      Impact_Energy_Ball_58: 8595008556150596755
+      Impact_Energy_Ball_59: -2672354509340841425
+      Impact_Energy_Ball_6: 6689424562737710077
+      Impact_Energy_Ball_60: 9012117477690202974
+      Impact_Energy_Ball_61: 522690092586251794
+      Impact_Energy_Ball_62: -3181172396198325215
+      Impact_Energy_Ball_63: -6347162915617467093
+      Impact_Energy_Ball_64: -753348816719627885
+      Impact_Energy_Ball_65: -261797239508053600
+      Impact_Energy_Ball_66: -5338599198683441671
+      Impact_Energy_Ball_67: 8303343314638165048
+      Impact_Energy_Ball_68: 5953274071349338241
+      Impact_Energy_Ball_69: 4806666429928380578
+      Impact_Energy_Ball_7: 671907574462256911
+      Impact_Energy_Ball_70: -4067507591720714496
+      Impact_Energy_Ball_71: 6420059260236829967
+      Impact_Energy_Ball_72: -6206623347747373865
+      Impact_Energy_Ball_73: 1408909014345948475
+      Impact_Energy_Ball_74: 5363954189749111045
+      Impact_Energy_Ball_75: 5996803106036552735
+      Impact_Energy_Ball_76: -5805345564618839434
+      Impact_Energy_Ball_77: 3820799477265909591
+      Impact_Energy_Ball_78: 9118682220812628957
+      Impact_Energy_Ball_79: -7339034498552428363
+      Impact_Energy_Ball_8: 8154956975986666320
+      Impact_Energy_Ball_80: 8693658726342476041
+      Impact_Energy_Ball_81: -1462312695224834689
+      Impact_Energy_Ball_82: -8562481388101181538
+      Impact_Energy_Ball_83: -5973150838706748882
+      Impact_Energy_Ball_84: 7270810888650108105
+      Impact_Energy_Ball_85: 5839157712516507684
+      Impact_Energy_Ball_86: 404467671152519738
+      Impact_Energy_Ball_87: -8853482047026274362
+      Impact_Energy_Ball_88: 9140323718510094776
+      Impact_Energy_Ball_89: -5675760947759373367
+      Impact_Energy_Ball_9: 5334293788165435340
+      Impact_Energy_Ball_90: 5696051267848888360
+      Impact_Energy_Ball_91: -7167018601198981107
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

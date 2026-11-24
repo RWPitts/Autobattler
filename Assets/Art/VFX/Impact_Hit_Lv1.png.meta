@@ -1,0 +1,555 @@
+fileFormatVersion: 2
+guid: 76283d06546d03f44a1323bf53a40e6d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4846445144429233856
+    second: Impact_Hit_Lv1_0
+  - first:
+      213: -6920788375481363112
+    second: Impact_Hit_Lv1_1
+  - first:
+      213: 911063374366887175
+    second: Impact_Hit_Lv1_2
+  - first:
+      213: -1843001158643109291
+    second: Impact_Hit_Lv1_3
+  - first:
+      213: 6604231798295656431
+    second: Impact_Hit_Lv1_4
+  - first:
+      213: 6666050868975154528
+    second: Impact_Hit_Lv1_5
+  - first:
+      213: 5182105316790092009
+    second: Impact_Hit_Lv1_6
+  - first:
+      213: -3166044173225680545
+    second: Impact_Hit_Lv1_7
+  - first:
+      213: 252451069819307145
+    second: Impact_Hit_Lv1_8
+  - first:
+      213: 5780717056537563637
+    second: Impact_Hit_Lv1_9
+  - first:
+      213: 6910239712161615317
+    second: Impact_Hit_Lv1_10
+  - first:
+      213: -1964188301355048514
+    second: Impact_Hit_Lv1_11
+  - first:
+      213: -2975807579164267590
+    second: Impact_Hit_Lv1_12
+  - first:
+      213: -2891944201851673901
+    second: Impact_Hit_Lv1_13
+  - first:
+      213: -4450894055716462344
+    second: Impact_Hit_Lv1_14
+  - first:
+      213: -7023548266115735941
+    second: Impact_Hit_Lv1_15
+  - first:
+      213: 8205932816527240735
+    second: Impact_Hit_Lv1_16
+  - first:
+      213: 1744892479428990718
+    second: Impact_Hit_Lv1_17
+  - first:
+      213: -7912847429880894359
+    second: Impact_Hit_Lv1_18
+  - first:
+      213: 8454728683866353961
+    second: Impact_Hit_Lv1_19
+  - first:
+      213: -8756237857642717628
+    second: Impact_Hit_Lv1_20
+  - first:
+      213: -2227609495783419523
+    second: Impact_Hit_Lv1_21
+  - first:
+      213: -2168767721402256082
+    second: Impact_Hit_Lv1_22
+  - first:
+      213: 620827746433922004
+    second: Impact_Hit_Lv1_23
+  - first:
+      213: 2316863330293421786
+    second: Impact_Hit_Lv1_24
+  - first:
+      213: -3791091399175266681
+    second: Impact_Hit_Lv1_25
+  - first:
+      213: -6402297722668232820
+    second: Impact_Hit_Lv1_26
+  - first:
+      213: -4606032049495094106
+    second: Impact_Hit_Lv1_27
+  - first:
+      213: 3933667659299057116
+    second: Impact_Hit_Lv1_28
+  - first:
+      213: -9025661397531237464
+    second: Impact_Hit_Lv1_29
+  - first:
+      213: -2134797319607922486
+    second: Impact_Hit_Lv1_30
+  - first:
+      213: 5639806750139422188
+    second: Impact_Hit_Lv1_31
+  - first:
+      213: -2816068227039470097
+    second: Impact_Hit_Lv1_32
+  - first:
+      213: -5616595353650666382
+    second: Impact_Hit_Lv1_33
+  - first:
+      213: 366768517737591411
+    second: Impact_Hit_Lv1_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6b50845aae15d645baa177f2fe99f25
+      internalID: 365200919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63d07abd861b3d741b60f4efa374fbb2
+      internalID: -2036502247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fda3d7cf14af44448ab9ef935acf44c
+      internalID: -1267252986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34823d392e1a28943b328ac55a60103b
+      internalID: -116559761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c45802e35400834ea7ed7a9feca3a10
+      internalID: 1812367469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 20b27f10b3a3046428d4cb5c9cf3e88b
+      internalID: 1648906922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a165bbdc0a7325f4c80c2507dacb4e3d
+      internalID: 1056730019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 467490b84860aa54f923214ccca32406
+      internalID: -837836593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ad84db5b164be4684cd6590620bda6
+      internalID: 37501777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b60ee2a7e3e476046b9bbc757e229c62
+      internalID: 631376328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b45f8082be82a244eb8c292d8317abfc
+      internalID: 6910239712161615317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31dc047573481f44c97e857ea734d06e
+      internalID: -1964188301355048514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Hit_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 040b83c83e958744cbc37d2fa085b152
+      internalID: -2975807579164267590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: cf7744a4a9bb4324eb8e5513f4bea57d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Hit_Lv1_0: 4846445144429233856
+      Impact_Hit_Lv1_00: 365200919
+      Impact_Hit_Lv1_01: -2036502247
+      Impact_Hit_Lv1_02: -1267252986
+      Impact_Hit_Lv1_03: -116559761
+      Impact_Hit_Lv1_04: 1812367469
+      Impact_Hit_Lv1_05: 1648906922
+      Impact_Hit_Lv1_06: 1056730019
+      Impact_Hit_Lv1_07: -837836593
+      Impact_Hit_Lv1_08: 37501777
+      Impact_Hit_Lv1_09: 631376328
+      Impact_Hit_Lv1_1: -6920788375481363112
+      Impact_Hit_Lv1_10: 6910239712161615317
+      Impact_Hit_Lv1_11: -1964188301355048514
+      Impact_Hit_Lv1_12: -2975807579164267590
+      Impact_Hit_Lv1_13: -2891944201851673901
+      Impact_Hit_Lv1_14: -4450894055716462344
+      Impact_Hit_Lv1_15: -7023548266115735941
+      Impact_Hit_Lv1_16: 8205932816527240735
+      Impact_Hit_Lv1_17: 1744892479428990718
+      Impact_Hit_Lv1_18: -7912847429880894359
+      Impact_Hit_Lv1_19: 8454728683866353961
+      Impact_Hit_Lv1_2: 911063374366887175
+      Impact_Hit_Lv1_20: -8756237857642717628
+      Impact_Hit_Lv1_21: -2227609495783419523
+      Impact_Hit_Lv1_22: -2168767721402256082
+      Impact_Hit_Lv1_23: 620827746433922004
+      Impact_Hit_Lv1_24: 2316863330293421786
+      Impact_Hit_Lv1_25: -3791091399175266681
+      Impact_Hit_Lv1_26: -6402297722668232820
+      Impact_Hit_Lv1_27: -4606032049495094106
+      Impact_Hit_Lv1_28: 3933667659299057116
+      Impact_Hit_Lv1_29: -9025661397531237464
+      Impact_Hit_Lv1_3: -1843001158643109291
+      Impact_Hit_Lv1_30: -2134797319607922486
+      Impact_Hit_Lv1_31: 5639806750139422188
+      Impact_Hit_Lv1_32: -2816068227039470097
+      Impact_Hit_Lv1_33: -5616595353650666382
+      Impact_Hit_Lv1_34: 366768517737591411
+      Impact_Hit_Lv1_4: 6604231798295656431
+      Impact_Hit_Lv1_5: 6666050868975154528
+      Impact_Hit_Lv1_6: 5182105316790092009
+      Impact_Hit_Lv1_7: -3166044173225680545
+      Impact_Hit_Lv1_8: 252451069819307145
+      Impact_Hit_Lv1_9: 5780717056537563637
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

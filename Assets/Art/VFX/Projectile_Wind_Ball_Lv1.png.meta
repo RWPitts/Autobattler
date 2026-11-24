@@ -1,0 +1,1751 @@
+fileFormatVersion: 2
+guid: 81531a8ce41288a408cfe3cb9ca601f0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -676454912702165351
+    second: Projectile_Wind_Ball_Lv1_0
+  - first:
+      213: 7740527687350556042
+    second: Projectile_Wind_Ball_Lv1_1
+  - first:
+      213: 3637507379601188188
+    second: Projectile_Wind_Ball_Lv1_2
+  - first:
+      213: 3200442784681516270
+    second: Projectile_Wind_Ball_Lv1_3
+  - first:
+      213: 8236689351406359581
+    second: Projectile_Wind_Ball_Lv1_4
+  - first:
+      213: 2688278067141812786
+    second: Projectile_Wind_Ball_Lv1_5
+  - first:
+      213: -6106694524578249904
+    second: Projectile_Wind_Ball_Lv1_6
+  - first:
+      213: 1028918672830125884
+    second: Projectile_Wind_Ball_Lv1_7
+  - first:
+      213: 5996861298518851647
+    second: Projectile_Wind_Ball_Lv1_8
+  - first:
+      213: -259345609686772007
+    second: Projectile_Wind_Ball_Lv1_9
+  - first:
+      213: -1146731554461168702
+    second: Projectile_Wind_Ball_Lv1_10
+  - first:
+      213: 2467915771470203065
+    second: Projectile_Wind_Ball_Lv1_11
+  - first:
+      213: 8905066100565769426
+    second: Projectile_Wind_Ball_Lv1_12
+  - first:
+      213: -6013932310193417296
+    second: Projectile_Wind_Ball_Lv1_13
+  - first:
+      213: -7703915870364155552
+    second: Projectile_Wind_Ball_Lv1_14
+  - first:
+      213: -3776805392847899349
+    second: Projectile_Wind_Ball_Lv1_15
+  - first:
+      213: 2746230877132882619
+    second: Projectile_Wind_Ball_Lv1_16
+  - first:
+      213: -1428182641929695906
+    second: Projectile_Wind_Ball_Lv1_17
+  - first:
+      213: 7447514217282662896
+    second: Projectile_Wind_Ball_Lv1_18
+  - first:
+      213: -620964622407117750
+    second: Projectile_Wind_Ball_Lv1_19
+  - first:
+      213: -3496524524948869782
+    second: Projectile_Wind_Ball_Lv1_20
+  - first:
+      213: -8415326622161601403
+    second: Projectile_Wind_Ball_Lv1_21
+  - first:
+      213: 982435111894763916
+    second: Projectile_Wind_Ball_Lv1_22
+  - first:
+      213: 581875106632537424
+    second: Projectile_Wind_Ball_Lv1_23
+  - first:
+      213: 1724885469530609825
+    second: Projectile_Wind_Ball_Lv1_24
+  - first:
+      213: -7769723788652810073
+    second: Projectile_Wind_Ball_Lv1_25
+  - first:
+      213: -5827703431157786201
+    second: Projectile_Wind_Ball_Lv1_26
+  - first:
+      213: -1965250589956926762
+    second: Projectile_Wind_Ball_Lv1_27
+  - first:
+      213: -6401187657748861147
+    second: Projectile_Wind_Ball_Lv1_28
+  - first:
+      213: 1049473283720661424
+    second: Projectile_Wind_Ball_Lv1_29
+  - first:
+      213: 9097125867301036130
+    second: Projectile_Wind_Ball_Lv1_30
+  - first:
+      213: 9146472010995957636
+    second: Projectile_Wind_Ball_Lv1_31
+  - first:
+      213: -1666616065099088834
+    second: Projectile_Wind_Ball_Lv1_32
+  - first:
+      213: 8318664351483499266
+    second: Projectile_Wind_Ball_Lv1_33
+  - first:
+      213: 3052852566366482965
+    second: Projectile_Wind_Ball_Lv1_34
+  - first:
+      213: -4581077104601221136
+    second: Projectile_Wind_Ball_Lv1_35
+  - first:
+      213: -5731443565070984556
+    second: Projectile_Wind_Ball_Lv1_36
+  - first:
+      213: -3528490235345844776
+    second: Projectile_Wind_Ball_Lv1_37
+  - first:
+      213: -4602658010543519940
+    second: Projectile_Wind_Ball_Lv1_38
+  - first:
+      213: -5264386336662533294
+    second: Projectile_Wind_Ball_Lv1_39
+  - first:
+      213: -23652093298279234
+    second: Projectile_Wind_Ball_Lv1_40
+  - first:
+      213: 6030470748717432600
+    second: Projectile_Wind_Ball_Lv1_41
+  - first:
+      213: -4507151069113929741
+    second: Projectile_Wind_Ball_Lv1_42
+  - first:
+      213: 678211476967514823
+    second: Projectile_Wind_Ball_Lv1_43
+  - first:
+      213: 5813979849875472686
+    second: Projectile_Wind_Ball_Lv1_44
+  - first:
+      213: -4283954538146488890
+    second: Projectile_Wind_Ball_Lv1_45
+  - first:
+      213: -3374500652892359413
+    second: Projectile_Wind_Ball_Lv1_46
+  - first:
+      213: -2110234023663570858
+    second: Projectile_Wind_Ball_Lv1_47
+  - first:
+      213: 8026821993222451580
+    second: Projectile_Wind_Ball_Lv1_48
+  - first:
+      213: -2573723156342830012
+    second: Projectile_Wind_Ball_Lv1_49
+  - first:
+      213: -485895974302216973
+    second: Projectile_Wind_Ball_Lv1_50
+  - first:
+      213: -6941460224224505659
+    second: Projectile_Wind_Ball_Lv1_51
+  - first:
+      213: -1452045994289402051
+    second: Projectile_Wind_Ball_Lv1_52
+  - first:
+      213: 3310109641395234494
+    second: Projectile_Wind_Ball_Lv1_53
+  - first:
+      213: 1978441061057949306
+    second: Projectile_Wind_Ball_Lv1_54
+  - first:
+      213: 1309633440527265344
+    second: Projectile_Wind_Ball_Lv1_55
+  - first:
+      213: 648722889142532566
+    second: Projectile_Wind_Ball_Lv1_56
+  - first:
+      213: 4542999870973965882
+    second: Projectile_Wind_Ball_Lv1_57
+  - first:
+      213: 6154764096669320391
+    second: Projectile_Wind_Ball_Lv1_58
+  - first:
+      213: -4818368420511799246
+    second: Projectile_Wind_Ball_Lv1_59
+  - first:
+      213: -2269591861084752109
+    second: Projectile_Wind_Ball_Lv1_60
+  - first:
+      213: -4429380189888737983
+    second: Projectile_Wind_Ball_Lv1_61
+  - first:
+      213: 7555913978844901044
+    second: Projectile_Wind_Ball_Lv1_62
+  - first:
+      213: 7899473956908417072
+    second: Projectile_Wind_Ball_Lv1_63
+  - first:
+      213: 8620977672908149635
+    second: Projectile_Wind_Ball_Lv1_64
+  - first:
+      213: 3799611521615075674
+    second: Projectile_Wind_Ball_Lv1_65
+  - first:
+      213: -7930783235002291788
+    second: Projectile_Wind_Ball_Lv1_66
+  - first:
+      213: -7692193769328246955
+    second: Projectile_Wind_Ball_Lv1_67
+  - first:
+      213: -3365421576008788856
+    second: Projectile_Wind_Ball_Lv1_68
+  - first:
+      213: -2128822323003279785
+    second: Projectile_Wind_Ball_Lv1_69
+  - first:
+      213: -7128623084492051799
+    second: Projectile_Wind_Ball_Lv1_70
+  - first:
+      213: 2179261480912793089
+    second: Projectile_Wind_Ball_Lv1_71
+  - first:
+      213: 447989786130934025
+    second: Projectile_Wind_Ball_Lv1_72
+  - first:
+      213: 3939991234072674033
+    second: Projectile_Wind_Ball_Lv1_73
+  - first:
+      213: -6245593449232740718
+    second: Projectile_Wind_Ball_Lv1_74
+  - first:
+      213: 4634594927505294303
+    second: Projectile_Wind_Ball_Lv1_75
+  - first:
+      213: 9099034729854582905
+    second: Projectile_Wind_Ball_Lv1_76
+  - first:
+      213: 2048292596669458680
+    second: Projectile_Wind_Ball_Lv1_77
+  - first:
+      213: 2174969811653589279
+    second: Projectile_Wind_Ball_Lv1_78
+  - first:
+      213: -7623987637090065612
+    second: Projectile_Wind_Ball_Lv1_79
+  - first:
+      213: -7466381976007519872
+    second: Projectile_Wind_Ball_Lv1_80
+  - first:
+      213: -8878228439474747877
+    second: Projectile_Wind_Ball_Lv1_81
+  - first:
+      213: -4851057340453019765
+    second: Projectile_Wind_Ball_Lv1_82
+  - first:
+      213: -7441437140669667047
+    second: Projectile_Wind_Ball_Lv1_83
+  - first:
+      213: 5916730798893382274
+    second: Projectile_Wind_Ball_Lv1_84
+  - first:
+      213: 7218871778981798143
+    second: Projectile_Wind_Ball_Lv1_85
+  - first:
+      213: -8637960024551711355
+    second: Projectile_Wind_Ball_Lv1_86
+  - first:
+      213: 2755977631753821244
+    second: Projectile_Wind_Ball_Lv1_87
+  - first:
+      213: 8980913350812213595
+    second: Projectile_Wind_Ball_Lv1_88
+  - first:
+      213: -7361250966436270041
+    second: Projectile_Wind_Ball_Lv1_89
+  - first:
+      213: 438943119116909761
+    second: Projectile_Wind_Ball_Lv1_90
+  - first:
+      213: 3437925200811995766
+    second: Projectile_Wind_Ball_Lv1_91
+  - first:
+      213: 5747919101418891205
+    second: Projectile_Wind_Ball_Lv1_92
+  - first:
+      213: -3351761818345271894
+    second: Projectile_Wind_Ball_Lv1_93
+  - first:
+      213: 6107327200766722263
+    second: Projectile_Wind_Ball_Lv1_94
+  - first:
+      213: 7211734742427015705
+    second: Projectile_Wind_Ball_Lv1_95
+  - first:
+      213: -9180649672430357972
+    second: Projectile_Wind_Ball_Lv1_96
+  - first:
+      213: 295624074226512436
+    second: Projectile_Wind_Ball_Lv1_97
+  - first:
+      213: -609222359105992886
+    second: Projectile_Wind_Ball_Lv1_98
+  - first:
+      213: -7364238703917682436
+    second: Projectile_Wind_Ball_Lv1_99
+  - first:
+      213: -1625098583713892906
+    second: Projectile_Wind_Ball_Lv1_100
+  - first:
+      213: -2845050726177105178
+    second: Projectile_Wind_Ball_Lv1_101
+  - first:
+      213: 5176273542606905383
+    second: Projectile_Wind_Ball_Lv1_102
+  - first:
+      213: 7211616314309586877
+    second: Projectile_Wind_Ball_Lv1_103
+  - first:
+      213: 821576336598943873
+    second: Projectile_Wind_Ball_Lv1_104
+  - first:
+      213: 1751507854724091948
+    second: Projectile_Wind_Ball_Lv1_105
+  - first:
+      213: 3709684055192592359
+    second: Projectile_Wind_Ball_Lv1_106
+  - first:
+      213: 8738147685660217195
+    second: Projectile_Wind_Ball_Lv1_107
+  - first:
+      213: -6415690763131839368
+    second: Projectile_Wind_Ball_Lv1_108
+  - first:
+      213: -7166995117194612685
+    second: Projectile_Wind_Ball_Lv1_109
+  - first:
+      213: 1688620111339057903
+    second: Projectile_Wind_Ball_Lv1_110
+  - first:
+      213: -5798609559091265741
+    second: Projectile_Wind_Ball_Lv1_111
+  - first:
+      213: 7990927036472842864
+    second: Projectile_Wind_Ball_Lv1_112
+  - first:
+      213: -8425967061385344903
+    second: Projectile_Wind_Ball_Lv1_113
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60a4ba95da4e8d44999baefdce45d342
+      internalID: 1735980010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f666526f9796814094ddd57b1eda76d
+      internalID: 1545514324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b876c04e2016cd143aa858bca61210bc
+      internalID: 386314216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99ea05cc321507546afd1bcef54511e0
+      internalID: -127440457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 79780690f85eb1049923522f3d5d9067
+      internalID: 939371578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31de3c0b1d36d6b478fc8557f8b2206c
+      internalID: 1263532506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d770b7456f1070c4a9ea33c7b7470ce9
+      internalID: -2054182178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 864f3d14121768948801ec75d336826d
+      internalID: 1571769604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 155681fce931c8d4abe278d617731678
+      internalID: 74179720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d57568a0a86a2d44bb48e564fef04f1a
+      internalID: 228264403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e664d64d09dc1bb4188b26e2e18dc96b
+      internalID: -1146731554461168702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fccc4c52908e6e4c8fe8a499bd706d2
+      internalID: 2467915771470203065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0f6288d307e0584aae5cde3b7d4dcc3
+      internalID: 8905066100565769426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edeeb74469fd3004b8fb4a66484f47f1
+      internalID: -6013932310193417296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f644b21f5cf9f92499c8bc6a08e12671
+      internalID: -7703915870364155552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e684c6cfebcd8ca438e55bee4de3b06e
+      internalID: -3776805392847899349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6cb1544f2fb8224428014c783aa46da8
+      internalID: 2746230877132882619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c3d967eaa2f304c42a895450400457c2
+      internalID: -1428182641929695906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 795a4aaf60dc91248b43329ac74451ed
+      internalID: 7447514217282662896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d08fd2c23074542418f2855f00359a6c
+      internalID: -620964622407117750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 855ed0ddf64ea6f468dc5f08e06b1497
+      internalID: -3496524524948869782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffbbb4fb13485d844879c7297cfad26d
+      internalID: -8415326622161601403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5a44cb377c5f3484fbb317b20f0d32fc
+      internalID: 982435111894763916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0a425018fc929543aff4fe342e1fe9b
+      internalID: 581875106632537424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c66986c17bec5b14ca7419eec1646908
+      internalID: 1724885469530609825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8971ef4590667744fa9973f187736b20
+      internalID: -7769723788652810073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ce0060b2814fc44fb391e4491695a47
+      internalID: -5827703431157786201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: baf252204383dab4ea6da23ca9c019bd
+      internalID: -1965250589956926762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b98c54e14bd2bc4d8c2c73c079c0d21
+      internalID: -6401187657748861147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51fac553397caca40a8a7aaa9c45c020
+      internalID: 1049473283720661424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d96854ee6fd3ca64bad07c09da9749d0
+      internalID: 9097125867301036130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e2974b31d6ebd6418d55a68d1f23daa
+      internalID: 9146472010995957636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0b0aa8ed745fff448e22396ff7de904
+      internalID: -1666616065099088834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b29dde5e2d419b419575027627a9806
+      internalID: 8318664351483499266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea218a3a7cde8d145a26375957ec233f
+      internalID: 3052852566366482965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d4a87584f9727a439b1cd40adf28e8b
+      internalID: -4581077104601221136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96800a21c2427c947af06239804ddf1c
+      internalID: -5731443565070984556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10cefa21fa1a1e741a98b3739ce1e36e
+      internalID: -3528490235345844776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68ac40225f8145548b39a4c375d30f6e
+      internalID: -4602658010543519940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 343c84c5f7b93704c9c7e0358eec52c2
+      internalID: -5264386336662533294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e18a44fa66316ce4eb691185bedff888
+      internalID: -23652093298279234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 30908a4cc5afeff4d8b8addedff7ec01
+      internalID: 6030470748717432600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7c0f1e92c0486694fb2b6cc748bb6d34
+      internalID: -4507151069113929741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35eb823ab01c06e46a7bc28bf5690c95
+      internalID: 678211476967514823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28b31b3cfb14d814087452c95604d561
+      internalID: 5813979849875472686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c6361cd85f88fa4ca2d1bbaa5e529cc
+      internalID: -4283954538146488890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 487c977313b43df40a2d09556307e363
+      internalID: -3374500652892359413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a958cad63962d3e4e900d77b49e1e4b7
+      internalID: -2110234023663570858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00dee4387d4c33344b3235e5465abaf1
+      internalID: 8026821993222451580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbbc4e03d44881e49a6a9fd3f2bfe6d8
+      internalID: -2573723156342830012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ec1d244742b4d2418b229c9457f660d
+      internalID: -485895974302216973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a3abef19ede3f419b3940ee88a801f
+      internalID: -6941460224224505659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Wind_Ball_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 105ee4f41099a394db39cee597e9134e
+      internalID: -1452045994289402051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bf0290b9f58724741a1ede31afa31b5b
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Projectile_Wind_Ball_Lv1_0: -676454912702165351
+      Projectile_Wind_Ball_Lv1_00: 1735980010
+      Projectile_Wind_Ball_Lv1_01: 1545514324
+      Projectile_Wind_Ball_Lv1_02: 386314216
+      Projectile_Wind_Ball_Lv1_03: -127440457
+      Projectile_Wind_Ball_Lv1_04: 939371578
+      Projectile_Wind_Ball_Lv1_05: 1263532506
+      Projectile_Wind_Ball_Lv1_06: -2054182178
+      Projectile_Wind_Ball_Lv1_07: 1571769604
+      Projectile_Wind_Ball_Lv1_08: 74179720
+      Projectile_Wind_Ball_Lv1_09: 228264403
+      Projectile_Wind_Ball_Lv1_1: 7740527687350556042
+      Projectile_Wind_Ball_Lv1_10: -1146731554461168702
+      Projectile_Wind_Ball_Lv1_100: -1625098583713892906
+      Projectile_Wind_Ball_Lv1_101: -2845050726177105178
+      Projectile_Wind_Ball_Lv1_102: 5176273542606905383
+      Projectile_Wind_Ball_Lv1_103: 7211616314309586877
+      Projectile_Wind_Ball_Lv1_104: 821576336598943873
+      Projectile_Wind_Ball_Lv1_105: 1751507854724091948
+      Projectile_Wind_Ball_Lv1_106: 3709684055192592359
+      Projectile_Wind_Ball_Lv1_107: 8738147685660217195
+      Projectile_Wind_Ball_Lv1_108: -6415690763131839368
+      Projectile_Wind_Ball_Lv1_109: -7166995117194612685
+      Projectile_Wind_Ball_Lv1_11: 2467915771470203065
+      Projectile_Wind_Ball_Lv1_110: 1688620111339057903
+      Projectile_Wind_Ball_Lv1_111: -5798609559091265741
+      Projectile_Wind_Ball_Lv1_112: 7990927036472842864
+      Projectile_Wind_Ball_Lv1_113: -8425967061385344903
+      Projectile_Wind_Ball_Lv1_12: 8905066100565769426
+      Projectile_Wind_Ball_Lv1_13: -6013932310193417296
+      Projectile_Wind_Ball_Lv1_14: -7703915870364155552
+      Projectile_Wind_Ball_Lv1_15: -3776805392847899349
+      Projectile_Wind_Ball_Lv1_16: 2746230877132882619
+      Projectile_Wind_Ball_Lv1_17: -1428182641929695906
+      Projectile_Wind_Ball_Lv1_18: 7447514217282662896
+      Projectile_Wind_Ball_Lv1_19: -620964622407117750
+      Projectile_Wind_Ball_Lv1_2: 3637507379601188188
+      Projectile_Wind_Ball_Lv1_20: -3496524524948869782
+      Projectile_Wind_Ball_Lv1_21: -8415326622161601403
+      Projectile_Wind_Ball_Lv1_22: 982435111894763916
+      Projectile_Wind_Ball_Lv1_23: 581875106632537424
+      Projectile_Wind_Ball_Lv1_24: 1724885469530609825
+      Projectile_Wind_Ball_Lv1_25: -7769723788652810073
+      Projectile_Wind_Ball_Lv1_26: -5827703431157786201
+      Projectile_Wind_Ball_Lv1_27: -1965250589956926762
+      Projectile_Wind_Ball_Lv1_28: -6401187657748861147
+      Projectile_Wind_Ball_Lv1_29: 1049473283720661424
+      Projectile_Wind_Ball_Lv1_3: 3200442784681516270
+      Projectile_Wind_Ball_Lv1_30: 9097125867301036130
+      Projectile_Wind_Ball_Lv1_31: 9146472010995957636
+      Projectile_Wind_Ball_Lv1_32: -1666616065099088834
+      Projectile_Wind_Ball_Lv1_33: 8318664351483499266
+      Projectile_Wind_Ball_Lv1_34: 3052852566366482965
+      Projectile_Wind_Ball_Lv1_35: -4581077104601221136
+      Projectile_Wind_Ball_Lv1_36: -5731443565070984556
+      Projectile_Wind_Ball_Lv1_37: -3528490235345844776
+      Projectile_Wind_Ball_Lv1_38: -4602658010543519940
+      Projectile_Wind_Ball_Lv1_39: -5264386336662533294
+      Projectile_Wind_Ball_Lv1_4: 8236689351406359581
+      Projectile_Wind_Ball_Lv1_40: -23652093298279234
+      Projectile_Wind_Ball_Lv1_41: 6030470748717432600
+      Projectile_Wind_Ball_Lv1_42: -4507151069113929741
+      Projectile_Wind_Ball_Lv1_43: 678211476967514823
+      Projectile_Wind_Ball_Lv1_44: 5813979849875472686
+      Projectile_Wind_Ball_Lv1_45: -4283954538146488890
+      Projectile_Wind_Ball_Lv1_46: -3374500652892359413
+      Projectile_Wind_Ball_Lv1_47: -2110234023663570858
+      Projectile_Wind_Ball_Lv1_48: 8026821993222451580
+      Projectile_Wind_Ball_Lv1_49: -2573723156342830012
+      Projectile_Wind_Ball_Lv1_5: 2688278067141812786
+      Projectile_Wind_Ball_Lv1_50: -485895974302216973
+      Projectile_Wind_Ball_Lv1_51: -6941460224224505659
+      Projectile_Wind_Ball_Lv1_52: -1452045994289402051
+      Projectile_Wind_Ball_Lv1_53: 3310109641395234494
+      Projectile_Wind_Ball_Lv1_54: 1978441061057949306
+      Projectile_Wind_Ball_Lv1_55: 1309633440527265344
+      Projectile_Wind_Ball_Lv1_56: 648722889142532566
+      Projectile_Wind_Ball_Lv1_57: 4542999870973965882
+      Projectile_Wind_Ball_Lv1_58: 6154764096669320391
+      Projectile_Wind_Ball_Lv1_59: -4818368420511799246
+      Projectile_Wind_Ball_Lv1_6: -6106694524578249904
+      Projectile_Wind_Ball_Lv1_60: -2269591861084752109
+      Projectile_Wind_Ball_Lv1_61: -4429380189888737983
+      Projectile_Wind_Ball_Lv1_62: 7555913978844901044
+      Projectile_Wind_Ball_Lv1_63: 7899473956908417072
+      Projectile_Wind_Ball_Lv1_64: 8620977672908149635
+      Projectile_Wind_Ball_Lv1_65: 3799611521615075674
+      Projectile_Wind_Ball_Lv1_66: -7930783235002291788
+      Projectile_Wind_Ball_Lv1_67: -7692193769328246955
+      Projectile_Wind_Ball_Lv1_68: -3365421576008788856
+      Projectile_Wind_Ball_Lv1_69: -2128822323003279785
+      Projectile_Wind_Ball_Lv1_7: 1028918672830125884
+      Projectile_Wind_Ball_Lv1_70: -7128623084492051799
+      Projectile_Wind_Ball_Lv1_71: 2179261480912793089
+      Projectile_Wind_Ball_Lv1_72: 447989786130934025
+      Projectile_Wind_Ball_Lv1_73: 3939991234072674033
+      Projectile_Wind_Ball_Lv1_74: -6245593449232740718
+      Projectile_Wind_Ball_Lv1_75: 4634594927505294303
+      Projectile_Wind_Ball_Lv1_76: 9099034729854582905
+      Projectile_Wind_Ball_Lv1_77: 2048292596669458680
+      Projectile_Wind_Ball_Lv1_78: 2174969811653589279
+      Projectile_Wind_Ball_Lv1_79: -7623987637090065612
+      Projectile_Wind_Ball_Lv1_8: 5996861298518851647
+      Projectile_Wind_Ball_Lv1_80: -7466381976007519872
+      Projectile_Wind_Ball_Lv1_81: -8878228439474747877
+      Projectile_Wind_Ball_Lv1_82: -4851057340453019765
+      Projectile_Wind_Ball_Lv1_83: -7441437140669667047
+      Projectile_Wind_Ball_Lv1_84: 5916730798893382274
+      Projectile_Wind_Ball_Lv1_85: 7218871778981798143
+      Projectile_Wind_Ball_Lv1_86: -8637960024551711355
+      Projectile_Wind_Ball_Lv1_87: 2755977631753821244
+      Projectile_Wind_Ball_Lv1_88: 8980913350812213595
+      Projectile_Wind_Ball_Lv1_89: -7361250966436270041
+      Projectile_Wind_Ball_Lv1_9: -259345609686772007
+      Projectile_Wind_Ball_Lv1_90: 438943119116909761
+      Projectile_Wind_Ball_Lv1_91: 3437925200811995766
+      Projectile_Wind_Ball_Lv1_92: 5747919101418891205
+      Projectile_Wind_Ball_Lv1_93: -3351761818345271894
+      Projectile_Wind_Ball_Lv1_94: 6107327200766722263
+      Projectile_Wind_Ball_Lv1_95: 7211734742427015705
+      Projectile_Wind_Ball_Lv1_96: -9180649672430357972
+      Projectile_Wind_Ball_Lv1_97: 295624074226512436
+      Projectile_Wind_Ball_Lv1_98: -609222359105992886
+      Projectile_Wind_Ball_Lv1_99: -7364238703917682436
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

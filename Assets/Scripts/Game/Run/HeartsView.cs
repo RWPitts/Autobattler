@@ -84,6 +84,7 @@ namespace Autobattler
         private const string COUNT_CLASS = "hearts-count";
         private const float RING_SECONDS = 0.5f;
         private const float RING_THICKNESS = 4f;
+        private const float EFFECT_UNIT_ICONS = 2f;
 
         private readonly VisualElement row;
         private readonly VisualElement icon;
@@ -158,6 +159,7 @@ namespace Autobattler
             Vector2 center = icon.worldBound.center;
             effects.Burst(center, settings.SparkleColor, settings.SparkleCount, settings.SparkleSpeed, settings.SparkleSize, settings.SparkleSeconds);
             effects.Ring(center, icon.worldBound.width, settings.RingSize, settings.SparkleColor, RING_SECONDS, RING_THICKNESS);
+            effects.Play(EffectNames.HEARTS, center, icon.worldBound.width * EFFECT_UNIT_ICONS);
         }
     }
 }

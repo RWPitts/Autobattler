@@ -73,11 +73,16 @@ namespace Autobattler
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a unit with no ability.")]
         private List<AbilityEffectEntry> abilityEffects = new List<AbilityEffectEntry>();
 
+        [Header("Looks")]
+        [SerializeField, Tooltip("The names of the library effects the unit's attacks and ability show. Empty entries show nothing (a ranged unit then keeps the arrow).")]
+        private UnitEffects effects;
+
         public string NameKey => nameKey;
         public UnitClass UnitClass => unitClass;
         public string OriginKey => originKey;
         public int Cost => cost;
         public Sprite BodySprite => bodySprite;
+        public UnitEffects Effects => effects;
 
         /// <summary>The simulation's view of this unit. Its Name is the name text key, not the shown text.</summary>
         public UnitDefinition ToDefinition()

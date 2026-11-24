@@ -27,6 +27,7 @@ MonoBehaviour:
   moveInterval: 10
   critEvery: 4
   maxMana: 50
+  passive: 0
   abilityNameKey: ability.temp_shadow_bolt.name
   abilityTargeting: 0
   abilityEffects:
@@ -34,3 +35,9 @@ MonoBehaviour:
     damageType: 1
     amount: 100
     radius: 0
+  effects:
+    attackEffect: orb_darkness
+    attackImpact: impact_darkness
+    abilityCast: 
+    abilityProjectile: orb_shadow
+    abilityImpact: impact_shadow

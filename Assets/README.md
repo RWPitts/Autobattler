@@ -6,18 +6,20 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | Folder | What is in it |
 | --- | --- |
 | `Scripts/Simulation/` | The battle simulation core (Phase 1): plain C#, no Unity code, assembly `Autobattler.Simulation` (namespace `Autobattler.Simulation`). |
-| `Scripts/Game/` | Game code (Phases 2, 3b and 4b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, the battle flow (the practice loop, or a run's fight) with its prep screen, in `Run/`, the run's screens (start, map, stop panels, end) with the session and its save file, and, in `Menu/`, the pause menu, the options and the player's settings. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
+| `Scripts/Game/` | Game code (Phases 2, 3b and 4b): text, unit, catalog and matchup data, the battle screen's playback, feedback (juice), the result screen, the battle flow (the practice loop, or a run's fight) with its prep screen, in `Effects/`, the effect library and its player, in `Run/`, the run's screens (start, map, stop panels, end) with the session and its save file, and, in `Menu/`, the pause menu, the options and the player's settings. Assembly `Autobattler.Game` (namespace `Autobattler`), referencing the simulation and the prep rules. |
 | `Scripts/Run/` | The prep rules (Phase 3a: shop, bench, board, merging, party level) and the Act run rules (Phase 4a and 4c: map, stops, hearts, wounds, deaths and the Fallen step, income, rewards, events, saving). Plain C#, no Unity code, no `float` or `double`; assembly `Autobattler.Run` (namespace `Autobattler.Run`), referencing the simulation. |
 | `Scripts/Run/Balance/` | The balance report's measuring logic (plain C#, part of the run assembly): reference boards (`ReferenceArchetype`, `BoardFormation`), fights with the game's class counters (`BalanceFights`), the duel matrix, the equal-gold and equal-size matchups, the expected gold by floor (`BalanceEconomy`), each enemy group's balance ratio against its target band (`GroupBalanceChecker`, `BalanceTargets`), the enemy rank and unit-count limits (`EnemyLimits`), the formation check (`FormationCheck`, with the four `ReferenceFormation`s), and the text `BalanceReport`. See "Balance report" below. |
 | `Scripts/Editor/` | Editor-only code, assembly `Autobattler.EditorTools` (namespace `Autobattler.EditorTools`, Editor platform only, referencing the game, run and simulation assemblies): the `Autobattler/Balance Report` menu button. Temporary editor scripts live in `Assets/Editor/Temp_*.cs` and are deleted before committing. |
 | `Tests/EditMode/` | EditMode tests for the simulation (including `FightRecap`), assembly `Autobattler.Simulation.Tests`. |
 | `Tests/EditMode/Run/` | EditMode tests for the prep rules and the Act run rules, assembly `Autobattler.Run.Tests` (it can see the run assembly's internals, so it also tests the shop roller, roster, party level, map generator and the prep events directly). `RunTestContent` builds a run's content in code, `RunTestPlay` plays a test run, and `MapProbe` checks a map against the rules by walking every path. `RunAbandonTests` checks giving a run up. |
-| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary, and for Phase 4b the content assets, the save file and session in a scratch folder, the map layout and the run texts, and the balance rules: `UnitBalanceTests` checks the unit cost rule and `EnemyGroupBalanceTests` checks every enemy group against its band, and for the pause menu and options the volume curve, the resolution list, the settings store, the Esc layer stack, the confirm card as a layer and the window modes), assembly `Autobattler.Game.Tests`. |
+| `Tests/EditMode/Game/` | EditMode tests for the game code (text parser, unit conversion, the test matchup, timed effects, the sound throttle, the unit catalog, the practice enemies, the prep screen's texts, the ability summary, and for Phase 4b the content assets, the save file and session in a scratch folder, the map layout and the run texts, and the balance rules: `UnitBalanceTests` checks the unit cost rule and `EnemyGroupBalanceTests` checks every enemy group against its band, the effect library (every entry plays, the status and event entries exist, every unit's effect names resolve) and the flipbook timing, and for the pause menu and options the volume curve, the resolution list, the settings store, the Esc layer stack, the confirm card as a layer and the window modes), assembly `Autobattler.Game.Tests`. |
 | `Data/Units/` | `UnitAsset` ScriptableObjects, one `Temp_` unit per class: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian, plus `Temp_Backstabber`, a second Rogue (3 gold, the Rogue's drawing) with the backstab passive and no ability. Each carries its class, shop price, stats and an ability (the Paladin's Bash stuns, the Ranger's Pinning Shot hits and roots, the Druid's Entangle hits and roots, the Barbarian's Cleave hits a radius of 1). The first five are the simulation tests' tank, diver, archer, mage and healer, renamed. |
 | `Data/Run/` | The Act's placeholder content (Phase 4b): 14 `Temp_EnemyGroup_*` assets (3 early, 3 mid and 3 late normal groups, 4 elites: 2 in the early pool for floors 4 to 8 and 2 in the late pool for floors 9 to 12, and 1 boss; each with one threat and units that can join on a later floor of their stage, tuned to the balance report's target bands, the rank rule, the unit-count limits and the formation check) with `Temp_EnemyGroupCatalog`, 4 `Temp_Event_*` assets with `Temp_EventCatalog`, and `Temp_RunContent`, which ties them to `Temp_UnitCatalog`. |
 | `Data/Practice/` | The practice loop's data: `Temp_UnitCatalog` (the 9 units in a fixed order, which is the shop's catalog) and `Temp_PracticeEnemies` (the enemy team of each of rounds 1 to 4; the last repeats). |
 | `Data/Battles/` | `BattleSetup` ScriptableObjects: two teams' placements plus a seed. `Temp_TestBattle` is a 5v5 that the tests simulate; the scene no longer plays it. |
 | `Art/Temp/` | `Temp_` placeholder sprites: a shape per unit (square, triangle, diamond, circle, cross, hexagon, star, pentagon), a ring, a soft glow, a 1x1 pixel, a heart, the wound mark (`Temp_Wound`), the digits 1 to 9 of the world rank badge (`Temp_RankDigit1` to `9`), plus `Temp_Particles` (the URP Particles/Unlit material of the burst particles). |
+| `Art/VFX/` | The shippable flipbook sheets of the battle effects (31 PNGs, not `Temp_`): slashes, stabs and impacts from the Sword Slash pack, and projectiles, impacts, explosions, status loops, smoke, heals, hearts and bursts from the Deluxe VFX pack. Each is a copy scaled down from the original (the originals stay in `ArtSource\Temp2`, outside the project) to a frame of 128 to 256 px, sliced into a grid of sprites named `<sheet>_00`, `<sheet>_01` and so on, with pixels per unit equal to the frame size (a frame is 1 world unit wide), compressed, no mipmaps. |
+| `Data/Effects/` | `EffectLibrary`: every effect by name (its frames, frame rate, size, tint, offset, loop, facing and layer). |
 | `Audio/Temp/` | `Temp_` placeholder sounds (procedural wavs): swing, hit, crit hit, backstab hit, cast, heal, status and death (the fight), and coin, coin sell, train chime, rank up, level up, shuffle, thud, ice, XP gain and error (the prep screen), and heart spent, heart gained, stop arrive, run victory and run defeat (the run screens), and bring back, let go, healed and wounded (hearts, wounds and the Fallen screen), and menu open, menu close and menu click (the pause menu and options). |
 | `Audio/GameMixer.mixer` | The audio mixer: `Master` with `SFX` under it, with the volumes exposed as `MasterVolume` and `SfxVolume`. `SoundPlayer` plays through SFX; a Music group can be added under Master later. |
 | `Shaders/` | `SpriteFlash`: an unlit 2D sprite shader (and its material) with a Flash Amount property that tints a sprite toward white; the unit bodies use it. |
@@ -87,6 +89,42 @@ screen shake) runs on real time.
 
 The simulation reports no mana, so `UnitDisplayState` repeats the mana rules; a test replays a fight and checks it ends on
 the simulation's own HP and mana.
+
+## Battle effects (the VFX hand-off)
+
+Attacks and abilities look different per class, as data. `EffectLibrary` (`Data/Effects/EffectLibrary.asset`) maps an effect name to a flipbook:
+its frames (the sprites of one sheet in `Art/VFX/`), frames per second, size (how many cells wide a frame is drawn; the art fills only part
+of a frame, so it is bigger than the effect looks), tint, offset, whether it loops (statuses), its facing (none, mirrored to the attacker's
+side for a slash, or aimed at the target for a stab or a bolt) and whether it is drawn under the units (at their feet). Each `UnitAsset` has a
+`UnitEffects` block naming the library entries of its attacks; everything else the game asks for has a fixed name in `EffectNames`.
+
+| `UnitEffects` field | Plays |
+| --- | --- |
+| `attackEffect` | Melee: on the target as the unit swings (a slash or a stab). Ranged: flies from the unit to the target as its shot (empty keeps the arrow of `ProjectileLauncher`). |
+| `attackImpact` | On the target when a basic attack lands. |
+| `abilityCast` | On the unit when it casts, or at the takeoff of a leap. |
+| `abilityProjectile` | The ability's delivery: a ranged caster's shot, or a melee caster's swing on the target. Not used by heals and leaps. |
+| `abilityImpact` | Once on the target when the ability lands (an area ability's picture scales with its radius: size x (2r + 1) / 3), or where a leap lands. When it is empty an area ability still shows the old ring (`CastRings`). |
+
+`EffectNames` holds the entries the game plays by itself: `stun` (loops over a stunned unit's head until the stun ends or the unit dies), `root` (loops
+at the feet), `death`, `rank_up` (a unit ranks up after a fight, or a training that ranks it up), `train`, `heal` (a heal in a fight, and healing a Wounded unit),
+`heart_buff` (the hearts of healing a Wounded unit) and `hearts` (hearts gained, a fallen unit brought back). A new unit only picks names, so a later
+roster unit needs no code; a new look needs a sheet in `Art/VFX/` and a library entry.
+
+The world player (`EffectPlayer`, on the `Effects` object of the Battle scene) draws the effects as pooled sprites above the units (sorting order 160) and runs them on the
+playback clock (`BattleEffects.Advance(clock)`, called together with the views), so the speed buttons scale them and a pause or a hit-stop freezes them, and
+`BattleEffects.Clear` drops them between fights. The prep, Fallen and map screens (UI) play the same entries with `PanelEffects.Play` (a UI Toolkit
+element stepping through the frames in real time; one size unit is the width of the slot or icon it is played on). The particle bursts, white flash, shake,
+hit-stop, sounds and floating numbers stay as they were and play together with the sprites.
+
+| File (`Scripts/Game/Effects/`) | Job |
+| --- | --- |
+| `EffectLibrary.cs`, `EffectEntry.cs`, `EffectFacing.cs` | The library asset, one entry, and how an entry faces. |
+| `EffectNames.cs`, `UnitEffects.cs` | The fixed entry names the game asks for, and the per-unit looks. |
+| `EffectPlayer.cs`, `EffectTiming.cs` | The pooled world-space player (one-shots, projectiles that fly, loops that follow a unit), and the frame and facing arithmetic. |
+
+To add an effect: copy the sheet from ArtSource scaled to a frame of 128 to 256 px (premultiply alpha before scaling so glows keep clean edges; the preview GIF of a sheet gives its frame
+count), import it as a Multiple sprite sheet sliced into a grid with pixels per unit equal to the frame size, add an entry to the library listing its sprites, and name it in the unit.
 
 ## Prep rules (Phase 3a)
 

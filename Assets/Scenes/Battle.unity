@@ -1628,6 +1628,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.FallenScreen
   loop: {fileID: 2005932036}
   sounds: {fileID: 1970219295}
+  effectLibrary: {fileID: 11400000, guid: 5e0b675d24440004393ba48eea096f97, type: 2}
   feedback:
     backPopSeconds: 0.45
     backPopOvershoot: 1.7
@@ -1924,6 +1925,7 @@ MonoBehaviour:
   worldCamera: {fileID: 2106355198}
   playback: {fileID: 1911225616}
   sounds: {fileID: 1970219295}
+  effectLibrary: {fileID: 11400000, guid: 5e0b675d24440004393ba48eea096f97, type: 2}
   shake: {fileID: 2106355200}
   menus: {fileID: 1107807239}
   toastSeconds: 1.6
@@ -2175,6 +2177,53 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &812471835
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 812471837}
+  - component: {fileID: 812471836}
+  m_Layer: 0
+  m_Name: EffectPlayer
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &812471836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812471835}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c229124c109a35f448f6d971cd5460d3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.EffectPlayer
+  library: {fileID: 11400000, guid: 5e0b675d24440004393ba48eea096f97, type: 2}
+  frontSortingOrder: 160
+  behindSteps: 3
+--- !u!4 &812471837
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 812471835}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2099426455}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &823824411
 GameObject:
   m_ObjectHideFlags: 0
@@ -8378,6 +8427,7 @@ MonoBehaviour:
   numbers: {fileID: 532299831}
   bursts: {fileID: 1172665576}
   rings: {fileID: 1137584290}
+  player: {fileID: 812471836}
   hitStopSeconds: 0.04
   critShakeStrength: 0.05
   deathShakeStrength: 0.09
@@ -8401,6 +8451,7 @@ Transform:
   m_Children:
   - {fileID: 1970219294}
   - {fileID: 1137584291}
+  - {fileID: 812471837}
   - {fileID: 1172665573}
   m_Father: {fileID: 1911225617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

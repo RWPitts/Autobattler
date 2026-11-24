@@ -169,12 +169,13 @@ namespace Autobattler
             var starts = new List<UnitStart>();
             foreach (UnitPlacement placement in teamA.Placements)
             {
-                starts.Add(new UnitStart(Catalog.Get(placement.Definition.Name).BodySprite, placement.Cell, placement.IsWounded));
+                UnitAsset unit = Catalog.Get(placement.Definition.Name);
+                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, placement.IsWounded, unit.Effects));
             }
 
             foreach (PlacementEntry placement in enemy.Placements)
             {
-                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell));
+                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, false, placement.Unit.Effects));
             }
 
             return starts;
