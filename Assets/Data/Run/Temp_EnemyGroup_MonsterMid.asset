@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f1b6aefb05b5e14e83ae71e37c9e07a, type: 3}
+  m_Name: Temp_EnemyGroup_MonsterMid
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.EnemyGroupAsset
+  id: temp_monster_mid
+  kind: 0
+  stage: 1
+  threat: 2
+  team:
+    placements:
+    - unit: {fileID: 11400000, guid: 30dc7df265204e209c633de770b928a9, type: 2}
+      rank: 5
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 3
+      row: 3
+    - unit: {fileID: 11400000, guid: 701723b633fd49d29e7b4ba2b68f1702, type: 2}
+      rank: 4
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 2
+      row: 3
+    - unit: {fileID: 11400000, guid: ffd1f82eac6e4f74b9f9563dc5b34dfe, type: 2}
+      rank: 4
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 4
+      row: 3
+    - unit: {fileID: 11400000, guid: 52c7feae2b0b43339f83d290e37a3b24, type: 2}
+      rank: 5
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 4
+      row: 4
+    - unit: {fileID: 11400000, guid: 52c7feae2b0b43339f83d290e37a3b24, type: 2}
+      rank: 5
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 2
+      row: 4

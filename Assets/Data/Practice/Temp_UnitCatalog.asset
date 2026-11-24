@@ -37,3 +37,12 @@ MonoBehaviour:
   - {fileID: 11400000, guid: ddfbb8a6adb14b4c9b41993c6220ad54, type: 2}
   - {fileID: 11400000, guid: 0828197665374632a9474fe0fa5fe912, type: 2}
   - {fileID: 11400000, guid: 19b524bb8d104854bf9382123143f038, type: 2}
+  monsters:
+  - {fileID: 11400000, guid: 5b52e5f78775498fa93fb43647769ff3, type: 2}
+  - {fileID: 11400000, guid: d39835268cc147f3959689bfd542b7f2, type: 2}
+  - {fileID: 11400000, guid: 701723b633fd49d29e7b4ba2b68f1702, type: 2}
+  - {fileID: 11400000, guid: 30dc7df265204e209c633de770b928a9, type: 2}
+  - {fileID: 11400000, guid: ffd1f82eac6e4f74b9f9563dc5b34dfe, type: 2}
+  - {fileID: 11400000, guid: 52c7feae2b0b43339f83d290e37a3b24, type: 2}
+  - {fileID: 11400000, guid: 0874af85812746bdbcd301da41d89a9c, type: 2}
+  - {fileID: 11400000, guid: ac64711c234140548a683fe11d658c43, type: 2}

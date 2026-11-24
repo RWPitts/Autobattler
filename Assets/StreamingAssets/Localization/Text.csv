@@ -275,3 +275,14 @@ passive.pickpocket.line,Steals 1 gold with every killing blow it lands. Only you
 result.pickpocket,Pickpocket +{0}
 threat.flanks.name,Flanks an edge lane
 threat.flanks.line,Raiders charge down an edge lane: guard your edges.
+unit.fairy.name,Fairy
+unit.snake.name,Snake
+unit.crab.name,Crab
+unit.turtle.name,Turtle
+unit.beetle.name,Beetle
+unit.scorpion.name,Scorpion
+unit.bat.name,Bat
+unit.wolf.name,Wolf
+ability.mend.name,Mend
+ability.venom_bite.name,Venom Bite
+ability.swoop.name,Swoop
