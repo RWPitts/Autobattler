@@ -26,9 +26,9 @@ MonoBehaviour:
       column: 3
       row: 3
     - unit: {fileID: 11400000, guid: ac64711c234140548a683fe11d658c43, type: 2}
-      rank: 6
+      rank: 5
       riseEvery: 3
-      riseStep: 1
+      riseStep: 2
       joinOffset: 0
       column: 1
       row: 4
@@ -37,11 +37,11 @@ MonoBehaviour:
       riseEvery: 3
       riseStep: 1
       joinOffset: 0
-      column: 5
+      column: 4
       row: 4
     - unit: {fileID: 11400000, guid: 0874af85812746bdbcd301da41d89a9c, type: 2}
-      rank: 6
-      riseEvery: 0
+      rank: 4
+      riseEvery: 2
       riseStep: 1
       joinOffset: 0
       column: 1
@@ -51,5 +51,12 @@ MonoBehaviour:
       riseEvery: 3
       riseStep: 1
       joinOffset: 0
-      column: 5
-      row: 5
+      column: 0
+      row: 4
+    - unit: {fileID: 11400000, guid: 30dc7df265204e209c633de770b928a9, type: 2}
+      rank: 4
+      riseEvery: 0
+      riseStep: 1
+      joinOffset: 0
+      column: 3
+      row: 4

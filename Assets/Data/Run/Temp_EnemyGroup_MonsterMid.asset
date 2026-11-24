@@ -30,16 +30,16 @@ MonoBehaviour:
       riseEvery: 3
       riseStep: 1
       joinOffset: 0
-      column: 2
+      column: 0
       row: 3
     - unit: {fileID: 11400000, guid: ffd1f82eac6e4f74b9f9563dc5b34dfe, type: 2}
-      rank: 4
+      rank: 6
       riseEvery: 3
       riseStep: 1
-      joinOffset: 0
+      joinOffset: 4
       column: 4
       row: 3
-    - unit: {fileID: 11400000, guid: 52c7feae2b0b43339f83d290e37a3b24, type: 2}
+    - unit: {fileID: 11400000, guid: ac64711c234140548a683fe11d658c43, type: 2}
       rank: 5
       riseEvery: 3
       riseStep: 1
