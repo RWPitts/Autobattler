@@ -15,8 +15,9 @@ SOFT_CAP = 150_000
 HARD_CAP = 200_000
 TAIL_SIZES = (300_000, 4_000_000)  # bytes read from the end of the transcript, smallest first
 
-SOFT_MESSAGE = ("Context is at {k}K tokens. Wrap up: commit what passes or write a hand-over note, "
-                "report, and stop.")
+SOFT_MESSAGE = ("Context is at {k}K tokens. Don't start a new step. If the step you're on can be finished and "
+                "checked in about 15 calls, finish and commit it; otherwise commit what passes or write a short "
+                "hand-over note (about a page: done, left, files and lines). Then report and stop.")
 HARD_MESSAGE = ("Context cap reached ({k}K tokens). Commit or write a hand-over note, report and end "
                 "your turn; the user will start a fresh session. Only Write and git commands in the Bash "
                 "tool still run.")
