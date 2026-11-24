@@ -162,6 +162,8 @@ in width, so enemies must too)
 62. **New fight-engine pieces,** reused later by gear and enemies: shields, Guard, Death Ward, Thorns, summons, a
     trigger when an enemy steps next to a unit, lane and row attacks, lowest-HP targeting with bonus damage on low HP,
     armor and magic resist reduction, poison that halves healing, Rage, edge-lane movement and gold from kills.
+63. **The roster is built before gear and traits** (build step 4d), because traits are designed over the roster, and the
+    variety the roster brings arrives sooner.
 
 ## 1. Core design pillars and modes
 
@@ -603,12 +605,14 @@ Assets/
     hearts, wounds, the Fallen screen and the new run end; enemy ranks rising within a stage; the Balance Report
     updated for ranks, both-floor bands and the formation check; a few placeholder units with new moves (a leaper and a
     backstabber) and placeholder enemy groups with threats, so the formation check has something to measure.
+4d. **Act 1 roster:** the 24 Act 1 units from the roster table and the fight-engine pieces they need, in three
+    hand-offs: protection (shields, Guard, Death Ward, Thorns, Rage); shapes and debuffs; movement, summons and gold.
 5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints. (Lore counters
    were built early, after Phase 3.)
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
-6. **Act 1 content and balance:** the ~24 Act 1 units (3 per class), about 20 threat-built enemy groups, elites with
-   random affixes, 12+ events, and 2–3 possible Act 1 bosses, each with a twist.
+6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
+   possible Act 1 bosses, each with a twist.
 7. **First-run teaching and unlocks between runs.**
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
    the progress-matched queue on a backend.

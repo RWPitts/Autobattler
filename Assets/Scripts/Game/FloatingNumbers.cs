@@ -72,6 +72,12 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of a heal number.")]
         private Color healColor = new Color(0.35f, 1f, 0.45f, 1f);
 
+        [SerializeField, Tooltip("Colour of a shield number (the shield given, and the damage a shield took).")]
+        private Color shieldColor = new Color(0.45f, 0.85f, 1f, 1f);
+
+        [SerializeField, Tooltip("Colour of the number of Thorns damage.")]
+        private Color thornsColor = new Color(0.55f, 0.85f, 0.2f, 1f);
+
         private readonly List<ActiveNumber> active = new List<ActiveNumber>();
         private readonly Stack<Label> spare = new Stack<Label>();
         private NumberStack stack;
@@ -95,6 +101,24 @@ namespace Autobattler
         public void ShowHeal(UnitView unit, int amount)
         {
             Show(unit, NumberKind.Heal, amount, false);
+        }
+
+        /// <summary>A shield given to a unit.</summary>
+        public void ShowShield(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.Shield, amount, false);
+        }
+
+        /// <summary>The part of a hit that the unit's shield took, in brackets.</summary>
+        public void ShowAbsorbed(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.Absorbed, amount, false);
+        }
+
+        /// <summary>The damage a Thorns unit returned.</summary>
+        public void ShowThorns(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.Thorns, amount, false);
         }
 
         public void Clear()
@@ -185,7 +209,16 @@ namespace Autobattler
 
         private static string FormatText(NumberKind kind, int total)
         {
-            return kind == NumberKind.Heal ? "+" + total : total.ToString();
+            switch (kind)
+            {
+                case NumberKind.Heal:
+                case NumberKind.Shield:
+                    return "+" + total;
+                case NumberKind.Absorbed:
+                    return "(" + total + ")";
+                default:
+                    return total.ToString();
+            }
         }
 
         private Color ColorFor(NumberKind kind, bool isCrit)
@@ -198,6 +231,16 @@ namespace Autobattler
             if (kind == NumberKind.Backstab)
             {
                 return backstabColor;
+            }
+
+            if (kind == NumberKind.Shield || kind == NumberKind.Absorbed)
+            {
+                return shieldColor;
+            }
+
+            if (kind == NumberKind.Thorns)
+            {
+                return thornsColor;
             }
 
             return isCrit ? critColor : normalColor;

@@ -4,8 +4,9 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// One unit's totals for a fight, in whole numbers. <see cref="DeathTick"/> is <see cref="NOT_DEAD"/> for a
-    /// survivor. Damage counts every point the events report (so overkill is included); healing counts the HP
-    /// actually restored.
+    /// survivor. Damage counts every point the events report (so overkill is included, and so is the part a shield
+    /// took); healing counts the HP actually restored, a Death Ward's heal, and the damage a unit's shields took off
+    /// its allies (credited to whoever gave the shield last).
     /// </summary>
     public readonly struct UnitRecap
     {
@@ -62,9 +63,11 @@ namespace Autobattler.Simulation
             var taken = new int[unitCount];
             var healing = new int[unitCount];
             var deathTicks = new int[unitCount];
+            var shieldGivers = new int[unitCount];
             for (int i = 0; i < unitCount; i++)
             {
                 deathTicks[i] = UnitRecap.NOT_DEAD;
+                shieldGivers[i] = BattleEvent.NO_UNIT;
             }
 
             foreach (BattleEvent battleEvent in result.Events)
@@ -74,9 +77,18 @@ namespace Autobattler.Simulation
                     case BattleEventType.Damaged:
                         taken[battleEvent.UnitId] += battleEvent.Amount;
                         AddToSource(dealt, battleEvent);
+                        if (battleEvent.Absorbed > 0 && shieldGivers[battleEvent.UnitId] != BattleEvent.NO_UNIT)
+                        {
+                            healing[shieldGivers[battleEvent.UnitId]] += battleEvent.Absorbed;
+                        }
+
                         break;
                     case BattleEventType.Healed:
+                    case BattleEventType.Saved:
                         AddToSource(healing, battleEvent);
+                        break;
+                    case BattleEventType.ShieldApplied:
+                        shieldGivers[battleEvent.UnitId] = battleEvent.OtherUnitId;
                         break;
                     case BattleEventType.Died:
                         deathTicks[battleEvent.UnitId] = battleEvent.Tick;

@@ -53,8 +53,18 @@ namespace Autobattler.Run
                 text.AppendLine(Pad(entry.Class.ToString(), 10) + Pad(entry.Price.ToString(), 5) + Pad(unit.MaxHp.ToString(), 6)
                     + Pad(unit.AttackDamage + damageType, 6) + Pad(unit.Armor.ToString(), 6) + Pad(unit.MagicResist.ToString(), 5)
                     + Pad(unit.AttackRange.ToString(), 5) + Pad(unit.AttackInterval.ToString(), 5) + Pad(unit.MaxMana.ToString(), 6)
-                    + AbilityText(unit.Ability));
+                    + MoveText(unit));
             }
+        }
+
+        private static string MoveText(UnitDefinition unit)
+        {
+            if (unit.Ability != null || unit.Passive == UnitPassive.None)
+            {
+                return AbilityText(unit.Ability);
+            }
+
+            return unit.Passive + (unit.PassiveAmount > 0 ? " " + unit.PassiveAmount : string.Empty);
         }
 
         private static string AbilityText(AbilityDefinition ability)
@@ -81,6 +91,9 @@ namespace Autobattler.Run
                         break;
                     case AbilityEffectKind.Stun:
                         parts.Add("stun " + effect.Amount);
+                        break;
+                    case AbilityEffectKind.Shield:
+                        parts.Add("shield " + effect.Amount + (ability.Targeting == AbilityTargeting.SelfAndAdjacentAllies ? " area" : string.Empty));
                         break;
                     default:
                         parts.Add("root " + effect.Amount);

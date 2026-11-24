@@ -10,34 +10,31 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Warlock
+  m_Name: Temp_HighPriest
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_warlock.name
-  unitClass: 6
-  originKey: 
-  cost: 1
-  bodySprite: {fileID: 21300000, guid: 59165a3daa4028f504e5f5ab6a45ab1d, type: 3}
-  maxHp: 240
-  attackDamage: 18
+  nameKey: unit.high_priest.name
+  unitClass: 4
+  originKey:
+  cost: 3
+  bodySprite: {fileID: 21300000, guid: 2f19a3f8379775d4aa1f67f9d4070bd7, type: 3}
+  maxHp: 480
+  attackDamage: 22
   attackDamageType: 1
   armor: 0
-  magicResist: 10
+  magicResist: 45
   attackRange: 3
   attackInterval: 20
   moveInterval: 10
   critEvery: 4
-  maxMana: 50
-  passive: 0
-  abilityNameKey: ability.temp_shadow_bolt.name
+  maxMana: 0
+  passive: 3
+  passiveAmount: 200
+  abilityNameKey: 
   abilityTargeting: 0
-  abilityEffects:
-  - kind: 0
-    damageType: 1
-    amount: 100
-    radius: 0
+  abilityEffects: []
   effects:
-    attackEffect: orb_darkness
-    attackImpact: impact_darkness
+    attackEffect: orb_light
+    attackImpact: impact_light
     abilityCast: 
-    abilityProjectile: orb_shadow
-    abilityImpact: impact_shadow
+    abilityProjectile:
+    abilityImpact:

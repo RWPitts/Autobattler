@@ -1614,6 +1614,8 @@ MonoBehaviour:
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   critColor: {r: 1, g: 0.85, b: 0.1, a: 1}
   healColor: {r: 0.35, g: 1, b: 0.45, a: 1}
+  shieldColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  thornsColor: {r: 0.55, g: 0.85, b: 0.2, a: 1}
 --- !u!114 &532299832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8186,6 +8188,27 @@ MonoBehaviour:
   - cue: 29
     clip: {fileID: 8300000, guid: e341601601e447ec9b9173bddb1447cf, type: 3}
     volume: 0.85
+  - cue: 30
+    clip: {fileID: 8300000, guid: ef0233201c166eb4fa897a162ab83805, type: 3}
+    volume: 0.5
+  - cue: 31
+    clip: {fileID: 8300000, guid: e7d368565c5a16a449e200a04f99965d, type: 3}
+    volume: 0.4
+  - cue: 32
+    clip: {fileID: 8300000, guid: 3c5b777904953c14ebea29a8e081da50, type: 3}
+    volume: 0.55
+  - cue: 33
+    clip: {fileID: 8300000, guid: aa2ebbbc6acc7b94ca43cc16b1182a93, type: 3}
+    volume: 0.6
+  - cue: 34
+    clip: {fileID: 8300000, guid: 40e5a9beb8c67f549b24d68ed64837e0, type: 3}
+    volume: 0.6
+  - cue: 35
+    clip: {fileID: 8300000, guid: 03ff259456326084fa4c561b94ed237b, type: 3}
+    volume: 0.5
+  - cue: 36
+    clip: {fileID: 8300000, guid: 9227ba1b6a3c57c42ab27cce4d467e00, type: 3}
+    volume: 0.6
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16
@@ -8436,6 +8459,14 @@ MonoBehaviour:
   healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
   stunColor: {r: 1, g: 0.95, b: 0.4, a: 1}
   rootColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  shieldColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  guardColor: {r: 1, g: 0.85, b: 0.45, a: 1}
+  wardColor: {r: 1, g: 0.95, b: 0.7, a: 1}
+  thornsColor: {r: 0.55, g: 0.85, b: 0.2, a: 1}
+  rageColor: {r: 1, g: 0.25, b: 0.2, a: 1}
+  guardShakeStrength: 0.03
+  wardShakeStrength: 0.07
+  rageShakeStrength: 0.04
 --- !u!4 &2099426455
 Transform:
   m_ObjectHideFlags: 0

@@ -13,10 +13,13 @@ namespace Autobattler.Simulation
         MostHurtAlly,
 
         /// <summary>The enemy in the back-most row, lowest column on ties, at any distance.</summary>
-        EnemyBackline
+        EnemyBackline,
+
+        /// <summary>The caster and every living ally next to it (Chebyshev distance 1, diagonals included).</summary>
+        SelfAndAdjacentAllies
     }
 
-    /// <summary>A named list of effects cast on one target. Healing goes with MostHurtAlly; everything else is hostile.</summary>
+    /// <summary>A named list of effects cast on one target. Healing and shields go with the ally targetings; everything else is hostile.</summary>
     public sealed class AbilityDefinition
     {
         private readonly AbilityEffect[] effects;
@@ -46,10 +49,11 @@ namespace Autobattler.Simulation
 
         private void ValidateEffect(AbilityEffect effect)
         {
-            bool isHeal = effect.Kind == AbilityEffectKind.Heal;
-            if (isHeal != (Targeting == AbilityTargeting.MostHurtAlly))
+            bool helpsAllies = effect.Kind == AbilityEffectKind.Heal || effect.Kind == AbilityEffectKind.Shield;
+            bool targetsAllies = Targeting == AbilityTargeting.MostHurtAlly || Targeting == AbilityTargeting.SelfAndAdjacentAllies;
+            if (helpsAllies != targetsAllies)
             {
-                throw new ArgumentException("Heal effects go with MostHurtAlly targeting, and nothing else does.");
+                throw new ArgumentException("Heal and shield effects go with the ally targetings (MostHurtAlly, SelfAndAdjacentAllies), and nothing else does.");
             }
 
             if (effect.Kind == AbilityEffectKind.Leap && Targeting != AbilityTargeting.EnemyBackline)

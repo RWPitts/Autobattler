@@ -60,14 +60,17 @@ namespace Autobattler
         private int maxMana = 100;
 
         [Header("Passive")]
-        [SerializeField, Tooltip("A rule the unit carries all fight long, with no mana: Backstab doubles its basic attacks against a target that is attacking someone else. None for most units.")]
+        [SerializeField, Tooltip("A rule the unit carries all fight long, with no mana: Backstab doubles its basic attacks against a target that is attacking someone else, Guard takes half the damage aimed at the ally behind it, Death Ward saves the first ally that would fall, Thorns hurts melee attackers, Rage speeds it up below half HP. None for most units.")]
         private UnitPassive passive;
+
+        [SerializeField, Min(0), Tooltip("The passive's number at rank 1 (ranks scale it): the damage Thorns returns per hit, or the HP Death Ward heals on top of 1 HP. The other passives have no number.")]
+        private int passiveAmount;
 
         [Header("Ability")]
         [SerializeField, Tooltip("Text key of the ability's name in Text.csv. Unused when the effects list is empty.")]
         private string abilityNameKey;
 
-        [SerializeField, Tooltip("Who the ability is cast on. Heals go with MostHurtAlly, a leap with EnemyBackline.")]
+        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline.")]
         private AbilityTargeting abilityTargeting;
 
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a unit with no ability.")]
@@ -101,7 +104,8 @@ namespace Autobattler
                 maxMana,
                 (int)unitClass,
                 BuildAbility(),
-                passive);
+                passive,
+                passiveAmount);
         }
 
         private AbilityDefinition BuildAbility()

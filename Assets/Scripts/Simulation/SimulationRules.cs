@@ -20,6 +20,16 @@ namespace Autobattler.Simulation
         public const int CRIT_MULTIPLIER_PERMILLE = 1500;
         public const int BACKSTAB_MULTIPLIER = 2;
 
+        /// <summary>A shield fades this many ticks after it was given (4 seconds); a new shield gives the unit a fresh 4 seconds.</summary>
+        public const int SHIELD_TICKS = 80;
+
+        /// <summary>A Guard takes this fraction of the damage aimed at the ally it guards: 1 in GUARD_SHARE_DIVISOR (a half).</summary>
+        public const int GUARD_SHARE_DIVISOR = 2;
+
+        /// <summary>A raging unit's attack interval is divided by this (twice as fast), and it heals this percent of the damage its basic attacks deal.</summary>
+        public const int RAGE_SPEED_FACTOR = 2;
+        public const int RAGE_HEAL_PERCENT = 25;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

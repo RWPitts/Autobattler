@@ -1,0 +1,3027 @@
+fileFormatVersion: 2
+guid: d394550e14ab9b04899bc413dd7c3ed0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2624006355998861605
+    second: Power_Burst_Star_V1_0
+  - first:
+      213: 4037542394775774750
+    second: Power_Burst_Star_V1_1
+  - first:
+      213: -3367555797057017805
+    second: Power_Burst_Star_V1_2
+  - first:
+      213: -1232004439156835958
+    second: Power_Burst_Star_V1_3
+  - first:
+      213: -5265824197373341464
+    second: Power_Burst_Star_V1_4
+  - first:
+      213: -8497616118574961462
+    second: Power_Burst_Star_V1_5
+  - first:
+      213: -2076345359902443168
+    second: Power_Burst_Star_V1_6
+  - first:
+      213: 5298242295507423043
+    second: Power_Burst_Star_V1_7
+  - first:
+      213: -2804254928323451913
+    second: Power_Burst_Star_V1_8
+  - first:
+      213: 2540943630294210770
+    second: Power_Burst_Star_V1_9
+  - first:
+      213: -5237639125997458390
+    second: Power_Burst_Star_V1_10
+  - first:
+      213: -5574075045056556387
+    second: Power_Burst_Star_V1_11
+  - first:
+      213: -3468939865091932202
+    second: Power_Burst_Star_V1_12
+  - first:
+      213: 1634398368983222068
+    second: Power_Burst_Star_V1_13
+  - first:
+      213: -4672383144346011451
+    second: Power_Burst_Star_V1_14
+  - first:
+      213: 623157807669579766
+    second: Power_Burst_Star_V1_15
+  - first:
+      213: -7167356738878100592
+    second: Power_Burst_Star_V1_16
+  - first:
+      213: -8389279587135874612
+    second: Power_Burst_Star_V1_17
+  - first:
+      213: -450698867680840350
+    second: Power_Burst_Star_V1_18
+  - first:
+      213: -6781705974485434335
+    second: Power_Burst_Star_V1_19
+  - first:
+      213: -8272631679378259172
+    second: Power_Burst_Star_V1_20
+  - first:
+      213: 3840808860616951460
+    second: Power_Burst_Star_V1_21
+  - first:
+      213: 831047417284933958
+    second: Power_Burst_Star_V1_22
+  - first:
+      213: 6954350362021342596
+    second: Power_Burst_Star_V1_23
+  - first:
+      213: -3617813985119494254
+    second: Power_Burst_Star_V1_24
+  - first:
+      213: 625524584699886137
+    second: Power_Burst_Star_V1_25
+  - first:
+      213: -6806067016777959873
+    second: Power_Burst_Star_V1_26
+  - first:
+      213: -6731484719507987068
+    second: Power_Burst_Star_V1_27
+  - first:
+      213: 4313134413034848632
+    second: Power_Burst_Star_V1_28
+  - first:
+      213: 5048348794203846190
+    second: Power_Burst_Star_V1_29
+  - first:
+      213: 3024321347794488566
+    second: Power_Burst_Star_V1_30
+  - first:
+      213: 2110415652975456490
+    second: Power_Burst_Star_V1_31
+  - first:
+      213: -3699025687178256879
+    second: Power_Burst_Star_V1_32
+  - first:
+      213: 8747036216347854722
+    second: Power_Burst_Star_V1_33
+  - first:
+      213: 8393163944965145232
+    second: Power_Burst_Star_V1_34
+  - first:
+      213: 3980728989994273157
+    second: Power_Burst_Star_V1_35
+  - first:
+      213: 7782199705533344902
+    second: Power_Burst_Star_V1_36
+  - first:
+      213: -7805923446992409319
+    second: Power_Burst_Star_V1_37
+  - first:
+      213: 6139625789788839633
+    second: Power_Burst_Star_V1_38
+  - first:
+      213: -2322036713233925172
+    second: Power_Burst_Star_V1_39
+  - first:
+      213: -3787532366516432888
+    second: Power_Burst_Star_V1_40
+  - first:
+      213: 145210807631825035
+    second: Power_Burst_Star_V1_41
+  - first:
+      213: 8445629639164064611
+    second: Power_Burst_Star_V1_42
+  - first:
+      213: 7191707654565095593
+    second: Power_Burst_Star_V1_43
+  - first:
+      213: -6487083624394788788
+    second: Power_Burst_Star_V1_44
+  - first:
+      213: 3805599960221396942
+    second: Power_Burst_Star_V1_45
+  - first:
+      213: -2519392559073346195
+    second: Power_Burst_Star_V1_46
+  - first:
+      213: -4873589781497832762
+    second: Power_Burst_Star_V1_47
+  - first:
+      213: 6525149699694709452
+    second: Power_Burst_Star_V1_48
+  - first:
+      213: 7800960971053503368
+    second: Power_Burst_Star_V1_49
+  - first:
+      213: 6877639113274724888
+    second: Power_Burst_Star_V1_50
+  - first:
+      213: 1318243705172182800
+    second: Power_Burst_Star_V1_51
+  - first:
+      213: -3979575563240722303
+    second: Power_Burst_Star_V1_52
+  - first:
+      213: -6102727963588570934
+    second: Power_Burst_Star_V1_53
+  - first:
+      213: 8775353574445673516
+    second: Power_Burst_Star_V1_54
+  - first:
+      213: -7746808942374081313
+    second: Power_Burst_Star_V1_55
+  - first:
+      213: 3467987320556809542
+    second: Power_Burst_Star_V1_56
+  - first:
+      213: 8712034213748218346
+    second: Power_Burst_Star_V1_57
+  - first:
+      213: -5148750595457759901
+    second: Power_Burst_Star_V1_58
+  - first:
+      213: -1897239750722501173
+    second: Power_Burst_Star_V1_59
+  - first:
+      213: -4532635073572205091
+    second: Power_Burst_Star_V1_60
+  - first:
+      213: -5582944372019229255
+    second: Power_Burst_Star_V1_61
+  - first:
+      213: -8956745804095893081
+    second: Power_Burst_Star_V1_62
+  - first:
+      213: -699225883418036425
+    second: Power_Burst_Star_V1_63
+  - first:
+      213: -990433868319070982
+    second: Power_Burst_Star_V1_64
+  - first:
+      213: 7028542819297636975
+    second: Power_Burst_Star_V1_65
+  - first:
+      213: 3987201852456716615
+    second: Power_Burst_Star_V1_66
+  - first:
+      213: 2154221339117493502
+    second: Power_Burst_Star_V1_67
+  - first:
+      213: 6080876221981774168
+    second: Power_Burst_Star_V1_68
+  - first:
+      213: 6723200365247967903
+    second: Power_Burst_Star_V1_69
+  - first:
+      213: -4824760957652912725
+    second: Power_Burst_Star_V1_70
+  - first:
+      213: -4728591209394083339
+    second: Power_Burst_Star_V1_71
+  - first:
+      213: -3333917169324431259
+    second: Power_Burst_Star_V1_72
+  - first:
+      213: -6864278048506471991
+    second: Power_Burst_Star_V1_73
+  - first:
+      213: -4368945096113198149
+    second: Power_Burst_Star_V1_74
+  - first:
+      213: 5537294457482724784
+    second: Power_Burst_Star_V1_75
+  - first:
+      213: 626138129440572531
+    second: Power_Burst_Star_V1_76
+  - first:
+      213: 3176682481105577888
+    second: Power_Burst_Star_V1_77
+  - first:
+      213: 6494705875545183729
+    second: Power_Burst_Star_V1_78
+  - first:
+      213: -3941985511394125069
+    second: Power_Burst_Star_V1_79
+  - first:
+      213: 7845840946799560586
+    second: Power_Burst_Star_V1_80
+  - first:
+      213: 4249373744607672391
+    second: Power_Burst_Star_V1_81
+  - first:
+      213: 6718157560489144981
+    second: Power_Burst_Star_V1_82
+  - first:
+      213: -9041060630440628092
+    second: Power_Burst_Star_V1_83
+  - first:
+      213: 8157503223256054007
+    second: Power_Burst_Star_V1_84
+  - first:
+      213: 2140887766830281969
+    second: Power_Burst_Star_V1_85
+  - first:
+      213: -3103334471990557917
+    second: Power_Burst_Star_V1_86
+  - first:
+      213: -6722417323892295236
+    second: Power_Burst_Star_V1_87
+  - first:
+      213: 8213910236620770951
+    second: Power_Burst_Star_V1_88
+  - first:
+      213: -3316996867808642573
+    second: Power_Burst_Star_V1_89
+  - first:
+      213: 2038784030386499020
+    second: Power_Burst_Star_V1_90
+  - first:
+      213: 7946754131222941877
+    second: Power_Burst_Star_V1_91
+  - first:
+      213: -1346614509967982634
+    second: Power_Burst_Star_V1_92
+  - first:
+      213: -4527143442071503920
+    second: Power_Burst_Star_V1_93
+  - first:
+      213: 5391450677620275544
+    second: Power_Burst_Star_V1_94
+  - first:
+      213: -9125359611068715376
+    second: Power_Burst_Star_V1_95
+  - first:
+      213: 921506839624585751
+    second: Power_Burst_Star_V1_96
+  - first:
+      213: -1750598878667602530
+    second: Power_Burst_Star_V1_97
+  - first:
+      213: -9151623469028777636
+    second: Power_Burst_Star_V1_98
+  - first:
+      213: 6903873379896558036
+    second: Power_Burst_Star_V1_99
+  - first:
+      213: 6658237539758763900
+    second: Power_Burst_Star_V1_100
+  - first:
+      213: 8889339021467882656
+    second: Power_Burst_Star_V1_101
+  - first:
+      213: 2314021427927075873
+    second: Power_Burst_Star_V1_102
+  - first:
+      213: 1659088236708855863
+    second: Power_Burst_Star_V1_103
+  - first:
+      213: 1735320357242826741
+    second: Power_Burst_Star_V1_104
+  - first:
+      213: 373317321577878917
+    second: Power_Burst_Star_V1_105
+  - first:
+      213: -7019072230917500212
+    second: Power_Burst_Star_V1_106
+  - first:
+      213: -4295050396417197440
+    second: Power_Burst_Star_V1_107
+  - first:
+      213: -8173910024525702634
+    second: Power_Burst_Star_V1_108
+  - first:
+      213: 7507186453148927768
+    second: Power_Burst_Star_V1_109
+  - first:
+      213: -2060040779874325065
+    second: Power_Burst_Star_V1_110
+  - first:
+      213: 5385538795250274188
+    second: Power_Burst_Star_V1_111
+  - first:
+      213: -6543862750539884411
+    second: Power_Burst_Star_V1_112
+  - first:
+      213: 6348158497047746294
+    second: Power_Burst_Star_V1_113
+  - first:
+      213: 1956887526040931946
+    second: Power_Burst_Star_V1_114
+  - first:
+      213: 8637980650821531103
+    second: Power_Burst_Star_V1_115
+  - first:
+      213: -4706226194220821611
+    second: Power_Burst_Star_V1_116
+  - first:
+      213: -918306934141864988
+    second: Power_Burst_Star_V1_117
+  - first:
+      213: 1013539439993126743
+    second: Power_Burst_Star_V1_118
+  - first:
+      213: -902524467339744918
+    second: Power_Burst_Star_V1_119
+  - first:
+      213: 4650029598433142303
+    second: Power_Burst_Star_V1_120
+  - first:
+      213: 4932729566171744820
+    second: Power_Burst_Star_V1_121
+  - first:
+      213: -2363297095987131107
+    second: Power_Burst_Star_V1_122
+  - first:
+      213: 1076198884665831449
+    second: Power_Burst_Star_V1_123
+  - first:
+      213: 1132604142927130812
+    second: Power_Burst_Star_V1_124
+  - first:
+      213: 8535741209603116493
+    second: Power_Burst_Star_V1_125
+  - first:
+      213: -5748796954366967850
+    second: Power_Burst_Star_V1_126
+  - first:
+      213: -7220868873337043624
+    second: Power_Burst_Star_V1_127
+  - first:
+      213: 7604408939114741908
+    second: Power_Burst_Star_V1_128
+  - first:
+      213: 206987376096419035
+    second: Power_Burst_Star_V1_129
+  - first:
+      213: 4003489525999450256
+    second: Power_Burst_Star_V1_130
+  - first:
+      213: 1888039094144842206
+    second: Power_Burst_Star_V1_131
+  - first:
+      213: 4482243981587299658
+    second: Power_Burst_Star_V1_132
+  - first:
+      213: 702855913080341585
+    second: Power_Burst_Star_V1_133
+  - first:
+      213: -8631608721454205626
+    second: Power_Burst_Star_V1_134
+  - first:
+      213: -8229324960437427026
+    second: Power_Burst_Star_V1_135
+  - first:
+      213: 476973747384823877
+    second: Power_Burst_Star_V1_136
+  - first:
+      213: -5045571299818290127
+    second: Power_Burst_Star_V1_137
+  - first:
+      213: 6279578128509539814
+    second: Power_Burst_Star_V1_138
+  - first:
+      213: -2998013871408849975
+    second: Power_Burst_Star_V1_139
+  - first:
+      213: 4299695308334193805
+    second: Power_Burst_Star_V1_140
+  - first:
+      213: -154795572725052919
+    second: Power_Burst_Star_V1_141
+  - first:
+      213: 8701002211952006715
+    second: Power_Burst_Star_V1_142
+  - first:
+      213: 1841993855002544603
+    second: Power_Burst_Star_V1_143
+  - first:
+      213: -4220796060739886032
+    second: Power_Burst_Star_V1_144
+  - first:
+      213: 9066047508828105579
+    second: Power_Burst_Star_V1_145
+  - first:
+      213: 7089591057198132021
+    second: Power_Burst_Star_V1_146
+  - first:
+      213: -7706258002384504970
+    second: Power_Burst_Star_V1_147
+  - first:
+      213: 6455406580089480626
+    second: Power_Burst_Star_V1_148
+  - first:
+      213: -1168104960395993150
+    second: Power_Burst_Star_V1_149
+  - first:
+      213: -8734768684206422992
+    second: Power_Burst_Star_V1_150
+  - first:
+      213: -2702246378844422285
+    second: Power_Burst_Star_V1_151
+  - first:
+      213: -7420457129085450474
+    second: Power_Burst_Star_V1_152
+  - first:
+      213: -2546217266598796271
+    second: Power_Burst_Star_V1_153
+  - first:
+      213: 9174705355242629738
+    second: Power_Burst_Star_V1_154
+  - first:
+      213: 2825048932318222516
+    second: Power_Burst_Star_V1_155
+  - first:
+      213: -775304714687131112
+    second: Power_Burst_Star_V1_156
+  - first:
+      213: 7594641544676258020
+    second: Power_Burst_Star_V1_157
+  - first:
+      213: 55155296378709369
+    second: Power_Burst_Star_V1_158
+  - first:
+      213: 8392711424337926005
+    second: Power_Burst_Star_V1_159
+  - first:
+      213: -2026739297607823905
+    second: Power_Burst_Star_V1_160
+  - first:
+      213: -4702166717505812773
+    second: Power_Burst_Star_V1_161
+  - first:
+      213: -8833045189890644480
+    second: Power_Burst_Star_V1_162
+  - first:
+      213: -5264019888703570889
+    second: Power_Burst_Star_V1_163
+  - first:
+      213: -5657281895582338940
+    second: Power_Burst_Star_V1_164
+  - first:
+      213: -3330336722049191105
+    second: Power_Burst_Star_V1_165
+  - first:
+      213: 1583634271313245051
+    second: Power_Burst_Star_V1_166
+  - first:
+      213: 629319002756445711
+    second: Power_Burst_Star_V1_167
+  - first:
+      213: -136062099068409103
+    second: Power_Burst_Star_V1_168
+  - first:
+      213: -7679404285145899970
+    second: Power_Burst_Star_V1_169
+  - first:
+      213: 5626930351365309987
+    second: Power_Burst_Star_V1_170
+  - first:
+      213: 5371663503169544418
+    second: Power_Burst_Star_V1_171
+  - first:
+      213: 8485733248179880333
+    second: Power_Burst_Star_V1_172
+  - first:
+      213: -6815282613324774809
+    second: Power_Burst_Star_V1_173
+  - first:
+      213: 1671528676100472106
+    second: Power_Burst_Star_V1_174
+  - first:
+      213: 3576023250570424206
+    second: Power_Burst_Star_V1_175
+  - first:
+      213: -5680416256308037287
+    second: Power_Burst_Star_V1_176
+  - first:
+      213: -5434672097654114597
+    second: Power_Burst_Star_V1_177
+  - first:
+      213: -7769043361746187224
+    second: Power_Burst_Star_V1_178
+  - first:
+      213: -922208486816506800
+    second: Power_Burst_Star_V1_179
+  - first:
+      213: -5198259969321277604
+    second: Power_Burst_Star_V1_180
+  - first:
+      213: 314310406198901292
+    second: Power_Burst_Star_V1_181
+  - first:
+      213: 7322145808986005139
+    second: Power_Burst_Star_V1_182
+  - first:
+      213: -4942608264871408342
+    second: Power_Burst_Star_V1_183
+  - first:
+      213: -1680370175416885727
+    second: Power_Burst_Star_V1_184
+  - first:
+      213: -7505316726168662893
+    second: Power_Burst_Star_V1_185
+  - first:
+      213: 6678355216811742015
+    second: Power_Burst_Star_V1_186
+  - first:
+      213: -3904745714074560532
+    second: Power_Burst_Star_V1_187
+  - first:
+      213: -4123363159971410637
+    second: Power_Burst_Star_V1_188
+  - first:
+      213: -211752245011498998
+    second: Power_Burst_Star_V1_189
+  - first:
+      213: -5787629290972400557
+    second: Power_Burst_Star_V1_190
+  - first:
+      213: 7350493854796923938
+    second: Power_Burst_Star_V1_191
+  - first:
+      213: -5565905431339974314
+    second: Power_Burst_Star_V1_192
+  - first:
+      213: 916142857007907760
+    second: Power_Burst_Star_V1_193
+  - first:
+      213: -6107674028066538545
+    second: Power_Burst_Star_V1_194
+  - first:
+      213: 2008126038022964809
+    second: Power_Burst_Star_V1_195
+  - first:
+      213: 7375537405338248648
+    second: Power_Burst_Star_V1_196
+  - first:
+      213: -7212985869289531933
+    second: Power_Burst_Star_V1_197
+  - first:
+      213: 3351215510872329111
+    second: Power_Burst_Star_V1_198
+  - first:
+      213: -5529498388463794545
+    second: Power_Burst_Star_V1_199
+  - first:
+      213: -1615298145156580292
+    second: Power_Burst_Star_V1_200
+  - first:
+      213: 3881201932648801233
+    second: Power_Burst_Star_V1_201
+  - first:
+      213: -2698553974757957417
+    second: Power_Burst_Star_V1_202
+  - first:
+      213: 878759093994127393
+    second: Power_Burst_Star_V1_203
+  - first:
+      213: -634466546800576803
+    second: Power_Burst_Star_V1_204
+  - first:
+      213: 2847412833028062176
+    second: Power_Burst_Star_V1_205
+  - first:
+      213: 8390540637464858924
+    second: Power_Burst_Star_V1_206
+  - first:
+      213: -103436213765137306
+    second: Power_Burst_Star_V1_207
+  - first:
+      213: -6125587651271729845
+    second: Power_Burst_Star_V1_208
+  - first:
+      213: -771878268736917955
+    second: Power_Burst_Star_V1_209
+  - first:
+      213: -1125526815396486723
+    second: Power_Burst_Star_V1_210
+  - first:
+      213: -2812742047992270386
+    second: Power_Burst_Star_V1_211
+  - first:
+      213: -3605157622674678818
+    second: Power_Burst_Star_V1_212
+  - first:
+      213: -2315515344066425211
+    second: Power_Burst_Star_V1_213
+  - first:
+      213: 6810739892159691519
+    second: Power_Burst_Star_V1_214
+  - first:
+      213: 461886401376997250
+    second: Power_Burst_Star_V1_215
+  - first:
+      213: 2177923751408744079
+    second: Power_Burst_Star_V1_216
+  - first:
+      213: 8248443310224908372
+    second: Power_Burst_Star_V1_217
+  - first:
+      213: 5879926822926215030
+    second: Power_Burst_Star_V1_218
+  - first:
+      213: -441470781382628429
+    second: Power_Burst_Star_V1_219
+  - first:
+      213: 5685663436952049354
+    second: Power_Burst_Star_V1_220
+  - first:
+      213: -7986225615096197695
+    second: Power_Burst_Star_V1_221
+  - first:
+      213: 3498281939134263116
+    second: Power_Burst_Star_V1_222
+  - first:
+      213: 4095363211590878093
+    second: Power_Burst_Star_V1_223
+  - first:
+      213: 4707683822774407942
+    second: Power_Burst_Star_V1_224
+  - first:
+      213: 3674855197824793263
+    second: Power_Burst_Star_V1_225
+  - first:
+      213: 1873670079457501901
+    second: Power_Burst_Star_V1_226
+  - first:
+      213: -1607484651643102754
+    second: Power_Burst_Star_V1_227
+  - first:
+      213: -4339888314594458129
+    second: Power_Burst_Star_V1_228
+  - first:
+      213: 4240174629097376654
+    second: Power_Burst_Star_V1_229
+  - first:
+      213: -3433604566493075706
+    second: Power_Burst_Star_V1_230
+  - first:
+      213: -7540953572560705867
+    second: Power_Burst_Star_V1_231
+  - first:
+      213: -8520756870061916205
+    second: Power_Burst_Star_V1_232
+  - first:
+      213: -3508396399294162593
+    second: Power_Burst_Star_V1_233
+  - first:
+      213: -601953031704983114
+    second: Power_Burst_Star_V1_234
+  - first:
+      213: 9037251879939082568
+    second: Power_Burst_Star_V1_235
+  - first:
+      213: 7321795514869519102
+    second: Power_Burst_Star_V1_236
+  - first:
+      213: 7483028703745000879
+    second: Power_Burst_Star_V1_237
+  - first:
+      213: -465347991198143790
+    second: Power_Burst_Star_V1_238
+  - first:
+      213: -8561124846880664176
+    second: Power_Burst_Star_V1_239
+  - first:
+      213: 1504985833950490782
+    second: Power_Burst_Star_V1_240
+  - first:
+      213: -4244969835342653794
+    second: Power_Burst_Star_V1_241
+  - first:
+      213: 2904156054978139000
+    second: Power_Burst_Star_V1_242
+  - first:
+      213: -4899708759797768378
+    second: Power_Burst_Star_V1_243
+  - first:
+      213: -8540203431790003644
+    second: Power_Burst_Star_V1_244
+  - first:
+      213: 54359651366767410
+    second: Power_Burst_Star_V1_245
+  - first:
+      213: -6497525627030644079
+    second: Power_Burst_Star_V1_246
+  - first:
+      213: -8645979025035450766
+    second: Power_Burst_Star_V1_247
+  - first:
+      213: -8449514885982369065
+    second: Power_Burst_Star_V1_248
+  - first:
+      213: 7581405707685654281
+    second: Power_Burst_Star_V1_249
+  - first:
+      213: -1776136893868130068
+    second: Power_Burst_Star_V1_250
+  - first:
+      213: 7403225120755806736
+    second: Power_Burst_Star_V1_251
+  - first:
+      213: 4374862197442765313
+    second: Power_Burst_Star_V1_252
+  - first:
+      213: -4775861424345558614
+    second: Power_Burst_Star_V1_253
+  - first:
+      213: 2797355919311978331
+    second: Power_Burst_Star_V1_254
+  - first:
+      213: 630469256736287735
+    second: Power_Burst_Star_V1_255
+  - first:
+      213: -5276023008470418771
+    second: Power_Burst_Star_V1_256
+  - first:
+      213: -5212292577462791234
+    second: Power_Burst_Star_V1_257
+  - first:
+      213: 6317156747859575508
+    second: Power_Burst_Star_V1_258
+  - first:
+      213: 116343451873297812
+    second: Power_Burst_Star_V1_259
+  - first:
+      213: 1897407569897430849
+    second: Power_Burst_Star_V1_260
+  - first:
+      213: -893329633599026888
+    second: Power_Burst_Star_V1_261
+  - first:
+      213: 2772689791463221107
+    second: Power_Burst_Star_V1_262
+  - first:
+      213: -2807091347082299202
+    second: Power_Burst_Star_V1_263
+  - first:
+      213: -3414305937305308676
+    second: Power_Burst_Star_V1_264
+  - first:
+      213: 3663246553040577414
+    second: Power_Burst_Star_V1_265
+  - first:
+      213: 3323075258561817650
+    second: Power_Burst_Star_V1_266
+  - first:
+      213: -34655757484017095
+    second: Power_Burst_Star_V1_267
+  - first:
+      213: 5154274085821207322
+    second: Power_Burst_Star_V1_268
+  - first:
+      213: 6159366166760074921
+    second: Power_Burst_Star_V1_269
+  - first:
+      213: 5659605908836963847
+    second: Power_Burst_Star_V1_270
+  - first:
+      213: 8143609049799465278
+    second: Power_Burst_Star_V1_271
+  - first:
+      213: -5255203607150170076
+    second: Power_Burst_Star_V1_272
+  - first:
+      213: -6723866891181345772
+    second: Power_Burst_Star_V1_273
+  - first:
+      213: -4775483496164006732
+    second: Power_Burst_Star_V1_274
+  - first:
+      213: 1945865879700924933
+    second: Power_Burst_Star_V1_275
+  - first:
+      213: 204897817401167310
+    second: Power_Burst_Star_V1_276
+  - first:
+      213: 2198919946266634041
+    second: Power_Burst_Star_V1_277
+  - first:
+      213: -7139641390438396258
+    second: Power_Burst_Star_V1_278
+  - first:
+      213: -810369120679188503
+    second: Power_Burst_Star_V1_279
+  - first:
+      213: -2971342402004478625
+    second: Power_Burst_Star_V1_280
+  - first:
+      213: 378020942676976909
+    second: Power_Burst_Star_V1_281
+  - first:
+      213: 7412229541180318682
+    second: Power_Burst_Star_V1_282
+  - first:
+      213: 3407319522366093729
+    second: Power_Burst_Star_V1_283
+  - first:
+      213: -873435935581242343
+    second: Power_Burst_Star_V1_284
+  - first:
+      213: 7968105757145460700
+    second: Power_Burst_Star_V1_285
+  - first:
+      213: -2960475146956730645
+    second: Power_Burst_Star_V1_286
+  - first:
+      213: -3373452234394462334
+    second: Power_Burst_Star_V1_287
+  - first:
+      213: 6132482089465736154
+    second: Power_Burst_Star_V1_288
+  - first:
+      213: 5331173918888107089
+    second: Power_Burst_Star_V1_289
+  - first:
+      213: 210214245436251053
+    second: Power_Burst_Star_V1_290
+  - first:
+      213: 3350521426285964438
+    second: Power_Burst_Star_V1_291
+  - first:
+      213: 4630624128328538742
+    second: Power_Burst_Star_V1_292
+  - first:
+      213: -2534176646914804557
+    second: Power_Burst_Star_V1_293
+  - first:
+      213: 8953274117109401465
+    second: Power_Burst_Star_V1_294
+  - first:
+      213: 5175546182083274535
+    second: Power_Burst_Star_V1_295
+  - first:
+      213: -310129538316201091
+    second: Power_Burst_Star_V1_296
+  - first:
+      213: 699213700489485410
+    second: Power_Burst_Star_V1_297
+  - first:
+      213: -8828382771198432406
+    second: Power_Burst_Star_V1_298
+  - first:
+      213: 1684243036939031925
+    second: Power_Burst_Star_V1_299
+  - first:
+      213: 6869495650485069480
+    second: Power_Burst_Star_V1_300
+  - first:
+      213: 7221400496539824426
+    second: Power_Burst_Star_V1_301
+  - first:
+      213: -6212315531940171811
+    second: Power_Burst_Star_V1_302
+  - first:
+      213: 7413744695712925628
+    second: Power_Burst_Star_V1_303
+  - first:
+      213: 3607384657676286700
+    second: Power_Burst_Star_V1_304
+  - first:
+      213: -6019999707894786830
+    second: Power_Burst_Star_V1_305
+  - first:
+      213: 9208182680109387978
+    second: Power_Burst_Star_V1_306
+  - first:
+      213: -7488459414691238278
+    second: Power_Burst_Star_V1_307
+  - first:
+      213: -4219459847695136427
+    second: Power_Burst_Star_V1_308
+  - first:
+      213: -3031670073394347560
+    second: Power_Burst_Star_V1_309
+  - first:
+      213: 2079832419851992011
+    second: Power_Burst_Star_V1_310
+  - first:
+      213: 3344402877110359311
+    second: Power_Burst_Star_V1_311
+  - first:
+      213: -4502998211958912553
+    second: Power_Burst_Star_V1_312
+  - first:
+      213: 8848063564230207702
+    second: Power_Burst_Star_V1_313
+  - first:
+      213: -4786652415842190993
+    second: Power_Burst_Star_V1_314
+  - first:
+      213: 2535956552458798664
+    second: Power_Burst_Star_V1_315
+  - first:
+      213: 6811373667271975832
+    second: Power_Burst_Star_V1_316
+  - first:
+      213: -6595468834239339013
+    second: Power_Burst_Star_V1_317
+  - first:
+      213: -4768988697676461052
+    second: Power_Burst_Star_V1_318
+  - first:
+      213: 8021258926654318845
+    second: Power_Burst_Star_V1_319
+  - first:
+      213: 7979528095979807627
+    second: Power_Burst_Star_V1_320
+  - first:
+      213: 6135055009919446392
+    second: Power_Burst_Star_V1_321
+  - first:
+      213: -2036678351042539332
+    second: Power_Burst_Star_V1_322
+  - first:
+      213: 6205077500820900038
+    second: Power_Burst_Star_V1_323
+  - first:
+      213: -7155632955871550665
+    second: Power_Burst_Star_V1_324
+  - first:
+      213: 101047909979341623
+    second: Power_Burst_Star_V1_325
+  - first:
+      213: -4241767298964329153
+    second: Power_Burst_Star_V1_326
+  - first:
+      213: 7584594938846501583
+    second: Power_Burst_Star_V1_327
+  - first:
+      213: 4675532952316169430
+    second: Power_Burst_Star_V1_328
+  - first:
+      213: 163379445115953235
+    second: Power_Burst_Star_V1_329
+  - first:
+      213: 8983406125096569709
+    second: Power_Burst_Star_V1_330
+  - first:
+      213: 8110324402731229879
+    second: Power_Burst_Star_V1_331
+  - first:
+      213: -4031833969797929186
+    second: Power_Burst_Star_V1_332
+  - first:
+      213: -6949774562705444515
+    second: Power_Burst_Star_V1_333
+  - first:
+      213: -5498047902555465287
+    second: Power_Burst_Star_V1_334
+  - first:
+      213: -982234792540484409
+    second: Power_Burst_Star_V1_335
+  - first:
+      213: -5478472256478779320
+    second: Power_Burst_Star_V1_336
+  - first:
+      213: 6430695895366180021
+    second: Power_Burst_Star_V1_337
+  - first:
+      213: -8850079639935119190
+    second: Power_Burst_Star_V1_338
+  - first:
+      213: -7061730750932552792
+    second: Power_Burst_Star_V1_339
+  - first:
+      213: 1115024077551113735
+    second: Power_Burst_Star_V1_340
+  - first:
+      213: -2504370054279283276
+    second: Power_Burst_Star_V1_341
+  - first:
+      213: -5169815810374228079
+    second: Power_Burst_Star_V1_342
+  - first:
+      213: 3878141566762014694
+    second: Power_Burst_Star_V1_343
+  - first:
+      213: -5799692226068848745
+    second: Power_Burst_Star_V1_344
+  - first:
+      213: -3547947806370872
+    second: Power_Burst_Star_V1_345
+  - first:
+      213: 3183284976220903503
+    second: Power_Burst_Star_V1_346
+  - first:
+      213: -2651798156451477897
+    second: Power_Burst_Star_V1_347
+  - first:
+      213: 4524302431459706686
+    second: Power_Burst_Star_V1_348
+  - first:
+      213: 821947376320143449
+    second: Power_Burst_Star_V1_349
+  - first:
+      213: 1424875278007402186
+    second: Power_Burst_Star_V1_350
+  - first:
+      213: -7357413462624353650
+    second: Power_Burst_Star_V1_351
+  - first:
+      213: 7588676928978458417
+    second: Power_Burst_Star_V1_352
+  - first:
+      213: 3757214430767119478
+    second: Power_Burst_Star_V1_353
+  - first:
+      213: 3827650855070976078
+    second: Power_Burst_Star_V1_354
+  - first:
+      213: 7377544473022949023
+    second: Power_Burst_Star_V1_355
+  - first:
+      213: -4586503016416826349
+    second: Power_Burst_Star_V1_356
+  - first:
+      213: -2017609896623854190
+    second: Power_Burst_Star_V1_357
+  - first:
+      213: -4821845320391614654
+    second: Power_Burst_Star_V1_358
+  - first:
+      213: -8552016168315076897
+    second: Power_Burst_Star_V1_359
+  - first:
+      213: -3868718339615956857
+    second: Power_Burst_Star_V1_360
+  - first:
+      213: -7673289381125974037
+    second: Power_Burst_Star_V1_361
+  - first:
+      213: -532397818830203660
+    second: Power_Burst_Star_V1_362
+  - first:
+      213: 824126565673267002
+    second: Power_Burst_Star_V1_363
+  - first:
+      213: -7588485777200461051
+    second: Power_Burst_Star_V1_364
+  - first:
+      213: 3589952651178826118
+    second: Power_Burst_Star_V1_365
+  - first:
+      213: -8753347726131630016
+    second: Power_Burst_Star_V1_366
+  - first:
+      213: 5228941301933446888
+    second: Power_Burst_Star_V1_367
+  - first:
+      213: 8570807467528181066
+    second: Power_Burst_Star_V1_368
+  - first:
+      213: 3104874584463967346
+    second: Power_Burst_Star_V1_369
+  - first:
+      213: 7460183112682106272
+    second: Power_Burst_Star_V1_370
+  - first:
+      213: 2489562932682518366
+    second: Power_Burst_Star_V1_371
+  - first:
+      213: 1961993628743718211
+    second: Power_Burst_Star_V1_372
+  - first:
+      213: -3055069772764683893
+    second: Power_Burst_Star_V1_373
+  - first:
+      213: 7367998473700192979
+    second: Power_Burst_Star_V1_374
+  - first:
+      213: -1875020280735110267
+    second: Power_Burst_Star_V1_375
+  - first:
+      213: -8945231420818321847
+    second: Power_Burst_Star_V1_376
+  - first:
+      213: -4481975138149003513
+    second: Power_Burst_Star_V1_377
+  - first:
+      213: -3735544310609254695
+    second: Power_Burst_Star_V1_378
+  - first:
+      213: -6270451246080016027
+    second: Power_Burst_Star_V1_379
+  - first:
+      213: -8464221222485179867
+    second: Power_Burst_Star_V1_380
+  - first:
+      213: -6421917216378010430
+    second: Power_Burst_Star_V1_381
+  - first:
+      213: -4718629413867518599
+    second: Power_Burst_Star_V1_382
+  - first:
+      213: -2135534219933512239
+    second: Power_Burst_Star_V1_383
+  - first:
+      213: 8165702220524841093
+    second: Power_Burst_Star_V1_384
+  - first:
+      213: -36835068236409856
+    second: Power_Burst_Star_V1_385
+  - first:
+      213: 1719971090631629605
+    second: Power_Burst_Star_V1_386
+  - first:
+      213: -737796797618436642
+    second: Power_Burst_Star_V1_387
+  - first:
+      213: 2267207839559048915
+    second: Power_Burst_Star_V1_388
+  - first:
+      213: 7897284500083231342
+    second: Power_Burst_Star_V1_389
+  - first:
+      213: -1101336619209849935
+    second: Power_Burst_Star_V1_390
+  - first:
+      213: 1641892189198714268
+    second: Power_Burst_Star_V1_391
+  - first:
+      213: 3172897738498367438
+    second: Power_Burst_Star_V1_392
+  - first:
+      213: -8650238837018297386
+    second: Power_Burst_Star_V1_393
+  - first:
+      213: 2828160494827007033
+    second: Power_Burst_Star_V1_394
+  - first:
+      213: -8523725458920298306
+    second: Power_Burst_Star_V1_395
+  - first:
+      213: 3559824864715310567
+    second: Power_Burst_Star_V1_396
+  - first:
+      213: 5457363695656118636
+    second: Power_Burst_Star_V1_397
+  - first:
+      213: 7767092941915833212
+    second: Power_Burst_Star_V1_398
+  - first:
+      213: -7431842536759089648
+    second: Power_Burst_Star_V1_399
+  - first:
+      213: -383994247394565043
+    second: Power_Burst_Star_V1_400
+  - first:
+      213: 8175922548343011749
+    second: Power_Burst_Star_V1_401
+  - first:
+      213: 5949015373848082049
+    second: Power_Burst_Star_V1_402
+  - first:
+      213: 5703993303866379430
+    second: Power_Burst_Star_V1_403
+  - first:
+      213: 2115722293463986809
+    second: Power_Burst_Star_V1_404
+  - first:
+      213: -3604862302086212243
+    second: Power_Burst_Star_V1_405
+  - first:
+      213: -2251173479047555276
+    second: Power_Burst_Star_V1_406
+  - first:
+      213: -5889118012581582170
+    second: Power_Burst_Star_V1_407
+  - first:
+      213: 3088402422272530154
+    second: Power_Burst_Star_V1_408
+  - first:
+      213: 8918321236447540589
+    second: Power_Burst_Star_V1_409
+  - first:
+      213: -5252363759633480693
+    second: Power_Burst_Star_V1_410
+  - first:
+      213: 4077200775348791983
+    second: Power_Burst_Star_V1_411
+  - first:
+      213: -1425463344534177752
+    second: Power_Burst_Star_V1_412
+  - first:
+      213: 7690653771794966830
+    second: Power_Burst_Star_V1_413
+  - first:
+      213: 7379988793061103989
+    second: Power_Burst_Star_V1_414
+  - first:
+      213: 7875787275265151029
+    second: Power_Burst_Star_V1_415
+  - first:
+      213: -4790374942640204723
+    second: Power_Burst_Star_V1_416
+  - first:
+      213: 873662556154261705
+    second: Power_Burst_Star_V1_417
+  - first:
+      213: 1471211161250386538
+    second: Power_Burst_Star_V1_418
+  - first:
+      213: 3845016025804995325
+    second: Power_Burst_Star_V1_419
+  - first:
+      213: -818440926535978690
+    second: Power_Burst_Star_V1_420
+  - first:
+      213: 4809204877924455329
+    second: Power_Burst_Star_V1_421
+  - first:
+      213: -1092168483437721624
+    second: Power_Burst_Star_V1_422
+  - first:
+      213: 1897731976836032135
+    second: Power_Burst_Star_V1_423
+  - first:
+      213: -5261423559474182174
+    second: Power_Burst_Star_V1_424
+  - first:
+      213: 4599929187068315956
+    second: Power_Burst_Star_V1_425
+  - first:
+      213: -9031374187246935617
+    second: Power_Burst_Star_V1_426
+  - first:
+      213: -5357697578553428398
+    second: Power_Burst_Star_V1_427
+  - first:
+      213: 1823099462064450630
+    second: Power_Burst_Star_V1_428
+  - first:
+      213: 9133815387054587002
+    second: Power_Burst_Star_V1_429
+  - first:
+      213: 1483099847835051006
+    second: Power_Burst_Star_V1_430
+  - first:
+      213: 9109011885514124691
+    second: Power_Burst_Star_V1_431
+  - first:
+      213: -797479589793948534
+    second: Power_Burst_Star_V1_432
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c31e4603056e6f34f933d355b3a82c32
+      internalID: -1374126548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 689d724a3353c39419ffc4c3d80a265d
+      internalID: 855447717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00c5555b20ae6b143ad3ba8cb5e6aaa4
+      internalID: -1396198210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d227c5cfedf0df4185f524fb33bfe2a
+      internalID: -1446679177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f413350d8becff048b203e1cf06f9263
+      internalID: 468088980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 558f22ac776ff6a43a261cce3fd801df
+      internalID: 1590331418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a027d8de3612db6489025d40a1ab194a
+      internalID: 1419297643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0bdecebc0621cce49a900afd9f17bdff
+      internalID: -339587876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ca5cb38e0f62c34ca266700e641572b
+      internalID: 706682329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3128ad032ca5e543b5b40b0372af702
+      internalID: 278652581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad4751c6f2937db4ab7df038f34293dc
+      internalID: -5237639125997458390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3dcfe7f261f671e449a5c315f388d0fa
+      internalID: -5574075045056556387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ea7cf672abfa5d4894ff1e89bd1a528
+      internalID: -3468939865091932202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c189f3b2ea40543a0575e907378b66
+      internalID: 1634398368983222068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4395aa6fdd849814c8226be5c83748d3
+      internalID: -4672383144346011451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d222b2b961d8a34da91d9526c6234f3
+      internalID: 623157807669579766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f81f9bb95a98d2f498defe3da1b99bef
+      internalID: -7167356738878100592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52faabd94cea15346b7a7380d0e1479c
+      internalID: -8389279587135874612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: facc60d1d2499824caf156bd61289496
+      internalID: -450698867680840350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74ebebc5c4e72cc4f9c1106fdb9853e5
+      internalID: -6781705974485434335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26a843754e61c2c4ea975d8ccb989792
+      internalID: -8272631679378259172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f865e003bbddaa54dba71416ed0d76da
+      internalID: 3840808860616951460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fe3ac4d54c5b0a4188ee474f9e1c439
+      internalID: 831047417284933958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5b0bd88b8534704390fb544fad461e6
+      internalID: 6954350362021342596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc9403a15f6ccc441aaa768eb2a7085b
+      internalID: -3617813985119494254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9219d527b96f102418ede9795836414b
+      internalID: 625524584699886137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 779ca77814d51f14aa05419d7f259377
+      internalID: -6806067016777959873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aea59f07dd5e18047b38eab15a3fb05c
+      internalID: -6731484719507987068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dee877823f42e5d4ba3183286d94731f
+      internalID: 4313134413034848632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ec47835e870e63488f02825146ab2f8
+      internalID: 5048348794203846190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8c9257f247003340bedcde5268b34a3
+      internalID: 3024321347794488566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22fb1cf023ba5dd4388586167390aca5
+      internalID: 2110415652975456490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c5f56c4b9023a1458e86b37f9252bea
+      internalID: -3699025687178256879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26ce35ee58dfd1541b23d81a17869896
+      internalID: 8747036216347854722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38703871a544016419526603eafd298b
+      internalID: 8393163944965145232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 57557dde028b9aa45bdb8460ccc5f0f2
+      internalID: 3980728989994273157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc3e26d8d0fa64941ab4617a872d06fe
+      internalID: 7782199705533344902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bd754ebb888f3543868d58321f0654b
+      internalID: -7805923446992409319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a5edfabe96cfc4448365472196c316b
+      internalID: 6139625789788839633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ba7d14ff681785944b9bf10f9100f067
+      internalID: -2322036713233925172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52e20b40f581e124a9e305b1e0b25d70
+      internalID: -3787532366516432888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 699cca189f85adc4db4be714728502c1
+      internalID: 145210807631825035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ef970cc6675b8e49b7b065e1693add5
+      internalID: 8445629639164064611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bbcdc386b04cc14e9117dfa5b910761
+      internalID: 7191707654565095593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bda25d6d7f5d844cbc812aca85c780e
+      internalID: -6487083624394788788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 232f139971d12e24eaa0486332cad025
+      internalID: 3805599960221396942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77fbc30f77a2e9b4d8faf578552b0234
+      internalID: -2519392559073346195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75b102ee662eed146a65601eb0d62c50
+      internalID: -4873589781497832762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36cf3adc4c3fb4845b80e58d7190c72e
+      internalID: 6525149699694709452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 290fa1f350573f947b5f46384f5e0d10
+      internalID: 7800960971053503368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8bbd8a7973820f14cb7e8809a19a127d
+      internalID: 6877639113274724888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60586059062160146ac33f08c460f840
+      internalID: 1318243705172182800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Power_Burst_Star_V1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e6843f057c998a4e852b352d868abbe
+      internalID: -3979575563240722303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2cfcb4881e26b224da699aa0ab40c2e7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Power_Burst_Star_V1_0: -2624006355998861605
+      Power_Burst_Star_V1_00: -1374126548
+      Power_Burst_Star_V1_01: 855447717
+      Power_Burst_Star_V1_02: -1396198210
+      Power_Burst_Star_V1_03: -1446679177
+      Power_Burst_Star_V1_04: 468088980
+      Power_Burst_Star_V1_05: 1590331418
+      Power_Burst_Star_V1_06: 1419297643
+      Power_Burst_Star_V1_07: -339587876
+      Power_Burst_Star_V1_08: 706682329
+      Power_Burst_Star_V1_09: 278652581
+      Power_Burst_Star_V1_1: 4037542394775774750
+      Power_Burst_Star_V1_10: -5237639125997458390
+      Power_Burst_Star_V1_100: 6658237539758763900
+      Power_Burst_Star_V1_101: 8889339021467882656
+      Power_Burst_Star_V1_102: 2314021427927075873
+      Power_Burst_Star_V1_103: 1659088236708855863
+      Power_Burst_Star_V1_104: 1735320357242826741
+      Power_Burst_Star_V1_105: 373317321577878917
+      Power_Burst_Star_V1_106: -7019072230917500212
+      Power_Burst_Star_V1_107: -4295050396417197440
+      Power_Burst_Star_V1_108: -8173910024525702634
+      Power_Burst_Star_V1_109: 7507186453148927768
+      Power_Burst_Star_V1_11: -5574075045056556387
+      Power_Burst_Star_V1_110: -2060040779874325065
+      Power_Burst_Star_V1_111: 5385538795250274188
+      Power_Burst_Star_V1_112: -6543862750539884411
+      Power_Burst_Star_V1_113: 6348158497047746294
+      Power_Burst_Star_V1_114: 1956887526040931946
+      Power_Burst_Star_V1_115: 8637980650821531103
+      Power_Burst_Star_V1_116: -4706226194220821611
+      Power_Burst_Star_V1_117: -918306934141864988
+      Power_Burst_Star_V1_118: 1013539439993126743
+      Power_Burst_Star_V1_119: -902524467339744918
+      Power_Burst_Star_V1_12: -3468939865091932202
+      Power_Burst_Star_V1_120: 4650029598433142303
+      Power_Burst_Star_V1_121: 4932729566171744820
+      Power_Burst_Star_V1_122: -2363297095987131107
+      Power_Burst_Star_V1_123: 1076198884665831449
+      Power_Burst_Star_V1_124: 1132604142927130812
+      Power_Burst_Star_V1_125: 8535741209603116493
+      Power_Burst_Star_V1_126: -5748796954366967850
+      Power_Burst_Star_V1_127: -7220868873337043624
+      Power_Burst_Star_V1_128: 7604408939114741908
+      Power_Burst_Star_V1_129: 206987376096419035
+      Power_Burst_Star_V1_13: 1634398368983222068
+      Power_Burst_Star_V1_130: 4003489525999450256
+      Power_Burst_Star_V1_131: 1888039094144842206
+      Power_Burst_Star_V1_132: 4482243981587299658
+      Power_Burst_Star_V1_133: 702855913080341585
+      Power_Burst_Star_V1_134: -8631608721454205626
+      Power_Burst_Star_V1_135: -8229324960437427026
+      Power_Burst_Star_V1_136: 476973747384823877
+      Power_Burst_Star_V1_137: -5045571299818290127
+      Power_Burst_Star_V1_138: 6279578128509539814
+      Power_Burst_Star_V1_139: -2998013871408849975
+      Power_Burst_Star_V1_14: -4672383144346011451
+      Power_Burst_Star_V1_140: 4299695308334193805
+      Power_Burst_Star_V1_141: -154795572725052919
+      Power_Burst_Star_V1_142: 8701002211952006715
+      Power_Burst_Star_V1_143: 1841993855002544603
+      Power_Burst_Star_V1_144: -4220796060739886032
+      Power_Burst_Star_V1_145: 9066047508828105579
+      Power_Burst_Star_V1_146: 7089591057198132021
+      Power_Burst_Star_V1_147: -7706258002384504970
+      Power_Burst_Star_V1_148: 6455406580089480626
+      Power_Burst_Star_V1_149: -1168104960395993150
+      Power_Burst_Star_V1_15: 623157807669579766
+      Power_Burst_Star_V1_150: -8734768684206422992
+      Power_Burst_Star_V1_151: -2702246378844422285
+      Power_Burst_Star_V1_152: -7420457129085450474
+      Power_Burst_Star_V1_153: -2546217266598796271
+      Power_Burst_Star_V1_154: 9174705355242629738
+      Power_Burst_Star_V1_155: 2825048932318222516
+      Power_Burst_Star_V1_156: -775304714687131112
+      Power_Burst_Star_V1_157: 7594641544676258020
+      Power_Burst_Star_V1_158: 55155296378709369
+      Power_Burst_Star_V1_159: 8392711424337926005
+      Power_Burst_Star_V1_16: -7167356738878100592
+      Power_Burst_Star_V1_160: -2026739297607823905
+      Power_Burst_Star_V1_161: -4702166717505812773
+      Power_Burst_Star_V1_162: -8833045189890644480
+      Power_Burst_Star_V1_163: -5264019888703570889
+      Power_Burst_Star_V1_164: -5657281895582338940
+      Power_Burst_Star_V1_165: -3330336722049191105
+      Power_Burst_Star_V1_166: 1583634271313245051
+      Power_Burst_Star_V1_167: 629319002756445711
+      Power_Burst_Star_V1_168: -136062099068409103
+      Power_Burst_Star_V1_169: -7679404285145899970
+      Power_Burst_Star_V1_17: -8389279587135874612
+      Power_Burst_Star_V1_170: 5626930351365309987
+      Power_Burst_Star_V1_171: 5371663503169544418
+      Power_Burst_Star_V1_172: 8485733248179880333
+      Power_Burst_Star_V1_173: -6815282613324774809
+      Power_Burst_Star_V1_174: 1671528676100472106
+      Power_Burst_Star_V1_175: 3576023250570424206
+      Power_Burst_Star_V1_176: -5680416256308037287
+      Power_Burst_Star_V1_177: -5434672097654114597
+      Power_Burst_Star_V1_178: -7769043361746187224
+      Power_Burst_Star_V1_179: -922208486816506800
+      Power_Burst_Star_V1_18: -450698867680840350
+      Power_Burst_Star_V1_180: -5198259969321277604
+      Power_Burst_Star_V1_181: 314310406198901292
+      Power_Burst_Star_V1_182: 7322145808986005139
+      Power_Burst_Star_V1_183: -4942608264871408342
+      Power_Burst_Star_V1_184: -1680370175416885727
+      Power_Burst_Star_V1_185: -7505316726168662893
+      Power_Burst_Star_V1_186: 6678355216811742015
+      Power_Burst_Star_V1_187: -3904745714074560532
+      Power_Burst_Star_V1_188: -4123363159971410637
+      Power_Burst_Star_V1_189: -211752245011498998
+      Power_Burst_Star_V1_19: -6781705974485434335
+      Power_Burst_Star_V1_190: -5787629290972400557
+      Power_Burst_Star_V1_191: 7350493854796923938
+      Power_Burst_Star_V1_192: -5565905431339974314
+      Power_Burst_Star_V1_193: 916142857007907760
+      Power_Burst_Star_V1_194: -6107674028066538545
+      Power_Burst_Star_V1_195: 2008126038022964809
+      Power_Burst_Star_V1_196: 7375537405338248648
+      Power_Burst_Star_V1_197: -7212985869289531933
+      Power_Burst_Star_V1_198: 3351215510872329111
+      Power_Burst_Star_V1_199: -5529498388463794545
+      Power_Burst_Star_V1_2: -3367555797057017805
+      Power_Burst_Star_V1_20: -8272631679378259172
+      Power_Burst_Star_V1_200: -1615298145156580292
+      Power_Burst_Star_V1_201: 3881201932648801233
+      Power_Burst_Star_V1_202: -2698553974757957417
+      Power_Burst_Star_V1_203: 878759093994127393
+      Power_Burst_Star_V1_204: -634466546800576803
+      Power_Burst_Star_V1_205: 2847412833028062176
+      Power_Burst_Star_V1_206: 8390540637464858924
+      Power_Burst_Star_V1_207: -103436213765137306
+      Power_Burst_Star_V1_208: -6125587651271729845
+      Power_Burst_Star_V1_209: -771878268736917955
+      Power_Burst_Star_V1_21: 3840808860616951460
+      Power_Burst_Star_V1_210: -1125526815396486723
+      Power_Burst_Star_V1_211: -2812742047992270386
+      Power_Burst_Star_V1_212: -3605157622674678818
+      Power_Burst_Star_V1_213: -2315515344066425211
+      Power_Burst_Star_V1_214: 6810739892159691519
+      Power_Burst_Star_V1_215: 461886401376997250
+      Power_Burst_Star_V1_216: 2177923751408744079
+      Power_Burst_Star_V1_217: 8248443310224908372
+      Power_Burst_Star_V1_218: 5879926822926215030
+      Power_Burst_Star_V1_219: -441470781382628429
+      Power_Burst_Star_V1_22: 831047417284933958
+      Power_Burst_Star_V1_220: 5685663436952049354
+      Power_Burst_Star_V1_221: -7986225615096197695
+      Power_Burst_Star_V1_222: 3498281939134263116
+      Power_Burst_Star_V1_223: 4095363211590878093
+      Power_Burst_Star_V1_224: 4707683822774407942
+      Power_Burst_Star_V1_225: 3674855197824793263
+      Power_Burst_Star_V1_226: 1873670079457501901
+      Power_Burst_Star_V1_227: -1607484651643102754
+      Power_Burst_Star_V1_228: -4339888314594458129
+      Power_Burst_Star_V1_229: 4240174629097376654
+      Power_Burst_Star_V1_23: 6954350362021342596
+      Power_Burst_Star_V1_230: -3433604566493075706
+      Power_Burst_Star_V1_231: -7540953572560705867
+      Power_Burst_Star_V1_232: -8520756870061916205
+      Power_Burst_Star_V1_233: -3508396399294162593
+      Power_Burst_Star_V1_234: -601953031704983114
+      Power_Burst_Star_V1_235: 9037251879939082568
+      Power_Burst_Star_V1_236: 7321795514869519102
+      Power_Burst_Star_V1_237: 7483028703745000879
+      Power_Burst_Star_V1_238: -465347991198143790
+      Power_Burst_Star_V1_239: -8561124846880664176
+      Power_Burst_Star_V1_24: -3617813985119494254
+      Power_Burst_Star_V1_240: 1504985833950490782
+      Power_Burst_Star_V1_241: -4244969835342653794
+      Power_Burst_Star_V1_242: 2904156054978139000
+      Power_Burst_Star_V1_243: -4899708759797768378
+      Power_Burst_Star_V1_244: -8540203431790003644
+      Power_Burst_Star_V1_245: 54359651366767410
+      Power_Burst_Star_V1_246: -6497525627030644079
+      Power_Burst_Star_V1_247: -8645979025035450766
+      Power_Burst_Star_V1_248: -8449514885982369065
+      Power_Burst_Star_V1_249: 7581405707685654281
+      Power_Burst_Star_V1_25: 625524584699886137
+      Power_Burst_Star_V1_250: -1776136893868130068
+      Power_Burst_Star_V1_251: 7403225120755806736
+      Power_Burst_Star_V1_252: 4374862197442765313
+      Power_Burst_Star_V1_253: -4775861424345558614
+      Power_Burst_Star_V1_254: 2797355919311978331
+      Power_Burst_Star_V1_255: 630469256736287735
+      Power_Burst_Star_V1_256: -5276023008470418771
+      Power_Burst_Star_V1_257: -5212292577462791234
+      Power_Burst_Star_V1_258: 6317156747859575508
+      Power_Burst_Star_V1_259: 116343451873297812
+      Power_Burst_Star_V1_26: -6806067016777959873
+      Power_Burst_Star_V1_260: 1897407569897430849
+      Power_Burst_Star_V1_261: -893329633599026888
+      Power_Burst_Star_V1_262: 2772689791463221107
+      Power_Burst_Star_V1_263: -2807091347082299202
+      Power_Burst_Star_V1_264: -3414305937305308676
+      Power_Burst_Star_V1_265: 3663246553040577414
+      Power_Burst_Star_V1_266: 3323075258561817650
+      Power_Burst_Star_V1_267: -34655757484017095
+      Power_Burst_Star_V1_268: 5154274085821207322
+      Power_Burst_Star_V1_269: 6159366166760074921
+      Power_Burst_Star_V1_27: -6731484719507987068
+      Power_Burst_Star_V1_270: 5659605908836963847
+      Power_Burst_Star_V1_271: 8143609049799465278
+      Power_Burst_Star_V1_272: -5255203607150170076
+      Power_Burst_Star_V1_273: -6723866891181345772
+      Power_Burst_Star_V1_274: -4775483496164006732
+      Power_Burst_Star_V1_275: 1945865879700924933
+      Power_Burst_Star_V1_276: 204897817401167310
+      Power_Burst_Star_V1_277: 2198919946266634041
+      Power_Burst_Star_V1_278: -7139641390438396258
+      Power_Burst_Star_V1_279: -810369120679188503
+      Power_Burst_Star_V1_28: 4313134413034848632
+      Power_Burst_Star_V1_280: -2971342402004478625
+      Power_Burst_Star_V1_281: 378020942676976909
+      Power_Burst_Star_V1_282: 7412229541180318682
+      Power_Burst_Star_V1_283: 3407319522366093729
+      Power_Burst_Star_V1_284: -873435935581242343
+      Power_Burst_Star_V1_285: 7968105757145460700
+      Power_Burst_Star_V1_286: -2960475146956730645
+      Power_Burst_Star_V1_287: -3373452234394462334
+      Power_Burst_Star_V1_288: 6132482089465736154
+      Power_Burst_Star_V1_289: 5331173918888107089
+      Power_Burst_Star_V1_29: 5048348794203846190
+      Power_Burst_Star_V1_290: 210214245436251053
+      Power_Burst_Star_V1_291: 3350521426285964438
+      Power_Burst_Star_V1_292: 4630624128328538742
+      Power_Burst_Star_V1_293: -2534176646914804557
+      Power_Burst_Star_V1_294: 8953274117109401465
+      Power_Burst_Star_V1_295: 5175546182083274535
+      Power_Burst_Star_V1_296: -310129538316201091
+      Power_Burst_Star_V1_297: 699213700489485410
+      Power_Burst_Star_V1_298: -8828382771198432406
+      Power_Burst_Star_V1_299: 1684243036939031925
+      Power_Burst_Star_V1_3: -1232004439156835958
+      Power_Burst_Star_V1_30: 3024321347794488566
+      Power_Burst_Star_V1_300: 6869495650485069480
+      Power_Burst_Star_V1_301: 7221400496539824426
+      Power_Burst_Star_V1_302: -6212315531940171811
+      Power_Burst_Star_V1_303: 7413744695712925628
+      Power_Burst_Star_V1_304: 3607384657676286700
+      Power_Burst_Star_V1_305: -6019999707894786830
+      Power_Burst_Star_V1_306: 9208182680109387978
+      Power_Burst_Star_V1_307: -7488459414691238278
+      Power_Burst_Star_V1_308: -4219459847695136427
+      Power_Burst_Star_V1_309: -3031670073394347560
+      Power_Burst_Star_V1_31: 2110415652975456490
+      Power_Burst_Star_V1_310: 2079832419851992011
+      Power_Burst_Star_V1_311: 3344402877110359311
+      Power_Burst_Star_V1_312: -4502998211958912553
+      Power_Burst_Star_V1_313: 8848063564230207702
+      Power_Burst_Star_V1_314: -4786652415842190993
+      Power_Burst_Star_V1_315: 2535956552458798664
+      Power_Burst_Star_V1_316: 6811373667271975832
+      Power_Burst_Star_V1_317: -6595468834239339013
+      Power_Burst_Star_V1_318: -4768988697676461052
+      Power_Burst_Star_V1_319: 8021258926654318845
+      Power_Burst_Star_V1_32: -3699025687178256879
+      Power_Burst_Star_V1_320: 7979528095979807627
+      Power_Burst_Star_V1_321: 6135055009919446392
+      Power_Burst_Star_V1_322: -2036678351042539332
+      Power_Burst_Star_V1_323: 6205077500820900038
+      Power_Burst_Star_V1_324: -7155632955871550665
+      Power_Burst_Star_V1_325: 101047909979341623
+      Power_Burst_Star_V1_326: -4241767298964329153
+      Power_Burst_Star_V1_327: 7584594938846501583
+      Power_Burst_Star_V1_328: 4675532952316169430
+      Power_Burst_Star_V1_329: 163379445115953235
+      Power_Burst_Star_V1_33: 8747036216347854722
+      Power_Burst_Star_V1_330: 8983406125096569709
+      Power_Burst_Star_V1_331: 8110324402731229879
+      Power_Burst_Star_V1_332: -4031833969797929186
+      Power_Burst_Star_V1_333: -6949774562705444515
+      Power_Burst_Star_V1_334: -5498047902555465287
+      Power_Burst_Star_V1_335: -982234792540484409
+      Power_Burst_Star_V1_336: -5478472256478779320
+      Power_Burst_Star_V1_337: 6430695895366180021
+      Power_Burst_Star_V1_338: -8850079639935119190
+      Power_Burst_Star_V1_339: -7061730750932552792
+      Power_Burst_Star_V1_34: 8393163944965145232
+      Power_Burst_Star_V1_340: 1115024077551113735
+      Power_Burst_Star_V1_341: -2504370054279283276
+      Power_Burst_Star_V1_342: -5169815810374228079
+      Power_Burst_Star_V1_343: 3878141566762014694
+      Power_Burst_Star_V1_344: -5799692226068848745
+      Power_Burst_Star_V1_345: -3547947806370872
+      Power_Burst_Star_V1_346: 3183284976220903503
+      Power_Burst_Star_V1_347: -2651798156451477897
+      Power_Burst_Star_V1_348: 4524302431459706686
+      Power_Burst_Star_V1_349: 821947376320143449
+      Power_Burst_Star_V1_35: 3980728989994273157
+      Power_Burst_Star_V1_350: 1424875278007402186
+      Power_Burst_Star_V1_351: -7357413462624353650
+      Power_Burst_Star_V1_352: 7588676928978458417
+      Power_Burst_Star_V1_353: 3757214430767119478
+      Power_Burst_Star_V1_354: 3827650855070976078
+      Power_Burst_Star_V1_355: 7377544473022949023
+      Power_Burst_Star_V1_356: -4586503016416826349
+      Power_Burst_Star_V1_357: -2017609896623854190
+      Power_Burst_Star_V1_358: -4821845320391614654
+      Power_Burst_Star_V1_359: -8552016168315076897
+      Power_Burst_Star_V1_36: 7782199705533344902
+      Power_Burst_Star_V1_360: -3868718339615956857
+      Power_Burst_Star_V1_361: -7673289381125974037
+      Power_Burst_Star_V1_362: -532397818830203660
+      Power_Burst_Star_V1_363: 824126565673267002
+      Power_Burst_Star_V1_364: -7588485777200461051
+      Power_Burst_Star_V1_365: 3589952651178826118
+      Power_Burst_Star_V1_366: -8753347726131630016
+      Power_Burst_Star_V1_367: 5228941301933446888
+      Power_Burst_Star_V1_368: 8570807467528181066
+      Power_Burst_Star_V1_369: 3104874584463967346
+      Power_Burst_Star_V1_37: -7805923446992409319
+      Power_Burst_Star_V1_370: 7460183112682106272
+      Power_Burst_Star_V1_371: 2489562932682518366
+      Power_Burst_Star_V1_372: 1961993628743718211
+      Power_Burst_Star_V1_373: -3055069772764683893
+      Power_Burst_Star_V1_374: 7367998473700192979
+      Power_Burst_Star_V1_375: -1875020280735110267
+      Power_Burst_Star_V1_376: -8945231420818321847
+      Power_Burst_Star_V1_377: -4481975138149003513
+      Power_Burst_Star_V1_378: -3735544310609254695
+      Power_Burst_Star_V1_379: -6270451246080016027
+      Power_Burst_Star_V1_38: 6139625789788839633
+      Power_Burst_Star_V1_380: -8464221222485179867
+      Power_Burst_Star_V1_381: -6421917216378010430
+      Power_Burst_Star_V1_382: -4718629413867518599
+      Power_Burst_Star_V1_383: -2135534219933512239
+      Power_Burst_Star_V1_384: 8165702220524841093
+      Power_Burst_Star_V1_385: -36835068236409856
+      Power_Burst_Star_V1_386: 1719971090631629605
+      Power_Burst_Star_V1_387: -737796797618436642
+      Power_Burst_Star_V1_388: 2267207839559048915
+      Power_Burst_Star_V1_389: 7897284500083231342
+      Power_Burst_Star_V1_39: -2322036713233925172
+      Power_Burst_Star_V1_390: -1101336619209849935
+      Power_Burst_Star_V1_391: 1641892189198714268
+      Power_Burst_Star_V1_392: 3172897738498367438
+      Power_Burst_Star_V1_393: -8650238837018297386
+      Power_Burst_Star_V1_394: 2828160494827007033
+      Power_Burst_Star_V1_395: -8523725458920298306
+      Power_Burst_Star_V1_396: 3559824864715310567
+      Power_Burst_Star_V1_397: 5457363695656118636
+      Power_Burst_Star_V1_398: 7767092941915833212
+      Power_Burst_Star_V1_399: -7431842536759089648
+      Power_Burst_Star_V1_4: -5265824197373341464
+      Power_Burst_Star_V1_40: -3787532366516432888
+      Power_Burst_Star_V1_400: -383994247394565043
+      Power_Burst_Star_V1_401: 8175922548343011749
+      Power_Burst_Star_V1_402: 5949015373848082049
+      Power_Burst_Star_V1_403: 5703993303866379430
+      Power_Burst_Star_V1_404: 2115722293463986809
+      Power_Burst_Star_V1_405: -3604862302086212243
+      Power_Burst_Star_V1_406: -2251173479047555276
+      Power_Burst_Star_V1_407: -5889118012581582170
+      Power_Burst_Star_V1_408: 3088402422272530154
+      Power_Burst_Star_V1_409: 8918321236447540589
+      Power_Burst_Star_V1_41: 145210807631825035
+      Power_Burst_Star_V1_410: -5252363759633480693
+      Power_Burst_Star_V1_411: 4077200775348791983
+      Power_Burst_Star_V1_412: -1425463344534177752
+      Power_Burst_Star_V1_413: 7690653771794966830
+      Power_Burst_Star_V1_414: 7379988793061103989
+      Power_Burst_Star_V1_415: 7875787275265151029
+      Power_Burst_Star_V1_416: -4790374942640204723
+      Power_Burst_Star_V1_417: 873662556154261705
+      Power_Burst_Star_V1_418: 1471211161250386538
+      Power_Burst_Star_V1_419: 3845016025804995325
+      Power_Burst_Star_V1_42: 8445629639164064611
+      Power_Burst_Star_V1_420: -818440926535978690
+      Power_Burst_Star_V1_421: 4809204877924455329
+      Power_Burst_Star_V1_422: -1092168483437721624
+      Power_Burst_Star_V1_423: 1897731976836032135
+      Power_Burst_Star_V1_424: -5261423559474182174
+      Power_Burst_Star_V1_425: 4599929187068315956
+      Power_Burst_Star_V1_426: -9031374187246935617
+      Power_Burst_Star_V1_427: -5357697578553428398
+      Power_Burst_Star_V1_428: 1823099462064450630
+      Power_Burst_Star_V1_429: 9133815387054587002
+      Power_Burst_Star_V1_43: 7191707654565095593
+      Power_Burst_Star_V1_430: 1483099847835051006
+      Power_Burst_Star_V1_431: 9109011885514124691
+      Power_Burst_Star_V1_432: -797479589793948534
+      Power_Burst_Star_V1_44: -6487083624394788788
+      Power_Burst_Star_V1_45: 3805599960221396942
+      Power_Burst_Star_V1_46: -2519392559073346195
+      Power_Burst_Star_V1_47: -4873589781497832762
+      Power_Burst_Star_V1_48: 6525149699694709452
+      Power_Burst_Star_V1_49: 7800960971053503368
+      Power_Burst_Star_V1_5: -8497616118574961462
+      Power_Burst_Star_V1_50: 6877639113274724888
+      Power_Burst_Star_V1_51: 1318243705172182800
+      Power_Burst_Star_V1_52: -3979575563240722303
+      Power_Burst_Star_V1_53: -6102727963588570934
+      Power_Burst_Star_V1_54: 8775353574445673516
+      Power_Burst_Star_V1_55: -7746808942374081313
+      Power_Burst_Star_V1_56: 3467987320556809542
+      Power_Burst_Star_V1_57: 8712034213748218346
+      Power_Burst_Star_V1_58: -5148750595457759901
+      Power_Burst_Star_V1_59: -1897239750722501173
+      Power_Burst_Star_V1_6: -2076345359902443168
+      Power_Burst_Star_V1_60: -4532635073572205091
+      Power_Burst_Star_V1_61: -5582944372019229255
+      Power_Burst_Star_V1_62: -8956745804095893081
+      Power_Burst_Star_V1_63: -699225883418036425
+      Power_Burst_Star_V1_64: -990433868319070982
+      Power_Burst_Star_V1_65: 7028542819297636975
+      Power_Burst_Star_V1_66: 3987201852456716615
+      Power_Burst_Star_V1_67: 2154221339117493502
+      Power_Burst_Star_V1_68: 6080876221981774168
+      Power_Burst_Star_V1_69: 6723200365247967903
+      Power_Burst_Star_V1_7: 5298242295507423043
+      Power_Burst_Star_V1_70: -4824760957652912725
+      Power_Burst_Star_V1_71: -4728591209394083339
+      Power_Burst_Star_V1_72: -3333917169324431259
+      Power_Burst_Star_V1_73: -6864278048506471991
+      Power_Burst_Star_V1_74: -4368945096113198149
+      Power_Burst_Star_V1_75: 5537294457482724784
+      Power_Burst_Star_V1_76: 626138129440572531
+      Power_Burst_Star_V1_77: 3176682481105577888
+      Power_Burst_Star_V1_78: 6494705875545183729
+      Power_Burst_Star_V1_79: -3941985511394125069
+      Power_Burst_Star_V1_8: -2804254928323451913
+      Power_Burst_Star_V1_80: 7845840946799560586
+      Power_Burst_Star_V1_81: 4249373744607672391
+      Power_Burst_Star_V1_82: 6718157560489144981
+      Power_Burst_Star_V1_83: -9041060630440628092
+      Power_Burst_Star_V1_84: 8157503223256054007
+      Power_Burst_Star_V1_85: 2140887766830281969
+      Power_Burst_Star_V1_86: -3103334471990557917
+      Power_Burst_Star_V1_87: -6722417323892295236
+      Power_Burst_Star_V1_88: 8213910236620770951
+      Power_Burst_Star_V1_89: -3316996867808642573
+      Power_Burst_Star_V1_9: 2540943630294210770
+      Power_Burst_Star_V1_90: 2038784030386499020
+      Power_Burst_Star_V1_91: 7946754131222941877
+      Power_Burst_Star_V1_92: -1346614509967982634
+      Power_Burst_Star_V1_93: -4527143442071503920
+      Power_Burst_Star_V1_94: 5391450677620275544
+      Power_Burst_Star_V1_95: -9125359611068715376
+      Power_Burst_Star_V1_96: 921506839624585751
+      Power_Burst_Star_V1_97: -1750598878667602530
+      Power_Burst_Star_V1_98: -9151623469028777636
+      Power_Burst_Star_V1_99: 6903873379896558036
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

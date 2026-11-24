@@ -2,14 +2,23 @@ using System.Collections.Generic;
 
 namespace Autobattler
 {
-    /// <summary>The kinds of number that merge separately: damage and healing.</summary>
+    /// <summary>The kinds of number that merge separately: damage, healing, backstabs, shields and thorns.</summary>
     public enum NumberKind
     {
         Damage,
         Heal,
 
         /// <summary>The double damage of a backstab, shown in its own colour.</summary>
-        Backstab
+        Backstab,
+
+        /// <summary>A shield given to a unit.</summary>
+        Shield,
+
+        /// <summary>The part of a hit a shield took.</summary>
+        Absorbed,
+
+        /// <summary>The damage a Thorns unit returns to a melee attacker.</summary>
+        Thorns
     }
 
     /// <summary>One number that keeps ticking up: the total of the quick hits merged into it.</summary>

@@ -43,9 +43,36 @@ namespace Autobattler.Simulation.Tests
                 attackRange: 3, maxMana: 40, classId: 4, ability: MEND);
         }
 
+        public static UnitDefinition Shieldbearer()
+        {
+            return new UnitDefinition("Shieldbearer", maxHp: 500, attackDamage: 18, armor: 30, classId: 0, passive: UnitPassive.Guard);
+        }
+
+        public static UnitDefinition Templar()
+        {
+            return new UnitDefinition("Templar", maxHp: 550, attackDamage: 22, armor: 30, magicResist: 30, maxMana: 70, classId: 0,
+                ability: ProtectionUnits.Sanctuary(120));
+        }
+
+        public static UnitDefinition HighPriest()
+        {
+            return new UnitDefinition("High Priest", maxHp: 320, attackDamage: 12, attackDamageType: DamageType.Magic, magicResist: 30,
+                attackRange: 3, classId: 4, passive: UnitPassive.DeathWard, passiveAmount: 100);
+        }
+
+        public static UnitDefinition Bramblekin()
+        {
+            return new UnitDefinition("Bramblekin", maxHp: 480, attackDamage: 14, armor: 20, classId: 2, passive: UnitPassive.Thorns, passiveAmount: 12);
+        }
+
+        public static UnitDefinition Berserker()
+        {
+            return new UnitDefinition("Berserker", maxHp: 520, attackDamage: 34, attackInterval: 22, classId: 7, passive: UnitPassive.Rage);
+        }
+
         public static IReadOnlyList<UnitDefinition> AllTypes()
         {
-            return new[] { Tank(), Diver(), Archer(), Mage(), Healer() };
+            return new[] { Tank(), Diver(), Archer(), Mage(), Healer(), Shieldbearer(), Templar(), HighPriest(), Bramblekin(), Berserker() };
         }
 
         /// <summary>A unit that never has to move: its range covers the whole board.</summary>

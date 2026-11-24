@@ -10,34 +10,39 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Cleric
+  m_Name: Temp_Nightblade
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_cleric.name
-  unitClass: 4
+  nameKey: unit.nightblade.name
+  unitClass: 1
   originKey: 
   cost: 2
-  bodySprite: {fileID: 21300000, guid: 2f19a3f8379775d4aa1f67f9d4070bd7, type: 3}
-  maxHp: 380
-  attackDamage: 14
-  attackDamageType: 1
-  armor: 0
-  magicResist: 10
-  attackRange: 3
+  bodySprite: {fileID: 21300000, guid: 80a5bfc8d03f4ef498ec91e4a5f56746, type: 3}
+  maxHp: 400
+  attackDamage: 40
+  attackDamageType: 0
+  armor: 10
+  magicResist: 0
+  attackRange: 1
   attackInterval: 20
-  moveInterval: 10
+  moveInterval: 8
   critEvery: 4
-  maxMana: 40
+  maxMana: 50
   passive: 0
-  abilityNameKey: ability.temp_mend.name
-  abilityTargeting: 1
+  passiveAmount: 0
+  abilityNameKey: ability.temp_backline_leap.name
+  abilityTargeting: 2
   abilityEffects:
-  - kind: 1
+  - kind: 2
     damageType: 0
-    amount: 160
+    amount: 0
+    radius: 0
+  - kind: 0
+    damageType: 0
+    amount: 150
     radius: 0
   effects:
-    attackEffect: orb_light
-    attackImpact: impact_light
-    abilityCast: 
+    attackEffect: stab
+    attackImpact: cut_impact
+    abilityCast: smoke_puff
     abilityProjectile: 
-    abilityImpact: heart_buff
+    abilityImpact: smoke_puff

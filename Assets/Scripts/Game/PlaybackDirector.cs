@@ -92,6 +92,27 @@ namespace Autobattler
                     views[battleEvent.UnitId].SetStatus(battleEvent.Status, false);
                     effects.StatusEnded(views[battleEvent.UnitId], battleEvent.Status);
                     break;
+                case BattleEventType.ShieldApplied:
+                    HandleShieldApplied(battleEvent);
+                    break;
+                case BattleEventType.ShieldEnded:
+                    views[battleEvent.UnitId].ApplyToDisplay(battleEvent);
+                    effects.ShieldEnded(views[battleEvent.UnitId]);
+                    break;
+                case BattleEventType.Guarded:
+                    HandleGuarded(battleEvent, time);
+                    break;
+                case BattleEventType.Saved:
+                    HandleSaved(battleEvent, time);
+                    break;
+                case BattleEventType.RageStarted:
+                    views[battleEvent.UnitId].SetRage(true);
+                    effects.RageStarted(views[battleEvent.UnitId]);
+                    break;
+                case BattleEventType.RageEnded:
+                    views[battleEvent.UnitId].SetRage(false);
+                    effects.RageEnded(views[battleEvent.UnitId]);
+                    break;
                 case BattleEventType.Died:
                     HandleDied(battleEvent, time);
                     break;
@@ -210,7 +231,8 @@ namespace Autobattler
         {
             UnitView victim = views[battleEvent.UnitId];
             UnitView attacker = views[battleEvent.OtherUnitId];
-            string impact = castTicks[battleEvent.OtherUnitId] == battleEvent.Tick ? null : looks[battleEvent.OtherUnitId].AttackImpact;
+            string impact = battleEvent.IsThorns ? EffectNames.THORNS
+                : castTicks[battleEvent.OtherUnitId] == battleEvent.Tick ? null : looks[battleEvent.OtherUnitId].AttackImpact;
             float landTime = time + (IsRanged(battleEvent.OtherUnitId) ? projectileSeconds : 0f);
             landTime = Mathf.Max(landTime, views[battleEvent.OtherUnitId].AirborneUntil);
 
@@ -221,6 +243,43 @@ namespace Autobattler
                 victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
                 effects.Hit(victim, battleEvent);
                 effects.PlayEffect(impact, victim.Position, attacker.Position, landTime, attacker.TeamColor);
+                if (battleEvent.Absorbed > 0 && victim.DisplayState.Shield == 0)
+                {
+                    effects.ShieldEnded(victim);
+                }
+            });
+        }
+
+        private void HandleShieldApplied(BattleEvent battleEvent)
+        {
+            UnitView target = views[battleEvent.UnitId];
+            target.ApplyToDisplay(battleEvent);
+            effects.ShieldApplied(target, battleEvent.Amount);
+        }
+
+        /// <summary>A Guard took its share of a hit: it leans back toward the ally it covers once the hit has landed on it.</summary>
+        private void HandleGuarded(BattleEvent battleEvent, float time)
+        {
+            UnitView guard = views[battleEvent.UnitId];
+            UnitView ally = views[battleEvent.OtherUnitId];
+            float showTime = Mathf.Max(time, guard.HitLandsAt);
+            Schedule(showTime, () =>
+            {
+                guard.Lunge(ally.Position, showTime);
+                effects.Guard(guard);
+            });
+        }
+
+        /// <summary>A Death Ward kept a unit up: it shows its new HP, flares and plays the saved feedback once the hit that would have felled it has landed.</summary>
+        private void HandleSaved(BattleEvent battleEvent, float time)
+        {
+            UnitView unit = views[battleEvent.UnitId];
+            float showTime = Mathf.Max(time, unit.HitLandsAt);
+            Schedule(showTime, () =>
+            {
+                unit.ApplyToDisplay(battleEvent);
+                unit.PulseCast(showTime);
+                effects.Saved(unit, battleEvent.Amount);
             });
         }
 

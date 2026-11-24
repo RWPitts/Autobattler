@@ -3,14 +3,14 @@ language.name,English
 speed.1x,1x
 speed.2x,2x
 speed.4x,4x
-unit.temp_paladin.name,Temp Paladin
-unit.temp_rogue.name,Temp Rogue
-unit.temp_ranger.name,Temp Ranger
-unit.temp_wizard.name,Temp Wizard
-unit.temp_cleric.name,Temp Cleric
-unit.temp_warlock.name,Temp Warlock
-unit.temp_barbarian.name,Temp Barbarian
-unit.temp_druid.name,Temp Druid
+unit.crusader.name,Crusader
+unit.nightblade.name,Nightblade
+unit.trapper.name,Trapper
+unit.pyromancer.name,Pyromancer
+unit.priest.name,Priest
+unit.cultist.name,Cultist
+unit.marauder.name,Marauder
+unit.rootcaller.name,Rootcaller
 ability.temp_backline_leap.name,Backline Leap
 ability.temp_fireball.name,Fireball
 ability.temp_mend.name,Mend
@@ -19,6 +19,8 @@ ability.temp_pinning_shot.name,Pinning Shot
 ability.temp_shadow_bolt.name,Shadow Bolt
 ability.temp_cleave.name,Cleave
 ability.temp_entangle.name,Entangle
+ability.sanctuary.name,Sanctuary
+ability.blessing.name,Blessing
 result.victory,Victory
 result.defeat,Defeat
 result.draw,Draw
@@ -87,6 +89,8 @@ ability.effect.heal,heal the most-hurt ally for {0}
 ability.effect.leap,leap to the enemy backline
 ability.effect.stun,stun for {0:0.#} s
 ability.effect.root,root for {0:0.#} s
+ability.effect.shield,shield the most-hurt ally for {0}
+ability.effect.shield_area,shield itself and every ally next to it for {0}
 inspector.enemy,Enemy unit
 inspector.shop_card,In the shop for {0}g
 prep.level_up,Level up!
@@ -211,9 +215,23 @@ fallen.let_go,Let go
 fallen.hearts_left,Hearts left
 fallen.hint_undecided,Choose for every unit to go on.
 fallen.confirm,Confirm
-unit.temp_backstabber.name,Temp Backstabber
+unit.backstabber.name,Backstabber
+unit.shieldbearer.name,Shieldbearer
+unit.templar.name,Templar
+unit.acolyte.name,Acolyte
+unit.high_priest.name,High Priest
+unit.bramblekin.name,Bramblekin
+unit.berserker.name,Berserker
 passive.backstab.name,Backstab
 passive.backstab.line,Deals double damage to a target that is attacking someone else.
+passive.guard.name,Guard
+passive.guard.line,Takes half the damage aimed at the ally behind it in its lane.
+passive.death_ward.name,Death Ward
+passive.death_ward.line,"Once a fight, the first ally that would fall lives at 1 HP and is healed for {0}."
+passive.thorns.name,Thorns
+passive.thorns.line,Melee attackers take {0} damage every time they hit it.
+passive.rage.name,Rage
+passive.rage.line,"Below half HP, attacks twice as fast and heals 25% of its damage."
 threat.title,Threat: {0}
 threat.dives.name,Dives your back line
 threat.dives.line,Leapers and backstabbers go straight for your back row.

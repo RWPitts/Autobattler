@@ -16,15 +16,21 @@ namespace Autobattler.Tests
 
         private static readonly (string id, int price, UnitClass unitClass)[] EXPECTED =
         {
-            ("unit.temp_paladin.name", 2, UnitClass.Paladin),
-            ("unit.temp_rogue.name", 2, UnitClass.Rogue),
-            ("unit.temp_druid.name", 3, UnitClass.Druid),
-            ("unit.temp_wizard.name", 3, UnitClass.Wizard),
-            ("unit.temp_cleric.name", 2, UnitClass.Cleric),
-            ("unit.temp_ranger.name", 1, UnitClass.Ranger),
-            ("unit.temp_warlock.name", 1, UnitClass.Warlock),
-            ("unit.temp_barbarian.name", 1, UnitClass.Barbarian),
-            ("unit.temp_backstabber.name", 3, UnitClass.Rogue),
+            ("unit.crusader.name", 2, UnitClass.Paladin),
+            ("unit.nightblade.name", 2, UnitClass.Rogue),
+            ("unit.rootcaller.name", 2, UnitClass.Druid),
+            ("unit.pyromancer.name", 3, UnitClass.Wizard),
+            ("unit.priest.name", 2, UnitClass.Cleric),
+            ("unit.trapper.name", 1, UnitClass.Ranger),
+            ("unit.cultist.name", 1, UnitClass.Warlock),
+            ("unit.marauder.name", 1, UnitClass.Barbarian),
+            ("unit.backstabber.name", 3, UnitClass.Rogue),
+            ("unit.shieldbearer.name", 1, UnitClass.Paladin),
+            ("unit.templar.name", 3, UnitClass.Paladin),
+            ("unit.acolyte.name", 1, UnitClass.Cleric),
+            ("unit.high_priest.name", 3, UnitClass.Cleric),
+            ("unit.bramblekin.name", 1, UnitClass.Druid),
+            ("unit.berserker.name", 3, UnitClass.Barbarian),
         };
 
         private UnitCatalogAsset asset;
@@ -37,7 +43,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void BuildsTheNineEntriesInTheFixedOrderWithTheirPricesAndClasses()
+        public void BuildsTheFifteenEntriesInTheFixedOrderWithTheirPricesAndClasses()
         {
             UnitCatalog catalog = asset.BuildCatalog();
 
@@ -78,13 +84,13 @@ namespace Autobattler.Tests
         [Test]
         public void TheBackstabberIsTheThreeGoldRogueWithTheBackstabPassiveAndNoAbility()
         {
-            UnitDefinition backstabber = asset.DefinitionOf("unit.temp_backstabber.name");
-            UnitAsset rogue = asset.Get("unit.temp_rogue.name");
+            UnitDefinition backstabber = asset.DefinitionOf("unit.backstabber.name");
+            UnitAsset rogue = asset.Get("unit.nightblade.name");
 
             Assert.AreEqual(UnitPassive.Backstab, backstabber.Passive);
             Assert.IsNull(backstabber.Ability);
-            Assert.AreEqual(UnitPassive.None, asset.DefinitionOf("unit.temp_rogue.name").Passive);
-            Assert.AreSame(rogue.BodySprite, asset.Get("unit.temp_backstabber.name").BodySprite, "it shares the Rogue drawing");
+            Assert.AreEqual(UnitPassive.None, asset.DefinitionOf("unit.nightblade.name").Passive);
+            Assert.AreSame(rogue.BodySprite, asset.Get("unit.backstabber.name").BodySprite, "it shares the Rogue drawing");
         }
 
         [Test]
@@ -122,7 +128,7 @@ namespace Autobattler.Tests
             Assert.AreEqual(PrepResult.Ok, state.MoveUnit(Slot.Bench(0), Slot.Board(new Cell(3, 1))));
 
             TeamSetup team = state.BuildTeam(asset.DefinitionOf);
-            var enemy = new TeamSetup(new[] { new UnitPlacement(asset.DefinitionOf("unit.temp_paladin.name"), 1, new Cell(3, 3)) });
+            var enemy = new TeamSetup(new[] { new UnitPlacement(asset.DefinitionOf("unit.crusader.name"), 1, new Cell(3, 3)) });
             BattleResult result = BattleEngine.Simulate(1, team, enemy);
 
             Assert.AreEqual(1, team.Placements.Count);

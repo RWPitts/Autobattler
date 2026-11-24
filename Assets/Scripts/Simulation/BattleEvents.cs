@@ -9,6 +9,12 @@ namespace Autobattler.Simulation
         Healed,
         StatusApplied,
         StatusEnded,
+        ShieldApplied,
+        ShieldEnded,
+        Guarded,
+        Saved,
+        RageStarted,
+        RageEnded,
         Died,
         FightEnded
     }
@@ -18,11 +24,17 @@ namespace Autobattler.Simulation
     /// <list type="bullet">
     /// <item>Moved: UnitId, From, To (also used for a leap's landing).</item>
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
-    /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType).</item>
+    /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
+    /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker.</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
     /// <item>StatusApplied: UnitId gets Status for Amount ticks from OtherUnitId.</item>
     /// <item>StatusEnded: Status wears off UnitId.</item>
+    /// <item>ShieldApplied: UnitId gets a shield of Amount from OtherUnitId.</item>
+    /// <item>ShieldEnded: the shield fades from UnitId with Amount of it unspent (a shield used up by hits ends with no event).</item>
+    /// <item>Guarded: UnitId, a Guard, takes Amount of the hit aimed at OtherUnitId. The two Damaged events of the split come first.</item>
+    /// <item>Saved: UnitId would have fallen and lives at 1 HP, healed by Amount (HP restored) from OtherUnitId's Death Ward.</item>
+    /// <item>RageStarted, RageEnded: UnitId drops below half HP, or climbs back to it.</item>
     /// <item>Died: UnitId dies.</item>
     /// <item>FightEnded: Winner.</item>
     /// </list>
@@ -43,6 +55,8 @@ namespace Autobattler.Simulation
             DamageType damageType = DamageType.Physical,
             StatusKind status = StatusKind.Stun,
             bool isBackstab = false,
+            int absorbed = 0,
+            bool isThorns = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -56,6 +70,8 @@ namespace Autobattler.Simulation
             DamageType = damageType;
             Status = status;
             IsBackstab = isBackstab;
+            Absorbed = absorbed;
+            IsThorns = isThorns;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -70,6 +86,13 @@ namespace Autobattler.Simulation
 
         /// <summary>A backstabber's basic attack on a target that was attacking someone else: it dealt double damage.</summary>
         public bool IsBackstab { get; }
+
+        /// <summary>Damaged only: the part of Amount the victim's shield took.</summary>
+        public int Absorbed { get; }
+
+        /// <summary>Damaged only: the damage a Thorns unit returns to the melee attacker whose basic attack hit it.</summary>
+        public bool IsThorns { get; }
+
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
         public Cell From { get; }
@@ -86,9 +109,9 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.Attacked, unitId, targetId);
         }
 
-        internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false)
+        internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false, int absorbed = 0, bool isThorns = false)
         {
-            return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab);
+            return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab, absorbed: absorbed, isThorns: isThorns);
         }
 
         internal static BattleEvent Cast(int tick, int unitId, int targetId)
@@ -109,6 +132,36 @@ namespace Autobattler.Simulation
         internal static BattleEvent StatusEnded(int tick, int unitId, StatusKind status)
         {
             return new BattleEvent(tick, BattleEventType.StatusEnded, unitId, status: status);
+        }
+
+        internal static BattleEvent ShieldApplied(int tick, int unitId, int sourceId, int amount)
+        {
+            return new BattleEvent(tick, BattleEventType.ShieldApplied, unitId, sourceId, amount);
+        }
+
+        internal static BattleEvent ShieldEnded(int tick, int unitId, int unspent)
+        {
+            return new BattleEvent(tick, BattleEventType.ShieldEnded, unitId, amount: unspent);
+        }
+
+        internal static BattleEvent Guarded(int tick, int guardId, int allyId, int amount)
+        {
+            return new BattleEvent(tick, BattleEventType.Guarded, guardId, allyId, amount);
+        }
+
+        internal static BattleEvent Saved(int tick, int unitId, int wardId, int healed)
+        {
+            return new BattleEvent(tick, BattleEventType.Saved, unitId, wardId, healed);
+        }
+
+        internal static BattleEvent RageStarted(int tick, int unitId)
+        {
+            return new BattleEvent(tick, BattleEventType.RageStarted, unitId);
+        }
+
+        internal static BattleEvent RageEnded(int tick, int unitId)
+        {
+            return new BattleEvent(tick, BattleEventType.RageEnded, unitId);
         }
 
         internal static BattleEvent Died(int tick, int unitId)

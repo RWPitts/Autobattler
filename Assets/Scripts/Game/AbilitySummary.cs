@@ -17,13 +17,14 @@ namespace Autobattler
             AbilityDefinition ability = definition.Ability;
             if (ability == null)
             {
-                return text(PassiveLineKey(definition.Passive) ?? "ability.summary.none");
+                string passiveKey = PassiveKey(definition.Passive, "line");
+                return passiveKey == null ? text("ability.summary.none") : Fill(text(passiveKey), SimulationRules.ScaleByRank(definition.PassiveAmount, rank));
             }
 
             string description = null;
             foreach (AbilityEffect effect in ability.Effects)
             {
-                string phrase = Describe(effect, rank, text);
+                string phrase = Describe(effect, ability.Targeting, rank, text);
                 description = description == null ? phrase : Fill(text("ability.summary.then"), description, phrase);
             }
 
@@ -33,20 +34,30 @@ namespace Autobattler
         /// <summary>The text key of the name of the unit's one move (its ability, or failing that its passive), or null when it has none.</summary>
         public static string MoveNameKey(UnitDefinition definition)
         {
-            return definition.Ability != null ? definition.Ability.Name : PassiveNameKey(definition.Passive);
+            return definition.Ability != null ? definition.Ability.Name : PassiveKey(definition.Passive, "name");
         }
 
-        private static string PassiveNameKey(UnitPassive passive)
+        /// <summary>The key of a passive's name or line (<c>passive.guard.name</c>), or null for no passive.</summary>
+        private static string PassiveKey(UnitPassive passive, string part)
         {
-            return passive == UnitPassive.Backstab ? "passive.backstab.name" : null;
+            switch (passive)
+            {
+                case UnitPassive.Backstab:
+                    return "passive.backstab." + part;
+                case UnitPassive.Guard:
+                    return "passive.guard." + part;
+                case UnitPassive.DeathWard:
+                    return "passive.death_ward." + part;
+                case UnitPassive.Thorns:
+                    return "passive.thorns." + part;
+                case UnitPassive.Rage:
+                    return "passive.rage." + part;
+                default:
+                    return null;
+            }
         }
 
-        private static string PassiveLineKey(UnitPassive passive)
-        {
-            return passive == UnitPassive.Backstab ? "passive.backstab.line" : null;
-        }
-
-        private static string Describe(AbilityEffect effect, int rank, Func<string, string> text)
+        private static string Describe(AbilityEffect effect, AbilityTargeting targeting, int rank, Func<string, string> text)
         {
             int scaled = SimulationRules.ScaleByRank(effect.Amount, rank);
             switch (effect.Kind)
@@ -62,6 +73,8 @@ namespace Autobattler
                     return Fill(text("ability.effect.stun"), Seconds(effect.Amount));
                 case AbilityEffectKind.Root:
                     return Fill(text("ability.effect.root"), Seconds(effect.Amount));
+                case AbilityEffectKind.Shield:
+                    return Fill(text(targeting == AbilityTargeting.SelfAndAdjacentAllies ? "ability.effect.shield_area" : "ability.effect.shield"), scaled);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
             }

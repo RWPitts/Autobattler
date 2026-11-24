@@ -8,7 +8,8 @@ namespace Autobattler.Simulation
         Heal,
         Leap,
         Stun,
-        Root
+        Root,
+        Shield
     }
 
     /// <summary>One building block of an ability. Build them with the static methods.</summary>
@@ -26,8 +27,8 @@ namespace Autobattler.Simulation
         public DamageType DamageType { get; }
 
         /// <summary>
-        /// Damage or healing for those effects, as the rank 1 amount (the caster's rank scales it like attack
-        /// damage), and the duration in ticks for stun and root (which ranks do not scale).
+        /// Damage, healing or shield strength for those effects, as the rank 1 amount (the caster's rank scales it like
+        /// attack damage), and the duration in ticks for stun and root (which ranks do not scale).
         /// </summary>
         public int Amount { get; }
 
@@ -49,6 +50,13 @@ namespace Autobattler.Simulation
         {
             RequirePositive(amount, nameof(amount));
             return new AbilityEffect(AbilityEffectKind.Heal, DamageType.Physical, amount, 0);
+        }
+
+        /// <summary>Gives each ally the ability reaches a shield that takes damage before HP and fades after <see cref="SimulationRules.SHIELD_TICKS"/>.</summary>
+        public static AbilityEffect Shield(int amount)
+        {
+            RequirePositive(amount, nameof(amount));
+            return new AbilityEffect(AbilityEffectKind.Shield, DamageType.Physical, amount, 0);
         }
 
         /// <summary>Jumps next to the target. Only valid on abilities that target the enemy backline.</summary>

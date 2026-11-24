@@ -23,33 +23,33 @@ MonoBehaviour:
       riseEvery: 3
       riseStep: 2
       joinOffset: 0
-      column: 2
-      row: 3
-    - unit: {fileID: 11400000, guid: eac20f4e98dc58e49ae4d308c49abd24, type: 2}
-      rank: 1
-      riseEvery: 3
-      riseStep: 1
-      joinOffset: 0
-      column: 2
-      row: 5
-    - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
-      rank: 4
-      riseEvery: 3
+      column: 0
+      row: 4
+    - unit: {fileID: 11400000, guid: 1c2d804aea3040a69e8c356cbd444952, type: 2}
+      rank: 3
+      riseEvery: 0
       riseStep: 2
       joinOffset: 0
-      column: 0
+      column: 4
       row: 3
-    - unit: {fileID: 11400000, guid: c4768fbf406143b896c2505539793afd, type: 2}
-      rank: 3
+    - unit: {fileID: 11400000, guid: eac20f4e98dc58e49ae4d308c49abd24, type: 2}
+      rank: 4
       riseEvery: 2
       riseStep: 1
       joinOffset: 0
-      column: 4
-      row: 5
+      column: 1
+      row: 4
+    - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
+      rank: 4
+      riseEvery: 2
+      riseStep: 1
+      joinOffset: 0
+      column: 1
+      row: 3
     - unit: {fileID: 11400000, guid: c4768fbf406143b896c2505539793afd, type: 2}
       rank: 1
       riseEvery: 3
-      riseStep: 1
+      riseStep: 2
       joinOffset: 0
-      column: 3
-      row: 5
+      column: 2
+      row: 4

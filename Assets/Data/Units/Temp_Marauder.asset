@@ -10,34 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Paladin
+  m_Name: Temp_Marauder
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_paladin.name
-  unitClass: 0
+  nameKey: unit.marauder.name
+  unitClass: 7
   originKey: 
-  cost: 2
-  bodySprite: {fileID: 21300000, guid: 14c4a424ac7764747b99c3fb75d0e04e, type: 3}
-  maxHp: 700
-  attackDamage: 26
+  cost: 1
+  bodySprite: {fileID: 21300000, guid: 5ebc22cf7e04710186517a85d1b23388, type: 3}
+  maxHp: 400
+  attackDamage: 24
   attackDamageType: 0
-  armor: 40
-  magicResist: 20
+  armor: 15
+  magicResist: 0
   attackRange: 1
-  attackInterval: 20
+  attackInterval: 22
   moveInterval: 10
   critEvery: 4
-  maxMana: 100
+  maxMana: 70
   passive: 0
-  abilityNameKey: ability.temp_bash.name
+  passiveAmount: 0
+  abilityNameKey: ability.temp_cleave.name
   abilityTargeting: 0
   abilityEffects:
-  - kind: 3
+  - kind: 0
     damageType: 0
-    amount: 30
-    radius: 0
+    amount: 55
+    radius: 1
   effects:
-    attackEffect: slash_paladin
+    attackEffect: slash_barbarian
     attackImpact: 
     abilityCast: 
-    abilityProjectile: 
-    abilityImpact: punch
+    abilityProjectile: slash_cleave
+    abilityImpact: shockwave

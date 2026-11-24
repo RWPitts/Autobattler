@@ -27,7 +27,25 @@ namespace Autobattler
         /// <summary>Hearts are gained or a fallen unit is brought back.</summary>
         public const string HEARTS = "hearts";
 
+        /// <summary>A shield is given to a unit.</summary>
+        public const string SHIELD_ON = "shield_on";
+
+        /// <summary>A shield fades or is used up.</summary>
+        public const string SHIELD_OFF = "shield_off";
+
+        /// <summary>A Guard steps in and takes half of a hit meant for the ally behind it.</summary>
+        public const string GUARD = "guard";
+
+        /// <summary>A Death Ward keeps a unit from falling.</summary>
+        public const string DEATH_WARD = "death_ward";
+
+        /// <summary>Thorns hurt a melee attacker.</summary>
+        public const string THORNS = "thorns";
+
+        /// <summary>Loops over a raging unit while its rage lasts.</summary>
+        public const string RAGE = "rage";
+
         /// <summary>Every entry above; the library must hold them all.</summary>
-        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS };
+        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE };
     }
 }

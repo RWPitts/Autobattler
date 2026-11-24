@@ -48,7 +48,16 @@ namespace Autobattler
         UnitWounded,
 
         // A backstabber's double-damage hit.
-        BackstabHit
+        BackstabHit,
+
+        // Protection: shields, Guard, Death Ward, Thorns and Rage.
+        ShieldOn,
+        ShieldOff,
+        ShieldHit,
+        GuardBlock,
+        DeathWard,
+        ThornsHit,
+        RageStart
     }
 
     /// <summary>

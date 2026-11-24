@@ -1,0 +1,2451 @@
+fileFormatVersion: 2
+guid: fef6794d51a6bfe49b4a1d64f06f528d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1210180058435869355
+    second: Impact_Shine_V3_0
+  - first:
+      213: 6079976908777640987
+    second: Impact_Shine_V3_1
+  - first:
+      213: -8654887899697651189
+    second: Impact_Shine_V3_2
+  - first:
+      213: -1164380928257520487
+    second: Impact_Shine_V3_3
+  - first:
+      213: 394791475681634042
+    second: Impact_Shine_V3_4
+  - first:
+      213: 8980189234207432532
+    second: Impact_Shine_V3_5
+  - first:
+      213: 3311351287425454999
+    second: Impact_Shine_V3_6
+  - first:
+      213: -3753143809549987125
+    second: Impact_Shine_V3_7
+  - first:
+      213: -612300171465547236
+    second: Impact_Shine_V3_8
+  - first:
+      213: -8118711114786554506
+    second: Impact_Shine_V3_9
+  - first:
+      213: 4782708736167894686
+    second: Impact_Shine_V3_10
+  - first:
+      213: 2134361862072802603
+    second: Impact_Shine_V3_11
+  - first:
+      213: -3777983368562751051
+    second: Impact_Shine_V3_12
+  - first:
+      213: -4444331056297111667
+    second: Impact_Shine_V3_13
+  - first:
+      213: -1041998679111759485
+    second: Impact_Shine_V3_14
+  - first:
+      213: -3269558624934901308
+    second: Impact_Shine_V3_15
+  - first:
+      213: 775690923379895809
+    second: Impact_Shine_V3_16
+  - first:
+      213: -6655366268739165207
+    second: Impact_Shine_V3_17
+  - first:
+      213: 4761044856944891416
+    second: Impact_Shine_V3_18
+  - first:
+      213: 3245427178944241872
+    second: Impact_Shine_V3_19
+  - first:
+      213: 2676389860108813627
+    second: Impact_Shine_V3_20
+  - first:
+      213: 4505890412129518137
+    second: Impact_Shine_V3_21
+  - first:
+      213: -4359339655066044776
+    second: Impact_Shine_V3_22
+  - first:
+      213: 866353232125206460
+    second: Impact_Shine_V3_23
+  - first:
+      213: 1465687687859904386
+    second: Impact_Shine_V3_24
+  - first:
+      213: 3530958507693543396
+    second: Impact_Shine_V3_25
+  - first:
+      213: 4732315904832272057
+    second: Impact_Shine_V3_26
+  - first:
+      213: 5908630082020481746
+    second: Impact_Shine_V3_27
+  - first:
+      213: 8799148731253406539
+    second: Impact_Shine_V3_28
+  - first:
+      213: -1055188612217281598
+    second: Impact_Shine_V3_29
+  - first:
+      213: 6610432003103095991
+    second: Impact_Shine_V3_30
+  - first:
+      213: 2716880054714690516
+    second: Impact_Shine_V3_31
+  - first:
+      213: 2075612203850173708
+    second: Impact_Shine_V3_32
+  - first:
+      213: -3011705728151673577
+    second: Impact_Shine_V3_33
+  - first:
+      213: -2609357012404587749
+    second: Impact_Shine_V3_34
+  - first:
+      213: -2216192970919419169
+    second: Impact_Shine_V3_35
+  - first:
+      213: -489883804833178805
+    second: Impact_Shine_V3_36
+  - first:
+      213: -8182220047058568671
+    second: Impact_Shine_V3_37
+  - first:
+      213: -2223853300845439037
+    second: Impact_Shine_V3_38
+  - first:
+      213: -2251640559546431239
+    second: Impact_Shine_V3_39
+  - first:
+      213: 6250734840659004849
+    second: Impact_Shine_V3_40
+  - first:
+      213: 3943165957430641854
+    second: Impact_Shine_V3_41
+  - first:
+      213: 4967724399748586683
+    second: Impact_Shine_V3_42
+  - first:
+      213: 232794589897335980
+    second: Impact_Shine_V3_43
+  - first:
+      213: 1497258396808819652
+    second: Impact_Shine_V3_44
+  - first:
+      213: 782851424552201673
+    second: Impact_Shine_V3_45
+  - first:
+      213: 5815273903777378869
+    second: Impact_Shine_V3_46
+  - first:
+      213: 6179445275203758871
+    second: Impact_Shine_V3_47
+  - first:
+      213: 2396900862054268690
+    second: Impact_Shine_V3_48
+  - first:
+      213: 5712596152485082768
+    second: Impact_Shine_V3_49
+  - first:
+      213: 5545681178208999937
+    second: Impact_Shine_V3_50
+  - first:
+      213: 2385326810053305802
+    second: Impact_Shine_V3_51
+  - first:
+      213: -6009581875067594689
+    second: Impact_Shine_V3_52
+  - first:
+      213: -6603301013808211792
+    second: Impact_Shine_V3_53
+  - first:
+      213: 6750031143050244501
+    second: Impact_Shine_V3_54
+  - first:
+      213: 2790682450731408743
+    second: Impact_Shine_V3_55
+  - first:
+      213: -5802196875851650302
+    second: Impact_Shine_V3_56
+  - first:
+      213: 6004110456944742079
+    second: Impact_Shine_V3_57
+  - first:
+      213: 6231662558953219921
+    second: Impact_Shine_V3_58
+  - first:
+      213: -5799755501807368225
+    second: Impact_Shine_V3_59
+  - first:
+      213: 6080515784460992489
+    second: Impact_Shine_V3_60
+  - first:
+      213: -1407456767576435107
+    second: Impact_Shine_V3_61
+  - first:
+      213: -6362520068468530043
+    second: Impact_Shine_V3_62
+  - first:
+      213: -2914095422352726511
+    second: Impact_Shine_V3_63
+  - first:
+      213: 8222434956247739707
+    second: Impact_Shine_V3_64
+  - first:
+      213: -506156426773913375
+    second: Impact_Shine_V3_65
+  - first:
+      213: 8022110766189134646
+    second: Impact_Shine_V3_66
+  - first:
+      213: 4514619007551493922
+    second: Impact_Shine_V3_67
+  - first:
+      213: 2973711084768393990
+    second: Impact_Shine_V3_68
+  - first:
+      213: -3974253655734978051
+    second: Impact_Shine_V3_69
+  - first:
+      213: 6233407197523853815
+    second: Impact_Shine_V3_70
+  - first:
+      213: -5647296600934253195
+    second: Impact_Shine_V3_71
+  - first:
+      213: 6559677521568229584
+    second: Impact_Shine_V3_72
+  - first:
+      213: 3698143624687805752
+    second: Impact_Shine_V3_73
+  - first:
+      213: 8195091439468243434
+    second: Impact_Shine_V3_74
+  - first:
+      213: 8704178690475439884
+    second: Impact_Shine_V3_75
+  - first:
+      213: -8557220070851646318
+    second: Impact_Shine_V3_76
+  - first:
+      213: 2890669397225780322
+    second: Impact_Shine_V3_77
+  - first:
+      213: 3519601298029808581
+    second: Impact_Shine_V3_78
+  - first:
+      213: -800074217011323914
+    second: Impact_Shine_V3_79
+  - first:
+      213: -2772955254008691
+    second: Impact_Shine_V3_80
+  - first:
+      213: 4152621208625194784
+    second: Impact_Shine_V3_81
+  - first:
+      213: 3415213028624711739
+    second: Impact_Shine_V3_82
+  - first:
+      213: -6952422692875324800
+    second: Impact_Shine_V3_83
+  - first:
+      213: 612579634332829537
+    second: Impact_Shine_V3_84
+  - first:
+      213: -746202644104585524
+    second: Impact_Shine_V3_85
+  - first:
+      213: -3138751469681992495
+    second: Impact_Shine_V3_86
+  - first:
+      213: 2586489121576640327
+    second: Impact_Shine_V3_87
+  - first:
+      213: -8822241090088034643
+    second: Impact_Shine_V3_88
+  - first:
+      213: 6461923399582182028
+    second: Impact_Shine_V3_89
+  - first:
+      213: 6568244503242092705
+    second: Impact_Shine_V3_90
+  - first:
+      213: 8063428607799150609
+    second: Impact_Shine_V3_91
+  - first:
+      213: 5027153008018877573
+    second: Impact_Shine_V3_92
+  - first:
+      213: -4441405316375107689
+    second: Impact_Shine_V3_93
+  - first:
+      213: -1458362038602321385
+    second: Impact_Shine_V3_94
+  - first:
+      213: 7713207264745734372
+    second: Impact_Shine_V3_95
+  - first:
+      213: -6734282971212103921
+    second: Impact_Shine_V3_96
+  - first:
+      213: 7014837274711162659
+    second: Impact_Shine_V3_97
+  - first:
+      213: 8412780964778973446
+    second: Impact_Shine_V3_98
+  - first:
+      213: 4008212199418820782
+    second: Impact_Shine_V3_99
+  - first:
+      213: 4595318702377298053
+    second: Impact_Shine_V3_100
+  - first:
+      213: 5806090898834596630
+    second: Impact_Shine_V3_101
+  - first:
+      213: -4334164408557947980
+    second: Impact_Shine_V3_102
+  - first:
+      213: 3080573380491658383
+    second: Impact_Shine_V3_103
+  - first:
+      213: -5012641476857691465
+    second: Impact_Shine_V3_104
+  - first:
+      213: -3304319770839506582
+    second: Impact_Shine_V3_105
+  - first:
+      213: 2570719851884934502
+    second: Impact_Shine_V3_106
+  - first:
+      213: 8645125459222697974
+    second: Impact_Shine_V3_107
+  - first:
+      213: -4684259164420903547
+    second: Impact_Shine_V3_108
+  - first:
+      213: 7157000411718138942
+    second: Impact_Shine_V3_109
+  - first:
+      213: -8000413853134144705
+    second: Impact_Shine_V3_110
+  - first:
+      213: -6607401232090800217
+    second: Impact_Shine_V3_111
+  - first:
+      213: 2805537194278059038
+    second: Impact_Shine_V3_112
+  - first:
+      213: -4928326514086696494
+    second: Impact_Shine_V3_113
+  - first:
+      213: -7453997628867983921
+    second: Impact_Shine_V3_114
+  - first:
+      213: -4285115914756158245
+    second: Impact_Shine_V3_115
+  - first:
+      213: -164111971271016528
+    second: Impact_Shine_V3_116
+  - first:
+      213: -5030148671548208496
+    second: Impact_Shine_V3_117
+  - first:
+      213: 2812679249175252909
+    second: Impact_Shine_V3_118
+  - first:
+      213: -7465489627033112255
+    second: Impact_Shine_V3_119
+  - first:
+      213: 3505237574289108511
+    second: Impact_Shine_V3_120
+  - first:
+      213: 2403796319890881536
+    second: Impact_Shine_V3_121
+  - first:
+      213: 3793030496737783326
+    second: Impact_Shine_V3_122
+  - first:
+      213: -83129970576494298
+    second: Impact_Shine_V3_123
+  - first:
+      213: 4991568377348451506
+    second: Impact_Shine_V3_124
+  - first:
+      213: -16517148754658693
+    second: Impact_Shine_V3_125
+  - first:
+      213: 5461595102988190698
+    second: Impact_Shine_V3_126
+  - first:
+      213: 2599865795145649200
+    second: Impact_Shine_V3_127
+  - first:
+      213: 196286052820652620
+    second: Impact_Shine_V3_128
+  - first:
+      213: -3683037184023622169
+    second: Impact_Shine_V3_129
+  - first:
+      213: -2644724334352338887
+    second: Impact_Shine_V3_130
+  - first:
+      213: 6881272848690974624
+    second: Impact_Shine_V3_131
+  - first:
+      213: 7056891716071118262
+    second: Impact_Shine_V3_132
+  - first:
+      213: 2086043894346707853
+    second: Impact_Shine_V3_133
+  - first:
+      213: -8216609670072904008
+    second: Impact_Shine_V3_134
+  - first:
+      213: 5272664940021127327
+    second: Impact_Shine_V3_135
+  - first:
+      213: 5982848119135874616
+    second: Impact_Shine_V3_136
+  - first:
+      213: 3794076544107694056
+    second: Impact_Shine_V3_137
+  - first:
+      213: -3401437622995578911
+    second: Impact_Shine_V3_138
+  - first:
+      213: -3531347300265025398
+    second: Impact_Shine_V3_139
+  - first:
+      213: 6461997687865276596
+    second: Impact_Shine_V3_140
+  - first:
+      213: 6002355367471274358
+    second: Impact_Shine_V3_141
+  - first:
+      213: 4231116778937894532
+    second: Impact_Shine_V3_142
+  - first:
+      213: 4822687621475853421
+    second: Impact_Shine_V3_143
+  - first:
+      213: -6758554097439289622
+    second: Impact_Shine_V3_144
+  - first:
+      213: 6380154223493407734
+    second: Impact_Shine_V3_145
+  - first:
+      213: 2270665732297083915
+    second: Impact_Shine_V3_146
+  - first:
+      213: 7680763734775895638
+    second: Impact_Shine_V3_147
+  - first:
+      213: -2172094133664493945
+    second: Impact_Shine_V3_148
+  - first:
+      213: -3774177034632556346
+    second: Impact_Shine_V3_149
+  - first:
+      213: -2637274567695486642
+    second: Impact_Shine_V3_150
+  - first:
+      213: 2989501931778214737
+    second: Impact_Shine_V3_151
+  - first:
+      213: 264217503210815543
+    second: Impact_Shine_V3_152
+  - first:
+      213: 3902380948527891510
+    second: Impact_Shine_V3_153
+  - first:
+      213: -8414575912309045820
+    second: Impact_Shine_V3_154
+  - first:
+      213: -1362669409997791712
+    second: Impact_Shine_V3_155
+  - first:
+      213: -2970908065016045484
+    second: Impact_Shine_V3_156
+  - first:
+      213: -6462891520239693165
+    second: Impact_Shine_V3_157
+  - first:
+      213: -4156185687670642419
+    second: Impact_Shine_V3_158
+  - first:
+      213: 1895291028544666929
+    second: Impact_Shine_V3_159
+  - first:
+      213: -1529118480082171652
+    second: Impact_Shine_V3_160
+  - first:
+      213: -3442495429430593156
+    second: Impact_Shine_V3_161
+  - first:
+      213: -7294322107656727633
+    second: Impact_Shine_V3_162
+  - first:
+      213: 846427012880813455
+    second: Impact_Shine_V3_163
+  - first:
+      213: 6021598308411341047
+    second: Impact_Shine_V3_164
+  - first:
+      213: -7515409780098995308
+    second: Impact_Shine_V3_165
+  - first:
+      213: 6680104193077656957
+    second: Impact_Shine_V3_166
+  - first:
+      213: 6511221021731573303
+    second: Impact_Shine_V3_167
+  - first:
+      213: -7357489946804774047
+    second: Impact_Shine_V3_168
+  - first:
+      213: -7500100644475841369
+    second: Impact_Shine_V3_169
+  - first:
+      213: -5921250664296879276
+    second: Impact_Shine_V3_170
+  - first:
+      213: -4358245006203662107
+    second: Impact_Shine_V3_171
+  - first:
+      213: -6543152294902731509
+    second: Impact_Shine_V3_172
+  - first:
+      213: -9075745726366207521
+    second: Impact_Shine_V3_173
+  - first:
+      213: 6495751825634026757
+    second: Impact_Shine_V3_174
+  - first:
+      213: 6548026199316203929
+    second: Impact_Shine_V3_175
+  - first:
+      213: 8224118969708123446
+    second: Impact_Shine_V3_176
+  - first:
+      213: -3431848847424093447
+    second: Impact_Shine_V3_177
+  - first:
+      213: -5287607718452520260
+    second: Impact_Shine_V3_178
+  - first:
+      213: 7546807429944710051
+    second: Impact_Shine_V3_179
+  - first:
+      213: 7227324957506263081
+    second: Impact_Shine_V3_180
+  - first:
+      213: 8104362750385752683
+    second: Impact_Shine_V3_181
+  - first:
+      213: 3318119832183641403
+    second: Impact_Shine_V3_182
+  - first:
+      213: 3356834195684877460
+    second: Impact_Shine_V3_183
+  - first:
+      213: 8321534970189605716
+    second: Impact_Shine_V3_184
+  - first:
+      213: -5244313922967263392
+    second: Impact_Shine_V3_185
+  - first:
+      213: 1880073201737706098
+    second: Impact_Shine_V3_186
+  - first:
+      213: -3149566667915247711
+    second: Impact_Shine_V3_187
+  - first:
+      213: -6508667457834172734
+    second: Impact_Shine_V3_188
+  - first:
+      213: -4209519016180160973
+    second: Impact_Shine_V3_189
+  - first:
+      213: 8008462975869720373
+    second: Impact_Shine_V3_190
+  - first:
+      213: 5517031955969613574
+    second: Impact_Shine_V3_191
+  - first:
+      213: -8753968697921652446
+    second: Impact_Shine_V3_192
+  - first:
+      213: -7885744721808761770
+    second: Impact_Shine_V3_193
+  - first:
+      213: 3394363070523237437
+    second: Impact_Shine_V3_194
+  - first:
+      213: 6044750166274446318
+    second: Impact_Shine_V3_195
+  - first:
+      213: -2298211473798606459
+    second: Impact_Shine_V3_196
+  - first:
+      213: 6397720611679898257
+    second: Impact_Shine_V3_197
+  - first:
+      213: -7864080225053533826
+    second: Impact_Shine_V3_198
+  - first:
+      213: -64747582613690734
+    second: Impact_Shine_V3_199
+  - first:
+      213: -5421374512662351276
+    second: Impact_Shine_V3_200
+  - first:
+      213: 704200872101239156
+    second: Impact_Shine_V3_201
+  - first:
+      213: 6211410273932542083
+    second: Impact_Shine_V3_202
+  - first:
+      213: -4047001004698318526
+    second: Impact_Shine_V3_203
+  - first:
+      213: 995538401672705664
+    second: Impact_Shine_V3_204
+  - first:
+      213: 144216308121026246
+    second: Impact_Shine_V3_205
+  - first:
+      213: 8685769299268225932
+    second: Impact_Shine_V3_206
+  - first:
+      213: -6980806131857586562
+    second: Impact_Shine_V3_207
+  - first:
+      213: -5461114335919760092
+    second: Impact_Shine_V3_208
+  - first:
+      213: -3717569732533748658
+    second: Impact_Shine_V3_209
+  - first:
+      213: -3763844071224001873
+    second: Impact_Shine_V3_210
+  - first:
+      213: -6130314302749836834
+    second: Impact_Shine_V3_211
+  - first:
+      213: 4674523778055212672
+    second: Impact_Shine_V3_212
+  - first:
+      213: 6667660054102848626
+    second: Impact_Shine_V3_213
+  - first:
+      213: -4006615800282367642
+    second: Impact_Shine_V3_214
+  - first:
+      213: -4712540431725200278
+    second: Impact_Shine_V3_215
+  - first:
+      213: 5084158673161752063
+    second: Impact_Shine_V3_216
+  - first:
+      213: 8065702402750468207
+    second: Impact_Shine_V3_217
+  - first:
+      213: -2881715381112211484
+    second: Impact_Shine_V3_218
+  - first:
+      213: -5592580567208544491
+    second: Impact_Shine_V3_219
+  - first:
+      213: -268023184936058747
+    second: Impact_Shine_V3_220
+  - first:
+      213: 5022127439906118971
+    second: Impact_Shine_V3_221
+  - first:
+      213: 3843109707241626010
+    second: Impact_Shine_V3_222
+  - first:
+      213: 2026411373462567096
+    second: Impact_Shine_V3_223
+  - first:
+      213: -8043206675007908063
+    second: Impact_Shine_V3_224
+  - first:
+      213: -7062074261028318852
+    second: Impact_Shine_V3_225
+  - first:
+      213: -5576832318416862669
+    second: Impact_Shine_V3_226
+  - first:
+      213: -6735572984414638312
+    second: Impact_Shine_V3_227
+  - first:
+      213: -946032269751495563
+    second: Impact_Shine_V3_228
+  - first:
+      213: -8189991726002150216
+    second: Impact_Shine_V3_229
+  - first:
+      213: 4869357459870583617
+    second: Impact_Shine_V3_230
+  - first:
+      213: 5232043336106255578
+    second: Impact_Shine_V3_231
+  - first:
+      213: -5515165473269705956
+    second: Impact_Shine_V3_232
+  - first:
+      213: 1246726563718863732
+    second: Impact_Shine_V3_233
+  - first:
+      213: -7600772063377993868
+    second: Impact_Shine_V3_234
+  - first:
+      213: -2548362136231638143
+    second: Impact_Shine_V3_235
+  - first:
+      213: -2763575050544194957
+    second: Impact_Shine_V3_236
+  - first:
+      213: 4987378380606771267
+    second: Impact_Shine_V3_237
+  - first:
+      213: -7739293306583486586
+    second: Impact_Shine_V3_238
+  - first:
+      213: 596443754731776676
+    second: Impact_Shine_V3_239
+  - first:
+      213: -3214300903105642804
+    second: Impact_Shine_V3_240
+  - first:
+      213: -438883974511566156
+    second: Impact_Shine_V3_241
+  - first:
+      213: -5270548785701520694
+    second: Impact_Shine_V3_242
+  - first:
+      213: -7856212943623943858
+    second: Impact_Shine_V3_243
+  - first:
+      213: -4269353434945276533
+    second: Impact_Shine_V3_244
+  - first:
+      213: -6164320907670908397
+    second: Impact_Shine_V3_245
+  - first:
+      213: 1832854782371593288
+    second: Impact_Shine_V3_246
+  - first:
+      213: 6153610962342182703
+    second: Impact_Shine_V3_247
+  - first:
+      213: -1088720471117112396
+    second: Impact_Shine_V3_248
+  - first:
+      213: -1454947282417952546
+    second: Impact_Shine_V3_249
+  - first:
+      213: 8726407299078590854
+    second: Impact_Shine_V3_250
+  - first:
+      213: -1573095011726245044
+    second: Impact_Shine_V3_251
+  - first:
+      213: 8591140713958804462
+    second: Impact_Shine_V3_252
+  - first:
+      213: 4292074814952209074
+    second: Impact_Shine_V3_253
+  - first:
+      213: 2659177674313594255
+    second: Impact_Shine_V3_254
+  - first:
+      213: -5695218815086731183
+    second: Impact_Shine_V3_255
+  - first:
+      213: 314983141365578101
+    second: Impact_Shine_V3_256
+  - first:
+      213: 63038577806176423
+    second: Impact_Shine_V3_257
+  - first:
+      213: -5789022816085520274
+    second: Impact_Shine_V3_258
+  - first:
+      213: 7037913806511567612
+    second: Impact_Shine_V3_259
+  - first:
+      213: -4580527325388860741
+    second: Impact_Shine_V3_260
+  - first:
+      213: -8590551488464400199
+    second: Impact_Shine_V3_261
+  - first:
+      213: -7553731301581852047
+    second: Impact_Shine_V3_262
+  - first:
+      213: 7051098610649579832
+    second: Impact_Shine_V3_263
+  - first:
+      213: -3838257176420383422
+    second: Impact_Shine_V3_264
+  - first:
+      213: 8353056190324496623
+    second: Impact_Shine_V3_265
+  - first:
+      213: -7407234519595843964
+    second: Impact_Shine_V3_266
+  - first:
+      213: -4206696549724350878
+    second: Impact_Shine_V3_267
+  - first:
+      213: -805874784101104559
+    second: Impact_Shine_V3_268
+  - first:
+      213: -826208525601438741
+    second: Impact_Shine_V3_269
+  - first:
+      213: -4845704196250298183
+    second: Impact_Shine_V3_270
+  - first:
+      213: -7588758945617402503
+    second: Impact_Shine_V3_271
+  - first:
+      213: -2841125457268996287
+    second: Impact_Shine_V3_272
+  - first:
+      213: -4454426270967205932
+    second: Impact_Shine_V3_273
+  - first:
+      213: -2168201743727689823
+    second: Impact_Shine_V3_274
+  - first:
+      213: 6191253060225042540
+    second: Impact_Shine_V3_275
+  - first:
+      213: 8410622874400984993
+    second: Impact_Shine_V3_276
+  - first:
+      213: 5300462206066495679
+    second: Impact_Shine_V3_277
+  - first:
+      213: -5999356325494147680
+    second: Impact_Shine_V3_278
+  - first:
+      213: 4822923217655146578
+    second: Impact_Shine_V3_279
+  - first:
+      213: 6405640293777972825
+    second: Impact_Shine_V3_280
+  - first:
+      213: -5084923376774296331
+    second: Impact_Shine_V3_281
+  - first:
+      213: -3477375581992049993
+    second: Impact_Shine_V3_282
+  - first:
+      213: 3469972507790513364
+    second: Impact_Shine_V3_283
+  - first:
+      213: 8265989382899114768
+    second: Impact_Shine_V3_284
+  - first:
+      213: -4217759395056269782
+    second: Impact_Shine_V3_285
+  - first:
+      213: 7692202618070058307
+    second: Impact_Shine_V3_286
+  - first:
+      213: -3902075870735569012
+    second: Impact_Shine_V3_287
+  - first:
+      213: 8947493799735271054
+    second: Impact_Shine_V3_288
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Shine_V3_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c088787e1426e545a974fec413944d2
+      internalID: -920832923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21c65ab159cedb6449cafce157b7602f
+      internalID: 620427726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c08c5f8f643fcda4a8dccf7032248439
+      internalID: -2136576101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f15e2ebeb3f34524eb7a81ae1f27de33
+      internalID: -647822385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02a566886040fda4792c16eee990d14a
+      internalID: 816857531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e79941385ec91ba42a440c8cbb46d3df
+      internalID: -1928873478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ce07354bdf7c4743b82a66603bb7470
+      internalID: -1008748413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4a82713b0be80a45814ce9032877056
+      internalID: 590171434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b525bb6f2691884bbbb08fbcce02311
+      internalID: -1103469867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 709d063bd28f66c4988ff19c0dc31cfa
+      internalID: 1368495067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66339b2f2a4056e4b9cc48c47e13466a
+      internalID: 4782708736167894686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60864cb5d1b431d47982866b0ffa7eb0
+      internalID: 2134361862072802603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5876821a7feaaca4f8fd14477e0410c1
+      internalID: -3777983368562751051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f2251b74a0f364438fd14639fcc0bee
+      internalID: -4444331056297111667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 25e4a0be19e3b3943a327b960b60ed8b
+      internalID: -1041998679111759485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8f87fc276f44f064a96c838901aa9ab0
+      internalID: -3269558624934901308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0576895ff67e227428c4c579013066c8
+      internalID: 775690923379895809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ba332934fd22943843464364c3fc9b
+      internalID: -6655366268739165207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc4c29c4c4ae2184c98ebdccc753bee4
+      internalID: 4761044856944891416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd7abdd690da4004aaa488afb1deb6a4
+      internalID: 3245427178944241872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6468df3cd16111848a7623a6a6b23092
+      internalID: 2676389860108813627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 692c37eb982dda348a6978b15294a79d
+      internalID: 4505890412129518137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3cc0ebd915bca34a846de6c262d426b
+      internalID: -4359339655066044776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c17f1acebec0bb84d8c49d9ad2f79185
+      internalID: 866353232125206460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 709a5f4f5c772e94db5f3c90f8603316
+      internalID: 1465687687859904386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4abcb9632462ed443935b139bb6d8602
+      internalID: 3530958507693543396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7953117e1929b9428ad95c6d1eea3be
+      internalID: 4732315904832272057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f67033627dae1c4b95b77c77965b637
+      internalID: 5908630082020481746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41115f2c0a137284dbda1f269b1573e7
+      internalID: 8799148731253406539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 52aaaf5f5a89d1f4485915f87d7fe92b
+      internalID: -1055188612217281598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf95b79da9edaf74588cba47fa82a3b7
+      internalID: 6610432003103095991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3f261f76fa2d9e4daf20101eb0fc728
+      internalID: 2716880054714690516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01a8c38a57104d14eaf5cf527560cdad
+      internalID: 2075612203850173708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98bf46aa7792db041980dc8908b958e5
+      internalID: -3011705728151673577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a01536ee4439b92409df56bfef755fe2
+      internalID: -2609357012404587749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cce5a56ecb192e94a90b23a60118b27d
+      internalID: -2216192970919419169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5b91deef9a91e264eaa1f715b3b970ed
+      internalID: -489883804833178805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec1f3899ac4d41d4b950ed346148b2c6
+      internalID: -8182220047058568671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f352b249ac055834284747f1957098dc
+      internalID: -2223853300845439037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7be33075cb93fde4db74e2bfdd349b2c
+      internalID: -2251640559546431239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d990a77817d54b1418bd68ae958b8073
+      internalID: 6250734840659004849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63ad6d4df93211549b867ed62e807bfe
+      internalID: 3943165957430641854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf886b78b487a4246a1762aad68fd4a8
+      internalID: 4967724399748586683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e8f0223030a4ba14e91a788196a7c1c7
+      internalID: 232794589897335980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b072a6949c013c4c8a31209bcf28fe0
+      internalID: 1497258396808819652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3df3c02aafaa1e64b9ce311815983946
+      internalID: 782851424552201673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d1e8ecb03b347d4787e126b00bafe60
+      internalID: 5815273903777378869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6583b450e6bccbf4d82207b61170ed0a
+      internalID: 6179445275203758871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bbeccced865bc744391f7f15d39bb69e
+      internalID: 2396900862054268690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dd4f577c3e828348983173fa270839d
+      internalID: 5712596152485082768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5844cd2335e37b3499d37bd300a29eb0
+      internalID: 5545681178208999937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8123313684914c40a214c6a3539fb41
+      internalID: 2385326810053305802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Shine_V3_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe07db63bbb4b2d4f9ee3b75cd1467d3
+      internalID: -6009581875067594689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 05dc7fa002d22ed40837d1dd8dc8dbc7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Shine_V3_0: 1210180058435869355
+      Impact_Shine_V3_00: -920832923
+      Impact_Shine_V3_01: 620427726
+      Impact_Shine_V3_02: -2136576101
+      Impact_Shine_V3_03: -647822385
+      Impact_Shine_V3_04: 816857531
+      Impact_Shine_V3_05: -1928873478
+      Impact_Shine_V3_06: -1008748413
+      Impact_Shine_V3_07: 590171434
+      Impact_Shine_V3_08: -1103469867
+      Impact_Shine_V3_09: 1368495067
+      Impact_Shine_V3_1: 6079976908777640987
+      Impact_Shine_V3_10: 4782708736167894686
+      Impact_Shine_V3_100: 4595318702377298053
+      Impact_Shine_V3_101: 5806090898834596630
+      Impact_Shine_V3_102: -4334164408557947980
+      Impact_Shine_V3_103: 3080573380491658383
+      Impact_Shine_V3_104: -5012641476857691465
+      Impact_Shine_V3_105: -3304319770839506582
+      Impact_Shine_V3_106: 2570719851884934502
+      Impact_Shine_V3_107: 8645125459222697974
+      Impact_Shine_V3_108: -4684259164420903547
+      Impact_Shine_V3_109: 7157000411718138942
+      Impact_Shine_V3_11: 2134361862072802603
+      Impact_Shine_V3_110: -8000413853134144705
+      Impact_Shine_V3_111: -6607401232090800217
+      Impact_Shine_V3_112: 2805537194278059038
+      Impact_Shine_V3_113: -4928326514086696494
+      Impact_Shine_V3_114: -7453997628867983921
+      Impact_Shine_V3_115: -4285115914756158245
+      Impact_Shine_V3_116: -164111971271016528
+      Impact_Shine_V3_117: -5030148671548208496
+      Impact_Shine_V3_118: 2812679249175252909
+      Impact_Shine_V3_119: -7465489627033112255
+      Impact_Shine_V3_12: -3777983368562751051
+      Impact_Shine_V3_120: 3505237574289108511
+      Impact_Shine_V3_121: 2403796319890881536
+      Impact_Shine_V3_122: 3793030496737783326
+      Impact_Shine_V3_123: -83129970576494298
+      Impact_Shine_V3_124: 4991568377348451506
+      Impact_Shine_V3_125: -16517148754658693
+      Impact_Shine_V3_126: 5461595102988190698
+      Impact_Shine_V3_127: 2599865795145649200
+      Impact_Shine_V3_128: 196286052820652620
+      Impact_Shine_V3_129: -3683037184023622169
+      Impact_Shine_V3_13: -4444331056297111667
+      Impact_Shine_V3_130: -2644724334352338887
+      Impact_Shine_V3_131: 6881272848690974624
+      Impact_Shine_V3_132: 7056891716071118262
+      Impact_Shine_V3_133: 2086043894346707853
+      Impact_Shine_V3_134: -8216609670072904008
+      Impact_Shine_V3_135: 5272664940021127327
+      Impact_Shine_V3_136: 5982848119135874616
+      Impact_Shine_V3_137: 3794076544107694056
+      Impact_Shine_V3_138: -3401437622995578911
+      Impact_Shine_V3_139: -3531347300265025398
+      Impact_Shine_V3_14: -1041998679111759485
+      Impact_Shine_V3_140: 6461997687865276596
+      Impact_Shine_V3_141: 6002355367471274358
+      Impact_Shine_V3_142: 4231116778937894532
+      Impact_Shine_V3_143: 4822687621475853421
+      Impact_Shine_V3_144: -6758554097439289622
+      Impact_Shine_V3_145: 6380154223493407734
+      Impact_Shine_V3_146: 2270665732297083915
+      Impact_Shine_V3_147: 7680763734775895638
+      Impact_Shine_V3_148: -2172094133664493945
+      Impact_Shine_V3_149: -3774177034632556346
+      Impact_Shine_V3_15: -3269558624934901308
+      Impact_Shine_V3_150: -2637274567695486642
+      Impact_Shine_V3_151: 2989501931778214737
+      Impact_Shine_V3_152: 264217503210815543
+      Impact_Shine_V3_153: 3902380948527891510
+      Impact_Shine_V3_154: -8414575912309045820
+      Impact_Shine_V3_155: -1362669409997791712
+      Impact_Shine_V3_156: -2970908065016045484
+      Impact_Shine_V3_157: -6462891520239693165
+      Impact_Shine_V3_158: -4156185687670642419
+      Impact_Shine_V3_159: 1895291028544666929
+      Impact_Shine_V3_16: 775690923379895809
+      Impact_Shine_V3_160: -1529118480082171652
+      Impact_Shine_V3_161: -3442495429430593156
+      Impact_Shine_V3_162: -7294322107656727633
+      Impact_Shine_V3_163: 846427012880813455
+      Impact_Shine_V3_164: 6021598308411341047
+      Impact_Shine_V3_165: -7515409780098995308
+      Impact_Shine_V3_166: 6680104193077656957
+      Impact_Shine_V3_167: 6511221021731573303
+      Impact_Shine_V3_168: -7357489946804774047
+      Impact_Shine_V3_169: -7500100644475841369
+      Impact_Shine_V3_17: -6655366268739165207
+      Impact_Shine_V3_170: -5921250664296879276
+      Impact_Shine_V3_171: -4358245006203662107
+      Impact_Shine_V3_172: -6543152294902731509
+      Impact_Shine_V3_173: -9075745726366207521
+      Impact_Shine_V3_174: 6495751825634026757
+      Impact_Shine_V3_175: 6548026199316203929
+      Impact_Shine_V3_176: 8224118969708123446
+      Impact_Shine_V3_177: -3431848847424093447
+      Impact_Shine_V3_178: -5287607718452520260
+      Impact_Shine_V3_179: 7546807429944710051
+      Impact_Shine_V3_18: 4761044856944891416
+      Impact_Shine_V3_180: 7227324957506263081
+      Impact_Shine_V3_181: 8104362750385752683
+      Impact_Shine_V3_182: 3318119832183641403
+      Impact_Shine_V3_183: 3356834195684877460
+      Impact_Shine_V3_184: 8321534970189605716
+      Impact_Shine_V3_185: -5244313922967263392
+      Impact_Shine_V3_186: 1880073201737706098
+      Impact_Shine_V3_187: -3149566667915247711
+      Impact_Shine_V3_188: -6508667457834172734
+      Impact_Shine_V3_189: -4209519016180160973
+      Impact_Shine_V3_19: 3245427178944241872
+      Impact_Shine_V3_190: 8008462975869720373
+      Impact_Shine_V3_191: 5517031955969613574
+      Impact_Shine_V3_192: -8753968697921652446
+      Impact_Shine_V3_193: -7885744721808761770
+      Impact_Shine_V3_194: 3394363070523237437
+      Impact_Shine_V3_195: 6044750166274446318
+      Impact_Shine_V3_196: -2298211473798606459
+      Impact_Shine_V3_197: 6397720611679898257
+      Impact_Shine_V3_198: -7864080225053533826
+      Impact_Shine_V3_199: -64747582613690734
+      Impact_Shine_V3_2: -8654887899697651189
+      Impact_Shine_V3_20: 2676389860108813627
+      Impact_Shine_V3_200: -5421374512662351276
+      Impact_Shine_V3_201: 704200872101239156
+      Impact_Shine_V3_202: 6211410273932542083
+      Impact_Shine_V3_203: -4047001004698318526
+      Impact_Shine_V3_204: 995538401672705664
+      Impact_Shine_V3_205: 144216308121026246
+      Impact_Shine_V3_206: 8685769299268225932
+      Impact_Shine_V3_207: -6980806131857586562
+      Impact_Shine_V3_208: -5461114335919760092
+      Impact_Shine_V3_209: -3717569732533748658
+      Impact_Shine_V3_21: 4505890412129518137
+      Impact_Shine_V3_210: -3763844071224001873
+      Impact_Shine_V3_211: -6130314302749836834
+      Impact_Shine_V3_212: 4674523778055212672
+      Impact_Shine_V3_213: 6667660054102848626
+      Impact_Shine_V3_214: -4006615800282367642
+      Impact_Shine_V3_215: -4712540431725200278
+      Impact_Shine_V3_216: 5084158673161752063
+      Impact_Shine_V3_217: 8065702402750468207
+      Impact_Shine_V3_218: -2881715381112211484
+      Impact_Shine_V3_219: -5592580567208544491
+      Impact_Shine_V3_22: -4359339655066044776
+      Impact_Shine_V3_220: -268023184936058747
+      Impact_Shine_V3_221: 5022127439906118971
+      Impact_Shine_V3_222: 3843109707241626010
+      Impact_Shine_V3_223: 2026411373462567096
+      Impact_Shine_V3_224: -8043206675007908063
+      Impact_Shine_V3_225: -7062074261028318852
+      Impact_Shine_V3_226: -5576832318416862669
+      Impact_Shine_V3_227: -6735572984414638312
+      Impact_Shine_V3_228: -946032269751495563
+      Impact_Shine_V3_229: -8189991726002150216
+      Impact_Shine_V3_23: 866353232125206460
+      Impact_Shine_V3_230: 4869357459870583617
+      Impact_Shine_V3_231: 5232043336106255578
+      Impact_Shine_V3_232: -5515165473269705956
+      Impact_Shine_V3_233: 1246726563718863732
+      Impact_Shine_V3_234: -7600772063377993868
+      Impact_Shine_V3_235: -2548362136231638143
+      Impact_Shine_V3_236: -2763575050544194957
+      Impact_Shine_V3_237: 4987378380606771267
+      Impact_Shine_V3_238: -7739293306583486586
+      Impact_Shine_V3_239: 596443754731776676
+      Impact_Shine_V3_24: 1465687687859904386
+      Impact_Shine_V3_240: -3214300903105642804
+      Impact_Shine_V3_241: -438883974511566156
+      Impact_Shine_V3_242: -5270548785701520694
+      Impact_Shine_V3_243: -7856212943623943858
+      Impact_Shine_V3_244: -4269353434945276533
+      Impact_Shine_V3_245: -6164320907670908397
+      Impact_Shine_V3_246: 1832854782371593288
+      Impact_Shine_V3_247: 6153610962342182703
+      Impact_Shine_V3_248: -1088720471117112396
+      Impact_Shine_V3_249: -1454947282417952546
+      Impact_Shine_V3_25: 3530958507693543396
+      Impact_Shine_V3_250: 8726407299078590854
+      Impact_Shine_V3_251: -1573095011726245044
+      Impact_Shine_V3_252: 8591140713958804462
+      Impact_Shine_V3_253: 4292074814952209074
+      Impact_Shine_V3_254: 2659177674313594255
+      Impact_Shine_V3_255: -5695218815086731183
+      Impact_Shine_V3_256: 314983141365578101
+      Impact_Shine_V3_257: 63038577806176423
+      Impact_Shine_V3_258: -5789022816085520274
+      Impact_Shine_V3_259: 7037913806511567612
+      Impact_Shine_V3_26: 4732315904832272057
+      Impact_Shine_V3_260: -4580527325388860741
+      Impact_Shine_V3_261: -8590551488464400199
+      Impact_Shine_V3_262: -7553731301581852047
+      Impact_Shine_V3_263: 7051098610649579832
+      Impact_Shine_V3_264: -3838257176420383422
+      Impact_Shine_V3_265: 8353056190324496623
+      Impact_Shine_V3_266: -7407234519595843964
+      Impact_Shine_V3_267: -4206696549724350878
+      Impact_Shine_V3_268: -805874784101104559
+      Impact_Shine_V3_269: -826208525601438741
+      Impact_Shine_V3_27: 5908630082020481746
+      Impact_Shine_V3_270: -4845704196250298183
+      Impact_Shine_V3_271: -7588758945617402503
+      Impact_Shine_V3_272: -2841125457268996287
+      Impact_Shine_V3_273: -4454426270967205932
+      Impact_Shine_V3_274: -2168201743727689823
+      Impact_Shine_V3_275: 6191253060225042540
+      Impact_Shine_V3_276: 8410622874400984993
+      Impact_Shine_V3_277: 5300462206066495679
+      Impact_Shine_V3_278: -5999356325494147680
+      Impact_Shine_V3_279: 4822923217655146578
+      Impact_Shine_V3_28: 8799148731253406539
+      Impact_Shine_V3_280: 6405640293777972825
+      Impact_Shine_V3_281: -5084923376774296331
+      Impact_Shine_V3_282: -3477375581992049993
+      Impact_Shine_V3_283: 3469972507790513364
+      Impact_Shine_V3_284: 8265989382899114768
+      Impact_Shine_V3_285: -4217759395056269782
+      Impact_Shine_V3_286: 7692202618070058307
+      Impact_Shine_V3_287: -3902075870735569012
+      Impact_Shine_V3_288: 8947493799735271054
+      Impact_Shine_V3_29: -1055188612217281598
+      Impact_Shine_V3_3: -1164380928257520487
+      Impact_Shine_V3_30: 6610432003103095991
+      Impact_Shine_V3_31: 2716880054714690516
+      Impact_Shine_V3_32: 2075612203850173708
+      Impact_Shine_V3_33: -3011705728151673577
+      Impact_Shine_V3_34: -2609357012404587749
+      Impact_Shine_V3_35: -2216192970919419169
+      Impact_Shine_V3_36: -489883804833178805
+      Impact_Shine_V3_37: -8182220047058568671
+      Impact_Shine_V3_38: -2223853300845439037
+      Impact_Shine_V3_39: -2251640559546431239
+      Impact_Shine_V3_4: 394791475681634042
+      Impact_Shine_V3_40: 6250734840659004849
+      Impact_Shine_V3_41: 3943165957430641854
+      Impact_Shine_V3_42: 4967724399748586683
+      Impact_Shine_V3_43: 232794589897335980
+      Impact_Shine_V3_44: 1497258396808819652
+      Impact_Shine_V3_45: 782851424552201673
+      Impact_Shine_V3_46: 5815273903777378869
+      Impact_Shine_V3_47: 6179445275203758871
+      Impact_Shine_V3_48: 2396900862054268690
+      Impact_Shine_V3_49: 5712596152485082768
+      Impact_Shine_V3_5: 8980189234207432532
+      Impact_Shine_V3_50: 5545681178208999937
+      Impact_Shine_V3_51: 2385326810053305802
+      Impact_Shine_V3_52: -6009581875067594689
+      Impact_Shine_V3_53: -6603301013808211792
+      Impact_Shine_V3_54: 6750031143050244501
+      Impact_Shine_V3_55: 2790682450731408743
+      Impact_Shine_V3_56: -5802196875851650302
+      Impact_Shine_V3_57: 6004110456944742079
+      Impact_Shine_V3_58: 6231662558953219921
+      Impact_Shine_V3_59: -5799755501807368225
+      Impact_Shine_V3_6: 3311351287425454999
+      Impact_Shine_V3_60: 6080515784460992489
+      Impact_Shine_V3_61: -1407456767576435107
+      Impact_Shine_V3_62: -6362520068468530043
+      Impact_Shine_V3_63: -2914095422352726511
+      Impact_Shine_V3_64: 8222434956247739707
+      Impact_Shine_V3_65: -506156426773913375
+      Impact_Shine_V3_66: 8022110766189134646
+      Impact_Shine_V3_67: 4514619007551493922
+      Impact_Shine_V3_68: 2973711084768393990
+      Impact_Shine_V3_69: -3974253655734978051
+      Impact_Shine_V3_7: -3753143809549987125
+      Impact_Shine_V3_70: 6233407197523853815
+      Impact_Shine_V3_71: -5647296600934253195
+      Impact_Shine_V3_72: 6559677521568229584
+      Impact_Shine_V3_73: 3698143624687805752
+      Impact_Shine_V3_74: 8195091439468243434
+      Impact_Shine_V3_75: 8704178690475439884
+      Impact_Shine_V3_76: -8557220070851646318
+      Impact_Shine_V3_77: 2890669397225780322
+      Impact_Shine_V3_78: 3519601298029808581
+      Impact_Shine_V3_79: -800074217011323914
+      Impact_Shine_V3_8: -612300171465547236
+      Impact_Shine_V3_80: -2772955254008691
+      Impact_Shine_V3_81: 4152621208625194784
+      Impact_Shine_V3_82: 3415213028624711739
+      Impact_Shine_V3_83: -6952422692875324800
+      Impact_Shine_V3_84: 612579634332829537
+      Impact_Shine_V3_85: -746202644104585524
+      Impact_Shine_V3_86: -3138751469681992495
+      Impact_Shine_V3_87: 2586489121576640327
+      Impact_Shine_V3_88: -8822241090088034643
+      Impact_Shine_V3_89: 6461923399582182028
+      Impact_Shine_V3_9: -8118711114786554506
+      Impact_Shine_V3_90: 6568244503242092705
+      Impact_Shine_V3_91: 8063428607799150609
+      Impact_Shine_V3_92: 5027153008018877573
+      Impact_Shine_V3_93: -4441405316375107689
+      Impact_Shine_V3_94: -1458362038602321385
+      Impact_Shine_V3_95: 7713207264745734372
+      Impact_Shine_V3_96: -6734282971212103921
+      Impact_Shine_V3_97: 7014837274711162659
+      Impact_Shine_V3_98: 8412780964778973446
+      Impact_Shine_V3_99: 4008212199418820782
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

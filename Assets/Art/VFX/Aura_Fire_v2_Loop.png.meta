@@ -1,0 +1,2203 @@
+fileFormatVersion: 2
+guid: e582677b0649b9343a4e8eb61bfd45e3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3852403766762831553
+    second: Aura_Fire_v2_Loop_0
+  - first:
+      213: 6202867048743298640
+    second: Aura_Fire_v2_Loop_1
+  - first:
+      213: 5778264915177624279
+    second: Aura_Fire_v2_Loop_2
+  - first:
+      213: 4358416299568919431
+    second: Aura_Fire_v2_Loop_3
+  - first:
+      213: 7033475619680450982
+    second: Aura_Fire_v2_Loop_4
+  - first:
+      213: 1165530027842302805
+    second: Aura_Fire_v2_Loop_5
+  - first:
+      213: -1390490684908126370
+    second: Aura_Fire_v2_Loop_6
+  - first:
+      213: -5790875572814121439
+    second: Aura_Fire_v2_Loop_7
+  - first:
+      213: -3845379835265604302
+    second: Aura_Fire_v2_Loop_8
+  - first:
+      213: 609232245546601456
+    second: Aura_Fire_v2_Loop_9
+  - first:
+      213: 1906667711322394777
+    second: Aura_Fire_v2_Loop_10
+  - first:
+      213: 2094865615369532693
+    second: Aura_Fire_v2_Loop_11
+  - first:
+      213: -2587750504904139252
+    second: Aura_Fire_v2_Loop_12
+  - first:
+      213: -7994095576985787545
+    second: Aura_Fire_v2_Loop_13
+  - first:
+      213: 541047854948231252
+    second: Aura_Fire_v2_Loop_14
+  - first:
+      213: -7569255544413221860
+    second: Aura_Fire_v2_Loop_15
+  - first:
+      213: 2167625253333065346
+    second: Aura_Fire_v2_Loop_16
+  - first:
+      213: -6206612066929642864
+    second: Aura_Fire_v2_Loop_17
+  - first:
+      213: -3232162673337298950
+    second: Aura_Fire_v2_Loop_18
+  - first:
+      213: 598382603255141211
+    second: Aura_Fire_v2_Loop_19
+  - first:
+      213: 3356253394183319107
+    second: Aura_Fire_v2_Loop_20
+  - first:
+      213: 8877439732941705655
+    second: Aura_Fire_v2_Loop_21
+  - first:
+      213: 6929031470113341925
+    second: Aura_Fire_v2_Loop_22
+  - first:
+      213: -6398830941579055530
+    second: Aura_Fire_v2_Loop_23
+  - first:
+      213: 2095420853770454459
+    second: Aura_Fire_v2_Loop_24
+  - first:
+      213: 1229117886565087715
+    second: Aura_Fire_v2_Loop_25
+  - first:
+      213: -5206882106423995351
+    second: Aura_Fire_v2_Loop_26
+  - first:
+      213: 504401863153574835
+    second: Aura_Fire_v2_Loop_27
+  - first:
+      213: -4757820127859930040
+    second: Aura_Fire_v2_Loop_28
+  - first:
+      213: -152965903537491914
+    second: Aura_Fire_v2_Loop_29
+  - first:
+      213: 7369539139474648670
+    second: Aura_Fire_v2_Loop_30
+  - first:
+      213: -6205142752159782669
+    second: Aura_Fire_v2_Loop_31
+  - first:
+      213: 6131106367149917439
+    second: Aura_Fire_v2_Loop_32
+  - first:
+      213: 1844964973340750020
+    second: Aura_Fire_v2_Loop_33
+  - first:
+      213: -6029073019304190322
+    second: Aura_Fire_v2_Loop_34
+  - first:
+      213: 190582139897013438
+    second: Aura_Fire_v2_Loop_35
+  - first:
+      213: -6216981405686036983
+    second: Aura_Fire_v2_Loop_36
+  - first:
+      213: -1523454152834021987
+    second: Aura_Fire_v2_Loop_37
+  - first:
+      213: -1793139047046919574
+    second: Aura_Fire_v2_Loop_38
+  - first:
+      213: 8464543464789566787
+    second: Aura_Fire_v2_Loop_39
+  - first:
+      213: 5834403910131054100
+    second: Aura_Fire_v2_Loop_40
+  - first:
+      213: -3222909984404518861
+    second: Aura_Fire_v2_Loop_41
+  - first:
+      213: -3530142638526371302
+    second: Aura_Fire_v2_Loop_42
+  - first:
+      213: -2831413346358204415
+    second: Aura_Fire_v2_Loop_43
+  - first:
+      213: 2536241394357761046
+    second: Aura_Fire_v2_Loop_44
+  - first:
+      213: 7473709912188962310
+    second: Aura_Fire_v2_Loop_45
+  - first:
+      213: 8475974047972357362
+    second: Aura_Fire_v2_Loop_46
+  - first:
+      213: 102069130092108410
+    second: Aura_Fire_v2_Loop_47
+  - first:
+      213: -6641722100394566905
+    second: Aura_Fire_v2_Loop_48
+  - first:
+      213: 5190699880786749731
+    second: Aura_Fire_v2_Loop_49
+  - first:
+      213: -8247016377059703042
+    second: Aura_Fire_v2_Loop_50
+  - first:
+      213: -7073844167116657911
+    second: Aura_Fire_v2_Loop_51
+  - first:
+      213: 955210763899355822
+    second: Aura_Fire_v2_Loop_52
+  - first:
+      213: 5136873317417200971
+    second: Aura_Fire_v2_Loop_53
+  - first:
+      213: -8024300410330811677
+    second: Aura_Fire_v2_Loop_54
+  - first:
+      213: 2489790052297771986
+    second: Aura_Fire_v2_Loop_55
+  - first:
+      213: -4454990707122783238
+    second: Aura_Fire_v2_Loop_56
+  - first:
+      213: 570680474099431933
+    second: Aura_Fire_v2_Loop_57
+  - first:
+      213: 7858301841468498364
+    second: Aura_Fire_v2_Loop_58
+  - first:
+      213: -1277717395412215767
+    second: Aura_Fire_v2_Loop_59
+  - first:
+      213: -5099455994591422242
+    second: Aura_Fire_v2_Loop_60
+  - first:
+      213: -6323577244493198241
+    second: Aura_Fire_v2_Loop_61
+  - first:
+      213: -8159594139705381456
+    second: Aura_Fire_v2_Loop_62
+  - first:
+      213: 5810464382050178394
+    second: Aura_Fire_v2_Loop_63
+  - first:
+      213: 5430605829717560897
+    second: Aura_Fire_v2_Loop_64
+  - first:
+      213: -3312755090780297523
+    second: Aura_Fire_v2_Loop_65
+  - first:
+      213: 7331144407041821105
+    second: Aura_Fire_v2_Loop_66
+  - first:
+      213: -7012310905135097063
+    second: Aura_Fire_v2_Loop_67
+  - first:
+      213: -2566567175638625738
+    second: Aura_Fire_v2_Loop_68
+  - first:
+      213: -1416955100396196057
+    second: Aura_Fire_v2_Loop_69
+  - first:
+      213: -7578051607021989080
+    second: Aura_Fire_v2_Loop_70
+  - first:
+      213: -4861612831056861697
+    second: Aura_Fire_v2_Loop_71
+  - first:
+      213: 1034464143809979503
+    second: Aura_Fire_v2_Loop_72
+  - first:
+      213: -663195245047983680
+    second: Aura_Fire_v2_Loop_73
+  - first:
+      213: 137657823765744405
+    second: Aura_Fire_v2_Loop_74
+  - first:
+      213: 6541353740383730573
+    second: Aura_Fire_v2_Loop_75
+  - first:
+      213: -3274707106266168341
+    second: Aura_Fire_v2_Loop_76
+  - first:
+      213: 7344562440684363572
+    second: Aura_Fire_v2_Loop_77
+  - first:
+      213: -8857966970373021184
+    second: Aura_Fire_v2_Loop_78
+  - first:
+      213: -838138393263432637
+    second: Aura_Fire_v2_Loop_79
+  - first:
+      213: 146392051413429870
+    second: Aura_Fire_v2_Loop_80
+  - first:
+      213: -6440404666999922700
+    second: Aura_Fire_v2_Loop_81
+  - first:
+      213: 3853051952553587366
+    second: Aura_Fire_v2_Loop_82
+  - first:
+      213: 4397021927663756502
+    second: Aura_Fire_v2_Loop_83
+  - first:
+      213: 6436762098833199147
+    second: Aura_Fire_v2_Loop_84
+  - first:
+      213: 7479236900971642582
+    second: Aura_Fire_v2_Loop_85
+  - first:
+      213: -3981279035765586292
+    second: Aura_Fire_v2_Loop_86
+  - first:
+      213: 6931706996989919768
+    second: Aura_Fire_v2_Loop_87
+  - first:
+      213: 3294637644462224478
+    second: Aura_Fire_v2_Loop_88
+  - first:
+      213: 5262874856028769285
+    second: Aura_Fire_v2_Loop_89
+  - first:
+      213: 5315771359847867121
+    second: Aura_Fire_v2_Loop_90
+  - first:
+      213: -1416639987014052311
+    second: Aura_Fire_v2_Loop_91
+  - first:
+      213: -1297850465370740203
+    second: Aura_Fire_v2_Loop_92
+  - first:
+      213: 3114886364344947170
+    second: Aura_Fire_v2_Loop_93
+  - first:
+      213: -868252007846917461
+    second: Aura_Fire_v2_Loop_94
+  - first:
+      213: 7010874094179448744
+    second: Aura_Fire_v2_Loop_95
+  - first:
+      213: -8647350036143226384
+    second: Aura_Fire_v2_Loop_96
+  - first:
+      213: 4414182654298874192
+    second: Aura_Fire_v2_Loop_97
+  - first:
+      213: 24293696035730482
+    second: Aura_Fire_v2_Loop_98
+  - first:
+      213: -8254619795645824724
+    second: Aura_Fire_v2_Loop_99
+  - first:
+      213: -1129363643453408090
+    second: Aura_Fire_v2_Loop_100
+  - first:
+      213: 5345118131664646845
+    second: Aura_Fire_v2_Loop_101
+  - first:
+      213: 6893140707055444419
+    second: Aura_Fire_v2_Loop_102
+  - first:
+      213: 346886262358540411
+    second: Aura_Fire_v2_Loop_103
+  - first:
+      213: -8768236569240074512
+    second: Aura_Fire_v2_Loop_104
+  - first:
+      213: -4621949857339337362
+    second: Aura_Fire_v2_Loop_105
+  - first:
+      213: -489432946878809550
+    second: Aura_Fire_v2_Loop_106
+  - first:
+      213: 2902331045190458899
+    second: Aura_Fire_v2_Loop_107
+  - first:
+      213: -2468901366370688824
+    second: Aura_Fire_v2_Loop_108
+  - first:
+      213: 6494979375558337815
+    second: Aura_Fire_v2_Loop_109
+  - first:
+      213: 4480706896389628769
+    second: Aura_Fire_v2_Loop_110
+  - first:
+      213: -2241743813398696601
+    second: Aura_Fire_v2_Loop_111
+  - first:
+      213: -7945313559136539607
+    second: Aura_Fire_v2_Loop_112
+  - first:
+      213: 6760701768563665337
+    second: Aura_Fire_v2_Loop_113
+  - first:
+      213: 6595572867367308329
+    second: Aura_Fire_v2_Loop_114
+  - first:
+      213: -5655726814107345483
+    second: Aura_Fire_v2_Loop_115
+  - first:
+      213: 7376636898335613892
+    second: Aura_Fire_v2_Loop_116
+  - first:
+      213: 1025299096487115126
+    second: Aura_Fire_v2_Loop_117
+  - first:
+      213: 6094814942267717940
+    second: Aura_Fire_v2_Loop_118
+  - first:
+      213: -4934922254033958294
+    second: Aura_Fire_v2_Loop_119
+  - first:
+      213: 1849831768132489580
+    second: Aura_Fire_v2_Loop_120
+  - first:
+      213: -3005173077740518625
+    second: Aura_Fire_v2_Loop_121
+  - first:
+      213: 3844799261543576310
+    second: Aura_Fire_v2_Loop_122
+  - first:
+      213: -7064125048757391796
+    second: Aura_Fire_v2_Loop_123
+  - first:
+      213: -1177383987228550153
+    second: Aura_Fire_v2_Loop_124
+  - first:
+      213: 7502771147270155595
+    second: Aura_Fire_v2_Loop_125
+  - first:
+      213: -2881439760061662762
+    second: Aura_Fire_v2_Loop_126
+  - first:
+      213: 884573832552930242
+    second: Aura_Fire_v2_Loop_127
+  - first:
+      213: -2371567354149486687
+    second: Aura_Fire_v2_Loop_128
+  - first:
+      213: 4365550883683231402
+    second: Aura_Fire_v2_Loop_129
+  - first:
+      213: 2939907972863055167
+    second: Aura_Fire_v2_Loop_130
+  - first:
+      213: 1918550213523503333
+    second: Aura_Fire_v2_Loop_131
+  - first:
+      213: 8584314022427743832
+    second: Aura_Fire_v2_Loop_132
+  - first:
+      213: 3129823145388448121
+    second: Aura_Fire_v2_Loop_133
+  - first:
+      213: 9110508908990763036
+    second: Aura_Fire_v2_Loop_134
+  - first:
+      213: -642749848298128499
+    second: Aura_Fire_v2_Loop_135
+  - first:
+      213: -6657974703302551102
+    second: Aura_Fire_v2_Loop_136
+  - first:
+      213: 8981175716234969146
+    second: Aura_Fire_v2_Loop_137
+  - first:
+      213: -310010718664805683
+    second: Aura_Fire_v2_Loop_138
+  - first:
+      213: -3665431174279716511
+    second: Aura_Fire_v2_Loop_139
+  - first:
+      213: -4324703714423101969
+    second: Aura_Fire_v2_Loop_140
+  - first:
+      213: -5941370811479627465
+    second: Aura_Fire_v2_Loop_141
+  - first:
+      213: 530744937828910983
+    second: Aura_Fire_v2_Loop_142
+  - first:
+      213: -3791865813133283742
+    second: Aura_Fire_v2_Loop_143
+  - first:
+      213: -4007494725452556177
+    second: Aura_Fire_v2_Loop_144
+  - first:
+      213: -4961774338262297631
+    second: Aura_Fire_v2_Loop_145
+  - first:
+      213: 6410969753951659356
+    second: Aura_Fire_v2_Loop_146
+  - first:
+      213: 8160996620547917052
+    second: Aura_Fire_v2_Loop_147
+  - first:
+      213: 6989471164149617167
+    second: Aura_Fire_v2_Loop_148
+  - first:
+      213: -7764079737123366684
+    second: Aura_Fire_v2_Loop_149
+  - first:
+      213: -4822423984366616101
+    second: Aura_Fire_v2_Loop_150
+  - first:
+      213: -7168400839276221767
+    second: Aura_Fire_v2_Loop_151
+  - first:
+      213: 815726447815542709
+    second: Aura_Fire_v2_Loop_152
+  - first:
+      213: -1088931886693404970
+    second: Aura_Fire_v2_Loop_153
+  - first:
+      213: -3041389529957156143
+    second: Aura_Fire_v2_Loop_154
+  - first:
+      213: -3330484814455327134
+    second: Aura_Fire_v2_Loop_155
+  - first:
+      213: -2598423627545544841
+    second: Aura_Fire_v2_Loop_156
+  - first:
+      213: -6992426284615765948
+    second: Aura_Fire_v2_Loop_157
+  - first:
+      213: 6756484395366183201
+    second: Aura_Fire_v2_Loop_158
+  - first:
+      213: 210986467475759091
+    second: Aura_Fire_v2_Loop_159
+  - first:
+      213: -5116311142173066182
+    second: Aura_Fire_v2_Loop_160
+  - first:
+      213: -6686625006179231894
+    second: Aura_Fire_v2_Loop_161
+  - first:
+      213: -6757521083189947020
+    second: Aura_Fire_v2_Loop_162
+  - first:
+      213: -5619735308907994590
+    second: Aura_Fire_v2_Loop_163
+  - first:
+      213: -1541381475196531598
+    second: Aura_Fire_v2_Loop_164
+  - first:
+      213: 9119035232530652334
+    second: Aura_Fire_v2_Loop_165
+  - first:
+      213: -2780825348850559738
+    second: Aura_Fire_v2_Loop_166
+  - first:
+      213: 8795911163020637886
+    second: Aura_Fire_v2_Loop_167
+  - first:
+      213: 1259259192800028643
+    second: Aura_Fire_v2_Loop_168
+  - first:
+      213: 7722785064662175014
+    second: Aura_Fire_v2_Loop_169
+  - first:
+      213: 7942086474840975258
+    second: Aura_Fire_v2_Loop_170
+  - first:
+      213: -8688287516949025515
+    second: Aura_Fire_v2_Loop_171
+  - first:
+      213: -2375641931399407892
+    second: Aura_Fire_v2_Loop_172
+  - first:
+      213: -551185883635298436
+    second: Aura_Fire_v2_Loop_173
+  - first:
+      213: 5269193716810161208
+    second: Aura_Fire_v2_Loop_174
+  - first:
+      213: 2571294290938682808
+    second: Aura_Fire_v2_Loop_175
+  - first:
+      213: -6159689901268857004
+    second: Aura_Fire_v2_Loop_176
+  - first:
+      213: -2278721748396326843
+    second: Aura_Fire_v2_Loop_177
+  - first:
+      213: 4174159206784439292
+    second: Aura_Fire_v2_Loop_178
+  - first:
+      213: -1887928925281344203
+    second: Aura_Fire_v2_Loop_179
+  - first:
+      213: -6789139363163226112
+    second: Aura_Fire_v2_Loop_180
+  - first:
+      213: 3794327046450117022
+    second: Aura_Fire_v2_Loop_181
+  - first:
+      213: -9070022777571477064
+    second: Aura_Fire_v2_Loop_182
+  - first:
+      213: 4176423044881424280
+    second: Aura_Fire_v2_Loop_183
+  - first:
+      213: -1800360349822604693
+    second: Aura_Fire_v2_Loop_184
+  - first:
+      213: -2972829263257692013
+    second: Aura_Fire_v2_Loop_185
+  - first:
+      213: 5068098386381921443
+    second: Aura_Fire_v2_Loop_186
+  - first:
+      213: 5680599951771464274
+    second: Aura_Fire_v2_Loop_187
+  - first:
+      213: -3353328444556031688
+    second: Aura_Fire_v2_Loop_188
+  - first:
+      213: 5172387843207254319
+    second: Aura_Fire_v2_Loop_189
+  - first:
+      213: -8272383042783145732
+    second: Aura_Fire_v2_Loop_190
+  - first:
+      213: -3840978699430047390
+    second: Aura_Fire_v2_Loop_191
+  - first:
+      213: -1473524319728583918
+    second: Aura_Fire_v2_Loop_192
+  - first:
+      213: -2050783448616816757
+    second: Aura_Fire_v2_Loop_193
+  - first:
+      213: -4833231606828593802
+    second: Aura_Fire_v2_Loop_194
+  - first:
+      213: 1668814713651727121
+    second: Aura_Fire_v2_Loop_195
+  - first:
+      213: -1395021922528746735
+    second: Aura_Fire_v2_Loop_196
+  - first:
+      213: 3482777484761987527
+    second: Aura_Fire_v2_Loop_197
+  - first:
+      213: -6682820477472605843
+    second: Aura_Fire_v2_Loop_198
+  - first:
+      213: 7883331505678790721
+    second: Aura_Fire_v2_Loop_199
+  - first:
+      213: 8131331947274391118
+    second: Aura_Fire_v2_Loop_200
+  - first:
+      213: -1857951353207601300
+    second: Aura_Fire_v2_Loop_201
+  - first:
+      213: 5872243064364643634
+    second: Aura_Fire_v2_Loop_202
+  - first:
+      213: 8090296005157369448
+    second: Aura_Fire_v2_Loop_203
+  - first:
+      213: -8796429976421170447
+    second: Aura_Fire_v2_Loop_204
+  - first:
+      213: -1441353336341324871
+    second: Aura_Fire_v2_Loop_205
+  - first:
+      213: -6584327397314309367
+    second: Aura_Fire_v2_Loop_206
+  - first:
+      213: 8954450029469793789
+    second: Aura_Fire_v2_Loop_207
+  - first:
+      213: -4310036097283492860
+    second: Aura_Fire_v2_Loop_208
+  - first:
+      213: -3101191166241146979
+    second: Aura_Fire_v2_Loop_209
+  - first:
+      213: -5495708785722875526
+    second: Aura_Fire_v2_Loop_210
+  - first:
+      213: 8647081974049954827
+    second: Aura_Fire_v2_Loop_211
+  - first:
+      213: 25747841033369479
+    second: Aura_Fire_v2_Loop_212
+  - first:
+      213: -756097072965913160
+    second: Aura_Fire_v2_Loop_213
+  - first:
+      213: -5173341324255999258
+    second: Aura_Fire_v2_Loop_214
+  - first:
+      213: 8167554537887774862
+    second: Aura_Fire_v2_Loop_215
+  - first:
+      213: -7373177085054785991
+    second: Aura_Fire_v2_Loop_216
+  - first:
+      213: -8907661233482362450
+    second: Aura_Fire_v2_Loop_217
+  - first:
+      213: -6940820485325656561
+    second: Aura_Fire_v2_Loop_218
+  - first:
+      213: -5978545943183940568
+    second: Aura_Fire_v2_Loop_219
+  - first:
+      213: 1715763068381431328
+    second: Aura_Fire_v2_Loop_220
+  - first:
+      213: 7791045323967330788
+    second: Aura_Fire_v2_Loop_221
+  - first:
+      213: -2727749027800903783
+    second: Aura_Fire_v2_Loop_222
+  - first:
+      213: 8120726589851667699
+    second: Aura_Fire_v2_Loop_223
+  - first:
+      213: 8387832538702011631
+    second: Aura_Fire_v2_Loop_224
+  - first:
+      213: -3639691877153452224
+    second: Aura_Fire_v2_Loop_225
+  - first:
+      213: -3020311918237680433
+    second: Aura_Fire_v2_Loop_226
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cecf589dbba6584aa6760bb6a7a6beb
+      internalID: -1385152046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 82d522e163815a14d99a8d1aa3e278e0
+      internalID: -1863684667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 985a58f8d09e38b4a9562affbc71e2b4
+      internalID: -386242735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5230f53e8e67295478875a26c6466566
+      internalID: -1706713818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc094f951a41269429732b80e238ac04
+      internalID: 2068072161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fb30e5c4d16dc1469dd24375aa3150b
+      internalID: -2138454206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5d7c8d119fca5c41add4acf1c393eed
+      internalID: -707425137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 921a031fea679af4abf9bffe649e056e
+      internalID: -1022766393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1399815e96a07b2419b50b9c2cb3ac78
+      internalID: -200726701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2c43d17ae9b0b947b27ba76cb928ea8
+      internalID: 902866735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4eb041f5dba21b84498af6b2f0c6b9a3
+      internalID: 1906667711322394777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b42ee10b13543824787b3b3f82cb02ed
+      internalID: 2094865615369532693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db8a114bc2a35d245bba6ff0627b562a
+      internalID: -2587750504904139252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5fa0de2d57d20034e9bb3350f4430d19
+      internalID: -7994095576985787545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7979cdb10dacdf74e82d1726c14a558e
+      internalID: 541047854948231252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e6fae91b3814204e8d004df8c0ee88c
+      internalID: -7569255544413221860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2023cf9cc16267c4393db5be65f93f90
+      internalID: 2167625253333065346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ea21435cd5530b4eac8eeb19bde35d6
+      internalID: -6206612066929642864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fafe1cd635404244b92ae54da24bc10a
+      internalID: -3232162673337298950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: afaff0e7d49d5aa45bd4a49c8fecb916
+      internalID: 598382603255141211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33f90718a39991741b253759faf5cdfa
+      internalID: 3356253394183319107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1808a0641ea5cdf41a9731370a8df8c5
+      internalID: 8877439732941705655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90dafb695a4b5e344968fd1ccba43fc9
+      internalID: 6929031470113341925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f2ceb07574e6afc418927601e42cc2bc
+      internalID: -6398830941579055530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd2a1b4cda658db44b1235b78dbc3273
+      internalID: 2095420853770454459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 109097483dd2e534ab13656a2292a122
+      internalID: 1229117886565087715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ca5176f06212f544baee6a72a9fce94
+      internalID: -5206882106423995351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 148e7477af8a16c4faaa219c9fd4d9dd
+      internalID: 504401863153574835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98fd60ab7a335a646ae96942f47a3b25
+      internalID: -4757820127859930040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37f279e80ae3ed547b09c89dd6015c80
+      internalID: -152965903537491914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1db3fb543c4c8c2489f397e4e0b43182
+      internalID: 7369539139474648670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a5d83358fcbdc34cadd2b9904b80ac4
+      internalID: -6205142752159782669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1efb6776cec226a4697ab17aab963f69
+      internalID: 6131106367149917439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8767e0d1558887a44842c183afa13670
+      internalID: 1844964973340750020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad76926a5f1875942948282de8efd6aa
+      internalID: -6029073019304190322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b16bae3c471cdea49a1ea2fd4ba2d92d
+      internalID: 190582139897013438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 249219a053793cb4c82c4065bad5a97c
+      internalID: -6216981405686036983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 900269516a09d8a459ac865f96080269
+      internalID: -1523454152834021987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8966100db7f40654391cf15712076d85
+      internalID: -1793139047046919574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdf3746f202084742a5913c50abc151b
+      internalID: 8464543464789566787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c1be33a04186004bb7deb05f124be7c
+      internalID: 5834403910131054100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5b72e3e261a0e64687f27a99a0fdd4d
+      internalID: -3222909984404518861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f97117a9ba79e4dbfebbaae59323ec
+      internalID: -3530142638526371302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8eb862b6a95cae4ea1ef6b79b3137eb
+      internalID: -2831413346358204415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cebeb8f54be01e34c8363b6966f79538
+      internalID: 2536241394357761046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d60d433101abe94c8ea29b7898e992e
+      internalID: 7473709912188962310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dde84da1e2cbc24abfd45ad3b19a872
+      internalID: 8475974047972357362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23786ca39dd54014cbf04abe7c7d56a2
+      internalID: 102069130092108410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bf7aaef826a53a4b8781b450158cb9f
+      internalID: -6641722100394566905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4af31893aa1190a4f8325c353a8a5772
+      internalID: 5190699880786749731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa3d911d0aee9ad40be9914fab2cde1c
+      internalID: -8247016377059703042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5023fb985dcde2f44bdcc159417eab9f
+      internalID: -7073844167116657911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Aura_Fire_v2_Loop_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de3903c5499c91949a67528497056b15
+      internalID: 955210763899355822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7d17a3fbee32cea4984ebd79ea8f0729
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Aura_Fire_v2_Loop_0: -3852403766762831553
+      Aura_Fire_v2_Loop_00: -1385152046
+      Aura_Fire_v2_Loop_01: -1863684667
+      Aura_Fire_v2_Loop_02: -386242735
+      Aura_Fire_v2_Loop_03: -1706713818
+      Aura_Fire_v2_Loop_04: 2068072161
+      Aura_Fire_v2_Loop_05: -2138454206
+      Aura_Fire_v2_Loop_06: -707425137
+      Aura_Fire_v2_Loop_07: -1022766393
+      Aura_Fire_v2_Loop_08: -200726701
+      Aura_Fire_v2_Loop_09: 902866735
+      Aura_Fire_v2_Loop_1: 6202867048743298640
+      Aura_Fire_v2_Loop_10: 1906667711322394777
+      Aura_Fire_v2_Loop_100: -1129363643453408090
+      Aura_Fire_v2_Loop_101: 5345118131664646845
+      Aura_Fire_v2_Loop_102: 6893140707055444419
+      Aura_Fire_v2_Loop_103: 346886262358540411
+      Aura_Fire_v2_Loop_104: -8768236569240074512
+      Aura_Fire_v2_Loop_105: -4621949857339337362
+      Aura_Fire_v2_Loop_106: -489432946878809550
+      Aura_Fire_v2_Loop_107: 2902331045190458899
+      Aura_Fire_v2_Loop_108: -2468901366370688824
+      Aura_Fire_v2_Loop_109: 6494979375558337815
+      Aura_Fire_v2_Loop_11: 2094865615369532693
+      Aura_Fire_v2_Loop_110: 4480706896389628769
+      Aura_Fire_v2_Loop_111: -2241743813398696601
+      Aura_Fire_v2_Loop_112: -7945313559136539607
+      Aura_Fire_v2_Loop_113: 6760701768563665337
+      Aura_Fire_v2_Loop_114: 6595572867367308329
+      Aura_Fire_v2_Loop_115: -5655726814107345483
+      Aura_Fire_v2_Loop_116: 7376636898335613892
+      Aura_Fire_v2_Loop_117: 1025299096487115126
+      Aura_Fire_v2_Loop_118: 6094814942267717940
+      Aura_Fire_v2_Loop_119: -4934922254033958294
+      Aura_Fire_v2_Loop_12: -2587750504904139252
+      Aura_Fire_v2_Loop_120: 1849831768132489580
+      Aura_Fire_v2_Loop_121: -3005173077740518625
+      Aura_Fire_v2_Loop_122: 3844799261543576310
+      Aura_Fire_v2_Loop_123: -7064125048757391796
+      Aura_Fire_v2_Loop_124: -1177383987228550153
+      Aura_Fire_v2_Loop_125: 7502771147270155595
+      Aura_Fire_v2_Loop_126: -2881439760061662762
+      Aura_Fire_v2_Loop_127: 884573832552930242
+      Aura_Fire_v2_Loop_128: -2371567354149486687
+      Aura_Fire_v2_Loop_129: 4365550883683231402
+      Aura_Fire_v2_Loop_13: -7994095576985787545
+      Aura_Fire_v2_Loop_130: 2939907972863055167
+      Aura_Fire_v2_Loop_131: 1918550213523503333
+      Aura_Fire_v2_Loop_132: 8584314022427743832
+      Aura_Fire_v2_Loop_133: 3129823145388448121
+      Aura_Fire_v2_Loop_134: 9110508908990763036
+      Aura_Fire_v2_Loop_135: -642749848298128499
+      Aura_Fire_v2_Loop_136: -6657974703302551102
+      Aura_Fire_v2_Loop_137: 8981175716234969146
+      Aura_Fire_v2_Loop_138: -310010718664805683
+      Aura_Fire_v2_Loop_139: -3665431174279716511
+      Aura_Fire_v2_Loop_14: 541047854948231252
+      Aura_Fire_v2_Loop_140: -4324703714423101969
+      Aura_Fire_v2_Loop_141: -5941370811479627465
+      Aura_Fire_v2_Loop_142: 530744937828910983
+      Aura_Fire_v2_Loop_143: -3791865813133283742
+      Aura_Fire_v2_Loop_144: -4007494725452556177
+      Aura_Fire_v2_Loop_145: -4961774338262297631
+      Aura_Fire_v2_Loop_146: 6410969753951659356
+      Aura_Fire_v2_Loop_147: 8160996620547917052
+      Aura_Fire_v2_Loop_148: 6989471164149617167
+      Aura_Fire_v2_Loop_149: -7764079737123366684
+      Aura_Fire_v2_Loop_15: -7569255544413221860
+      Aura_Fire_v2_Loop_150: -4822423984366616101
+      Aura_Fire_v2_Loop_151: -7168400839276221767
+      Aura_Fire_v2_Loop_152: 815726447815542709
+      Aura_Fire_v2_Loop_153: -1088931886693404970
+      Aura_Fire_v2_Loop_154: -3041389529957156143
+      Aura_Fire_v2_Loop_155: -3330484814455327134
+      Aura_Fire_v2_Loop_156: -2598423627545544841
+      Aura_Fire_v2_Loop_157: -6992426284615765948
+      Aura_Fire_v2_Loop_158: 6756484395366183201
+      Aura_Fire_v2_Loop_159: 210986467475759091
+      Aura_Fire_v2_Loop_16: 2167625253333065346
+      Aura_Fire_v2_Loop_160: -5116311142173066182
+      Aura_Fire_v2_Loop_161: -6686625006179231894
+      Aura_Fire_v2_Loop_162: -6757521083189947020
+      Aura_Fire_v2_Loop_163: -5619735308907994590
+      Aura_Fire_v2_Loop_164: -1541381475196531598
+      Aura_Fire_v2_Loop_165: 9119035232530652334
+      Aura_Fire_v2_Loop_166: -2780825348850559738
+      Aura_Fire_v2_Loop_167: 8795911163020637886
+      Aura_Fire_v2_Loop_168: 1259259192800028643
+      Aura_Fire_v2_Loop_169: 7722785064662175014
+      Aura_Fire_v2_Loop_17: -6206612066929642864
+      Aura_Fire_v2_Loop_170: 7942086474840975258
+      Aura_Fire_v2_Loop_171: -8688287516949025515
+      Aura_Fire_v2_Loop_172: -2375641931399407892
+      Aura_Fire_v2_Loop_173: -551185883635298436
+      Aura_Fire_v2_Loop_174: 5269193716810161208
+      Aura_Fire_v2_Loop_175: 2571294290938682808
+      Aura_Fire_v2_Loop_176: -6159689901268857004
+      Aura_Fire_v2_Loop_177: -2278721748396326843
+      Aura_Fire_v2_Loop_178: 4174159206784439292
+      Aura_Fire_v2_Loop_179: -1887928925281344203
+      Aura_Fire_v2_Loop_18: -3232162673337298950
+      Aura_Fire_v2_Loop_180: -6789139363163226112
+      Aura_Fire_v2_Loop_181: 3794327046450117022
+      Aura_Fire_v2_Loop_182: -9070022777571477064
+      Aura_Fire_v2_Loop_183: 4176423044881424280
+      Aura_Fire_v2_Loop_184: -1800360349822604693
+      Aura_Fire_v2_Loop_185: -2972829263257692013
+      Aura_Fire_v2_Loop_186: 5068098386381921443
+      Aura_Fire_v2_Loop_187: 5680599951771464274
+      Aura_Fire_v2_Loop_188: -3353328444556031688
+      Aura_Fire_v2_Loop_189: 5172387843207254319
+      Aura_Fire_v2_Loop_19: 598382603255141211
+      Aura_Fire_v2_Loop_190: -8272383042783145732
+      Aura_Fire_v2_Loop_191: -3840978699430047390
+      Aura_Fire_v2_Loop_192: -1473524319728583918
+      Aura_Fire_v2_Loop_193: -2050783448616816757
+      Aura_Fire_v2_Loop_194: -4833231606828593802
+      Aura_Fire_v2_Loop_195: 1668814713651727121
+      Aura_Fire_v2_Loop_196: -1395021922528746735
+      Aura_Fire_v2_Loop_197: 3482777484761987527
+      Aura_Fire_v2_Loop_198: -6682820477472605843
+      Aura_Fire_v2_Loop_199: 7883331505678790721
+      Aura_Fire_v2_Loop_2: 5778264915177624279
+      Aura_Fire_v2_Loop_20: 3356253394183319107
+      Aura_Fire_v2_Loop_200: 8131331947274391118
+      Aura_Fire_v2_Loop_201: -1857951353207601300
+      Aura_Fire_v2_Loop_202: 5872243064364643634
+      Aura_Fire_v2_Loop_203: 8090296005157369448
+      Aura_Fire_v2_Loop_204: -8796429976421170447
+      Aura_Fire_v2_Loop_205: -1441353336341324871
+      Aura_Fire_v2_Loop_206: -6584327397314309367
+      Aura_Fire_v2_Loop_207: 8954450029469793789
+      Aura_Fire_v2_Loop_208: -4310036097283492860
+      Aura_Fire_v2_Loop_209: -3101191166241146979
+      Aura_Fire_v2_Loop_21: 8877439732941705655
+      Aura_Fire_v2_Loop_210: -5495708785722875526
+      Aura_Fire_v2_Loop_211: 8647081974049954827
+      Aura_Fire_v2_Loop_212: 25747841033369479
+      Aura_Fire_v2_Loop_213: -756097072965913160
+      Aura_Fire_v2_Loop_214: -5173341324255999258
+      Aura_Fire_v2_Loop_215: 8167554537887774862
+      Aura_Fire_v2_Loop_216: -7373177085054785991
+      Aura_Fire_v2_Loop_217: -8907661233482362450
+      Aura_Fire_v2_Loop_218: -6940820485325656561
+      Aura_Fire_v2_Loop_219: -5978545943183940568
+      Aura_Fire_v2_Loop_22: 6929031470113341925
+      Aura_Fire_v2_Loop_220: 1715763068381431328
+      Aura_Fire_v2_Loop_221: 7791045323967330788
+      Aura_Fire_v2_Loop_222: -2727749027800903783
+      Aura_Fire_v2_Loop_223: 8120726589851667699
+      Aura_Fire_v2_Loop_224: 8387832538702011631
+      Aura_Fire_v2_Loop_225: -3639691877153452224
+      Aura_Fire_v2_Loop_226: -3020311918237680433
+      Aura_Fire_v2_Loop_23: -6398830941579055530
+      Aura_Fire_v2_Loop_24: 2095420853770454459
+      Aura_Fire_v2_Loop_25: 1229117886565087715
+      Aura_Fire_v2_Loop_26: -5206882106423995351
+      Aura_Fire_v2_Loop_27: 504401863153574835
+      Aura_Fire_v2_Loop_28: -4757820127859930040
+      Aura_Fire_v2_Loop_29: -152965903537491914
+      Aura_Fire_v2_Loop_3: 4358416299568919431
+      Aura_Fire_v2_Loop_30: 7369539139474648670
+      Aura_Fire_v2_Loop_31: -6205142752159782669
+      Aura_Fire_v2_Loop_32: 6131106367149917439
+      Aura_Fire_v2_Loop_33: 1844964973340750020
+      Aura_Fire_v2_Loop_34: -6029073019304190322
+      Aura_Fire_v2_Loop_35: 190582139897013438
+      Aura_Fire_v2_Loop_36: -6216981405686036983
+      Aura_Fire_v2_Loop_37: -1523454152834021987
+      Aura_Fire_v2_Loop_38: -1793139047046919574
+      Aura_Fire_v2_Loop_39: 8464543464789566787
+      Aura_Fire_v2_Loop_4: 7033475619680450982
+      Aura_Fire_v2_Loop_40: 5834403910131054100
+      Aura_Fire_v2_Loop_41: -3222909984404518861
+      Aura_Fire_v2_Loop_42: -3530142638526371302
+      Aura_Fire_v2_Loop_43: -2831413346358204415
+      Aura_Fire_v2_Loop_44: 2536241394357761046
+      Aura_Fire_v2_Loop_45: 7473709912188962310
+      Aura_Fire_v2_Loop_46: 8475974047972357362
+      Aura_Fire_v2_Loop_47: 102069130092108410
+      Aura_Fire_v2_Loop_48: -6641722100394566905
+      Aura_Fire_v2_Loop_49: 5190699880786749731
+      Aura_Fire_v2_Loop_5: 1165530027842302805
+      Aura_Fire_v2_Loop_50: -8247016377059703042
+      Aura_Fire_v2_Loop_51: -7073844167116657911
+      Aura_Fire_v2_Loop_52: 955210763899355822
+      Aura_Fire_v2_Loop_53: 5136873317417200971
+      Aura_Fire_v2_Loop_54: -8024300410330811677
+      Aura_Fire_v2_Loop_55: 2489790052297771986
+      Aura_Fire_v2_Loop_56: -4454990707122783238
+      Aura_Fire_v2_Loop_57: 570680474099431933
+      Aura_Fire_v2_Loop_58: 7858301841468498364
+      Aura_Fire_v2_Loop_59: -1277717395412215767
+      Aura_Fire_v2_Loop_6: -1390490684908126370
+      Aura_Fire_v2_Loop_60: -5099455994591422242
+      Aura_Fire_v2_Loop_61: -6323577244493198241
+      Aura_Fire_v2_Loop_62: -8159594139705381456
+      Aura_Fire_v2_Loop_63: 5810464382050178394
+      Aura_Fire_v2_Loop_64: 5430605829717560897
+      Aura_Fire_v2_Loop_65: -3312755090780297523
+      Aura_Fire_v2_Loop_66: 7331144407041821105
+      Aura_Fire_v2_Loop_67: -7012310905135097063
+      Aura_Fire_v2_Loop_68: -2566567175638625738
+      Aura_Fire_v2_Loop_69: -1416955100396196057
+      Aura_Fire_v2_Loop_7: -5790875572814121439
+      Aura_Fire_v2_Loop_70: -7578051607021989080
+      Aura_Fire_v2_Loop_71: -4861612831056861697
+      Aura_Fire_v2_Loop_72: 1034464143809979503
+      Aura_Fire_v2_Loop_73: -663195245047983680
+      Aura_Fire_v2_Loop_74: 137657823765744405
+      Aura_Fire_v2_Loop_75: 6541353740383730573
+      Aura_Fire_v2_Loop_76: -3274707106266168341
+      Aura_Fire_v2_Loop_77: 7344562440684363572
+      Aura_Fire_v2_Loop_78: -8857966970373021184
+      Aura_Fire_v2_Loop_79: -838138393263432637
+      Aura_Fire_v2_Loop_8: -3845379835265604302
+      Aura_Fire_v2_Loop_80: 146392051413429870
+      Aura_Fire_v2_Loop_81: -6440404666999922700
+      Aura_Fire_v2_Loop_82: 3853051952553587366
+      Aura_Fire_v2_Loop_83: 4397021927663756502
+      Aura_Fire_v2_Loop_84: 6436762098833199147
+      Aura_Fire_v2_Loop_85: 7479236900971642582
+      Aura_Fire_v2_Loop_86: -3981279035765586292
+      Aura_Fire_v2_Loop_87: 6931706996989919768
+      Aura_Fire_v2_Loop_88: 3294637644462224478
+      Aura_Fire_v2_Loop_89: 5262874856028769285
+      Aura_Fire_v2_Loop_9: 609232245546601456
+      Aura_Fire_v2_Loop_90: 5315771359847867121
+      Aura_Fire_v2_Loop_91: -1416639987014052311
+      Aura_Fire_v2_Loop_92: -1297850465370740203
+      Aura_Fire_v2_Loop_93: 3114886364344947170
+      Aura_Fire_v2_Loop_94: -868252007846917461
+      Aura_Fire_v2_Loop_95: 7010874094179448744
+      Aura_Fire_v2_Loop_96: -8647350036143226384
+      Aura_Fire_v2_Loop_97: 4414182654298874192
+      Aura_Fire_v2_Loop_98: 24293696035730482
+      Aura_Fire_v2_Loop_99: -8254619795645824724
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

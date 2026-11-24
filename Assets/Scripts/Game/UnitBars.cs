@@ -71,11 +71,16 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("How far right of the cell's centre the Wounded mark sits, in world units.")]
         private float woundOffsetX = 0.28f;
 
+        [Header("Shield")]
+        [SerializeField, Tooltip("Colour of the shield segment drawn on the HP bar: it follows the HP fill, and covers the end of the bar when HP is full.")]
+        private Color shieldColor = new Color(0.45f, 0.85f, 1f, 1f);
+
         [Header("Tuning")]
         [SerializeField, Min(1), Tooltip("An HP tick mark is drawn every this many HP, so a bigger unit shows more segments.")]
         private int hpPerTick = 250;
 
         private readonly List<SpriteRenderer> ticks = new List<SpriteRenderer>();
+        private SpriteRenderer shieldFill;
         private bool hasMana;
 
         /// <summary>Lays the bars out for a unit. A <paramref name="maxMana"/> of 0 hides the mana bar; a Wounded unit shows its mark.</summary>
@@ -94,11 +99,13 @@ namespace Autobattler
             LayoutRank(rank, rankY);
             LayoutWound(isWounded, rankY);
             LayoutTicks(maxHp, hpY);
+            EnsureShieldFill();
         }
 
         public void Refresh(UnitDisplayState state)
         {
             SetFill(hpFill, hpBack.transform.localPosition.y, hpBarHeight, state.HpFraction());
+            SetShieldSegment(state.HpFraction(), state.ShieldFraction());
             if (hasMana)
             {
                 SetFill(manaFill, manaBack.transform.localPosition.y, manaBarHeight, state.ManaFraction());
@@ -168,6 +175,36 @@ namespace Autobattler
                     ticks[i].transform.localScale = new Vector3(tickWidth, hpBarHeight, 1f);
                 }
             }
+        }
+
+        /// <summary>The shield is a copy of the HP fill in the shield colour, drawn just above it.</summary>
+        private void EnsureShieldFill()
+        {
+            if (shieldFill != null)
+            {
+                return;
+            }
+
+            shieldFill = Instantiate(hpFill, transform);
+            shieldFill.name = "ShieldFill";
+            shieldFill.color = shieldColor;
+            shieldFill.sortingOrder = hpFill.sortingOrder + 1;
+        }
+
+        /// <summary>Draws the shield after the HP fill; when it would run past the end of the bar it is pushed back so its right edge meets the bar's.</summary>
+        private void SetShieldSegment(float hpFraction, float shieldFraction)
+        {
+            shieldFill.gameObject.SetActive(shieldFraction > 0f);
+            if (shieldFraction <= 0f)
+            {
+                return;
+            }
+
+            float width = barWidth * shieldFraction;
+            float left = Mathf.Min(barWidth * hpFraction, barWidth - width);
+            float y = hpBack.transform.localPosition.y;
+            shieldFill.transform.localPosition = new Vector3(left + width / 2f - barWidth / 2f, y, 0f);
+            shieldFill.transform.localScale = new Vector3(width, hpBarHeight, 1f);
         }
 
         private void PlaceBack(SpriteRenderer back, float y, float height)

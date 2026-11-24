@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
   m_Name: Temp_Backstabber
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_backstabber.name
+  nameKey: unit.backstabber.name
   unitClass: 1
   originKey: 
   cost: 3
@@ -28,6 +28,7 @@ MonoBehaviour:
   critEvery: 4
   maxMana: 0
   passive: 1
+  passiveAmount: 0
   abilityNameKey: 
   abilityTargeting: 0
   abilityEffects: []

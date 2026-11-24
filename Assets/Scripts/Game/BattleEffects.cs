@@ -66,6 +66,31 @@ namespace Autobattler
         [SerializeField, Tooltip("Burst colour when a unit is rooted.")]
         private Color rootColor = new Color(1f, 0.6f, 0.2f, 1f);
 
+        [Header("Protection")]
+        [SerializeField, Tooltip("Burst colour when a unit is shielded, and when its shield takes a whole hit.")]
+        private Color shieldColor = new Color(0.45f, 0.85f, 1f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a Guard steps in for the ally behind it.")]
+        private Color guardColor = new Color(1f, 0.85f, 0.45f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a Death Ward saves a unit.")]
+        private Color wardColor = new Color(1f, 0.95f, 0.7f, 1f);
+
+        [SerializeField, Tooltip("Spark colour of Thorns hurting a melee attacker.")]
+        private Color thornsColor = new Color(0.55f, 0.85f, 0.2f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a unit's rage starts.")]
+        private Color rageColor = new Color(1f, 0.25f, 0.2f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Guard takes a hit for an ally, in world units.")]
+        private float guardShakeStrength = 0.03f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Death Ward saves a unit, in world units.")]
+        private float wardShakeStrength = 0.07f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a unit starts to rage, in world units.")]
+        private float rageShakeStrength = 0.04f;
+
         [Header("Rank-up")]
         [SerializeField, Tooltip("Sparkle colour of a unit that ranks up from the fight.")]
         private Color rankUpColor = new Color(1f, 0.9f, 0.4f, 1f);
@@ -80,6 +105,7 @@ namespace Autobattler
         private float rankUpShakeStrength = 0.04f;
 
         private readonly Dictionary<(UnitView, StatusKind), int> statusLoops = new Dictionary<(UnitView, StatusKind), int>();
+        private readonly Dictionary<UnitView, int> rageLoops = new Dictionary<UnitView, int>();
 
         /// <summary>Raised with the real seconds the playback clock should stand still.</summary>
         public event Action<float> OnHitStop;
@@ -110,9 +136,28 @@ namespace Autobattler
         public void Hit(UnitView victim, BattleEvent hit)
         {
             Vector3 position = victim.Position;
-            numbers.ShowDamage(victim, hit.Amount, hit.IsCrit, hit.IsBackstab);
-            bursts.Emit(hit.IsCrit || hit.IsBackstab ? BurstKind.Crit : BurstKind.Hit, position, hit.IsBackstab ? backstabColor : hit.IsCrit ? critColor : hitColor);
-            sounds.Play(hit.IsBackstab ? SoundCue.BackstabHit : hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit);
+            int lostHp = hit.Amount - hit.Absorbed;
+            bool shieldTookItAll = hit.Absorbed > 0 && lostHp == 0;
+            if (lostHp > 0)
+            {
+                if (hit.IsThorns)
+                {
+                    numbers.ShowThorns(victim, lostHp);
+                }
+                else
+                {
+                    numbers.ShowDamage(victim, lostHp, hit.IsCrit, hit.IsBackstab);
+                }
+            }
+
+            if (hit.Absorbed > 0)
+            {
+                numbers.ShowAbsorbed(victim, hit.Absorbed);
+            }
+
+            Color burstColor = shieldTookItAll ? shieldColor : hit.IsThorns ? thornsColor : hit.IsBackstab ? backstabColor : hit.IsCrit ? critColor : hitColor;
+            bursts.Emit(hit.IsCrit || hit.IsBackstab ? BurstKind.Crit : BurstKind.Hit, position, burstColor);
+            sounds.Play(HitSound(hit, shieldTookItAll));
 
             if (hit.IsBackstab)
             {
@@ -126,9 +171,85 @@ namespace Autobattler
             }
         }
 
+        private static SoundCue HitSound(BattleEvent hit, bool shieldTookItAll)
+        {
+            if (hit.IsThorns)
+            {
+                return SoundCue.ThornsHit;
+            }
+
+            if (shieldTookItAll)
+            {
+                return SoundCue.ShieldHit;
+            }
+
+            return hit.IsBackstab ? SoundCue.BackstabHit : hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit;
+        }
+
         public void Cast()
         {
             sounds.Play(SoundCue.Cast);
+        }
+
+        /// <summary>A shield was given to a unit: a number, sparkles, the shield-on effect and a sound.</summary>
+        public void ShieldApplied(UnitView target, int amount)
+        {
+            numbers.ShowShield(target, amount);
+            bursts.Emit(BurstKind.Heal, target.Position, shieldColor);
+            player.PlayNow(EffectNames.SHIELD_ON, target.Position);
+            sounds.Play(SoundCue.ShieldOn);
+        }
+
+        /// <summary>A shield faded, or was used up by a hit: the shield-off effect and a sound.</summary>
+        public void ShieldEnded(UnitView target)
+        {
+            player.PlayNow(EffectNames.SHIELD_OFF, target.Position);
+            sounds.Play(SoundCue.ShieldOff);
+        }
+
+        /// <summary>A Guard took half of a hit meant for the ally behind it: a flash of light on the Guard, a clang and a small shake.</summary>
+        public void Guard(UnitView guard)
+        {
+            bursts.Emit(BurstKind.Hit, guard.Position, guardColor);
+            player.PlayNow(EffectNames.GUARD, guard.Position);
+            sounds.Play(SoundCue.GuardBlock);
+            shake.Shake(guardShakeStrength);
+        }
+
+        /// <summary>A Death Ward kept a unit from falling: the heal number, a burst of light, a chime, a shake and a hit-stop.</summary>
+        public void Saved(UnitView unit, int healed)
+        {
+            numbers.ShowHeal(unit, healed);
+            bursts.Emit(BurstKind.Heal, unit.Position, wardColor);
+            player.PlayNow(EffectNames.DEATH_WARD, unit.Position);
+            sounds.Play(SoundCue.DeathWard);
+            shake.Shake(wardShakeStrength);
+            OnHitStop?.Invoke(hitStopSeconds);
+        }
+
+        /// <summary>A unit's rage starts: a red burst, a growl, a small shake and a fire aura that follows it until the rage ends.</summary>
+        public void RageStarted(UnitView unit)
+        {
+            bursts.Emit(BurstKind.StatusApplied, unit.Position, rageColor);
+            sounds.Play(SoundCue.RageStart);
+            shake.Shake(rageShakeStrength);
+            if (!rageLoops.ContainsKey(unit))
+            {
+                int handle = player.Follow(EffectNames.RAGE, unit);
+                if (handle != EffectPlayer.NO_HANDLE)
+                {
+                    rageLoops[unit] = handle;
+                }
+            }
+        }
+
+        public void RageEnded(UnitView unit)
+        {
+            if (rageLoops.TryGetValue(unit, out int handle))
+            {
+                player.Stop(handle);
+                rageLoops.Remove(unit);
+            }
         }
 
         /// <summary>The ring of an area ability, centred on <paramref name="center"/> and reaching <paramref name="radiusInCells"/> cells past its middle cell.</summary>
@@ -189,6 +310,7 @@ namespace Autobattler
         {
             StatusEnded(unit, StatusKind.Stun);
             StatusEnded(unit, StatusKind.Root);
+            RageEnded(unit);
             player.PlayNow(EffectNames.DEATH, unit.Position);
             bursts.Emit(BurstKind.Death, unit.Position, unit.TeamColor);
             sounds.Play(SoundCue.Death);
@@ -206,6 +328,7 @@ namespace Autobattler
             rings.Clear();
             player.Clear();
             statusLoops.Clear();
+            rageLoops.Clear();
         }
     }
 }

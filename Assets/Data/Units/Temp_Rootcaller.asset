@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
+  m_Name: Temp_Rootcaller
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
+  nameKey: unit.rootcaller.name
+  unitClass: 2
+  originKey: 
+  cost: 2
+  bodySprite: {fileID: 21300000, guid: 6d19e1e934d8ab2518d1c758ca68326f, type: 3}
+  maxHp: 440
+  attackDamage: 28
+  attackDamageType: 1
+  armor: 0
+  magicResist: 10
+  attackRange: 3
+  attackInterval: 20
+  moveInterval: 10
+  critEvery: 4
+  maxMana: 60
+  passive: 0
+  passiveAmount: 0
+  abilityNameKey: ability.temp_entangle.name
+  abilityTargeting: 0
+  abilityEffects:
+  - kind: 0
+    damageType: 1
+    amount: 140
+    radius: 0
+  - kind: 4
+    damageType: 0
+    amount: 60
+    radius: 0
+  effects:
+    attackEffect: orb_wind
+    attackImpact: impact_wind
+    abilityCast: 
+    abilityProjectile: orb_wind
+    abilityImpact: impact_poison

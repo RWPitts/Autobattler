@@ -43,6 +43,27 @@ namespace Autobattler.Simulation
         public int BasicAttackCount { get; set; }
         public BattleUnit Target { get; set; }
 
+        /// <summary>Damage the shield still absorbs; it takes hits before HP does.</summary>
+        public int Shield { get; private set; }
+
+        /// <summary>The tick at whose end the shield fades.</summary>
+        public int ShieldFadesTick { get; private set; }
+
+        /// <summary>True once this unit's Death Ward has been spent (a unit without the passive never uses it).</summary>
+        public bool WardUsed { get; set; }
+
+        /// <summary>The rage state last announced in the event list, so a change is reported once.</summary>
+        public bool RageAnnounced { get; set; }
+
+        /// <summary>Below half HP, a unit with the Rage passive attacks twice as fast and heals from its basic attacks.</summary>
+        public bool IsEnraged => Definition.Passive == UnitPassive.Rage && IsAlive && Hp > 0 && Hp * 2 < MaxHp;
+
+        /// <summary>Ticks between basic attacks right now: the definition's, halved while enraged.</summary>
+        public int AttackInterval => IsEnraged ? Math.Max(1, Definition.AttackInterval / SimulationRules.RAGE_SPEED_FACTOR) : Definition.AttackInterval;
+
+        /// <summary>The passive's number at this unit's rank (Thorns damage, Death Ward healing).</summary>
+        public int PassiveAmount => ScaleByRank(Definition.PassiveAmount);
+
         /// <summary>A cell the unit lost a contest for; its next path planning treats it as blocked.</summary>
         public Cell? BlockedCell { get; set; }
 
@@ -62,6 +83,29 @@ namespace Autobattler.Simulation
             }
 
             Mana = Math.Min(Definition.MaxMana, Mana + amount);
+        }
+
+        /// <summary>Adds to the shield and gives it a fresh <see cref="SimulationRules.SHIELD_TICKS"/> to live from <paramref name="tick"/>.</summary>
+        public void AddShield(int amount, int tick)
+        {
+            Shield += amount;
+            ShieldFadesTick = tick + SimulationRules.SHIELD_TICKS;
+        }
+
+        /// <summary>Takes up to <paramref name="damage"/> from the shield and returns how much it took.</summary>
+        public int AbsorbWithShield(int damage)
+        {
+            int absorbed = Math.Min(Shield, damage);
+            Shield -= absorbed;
+            return absorbed;
+        }
+
+        /// <summary>Clears the shield and returns what was left of it.</summary>
+        public int FadeShield()
+        {
+            int left = Shield;
+            Shield = 0;
+            return left;
         }
 
         public void ResetMana()

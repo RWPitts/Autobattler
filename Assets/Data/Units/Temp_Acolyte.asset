@@ -10,34 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Wizard
+  m_Name: Temp_Acolyte
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_wizard.name
-  unitClass: 3
-  originKey: 
-  cost: 3
-  bodySprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
-  maxHp: 620
-  attackDamage: 38
+  nameKey: unit.acolyte.name
+  unitClass: 4
+  originKey:
+  cost: 1
+  bodySprite: {fileID: 21300000, guid: 2f19a3f8379775d4aa1f67f9d4070bd7, type: 3}
+  maxHp: 280
+  attackDamage: 14
   attackDamageType: 1
   armor: 0
-  magicResist: 15
+  magicResist: 10
   attackRange: 3
-  attackInterval: 22
+  attackInterval: 20
   moveInterval: 10
   critEvery: 4
-  maxMana: 60
+  maxMana: 50
   passive: 0
-  abilityNameKey: ability.temp_fireball.name
-  abilityTargeting: 0
+  passiveAmount: 0
+  abilityNameKey: ability.blessing.name
+  abilityTargeting: 1
   abilityEffects:
-  - kind: 0
-    damageType: 1
-    amount: 200
-    radius: 1
+  - kind: 5
+    damageType: 0
+    amount: 100
+    radius: 0
   effects:
-    attackEffect: orb_energy
-    attackImpact: impact_energy
+    attackEffect: orb_light
+    attackImpact: impact_light
     abilityCast: 
-    abilityProjectile: fireball
-    abilityImpact: explosion_fire
+    abilityProjectile:
+    abilityImpact:

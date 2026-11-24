@@ -1,0 +1,2339 @@
+fileFormatVersion: 2
+guid: 3b3d739971d24e54e9d542a5235007c4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3955647121659757584
+    second: Shield_Off_0
+  - first:
+      213: -814473614529312052
+    second: Shield_Off_1
+  - first:
+      213: -3677152992068965153
+    second: Shield_Off_2
+  - first:
+      213: -1147490815548490867
+    second: Shield_Off_3
+  - first:
+      213: -7629076307434446057
+    second: Shield_Off_4
+  - first:
+      213: -8863507657632868014
+    second: Shield_Off_5
+  - first:
+      213: 1761166338711003976
+    second: Shield_Off_6
+  - first:
+      213: -399811756203754839
+    second: Shield_Off_7
+  - first:
+      213: 773590562158089070
+    second: Shield_Off_8
+  - first:
+      213: -7722795625020892728
+    second: Shield_Off_9
+  - first:
+      213: 6085004829232136797
+    second: Shield_Off_10
+  - first:
+      213: -5454703555282746960
+    second: Shield_Off_11
+  - first:
+      213: -5691239302376414965
+    second: Shield_Off_12
+  - first:
+      213: 6733339086611788612
+    second: Shield_Off_13
+  - first:
+      213: 8191006388078839604
+    second: Shield_Off_14
+  - first:
+      213: -4705173661981063009
+    second: Shield_Off_15
+  - first:
+      213: -6039907879155156310
+    second: Shield_Off_16
+  - first:
+      213: -7323963489762634171
+    second: Shield_Off_17
+  - first:
+      213: 4325894423208677148
+    second: Shield_Off_18
+  - first:
+      213: 4358238155985498756
+    second: Shield_Off_19
+  - first:
+      213: -1381288020082369744
+    second: Shield_Off_20
+  - first:
+      213: -3742883431364196984
+    second: Shield_Off_21
+  - first:
+      213: 966946307303069486
+    second: Shield_Off_22
+  - first:
+      213: 8126459784867158746
+    second: Shield_Off_23
+  - first:
+      213: 5307008878922249941
+    second: Shield_Off_24
+  - first:
+      213: 7635439838175056038
+    second: Shield_Off_25
+  - first:
+      213: 1313500093018596886
+    second: Shield_Off_26
+  - first:
+      213: -2689742408552046370
+    second: Shield_Off_27
+  - first:
+      213: -6334803929311856319
+    second: Shield_Off_28
+  - first:
+      213: 8738214293809317774
+    second: Shield_Off_29
+  - first:
+      213: -3398632960719108386
+    second: Shield_Off_30
+  - first:
+      213: 3010791491837601986
+    second: Shield_Off_31
+  - first:
+      213: -2709061018118221167
+    second: Shield_Off_32
+  - first:
+      213: 8879763108384375967
+    second: Shield_Off_33
+  - first:
+      213: -1377189184113460888
+    second: Shield_Off_34
+  - first:
+      213: 8580070406524897783
+    second: Shield_Off_35
+  - first:
+      213: -5047883552678010236
+    second: Shield_Off_36
+  - first:
+      213: -3481618099092699345
+    second: Shield_Off_37
+  - first:
+      213: 834278067921588554
+    second: Shield_Off_38
+  - first:
+      213: 3404136797571937013
+    second: Shield_Off_39
+  - first:
+      213: -451677135346108573
+    second: Shield_Off_40
+  - first:
+      213: 2353265267019744516
+    second: Shield_Off_41
+  - first:
+      213: 6148637676045573655
+    second: Shield_Off_42
+  - first:
+      213: -1754207674787231806
+    second: Shield_Off_43
+  - first:
+      213: -8963927114742831017
+    second: Shield_Off_44
+  - first:
+      213: 3690992921452050311
+    second: Shield_Off_45
+  - first:
+      213: 2900152024364181478
+    second: Shield_Off_46
+  - first:
+      213: -1015355145692429463
+    second: Shield_Off_47
+  - first:
+      213: -1386356479475481865
+    second: Shield_Off_48
+  - first:
+      213: 4215357269848533816
+    second: Shield_Off_49
+  - first:
+      213: 4779037642129886281
+    second: Shield_Off_50
+  - first:
+      213: 5465970715209706680
+    second: Shield_Off_51
+  - first:
+      213: 6748316506851239657
+    second: Shield_Off_52
+  - first:
+      213: -6958332655949414481
+    second: Shield_Off_53
+  - first:
+      213: 1410456171707199451
+    second: Shield_Off_54
+  - first:
+      213: -3096626785305026468
+    second: Shield_Off_55
+  - first:
+      213: 7884899877543228402
+    second: Shield_Off_56
+  - first:
+      213: -6899234853580473376
+    second: Shield_Off_57
+  - first:
+      213: -6716245803864589974
+    second: Shield_Off_58
+  - first:
+      213: -6558057077369584817
+    second: Shield_Off_59
+  - first:
+      213: -6771754901902362269
+    second: Shield_Off_60
+  - first:
+      213: 7750905734959204678
+    second: Shield_Off_61
+  - first:
+      213: 1077771663812853411
+    second: Shield_Off_62
+  - first:
+      213: -4664072799737445520
+    second: Shield_Off_63
+  - first:
+      213: 8631764674657986938
+    second: Shield_Off_64
+  - first:
+      213: 4741646318406083123
+    second: Shield_Off_65
+  - first:
+      213: -156393862721069506
+    second: Shield_Off_66
+  - first:
+      213: -8621366409750057291
+    second: Shield_Off_67
+  - first:
+      213: 4814984853041623895
+    second: Shield_Off_68
+  - first:
+      213: -6915275611735323327
+    second: Shield_Off_69
+  - first:
+      213: -6056199581599213202
+    second: Shield_Off_70
+  - first:
+      213: -6175927432699136145
+    second: Shield_Off_71
+  - first:
+      213: -4270399855847960923
+    second: Shield_Off_72
+  - first:
+      213: 6453302990743824799
+    second: Shield_Off_73
+  - first:
+      213: -6651327563225409305
+    second: Shield_Off_74
+  - first:
+      213: 918876377614258829
+    second: Shield_Off_75
+  - first:
+      213: -6401681457470253830
+    second: Shield_Off_76
+  - first:
+      213: -8657666372069715675
+    second: Shield_Off_77
+  - first:
+      213: 4818352791681944737
+    second: Shield_Off_78
+  - first:
+      213: 8887611873103382041
+    second: Shield_Off_79
+  - first:
+      213: -434849872028664935
+    second: Shield_Off_80
+  - first:
+      213: 820296105574169717
+    second: Shield_Off_81
+  - first:
+      213: -4838923436042202836
+    second: Shield_Off_82
+  - first:
+      213: -7655559097934625946
+    second: Shield_Off_83
+  - first:
+      213: -5084636126889239718
+    second: Shield_Off_84
+  - first:
+      213: 9071185197288624887
+    second: Shield_Off_85
+  - first:
+      213: -7940655417815496308
+    second: Shield_Off_86
+  - first:
+      213: 1744988472945700741
+    second: Shield_Off_87
+  - first:
+      213: 4157035278472094390
+    second: Shield_Off_88
+  - first:
+      213: -8109620572044037799
+    second: Shield_Off_89
+  - first:
+      213: -6551477946914915727
+    second: Shield_Off_90
+  - first:
+      213: 5515731677522367060
+    second: Shield_Off_91
+  - first:
+      213: -3819282968082752194
+    second: Shield_Off_92
+  - first:
+      213: -2011907098983926191
+    second: Shield_Off_93
+  - first:
+      213: 2971490240779343664
+    second: Shield_Off_94
+  - first:
+      213: 3270740632581398328
+    second: Shield_Off_95
+  - first:
+      213: -3284412690485112180
+    second: Shield_Off_96
+  - first:
+      213: -8731844956064194639
+    second: Shield_Off_97
+  - first:
+      213: -1991043200543679048
+    second: Shield_Off_98
+  - first:
+      213: -5375285889568129085
+    second: Shield_Off_99
+  - first:
+      213: -580980949687893262
+    second: Shield_Off_100
+  - first:
+      213: -6806452440838452617
+    second: Shield_Off_101
+  - first:
+      213: -9171899181786503318
+    second: Shield_Off_102
+  - first:
+      213: -3932392949983226529
+    second: Shield_Off_103
+  - first:
+      213: -7123994086659671817
+    second: Shield_Off_104
+  - first:
+      213: -5540514606899388724
+    second: Shield_Off_105
+  - first:
+      213: 1672604343089885080
+    second: Shield_Off_106
+  - first:
+      213: 7447927540684748989
+    second: Shield_Off_107
+  - first:
+      213: -5416558677142624285
+    second: Shield_Off_108
+  - first:
+      213: 5041830379253510083
+    second: Shield_Off_109
+  - first:
+      213: -7265602924333243655
+    second: Shield_Off_110
+  - first:
+      213: 4374238252206723934
+    second: Shield_Off_111
+  - first:
+      213: 8963818151906932727
+    second: Shield_Off_112
+  - first:
+      213: -7828416374857008481
+    second: Shield_Off_113
+  - first:
+      213: 2797420346541751546
+    second: Shield_Off_114
+  - first:
+      213: 1106229386504156481
+    second: Shield_Off_115
+  - first:
+      213: 8296335685362345108
+    second: Shield_Off_116
+  - first:
+      213: -8894628874752546270
+    second: Shield_Off_117
+  - first:
+      213: -1067048906852558458
+    second: Shield_Off_118
+  - first:
+      213: -5480154651404096078
+    second: Shield_Off_119
+  - first:
+      213: 8601901321515510998
+    second: Shield_Off_120
+  - first:
+      213: -7197354807650085605
+    second: Shield_Off_121
+  - first:
+      213: -8677149224684483165
+    second: Shield_Off_122
+  - first:
+      213: -7889325477571971056
+    second: Shield_Off_123
+  - first:
+      213: 9114663841226022208
+    second: Shield_Off_124
+  - first:
+      213: 5313056171199479267
+    second: Shield_Off_125
+  - first:
+      213: 385721830600890692
+    second: Shield_Off_126
+  - first:
+      213: 7583101536619839928
+    second: Shield_Off_127
+  - first:
+      213: -6234373977263271456
+    second: Shield_Off_128
+  - first:
+      213: -7421162211819414900
+    second: Shield_Off_129
+  - first:
+      213: 7706770720760351005
+    second: Shield_Off_130
+  - first:
+      213: -450441906380467413
+    second: Shield_Off_131
+  - first:
+      213: 1437697813974548138
+    second: Shield_Off_132
+  - first:
+      213: 6920638455884644612
+    second: Shield_Off_133
+  - first:
+      213: -4140610568022114177
+    second: Shield_Off_134
+  - first:
+      213: -6170132475077207574
+    second: Shield_Off_135
+  - first:
+      213: 8489178991695312499
+    second: Shield_Off_136
+  - first:
+      213: -2566084815457239298
+    second: Shield_Off_137
+  - first:
+      213: 1545278928052593200
+    second: Shield_Off_138
+  - first:
+      213: 7045411206091334052
+    second: Shield_Off_139
+  - first:
+      213: -6039338516073520472
+    second: Shield_Off_140
+  - first:
+      213: 6447769798285274982
+    second: Shield_Off_141
+  - first:
+      213: -4497935896823023384
+    second: Shield_Off_142
+  - first:
+      213: 7681693963114049558
+    second: Shield_Off_143
+  - first:
+      213: -2950159610132473165
+    second: Shield_Off_144
+  - first:
+      213: 7746924457591895620
+    second: Shield_Off_145
+  - first:
+      213: -2905073228799499317
+    second: Shield_Off_146
+  - first:
+      213: 217244586226429564
+    second: Shield_Off_147
+  - first:
+      213: -665614075015336767
+    second: Shield_Off_148
+  - first:
+      213: -6264978489331480173
+    second: Shield_Off_149
+  - first:
+      213: -6243571121707100778
+    second: Shield_Off_150
+  - first:
+      213: -959154110595574034
+    second: Shield_Off_151
+  - first:
+      213: 748599842636017912
+    second: Shield_Off_152
+  - first:
+      213: -4675051677269592642
+    second: Shield_Off_153
+  - first:
+      213: 5394334631955182728
+    second: Shield_Off_154
+  - first:
+      213: 5547433086134943679
+    second: Shield_Off_155
+  - first:
+      213: -2792121752973481100
+    second: Shield_Off_156
+  - first:
+      213: 6704225036605083309
+    second: Shield_Off_157
+  - first:
+      213: 1824713880487547609
+    second: Shield_Off_158
+  - first:
+      213: -5323638599413248025
+    second: Shield_Off_159
+  - first:
+      213: 2724344172802395944
+    second: Shield_Off_160
+  - first:
+      213: 8226854615169185230
+    second: Shield_Off_161
+  - first:
+      213: 4080068221205929566
+    second: Shield_Off_162
+  - first:
+      213: -5063095853027810039
+    second: Shield_Off_163
+  - first:
+      213: -1485550021967851814
+    second: Shield_Off_164
+  - first:
+      213: -1311667590885238857
+    second: Shield_Off_165
+  - first:
+      213: -499174672052486750
+    second: Shield_Off_166
+  - first:
+      213: -6043510240651757102
+    second: Shield_Off_167
+  - first:
+      213: -2417798307820185517
+    second: Shield_Off_168
+  - first:
+      213: -728751961791972754
+    second: Shield_Off_169
+  - first:
+      213: -5161423555594053363
+    second: Shield_Off_170
+  - first:
+      213: 2027970067640296471
+    second: Shield_Off_171
+  - first:
+      213: 2371087980606787837
+    second: Shield_Off_172
+  - first:
+      213: -429445391575290138
+    second: Shield_Off_173
+  - first:
+      213: 3724022437645724862
+    second: Shield_Off_174
+  - first:
+      213: 579027666127485521
+    second: Shield_Off_175
+  - first:
+      213: -3471729238668590427
+    second: Shield_Off_176
+  - first:
+      213: -1537673200449203817
+    second: Shield_Off_177
+  - first:
+      213: -6818720326383216375
+    second: Shield_Off_178
+  - first:
+      213: 1839289769492393481
+    second: Shield_Off_179
+  - first:
+      213: 3507943704799269350
+    second: Shield_Off_180
+  - first:
+      213: 157740510647606411
+    second: Shield_Off_181
+  - first:
+      213: -4864478954510753838
+    second: Shield_Off_182
+  - first:
+      213: -9155436722110844589
+    second: Shield_Off_183
+  - first:
+      213: 1348378775405929908
+    second: Shield_Off_184
+  - first:
+      213: 5763186240748222821
+    second: Shield_Off_185
+  - first:
+      213: 6378551494581183502
+    second: Shield_Off_186
+  - first:
+      213: 6437492241420058886
+    second: Shield_Off_187
+  - first:
+      213: -1516583980629761306
+    second: Shield_Off_188
+  - first:
+      213: -6460285091624253714
+    second: Shield_Off_189
+  - first:
+      213: -6734832467890713210
+    second: Shield_Off_190
+  - first:
+      213: 7981577339217393451
+    second: Shield_Off_191
+  - first:
+      213: -1030239661840750662
+    second: Shield_Off_192
+  - first:
+      213: -2375575309404749752
+    second: Shield_Off_193
+  - first:
+      213: 6164484585822662233
+    second: Shield_Off_194
+  - first:
+      213: -6907270301591102404
+    second: Shield_Off_195
+  - first:
+      213: -7471889867966489285
+    second: Shield_Off_196
+  - first:
+      213: -205653380675599856
+    second: Shield_Off_197
+  - first:
+      213: 6616983896732983777
+    second: Shield_Off_198
+  - first:
+      213: 5189390617202205764
+    second: Shield_Off_199
+  - first:
+      213: 7756424723057945464
+    second: Shield_Off_200
+  - first:
+      213: 5977276266636040237
+    second: Shield_Off_201
+  - first:
+      213: 4580920338111462788
+    second: Shield_Off_202
+  - first:
+      213: -313885733359757660
+    second: Shield_Off_203
+  - first:
+      213: 4709102625904836363
+    second: Shield_Off_204
+  - first:
+      213: 3245479122820021708
+    second: Shield_Off_205
+  - first:
+      213: -1063339674142138490
+    second: Shield_Off_206
+  - first:
+      213: -5696094373553147028
+    second: Shield_Off_207
+  - first:
+      213: 164421049906944944
+    second: Shield_Off_208
+  - first:
+      213: 4762025916444533543
+    second: Shield_Off_209
+  - first:
+      213: 7952221095381879066
+    second: Shield_Off_210
+  - first:
+      213: 7510529658822943902
+    second: Shield_Off_211
+  - first:
+      213: -8681865065256702517
+    second: Shield_Off_212
+  - first:
+      213: 6458165039400399389
+    second: Shield_Off_213
+  - first:
+      213: 5632270028712806402
+    second: Shield_Off_214
+  - first:
+      213: 5570068897518980454
+    second: Shield_Off_215
+  - first:
+      213: 7340360242844907536
+    second: Shield_Off_216
+  - first:
+      213: 6440595254900756965
+    second: Shield_Off_217
+  - first:
+      213: -650228991368740092
+    second: Shield_Off_218
+  - first:
+      213: 1642072717916802035
+    second: Shield_Off_219
+  - first:
+      213: -7530949299128611982
+    second: Shield_Off_220
+  - first:
+      213: -4075589499866694819
+    second: Shield_Off_221
+  - first:
+      213: -326410887626350304
+    second: Shield_Off_222
+  - first:
+      213: -3937157219582480362
+    second: Shield_Off_223
+  - first:
+      213: -6259087162973326063
+    second: Shield_Off_224
+  - first:
+      213: 8792197377637925247
+    second: Shield_Off_225
+  - first:
+      213: -586786038477246942
+    second: Shield_Off_226
+  - first:
+      213: -8884427404634890991
+    second: Shield_Off_227
+  - first:
+      213: 4538971802552321209
+    second: Shield_Off_228
+  - first:
+      213: 2665809742782814973
+    second: Shield_Off_229
+  - first:
+      213: -2256462731821947863
+    second: Shield_Off_230
+  - first:
+      213: 6222424638426808530
+    second: Shield_Off_231
+  - first:
+      213: -1778423892265910327
+    second: Shield_Off_232
+  - first:
+      213: 3825750605044185225
+    second: Shield_Off_233
+  - first:
+      213: -1150714783540397283
+    second: Shield_Off_234
+  - first:
+      213: 1390421657960891330
+    second: Shield_Off_235
+  - first:
+      213: -3830342253888475463
+    second: Shield_Off_236
+  - first:
+      213: -928677788949255939
+    second: Shield_Off_237
+  - first:
+      213: -8513053386957067703
+    second: Shield_Off_238
+  - first:
+      213: -173737542900449976
+    second: Shield_Off_239
+  - first:
+      213: 8340030654047391392
+    second: Shield_Off_240
+  - first:
+      213: -122464863563819065
+    second: Shield_Off_241
+  - first:
+      213: 3796835465806352907
+    second: Shield_Off_242
+  - first:
+      213: 2604336414644328980
+    second: Shield_Off_243
+  - first:
+      213: -6266476762603703009
+    second: Shield_Off_244
+  - first:
+      213: -4668423019116037482
+    second: Shield_Off_245
+  - first:
+      213: 7500158155285110157
+    second: Shield_Off_246
+  - first:
+      213: -46211957557008285
+    second: Shield_Off_247
+  - first:
+      213: -2731977730747885879
+    second: Shield_Off_248
+  - first:
+      213: 4497931580451181400
+    second: Shield_Off_249
+  - first:
+      213: -8355033868351135500
+    second: Shield_Off_250
+  - first:
+      213: -1887568366268102249
+    second: Shield_Off_251
+  - first:
+      213: -8983083332881137186
+    second: Shield_Off_252
+  - first:
+      213: -6042654915957657631
+    second: Shield_Off_253
+  - first:
+      213: -1595695718320819839
+    second: Shield_Off_254
+  - first:
+      213: 4334409959700969999
+    second: Shield_Off_255
+  - first:
+      213: 1736870675460537066
+    second: Shield_Off_256
+  - first:
+      213: -7444618862810958574
+    second: Shield_Off_257
+  - first:
+      213: -7910056585445895687
+    second: Shield_Off_258
+  - first:
+      213: -5435725273461454929
+    second: Shield_Off_259
+  - first:
+      213: 9201570034750406450
+    second: Shield_Off_260
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shield_Off_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8396cc48899228540ac010009f76af97
+      internalID: 1486094233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5d5729af6a073e4c841660b19672b6f
+      internalID: -2122488322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21e51ee40f05b0844b2055f4a78d9203
+      internalID: 1858832340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3accec402102514695cc55fc032b8a9
+      internalID: 1910121472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b700a9a0fc721146a5cd475826b2ed8
+      internalID: -1948130260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a29191ea110d3f42b4dcf069702556d
+      internalID: 757772918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 263eaceb4f02c51468a4672d629facd9
+      internalID: 1029897814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4295cf57c59fad429afcf9f391db756
+      internalID: -1555341532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3fd0760ad3feee64b8fd69f5a255e1c8
+      internalID: -352812801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e6eeb8e74f3acc439af4bf85d26309a
+      internalID: 1491739248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d158a1d1a758ee46a567dc181a58643
+      internalID: 6085004829232136797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d85098985a88714389883c3a9f13f86
+      internalID: -5454703555282746960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3f692cd96d6f6340a9ace2dc21488ed
+      internalID: -5691239302376414965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36304639c6042ef4483d224d5628dc8b
+      internalID: 6733339086611788612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a38ea2977b6c57449365f1440777468
+      internalID: 8191006388078839604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f5653a8585151a4a9e48bc81561b73d
+      internalID: -4705173661981063009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4464658ad6a28144b10fde2633856e6
+      internalID: -6039907879155156310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 97862f3ac27ca5f45a57af699c449d00
+      internalID: -7323963489762634171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5beeb716bbe606d4090f71688b95e8d0
+      internalID: 4325894423208677148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdba60ed95b501244a8adab2a68860a2
+      internalID: 4358238155985498756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40c491ef07c80f04c9ff89c6b628d874
+      internalID: -1381288020082369744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 601a471d45fad324b8c1b595b5f924a5
+      internalID: -3742883431364196984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3cc6d4a2d36ea5b4f8b984738d4e1d2e
+      internalID: 966946307303069486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0326e88abd99fb44e866fdb76831f8f0
+      internalID: 8126459784867158746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9be65bec2d3376b4b8f777b55a40db43
+      internalID: 5307008878922249941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1213252a48a9bd44cabee5d3f75ab832
+      internalID: 7635439838175056038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b130ddde2f19aa46a77f6da0b36bc7e
+      internalID: 1313500093018596886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 919b79aa78fb1d84ebeb8a968e9e90a1
+      internalID: -2689742408552046370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e6c7b793875014341af6cc884f2082a3
+      internalID: -6334803929311856319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6d5eaa69bfa2fb4eb2bacdad63eecb8
+      internalID: 8738214293809317774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14c13a01cf64f5742a161b2ee7d89054
+      internalID: -3398632960719108386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24e8ad08b8f1c634ebdbfd8031516e6b
+      internalID: 3010791491837601986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bf2e0f4d02c65dc48acea5f8765660e0
+      internalID: -2709061018118221167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc44396079701ed44ae261d67049a728
+      internalID: 8879763108384375967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d92f4ab58b1f4d344ae76563344ef32d
+      internalID: -1377189184113460888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c7b6e8df33e6224083a46cd02e36fa6
+      internalID: 8580070406524897783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fafc3d207c9bc334d98db4ae34ab17fb
+      internalID: -5047883552678010236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 306946c988fcf4d4bbe41b0d195fae84
+      internalID: -3481618099092699345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8c5d66a77fa82c448f2e419f45f32a8
+      internalID: 834278067921588554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91d99db8f76909140b0cd07d8f1b2e0a
+      internalID: 3404136797571937013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7d3dd5c2edbd884c848acc12d4fd074
+      internalID: -451677135346108573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c9c5f6171f3c0d47a90d2eb8b20bbae
+      internalID: 2353265267019744516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201cd2a2f43c0444c8ffe480608a737c
+      internalID: 6148637676045573655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ca4ada3b7033d2746ace60cbdcf5953a
+      internalID: -1754207674787231806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 920b5846c9f533548b87cd5c76f78589
+      internalID: -8963927114742831017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccfa01c35ef41d74cb1a8cb40b2bf793
+      internalID: 3690992921452050311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4e59f5793cce7248b9c9b24d040869f
+      internalID: 2900152024364181478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eef0eec04ce53e64ab5fb204fdd25656
+      internalID: -1015355145692429463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c066f1bab457b7a4988d80db21c8e6cf
+      internalID: -1386356479475481865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 796fd206b3229324c838d9cb4a009f6c
+      internalID: 4215357269848533816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b00ee5481f03e2b48bc5b5e27b405175
+      internalID: 4779037642129886281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3927fb52cf529847b84f5af125c5581
+      internalID: 5465970715209706680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_Off_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36492e8712da644419bb15a674e7e13d
+      internalID: 6748316506851239657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0789149fb2f943843970b925cdf7cfa9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shield_Off_0: -3955647121659757584
+      Shield_Off_00: 1486094233
+      Shield_Off_01: -2122488322
+      Shield_Off_02: 1858832340
+      Shield_Off_03: 1910121472
+      Shield_Off_04: -1948130260
+      Shield_Off_05: 757772918
+      Shield_Off_06: 1029897814
+      Shield_Off_07: -1555341532
+      Shield_Off_08: -352812801
+      Shield_Off_09: 1491739248
+      Shield_Off_1: -814473614529312052
+      Shield_Off_10: 6085004829232136797
+      Shield_Off_100: -580980949687893262
+      Shield_Off_101: -6806452440838452617
+      Shield_Off_102: -9171899181786503318
+      Shield_Off_103: -3932392949983226529
+      Shield_Off_104: -7123994086659671817
+      Shield_Off_105: -5540514606899388724
+      Shield_Off_106: 1672604343089885080
+      Shield_Off_107: 7447927540684748989
+      Shield_Off_108: -5416558677142624285
+      Shield_Off_109: 5041830379253510083
+      Shield_Off_11: -5454703555282746960
+      Shield_Off_110: -7265602924333243655
+      Shield_Off_111: 4374238252206723934
+      Shield_Off_112: 8963818151906932727
+      Shield_Off_113: -7828416374857008481
+      Shield_Off_114: 2797420346541751546
+      Shield_Off_115: 1106229386504156481
+      Shield_Off_116: 8296335685362345108
+      Shield_Off_117: -8894628874752546270
+      Shield_Off_118: -1067048906852558458
+      Shield_Off_119: -5480154651404096078
+      Shield_Off_12: -5691239302376414965
+      Shield_Off_120: 8601901321515510998
+      Shield_Off_121: -7197354807650085605
+      Shield_Off_122: -8677149224684483165
+      Shield_Off_123: -7889325477571971056
+      Shield_Off_124: 9114663841226022208
+      Shield_Off_125: 5313056171199479267
+      Shield_Off_126: 385721830600890692
+      Shield_Off_127: 7583101536619839928
+      Shield_Off_128: -6234373977263271456
+      Shield_Off_129: -7421162211819414900
+      Shield_Off_13: 6733339086611788612
+      Shield_Off_130: 7706770720760351005
+      Shield_Off_131: -450441906380467413
+      Shield_Off_132: 1437697813974548138
+      Shield_Off_133: 6920638455884644612
+      Shield_Off_134: -4140610568022114177
+      Shield_Off_135: -6170132475077207574
+      Shield_Off_136: 8489178991695312499
+      Shield_Off_137: -2566084815457239298
+      Shield_Off_138: 1545278928052593200
+      Shield_Off_139: 7045411206091334052
+      Shield_Off_14: 8191006388078839604
+      Shield_Off_140: -6039338516073520472
+      Shield_Off_141: 6447769798285274982
+      Shield_Off_142: -4497935896823023384
+      Shield_Off_143: 7681693963114049558
+      Shield_Off_144: -2950159610132473165
+      Shield_Off_145: 7746924457591895620
+      Shield_Off_146: -2905073228799499317
+      Shield_Off_147: 217244586226429564
+      Shield_Off_148: -665614075015336767
+      Shield_Off_149: -6264978489331480173
+      Shield_Off_15: -4705173661981063009
+      Shield_Off_150: -6243571121707100778
+      Shield_Off_151: -959154110595574034
+      Shield_Off_152: 748599842636017912
+      Shield_Off_153: -4675051677269592642
+      Shield_Off_154: 5394334631955182728
+      Shield_Off_155: 5547433086134943679
+      Shield_Off_156: -2792121752973481100
+      Shield_Off_157: 6704225036605083309
+      Shield_Off_158: 1824713880487547609
+      Shield_Off_159: -5323638599413248025
+      Shield_Off_16: -6039907879155156310
+      Shield_Off_160: 2724344172802395944
+      Shield_Off_161: 8226854615169185230
+      Shield_Off_162: 4080068221205929566
+      Shield_Off_163: -5063095853027810039
+      Shield_Off_164: -1485550021967851814
+      Shield_Off_165: -1311667590885238857
+      Shield_Off_166: -499174672052486750
+      Shield_Off_167: -6043510240651757102
+      Shield_Off_168: -2417798307820185517
+      Shield_Off_169: -728751961791972754
+      Shield_Off_17: -7323963489762634171
+      Shield_Off_170: -5161423555594053363
+      Shield_Off_171: 2027970067640296471
+      Shield_Off_172: 2371087980606787837
+      Shield_Off_173: -429445391575290138
+      Shield_Off_174: 3724022437645724862
+      Shield_Off_175: 579027666127485521
+      Shield_Off_176: -3471729238668590427
+      Shield_Off_177: -1537673200449203817
+      Shield_Off_178: -6818720326383216375
+      Shield_Off_179: 1839289769492393481
+      Shield_Off_18: 4325894423208677148
+      Shield_Off_180: 3507943704799269350
+      Shield_Off_181: 157740510647606411
+      Shield_Off_182: -4864478954510753838
+      Shield_Off_183: -9155436722110844589
+      Shield_Off_184: 1348378775405929908
+      Shield_Off_185: 5763186240748222821
+      Shield_Off_186: 6378551494581183502
+      Shield_Off_187: 6437492241420058886
+      Shield_Off_188: -1516583980629761306
+      Shield_Off_189: -6460285091624253714
+      Shield_Off_19: 4358238155985498756
+      Shield_Off_190: -6734832467890713210
+      Shield_Off_191: 7981577339217393451
+      Shield_Off_192: -1030239661840750662
+      Shield_Off_193: -2375575309404749752
+      Shield_Off_194: 6164484585822662233
+      Shield_Off_195: -6907270301591102404
+      Shield_Off_196: -7471889867966489285
+      Shield_Off_197: -205653380675599856
+      Shield_Off_198: 6616983896732983777
+      Shield_Off_199: 5189390617202205764
+      Shield_Off_2: -3677152992068965153
+      Shield_Off_20: -1381288020082369744
+      Shield_Off_200: 7756424723057945464
+      Shield_Off_201: 5977276266636040237
+      Shield_Off_202: 4580920338111462788
+      Shield_Off_203: -313885733359757660
+      Shield_Off_204: 4709102625904836363
+      Shield_Off_205: 3245479122820021708
+      Shield_Off_206: -1063339674142138490
+      Shield_Off_207: -5696094373553147028
+      Shield_Off_208: 164421049906944944
+      Shield_Off_209: 4762025916444533543
+      Shield_Off_21: -3742883431364196984
+      Shield_Off_210: 7952221095381879066
+      Shield_Off_211: 7510529658822943902
+      Shield_Off_212: -8681865065256702517
+      Shield_Off_213: 6458165039400399389
+      Shield_Off_214: 5632270028712806402
+      Shield_Off_215: 5570068897518980454
+      Shield_Off_216: 7340360242844907536
+      Shield_Off_217: 6440595254900756965
+      Shield_Off_218: -650228991368740092
+      Shield_Off_219: 1642072717916802035
+      Shield_Off_22: 966946307303069486
+      Shield_Off_220: -7530949299128611982
+      Shield_Off_221: -4075589499866694819
+      Shield_Off_222: -326410887626350304
+      Shield_Off_223: -3937157219582480362
+      Shield_Off_224: -6259087162973326063
+      Shield_Off_225: 8792197377637925247
+      Shield_Off_226: -586786038477246942
+      Shield_Off_227: -8884427404634890991
+      Shield_Off_228: 4538971802552321209
+      Shield_Off_229: 2665809742782814973
+      Shield_Off_23: 8126459784867158746
+      Shield_Off_230: -2256462731821947863
+      Shield_Off_231: 6222424638426808530
+      Shield_Off_232: -1778423892265910327
+      Shield_Off_233: 3825750605044185225
+      Shield_Off_234: -1150714783540397283
+      Shield_Off_235: 1390421657960891330
+      Shield_Off_236: -3830342253888475463
+      Shield_Off_237: -928677788949255939
+      Shield_Off_238: -8513053386957067703
+      Shield_Off_239: -173737542900449976
+      Shield_Off_24: 5307008878922249941
+      Shield_Off_240: 8340030654047391392
+      Shield_Off_241: -122464863563819065
+      Shield_Off_242: 3796835465806352907
+      Shield_Off_243: 2604336414644328980
+      Shield_Off_244: -6266476762603703009
+      Shield_Off_245: -4668423019116037482
+      Shield_Off_246: 7500158155285110157
+      Shield_Off_247: -46211957557008285
+      Shield_Off_248: -2731977730747885879
+      Shield_Off_249: 4497931580451181400
+      Shield_Off_25: 7635439838175056038
+      Shield_Off_250: -8355033868351135500
+      Shield_Off_251: -1887568366268102249
+      Shield_Off_252: -8983083332881137186
+      Shield_Off_253: -6042654915957657631
+      Shield_Off_254: -1595695718320819839
+      Shield_Off_255: 4334409959700969999
+      Shield_Off_256: 1736870675460537066
+      Shield_Off_257: -7444618862810958574
+      Shield_Off_258: -7910056585445895687
+      Shield_Off_259: -5435725273461454929
+      Shield_Off_26: 1313500093018596886
+      Shield_Off_260: 9201570034750406450
+      Shield_Off_27: -2689742408552046370
+      Shield_Off_28: -6334803929311856319
+      Shield_Off_29: 8738214293809317774
+      Shield_Off_3: -1147490815548490867
+      Shield_Off_30: -3398632960719108386
+      Shield_Off_31: 3010791491837601986
+      Shield_Off_32: -2709061018118221167
+      Shield_Off_33: 8879763108384375967
+      Shield_Off_34: -1377189184113460888
+      Shield_Off_35: 8580070406524897783
+      Shield_Off_36: -5047883552678010236
+      Shield_Off_37: -3481618099092699345
+      Shield_Off_38: 834278067921588554
+      Shield_Off_39: 3404136797571937013
+      Shield_Off_4: -7629076307434446057
+      Shield_Off_40: -451677135346108573
+      Shield_Off_41: 2353265267019744516
+      Shield_Off_42: 6148637676045573655
+      Shield_Off_43: -1754207674787231806
+      Shield_Off_44: -8963927114742831017
+      Shield_Off_45: 3690992921452050311
+      Shield_Off_46: 2900152024364181478
+      Shield_Off_47: -1015355145692429463
+      Shield_Off_48: -1386356479475481865
+      Shield_Off_49: 4215357269848533816
+      Shield_Off_5: -8863507657632868014
+      Shield_Off_50: 4779037642129886281
+      Shield_Off_51: 5465970715209706680
+      Shield_Off_52: 6748316506851239657
+      Shield_Off_53: -6958332655949414481
+      Shield_Off_54: 1410456171707199451
+      Shield_Off_55: -3096626785305026468
+      Shield_Off_56: 7884899877543228402
+      Shield_Off_57: -6899234853580473376
+      Shield_Off_58: -6716245803864589974
+      Shield_Off_59: -6558057077369584817
+      Shield_Off_6: 1761166338711003976
+      Shield_Off_60: -6771754901902362269
+      Shield_Off_61: 7750905734959204678
+      Shield_Off_62: 1077771663812853411
+      Shield_Off_63: -4664072799737445520
+      Shield_Off_64: 8631764674657986938
+      Shield_Off_65: 4741646318406083123
+      Shield_Off_66: -156393862721069506
+      Shield_Off_67: -8621366409750057291
+      Shield_Off_68: 4814984853041623895
+      Shield_Off_69: -6915275611735323327
+      Shield_Off_7: -399811756203754839
+      Shield_Off_70: -6056199581599213202
+      Shield_Off_71: -6175927432699136145
+      Shield_Off_72: -4270399855847960923
+      Shield_Off_73: 6453302990743824799
+      Shield_Off_74: -6651327563225409305
+      Shield_Off_75: 918876377614258829
+      Shield_Off_76: -6401681457470253830
+      Shield_Off_77: -8657666372069715675
+      Shield_Off_78: 4818352791681944737
+      Shield_Off_79: 8887611873103382041
+      Shield_Off_8: 773590562158089070
+      Shield_Off_80: -434849872028664935
+      Shield_Off_81: 820296105574169717
+      Shield_Off_82: -4838923436042202836
+      Shield_Off_83: -7655559097934625946
+      Shield_Off_84: -5084636126889239718
+      Shield_Off_85: 9071185197288624887
+      Shield_Off_86: -7940655417815496308
+      Shield_Off_87: 1744988472945700741
+      Shield_Off_88: 4157035278472094390
+      Shield_Off_89: -8109620572044037799
+      Shield_Off_9: -7722795625020892728
+      Shield_Off_90: -6551477946914915727
+      Shield_Off_91: 5515731677522367060
+      Shield_Off_92: -3819282968082752194
+      Shield_Off_93: -2011907098983926191
+      Shield_Off_94: 2971490240779343664
+      Shield_Off_95: 3270740632581398328
+      Shield_Off_96: -3284412690485112180
+      Shield_Off_97: -8731844956064194639
+      Shield_Off_98: -1991043200543679048
+      Shield_Off_99: -5375285889568129085
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

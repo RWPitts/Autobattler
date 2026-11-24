@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Autobattler.Simulation
 {
     /// <summary>Decides whether a unit can cast this tick and, when it does, queues the ability's effects.</summary>
@@ -66,7 +68,7 @@ namespace Autobattler.Simulation
             BattleUnit target = intent.Target;
             state.Emit(BattleEvent.Cast(state.Tick, caster.Id, target.Id));
             caster.ResetMana();
-            caster.AttackCooldown = caster.Definition.AttackInterval;
+            caster.AttackCooldown = caster.AttackInterval;
 
             foreach (AbilityEffect effect in caster.Ability.Effects)
             {
@@ -76,7 +78,18 @@ namespace Autobattler.Simulation
                         DealDamage(caster, target, effect);
                         break;
                     case AbilityEffectKind.Heal:
-                        effects.AddHeal(caster, target, caster.ScaleByRank(effect.Amount));
+                        foreach (BattleUnit ally in AlliesReached(caster, target))
+                        {
+                            effects.AddHeal(caster, ally, caster.ScaleByRank(effect.Amount));
+                        }
+
+                        break;
+                    case AbilityEffectKind.Shield:
+                        foreach (BattleUnit ally in AlliesReached(caster, target))
+                        {
+                            effects.AddShield(caster, ally, caster.ScaleByRank(effect.Amount));
+                        }
+
                         break;
                     case AbilityEffectKind.Leap:
                         caster.Target = target;
@@ -91,6 +104,24 @@ namespace Autobattler.Simulation
             }
         }
 
+        /// <summary>The allies a heal or shield reaches: the target alone, or for Sanctuary-style abilities the caster and every living ally next to it, in unit order.</summary>
+        private IEnumerable<BattleUnit> AlliesReached(BattleUnit caster, BattleUnit target)
+        {
+            if (caster.Ability.Targeting != AbilityTargeting.SelfAndAdjacentAllies)
+            {
+                yield return target;
+                yield break;
+            }
+
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit.IsAlive && unit.Team == caster.Team && BattleGrid.Distance(caster.Cell, unit.Cell) <= 1)
+                {
+                    yield return unit;
+                }
+            }
+        }
+
         private BattleUnit FindTarget(BattleUnit caster, AbilityDefinition ability)
         {
             switch (ability.Targeting)
@@ -100,6 +131,8 @@ namespace Autobattler.Simulation
                     return inRange ? caster.Target : null;
                 case AbilityTargeting.MostHurtAlly:
                     return Targeting.FindMostHurtAlly(state, caster);
+                case AbilityTargeting.SelfAndAdjacentAllies:
+                    return caster;
                 default:
                     return Targeting.FindBacklineEnemy(state, caster);
             }

@@ -92,6 +92,7 @@ namespace Autobattler.Simulation
             }
 
             pending.ApplyAll();
+            PassiveRules.AnnounceRage(state);
             ResolveDeaths();
         }
 
@@ -117,9 +118,9 @@ namespace Autobattler.Simulation
             int baseDamage = isBackstab ? attacker.AttackDamage * SimulationRules.BACKSTAB_MULTIPLIER : attacker.AttackDamage;
 
             state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
-            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab);
+            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
-            attacker.AttackCooldown = definition.AttackInterval;
+            attacker.AttackCooldown = attacker.AttackInterval;
         }
 
         private void TakeStep(BattleUnit unit, UnitIntent intent)
@@ -169,6 +170,11 @@ namespace Autobattler.Simulation
                 if (unit.MoveCooldown > 0)
                 {
                     unit.MoveCooldown--;
+                }
+
+                if (unit.Shield > 0 && unit.ShieldFadesTick == state.Tick)
+                {
+                    state.Emit(BattleEvent.ShieldEnded(state.Tick, unit.Id, unit.FadeShield()));
                 }
 
                 foreach (StatusKind kind in ALL_STATUS_KINDS)

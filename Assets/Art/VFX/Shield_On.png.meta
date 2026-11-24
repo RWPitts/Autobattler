@@ -1,0 +1,1591 @@
+fileFormatVersion: 2
+guid: 5bbe3ff9ee6cbc942a6f1bc200747b11
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 923143492982707937
+    second: Shield_On_0
+  - first:
+      213: -2456722345124922224
+    second: Shield_On_1
+  - first:
+      213: -2200414748170305589
+    second: Shield_On_2
+  - first:
+      213: -4081641111060816348
+    second: Shield_On_3
+  - first:
+      213: 4838326157847459959
+    second: Shield_On_4
+  - first:
+      213: 4853961879978620412
+    second: Shield_On_5
+  - first:
+      213: 3104577736944231754
+    second: Shield_On_6
+  - first:
+      213: 4829673853585161487
+    second: Shield_On_7
+  - first:
+      213: -780976153722461214
+    second: Shield_On_8
+  - first:
+      213: 3050777123101538240
+    second: Shield_On_9
+  - first:
+      213: -1427060033819240048
+    second: Shield_On_10
+  - first:
+      213: 7111946149865643369
+    second: Shield_On_11
+  - first:
+      213: 899311126427906950
+    second: Shield_On_12
+  - first:
+      213: 5547805200137705154
+    second: Shield_On_13
+  - first:
+      213: 179064809630237411
+    second: Shield_On_14
+  - first:
+      213: -5728787716161152004
+    second: Shield_On_15
+  - first:
+      213: -2076313645762687252
+    second: Shield_On_16
+  - first:
+      213: 4360164292250018201
+    second: Shield_On_17
+  - first:
+      213: -5495038312929102275
+    second: Shield_On_18
+  - first:
+      213: 7611026563026025706
+    second: Shield_On_19
+  - first:
+      213: -3985461134659688689
+    second: Shield_On_20
+  - first:
+      213: 7383451249071036541
+    second: Shield_On_21
+  - first:
+      213: -2947706596232076348
+    second: Shield_On_22
+  - first:
+      213: -3104519663451519001
+    second: Shield_On_23
+  - first:
+      213: -2448218969292231767
+    second: Shield_On_24
+  - first:
+      213: -7592752662002757891
+    second: Shield_On_25
+  - first:
+      213: -6906608771095957269
+    second: Shield_On_26
+  - first:
+      213: 1892749178450970661
+    second: Shield_On_27
+  - first:
+      213: 5890858067611243190
+    second: Shield_On_28
+  - first:
+      213: -2136333799353310001
+    second: Shield_On_29
+  - first:
+      213: 5686981252696016698
+    second: Shield_On_30
+  - first:
+      213: -5271767979946614202
+    second: Shield_On_31
+  - first:
+      213: -237865374346975917
+    second: Shield_On_32
+  - first:
+      213: -6527752113451941587
+    second: Shield_On_33
+  - first:
+      213: -6527454118295030206
+    second: Shield_On_34
+  - first:
+      213: 1142242872215657813
+    second: Shield_On_35
+  - first:
+      213: 594680940980507534
+    second: Shield_On_36
+  - first:
+      213: 8594209975341137689
+    second: Shield_On_37
+  - first:
+      213: 5185488071874640158
+    second: Shield_On_38
+  - first:
+      213: -6124639759025769449
+    second: Shield_On_39
+  - first:
+      213: -4523526675807538741
+    second: Shield_On_40
+  - first:
+      213: -2375167212160151767
+    second: Shield_On_41
+  - first:
+      213: -4743245194228878459
+    second: Shield_On_42
+  - first:
+      213: -2469614352559697841
+    second: Shield_On_43
+  - first:
+      213: 6643321824695713353
+    second: Shield_On_44
+  - first:
+      213: 3523568489002596
+    second: Shield_On_45
+  - first:
+      213: -7118940740739230636
+    second: Shield_On_46
+  - first:
+      213: 684848243230476736
+    second: Shield_On_47
+  - first:
+      213: 4107028538788587389
+    second: Shield_On_48
+  - first:
+      213: 6050338517702491558
+    second: Shield_On_49
+  - first:
+      213: 4730685049324200068
+    second: Shield_On_50
+  - first:
+      213: -2281745267620198583
+    second: Shield_On_51
+  - first:
+      213: -1275067653325821378
+    second: Shield_On_52
+  - first:
+      213: 5210564820065172325
+    second: Shield_On_53
+  - first:
+      213: 4869549883667550062
+    second: Shield_On_54
+  - first:
+      213: 7299962785019555394
+    second: Shield_On_55
+  - first:
+      213: -7568371184428786917
+    second: Shield_On_56
+  - first:
+      213: -1137096223609341297
+    second: Shield_On_57
+  - first:
+      213: 776579940639864066
+    second: Shield_On_58
+  - first:
+      213: -5689616628946696873
+    second: Shield_On_59
+  - first:
+      213: -6486472550221489244
+    second: Shield_On_60
+  - first:
+      213: 610961298068768060
+    second: Shield_On_61
+  - first:
+      213: -7267049332539179212
+    second: Shield_On_62
+  - first:
+      213: 7035734342935817386
+    second: Shield_On_63
+  - first:
+      213: -4901541695573399613
+    second: Shield_On_64
+  - first:
+      213: -5585819490307601017
+    second: Shield_On_65
+  - first:
+      213: 7921829756288751124
+    second: Shield_On_66
+  - first:
+      213: 3440725144605080968
+    second: Shield_On_67
+  - first:
+      213: -196811398633502087
+    second: Shield_On_68
+  - first:
+      213: 8553855685302706783
+    second: Shield_On_69
+  - first:
+      213: 3409488576464533044
+    second: Shield_On_70
+  - first:
+      213: -6567525815708079053
+    second: Shield_On_71
+  - first:
+      213: 4829658708451594016
+    second: Shield_On_72
+  - first:
+      213: -7902026867043638629
+    second: Shield_On_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Shield_On_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29fd8c967b1498747838d930182463d1
+      internalID: 53839783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 47a450eef7e2c2c408b964c23c21e207
+      internalID: 1044958992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5e5e84197c965842904847aeda64f41
+      internalID: 776721081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 051fc9877dbef2c459c3f8677e28481c
+      internalID: -1837494959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ad20aa7bea8d30499cde04c0cb0f753
+      internalID: -1082204683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e9f73819a9f7fe448c11a77ea932fa7
+      internalID: 351579223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b7fee9132b965e4496e51b8eb3a6b49
+      internalID: -170708685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dfbfb1eb9d5a474084cda80f8f7c7df
+      internalID: -1075784071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc17da862996f2a42bc25466739ecc81
+      internalID: -392388669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78c0599c0be0fea4b93e63a52d008f4f
+      internalID: -1902818634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe3989cd645f9af419606ffbcd402df7
+      internalID: -1427060033819240048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2170c6ccd1b31744fae8c3bc129a1d80
+      internalID: 7111946149865643369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9305ff326d30663458e6c101b55af22e
+      internalID: 899311126427906950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18d3ebccfb7ee6d4da978d7a64adf274
+      internalID: 5547805200137705154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0529eb041a9dba14fa3c308d86aeb39e
+      internalID: 179064809630237411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa0d0c889e5fdfe47bfdd76b363c7583
+      internalID: -5728787716161152004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1cf48716a79c33449abbd4ea1bda402
+      internalID: -2076313645762687252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16a6c603606b5674c824de79ed3e6b6a
+      internalID: 4360164292250018201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c12eeb806e56c9c4ebee15d53948c215
+      internalID: -5495038312929102275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63f5a24b8636e184181240ebad3cd2ec
+      internalID: 7611026563026025706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac47eba8ef33bf743a96ed1da780b4f4
+      internalID: -3985461134659688689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f44a043079545840b6b561318711a2c
+      internalID: 7383451249071036541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4562e5c763e89e0478d70e2a05f94ff5
+      internalID: -2947706596232076348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8765503256608db4c87db35ced802f22
+      internalID: -3104519663451519001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 94d89f4a89e5ad04d9f0e435693a95bf
+      internalID: -2448218969292231767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4427975644f971945b2e9d0ec987f679
+      internalID: -7592752662002757891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ec35da6865f44148a6081541f7b513e
+      internalID: -6906608771095957269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d053de7307d2cfb4c8586ed0074d4d83
+      internalID: 1892749178450970661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccaa0ce06a51e124987eae308c27532e
+      internalID: 5890858067611243190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44f61f29401c11048be2e3363addf576
+      internalID: -2136333799353310001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a7d80601e4de5a4bb1cfcc3df3f7c26
+      internalID: 5686981252696016698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46822c8a70d573b4fb26eddc230e6a2c
+      internalID: -5271767979946614202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685de132384ab0c43a26636dc9118388
+      internalID: -237865374346975917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b37001e13c59faf499cec487349ed474
+      internalID: -6527752113451941587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: adafd5bba26595d4293a786a69c31e7f
+      internalID: -6527454118295030206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ded3077ec69fc8e4b92c89f650073e99
+      internalID: 1142242872215657813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2abd95a34e7d4564fa3488aaae35298a
+      internalID: 594680940980507534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c8ae4c8a20906e48ac0bd7d7bf79f0f
+      internalID: 8594209975341137689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8279e3c6d3a168843b0bb2c0ac362f74
+      internalID: 5185488071874640158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f94b8f5c998f14d4bb3b3de4a58195cc
+      internalID: -6124639759025769449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 468d6cbbe12b06348bf1cb38ae824176
+      internalID: -4523526675807538741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3eabf18c9faa5ff4da7cae8d12102947
+      internalID: -2375167212160151767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f78531eea10357d438d5434e6e27c1bb
+      internalID: -4743245194228878459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 131a826db7332744f8cc64f0ecb6f34e
+      internalID: -2469614352559697841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8aa19db1b193f71479749f93987225c7
+      internalID: 6643321824695713353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c5fa17c3756cf54d80e00465ee9991b
+      internalID: 3523568489002596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 445a9275a21f3cc4e9ecc63cb872094a
+      internalID: -7118940740739230636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b747667025f76eb4ebb959cd22f7e20e
+      internalID: 684848243230476736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46a8bf8210d9ab84795dd7e39c33ba46
+      internalID: 4107028538788587389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 201ee1003ced0bd419b7dd5da67cf539
+      internalID: 6050338517702491558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0bf8ee05d832f44a893b311e83509f1
+      internalID: 4730685049324200068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6244547036d33084b910722e1bce60e2
+      internalID: -2281745267620198583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Shield_On_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6931a3f247b1d674695a71d4d7460f23
+      internalID: -1275067653325821378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 72da04bb51579934da903fe76552f3ec
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Shield_On_0: 923143492982707937
+      Shield_On_00: 53839783
+      Shield_On_01: 1044958992
+      Shield_On_02: 776721081
+      Shield_On_03: -1837494959
+      Shield_On_04: -1082204683
+      Shield_On_05: 351579223
+      Shield_On_06: -170708685
+      Shield_On_07: -1075784071
+      Shield_On_08: -392388669
+      Shield_On_09: -1902818634
+      Shield_On_1: -2456722345124922224
+      Shield_On_10: -1427060033819240048
+      Shield_On_11: 7111946149865643369
+      Shield_On_12: 899311126427906950
+      Shield_On_13: 5547805200137705154
+      Shield_On_14: 179064809630237411
+      Shield_On_15: -5728787716161152004
+      Shield_On_16: -2076313645762687252
+      Shield_On_17: 4360164292250018201
+      Shield_On_18: -5495038312929102275
+      Shield_On_19: 7611026563026025706
+      Shield_On_2: -2200414748170305589
+      Shield_On_20: -3985461134659688689
+      Shield_On_21: 7383451249071036541
+      Shield_On_22: -2947706596232076348
+      Shield_On_23: -3104519663451519001
+      Shield_On_24: -2448218969292231767
+      Shield_On_25: -7592752662002757891
+      Shield_On_26: -6906608771095957269
+      Shield_On_27: 1892749178450970661
+      Shield_On_28: 5890858067611243190
+      Shield_On_29: -2136333799353310001
+      Shield_On_3: -4081641111060816348
+      Shield_On_30: 5686981252696016698
+      Shield_On_31: -5271767979946614202
+      Shield_On_32: -237865374346975917
+      Shield_On_33: -6527752113451941587
+      Shield_On_34: -6527454118295030206
+      Shield_On_35: 1142242872215657813
+      Shield_On_36: 594680940980507534
+      Shield_On_37: 8594209975341137689
+      Shield_On_38: 5185488071874640158
+      Shield_On_39: -6124639759025769449
+      Shield_On_4: 4838326157847459959
+      Shield_On_40: -4523526675807538741
+      Shield_On_41: -2375167212160151767
+      Shield_On_42: -4743245194228878459
+      Shield_On_43: -2469614352559697841
+      Shield_On_44: 6643321824695713353
+      Shield_On_45: 3523568489002596
+      Shield_On_46: -7118940740739230636
+      Shield_On_47: 684848243230476736
+      Shield_On_48: 4107028538788587389
+      Shield_On_49: 6050338517702491558
+      Shield_On_5: 4853961879978620412
+      Shield_On_50: 4730685049324200068
+      Shield_On_51: -2281745267620198583
+      Shield_On_52: -1275067653325821378
+      Shield_On_53: 5210564820065172325
+      Shield_On_54: 4869549883667550062
+      Shield_On_55: 7299962785019555394
+      Shield_On_56: -7568371184428786917
+      Shield_On_57: -1137096223609341297
+      Shield_On_58: 776579940639864066
+      Shield_On_59: -5689616628946696873
+      Shield_On_6: 3104577736944231754
+      Shield_On_60: -6486472550221489244
+      Shield_On_61: 610961298068768060
+      Shield_On_62: -7267049332539179212
+      Shield_On_63: 7035734342935817386
+      Shield_On_64: -4901541695573399613
+      Shield_On_65: -5585819490307601017
+      Shield_On_66: 7921829756288751124
+      Shield_On_67: 3440725144605080968
+      Shield_On_68: -196811398633502087
+      Shield_On_69: 8553855685302706783
+      Shield_On_7: 4829673853585161487
+      Shield_On_70: 3409488576464533044
+      Shield_On_71: -6567525815708079053
+      Shield_On_72: 4829658708451594016
+      Shield_On_73: -7902026867043638629
+      Shield_On_8: -780976153722461214
+      Shield_On_9: 3050777123101538240
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

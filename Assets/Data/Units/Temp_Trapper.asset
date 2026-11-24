@@ -10,38 +10,39 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Druid
+  m_Name: Temp_Trapper
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_druid.name
-  unitClass: 2
+  nameKey: unit.trapper.name
+  unitClass: 5
   originKey: 
-  cost: 3
-  bodySprite: {fileID: 21300000, guid: 6d19e1e934d8ab2518d1c758ca68326f, type: 3}
-  maxHp: 560
-  attackDamage: 36
-  attackDamageType: 1
-  armor: 0
-  magicResist: 15
-  attackRange: 3
-  attackInterval: 20
+  cost: 1
+  bodySprite: {fileID: 21300000, guid: d9d022427e3f5dc47998581b7757c01c, type: 3}
+  maxHp: 280
+  attackDamage: 26
+  attackDamageType: 0
+  armor: 5
+  magicResist: 0
+  attackRange: 4
+  attackInterval: 15
   moveInterval: 10
   critEvery: 4
-  maxMana: 60
+  maxMana: 100
   passive: 0
-  abilityNameKey: ability.temp_entangle.name
+  passiveAmount: 0
+  abilityNameKey: ability.temp_pinning_shot.name
   abilityTargeting: 0
   abilityEffects:
   - kind: 0
-    damageType: 1
-    amount: 170
-    radius: 0
-  - kind: 4
     damageType: 0
     amount: 60
     radius: 0
+  - kind: 4
+    damageType: 0
+    amount: 40
+    radius: 0
   effects:
-    attackEffect: orb_wind
-    attackImpact: impact_wind
+    attackEffect: 
+    attackImpact: hit_impact
     abilityCast: 
-    abilityProjectile: orb_wind
-    abilityImpact: impact_poison
+    abilityProjectile: 
+    abilityImpact: hit_impact

@@ -82,7 +82,7 @@ namespace Autobattler.Tests
         public void EveryTeamFightsWithoutErrors()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH);
-            var player = new TeamSetup(new[] { new UnitPlacement(catalog.DefinitionOf("unit.temp_paladin.name"), 1, new Cell(3, 2)) });
+            var player = new TeamSetup(new[] { new UnitPlacement(catalog.DefinitionOf("unit.crusader.name"), 1, new Cell(3, 2)) });
 
             for (int round = 1; round <= enemies.Count; round++)
             {

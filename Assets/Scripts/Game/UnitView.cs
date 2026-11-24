@@ -101,6 +101,13 @@ namespace Autobattler
         [SerializeField, Range(0f, 1f), Tooltip("How far toward the stun colour a stunned unit is tinted (1 is fully grey).")]
         private float stunTintAmount = 0.75f;
 
+        [Header("Rage")]
+        [SerializeField, Tooltip("The colour a raging unit is tinted toward.")]
+        private Color rageColor = new Color(1f, 0.25f, 0.2f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward the rage colour a raging unit is tinted (1 is fully red).")]
+        private float rageTintAmount = 0.45f;
+
         private UnitDisplayState state;
         private int maxHp;
         private int maxMana;
@@ -114,6 +121,7 @@ namespace Autobattler
         private Color flashColor = Color.white;
         private Color shownFlashColor = Color.white;
         private bool isStunned;
+        private bool isRaging;
         private bool isRooted;
         private bool isDying;
         private bool isFinished;
@@ -168,6 +176,7 @@ namespace Autobattler
         {
             state = new UnitDisplayState(maxHp, maxMana, isWounded);
             isStunned = false;
+            isRaging = false;
             isRooted = false;
             isDying = false;
             isFinished = false;
@@ -269,6 +278,16 @@ namespace Autobattler
                 rootRing.enabled = active && !isDying;
             }
         }
+
+        /// <summary>A raging unit is tinted red while its rage lasts.</summary>
+        public void SetRage(bool active)
+        {
+            isRaging = active;
+            RefreshColor();
+        }
+
+        /// <summary>The shield and HP the unit shows right now (they follow the events that have been applied).</summary>
+        public UnitDisplayState DisplayState => state;
 
         public void Die(float startTime)
         {
@@ -428,7 +447,8 @@ namespace Autobattler
 
         private void RefreshColor()
         {
-            body.color = isStunned ? Color.Lerp(teamColor, stunColor, stunTintAmount) : teamColor;
+            Color color = isRaging ? Color.Lerp(teamColor, rageColor, rageTintAmount) : teamColor;
+            body.color = isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;
         }
     }
 }

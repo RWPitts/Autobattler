@@ -10,34 +10,31 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
-  m_Name: Temp_Barbarian
+  m_Name: Temp_Bramblekin
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
-  nameKey: unit.temp_barbarian.name
-  unitClass: 7
-  originKey: 
+  nameKey: unit.bramblekin.name
+  unitClass: 2
+  originKey:
   cost: 1
-  bodySprite: {fileID: 21300000, guid: 5ebc22cf7e04710186517a85d1b23388, type: 3}
-  maxHp: 400
-  attackDamage: 24
+  bodySprite: {fileID: 21300000, guid: 6d19e1e934d8ab2518d1c758ca68326f, type: 3}
+  maxHp: 420
+  attackDamage: 16
   attackDamageType: 0
-  armor: 15
-  magicResist: 0
+  armor: 20
+  magicResist: 10
   attackRange: 1
-  attackInterval: 22
+  attackInterval: 20
   moveInterval: 10
   critEvery: 4
-  maxMana: 70
-  passive: 0
-  abilityNameKey: ability.temp_cleave.name
+  maxMana: 0
+  passive: 4
+  passiveAmount: 14
+  abilityNameKey: 
   abilityTargeting: 0
-  abilityEffects:
-  - kind: 0
-    damageType: 0
-    amount: 55
-    radius: 1
+  abilityEffects: []
   effects:
-    attackEffect: slash_barbarian
-    attackImpact: 
+    attackEffect: 
+    attackImpact: impact_wind
     abilityCast: 
-    abilityProjectile: slash_cleave
-    abilityImpact: shockwave
+    abilityProjectile:
+    abilityImpact:

@@ -22,7 +22,8 @@ namespace Autobattler.Simulation
             int maxMana = SimulationRules.DEFAULT_MAX_MANA,
             int classId = 0,
             AbilityDefinition ability = null,
-            UnitPassive passive = UnitPassive.None)
+            UnitPassive passive = UnitPassive.None,
+            int passiveAmount = 0)
         {
             RequireAtLeast(maxHp, 1, nameof(maxHp));
             RequireAtLeast(attackDamage, 1, nameof(attackDamage));
@@ -34,6 +35,7 @@ namespace Autobattler.Simulation
             RequireAtLeast(critEvery, 0, nameof(critEvery));
             RequireAtLeast(maxMana, 0, nameof(maxMana));
             RequireAtLeast(classId, 0, nameof(classId));
+            RequireAtLeast(passiveAmount, 0, nameof(passiveAmount));
             if (classId >= SimulationRules.MAX_CLASSES)
             {
                 throw new ArgumentOutOfRangeException(nameof(classId));
@@ -53,6 +55,7 @@ namespace Autobattler.Simulation
             ClassId = classId;
             Ability = ability;
             Passive = passive;
+            PassiveAmount = passiveAmount;
         }
 
         public string Name { get; }
@@ -80,6 +83,12 @@ namespace Autobattler.Simulation
         public int ClassId { get; }
         public AbilityDefinition Ability { get; }
         public UnitPassive Passive { get; }
+
+        /// <summary>
+        /// The passive's number at rank 1, scaled by rank like an ability amount: the damage Thorns returns per hit,
+        /// or the HP Death Ward heals on top of its 1 HP. The other passives have no number.
+        /// </summary>
+        public int PassiveAmount { get; }
 
         private static void RequireAtLeast(int value, int minimum, string name)
         {
