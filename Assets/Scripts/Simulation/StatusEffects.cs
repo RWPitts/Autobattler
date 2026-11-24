@@ -3,28 +3,34 @@ using System;
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The stun and root on one unit. A status applied on tick t for n ticks is active on ticks t+1 to t+n and
-    /// ends at the end of tick t+n. Applying it again extends it; it never stacks.
+    /// The stun, root, freeze and hex on one unit. A status applied on tick t for n ticks is active on ticks t+1 to
+    /// t+n and ends at the end of tick t+n. Applying it again extends it; it never stacks.
     /// </summary>
     internal sealed class StatusEffects
     {
         private const int INACTIVE = -1;
 
-        private readonly int[] lastActiveTicks = { INACTIVE, INACTIVE };
+        private readonly int[] lastActiveTicks = NewInactiveTicks();
 
         public bool IsActive(StatusKind kind, int tick)
         {
             return tick <= lastActiveTicks[(int)kind];
         }
 
-        public bool IsStunned(int tick)
+        /// <summary>Stunned or frozen: no moving, attacking or casting.</summary>
+        public bool CannotAct(int tick)
         {
-            return IsActive(StatusKind.Stun, tick);
+            return IsActive(StatusKind.Stun, tick) || IsActive(StatusKind.Freeze, tick);
         }
 
         public bool CanMove(int tick)
         {
-            return !IsActive(StatusKind.Stun, tick) && !IsActive(StatusKind.Root, tick);
+            return !CannotAct(tick) && !IsActive(StatusKind.Root, tick);
+        }
+
+        public bool IsHexed(int tick)
+        {
+            return IsActive(StatusKind.Hex, tick);
         }
 
         public void Apply(StatusKind kind, int tick, int ticks)
@@ -44,6 +50,13 @@ namespace Autobattler.Simulation
 
             lastActiveTicks[index] = INACTIVE;
             return true;
+        }
+
+        private static int[] NewInactiveTicks()
+        {
+            var ticks = new int[Enum.GetValues(typeof(StatusKind)).Length];
+            Array.Fill(ticks, INACTIVE);
+            return ticks;
         }
     }
 }

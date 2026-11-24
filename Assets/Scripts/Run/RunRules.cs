@@ -97,7 +97,7 @@ namespace Autobattler.Run
         // Bringing back a unit that died costs hearts by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9.
         public const int BRING_BACK_RANKS_PER_COST = 3;
 
-        public const int SAVE_VERSION = 3;
+        public const int SAVE_VERSION = 4;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 

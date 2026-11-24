@@ -1,0 +1,1849 @@
+fileFormatVersion: 2
+guid: 7e7ac986a6035e8428790d92934cde81
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5305640924334261654
+    second: Poison_Cloud_A_0
+  - first:
+      213: -8464301868751965896
+    second: Poison_Cloud_A_1
+  - first:
+      213: -5669928810485587503
+    second: Poison_Cloud_A_2
+  - first:
+      213: 7734151400045946431
+    second: Poison_Cloud_A_3
+  - first:
+      213: -578893176629123588
+    second: Poison_Cloud_A_4
+  - first:
+      213: -1822882834044673035
+    second: Poison_Cloud_A_5
+  - first:
+      213: 4129820229767037846
+    second: Poison_Cloud_A_6
+  - first:
+      213: 1767309458383491195
+    second: Poison_Cloud_A_7
+  - first:
+      213: 9125115028587130430
+    second: Poison_Cloud_A_8
+  - first:
+      213: -2047422386530109541
+    second: Poison_Cloud_A_9
+  - first:
+      213: 2392602232295345423
+    second: Poison_Cloud_A_10
+  - first:
+      213: 1560811506163787860
+    second: Poison_Cloud_A_11
+  - first:
+      213: -6917141269599132803
+    second: Poison_Cloud_A_12
+  - first:
+      213: -8001791080659837779
+    second: Poison_Cloud_A_13
+  - first:
+      213: -4428816654639723114
+    second: Poison_Cloud_A_14
+  - first:
+      213: -3197917334579978351
+    second: Poison_Cloud_A_15
+  - first:
+      213: 5493159284793770801
+    second: Poison_Cloud_A_16
+  - first:
+      213: -2407640782875604417
+    second: Poison_Cloud_A_17
+  - first:
+      213: -2724273438532991592
+    second: Poison_Cloud_A_18
+  - first:
+      213: -7545278476397591192
+    second: Poison_Cloud_A_19
+  - first:
+      213: 8504004589584101683
+    second: Poison_Cloud_A_20
+  - first:
+      213: 2673424083297589179
+    second: Poison_Cloud_A_21
+  - first:
+      213: -4809038140221834512
+    second: Poison_Cloud_A_22
+  - first:
+      213: -2284940588439732586
+    second: Poison_Cloud_A_23
+  - first:
+      213: -1883895026892456512
+    second: Poison_Cloud_A_24
+  - first:
+      213: -4294625786611987292
+    second: Poison_Cloud_A_25
+  - first:
+      213: -3188223639019870110
+    second: Poison_Cloud_A_26
+  - first:
+      213: 176997251307282376
+    second: Poison_Cloud_A_27
+  - first:
+      213: 2933974686726799768
+    second: Poison_Cloud_A_28
+  - first:
+      213: -8950533089936223236
+    second: Poison_Cloud_A_29
+  - first:
+      213: 2803424489841543592
+    second: Poison_Cloud_A_30
+  - first:
+      213: 7648629321057827497
+    second: Poison_Cloud_A_31
+  - first:
+      213: -4773460319644045421
+    second: Poison_Cloud_A_32
+  - first:
+      213: 5322747037812858244
+    second: Poison_Cloud_A_33
+  - first:
+      213: 8870772112582283658
+    second: Poison_Cloud_A_34
+  - first:
+      213: -4052961934168089569
+    second: Poison_Cloud_A_35
+  - first:
+      213: -5252254129911810068
+    second: Poison_Cloud_A_36
+  - first:
+      213: 8202150701700291529
+    second: Poison_Cloud_A_37
+  - first:
+      213: -1763863786931896925
+    second: Poison_Cloud_A_38
+  - first:
+      213: 1857106109688170526
+    second: Poison_Cloud_A_39
+  - first:
+      213: 5213617750220225091
+    second: Poison_Cloud_A_40
+  - first:
+      213: -5515918913971316004
+    second: Poison_Cloud_A_41
+  - first:
+      213: -7457119991607468986
+    second: Poison_Cloud_A_42
+  - first:
+      213: 8722871822302435929
+    second: Poison_Cloud_A_43
+  - first:
+      213: -8042540663971171968
+    second: Poison_Cloud_A_44
+  - first:
+      213: -2553925850085560234
+    second: Poison_Cloud_A_45
+  - first:
+      213: 6051440629798984933
+    second: Poison_Cloud_A_46
+  - first:
+      213: 908889612509167769
+    second: Poison_Cloud_A_47
+  - first:
+      213: -3273825859689318624
+    second: Poison_Cloud_A_48
+  - first:
+      213: -8193349911833449854
+    second: Poison_Cloud_A_49
+  - first:
+      213: -6400025556261099474
+    second: Poison_Cloud_A_50
+  - first:
+      213: -8723671364078376309
+    second: Poison_Cloud_A_51
+  - first:
+      213: -1919509737101603752
+    second: Poison_Cloud_A_52
+  - first:
+      213: -5227541806641881803
+    second: Poison_Cloud_A_53
+  - first:
+      213: -573403946161793451
+    second: Poison_Cloud_A_54
+  - first:
+      213: 4028964754359465385
+    second: Poison_Cloud_A_55
+  - first:
+      213: -541821138837352309
+    second: Poison_Cloud_A_56
+  - first:
+      213: -9016294636731903359
+    second: Poison_Cloud_A_57
+  - first:
+      213: -5534986138540893153
+    second: Poison_Cloud_A_58
+  - first:
+      213: -6213473771181029968
+    second: Poison_Cloud_A_59
+  - first:
+      213: -8782316563844813861
+    second: Poison_Cloud_A_60
+  - first:
+      213: 5880354865773037402
+    second: Poison_Cloud_A_61
+  - first:
+      213: 6487040415209822582
+    second: Poison_Cloud_A_62
+  - first:
+      213: 1755136385329904726
+    second: Poison_Cloud_A_63
+  - first:
+      213: -3996544513965965168
+    second: Poison_Cloud_A_64
+  - first:
+      213: -753658215153275390
+    second: Poison_Cloud_A_65
+  - first:
+      213: -518199349779598120
+    second: Poison_Cloud_A_66
+  - first:
+      213: 5472494021804022183
+    second: Poison_Cloud_A_67
+  - first:
+      213: 541543874078727804
+    second: Poison_Cloud_A_68
+  - first:
+      213: -7619489076979046017
+    second: Poison_Cloud_A_69
+  - first:
+      213: 3756418353117261152
+    second: Poison_Cloud_A_70
+  - first:
+      213: 2897847149361223976
+    second: Poison_Cloud_A_71
+  - first:
+      213: -2063395599463295088
+    second: Poison_Cloud_A_72
+  - first:
+      213: -9102250350953247755
+    second: Poison_Cloud_A_73
+  - first:
+      213: -946849543800081970
+    second: Poison_Cloud_A_74
+  - first:
+      213: -4084916637697599448
+    second: Poison_Cloud_A_75
+  - first:
+      213: -5284549530741188414
+    second: Poison_Cloud_A_76
+  - first:
+      213: 4968646566120914989
+    second: Poison_Cloud_A_77
+  - first:
+      213: -157572618440319353
+    second: Poison_Cloud_A_78
+  - first:
+      213: 8860759369272773347
+    second: Poison_Cloud_A_79
+  - first:
+      213: 1248620949443151208
+    second: Poison_Cloud_A_80
+  - first:
+      213: -7733695312015688142
+    second: Poison_Cloud_A_81
+  - first:
+      213: -4979736632474051188
+    second: Poison_Cloud_A_82
+  - first:
+      213: -7708948199369493581
+    second: Poison_Cloud_A_83
+  - first:
+      213: -3172247491471897784
+    second: Poison_Cloud_A_84
+  - first:
+      213: 571958970614044240
+    second: Poison_Cloud_A_85
+  - first:
+      213: 3010566158465638164
+    second: Poison_Cloud_A_86
+  - first:
+      213: -3954792766711554706
+    second: Poison_Cloud_A_87
+  - first:
+      213: 1219410991593040585
+    second: Poison_Cloud_A_88
+  - first:
+      213: 1152415903806048699
+    second: Poison_Cloud_A_89
+  - first:
+      213: 3064530458824616204
+    second: Poison_Cloud_A_90
+  - first:
+      213: -6506439876072806140
+    second: Poison_Cloud_A_91
+  - first:
+      213: 2964024126034669442
+    second: Poison_Cloud_A_92
+  - first:
+      213: 263243675941293320
+    second: Poison_Cloud_A_93
+  - first:
+      213: -1250903428142779302
+    second: Poison_Cloud_A_94
+  - first:
+      213: -2826246791160244957
+    second: Poison_Cloud_A_95
+  - first:
+      213: -8610088555318701041
+    second: Poison_Cloud_A_96
+  - first:
+      213: 733510316373015620
+    second: Poison_Cloud_A_97
+  - first:
+      213: 3162933852991816183
+    second: Poison_Cloud_A_98
+  - first:
+      213: -723749777320842472
+    second: Poison_Cloud_A_99
+  - first:
+      213: -1244850686528442637
+    second: Poison_Cloud_A_100
+  - first:
+      213: 1312103253941371806
+    second: Poison_Cloud_A_101
+  - first:
+      213: 6842115877620710072
+    second: Poison_Cloud_A_102
+  - first:
+      213: -7428911582676655523
+    second: Poison_Cloud_A_103
+  - first:
+      213: -8704388466399769533
+    second: Poison_Cloud_A_104
+  - first:
+      213: -5731457781992659835
+    second: Poison_Cloud_A_105
+  - first:
+      213: -44053852901315080
+    second: Poison_Cloud_A_106
+  - first:
+      213: -5100116084530960764
+    second: Poison_Cloud_A_107
+  - first:
+      213: -5477897988616456450
+    second: Poison_Cloud_A_108
+  - first:
+      213: -2240846167085812498
+    second: Poison_Cloud_A_109
+  - first:
+      213: 5480535219793108034
+    second: Poison_Cloud_A_110
+  - first:
+      213: -1572173812805696301
+    second: Poison_Cloud_A_111
+  - first:
+      213: -6155565251686426786
+    second: Poison_Cloud_A_112
+  - first:
+      213: 7176498600072311203
+    second: Poison_Cloud_A_113
+  - first:
+      213: 4981572567681795959
+    second: Poison_Cloud_A_114
+  - first:
+      213: 550535924336931786
+    second: Poison_Cloud_A_115
+  - first:
+      213: -3478145530020473971
+    second: Poison_Cloud_A_116
+  - first:
+      213: -7250935812099730488
+    second: Poison_Cloud_A_117
+  - first:
+      213: 697983193207278217
+    second: Poison_Cloud_A_118
+  - first:
+      213: 7962449744123060814
+    second: Poison_Cloud_A_119
+  - first:
+      213: 9173910990221877661
+    second: Poison_Cloud_A_120
+  - first:
+      213: 1081623399293419540
+    second: Poison_Cloud_A_121
+  - first:
+      213: -5782193817898726185
+    second: Poison_Cloud_A_122
+  - first:
+      213: 8908335424237451368
+    second: Poison_Cloud_A_123
+  - first:
+      213: -8170113199777313163
+    second: Poison_Cloud_A_124
+  - first:
+      213: -4534345014219351298
+    second: Poison_Cloud_A_125
+  - first:
+      213: 8740251226748684041
+    second: Poison_Cloud_A_126
+  - first:
+      213: -2791925154052194479
+    second: Poison_Cloud_A_127
+  - first:
+      213: -4559042358008619341
+    second: Poison_Cloud_A_128
+  - first:
+      213: 6968048331875424422
+    second: Poison_Cloud_A_129
+  - first:
+      213: -8305764373679108519
+    second: Poison_Cloud_A_130
+  - first:
+      213: 8887060380770202157
+    second: Poison_Cloud_A_131
+  - first:
+      213: 436160963589199505
+    second: Poison_Cloud_A_132
+  - first:
+      213: 1659630910640471924
+    second: Poison_Cloud_A_133
+  - first:
+      213: 4092398766004061283
+    second: Poison_Cloud_A_134
+  - first:
+      213: 3618831591244287524
+    second: Poison_Cloud_A_135
+  - first:
+      213: 4657893436229258695
+    second: Poison_Cloud_A_136
+  - first:
+      213: 5763483231558696971
+    second: Poison_Cloud_A_137
+  - first:
+      213: 5154541099709620362
+    second: Poison_Cloud_A_138
+  - first:
+      213: -8422493107017060913
+    second: Poison_Cloud_A_139
+  - first:
+      213: 2717886304706909595
+    second: Poison_Cloud_A_140
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Poison_Cloud_A_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cddf4344d2984f4484f446c4cedc064
+      internalID: 5305640924334261654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe1ae3926849eb8458e991cee255bfac
+      internalID: -8464301868751965896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d8748dfbd4be36e45b0e7b6afaa86f5e
+      internalID: -5669928810485587503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22092777d843972499ebf03a6e45c10b
+      internalID: 7734151400045946431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 827b8168ec552be42b42236b7ccb4a76
+      internalID: -578893176629123588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 931949a0e856ae743a73e3727302421d
+      internalID: -1822882834044673035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f756550752ba71d4bbeab84275c879e1
+      internalID: 4129820229767037846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af527440d6f7b2744931fb2a699a0dd0
+      internalID: 1767309458383491195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 80caff52ecd76444484d0ad4f1d190e6
+      internalID: 9125115028587130430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ccc1e92e69e671844974c0a2c7cc5a70
+      internalID: -2047422386530109541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: daff6d97a34a42e4d8ba61572b856355
+      internalID: 2392602232295345423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd044cdb73d58f64480d04385820a75b
+      internalID: 1560811506163787860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e3a431b67e96074abe49713b76600de
+      internalID: -6917141269599132803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec212df1d312e3e4a9860152a7eb820c
+      internalID: -8001791080659837779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43903c5a4dca6894cb8336649bad4066
+      internalID: -4428816654639723114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc282a21c3c92d1488f6c0cebd25aca0
+      internalID: -3197917334579978351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ed08e15c876de541880966dd93e5cdf
+      internalID: 5493159284793770801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeeca9cfac3732f4181944d184536d6f
+      internalID: -2407640782875604417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9825f69c139c54642bcc5a8f2c6b7e09
+      internalID: -2724273438532991592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42f362d538a4c9c4291dd733ed106520
+      internalID: -7545278476397591192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96732852ca7a36b43a3b9f542fb921bd
+      internalID: 8504004589584101683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a839e3d641e1894a81d151003058052
+      internalID: 2673424083297589179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de4b40c5a14ab4b4bb1f52137c6db004
+      internalID: -4809038140221834512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36810e47b8b9868418679a1af7841f5d
+      internalID: -2284940588439732586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42ec30c50f7bcf0498d3da7c0881397c
+      internalID: -1883895026892456512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b01dbca0bf6aec42960ef1876df145b
+      internalID: -4294625786611987292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 75b234b47510f0240b54de818a6f947c
+      internalID: -3188223639019870110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 131574771b4d1d941aefa84a5d6ae8af
+      internalID: 176997251307282376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c129ebddd8e51e349914567df15506f8
+      internalID: 2933974686726799768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbefdc6ffca1b5e4ba799d8eda6b2a54
+      internalID: -8950533089936223236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b2637ad7eea85d5408d5cc61f7f27ce8
+      internalID: 2803424489841543592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd2448322d4068844aeeaa7ce7fb2186
+      internalID: 7648629321057827497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc7eee263cdbf7346a25b73d94bfcae0
+      internalID: -4773460319644045421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dba08df4ec9874439d3735647ffc829
+      internalID: 5322747037812858244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 647d3da1b638df145b50c1eed336ac95
+      internalID: 8870772112582283658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebbe4e7fdb6b43e43a1133b965463ddb
+      internalID: -4052961934168089569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d005d3f93396d9f459d956a8fae0c0ea
+      internalID: -5252254129911810068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 500a065bc16334e47bac6ab790123d47
+      internalID: 8202150701700291529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7f0e2e08760a0648bc7162e722ff4b3
+      internalID: -1763863786931896925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a523a067366734f449380b3fb8dd3ca4
+      internalID: 1857106109688170526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1998e763e0f7781438c8d801e1da236d
+      internalID: 5213617750220225091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d328c807416c9e48882c8f42620c7ba
+      internalID: -5515918913971316004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d07a79b507cf2b42a90c698783b848d
+      internalID: -7457119991607468986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0657adeb56d287542ab5bbc7388ef81d
+      internalID: 8722871822302435929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6411b842303a9e041ad7821a32e5f82d
+      internalID: -8042540663971171968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72cab099f338a54dbf31570be679a66
+      internalID: -2553925850085560234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 77720096c59e83247850b6ae01f2f9ab
+      internalID: 6051440629798984933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b63cd1b29c4e2f344af2da3e3c59fcf1
+      internalID: 908889612509167769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1070eabc7679d4c478e853f548a26a5e
+      internalID: -3273825859689318624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9501d2e70f6b854d88e3a622f19d959
+      internalID: -8193349911833449854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c7943047b2de30408d55b66b4daf4ef
+      internalID: -6400025556261099474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 528290929554ed54288a830eade82c6a
+      internalID: -8723671364078376309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Poison_Cloud_A_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07ded8aab1b33ec478e85eaf4970f920
+      internalID: -1919509737101603752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 85164de18f63c2a4294926fd585d75e7
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Poison_Cloud_A_0: 5305640924334261654
+      Poison_Cloud_A_1: -8464301868751965896
+      Poison_Cloud_A_10: 2392602232295345423
+      Poison_Cloud_A_100: -1244850686528442637
+      Poison_Cloud_A_101: 1312103253941371806
+      Poison_Cloud_A_102: 6842115877620710072
+      Poison_Cloud_A_103: -7428911582676655523
+      Poison_Cloud_A_104: -8704388466399769533
+      Poison_Cloud_A_105: -5731457781992659835
+      Poison_Cloud_A_106: -44053852901315080
+      Poison_Cloud_A_107: -5100116084530960764
+      Poison_Cloud_A_108: -5477897988616456450
+      Poison_Cloud_A_109: -2240846167085812498
+      Poison_Cloud_A_11: 1560811506163787860
+      Poison_Cloud_A_110: 5480535219793108034
+      Poison_Cloud_A_111: -1572173812805696301
+      Poison_Cloud_A_112: -6155565251686426786
+      Poison_Cloud_A_113: 7176498600072311203
+      Poison_Cloud_A_114: 4981572567681795959
+      Poison_Cloud_A_115: 550535924336931786
+      Poison_Cloud_A_116: -3478145530020473971
+      Poison_Cloud_A_117: -7250935812099730488
+      Poison_Cloud_A_118: 697983193207278217
+      Poison_Cloud_A_119: 7962449744123060814
+      Poison_Cloud_A_12: -6917141269599132803
+      Poison_Cloud_A_120: 9173910990221877661
+      Poison_Cloud_A_121: 1081623399293419540
+      Poison_Cloud_A_122: -5782193817898726185
+      Poison_Cloud_A_123: 8908335424237451368
+      Poison_Cloud_A_124: -8170113199777313163
+      Poison_Cloud_A_125: -4534345014219351298
+      Poison_Cloud_A_126: 8740251226748684041
+      Poison_Cloud_A_127: -2791925154052194479
+      Poison_Cloud_A_128: -4559042358008619341
+      Poison_Cloud_A_129: 6968048331875424422
+      Poison_Cloud_A_13: -8001791080659837779
+      Poison_Cloud_A_130: -8305764373679108519
+      Poison_Cloud_A_131: 8887060380770202157
+      Poison_Cloud_A_132: 436160963589199505
+      Poison_Cloud_A_133: 1659630910640471924
+      Poison_Cloud_A_134: 4092398766004061283
+      Poison_Cloud_A_135: 3618831591244287524
+      Poison_Cloud_A_136: 4657893436229258695
+      Poison_Cloud_A_137: 5763483231558696971
+      Poison_Cloud_A_138: 5154541099709620362
+      Poison_Cloud_A_139: -8422493107017060913
+      Poison_Cloud_A_14: -4428816654639723114
+      Poison_Cloud_A_140: 2717886304706909595
+      Poison_Cloud_A_15: -3197917334579978351
+      Poison_Cloud_A_16: 5493159284793770801
+      Poison_Cloud_A_17: -2407640782875604417
+      Poison_Cloud_A_18: -2724273438532991592
+      Poison_Cloud_A_19: -7545278476397591192
+      Poison_Cloud_A_2: -5669928810485587503
+      Poison_Cloud_A_20: 8504004589584101683
+      Poison_Cloud_A_21: 2673424083297589179
+      Poison_Cloud_A_22: -4809038140221834512
+      Poison_Cloud_A_23: -2284940588439732586
+      Poison_Cloud_A_24: -1883895026892456512
+      Poison_Cloud_A_25: -4294625786611987292
+      Poison_Cloud_A_26: -3188223639019870110
+      Poison_Cloud_A_27: 176997251307282376
+      Poison_Cloud_A_28: 2933974686726799768
+      Poison_Cloud_A_29: -8950533089936223236
+      Poison_Cloud_A_3: 7734151400045946431
+      Poison_Cloud_A_30: 2803424489841543592
+      Poison_Cloud_A_31: 7648629321057827497
+      Poison_Cloud_A_32: -4773460319644045421
+      Poison_Cloud_A_33: 5322747037812858244
+      Poison_Cloud_A_34: 8870772112582283658
+      Poison_Cloud_A_35: -4052961934168089569
+      Poison_Cloud_A_36: -5252254129911810068
+      Poison_Cloud_A_37: 8202150701700291529
+      Poison_Cloud_A_38: -1763863786931896925
+      Poison_Cloud_A_39: 1857106109688170526
+      Poison_Cloud_A_4: -578893176629123588
+      Poison_Cloud_A_40: 5213617750220225091
+      Poison_Cloud_A_41: -5515918913971316004
+      Poison_Cloud_A_42: -7457119991607468986
+      Poison_Cloud_A_43: 8722871822302435929
+      Poison_Cloud_A_44: -8042540663971171968
+      Poison_Cloud_A_45: -2553925850085560234
+      Poison_Cloud_A_46: 6051440629798984933
+      Poison_Cloud_A_47: 908889612509167769
+      Poison_Cloud_A_48: -3273825859689318624
+      Poison_Cloud_A_49: -8193349911833449854
+      Poison_Cloud_A_5: -1822882834044673035
+      Poison_Cloud_A_50: -6400025556261099474
+      Poison_Cloud_A_51: -8723671364078376309
+      Poison_Cloud_A_52: -1919509737101603752
+      Poison_Cloud_A_53: -5227541806641881803
+      Poison_Cloud_A_54: -573403946161793451
+      Poison_Cloud_A_55: 4028964754359465385
+      Poison_Cloud_A_56: -541821138837352309
+      Poison_Cloud_A_57: -9016294636731903359
+      Poison_Cloud_A_58: -5534986138540893153
+      Poison_Cloud_A_59: -6213473771181029968
+      Poison_Cloud_A_6: 4129820229767037846
+      Poison_Cloud_A_60: -8782316563844813861
+      Poison_Cloud_A_61: 5880354865773037402
+      Poison_Cloud_A_62: 6487040415209822582
+      Poison_Cloud_A_63: 1755136385329904726
+      Poison_Cloud_A_64: -3996544513965965168
+      Poison_Cloud_A_65: -753658215153275390
+      Poison_Cloud_A_66: -518199349779598120
+      Poison_Cloud_A_67: 5472494021804022183
+      Poison_Cloud_A_68: 541543874078727804
+      Poison_Cloud_A_69: -7619489076979046017
+      Poison_Cloud_A_7: 1767309458383491195
+      Poison_Cloud_A_70: 3756418353117261152
+      Poison_Cloud_A_71: 2897847149361223976
+      Poison_Cloud_A_72: -2063395599463295088
+      Poison_Cloud_A_73: -9102250350953247755
+      Poison_Cloud_A_74: -946849543800081970
+      Poison_Cloud_A_75: -4084916637697599448
+      Poison_Cloud_A_76: -5284549530741188414
+      Poison_Cloud_A_77: 4968646566120914989
+      Poison_Cloud_A_78: -157572618440319353
+      Poison_Cloud_A_79: 8860759369272773347
+      Poison_Cloud_A_8: 9125115028587130430
+      Poison_Cloud_A_80: 1248620949443151208
+      Poison_Cloud_A_81: -7733695312015688142
+      Poison_Cloud_A_82: -4979736632474051188
+      Poison_Cloud_A_83: -7708948199369493581
+      Poison_Cloud_A_84: -3172247491471897784
+      Poison_Cloud_A_85: 571958970614044240
+      Poison_Cloud_A_86: 3010566158465638164
+      Poison_Cloud_A_87: -3954792766711554706
+      Poison_Cloud_A_88: 1219410991593040585
+      Poison_Cloud_A_89: 1152415903806048699
+      Poison_Cloud_A_9: -2047422386530109541
+      Poison_Cloud_A_90: 3064530458824616204
+      Poison_Cloud_A_91: -6506439876072806140
+      Poison_Cloud_A_92: 2964024126034669442
+      Poison_Cloud_A_93: 263243675941293320
+      Poison_Cloud_A_94: -1250903428142779302
+      Poison_Cloud_A_95: -2826246791160244957
+      Poison_Cloud_A_96: -8610088555318701041
+      Poison_Cloud_A_97: 733510316373015620
+      Poison_Cloud_A_98: 3162933852991816183
+      Poison_Cloud_A_99: -723749777320842472
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

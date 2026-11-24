@@ -49,8 +49,18 @@ namespace Autobattler.Simulation
         /// <summary>The tick at whose end the shield fades.</summary>
         public int ShieldFadesTick { get; private set; }
 
-        /// <summary>True once this unit's Death Ward has been spent (a unit without the passive never uses it).</summary>
-        public bool WardUsed { get; set; }
+        /// <summary>True once this unit's once-a-fight passive (Death Ward, Rime Burst) has been spent; a unit without one never sets it.</summary>
+        public bool PassiveSpent { get; set; }
+
+        /// <summary>Who poisoned the unit last, and the damage of each pulse (already scaled by that unit's rank). Only meaningful while poisoned.</summary>
+        public BattleUnit PoisonSource { get; private set; }
+
+        public int PoisonPerPulse { get; private set; }
+
+        private int poisonStartTick;
+        private int poisonLastTick = NOT_POISONED;
+
+        private const int NOT_POISONED = -1;
 
         /// <summary>The rage state last announced in the event list, so a change is reported once.</summary>
         public bool RageAnnounced { get; set; }
@@ -83,6 +93,51 @@ namespace Autobattler.Simulation
             }
 
             Mana = Math.Min(Definition.MaxMana, Mana + amount);
+        }
+
+        /// <summary>The armor the unit fights with at <paramref name="tick"/>: halved while it is hexed.</summary>
+        public int ArmorAt(int tick)
+        {
+            return Status.IsHexed(tick) ? Definition.Armor / SimulationRules.HEX_RESIST_DIVISOR : Definition.Armor;
+        }
+
+        /// <summary>The magic resist the unit fights with at <paramref name="tick"/>: halved while it is hexed.</summary>
+        public int MagicResistAt(int tick)
+        {
+            return Status.IsHexed(tick) ? Definition.MagicResist / SimulationRules.HEX_RESIST_DIVISOR : Definition.MagicResist;
+        }
+
+        /// <summary>Poisoned from the tick it was applied until the tick of its last pulse; it receives half healing meanwhile.</summary>
+        public bool IsPoisoned(int tick)
+        {
+            return tick <= poisonLastTick;
+        }
+
+        /// <summary>Poisons the unit from <paramref name="tick"/>: a poison already on it is replaced (never stacked) and starts its pulses over.</summary>
+        public void Poison(BattleUnit source, int perPulse, int tick)
+        {
+            PoisonSource = source;
+            PoisonPerPulse = perPulse;
+            poisonStartTick = tick;
+            poisonLastTick = tick + SimulationRules.POISON_TICKS;
+        }
+
+        /// <summary>True on the ticks a poison pulses: every POISON_PULSE_TICKS after it was applied, until it ends.</summary>
+        public bool IsPoisonPulseDue(int tick)
+        {
+            return IsPoisoned(tick) && tick > poisonStartTick && (tick - poisonStartTick) % SimulationRules.POISON_PULSE_TICKS == 0;
+        }
+
+        /// <summary>Clears the poison and returns true if it wears off at the end of this tick.</summary>
+        public bool EndPoisonIfExpired(int tick)
+        {
+            if (poisonLastTick != tick)
+            {
+                return false;
+            }
+
+            poisonLastTick = NOT_POISONED;
+            return true;
         }
 
         /// <summary>Adds to the shield and gives it a fresh <see cref="SimulationRules.SHIELD_TICKS"/> to live from <paramref name="tick"/>.</summary>

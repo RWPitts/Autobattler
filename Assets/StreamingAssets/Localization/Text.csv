@@ -243,3 +243,21 @@ threat.warded.name,Warded
 threat.warded.line,Magic resist shrugs off spells: bring physical damage.
 threat.sustains.name,Sustains
 threat.sustains.line,Healers keep them up: burst them down fast.
+unit.frostcaller.name,Frostcaller
+unit.stormcaller.name,Stormcaller
+unit.longbow.name,Longbow
+unit.sharpshooter.name,Sharpshooter
+unit.hexer.name,Hexer
+unit.plaguebringer.name,Plaguebringer
+ability.lightning_bolt.name,Lightning Bolt
+ability.volley.name,Volley
+ability.hex.name,Hex
+ability.blight.name,Blight
+passive.deadeye.name,Deadeye
+passive.deadeye.line,Shoots the lowest-HP enemy in range; double damage below 30% HP.
+passive.rime_burst.name,Rime Burst
+passive.rime_burst.line,"Once a fight, when an enemy first reaches it, freezes every adjacent enemy for 1.5 s."
+ability.effect.damage_lane,{0} {1} damage to every enemy in the target's lane
+ability.effect.damage_row,{0} {1} damage to every enemy in the target's row
+ability.effect.hex,halve the target's armor and magic resist for {0:0.#} s
+ability.effect.poison,"poison the target and the enemies next to it: {0} magic damage every {2:0.#} s for {1:0.#} s, and half healing"

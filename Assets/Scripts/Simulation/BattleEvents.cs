@@ -15,6 +15,8 @@ namespace Autobattler.Simulation
         Saved,
         RageStarted,
         RageEnded,
+        PoisonApplied,
+        PoisonEnded,
         Died,
         FightEnded
     }
@@ -25,16 +27,19 @@ namespace Autobattler.Simulation
     /// <item>Moved: UnitId, From, To (also used for a leap's landing).</item>
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
     /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
-    /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker.</item>
+    /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker, IsExecute
+    /// the double damage of a Deadeye on a target below 30% HP, IsPoison a poison pulse (not a hit: no mana, no Guard, no Thorns).</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
-    /// <item>StatusApplied: UnitId gets Status for Amount ticks from OtherUnitId.</item>
+    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze or hex) for Amount ticks from OtherUnitId.</item>
     /// <item>StatusEnded: Status wears off UnitId.</item>
     /// <item>ShieldApplied: UnitId gets a shield of Amount from OtherUnitId.</item>
     /// <item>ShieldEnded: the shield fades from UnitId with Amount of it unspent (a shield used up by hits ends with no event).</item>
     /// <item>Guarded: UnitId, a Guard, takes Amount of the hit aimed at OtherUnitId. The two Damaged events of the split come first.</item>
     /// <item>Saved: UnitId would have fallen and lives at 1 HP, healed by Amount (HP restored) from OtherUnitId's Death Ward.</item>
     /// <item>RageStarted, RageEnded: UnitId drops below half HP, or climbs back to it.</item>
+    /// <item>PoisonApplied: UnitId is poisoned by OtherUnitId for Amount ticks (a poison already on it is replaced). Each pulse is a
+    /// Damaged event with IsPoison, from the poisoner; PoisonEnded: the poison wears off UnitId (a unit that dies ends it with no event).</item>
     /// <item>Died: UnitId dies.</item>
     /// <item>FightEnded: Winner.</item>
     /// </list>
@@ -57,6 +62,8 @@ namespace Autobattler.Simulation
             bool isBackstab = false,
             int absorbed = 0,
             bool isThorns = false,
+            bool isExecute = false,
+            bool isPoison = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -72,6 +79,8 @@ namespace Autobattler.Simulation
             IsBackstab = isBackstab;
             Absorbed = absorbed;
             IsThorns = isThorns;
+            IsExecute = isExecute;
+            IsPoison = isPoison;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -93,6 +102,12 @@ namespace Autobattler.Simulation
         /// <summary>Damaged only: the damage a Thorns unit returns to the melee attacker whose basic attack hit it.</summary>
         public bool IsThorns { get; }
 
+        /// <summary>Damaged only: a Deadeye's basic attack on a target below 30% of its max HP, which dealt double damage.</summary>
+        public bool IsExecute { get; }
+
+        /// <summary>Damaged only: one pulse of a poison. It is not a hit.</summary>
+        public bool IsPoison { get; }
+
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
         public Cell From { get; }
@@ -109,9 +124,11 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.Attacked, unitId, targetId);
         }
 
-        internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false, int absorbed = 0, bool isThorns = false)
+        internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false, int absorbed = 0,
+            bool isThorns = false, bool isExecute = false, bool isPoison = false)
         {
-            return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab, absorbed: absorbed, isThorns: isThorns);
+            return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab, absorbed: absorbed,
+                isThorns: isThorns, isExecute: isExecute, isPoison: isPoison);
         }
 
         internal static BattleEvent Cast(int tick, int unitId, int targetId)
@@ -162,6 +179,16 @@ namespace Autobattler.Simulation
         internal static BattleEvent RageEnded(int tick, int unitId)
         {
             return new BattleEvent(tick, BattleEventType.RageEnded, unitId);
+        }
+
+        internal static BattleEvent PoisonApplied(int tick, int unitId, int sourceId, int ticks)
+        {
+            return new BattleEvent(tick, BattleEventType.PoisonApplied, unitId, sourceId, ticks);
+        }
+
+        internal static BattleEvent PoisonEnded(int tick, int unitId)
+        {
+            return new BattleEvent(tick, BattleEventType.PoisonEnded, unitId);
         }
 
         internal static BattleEvent Died(int tick, int unitId)

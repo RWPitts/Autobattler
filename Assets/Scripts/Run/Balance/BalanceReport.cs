@@ -81,7 +81,7 @@ namespace Autobattler.Run
                 {
                     case AbilityEffectKind.Damage:
                         string type = effect.DamageType == DamageType.Magic ? " magic" : " phys";
-                        parts.Add("dmg " + effect.Amount + type + (effect.Radius > 0 ? " r" + effect.Radius : string.Empty));
+                        parts.Add("dmg " + effect.Amount + type + AreaText(effect));
                         break;
                     case AbilityEffectKind.Heal:
                         parts.Add("heal " + effect.Amount);
@@ -95,6 +95,12 @@ namespace Autobattler.Run
                     case AbilityEffectKind.Shield:
                         parts.Add("shield " + effect.Amount + (ability.Targeting == AbilityTargeting.SelfAndAdjacentAllies ? " area" : string.Empty));
                         break;
+                    case AbilityEffectKind.Hex:
+                        parts.Add("hex " + effect.Amount);
+                        break;
+                    case AbilityEffectKind.Poison:
+                        parts.Add("poison " + effect.Amount + " magic x" + SimulationRules.POISON_TICKS / SimulationRules.POISON_PULSE_TICKS + " r" + effect.Radius);
+                        break;
                     default:
                         parts.Add("root " + effect.Amount);
                         break;
@@ -102,6 +108,19 @@ namespace Autobattler.Run
             }
 
             return string.Join(" + ", parts);
+        }
+
+        private static string AreaText(AbilityEffect effect)
+        {
+            switch (effect.Area)
+            {
+                case AbilityArea.Lane:
+                    return " lane";
+                case AbilityArea.Row:
+                    return " row";
+                default:
+                    return effect.Radius > 0 ? " r" + effect.Radius : string.Empty;
+            }
         }
 
         private static void AddDuels(StringBuilder text, DuelMatrix matrix)

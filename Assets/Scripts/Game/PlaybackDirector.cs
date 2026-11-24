@@ -23,6 +23,7 @@ namespace Autobattler
         private readonly float projectileSeconds;
         private readonly List<ScheduledAction> scheduled = new List<ScheduledAction>();
         private readonly int[] castTicks;
+        private readonly int[] rimeBurstTicks;
         private int nextEvent;
 
         public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, IReadOnlyList<UnitEffects> looks, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds)
@@ -35,6 +36,8 @@ namespace Autobattler
             this.projectileSeconds = projectileSeconds;
             castTicks = new int[views.Count];
             Array.Fill(castTicks, -1);
+            rimeBurstTicks = new int[views.Count];
+            Array.Fill(rimeBurstTicks, -1);
         }
 
         /// <summary>Raised once, when playback reaches the end of the fight.</summary>
@@ -113,6 +116,13 @@ namespace Autobattler
                     views[battleEvent.UnitId].SetRage(false);
                     effects.RageEnded(views[battleEvent.UnitId]);
                     break;
+                case BattleEventType.PoisonApplied:
+                    views[battleEvent.UnitId].SetPoison(true);
+                    effects.PoisonApplied(views[battleEvent.UnitId]);
+                    break;
+                case BattleEventType.PoisonEnded:
+                    views[battleEvent.UnitId].SetPoison(false);
+                    break;
                 case BattleEventType.Died:
                     HandleDied(battleEvent, time);
                     break;
@@ -179,6 +189,13 @@ namespace Autobattler
                 return;
             }
 
+            AbilityArea? spread = SpreadArea(ability);
+            if (spread != null)
+            {
+                effects.CastSpread(spread.Value);
+                return;
+            }
+
             UnitView target = views[battleEvent.OtherUnitId];
             bool isStrike = ability.Targeting == AbilityTargeting.CurrentTarget;
             bool firesAtTarget = isStrike && IsRanged(battleEvent.UnitId);
@@ -204,13 +221,35 @@ namespace Autobattler
             });
         }
 
-        /// <summary>Sends a ranged unit's shot to its target: its library projectile, or the arrow when it names none.</summary>
+        /// <summary>
+        /// Sends a ranged unit's shot to its target: its library projectile, or the arrow when it names none. The name
+        /// <see cref="EffectNames.NO_PROJECTILE"/> sends nothing.
+        /// </summary>
         private void Deliver(string projectileName, UnitView from, UnitView to, float time)
         {
+            if (projectileName == EffectNames.NO_PROJECTILE)
+            {
+                return;
+            }
+
             if (!effects.FlyEffect(projectileName, from.Position, to.Position, time, projectileSeconds))
             {
                 projectiles.Launch(from.Position, to.Position, from.TeamColor, time, projectileSeconds);
             }
+        }
+
+        /// <summary>The lane or row an ability's damage reaches, or null when it hits a radius around its target: each of those victims plays the delivery and the impact itself.</summary>
+        private static AbilityArea? SpreadArea(AbilityDefinition ability)
+        {
+            foreach (AbilityEffect effect in ability.Effects)
+            {
+                if (effect.Kind == AbilityEffectKind.Damage && effect.Area != AbilityArea.Radius)
+                {
+                    return effect.Area;
+                }
+            }
+
+            return null;
         }
 
         private static int LargestAreaRadius(AbilityDefinition ability)
@@ -218,7 +257,7 @@ namespace Autobattler
             int radius = 0;
             foreach (AbilityEffect effect in ability.Effects)
             {
-                if (effect.Kind == AbilityEffectKind.Damage)
+                if (effect.Kind == AbilityEffectKind.Damage || effect.Kind == AbilityEffectKind.Poison)
                 {
                     radius = Math.Max(radius, effect.Radius);
                 }
@@ -231,16 +270,32 @@ namespace Autobattler
         {
             UnitView victim = views[battleEvent.UnitId];
             UnitView attacker = views[battleEvent.OtherUnitId];
+            UnitEffects look = looks[battleEvent.OtherUnitId];
+            bool isCastHit = !battleEvent.IsThorns && !battleEvent.IsPoison && castTicks[battleEvent.OtherUnitId] == battleEvent.Tick;
+            AbilityDefinition castAbility = isCastHit ? result.Units[battleEvent.OtherUnitId].Definition.Ability : null;
+            bool isSpreadHit = castAbility != null && SpreadArea(castAbility) != null;
             string impact = battleEvent.IsThorns ? EffectNames.THORNS
-                : castTicks[battleEvent.OtherUnitId] == battleEvent.Tick ? null : looks[battleEvent.OtherUnitId].AttackImpact;
-            float landTime = time + (IsRanged(battleEvent.OtherUnitId) ? projectileSeconds : 0f);
+                : battleEvent.IsPoison ? null
+                : isSpreadHit ? look.AbilityImpact
+                : isCastHit ? null : look.AttackImpact;
+            bool travels = !battleEvent.IsPoison && IsRanged(battleEvent.OtherUnitId);
+            float landTime = time + (travels ? projectileSeconds : 0f);
             landTime = Mathf.Max(landTime, views[battleEvent.OtherUnitId].AirborneUntil);
+
+            if (isSpreadHit)
+            {
+                Deliver(look.AbilityProjectile, attacker, victim, time);
+            }
 
             victim.NoteIncomingHit(landTime);
             Schedule(landTime, () =>
             {
                 victim.ApplyToDisplay(battleEvent);
-                victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
+                if (!battleEvent.IsPoison)
+                {
+                    victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
+                }
+
                 effects.Hit(victim, battleEvent);
                 effects.PlayEffect(impact, victim.Position, attacker.Position, landTime, attacker.TeamColor);
                 if (battleEvent.Absorbed > 0 && victim.DisplayState.Shield == 0)
@@ -295,6 +350,13 @@ namespace Autobattler
             UnitView target = views[battleEvent.UnitId];
             target.SetStatus(battleEvent.Status, true);
             effects.StatusApplied(target, battleEvent.Status);
+
+            bool isFirstFreezeOfBurst = battleEvent.Status == StatusKind.Freeze && rimeBurstTicks[battleEvent.OtherUnitId] != battleEvent.Tick;
+            if (isFirstFreezeOfBurst)
+            {
+                rimeBurstTicks[battleEvent.OtherUnitId] = battleEvent.Tick;
+                effects.RimeBurst(views[battleEvent.OtherUnitId]);
+            }
         }
 
         private void HandleDied(BattleEvent battleEvent, float time)

@@ -100,6 +100,16 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Root:
                         effects.AddStatus(caster, target, StatusKind.Root, effect.Amount);
                         break;
+                    case AbilityEffectKind.Hex:
+                        effects.AddStatus(caster, target, StatusKind.Hex, effect.Amount);
+                        break;
+                    case AbilityEffectKind.Poison:
+                        foreach (BattleUnit enemy in EnemiesHit(caster, target, effect))
+                        {
+                            effects.AddPoison(caster, enemy, caster.ScaleByRank(effect.Amount));
+                        }
+
+                        break;
                 }
             }
         }
@@ -176,18 +186,40 @@ namespace Autobattler.Simulation
         private void DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
             int damage = caster.ScaleByRank(effect.Amount);
-            if (effect.Radius == 0)
+            if (effect.Area == AbilityArea.Radius && effect.Radius == 0)
             {
                 effects.AddDamage(caster, target, damage, effect.DamageType, false);
                 return;
             }
 
+            foreach (BattleUnit unit in EnemiesHit(caster, target, effect))
+            {
+                effects.AddDamage(caster, unit, damage, effect.DamageType, false);
+            }
+        }
+
+        /// <summary>The living enemies an effect reaches around its target, in unit order: its lane, its row, or the cells within its radius.</summary>
+        private IEnumerable<BattleUnit> EnemiesHit(BattleUnit caster, BattleUnit target, AbilityEffect effect)
+        {
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.IsAlive && unit.Team != caster.Team && BattleGrid.Distance(target.Cell, unit.Cell) <= effect.Radius)
+                if (unit.IsAlive && unit.Team != caster.Team && IsInArea(effect, target.Cell, unit.Cell))
                 {
-                    effects.AddDamage(caster, unit, damage, effect.DamageType, false);
+                    yield return unit;
                 }
+            }
+        }
+
+        private static bool IsInArea(AbilityEffect effect, Cell center, Cell cell)
+        {
+            switch (effect.Area)
+            {
+                case AbilityArea.Lane:
+                    return cell.Column == center.Column;
+                case AbilityArea.Row:
+                    return cell.Row == center.Row;
+                default:
+                    return BattleGrid.Distance(center, cell) <= effect.Radius;
             }
         }
     }

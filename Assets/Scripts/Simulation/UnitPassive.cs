@@ -18,6 +18,12 @@ namespace Autobattler.Simulation
         Thorns,
 
         /// <summary>Below half HP, attacks twice as fast and heals for a quarter of its basic-attack damage.</summary>
-        Rage
+        Rage,
+
+        /// <summary>Each basic attack goes to the enemy with the fewest HP in range, and deals double damage to a target below 30% of its max HP.</summary>
+        Deadeye,
+
+        /// <summary>Once a fight, the first tick an enemy is next to it, every enemy next to it is frozen.</summary>
+        RimBurst
     }
 }

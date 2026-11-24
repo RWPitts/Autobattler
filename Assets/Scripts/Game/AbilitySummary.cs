@@ -52,6 +52,10 @@ namespace Autobattler
                     return "passive.thorns." + part;
                 case UnitPassive.Rage:
                     return "passive.rage." + part;
+                case UnitPassive.Deadeye:
+                    return "passive.deadeye." + part;
+                case UnitPassive.RimBurst:
+                    return "passive.rime_burst." + part;
                 default:
                     return null;
             }
@@ -63,8 +67,7 @@ namespace Autobattler
             switch (effect.Kind)
             {
                 case AbilityEffectKind.Damage:
-                    string template = text(effect.Radius > 0 ? "ability.effect.damage_area" : "ability.effect.damage");
-                    return Fill(template, scaled, text(effect.DamageType == DamageType.Magic ? "damage.magic" : "damage.physical"));
+                    return Fill(text(DamageTemplateKey(effect)), scaled, text(effect.DamageType == DamageType.Magic ? "damage.magic" : "damage.physical"));
                 case AbilityEffectKind.Heal:
                     return Fill(text("ability.effect.heal"), scaled);
                 case AbilityEffectKind.Leap:
@@ -75,8 +78,25 @@ namespace Autobattler
                     return Fill(text("ability.effect.root"), Seconds(effect.Amount));
                 case AbilityEffectKind.Shield:
                     return Fill(text(targeting == AbilityTargeting.SelfAndAdjacentAllies ? "ability.effect.shield_area" : "ability.effect.shield"), scaled);
+                case AbilityEffectKind.Hex:
+                    return Fill(text("ability.effect.hex"), Seconds(effect.Amount));
+                case AbilityEffectKind.Poison:
+                    return Fill(text("ability.effect.poison"), scaled, Seconds(SimulationRules.POISON_TICKS), Seconds(SimulationRules.POISON_PULSE_TICKS));
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
+            }
+        }
+
+        private static string DamageTemplateKey(AbilityEffect effect)
+        {
+            switch (effect.Area)
+            {
+                case AbilityArea.Lane:
+                    return "ability.effect.damage_lane";
+                case AbilityArea.Row:
+                    return "ability.effect.damage_row";
+                default:
+                    return effect.Radius > 0 ? "ability.effect.damage_area" : "ability.effect.damage";
             }
         }
 

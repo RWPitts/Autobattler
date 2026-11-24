@@ -57,7 +57,16 @@ namespace Autobattler
         GuardBlock,
         DeathWard,
         ThornsHit,
-        RageStart
+        RageStart,
+
+        // Shapes and debuffs: lane and row hits, Deadeye, freeze, hex and poison.
+        LightningBolt,
+        Volley,
+        Execute,
+        RimBurst,
+        HexCast,
+        PoisonApplied,
+        PoisonPulse
     }
 
     /// <summary>

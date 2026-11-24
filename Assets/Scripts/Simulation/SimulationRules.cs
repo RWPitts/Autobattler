@@ -30,6 +30,23 @@ namespace Autobattler.Simulation
         public const int RAGE_SPEED_FACTOR = 2;
         public const int RAGE_HEAL_PERCENT = 25;
 
+        /// <summary>A Deadeye doubles its basic attack against an enemy whose HP is below this percent of its max HP.</summary>
+        public const int DEADEYE_MULTIPLIER = 2;
+        public const int DEADEYE_BELOW_PERCENT = 30;
+
+        /// <summary>Rime Burst freezes every adjacent enemy for this many ticks (1.5 seconds).</summary>
+        public const int RIME_BURST_FREEZE_TICKS = 30;
+
+        /// <summary>A hexed unit's armor and magic resist are divided by this (halved).</summary>
+        public const int HEX_RESIST_DIVISOR = 2;
+
+        /// <summary>A poison lasts this many ticks (4 seconds) and pulses every POISON_PULSE_TICKS, so 4 times.</summary>
+        public const int POISON_TICKS = 80;
+        public const int POISON_PULSE_TICKS = 20;
+
+        /// <summary>A poisoned unit receives its healing divided by this (half). Shields are not healing.</summary>
+        public const int POISON_HEALING_DIVISOR = 2;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

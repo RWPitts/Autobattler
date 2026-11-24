@@ -70,9 +70,51 @@ namespace Autobattler.Simulation.Tests
             return new UnitDefinition("Berserker", maxHp: 520, attackDamage: 34, attackInterval: 22, classId: 7, passive: UnitPassive.Rage);
         }
 
+        public static UnitDefinition Frostcaller()
+        {
+            return new UnitDefinition("Frostcaller", maxHp: 300, attackDamage: 20, attackDamageType: DamageType.Magic, magicResist: 10,
+                attackRange: 3, classId: 3, passive: UnitPassive.RimBurst);
+        }
+
+        public static UnitDefinition Stormcaller()
+        {
+            var bolt = new AbilityDefinition("Lightning Bolt", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 110, area: AbilityArea.Lane));
+            return new UnitDefinition("Stormcaller", maxHp: 280, attackDamage: 16, attackDamageType: DamageType.Magic, magicResist: 10,
+                attackRange: 3, attackInterval: 22, maxMana: 60, classId: 3, ability: bolt);
+        }
+
+        public static UnitDefinition Longbow()
+        {
+            var volley = new AbilityDefinition("Volley", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Physical, 70, area: AbilityArea.Row));
+            return new UnitDefinition("Longbow", maxHp: 300, attackDamage: 24, armor: 5, attackRange: 4, attackInterval: 18, maxMana: 70, classId: 5, ability: volley);
+        }
+
+        public static UnitDefinition Sharpshooter()
+        {
+            return new UnitDefinition("Sharpshooter", maxHp: 280, attackDamage: 40, attackRange: 5, attackInterval: 24, classId: 5, passive: UnitPassive.Deadeye);
+        }
+
+        public static UnitDefinition Hexer()
+        {
+            var hex = new AbilityDefinition("Hex", AbilityTargeting.CurrentTarget, AbilityEffect.Hex(100));
+            return new UnitDefinition("Hexer", maxHp: 300, attackDamage: 22, attackDamageType: DamageType.Magic, magicResist: 15,
+                attackRange: 3, maxMana: 50, classId: 6, ability: hex);
+        }
+
+        public static UnitDefinition Plaguebringer()
+        {
+            var blight = new AbilityDefinition("Blight", AbilityTargeting.CurrentTarget, AbilityEffect.Poison(45));
+            return new UnitDefinition("Plaguebringer", maxHp: 340, attackDamage: 24, attackDamageType: DamageType.Magic, magicResist: 20,
+                attackRange: 3, maxMana: 70, classId: 6, ability: blight);
+        }
+
         public static IReadOnlyList<UnitDefinition> AllTypes()
         {
-            return new[] { Tank(), Diver(), Archer(), Mage(), Healer(), Shieldbearer(), Templar(), HighPriest(), Bramblekin(), Berserker() };
+            return new[]
+            {
+                Tank(), Diver(), Archer(), Mage(), Healer(), Shieldbearer(), Templar(), HighPriest(), Bramblekin(), Berserker(),
+                Frostcaller(), Stormcaller(), Longbow(), Sharpshooter(), Hexer(), Plaguebringer()
+            };
         }
 
         /// <summary>A unit that never has to move: its range covers the whole board.</summary>

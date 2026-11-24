@@ -62,7 +62,10 @@ namespace Autobattler.Tests
         {
             Assert.IsTrue(Entry(EffectNames.STUN).Loop, "The stun effect must loop until the stun ends.");
             Assert.IsTrue(Entry(EffectNames.ROOT).Loop, "The root effect must loop until the root ends.");
-            foreach (string name in new[] { EffectNames.DEATH, EffectNames.RANK_UP, EffectNames.TRAIN, EffectNames.HEAL, EffectNames.HEART_BUFF, EffectNames.HEARTS })
+            Assert.IsTrue(Entry(EffectNames.FREEZE).Loop, "The freeze effect must loop until the freeze ends.");
+            Assert.IsTrue(Entry(EffectNames.HEX).Loop, "The hex effect must loop until the hex ends.");
+            foreach (string name in new[] { EffectNames.DEATH, EffectNames.RANK_UP, EffectNames.TRAIN, EffectNames.HEAL, EffectNames.HEART_BUFF, EffectNames.HEARTS,
+                EffectNames.RIME_BURST, EffectNames.POISON_PULSE, EffectNames.EXECUTE })
             {
                 Assert.IsFalse(Entry(name).Loop, name + " must play once.");
             }
@@ -78,7 +81,7 @@ namespace Autobattler.Tests
                 var unit = AssetDatabase.LoadAssetAtPath<UnitAsset>(AssetDatabase.GUIDToAssetPath(guid));
                 foreach (string name in unit.Effects.AllNames())
                 {
-                    if (!string.IsNullOrEmpty(name))
+                    if (!string.IsNullOrEmpty(name) && name != EffectNames.NO_PROJECTILE)
                     {
                         Assert.IsTrue(library.Contains(name), unit.name + " names the unknown effect " + name);
                     }

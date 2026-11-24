@@ -1,0 +1,1609 @@
+fileFormatVersion: 2
+guid: a9787b0cc16c90548925e8d458d6aed0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3585774188320752487
+    second: Lightning_Big_0
+  - first:
+      213: -9154035169679770087
+    second: Lightning_Big_1
+  - first:
+      213: -3005777763290815507
+    second: Lightning_Big_2
+  - first:
+      213: 4805478010495347530
+    second: Lightning_Big_3
+  - first:
+      213: -3490366690223371007
+    second: Lightning_Big_4
+  - first:
+      213: -2490154359752373403
+    second: Lightning_Big_5
+  - first:
+      213: 3133398314758792250
+    second: Lightning_Big_6
+  - first:
+      213: 5004641031941301014
+    second: Lightning_Big_7
+  - first:
+      213: 5851592026585376069
+    second: Lightning_Big_8
+  - first:
+      213: -1924149243316024671
+    second: Lightning_Big_9
+  - first:
+      213: -988898270277731499
+    second: Lightning_Big_10
+  - first:
+      213: 5165619176073010859
+    second: Lightning_Big_11
+  - first:
+      213: 3793304247045013209
+    second: Lightning_Big_12
+  - first:
+      213: -6826933436066287137
+    second: Lightning_Big_13
+  - first:
+      213: -8433382120257426896
+    second: Lightning_Big_14
+  - first:
+      213: 5290727393095150291
+    second: Lightning_Big_15
+  - first:
+      213: 5397585284605607127
+    second: Lightning_Big_16
+  - first:
+      213: 2470050430705652491
+    second: Lightning_Big_17
+  - first:
+      213: 8685106713665174536
+    second: Lightning_Big_18
+  - first:
+      213: 9016867492352379957
+    second: Lightning_Big_19
+  - first:
+      213: -3649741682705931007
+    second: Lightning_Big_20
+  - first:
+      213: -4091037617366902683
+    second: Lightning_Big_21
+  - first:
+      213: 8380765415748885876
+    second: Lightning_Big_22
+  - first:
+      213: 2103781950438236638
+    second: Lightning_Big_23
+  - first:
+      213: 4307023386612468701
+    second: Lightning_Big_24
+  - first:
+      213: -6792045331253284112
+    second: Lightning_Big_25
+  - first:
+      213: 4697132713509062823
+    second: Lightning_Big_26
+  - first:
+      213: -8151149268475827174
+    second: Lightning_Big_27
+  - first:
+      213: 1073333356080801721
+    second: Lightning_Big_28
+  - first:
+      213: -6058864231519059447
+    second: Lightning_Big_29
+  - first:
+      213: -6217959763250758601
+    second: Lightning_Big_30
+  - first:
+      213: 476953092122787734
+    second: Lightning_Big_31
+  - first:
+      213: -6478011249509689126
+    second: Lightning_Big_32
+  - first:
+      213: 3664455108238956771
+    second: Lightning_Big_33
+  - first:
+      213: 5563244764910996966
+    second: Lightning_Big_34
+  - first:
+      213: -4511680638497548205
+    second: Lightning_Big_35
+  - first:
+      213: -8321598085347235994
+    second: Lightning_Big_36
+  - first:
+      213: 8200470732626434127
+    second: Lightning_Big_37
+  - first:
+      213: 2378429122134165758
+    second: Lightning_Big_38
+  - first:
+      213: 1776577367510266292
+    second: Lightning_Big_39
+  - first:
+      213: -734115370200320846
+    second: Lightning_Big_40
+  - first:
+      213: -5560219100526092892
+    second: Lightning_Big_41
+  - first:
+      213: -557216424316549611
+    second: Lightning_Big_42
+  - first:
+      213: 6741813611376342747
+    second: Lightning_Big_43
+  - first:
+      213: 7286356425587006521
+    second: Lightning_Big_44
+  - first:
+      213: 8410387760972079354
+    second: Lightning_Big_45
+  - first:
+      213: 6927623798879070406
+    second: Lightning_Big_46
+  - first:
+      213: -3203671871302720557
+    second: Lightning_Big_47
+  - first:
+      213: -6161684708761406571
+    second: Lightning_Big_48
+  - first:
+      213: -5843959511462004009
+    second: Lightning_Big_49
+  - first:
+      213: 3352057750178580415
+    second: Lightning_Big_50
+  - first:
+      213: -5588139933792257554
+    second: Lightning_Big_51
+  - first:
+      213: -4236630944469865267
+    second: Lightning_Big_52
+  - first:
+      213: -1666181227805556893
+    second: Lightning_Big_53
+  - first:
+      213: -9152567344473269077
+    second: Lightning_Big_54
+  - first:
+      213: -9209676816266338026
+    second: Lightning_Big_55
+  - first:
+      213: 4070131635390172491
+    second: Lightning_Big_56
+  - first:
+      213: -5503942975986832413
+    second: Lightning_Big_57
+  - first:
+      213: 6448427156686449540
+    second: Lightning_Big_58
+  - first:
+      213: -7741305074362710781
+    second: Lightning_Big_59
+  - first:
+      213: 7686436180141622919
+    second: Lightning_Big_60
+  - first:
+      213: -2892598520411242501
+    second: Lightning_Big_61
+  - first:
+      213: 5144480246988123526
+    second: Lightning_Big_62
+  - first:
+      213: -3226525984703831375
+    second: Lightning_Big_63
+  - first:
+      213: -1757809891873655204
+    second: Lightning_Big_64
+  - first:
+      213: -170750365427338532
+    second: Lightning_Big_65
+  - first:
+      213: 3704213974218764804
+    second: Lightning_Big_66
+  - first:
+      213: 7360621464018132575
+    second: Lightning_Big_67
+  - first:
+      213: 3020724008233832277
+    second: Lightning_Big_68
+  - first:
+      213: -7423774457566593062
+    second: Lightning_Big_69
+  - first:
+      213: 3526123010538567710
+    second: Lightning_Big_70
+  - first:
+      213: -7465084485553393271
+    second: Lightning_Big_71
+  - first:
+      213: 4175317635528667641
+    second: Lightning_Big_72
+  - first:
+      213: -3780510121378929995
+    second: Lightning_Big_73
+  - first:
+      213: -237560471491922923
+    second: Lightning_Big_74
+  - first:
+      213: -7266878050128679168
+    second: Lightning_Big_75
+  - first:
+      213: -6647441213225861778
+    second: Lightning_Big_76
+  - first:
+      213: 765974753772956548
+    second: Lightning_Big_77
+  - first:
+      213: 5952036899457683735
+    second: Lightning_Big_78
+  - first:
+      213: -6647540175947717505
+    second: Lightning_Big_79
+  - first:
+      213: 5050065534832187703
+    second: Lightning_Big_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Lightning_Big_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87aa5c1da44e271418a0af7af2a49f9f
+      internalID: -3585774188320752487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19692655957f69d4296325a8553ad6d8
+      internalID: -9154035169679770087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a0861a80dd01444a1f893bbd0d62f1
+      internalID: -3005777763290815507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bec72c669b56d184aa801b2ddf664fc1
+      internalID: 4805478010495347530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cfab1e45e1a74a6428cf233157ce0223
+      internalID: -3490366690223371007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f71aaad6aa280a743a6ec46c5fdda4f6
+      internalID: -2490154359752373403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 54994bddfab2d9e4db4ae2877fa87e93
+      internalID: 3133398314758792250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bff95f430a62bff4b84ecfa95e3fae0a
+      internalID: 5004641031941301014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef124b2a733652844a055a8e294b0025
+      internalID: 5851592026585376069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 177160ce21cae4e4597a4d2fdb4b62c2
+      internalID: -1924149243316024671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55ea60284cdde5b428b4bcfa0ad5932b
+      internalID: -988898270277731499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe7e71d653f39b0498b6c942e9e76ca9
+      internalID: 5165619176073010859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b35ae561b731f04c88da83ffa7bed29
+      internalID: 3793304247045013209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e72ac78fe4f0fb642aa8d5b04e81e80b
+      internalID: -6826933436066287137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: db4c6e6fa9427744987571cffb4b929f
+      internalID: -8433382120257426896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f4133d7358df6e428b494362becf33e
+      internalID: 5290727393095150291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4487c3c2a02871d4f859598565ef0f93
+      internalID: 5397585284605607127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7af9ad498abd64c4e87ef3c846b19a0d
+      internalID: 2470050430705652491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53169a076915db84eac3bd5cafc958b3
+      internalID: 8685106713665174536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7760739446f082541acf82b521a48e41
+      internalID: 9016867492352379957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7323e43c9fc7e41afdd2b016128a4a
+      internalID: -3649741682705931007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab34f9dd1c832874ba0d6194852638c5
+      internalID: -4091037617366902683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d780b0eba628b345ab5c997258934be
+      internalID: 8380765415748885876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ec90a034c1ad3741b7f9eacc0dfe9e7
+      internalID: 2103781950438236638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86da38c98e65775499f49be4358fae0e
+      internalID: 4307023386612468701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c97f1d71cd71eb46bb4131841091045
+      internalID: -6792045331253284112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8eba5c662ff1a104791e86943ccf42e2
+      internalID: 4697132713509062823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02661aac5955fe3498dcece719727e82
+      internalID: -8151149268475827174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eab6fe91e28d2a240b4a51c981e2c096
+      internalID: 1073333356080801721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36550538dafac074da9050b95aa65b0d
+      internalID: -6058864231519059447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aeeda51d755c6864ea09704c1039dc3e
+      internalID: -6217959763250758601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cedc5806e24df82479ba3dce4c57606f
+      internalID: 476953092122787734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c3806f519da7b9488dd4e20aab52b5b
+      internalID: -6478011249509689126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7100af7eaa9108944b64a1461c928ed4
+      internalID: 3664455108238956771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 441b90a6a8cb54849975a3e86554d367
+      internalID: 5563244764910996966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b65d4b8b5562e5b40b3802907a9d9fae
+      internalID: -4511680638497548205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c44d0ae59d369e409330131d6e04243
+      internalID: -8321598085347235994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1fd10ec2d2ee43419d76a5f2e9f269d
+      internalID: 8200470732626434127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9bd804dce4dd9d4ea1477abe0b43eb0
+      internalID: 2378429122134165758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f74d5b1fa83da1438dca1090ae15024
+      internalID: 1776577367510266292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb0de47631859764180878d8ceb5f6bb
+      internalID: -734115370200320846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 285d600c5d0f8b348baccda08a0be1e0
+      internalID: -5560219100526092892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 447da8539d779b54ab16719d48587032
+      internalID: -557216424316549611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee0e82e987e22384095dc2a425012e7b
+      internalID: 6741813611376342747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e3c03c8a253bf542925c606e8aa272a
+      internalID: 7286356425587006521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8a0224c7b8fb2a459d641d9b6f3f9bd
+      internalID: 8410387760972079354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6b4e995b74c1e34a8459727a599496a
+      internalID: 6927623798879070406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 805daa81982822845af1c7389c8aaa3c
+      internalID: -3203671871302720557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8d570cf7fd32f57438736145abecdeb2
+      internalID: -6161684708761406571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64aa4dbdc62a1384a84d1b8c2dea9ea1
+      internalID: -5843959511462004009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad896a8990a95854eaefa3b4ad53a83e
+      internalID: 3352057750178580415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc4f518820c68ac43af46a642560cf9f
+      internalID: -5588139933792257554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lightning_Big_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2ee3a150f83103644a8b6be728bbc37e
+      internalID: -4236630944469865267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bedbfa252ed198648a2adebef635c031
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Lightning_Big_0: -3585774188320752487
+      Lightning_Big_1: -9154035169679770087
+      Lightning_Big_10: -988898270277731499
+      Lightning_Big_11: 5165619176073010859
+      Lightning_Big_12: 3793304247045013209
+      Lightning_Big_13: -6826933436066287137
+      Lightning_Big_14: -8433382120257426896
+      Lightning_Big_15: 5290727393095150291
+      Lightning_Big_16: 5397585284605607127
+      Lightning_Big_17: 2470050430705652491
+      Lightning_Big_18: 8685106713665174536
+      Lightning_Big_19: 9016867492352379957
+      Lightning_Big_2: -3005777763290815507
+      Lightning_Big_20: -3649741682705931007
+      Lightning_Big_21: -4091037617366902683
+      Lightning_Big_22: 8380765415748885876
+      Lightning_Big_23: 2103781950438236638
+      Lightning_Big_24: 4307023386612468701
+      Lightning_Big_25: -6792045331253284112
+      Lightning_Big_26: 4697132713509062823
+      Lightning_Big_27: -8151149268475827174
+      Lightning_Big_28: 1073333356080801721
+      Lightning_Big_29: -6058864231519059447
+      Lightning_Big_3: 4805478010495347530
+      Lightning_Big_30: -6217959763250758601
+      Lightning_Big_31: 476953092122787734
+      Lightning_Big_32: -6478011249509689126
+      Lightning_Big_33: 3664455108238956771
+      Lightning_Big_34: 5563244764910996966
+      Lightning_Big_35: -4511680638497548205
+      Lightning_Big_36: -8321598085347235994
+      Lightning_Big_37: 8200470732626434127
+      Lightning_Big_38: 2378429122134165758
+      Lightning_Big_39: 1776577367510266292
+      Lightning_Big_4: -3490366690223371007
+      Lightning_Big_40: -734115370200320846
+      Lightning_Big_41: -5560219100526092892
+      Lightning_Big_42: -557216424316549611
+      Lightning_Big_43: 6741813611376342747
+      Lightning_Big_44: 7286356425587006521
+      Lightning_Big_45: 8410387760972079354
+      Lightning_Big_46: 6927623798879070406
+      Lightning_Big_47: -3203671871302720557
+      Lightning_Big_48: -6161684708761406571
+      Lightning_Big_49: -5843959511462004009
+      Lightning_Big_5: -2490154359752373403
+      Lightning_Big_50: 3352057750178580415
+      Lightning_Big_51: -5588139933792257554
+      Lightning_Big_52: -4236630944469865267
+      Lightning_Big_53: -1666181227805556893
+      Lightning_Big_54: -9152567344473269077
+      Lightning_Big_55: -9209676816266338026
+      Lightning_Big_56: 4070131635390172491
+      Lightning_Big_57: -5503942975986832413
+      Lightning_Big_58: 6448427156686449540
+      Lightning_Big_59: -7741305074362710781
+      Lightning_Big_6: 3133398314758792250
+      Lightning_Big_60: 7686436180141622919
+      Lightning_Big_61: -2892598520411242501
+      Lightning_Big_62: 5144480246988123526
+      Lightning_Big_63: -3226525984703831375
+      Lightning_Big_64: -1757809891873655204
+      Lightning_Big_65: -170750365427338532
+      Lightning_Big_66: 3704213974218764804
+      Lightning_Big_67: 7360621464018132575
+      Lightning_Big_68: 3020724008233832277
+      Lightning_Big_69: -7423774457566593062
+      Lightning_Big_7: 5004641031941301014
+      Lightning_Big_70: 3526123010538567710
+      Lightning_Big_71: -7465084485553393271
+      Lightning_Big_72: 4175317635528667641
+      Lightning_Big_73: -3780510121378929995
+      Lightning_Big_74: -237560471491922923
+      Lightning_Big_75: -7266878050128679168
+      Lightning_Big_76: -6647441213225861778
+      Lightning_Big_77: 765974753772956548
+      Lightning_Big_78: 5952036899457683735
+      Lightning_Big_79: -6647540175947717505
+      Lightning_Big_8: 5851592026585376069
+      Lightning_Big_80: 5050065534832187703
+      Lightning_Big_9: -1924149243316024671
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

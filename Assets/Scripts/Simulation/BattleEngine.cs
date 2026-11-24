@@ -9,7 +9,7 @@ namespace Autobattler.Simulation
     /// </summary>
     public sealed class BattleEngine
     {
-        private static readonly StatusKind[] ALL_STATUS_KINDS = { StatusKind.Stun, StatusKind.Root };
+        private static readonly StatusKind[] ALL_STATUS_KINDS = { StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex };
 
         private readonly BattleState state;
         private readonly PendingEffects pending;
@@ -92,6 +92,7 @@ namespace Autobattler.Simulation
             }
 
             pending.ApplyAll();
+            PassiveRules.TriggerRimBursts(state);
             PassiveRules.AnnounceRage(state);
             ResolveDeaths();
         }
@@ -115,10 +116,19 @@ namespace Autobattler.Simulation
             bool isCrit = definition.CritEvery > 0 && attacker.BasicAttackCount % definition.CritEvery == 0;
 
             bool isBackstab = definition.Passive == UnitPassive.Backstab && target.Target != null && target.Target != attacker;
-            int baseDamage = isBackstab ? attacker.AttackDamage * SimulationRules.BACKSTAB_MULTIPLIER : attacker.AttackDamage;
+            bool isExecute = PassiveRules.IsDeadeyeExecute(attacker, target);
+            int baseDamage = attacker.AttackDamage;
+            if (isBackstab)
+            {
+                baseDamage *= SimulationRules.BACKSTAB_MULTIPLIER;
+            }
+            else if (isExecute)
+            {
+                baseDamage *= SimulationRules.DEADEYE_MULTIPLIER;
+            }
 
             state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
-            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true);
+            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true, isExecute: isExecute);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
             attacker.AttackCooldown = attacker.AttackInterval;
         }
@@ -183,6 +193,11 @@ namespace Autobattler.Simulation
                     {
                         state.Emit(BattleEvent.StatusEnded(state.Tick, unit.Id, kind));
                     }
+                }
+
+                if (unit.EndPoisonIfExpired(state.Tick))
+                {
+                    state.Emit(BattleEvent.PoisonEnded(state.Tick, unit.Id));
                 }
             }
         }

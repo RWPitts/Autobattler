@@ -78,6 +78,15 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of the number of Thorns damage.")]
         private Color thornsColor = new Color(0.55f, 0.85f, 0.2f, 1f);
 
+        [SerializeField, Min(1), Tooltip("Font size of a poison pulse's number: smaller than a normal one, since a poison pulses again and again.")]
+        private int poisonFontSize = 24;
+
+        [SerializeField, Tooltip("Colour of a poison pulse's number.")]
+        private Color poisonColor = new Color(0.45f, 0.95f, 0.25f, 1f);
+
+        [SerializeField, Tooltip("Colour of the number of a Deadeye's double damage on a wounded target.")]
+        private Color executeColor = new Color(1f, 0.5f, 0.1f, 1f);
+
         private readonly List<ActiveNumber> active = new List<ActiveNumber>();
         private readonly Stack<Label> spare = new Stack<Label>();
         private NumberStack stack;
@@ -121,6 +130,18 @@ namespace Autobattler
             Show(unit, NumberKind.Thorns, amount, false);
         }
 
+        /// <summary>One pulse of a poison.</summary>
+        public void ShowPoison(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.Poison, amount, false);
+        }
+
+        /// <summary>A Deadeye's double damage: as big as a crit's number and never merged, in its own colour.</summary>
+        public void ShowExecute(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.Execute, amount, true);
+        }
+
         public void Clear()
         {
             foreach (ActiveNumber number in active)
@@ -158,7 +179,7 @@ namespace Autobattler
                 active.RemoveAt(0);
             }
 
-            int fontSize = isCrit ? critFontSize : normalFontSize;
+            int fontSize = isCrit ? critFontSize : kind == NumberKind.Poison ? poisonFontSize : normalFontSize;
             Label label = spare.Count > 0 ? spare.Pop() : CreateLabel();
             label.text = FormatText(kind, merge.Number.Total);
             label.style.color = ColorFor(kind, isCrit);
@@ -241,6 +262,16 @@ namespace Autobattler
             if (kind == NumberKind.Thorns)
             {
                 return thornsColor;
+            }
+
+            if (kind == NumberKind.Poison)
+            {
+                return poisonColor;
+            }
+
+            if (kind == NumberKind.Execute)
+            {
+                return executeColor;
             }
 
             return isCrit ? critColor : normalColor;

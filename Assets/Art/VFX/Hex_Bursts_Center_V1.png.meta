@@ -1,0 +1,1821 @@
+fileFormatVersion: 2
+guid: 1538bf3ce7e3dc64185e95d8e4ea12f3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2308566114684796873
+    second: Hex_Bursts_Center_V1_0
+  - first:
+      213: -4921739849948827292
+    second: Hex_Bursts_Center_V1_1
+  - first:
+      213: 5395682466600927053
+    second: Hex_Bursts_Center_V1_2
+  - first:
+      213: -2677570118618735473
+    second: Hex_Bursts_Center_V1_3
+  - first:
+      213: 2168718504332859739
+    second: Hex_Bursts_Center_V1_4
+  - first:
+      213: -5963302554145548439
+    second: Hex_Bursts_Center_V1_5
+  - first:
+      213: 3069450479488729182
+    second: Hex_Bursts_Center_V1_6
+  - first:
+      213: -3909656747329531925
+    second: Hex_Bursts_Center_V1_7
+  - first:
+      213: -4755971917605914844
+    second: Hex_Bursts_Center_V1_8
+  - first:
+      213: -1468018896849556756
+    second: Hex_Bursts_Center_V1_9
+  - first:
+      213: -8835507233192885032
+    second: Hex_Bursts_Center_V1_10
+  - first:
+      213: -5238571382880746825
+    second: Hex_Bursts_Center_V1_11
+  - first:
+      213: -5088776422054625223
+    second: Hex_Bursts_Center_V1_12
+  - first:
+      213: 1580449767438400969
+    second: Hex_Bursts_Center_V1_13
+  - first:
+      213: 1525528958112170290
+    second: Hex_Bursts_Center_V1_14
+  - first:
+      213: 2267036669408375182
+    second: Hex_Bursts_Center_V1_15
+  - first:
+      213: -8757768526546504361
+    second: Hex_Bursts_Center_V1_16
+  - first:
+      213: 6982017301188833058
+    second: Hex_Bursts_Center_V1_17
+  - first:
+      213: -8063626819319281826
+    second: Hex_Bursts_Center_V1_18
+  - first:
+      213: -4722246932233767149
+    second: Hex_Bursts_Center_V1_19
+  - first:
+      213: -9031526904061970780
+    second: Hex_Bursts_Center_V1_20
+  - first:
+      213: -6369317870642725898
+    second: Hex_Bursts_Center_V1_21
+  - first:
+      213: -6529453080599056242
+    second: Hex_Bursts_Center_V1_22
+  - first:
+      213: -5605321696193032726
+    second: Hex_Bursts_Center_V1_23
+  - first:
+      213: -1999647421893990244
+    second: Hex_Bursts_Center_V1_24
+  - first:
+      213: -1189517186538910655
+    second: Hex_Bursts_Center_V1_25
+  - first:
+      213: -914204482123003892
+    second: Hex_Bursts_Center_V1_26
+  - first:
+      213: 6382547287444193974
+    second: Hex_Bursts_Center_V1_27
+  - first:
+      213: 8180806734826311747
+    second: Hex_Bursts_Center_V1_28
+  - first:
+      213: -8586688770419222676
+    second: Hex_Bursts_Center_V1_29
+  - first:
+      213: 3928355538006906583
+    second: Hex_Bursts_Center_V1_30
+  - first:
+      213: -7582584568227176247
+    second: Hex_Bursts_Center_V1_31
+  - first:
+      213: 1509767204807162621
+    second: Hex_Bursts_Center_V1_32
+  - first:
+      213: -4748100429256440394
+    second: Hex_Bursts_Center_V1_33
+  - first:
+      213: -2104909737100918495
+    second: Hex_Bursts_Center_V1_34
+  - first:
+      213: 2872398637887926232
+    second: Hex_Bursts_Center_V1_35
+  - first:
+      213: 1842722402026689153
+    second: Hex_Bursts_Center_V1_36
+  - first:
+      213: -7447651552111612155
+    second: Hex_Bursts_Center_V1_37
+  - first:
+      213: 4930956353147633140
+    second: Hex_Bursts_Center_V1_38
+  - first:
+      213: 7674803271244007586
+    second: Hex_Bursts_Center_V1_39
+  - first:
+      213: 2070444680691594059
+    second: Hex_Bursts_Center_V1_40
+  - first:
+      213: 6828037189960093190
+    second: Hex_Bursts_Center_V1_41
+  - first:
+      213: -7476111054811981659
+    second: Hex_Bursts_Center_V1_42
+  - first:
+      213: 1432460006130792681
+    second: Hex_Bursts_Center_V1_43
+  - first:
+      213: 2950038198574477982
+    second: Hex_Bursts_Center_V1_44
+  - first:
+      213: 1904106536071117581
+    second: Hex_Bursts_Center_V1_45
+  - first:
+      213: -6221865404908344443
+    second: Hex_Bursts_Center_V1_46
+  - first:
+      213: -3644621255454860685
+    second: Hex_Bursts_Center_V1_47
+  - first:
+      213: -6557316728318192335
+    second: Hex_Bursts_Center_V1_48
+  - first:
+      213: -1785292635628024592
+    second: Hex_Bursts_Center_V1_49
+  - first:
+      213: 3427128719870751325
+    second: Hex_Bursts_Center_V1_50
+  - first:
+      213: -778822949361322799
+    second: Hex_Bursts_Center_V1_51
+  - first:
+      213: -6410429465721184520
+    second: Hex_Bursts_Center_V1_52
+  - first:
+      213: -6112045905978429608
+    second: Hex_Bursts_Center_V1_53
+  - first:
+      213: 1341106703998539699
+    second: Hex_Bursts_Center_V1_54
+  - first:
+      213: 1760664016323526441
+    second: Hex_Bursts_Center_V1_55
+  - first:
+      213: 8154504308436642450
+    second: Hex_Bursts_Center_V1_56
+  - first:
+      213: 3802244098786690264
+    second: Hex_Bursts_Center_V1_57
+  - first:
+      213: -5641696403123565427
+    second: Hex_Bursts_Center_V1_58
+  - first:
+      213: -7517611326150497777
+    second: Hex_Bursts_Center_V1_59
+  - first:
+      213: 1325985771500938736
+    second: Hex_Bursts_Center_V1_60
+  - first:
+      213: 7693590989165965519
+    second: Hex_Bursts_Center_V1_61
+  - first:
+      213: -3566636291580570352
+    second: Hex_Bursts_Center_V1_62
+  - first:
+      213: -4629068026791761424
+    second: Hex_Bursts_Center_V1_63
+  - first:
+      213: 2294749627021371479
+    second: Hex_Bursts_Center_V1_64
+  - first:
+      213: 7678666954978594565
+    second: Hex_Bursts_Center_V1_65
+  - first:
+      213: -4015232402384880389
+    second: Hex_Bursts_Center_V1_66
+  - first:
+      213: -342767500918446861
+    second: Hex_Bursts_Center_V1_67
+  - first:
+      213: 2989374146148213151
+    second: Hex_Bursts_Center_V1_68
+  - first:
+      213: -8397656364342758335
+    second: Hex_Bursts_Center_V1_69
+  - first:
+      213: 2116303856147238499
+    second: Hex_Bursts_Center_V1_70
+  - first:
+      213: 7149984628882575871
+    second: Hex_Bursts_Center_V1_71
+  - first:
+      213: -7785739592669672836
+    second: Hex_Bursts_Center_V1_72
+  - first:
+      213: -8882945969509285312
+    second: Hex_Bursts_Center_V1_73
+  - first:
+      213: 7668550353842971863
+    second: Hex_Bursts_Center_V1_74
+  - first:
+      213: 1506342196104342940
+    second: Hex_Bursts_Center_V1_75
+  - first:
+      213: 3075204163168674904
+    second: Hex_Bursts_Center_V1_76
+  - first:
+      213: 1295495460171448900
+    second: Hex_Bursts_Center_V1_77
+  - first:
+      213: 2452331867588760485
+    second: Hex_Bursts_Center_V1_78
+  - first:
+      213: -4935706671126577102
+    second: Hex_Bursts_Center_V1_79
+  - first:
+      213: 5706132386565865721
+    second: Hex_Bursts_Center_V1_80
+  - first:
+      213: 4652802771016381941
+    second: Hex_Bursts_Center_V1_81
+  - first:
+      213: 4865681173964635648
+    second: Hex_Bursts_Center_V1_82
+  - first:
+      213: 5554410912997032255
+    second: Hex_Bursts_Center_V1_83
+  - first:
+      213: 5041031719926114511
+    second: Hex_Bursts_Center_V1_84
+  - first:
+      213: -5226572684552565140
+    second: Hex_Bursts_Center_V1_85
+  - first:
+      213: -6052594673155377793
+    second: Hex_Bursts_Center_V1_86
+  - first:
+      213: -3931701396539296896
+    second: Hex_Bursts_Center_V1_87
+  - first:
+      213: -3599147073148008132
+    second: Hex_Bursts_Center_V1_88
+  - first:
+      213: -5571225864641871795
+    second: Hex_Bursts_Center_V1_89
+  - first:
+      213: -4016376827379937916
+    second: Hex_Bursts_Center_V1_90
+  - first:
+      213: 3534416956417609117
+    second: Hex_Bursts_Center_V1_91
+  - first:
+      213: 766828080751196938
+    second: Hex_Bursts_Center_V1_92
+  - first:
+      213: -7076142191716887195
+    second: Hex_Bursts_Center_V1_93
+  - first:
+      213: -8192829553147792687
+    second: Hex_Bursts_Center_V1_94
+  - first:
+      213: 3379953287615827542
+    second: Hex_Bursts_Center_V1_95
+  - first:
+      213: -65896721022559650
+    second: Hex_Bursts_Center_V1_96
+  - first:
+      213: 6243643267022954821
+    second: Hex_Bursts_Center_V1_97
+  - first:
+      213: 4814852047236962409
+    second: Hex_Bursts_Center_V1_98
+  - first:
+      213: 8737417531102554237
+    second: Hex_Bursts_Center_V1_99
+  - first:
+      213: 5084011753901294546
+    second: Hex_Bursts_Center_V1_100
+  - first:
+      213: 7342587404901966686
+    second: Hex_Bursts_Center_V1_101
+  - first:
+      213: 4450989284720293112
+    second: Hex_Bursts_Center_V1_102
+  - first:
+      213: -397155277057808983
+    second: Hex_Bursts_Center_V1_103
+  - first:
+      213: 388690856071135563
+    second: Hex_Bursts_Center_V1_104
+  - first:
+      213: 7621735250665314048
+    second: Hex_Bursts_Center_V1_105
+  - first:
+      213: 2170138709324296582
+    second: Hex_Bursts_Center_V1_106
+  - first:
+      213: -1987811312281189217
+    second: Hex_Bursts_Center_V1_107
+  - first:
+      213: -3398394042105267900
+    second: Hex_Bursts_Center_V1_108
+  - first:
+      213: 5210475379894534463
+    second: Hex_Bursts_Center_V1_109
+  - first:
+      213: -550418390167039784
+    second: Hex_Bursts_Center_V1_110
+  - first:
+      213: 3239248159822611169
+    second: Hex_Bursts_Center_V1_111
+  - first:
+      213: -4549319266858529994
+    second: Hex_Bursts_Center_V1_112
+  - first:
+      213: 328973152761231490
+    second: Hex_Bursts_Center_V1_113
+  - first:
+      213: 6710399982735378062
+    second: Hex_Bursts_Center_V1_114
+  - first:
+      213: 7028562580609082568
+    second: Hex_Bursts_Center_V1_115
+  - first:
+      213: 7810724709571561310
+    second: Hex_Bursts_Center_V1_116
+  - first:
+      213: 6972112931807279819
+    second: Hex_Bursts_Center_V1_117
+  - first:
+      213: -4978118028861766923
+    second: Hex_Bursts_Center_V1_118
+  - first:
+      213: 8860175269956306788
+    second: Hex_Bursts_Center_V1_119
+  - first:
+      213: 1220315817357531028
+    second: Hex_Bursts_Center_V1_120
+  - first:
+      213: 1933491648341873268
+    second: Hex_Bursts_Center_V1_121
+  - first:
+      213: 5027712965985317005
+    second: Hex_Bursts_Center_V1_122
+  - first:
+      213: -8143011431194963096
+    second: Hex_Bursts_Center_V1_123
+  - first:
+      213: 33710448909519225
+    second: Hex_Bursts_Center_V1_124
+  - first:
+      213: -7656871458096133286
+    second: Hex_Bursts_Center_V1_125
+  - first:
+      213: -8501460733557998187
+    second: Hex_Bursts_Center_V1_126
+  - first:
+      213: 7485227138799652987
+    second: Hex_Bursts_Center_V1_127
+  - first:
+      213: 4024686144177447520
+    second: Hex_Bursts_Center_V1_128
+  - first:
+      213: 4425703910443845059
+    second: Hex_Bursts_Center_V1_129
+  - first:
+      213: -7348722025403265866
+    second: Hex_Bursts_Center_V1_130
+  - first:
+      213: 7754644105273360467
+    second: Hex_Bursts_Center_V1_131
+  - first:
+      213: -1129914633601455347
+    second: Hex_Bursts_Center_V1_132
+  - first:
+      213: -5908940508040987978
+    second: Hex_Bursts_Center_V1_133
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fc13f00ada2fef7468fcc8e26823ee02
+      internalID: -2308566114684796873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74d624ffecdd90d43ab036963e7d92db
+      internalID: -4921739849948827292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b33142bba4b79dc4ebaaab7557a2cbf7
+      internalID: 5395682466600927053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84c1d60ba1bc6c449b577eaac0b35438
+      internalID: -2677570118618735473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aebfcfa9ece295468a046a7f4dc6597
+      internalID: 2168718504332859739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 731d05fec947f9b46af968cabecebd3f
+      internalID: -5963302554145548439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b29522681681ff4bb5d2594c9360e1b
+      internalID: 3069450479488729182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a4d2040bf60125a4299514c529c35929
+      internalID: -3909656747329531925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d8e95d117bdfe4479c8dd3340d085d2
+      internalID: -4755971917605914844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0e58a2b7673b9c47b6427cd9e40bd97
+      internalID: -1468018896849556756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 052faad67676bfd42b91d69f25e55ce3
+      internalID: -8835507233192885032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66dd77dc15b30294a83799b584928ed3
+      internalID: -5238571382880746825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d951b68ee0119b418d596192e1cbc20
+      internalID: -5088776422054625223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d12df1d85027b147847e6f78b046e76
+      internalID: 1580449767438400969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aaadf66282d0cd343be5b8cdc10e8430
+      internalID: 1525528958112170290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2c7db936b5d2f04090ba3f93845b144
+      internalID: 2267036669408375182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72d200e49933136429a8781de288e6c6
+      internalID: -8757768526546504361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6a3a9b24dbf9e3479e4030d9ed709e1
+      internalID: 6982017301188833058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d32950d46232f334682cd5a6a818d31e
+      internalID: -8063626819319281826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbdc24f94f80e2f4c883d6e5a2a48cd2
+      internalID: -4722246932233767149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a280fb08f1d14974d9d2492d495db339
+      internalID: -9031526904061970780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feeb47b0bae55334b9725e5b51e1ac32
+      internalID: -6369317870642725898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 89c9f0d4e1771fb4e83d19e3e132f0c7
+      internalID: -6529453080599056242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1dca2949b46413245b333f80b226c44a
+      internalID: -5605321696193032726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcb5e773cd7925f4d87f51e36293ba63
+      internalID: -1999647421893990244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cea685dc826c4e94597f0cc0334a5a44
+      internalID: -1189517186538910655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 55d48f8cb41d4e144b1a9ac00e939d5a
+      internalID: -914204482123003892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d1b2ca0d675ad104e92ab5d3822a2061
+      internalID: 6382547287444193974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b44ee7f767c48f4e84359b38093543f
+      internalID: 8180806734826311747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 15f73999124e6c448bb3a58b24d88991
+      internalID: -8586688770419222676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eeb8950231d4b564aa6f810d0029690d
+      internalID: 3928355538006906583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34c1cd7e925f6d041b9ad706bf962697
+      internalID: -7582584568227176247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b3620ce8281d9874aaea75c4d1a319f8
+      internalID: 1509767204807162621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e81181a32eb9c4f4ea2a77ef3383ac95
+      internalID: -4748100429256440394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f881c3f3728d076408a47073a95928b8
+      internalID: -2104909737100918495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b78856d2a67247746905991cd6fb7017
+      internalID: 2872398637887926232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c82921c719778244bac0ac33d20e9f5
+      internalID: 1842722402026689153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 499a572c7840f8c4bbca583eaab20f0a
+      internalID: -7447651552111612155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eb603bbcdaf13c4facae9e3bda778d6
+      internalID: 4930956353147633140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9e1cc78623fda941b42b91e3176501d
+      internalID: 7674803271244007586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d24a0c1785dd0b94e8abdd37f084933f
+      internalID: 2070444680691594059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 02daea7b70a2c1c438c30dca2c7c89c9
+      internalID: 6828037189960093190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4fe848fd3ca932c49a86df4ef4d20dfb
+      internalID: -7476111054811981659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5d88648d3659594fb3624c78b723e8d
+      internalID: 1432460006130792681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7beb3cb272e5c2b419d33f3a3ca0c6d1
+      internalID: 2950038198574477982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4fe24d0fa70d834ab09cb7a30f1b661
+      internalID: 1904106536071117581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1755c12fd75c8a741bee396f241d4687
+      internalID: -6221865404908344443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de99eb5f18391794cb1083bfec4b7261
+      internalID: -3644621255454860685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 811fed445273e9e44964e4202a622b9a
+      internalID: -6557316728318192335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fcb35265140caff41b51febd32245032
+      internalID: -1785292635628024592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a1295651d756c44c8f808ef1dc4671c
+      internalID: 3427128719870751325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b47ff61cf6d7e034d8ef44c2e4f48bdc
+      internalID: -778822949361322799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Bursts_Center_V1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7472a787294a0c44abf0b28980db15a1
+      internalID: -6410429465721184520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 05a52f284c72f444c930037b98e637e9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hex_Bursts_Center_V1_0: -2308566114684796873
+      Hex_Bursts_Center_V1_1: -4921739849948827292
+      Hex_Bursts_Center_V1_10: -8835507233192885032
+      Hex_Bursts_Center_V1_100: 5084011753901294546
+      Hex_Bursts_Center_V1_101: 7342587404901966686
+      Hex_Bursts_Center_V1_102: 4450989284720293112
+      Hex_Bursts_Center_V1_103: -397155277057808983
+      Hex_Bursts_Center_V1_104: 388690856071135563
+      Hex_Bursts_Center_V1_105: 7621735250665314048
+      Hex_Bursts_Center_V1_106: 2170138709324296582
+      Hex_Bursts_Center_V1_107: -1987811312281189217
+      Hex_Bursts_Center_V1_108: -3398394042105267900
+      Hex_Bursts_Center_V1_109: 5210475379894534463
+      Hex_Bursts_Center_V1_11: -5238571382880746825
+      Hex_Bursts_Center_V1_110: -550418390167039784
+      Hex_Bursts_Center_V1_111: 3239248159822611169
+      Hex_Bursts_Center_V1_112: -4549319266858529994
+      Hex_Bursts_Center_V1_113: 328973152761231490
+      Hex_Bursts_Center_V1_114: 6710399982735378062
+      Hex_Bursts_Center_V1_115: 7028562580609082568
+      Hex_Bursts_Center_V1_116: 7810724709571561310
+      Hex_Bursts_Center_V1_117: 6972112931807279819
+      Hex_Bursts_Center_V1_118: -4978118028861766923
+      Hex_Bursts_Center_V1_119: 8860175269956306788
+      Hex_Bursts_Center_V1_12: -5088776422054625223
+      Hex_Bursts_Center_V1_120: 1220315817357531028
+      Hex_Bursts_Center_V1_121: 1933491648341873268
+      Hex_Bursts_Center_V1_122: 5027712965985317005
+      Hex_Bursts_Center_V1_123: -8143011431194963096
+      Hex_Bursts_Center_V1_124: 33710448909519225
+      Hex_Bursts_Center_V1_125: -7656871458096133286
+      Hex_Bursts_Center_V1_126: -8501460733557998187
+      Hex_Bursts_Center_V1_127: 7485227138799652987
+      Hex_Bursts_Center_V1_128: 4024686144177447520
+      Hex_Bursts_Center_V1_129: 4425703910443845059
+      Hex_Bursts_Center_V1_13: 1580449767438400969
+      Hex_Bursts_Center_V1_130: -7348722025403265866
+      Hex_Bursts_Center_V1_131: 7754644105273360467
+      Hex_Bursts_Center_V1_132: -1129914633601455347
+      Hex_Bursts_Center_V1_133: -5908940508040987978
+      Hex_Bursts_Center_V1_14: 1525528958112170290
+      Hex_Bursts_Center_V1_15: 2267036669408375182
+      Hex_Bursts_Center_V1_16: -8757768526546504361
+      Hex_Bursts_Center_V1_17: 6982017301188833058
+      Hex_Bursts_Center_V1_18: -8063626819319281826
+      Hex_Bursts_Center_V1_19: -4722246932233767149
+      Hex_Bursts_Center_V1_2: 5395682466600927053
+      Hex_Bursts_Center_V1_20: -9031526904061970780
+      Hex_Bursts_Center_V1_21: -6369317870642725898
+      Hex_Bursts_Center_V1_22: -6529453080599056242
+      Hex_Bursts_Center_V1_23: -5605321696193032726
+      Hex_Bursts_Center_V1_24: -1999647421893990244
+      Hex_Bursts_Center_V1_25: -1189517186538910655
+      Hex_Bursts_Center_V1_26: -914204482123003892
+      Hex_Bursts_Center_V1_27: 6382547287444193974
+      Hex_Bursts_Center_V1_28: 8180806734826311747
+      Hex_Bursts_Center_V1_29: -8586688770419222676
+      Hex_Bursts_Center_V1_3: -2677570118618735473
+      Hex_Bursts_Center_V1_30: 3928355538006906583
+      Hex_Bursts_Center_V1_31: -7582584568227176247
+      Hex_Bursts_Center_V1_32: 1509767204807162621
+      Hex_Bursts_Center_V1_33: -4748100429256440394
+      Hex_Bursts_Center_V1_34: -2104909737100918495
+      Hex_Bursts_Center_V1_35: 2872398637887926232
+      Hex_Bursts_Center_V1_36: 1842722402026689153
+      Hex_Bursts_Center_V1_37: -7447651552111612155
+      Hex_Bursts_Center_V1_38: 4930956353147633140
+      Hex_Bursts_Center_V1_39: 7674803271244007586
+      Hex_Bursts_Center_V1_4: 2168718504332859739
+      Hex_Bursts_Center_V1_40: 2070444680691594059
+      Hex_Bursts_Center_V1_41: 6828037189960093190
+      Hex_Bursts_Center_V1_42: -7476111054811981659
+      Hex_Bursts_Center_V1_43: 1432460006130792681
+      Hex_Bursts_Center_V1_44: 2950038198574477982
+      Hex_Bursts_Center_V1_45: 1904106536071117581
+      Hex_Bursts_Center_V1_46: -6221865404908344443
+      Hex_Bursts_Center_V1_47: -3644621255454860685
+      Hex_Bursts_Center_V1_48: -6557316728318192335
+      Hex_Bursts_Center_V1_49: -1785292635628024592
+      Hex_Bursts_Center_V1_5: -5963302554145548439
+      Hex_Bursts_Center_V1_50: 3427128719870751325
+      Hex_Bursts_Center_V1_51: -778822949361322799
+      Hex_Bursts_Center_V1_52: -6410429465721184520
+      Hex_Bursts_Center_V1_53: -6112045905978429608
+      Hex_Bursts_Center_V1_54: 1341106703998539699
+      Hex_Bursts_Center_V1_55: 1760664016323526441
+      Hex_Bursts_Center_V1_56: 8154504308436642450
+      Hex_Bursts_Center_V1_57: 3802244098786690264
+      Hex_Bursts_Center_V1_58: -5641696403123565427
+      Hex_Bursts_Center_V1_59: -7517611326150497777
+      Hex_Bursts_Center_V1_6: 3069450479488729182
+      Hex_Bursts_Center_V1_60: 1325985771500938736
+      Hex_Bursts_Center_V1_61: 7693590989165965519
+      Hex_Bursts_Center_V1_62: -3566636291580570352
+      Hex_Bursts_Center_V1_63: -4629068026791761424
+      Hex_Bursts_Center_V1_64: 2294749627021371479
+      Hex_Bursts_Center_V1_65: 7678666954978594565
+      Hex_Bursts_Center_V1_66: -4015232402384880389
+      Hex_Bursts_Center_V1_67: -342767500918446861
+      Hex_Bursts_Center_V1_68: 2989374146148213151
+      Hex_Bursts_Center_V1_69: -8397656364342758335
+      Hex_Bursts_Center_V1_7: -3909656747329531925
+      Hex_Bursts_Center_V1_70: 2116303856147238499
+      Hex_Bursts_Center_V1_71: 7149984628882575871
+      Hex_Bursts_Center_V1_72: -7785739592669672836
+      Hex_Bursts_Center_V1_73: -8882945969509285312
+      Hex_Bursts_Center_V1_74: 7668550353842971863
+      Hex_Bursts_Center_V1_75: 1506342196104342940
+      Hex_Bursts_Center_V1_76: 3075204163168674904
+      Hex_Bursts_Center_V1_77: 1295495460171448900
+      Hex_Bursts_Center_V1_78: 2452331867588760485
+      Hex_Bursts_Center_V1_79: -4935706671126577102
+      Hex_Bursts_Center_V1_8: -4755971917605914844
+      Hex_Bursts_Center_V1_80: 5706132386565865721
+      Hex_Bursts_Center_V1_81: 4652802771016381941
+      Hex_Bursts_Center_V1_82: 4865681173964635648
+      Hex_Bursts_Center_V1_83: 5554410912997032255
+      Hex_Bursts_Center_V1_84: 5041031719926114511
+      Hex_Bursts_Center_V1_85: -5226572684552565140
+      Hex_Bursts_Center_V1_86: -6052594673155377793
+      Hex_Bursts_Center_V1_87: -3931701396539296896
+      Hex_Bursts_Center_V1_88: -3599147073148008132
+      Hex_Bursts_Center_V1_89: -5571225864641871795
+      Hex_Bursts_Center_V1_9: -1468018896849556756
+      Hex_Bursts_Center_V1_90: -4016376827379937916
+      Hex_Bursts_Center_V1_91: 3534416956417609117
+      Hex_Bursts_Center_V1_92: 766828080751196938
+      Hex_Bursts_Center_V1_93: -7076142191716887195
+      Hex_Bursts_Center_V1_94: -8192829553147792687
+      Hex_Bursts_Center_V1_95: 3379953287615827542
+      Hex_Bursts_Center_V1_96: -65896721022559650
+      Hex_Bursts_Center_V1_97: 6243643267022954821
+      Hex_Bursts_Center_V1_98: 4814852047236962409
+      Hex_Bursts_Center_V1_99: 8737417531102554237
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

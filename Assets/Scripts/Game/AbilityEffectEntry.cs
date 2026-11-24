@@ -8,24 +8,27 @@ namespace Autobattler
     [Serializable]
     public struct AbilityEffectEntry
     {
-        [SerializeField, Tooltip("What the effect does: damage, heal, leap, stun, root or shield.")]
+        [SerializeField, Tooltip("What the effect does: damage, heal, leap, stun, root, shield, hex (halves the target's armor and magic resist) or poison (damage over 4 s around the target).")]
         private AbilityEffectKind kind;
 
         [SerializeField, Tooltip("Damage only: physical damage is cut by armor, magic damage by magic resist.")]
         private DamageType damageType;
 
-        [SerializeField, Min(0), Tooltip("Damage, healing or shield strength at rank 1 (ranks scale it), or the duration in ticks for stun and root (20 ticks is 1 second). A leap ignores it.")]
+        [SerializeField, Min(0), Tooltip("Damage, healing, shield or poison-pulse strength at rank 1 (ranks scale it), or the duration in ticks for stun, root and hex (20 ticks is 1 second). A leap ignores it.")]
         private int amount;
 
-        [SerializeField, Min(0), Tooltip("Damage only: how many cells around the target are hit too. 0 hits the target alone.")]
+        [SerializeField, Min(0), Tooltip("Damage with the Radius area, and poison: how many cells around the target are reached too. 0 reaches the target alone.")]
         private int radius;
+
+        [SerializeField, Tooltip("Damage only: Radius reaches the cells around the target, Lane every enemy in the target's column, Row every enemy in the target's row.")]
+        private AbilityArea area;
 
         public AbilityEffect ToEffect()
         {
             switch (kind)
             {
                 case AbilityEffectKind.Damage:
-                    return AbilityEffect.Damage(damageType, amount, radius);
+                    return AbilityEffect.Damage(damageType, amount, radius, area);
                 case AbilityEffectKind.Heal:
                     return AbilityEffect.Heal(amount);
                 case AbilityEffectKind.Leap:
@@ -36,6 +39,10 @@ namespace Autobattler
                     return AbilityEffect.Root(amount);
                 case AbilityEffectKind.Shield:
                     return AbilityEffect.Shield(amount);
+                case AbilityEffectKind.Hex:
+                    return AbilityEffect.Hex(amount);
+                case AbilityEffectKind.Poison:
+                    return AbilityEffect.Poison(amount, radius);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(kind), kind, "Unknown ability effect kind.");
             }

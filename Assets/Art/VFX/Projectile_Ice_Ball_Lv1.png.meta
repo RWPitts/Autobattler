@@ -1,0 +1,1553 @@
+fileFormatVersion: 2
+guid: ffb3b0312d04dd349b05d0329be22b69
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 234807936461850163
+    second: Projectile_Ice_Ball_Lv1_0
+  - first:
+      213: 3592016998433494804
+    second: Projectile_Ice_Ball_Lv1_1
+  - first:
+      213: -2275846022998408895
+    second: Projectile_Ice_Ball_Lv1_2
+  - first:
+      213: -5265123912977287131
+    second: Projectile_Ice_Ball_Lv1_3
+  - first:
+      213: -9219329930634143778
+    second: Projectile_Ice_Ball_Lv1_4
+  - first:
+      213: 2881859971783242386
+    second: Projectile_Ice_Ball_Lv1_5
+  - first:
+      213: -4579701875962763709
+    second: Projectile_Ice_Ball_Lv1_6
+  - first:
+      213: -5670105436645030038
+    second: Projectile_Ice_Ball_Lv1_7
+  - first:
+      213: -4988351457467622791
+    second: Projectile_Ice_Ball_Lv1_8
+  - first:
+      213: -754379909753101376
+    second: Projectile_Ice_Ball_Lv1_9
+  - first:
+      213: -2386687365804045511
+    second: Projectile_Ice_Ball_Lv1_10
+  - first:
+      213: 7213042458689166300
+    second: Projectile_Ice_Ball_Lv1_11
+  - first:
+      213: -2404180400021662308
+    second: Projectile_Ice_Ball_Lv1_12
+  - first:
+      213: 4019338198420290889
+    second: Projectile_Ice_Ball_Lv1_13
+  - first:
+      213: -5149533464178371697
+    second: Projectile_Ice_Ball_Lv1_14
+  - first:
+      213: -1933757223279354161
+    second: Projectile_Ice_Ball_Lv1_15
+  - first:
+      213: -1165400265266574730
+    second: Projectile_Ice_Ball_Lv1_16
+  - first:
+      213: 8495172610099240084
+    second: Projectile_Ice_Ball_Lv1_17
+  - first:
+      213: -6135647759662088483
+    second: Projectile_Ice_Ball_Lv1_18
+  - first:
+      213: -5574464793309968689
+    second: Projectile_Ice_Ball_Lv1_19
+  - first:
+      213: -3086902687202504533
+    second: Projectile_Ice_Ball_Lv1_20
+  - first:
+      213: 4463991014316306385
+    second: Projectile_Ice_Ball_Lv1_21
+  - first:
+      213: 6498930561101787820
+    second: Projectile_Ice_Ball_Lv1_22
+  - first:
+      213: 7675271531564294147
+    second: Projectile_Ice_Ball_Lv1_23
+  - first:
+      213: 4219077861520039950
+    second: Projectile_Ice_Ball_Lv1_24
+  - first:
+      213: 6140394306844453367
+    second: Projectile_Ice_Ball_Lv1_25
+  - first:
+      213: -2881311069674940210
+    second: Projectile_Ice_Ball_Lv1_26
+  - first:
+      213: -5505476326413491666
+    second: Projectile_Ice_Ball_Lv1_27
+  - first:
+      213: -2591714969911095678
+    second: Projectile_Ice_Ball_Lv1_28
+  - first:
+      213: 5558414196534386214
+    second: Projectile_Ice_Ball_Lv1_29
+  - first:
+      213: 5265156832004315750
+    second: Projectile_Ice_Ball_Lv1_30
+  - first:
+      213: 6875879484069785118
+    second: Projectile_Ice_Ball_Lv1_31
+  - first:
+      213: -2153654352381603573
+    second: Projectile_Ice_Ball_Lv1_32
+  - first:
+      213: -4968732144965045301
+    second: Projectile_Ice_Ball_Lv1_33
+  - first:
+      213: 5436113380585811756
+    second: Projectile_Ice_Ball_Lv1_34
+  - first:
+      213: -4839442990344869652
+    second: Projectile_Ice_Ball_Lv1_35
+  - first:
+      213: 7246846565730198328
+    second: Projectile_Ice_Ball_Lv1_36
+  - first:
+      213: -6701477877081183844
+    second: Projectile_Ice_Ball_Lv1_37
+  - first:
+      213: -8126503825292589625
+    second: Projectile_Ice_Ball_Lv1_38
+  - first:
+      213: 2790187600949362952
+    second: Projectile_Ice_Ball_Lv1_39
+  - first:
+      213: 454823285413899019
+    second: Projectile_Ice_Ball_Lv1_40
+  - first:
+      213: 5000807599053776974
+    second: Projectile_Ice_Ball_Lv1_41
+  - first:
+      213: -5464416102604434545
+    second: Projectile_Ice_Ball_Lv1_42
+  - first:
+      213: 8956926382440645245
+    second: Projectile_Ice_Ball_Lv1_43
+  - first:
+      213: -5042444229291221485
+    second: Projectile_Ice_Ball_Lv1_44
+  - first:
+      213: 3180830424486013115
+    second: Projectile_Ice_Ball_Lv1_45
+  - first:
+      213: 2466665971481928143
+    second: Projectile_Ice_Ball_Lv1_46
+  - first:
+      213: 1443169894990853681
+    second: Projectile_Ice_Ball_Lv1_47
+  - first:
+      213: -2986088620524753193
+    second: Projectile_Ice_Ball_Lv1_48
+  - first:
+      213: -6584503834814161185
+    second: Projectile_Ice_Ball_Lv1_49
+  - first:
+      213: -8532579891668102799
+    second: Projectile_Ice_Ball_Lv1_50
+  - first:
+      213: 3043859951174747800
+    second: Projectile_Ice_Ball_Lv1_51
+  - first:
+      213: -1255838449787536591
+    second: Projectile_Ice_Ball_Lv1_52
+  - first:
+      213: -2830643157605407441
+    second: Projectile_Ice_Ball_Lv1_53
+  - first:
+      213: 3572853128994190417
+    second: Projectile_Ice_Ball_Lv1_54
+  - first:
+      213: 5711350173540024436
+    second: Projectile_Ice_Ball_Lv1_55
+  - first:
+      213: 4780771518339282929
+    second: Projectile_Ice_Ball_Lv1_56
+  - first:
+      213: 679407452526795288
+    second: Projectile_Ice_Ball_Lv1_57
+  - first:
+      213: 842927896093862718
+    second: Projectile_Ice_Ball_Lv1_58
+  - first:
+      213: -1242097131738825522
+    second: Projectile_Ice_Ball_Lv1_59
+  - first:
+      213: 1918375348971248662
+    second: Projectile_Ice_Ball_Lv1_60
+  - first:
+      213: -2986463376937110574
+    second: Projectile_Ice_Ball_Lv1_61
+  - first:
+      213: -1250808190813162498
+    second: Projectile_Ice_Ball_Lv1_62
+  - first:
+      213: 3640406869482390445
+    second: Projectile_Ice_Ball_Lv1_63
+  - first:
+      213: -6468788339148137584
+    second: Projectile_Ice_Ball_Lv1_64
+  - first:
+      213: 6234645019898068342
+    second: Projectile_Ice_Ball_Lv1_65
+  - first:
+      213: 3700641633065425899
+    second: Projectile_Ice_Ball_Lv1_66
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de19d818c546f7c45b41d835311e1a72
+      internalID: 234807936461850163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dd5d91bf16dd0fc4a8e824ac93884e96
+      internalID: 3592016998433494804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9f0ff98d98baec547aae2eee8586a2a9
+      internalID: -2275846022998408895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cd21f380829a7f468c7609b2a60f150
+      internalID: -5265123912977287131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5ec62b3850d2c74c9b0a22ab8e4ba51
+      internalID: -9219329930634143778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 544d4a160d01c854dbff30e4b8dc673a
+      internalID: 2881859971783242386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 99f220bec8368594fa33aca92d236edd
+      internalID: -4579701875962763709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 37b9912158568574ab2b7b954792e661
+      internalID: -5670105436645030038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 462fe96bdfd490a4a8c715aea7c99427
+      internalID: -4988351457467622791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_9
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19eed9624fad0784c9fb48c47b842bfd
+      internalID: -754379909753101376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbec3c15a1ce96e459e456457fc3cf00
+      internalID: -2386687365804045511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 402ece058db5a3d4cb5bc202b923b94a
+      internalID: 7213042458689166300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 81aeaafb10e8e9e40b2bac7cb6735d43
+      internalID: -2404180400021662308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2f8f5dfe5e9d8a47ad254ca41f18219
+      internalID: 4019338198420290889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d36ea865569a2384a8bc5db43e271afa
+      internalID: -5149533464178371697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6fbb45d1588e358418950422211be120
+      internalID: -1933757223279354161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e5ebbdfbb090e0a48b8ae6483ba67dee
+      internalID: -1165400265266574730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f59510ca1fe50404ea891fb2925fbb4d
+      internalID: 8495172610099240084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: debc7f1534374a04ab82960930103a25
+      internalID: -6135647759662088483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9dcc51c0cb76674c87517ebbd69ca52
+      internalID: -5574464793309968689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85a5b321de7fbe7498a30b2ec7155f1d
+      internalID: -3086902687202504533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f070ff8e6c02ec48b7d6b65141538fc
+      internalID: 4463991014316306385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41c83798614da3c4285ed5ab57b46fa7
+      internalID: 6498930561101787820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e60b214d6654c5646ad308fe077a5278
+      internalID: 7675271531564294147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 04069e6619a14964c944bb6fd00ba8b4
+      internalID: 4219077861520039950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1444c2c81dcdb414c8371f7d2ba296f6
+      internalID: 6140394306844453367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5c1e43ac17b3ff84193a6befe1492539
+      internalID: -2881311069674940210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7efb86dc8dbdde4e873298def30b8be
+      internalID: -5505476326413491666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86484532e6badd9428c0694b0ac49b5b
+      internalID: -2591714969911095678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 27b21bc9c8816af45ae33b50c1c0fbf7
+      internalID: 5558414196534386214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10396b85f3296964caddbc79b71b462d
+      internalID: 5265156832004315750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0698a2ccd6a497c4a8228e978f24c51b
+      internalID: 6875879484069785118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bc79cd521c04d74e8b42daa0d85bac6
+      internalID: -2153654352381603573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28e83309e702f7846bcbc0d397fa3a95
+      internalID: -4968732144965045301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3a9e6ede36691364a8ac0c4932f9471e
+      internalID: 5436113380585811756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 419816b8f2bb4034dadbd4e2ffce7df7
+      internalID: -4839442990344869652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3921a05bb392bbe46828198777c50130
+      internalID: 7246846565730198328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3bfb114069259a479ef128f0cc2fed4
+      internalID: -6701477877081183844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5facd904582ecc45ae9c3b386733276
+      internalID: -8126503825292589625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5f11538c15f08941bc705a7039b6ee0
+      internalID: 2790187600949362952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 139ad1520cb8f724ca7a74283b166998
+      internalID: 454823285413899019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 242e326ba2c61344d97ea0b536150b6f
+      internalID: 5000807599053776974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8563daba3181bb94e93259dd7746b28e
+      internalID: -5464416102604434545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0c909015d61d6b4e8199a31e00e2914
+      internalID: 8956926382440645245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e875f1a88a533424db1f9b98cf295ed4
+      internalID: -5042444229291221485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725dd98a97497ef499e36b0bcf1f3df4
+      internalID: 3180830424486013115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6249dd1e53452aa42a46658e9be6f5fb
+      internalID: 2466665971481928143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f50064c85afd704897b34b894d15995
+      internalID: 1443169894990853681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93364630c75481b42ad6648a32f27f0d
+      internalID: -2986088620524753193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5d60a8fd1d8030a4aa0e7db39103fa78
+      internalID: -6584503834814161185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44364e33075716743a321dc66e709410
+      internalID: -8532579891668102799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8f564f71de9db24eb3d5add518d5563
+      internalID: 3043859951174747800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Ice_Ball_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 66b2ecd4dca4c5a4c926c2404b69df8e
+      internalID: -1255838449787536591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: bc526a9fe9518d949b8c0cc067fbf0a9
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Projectile_Ice_Ball_Lv1_0: 234807936461850163
+      Projectile_Ice_Ball_Lv1_1: 3592016998433494804
+      Projectile_Ice_Ball_Lv1_10: -2386687365804045511
+      Projectile_Ice_Ball_Lv1_11: 7213042458689166300
+      Projectile_Ice_Ball_Lv1_12: -2404180400021662308
+      Projectile_Ice_Ball_Lv1_13: 4019338198420290889
+      Projectile_Ice_Ball_Lv1_14: -5149533464178371697
+      Projectile_Ice_Ball_Lv1_15: -1933757223279354161
+      Projectile_Ice_Ball_Lv1_16: -1165400265266574730
+      Projectile_Ice_Ball_Lv1_17: 8495172610099240084
+      Projectile_Ice_Ball_Lv1_18: -6135647759662088483
+      Projectile_Ice_Ball_Lv1_19: -5574464793309968689
+      Projectile_Ice_Ball_Lv1_2: -2275846022998408895
+      Projectile_Ice_Ball_Lv1_20: -3086902687202504533
+      Projectile_Ice_Ball_Lv1_21: 4463991014316306385
+      Projectile_Ice_Ball_Lv1_22: 6498930561101787820
+      Projectile_Ice_Ball_Lv1_23: 7675271531564294147
+      Projectile_Ice_Ball_Lv1_24: 4219077861520039950
+      Projectile_Ice_Ball_Lv1_25: 6140394306844453367
+      Projectile_Ice_Ball_Lv1_26: -2881311069674940210
+      Projectile_Ice_Ball_Lv1_27: -5505476326413491666
+      Projectile_Ice_Ball_Lv1_28: -2591714969911095678
+      Projectile_Ice_Ball_Lv1_29: 5558414196534386214
+      Projectile_Ice_Ball_Lv1_3: -5265123912977287131
+      Projectile_Ice_Ball_Lv1_30: 5265156832004315750
+      Projectile_Ice_Ball_Lv1_31: 6875879484069785118
+      Projectile_Ice_Ball_Lv1_32: -2153654352381603573
+      Projectile_Ice_Ball_Lv1_33: -4968732144965045301
+      Projectile_Ice_Ball_Lv1_34: 5436113380585811756
+      Projectile_Ice_Ball_Lv1_35: -4839442990344869652
+      Projectile_Ice_Ball_Lv1_36: 7246846565730198328
+      Projectile_Ice_Ball_Lv1_37: -6701477877081183844
+      Projectile_Ice_Ball_Lv1_38: -8126503825292589625
+      Projectile_Ice_Ball_Lv1_39: 2790187600949362952
+      Projectile_Ice_Ball_Lv1_4: -9219329930634143778
+      Projectile_Ice_Ball_Lv1_40: 454823285413899019
+      Projectile_Ice_Ball_Lv1_41: 5000807599053776974
+      Projectile_Ice_Ball_Lv1_42: -5464416102604434545
+      Projectile_Ice_Ball_Lv1_43: 8956926382440645245
+      Projectile_Ice_Ball_Lv1_44: -5042444229291221485
+      Projectile_Ice_Ball_Lv1_45: 3180830424486013115
+      Projectile_Ice_Ball_Lv1_46: 2466665971481928143
+      Projectile_Ice_Ball_Lv1_47: 1443169894990853681
+      Projectile_Ice_Ball_Lv1_48: -2986088620524753193
+      Projectile_Ice_Ball_Lv1_49: -6584503834814161185
+      Projectile_Ice_Ball_Lv1_5: 2881859971783242386
+      Projectile_Ice_Ball_Lv1_50: -8532579891668102799
+      Projectile_Ice_Ball_Lv1_51: 3043859951174747800
+      Projectile_Ice_Ball_Lv1_52: -1255838449787536591
+      Projectile_Ice_Ball_Lv1_53: -2830643157605407441
+      Projectile_Ice_Ball_Lv1_54: 3572853128994190417
+      Projectile_Ice_Ball_Lv1_55: 5711350173540024436
+      Projectile_Ice_Ball_Lv1_56: 4780771518339282929
+      Projectile_Ice_Ball_Lv1_57: 679407452526795288
+      Projectile_Ice_Ball_Lv1_58: 842927896093862718
+      Projectile_Ice_Ball_Lv1_59: -1242097131738825522
+      Projectile_Ice_Ball_Lv1_6: -4579701875962763709
+      Projectile_Ice_Ball_Lv1_60: 1918375348971248662
+      Projectile_Ice_Ball_Lv1_61: -2986463376937110574
+      Projectile_Ice_Ball_Lv1_62: -1250808190813162498
+      Projectile_Ice_Ball_Lv1_63: 3640406869482390445
+      Projectile_Ice_Ball_Lv1_64: -6468788339148137584
+      Projectile_Ice_Ball_Lv1_65: 6234645019898068342
+      Projectile_Ice_Ball_Lv1_66: 3700641633065425899
+      Projectile_Ice_Ball_Lv1_7: -5670105436645030038
+      Projectile_Ice_Ball_Lv1_8: -4988351457467622791
+      Projectile_Ice_Ball_Lv1_9: -754379909753101376
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

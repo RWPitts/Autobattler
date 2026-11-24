@@ -45,7 +45,25 @@ namespace Autobattler
         /// <summary>Loops over a raging unit while its rage lasts.</summary>
         public const string RAGE = "rage";
 
-        /// <summary>Every entry above; the library must hold them all.</summary>
-        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE };
+        /// <summary>Loops over a frozen unit while the freeze lasts.</summary>
+        public const string FREEZE = "freeze";
+
+        /// <summary>The frost that bursts out of a Frostcaller as its Rime Burst goes off.</summary>
+        public const string RIME_BURST = "rime_burst";
+
+        /// <summary>Loops over a hexed unit while the hex lasts.</summary>
+        public const string HEX = "hex";
+
+        /// <summary>A puff of poison on a unit each time its poison pulses.</summary>
+        public const string POISON_PULSE = "poison_pulse";
+
+        /// <summary>The flash of a Deadeye's double damage on a wounded target.</summary>
+        public const string EXECUTE = "execute";
+
+        /// <summary>Not a library entry: as a unit's ability projectile it means no projectile at all (empty keeps the arrow).</summary>
+        public const string NO_PROJECTILE = "none";
+
+        /// <summary>Every library entry above; the library must hold them all.</summary>
+        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE };
     }
 }

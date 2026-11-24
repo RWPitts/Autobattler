@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
+  m_Name: Temp_Plaguebringer
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
+  nameKey: unit.plaguebringer.name
+  unitClass: 6
+  originKey:
+  cost: 3
+  bodySprite: {fileID: 21300000, guid: 59165a3daa4028f504e5f5ab6a45ab1d, type: 3}
+  maxHp: 560
+  attackDamage: 36
+  attackDamageType: 1
+  armor: 0
+  magicResist: 25
+  attackRange: 3
+  attackInterval: 22
+  moveInterval: 10
+  critEvery: 4
+  maxMana: 70
+  passive: 0
+  passiveAmount: 0
+  abilityNameKey: ability.blight.name
+  abilityTargeting: 0
+  abilityEffects: 
+  - kind: 7
+    damageType: 1
+    amount: 60
+    radius: 1
+    area: 0
+  effects:
+    attackEffect: orb_poison
+    attackImpact: impact_poison
+    abilityCast: 
+    abilityProjectile: orb_poison
+    abilityImpact: poison_cloud

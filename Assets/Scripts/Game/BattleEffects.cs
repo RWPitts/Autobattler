@@ -91,6 +91,28 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a unit starts to rage, in world units.")]
         private float rageShakeStrength = 0.04f;
 
+        [Header("Shapes and debuffs")]
+        [SerializeField, Tooltip("Burst colour when a unit is frozen.")]
+        private Color freezeColor = new Color(0.6f, 0.9f, 1f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a unit is hexed.")]
+        private Color hexColor = new Color(0.7f, 0.3f, 1f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a unit is poisoned, and of a poison pulse.")]
+        private Color poisonColor = new Color(0.45f, 0.95f, 0.25f, 1f);
+
+        [SerializeField, Tooltip("Spark colour of a Deadeye's double damage.")]
+        private Color executeColor = new Color(1f, 0.5f, 0.1f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Deadeye's double damage lands, in world units.")]
+        private float executeShakeStrength = 0.06f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Rime Burst goes off, in world units.")]
+        private float rimeBurstShakeStrength = 0.05f;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a lightning bolt or a volley is cast, in world units.")]
+        private float spreadCastShakeStrength = 0.03f;
+
         [Header("Rank-up")]
         [SerializeField, Tooltip("Sparkle colour of a unit that ranks up from the fight.")]
         private Color rankUpColor = new Color(1f, 0.9f, 0.4f, 1f);
@@ -135,6 +157,12 @@ namespace Autobattler
 
         public void Hit(UnitView victim, BattleEvent hit)
         {
+            if (hit.IsPoison)
+            {
+                PoisonPulse(victim, hit);
+                return;
+            }
+
             Vector3 position = victim.Position;
             int lostHp = hit.Amount - hit.Absorbed;
             bool shieldTookItAll = hit.Absorbed > 0 && lostHp == 0;
@@ -143,6 +171,10 @@ namespace Autobattler
                 if (hit.IsThorns)
                 {
                     numbers.ShowThorns(victim, lostHp);
+                }
+                else if (hit.IsExecute)
+                {
+                    numbers.ShowExecute(victim, lostHp);
                 }
                 else
                 {
@@ -155,9 +187,16 @@ namespace Autobattler
                 numbers.ShowAbsorbed(victim, hit.Absorbed);
             }
 
-            Color burstColor = shieldTookItAll ? shieldColor : hit.IsThorns ? thornsColor : hit.IsBackstab ? backstabColor : hit.IsCrit ? critColor : hitColor;
-            bursts.Emit(hit.IsCrit || hit.IsBackstab ? BurstKind.Crit : BurstKind.Hit, position, burstColor);
+            Color burstColor = shieldTookItAll ? shieldColor : hit.IsThorns ? thornsColor : hit.IsExecute ? executeColor : hit.IsBackstab ? backstabColor : hit.IsCrit ? critColor : hitColor;
+            bursts.Emit(hit.IsCrit || hit.IsBackstab || hit.IsExecute ? BurstKind.Crit : BurstKind.Hit, position, burstColor);
             sounds.Play(HitSound(hit, shieldTookItAll));
+
+            if (hit.IsExecute)
+            {
+                player.PlayNow(EffectNames.EXECUTE, position);
+                shake.Shake(executeShakeStrength);
+                OnHitStop?.Invoke(hitStopSeconds);
+            }
 
             if (hit.IsBackstab)
             {
@@ -183,12 +222,59 @@ namespace Autobattler
                 return SoundCue.ShieldHit;
             }
 
+            if (hit.IsExecute)
+            {
+                return SoundCue.Execute;
+            }
+
             return hit.IsBackstab ? SoundCue.BackstabHit : hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit;
+        }
+
+        /// <summary>One pulse of a poison: a small green number, a puff and a tick. It is not a hit, so nothing flashes or shakes.</summary>
+        private void PoisonPulse(UnitView victim, BattleEvent pulse)
+        {
+            int lostHp = pulse.Amount - pulse.Absorbed;
+            if (lostHp > 0)
+            {
+                numbers.ShowPoison(victim, lostHp);
+            }
+
+            if (pulse.Absorbed > 0)
+            {
+                numbers.ShowAbsorbed(victim, pulse.Absorbed);
+            }
+
+            bursts.Emit(BurstKind.StatusApplied, victim.Position, poisonColor);
+            player.PlayNow(EffectNames.POISON_PULSE, victim.Position);
+            sounds.Play(SoundCue.PoisonPulse);
         }
 
         public void Cast()
         {
             sounds.Play(SoundCue.Cast);
+        }
+
+        /// <summary>An ability that hits a whole lane or row is cast: its own sound and a small shake (each victim's hit plays the picture).</summary>
+        public void CastSpread(AbilityArea area)
+        {
+            sounds.Play(area == AbilityArea.Lane ? SoundCue.LightningBolt : SoundCue.Volley);
+            shake.Shake(spreadCastShakeStrength);
+        }
+
+        /// <summary>A Rime Burst goes off at the Frostcaller: frost bursts out, with a crack and a shake. The frozen units get their own looks from <see cref="StatusApplied"/>.</summary>
+        public void RimeBurst(UnitView frostcaller)
+        {
+            player.PlayNow(EffectNames.RIME_BURST, frostcaller.Position);
+            bursts.Emit(BurstKind.StatusApplied, frostcaller.Position, freezeColor);
+            sounds.Play(SoundCue.RimBurst);
+            shake.Shake(rimeBurstShakeStrength);
+        }
+
+        /// <summary>A unit is poisoned: a green burst and a bubbling sound (the green tint is the unit's own).</summary>
+        public void PoisonApplied(UnitView target)
+        {
+            bursts.Emit(BurstKind.StatusApplied, target.Position, poisonColor);
+            sounds.Play(SoundCue.PoisonApplied);
         }
 
         /// <summary>A shield was given to a unit: a number, sparkles, the shield-on effect and a sound.</summary>
@@ -283,16 +369,49 @@ namespace Autobattler
 
         public void StatusApplied(UnitView target, StatusKind kind)
         {
-            bursts.Emit(BurstKind.StatusApplied, target.Position, kind == StatusKind.Stun ? stunColor : rootColor);
-            sounds.Play(SoundCue.StatusApplied);
+            bursts.Emit(BurstKind.StatusApplied, target.Position, StatusColor(kind));
+            if (kind != StatusKind.Freeze)
+            {
+                sounds.Play(kind == StatusKind.Hex ? SoundCue.HexCast : SoundCue.StatusApplied);
+            }
 
             if (!statusLoops.ContainsKey((target, kind)))
             {
-                int handle = player.Follow(kind == StatusKind.Stun ? EffectNames.STUN : EffectNames.ROOT, target);
+                int handle = player.Follow(StatusLoopName(kind), target);
                 if (handle != EffectPlayer.NO_HANDLE)
                 {
                     statusLoops[(target, kind)] = handle;
                 }
+            }
+        }
+
+        private Color StatusColor(StatusKind kind)
+        {
+            switch (kind)
+            {
+                case StatusKind.Stun:
+                    return stunColor;
+                case StatusKind.Freeze:
+                    return freezeColor;
+                case StatusKind.Hex:
+                    return hexColor;
+                default:
+                    return rootColor;
+            }
+        }
+
+        private static string StatusLoopName(StatusKind kind)
+        {
+            switch (kind)
+            {
+                case StatusKind.Stun:
+                    return EffectNames.STUN;
+                case StatusKind.Freeze:
+                    return EffectNames.FREEZE;
+                case StatusKind.Hex:
+                    return EffectNames.HEX;
+                default:
+                    return EffectNames.ROOT;
             }
         }
 
@@ -310,6 +429,8 @@ namespace Autobattler
         {
             StatusEnded(unit, StatusKind.Stun);
             StatusEnded(unit, StatusKind.Root);
+            StatusEnded(unit, StatusKind.Freeze);
+            StatusEnded(unit, StatusKind.Hex);
             RageEnded(unit);
             player.PlayNow(EffectNames.DEATH, unit.Position);
             bursts.Emit(BurstKind.Death, unit.Position, unit.TeamColor);

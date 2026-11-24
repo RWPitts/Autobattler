@@ -4,10 +4,10 @@ using System.Collections.Generic;
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The damage, healing, shields and statuses queued during a tick. Nothing lands while units are still deciding;
-    /// <see cref="ApplyAll"/> then lands all damage, then all healing, then all shields, then all statuses.
-    /// Landing damage is where the passives act: a Guard takes its share, a shield takes its part, a Death Ward may
-    /// keep the unit up, Thorns hit back and a raging attacker heals.
+    /// The damage, healing, shields, statuses and poisons queued during a tick. Nothing lands while units are still deciding;
+    /// <see cref="ApplyAll"/> then lands all damage (the tick's poison pulses included), then all healing, then all shields,
+    /// then all statuses and poisons. Landing damage is where the passives act: a Guard takes its share, a shield takes its
+    /// part, a Death Ward may keep the unit up, Thorns hit back and a raging attacker heals.
     /// </summary>
     internal sealed class PendingEffects
     {
@@ -16,6 +16,7 @@ namespace Autobattler.Simulation
         private readonly List<HealEntry> heals = new List<HealEntry>();
         private readonly List<ShieldEntry> shields = new List<ShieldEntry>();
         private readonly List<StatusEntry> statuses = new List<StatusEntry>();
+        private readonly List<PoisonEntry> poisons = new List<PoisonEntry>();
 
         public PendingEffects(BattleState state)
         {
@@ -23,11 +24,16 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Queues damage; crit, counter multiplier and mitigation are worked out here.</summary>
-        public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false)
+        public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false, bool isExecute = false)
         {
-            int counterPermille = state.Counters.GetPermille(source.Definition.ClassId, victim.Definition.ClassId);
-            int amount = DamageCalculator.Calculate(baseDamage, type, isCrit, counterPermille, victim.Definition.Armor, victim.Definition.MagicResist);
-            damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged));
+            int amount = MitigatedDamage(source, victim, baseDamage, type, isCrit);
+            damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false));
+        }
+
+        /// <summary>Queues the poison on a victim; it starts when the tick's statuses land and replaces any poison already there.</summary>
+        public void AddPoison(BattleUnit source, BattleUnit victim, int perPulse)
+        {
+            poisons.Add(new PoisonEntry(source, victim, perPulse));
         }
 
         public void AddHeal(BattleUnit source, BattleUnit target, int amount)
@@ -47,12 +53,39 @@ namespace Autobattler.Simulation
 
         public void ApplyAll()
         {
+            QueuePoisonPulses();
             ApplyDamage();
             ApplyHeals();
             ApplyShields();
             ApplyStatuses();
+            ApplyPoisons();
         }
 
+        /// <summary>Crit, counter multiplier and the victim's armor or magic resist (halved while it is hexed) turn a base damage into what lands.</summary>
+        private int MitigatedDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit)
+        {
+            int counterPermille = state.Counters.GetPermille(source.Definition.ClassId, victim.Definition.ClassId);
+            return DamageCalculator.Calculate(baseDamage, type, isCrit, counterPermille, victim.ArmorAt(state.Tick), victim.MagicResistAt(state.Tick));
+        }
+
+        /// <summary>
+        /// Every poisoned unit whose pulse is due takes magic damage, cut by its magic resist. A pulse is not a hit: it
+        /// queues after the tick's hits and skips Guard, Thorns and mana (see <see cref="Land"/> and <see cref="Hurt"/>).
+        /// </summary>
+        private void QueuePoisonPulses()
+        {
+            foreach (BattleUnit victim in state.Units)
+            {
+                if (!victim.IsAlive || victim.Hp <= 0 || !victim.IsPoisonPulseDue(state.Tick))
+                {
+                    continue;
+                }
+
+                BattleUnit source = victim.PoisonSource;
+                int amount = MitigatedDamage(source, victim, victim.PoisonPerPulse, DamageType.Magic, false);
+                damages.Add(new DamageEntry(source, victim, amount, false, DamageType.Magic, false, false, false, false, false, true));
+            }
+        }
         private void ApplyDamage()
         {
             // Thorns damage is queued while the list is being landed, so it lands in the same pass, after the hits of this tick.
@@ -69,7 +102,7 @@ namespace Autobattler.Simulation
             BattleUnit victim = entry.Victim;
             int amount = entry.Amount;
 
-            BattleUnit guard = entry.IsThorns ? null : PassiveRules.FindGuard(state, victim);
+            BattleUnit guard = entry.IsThorns || entry.IsPoison ? null : PassiveRules.FindGuard(state, victim);
             int guardShare = guard != null ? amount / SimulationRules.GUARD_SHARE_DIVISOR : 0;
             if (guardShare > 0)
             {
@@ -100,17 +133,22 @@ namespace Autobattler.Simulation
             BattleUnit ward = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0 ? PassiveRules.FindReadyDeathWard(state, target) : null;
             if (ward != null)
             {
-                ward.WardUsed = true;
+                ward.PassiveSpent = true;
                 lostHp = target.Hp - 1;
             }
 
             target.Hp -= lostHp;
-            target.GainMana(SimulationRules.MANA_PER_HIT);
-            state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed, entry.IsThorns));
+            if (!entry.IsPoison)
+            {
+                target.GainMana(SimulationRules.MANA_PER_HIT);
+            }
+
+            state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
+                entry.IsThorns, entry.IsExecute, entry.IsPoison));
 
             if (ward != null)
             {
-                int healed = Math.Min(ward.PassiveAmount, target.MaxHp - target.Hp);
+                int healed = Math.Min(HealingReceived(target, ward.PassiveAmount), target.MaxHp - target.Hp);
                 target.Hp += healed;
                 state.Emit(BattleEvent.Saved(state.Tick, target.Id, ward.Id, healed));
             }
@@ -123,7 +161,7 @@ namespace Autobattler.Simulation
             bool isMelee = entry.Source.Definition.AttackRange == 1;
             if (isMelee && thorns.IsAlive && thorns.Definition.Passive == UnitPassive.Thorns && thorns.PassiveAmount > 0)
             {
-                damages.Add(new DamageEntry(thorns, entry.Source, thorns.PassiveAmount, false, DamageType.Physical, false, false, true, false));
+                damages.Add(new DamageEntry(thorns, entry.Source, thorns.PassiveAmount, false, DamageType.Physical, false, false, true, false, false, false));
             }
         }
 
@@ -145,7 +183,7 @@ namespace Autobattler.Simulation
         {
             foreach (HealEntry entry in heals)
             {
-                int restored = Math.Min(entry.Amount, entry.Target.MaxHp - entry.Target.Hp);
+                int restored = Math.Min(HealingReceived(entry.Target, entry.Amount), entry.Target.MaxHp - entry.Target.Hp);
                 if (restored <= 0)
                 {
                     continue;
@@ -156,6 +194,12 @@ namespace Autobattler.Simulation
             }
 
             heals.Clear();
+        }
+
+        /// <summary>Healing a unit receives: halved while it is poisoned. Shields are not healing and are never halved.</summary>
+        private int HealingReceived(BattleUnit target, int amount)
+        {
+            return target.IsPoisoned(state.Tick) ? amount / SimulationRules.POISON_HEALING_DIVISOR : amount;
         }
 
         private void ApplyShields()
@@ -190,9 +234,26 @@ namespace Autobattler.Simulation
             statuses.Clear();
         }
 
+        private void ApplyPoisons()
+        {
+            foreach (PoisonEntry entry in poisons)
+            {
+                if (entry.Target.Hp <= 0)
+                {
+                    continue;
+                }
+
+                entry.Target.Poison(entry.Source, entry.PerPulse, state.Tick);
+                state.Emit(BattleEvent.PoisonApplied(state.Tick, entry.Target.Id, entry.Source.Id, SimulationRules.POISON_TICKS));
+            }
+
+            poisons.Clear();
+        }
+
         private readonly struct DamageEntry
         {
-            public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging)
+            public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
+                bool isExecute, bool isPoison)
             {
                 Source = source;
                 Victim = victim;
@@ -203,6 +264,8 @@ namespace Autobattler.Simulation
                 IsBasicAttack = isBasicAttack;
                 IsThorns = isThorns;
                 SourceWasRaging = sourceWasRaging;
+                IsExecute = isExecute;
+                IsPoison = isPoison;
             }
 
             public BattleUnit Source { get; }
@@ -214,6 +277,8 @@ namespace Autobattler.Simulation
             public bool IsBasicAttack { get; }
             public bool IsThorns { get; }
             public bool SourceWasRaging { get; }
+            public bool IsExecute { get; }
+            public bool IsPoison { get; }
         }
 
         private readonly struct HealEntry
@@ -242,6 +307,20 @@ namespace Autobattler.Simulation
             public BattleUnit Source { get; }
             public BattleUnit Target { get; }
             public int Amount { get; }
+        }
+
+        private readonly struct PoisonEntry
+        {
+            public PoisonEntry(BattleUnit source, BattleUnit target, int perPulse)
+            {
+                Source = source;
+                Target = target;
+                PerPulse = perPulse;
+            }
+
+            public BattleUnit Source { get; }
+            public BattleUnit Target { get; }
+            public int PerPulse { get; }
         }
 
         private readonly struct StatusEntry

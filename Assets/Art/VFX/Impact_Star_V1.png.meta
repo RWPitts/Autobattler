@@ -1,0 +1,509 @@
+fileFormatVersion: 2
+guid: e8b7c2523ea508d4f90873e3d18993a4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4560439091095575508
+    second: Impact_Star_V1_0
+  - first:
+      213: 8160665929961191931
+    second: Impact_Star_V1_1
+  - first:
+      213: 2706199142474407121
+    second: Impact_Star_V1_2
+  - first:
+      213: 6595803162782291684
+    second: Impact_Star_V1_3
+  - first:
+      213: 7487246586757071800
+    second: Impact_Star_V1_4
+  - first:
+      213: 1425296552551448458
+    second: Impact_Star_V1_5
+  - first:
+      213: 9055817596841802690
+    second: Impact_Star_V1_6
+  - first:
+      213: -4589487304405857172
+    second: Impact_Star_V1_7
+  - first:
+      213: 5512259075033369966
+    second: Impact_Star_V1_8
+  - first:
+      213: 283417236239008422
+    second: Impact_Star_V1_9
+  - first:
+      213: -4909670700102429791
+    second: Impact_Star_V1_10
+  - first:
+      213: -8674523131477231033
+    second: Impact_Star_V1_11
+  - first:
+      213: 8977399689694008857
+    second: Impact_Star_V1_12
+  - first:
+      213: 6695979734345900114
+    second: Impact_Star_V1_13
+  - first:
+      213: 7912064682236205659
+    second: Impact_Star_V1_14
+  - first:
+      213: 8936027928942015344
+    second: Impact_Star_V1_15
+  - first:
+      213: -1937781134409935389
+    second: Impact_Star_V1_16
+  - first:
+      213: 7739054112531107739
+    second: Impact_Star_V1_17
+  - first:
+      213: 7211238692824080078
+    second: Impact_Star_V1_18
+  - first:
+      213: -8935501606531131569
+    second: Impact_Star_V1_19
+  - first:
+      213: -9222970228877650010
+    second: Impact_Star_V1_20
+  - first:
+      213: -3339808151949714588
+    second: Impact_Star_V1_21
+  - first:
+      213: -4788199474519574034
+    second: Impact_Star_V1_22
+  - first:
+      213: -9066507197186828210
+    second: Impact_Star_V1_23
+  - first:
+      213: 4550880409112959842
+    second: Impact_Star_V1_24
+  - first:
+      213: 1433923348388995956
+    second: Impact_Star_V1_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 192
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Impact_Star_V1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 40e5d72080931e34baa9b075f4941eff
+      internalID: 4560439091095575508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 23ad5b869daf3034a9d2ced8f6f9a80e
+      internalID: 8160665929961191931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84e8c347b00210144b16f8ffde66e943
+      internalID: 2706199142474407121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa015f5a2df269944b2bbd965d434f45
+      internalID: 6595803162782291684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5170b79ad8533a6459dc3ccd1cd0ff39
+      internalID: 7487246586757071800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_5
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 378bd6a93d1240e42a81f4d430f524ce
+      internalID: 1425296552551448458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a688283bf45af4f4c9e07ad64f6fe83b
+      internalID: 9055817596841802690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_7
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c343160870ca85244a6c4d5c0f925490
+      internalID: -4589487304405857172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fbef36be8ac5f054087a531f0cb6c7cf
+      internalID: 5512259075033369966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1a1bd11245e48454ca3a74697bcd3062
+      internalID: 283417236239008422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6b43090db191b4142aaab56be889eb93
+      internalID: -4909670700102429791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa4962955354b44e8b4ad53007a2198
+      internalID: -8674523131477231033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Impact_Star_V1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 192
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3ce10949a0da6f42a8de84ea9c80a4f
+      internalID: 8977399689694008857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ef7f64efbbfee8a4691de6309ab700ed
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Impact_Star_V1_0: 4560439091095575508
+      Impact_Star_V1_1: 8160665929961191931
+      Impact_Star_V1_10: -4909670700102429791
+      Impact_Star_V1_11: -8674523131477231033
+      Impact_Star_V1_12: 8977399689694008857
+      Impact_Star_V1_13: 6695979734345900114
+      Impact_Star_V1_14: 7912064682236205659
+      Impact_Star_V1_15: 8936027928942015344
+      Impact_Star_V1_16: -1937781134409935389
+      Impact_Star_V1_17: 7739054112531107739
+      Impact_Star_V1_18: 7211238692824080078
+      Impact_Star_V1_19: -8935501606531131569
+      Impact_Star_V1_2: 2706199142474407121
+      Impact_Star_V1_20: -9222970228877650010
+      Impact_Star_V1_21: -3339808151949714588
+      Impact_Star_V1_22: -4788199474519574034
+      Impact_Star_V1_23: -9066507197186828210
+      Impact_Star_V1_24: 4550880409112959842
+      Impact_Star_V1_25: 1433923348388995956
+      Impact_Star_V1_3: 6595803162782291684
+      Impact_Star_V1_4: 7487246586757071800
+      Impact_Star_V1_5: 1425296552551448458
+      Impact_Star_V1_6: 9055817596841802690
+      Impact_Star_V1_7: -4589487304405857172
+      Impact_Star_V1_8: 5512259075033369966
+      Impact_Star_V1_9: 283417236239008422
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

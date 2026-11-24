@@ -39,13 +39,51 @@ namespace Autobattler.Simulation
             foreach (BattleUnit candidate in state.Units)
             {
                 if (candidate.Team == victim.Team && candidate.IsAlive && candidate.Hp > 0
-                    && candidate.Definition.Passive == UnitPassive.DeathWard && !candidate.WardUsed)
+                    && candidate.Definition.Passive == UnitPassive.DeathWard && !candidate.PassiveSpent)
                 {
                     return candidate;
                 }
             }
 
             return null;
+        }
+
+        /// <summary>True when a Deadeye's basic attack hits an enemy below 30% of its max HP, so it deals double damage (integer math).</summary>
+        public static bool IsDeadeyeExecute(BattleUnit attacker, BattleUnit target)
+        {
+            return attacker.Definition.Passive == UnitPassive.Deadeye
+                   && target.Hp * 100 < target.MaxHp * SimulationRules.DEADEYE_BELOW_PERCENT;
+        }
+
+        /// <summary>
+        /// Rime Burst: the first tick a living enemy stands next to a living unit with the passive (diagonals included),
+        /// every such enemy is frozen. It happens once per unit per fight, after the tick's damage has landed, so it
+        /// follows the positions the tick ended with and never depends on the order units are checked in.
+        /// </summary>
+        public static void TriggerRimBursts(BattleState state)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit.Definition.Passive != UnitPassive.RimBurst || !unit.IsAlive || unit.Hp <= 0 || unit.PassiveSpent)
+                {
+                    continue;
+                }
+
+                bool burst = false;
+                foreach (BattleUnit enemy in state.Units)
+                {
+                    if (!enemy.IsAlive || enemy.Hp <= 0 || enemy.Team == unit.Team || BattleGrid.Distance(unit.Cell, enemy.Cell) > 1)
+                    {
+                        continue;
+                    }
+
+                    burst = true;
+                    enemy.Status.Apply(StatusKind.Freeze, state.Tick, SimulationRules.RIME_BURST_FREEZE_TICKS);
+                    state.Emit(BattleEvent.StatusApplied(state.Tick, enemy.Id, unit.Id, StatusKind.Freeze, SimulationRules.RIME_BURST_FREEZE_TICKS));
+                }
+
+                unit.PassiveSpent = burst;
+            }
         }
 
         /// <summary>Reports every unit whose Rage began or ended since the last report.</summary>

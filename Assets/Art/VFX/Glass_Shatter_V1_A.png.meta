@@ -1,0 +1,2233 @@
+fileFormatVersion: 2
+guid: f1b4037698d66a8479dc643d609dfb9e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1196509205923578621
+    second: Glass_Shatter_V1_A_0
+  - first:
+      213: -1896845104249328770
+    second: Glass_Shatter_V1_A_1
+  - first:
+      213: 9107511250227615930
+    second: Glass_Shatter_V1_A_2
+  - first:
+      213: -4067005520333007308
+    second: Glass_Shatter_V1_A_3
+  - first:
+      213: 6353500800304954038
+    second: Glass_Shatter_V1_A_4
+  - first:
+      213: 8078126429287833491
+    second: Glass_Shatter_V1_A_5
+  - first:
+      213: 3704993335494044451
+    second: Glass_Shatter_V1_A_6
+  - first:
+      213: 8872376901489765000
+    second: Glass_Shatter_V1_A_7
+  - first:
+      213: -3400746194530186824
+    second: Glass_Shatter_V1_A_8
+  - first:
+      213: 8385147380338369805
+    second: Glass_Shatter_V1_A_9
+  - first:
+      213: 298346786618197413
+    second: Glass_Shatter_V1_A_10
+  - first:
+      213: -9030174227253522462
+    second: Glass_Shatter_V1_A_11
+  - first:
+      213: -8646947672967369939
+    second: Glass_Shatter_V1_A_12
+  - first:
+      213: 6412106898408403383
+    second: Glass_Shatter_V1_A_13
+  - first:
+      213: 9000778992973964767
+    second: Glass_Shatter_V1_A_14
+  - first:
+      213: -8916665921840138474
+    second: Glass_Shatter_V1_A_15
+  - first:
+      213: -2445017902738254702
+    second: Glass_Shatter_V1_A_16
+  - first:
+      213: 5810961148472366500
+    second: Glass_Shatter_V1_A_17
+  - first:
+      213: -4002382701348975210
+    second: Glass_Shatter_V1_A_18
+  - first:
+      213: 4055239370745579579
+    second: Glass_Shatter_V1_A_19
+  - first:
+      213: 3742644795922817204
+    second: Glass_Shatter_V1_A_20
+  - first:
+      213: -4306314952637083895
+    second: Glass_Shatter_V1_A_21
+  - first:
+      213: -6407997089250130048
+    second: Glass_Shatter_V1_A_22
+  - first:
+      213: -1911232269129141797
+    second: Glass_Shatter_V1_A_23
+  - first:
+      213: 7943232957279865783
+    second: Glass_Shatter_V1_A_24
+  - first:
+      213: -7286669643175391733
+    second: Glass_Shatter_V1_A_25
+  - first:
+      213: -8748313733118454898
+    second: Glass_Shatter_V1_A_26
+  - first:
+      213: -6217293828196977806
+    second: Glass_Shatter_V1_A_27
+  - first:
+      213: 6179588378844674459
+    second: Glass_Shatter_V1_A_28
+  - first:
+      213: 6218206299357665268
+    second: Glass_Shatter_V1_A_29
+  - first:
+      213: -4199313091857873745
+    second: Glass_Shatter_V1_A_30
+  - first:
+      213: -6915908656394860708
+    second: Glass_Shatter_V1_A_31
+  - first:
+      213: -8045791340968245075
+    second: Glass_Shatter_V1_A_32
+  - first:
+      213: 3925950766644496073
+    second: Glass_Shatter_V1_A_33
+  - first:
+      213: 2596261553658383981
+    second: Glass_Shatter_V1_A_34
+  - first:
+      213: -5037140937939855069
+    second: Glass_Shatter_V1_A_35
+  - first:
+      213: -2850904472623061360
+    second: Glass_Shatter_V1_A_36
+  - first:
+      213: 1100910841783755917
+    second: Glass_Shatter_V1_A_37
+  - first:
+      213: -692006651413357340
+    second: Glass_Shatter_V1_A_38
+  - first:
+      213: -7646718192598090079
+    second: Glass_Shatter_V1_A_39
+  - first:
+      213: -8403076155076585507
+    second: Glass_Shatter_V1_A_40
+  - first:
+      213: 7477965441008074148
+    second: Glass_Shatter_V1_A_41
+  - first:
+      213: 2486909094857364529
+    second: Glass_Shatter_V1_A_42
+  - first:
+      213: 234841742033832458
+    second: Glass_Shatter_V1_A_43
+  - first:
+      213: -6892624230786219453
+    second: Glass_Shatter_V1_A_44
+  - first:
+      213: 3526375988912329483
+    second: Glass_Shatter_V1_A_45
+  - first:
+      213: 8242568245036419659
+    second: Glass_Shatter_V1_A_46
+  - first:
+      213: 8875919593717034869
+    second: Glass_Shatter_V1_A_47
+  - first:
+      213: 828628232925864219
+    second: Glass_Shatter_V1_A_48
+  - first:
+      213: 8886046971288997783
+    second: Glass_Shatter_V1_A_49
+  - first:
+      213: -2834813035023009950
+    second: Glass_Shatter_V1_A_50
+  - first:
+      213: 2647048981391425420
+    second: Glass_Shatter_V1_A_51
+  - first:
+      213: 7170724485416998337
+    second: Glass_Shatter_V1_A_52
+  - first:
+      213: -1977480078353861422
+    second: Glass_Shatter_V1_A_53
+  - first:
+      213: 1598388100812908160
+    second: Glass_Shatter_V1_A_54
+  - first:
+      213: -1904270373533398050
+    second: Glass_Shatter_V1_A_55
+  - first:
+      213: 3534893951024118294
+    second: Glass_Shatter_V1_A_56
+  - first:
+      213: 4701677254683269385
+    second: Glass_Shatter_V1_A_57
+  - first:
+      213: 4205666820047920404
+    second: Glass_Shatter_V1_A_58
+  - first:
+      213: 4323415160052915331
+    second: Glass_Shatter_V1_A_59
+  - first:
+      213: 3552455938914240105
+    second: Glass_Shatter_V1_A_60
+  - first:
+      213: -6516408260671501490
+    second: Glass_Shatter_V1_A_61
+  - first:
+      213: 6274657287487688468
+    second: Glass_Shatter_V1_A_62
+  - first:
+      213: 4231732984488079945
+    second: Glass_Shatter_V1_A_63
+  - first:
+      213: -4718628478753635264
+    second: Glass_Shatter_V1_A_64
+  - first:
+      213: -4304513532870491267
+    second: Glass_Shatter_V1_A_65
+  - first:
+      213: -918731752501893874
+    second: Glass_Shatter_V1_A_66
+  - first:
+      213: -5780076901943698711
+    second: Glass_Shatter_V1_A_67
+  - first:
+      213: 6735819284165374925
+    second: Glass_Shatter_V1_A_68
+  - first:
+      213: -4190349890508652167
+    second: Glass_Shatter_V1_A_69
+  - first:
+      213: -7596219196473219772
+    second: Glass_Shatter_V1_A_70
+  - first:
+      213: -8460444467075598891
+    second: Glass_Shatter_V1_A_71
+  - first:
+      213: 4951789792563694725
+    second: Glass_Shatter_V1_A_72
+  - first:
+      213: 8362044638095903597
+    second: Glass_Shatter_V1_A_73
+  - first:
+      213: 136668219006219961
+    second: Glass_Shatter_V1_A_74
+  - first:
+      213: -4959753503646480469
+    second: Glass_Shatter_V1_A_75
+  - first:
+      213: -8742066755448751068
+    second: Glass_Shatter_V1_A_76
+  - first:
+      213: 6274567152545979089
+    second: Glass_Shatter_V1_A_77
+  - first:
+      213: 3196030302123185422
+    second: Glass_Shatter_V1_A_78
+  - first:
+      213: -6521919020894988068
+    second: Glass_Shatter_V1_A_79
+  - first:
+      213: 8505340165738060637
+    second: Glass_Shatter_V1_A_80
+  - first:
+      213: 2440373502051882904
+    second: Glass_Shatter_V1_A_81
+  - first:
+      213: -125458067389469479
+    second: Glass_Shatter_V1_A_82
+  - first:
+      213: 7597915572114028002
+    second: Glass_Shatter_V1_A_83
+  - first:
+      213: 9006972686583073947
+    second: Glass_Shatter_V1_A_84
+  - first:
+      213: 6234384116331389186
+    second: Glass_Shatter_V1_A_85
+  - first:
+      213: 4268137163164725526
+    second: Glass_Shatter_V1_A_86
+  - first:
+      213: 4675010059989014042
+    second: Glass_Shatter_V1_A_87
+  - first:
+      213: 1084240588534305037
+    second: Glass_Shatter_V1_A_88
+  - first:
+      213: -4401408590340383421
+    second: Glass_Shatter_V1_A_89
+  - first:
+      213: -5926725050005525924
+    second: Glass_Shatter_V1_A_90
+  - first:
+      213: 2289862278390494077
+    second: Glass_Shatter_V1_A_91
+  - first:
+      213: 2504162777010362750
+    second: Glass_Shatter_V1_A_92
+  - first:
+      213: -5336160296967984437
+    second: Glass_Shatter_V1_A_93
+  - first:
+      213: -3724867055007243892
+    second: Glass_Shatter_V1_A_94
+  - first:
+      213: 637682321380367352
+    second: Glass_Shatter_V1_A_95
+  - first:
+      213: 5194687308360913202
+    second: Glass_Shatter_V1_A_96
+  - first:
+      213: 8770925387268253031
+    second: Glass_Shatter_V1_A_97
+  - first:
+      213: -6427573343567075997
+    second: Glass_Shatter_V1_A_98
+  - first:
+      213: -806305561922034043
+    second: Glass_Shatter_V1_A_99
+  - first:
+      213: 1790435693087862893
+    second: Glass_Shatter_V1_A_100
+  - first:
+      213: -6613756206825017977
+    second: Glass_Shatter_V1_A_101
+  - first:
+      213: 347727047187787014
+    second: Glass_Shatter_V1_A_102
+  - first:
+      213: -823859139471813755
+    second: Glass_Shatter_V1_A_103
+  - first:
+      213: 3176045272066821073
+    second: Glass_Shatter_V1_A_104
+  - first:
+      213: 6438043441265324054
+    second: Glass_Shatter_V1_A_105
+  - first:
+      213: -2661745104659967368
+    second: Glass_Shatter_V1_A_106
+  - first:
+      213: -8259906050168374094
+    second: Glass_Shatter_V1_A_107
+  - first:
+      213: 168620582211047565
+    second: Glass_Shatter_V1_A_108
+  - first:
+      213: 2543730891895878484
+    second: Glass_Shatter_V1_A_109
+  - first:
+      213: -7452012191715650636
+    second: Glass_Shatter_V1_A_110
+  - first:
+      213: -5280870411127814909
+    second: Glass_Shatter_V1_A_111
+  - first:
+      213: -122359694047684094
+    second: Glass_Shatter_V1_A_112
+  - first:
+      213: 3164183302775627225
+    second: Glass_Shatter_V1_A_113
+  - first:
+      213: -8368451302672860281
+    second: Glass_Shatter_V1_A_114
+  - first:
+      213: 4930051774346457624
+    second: Glass_Shatter_V1_A_115
+  - first:
+      213: -8126326526805269633
+    second: Glass_Shatter_V1_A_116
+  - first:
+      213: 7579880235166179985
+    second: Glass_Shatter_V1_A_117
+  - first:
+      213: 5631170072166378736
+    second: Glass_Shatter_V1_A_118
+  - first:
+      213: -125038325151419272
+    second: Glass_Shatter_V1_A_119
+  - first:
+      213: 1524688847082470136
+    second: Glass_Shatter_V1_A_120
+  - first:
+      213: -942037380073016260
+    second: Glass_Shatter_V1_A_121
+  - first:
+      213: -5761682314972060919
+    second: Glass_Shatter_V1_A_122
+  - first:
+      213: 3901182492228832329
+    second: Glass_Shatter_V1_A_123
+  - first:
+      213: 1962841152460708952
+    second: Glass_Shatter_V1_A_124
+  - first:
+      213: -7566961432672329312
+    second: Glass_Shatter_V1_A_125
+  - first:
+      213: -9101557468816358850
+    second: Glass_Shatter_V1_A_126
+  - first:
+      213: -4312027348534527387
+    second: Glass_Shatter_V1_A_127
+  - first:
+      213: -1267511662256094171
+    second: Glass_Shatter_V1_A_128
+  - first:
+      213: 5264675428208757762
+    second: Glass_Shatter_V1_A_129
+  - first:
+      213: 5993441885308157739
+    second: Glass_Shatter_V1_A_130
+  - first:
+      213: 6970799351681697481
+    second: Glass_Shatter_V1_A_131
+  - first:
+      213: -3613185002651370076
+    second: Glass_Shatter_V1_A_132
+  - first:
+      213: -8611282713932468569
+    second: Glass_Shatter_V1_A_133
+  - first:
+      213: 4383658420251596646
+    second: Glass_Shatter_V1_A_134
+  - first:
+      213: -7136288219337509230
+    second: Glass_Shatter_V1_A_135
+  - first:
+      213: 4696834578715575891
+    second: Glass_Shatter_V1_A_136
+  - first:
+      213: 7143883955231332356
+    second: Glass_Shatter_V1_A_137
+  - first:
+      213: -3648882132622411166
+    second: Glass_Shatter_V1_A_138
+  - first:
+      213: -194197381766685469
+    second: Glass_Shatter_V1_A_139
+  - first:
+      213: 5418904128516116181
+    second: Glass_Shatter_V1_A_140
+  - first:
+      213: 3475336046610846750
+    second: Glass_Shatter_V1_A_141
+  - first:
+      213: -7668491403691984822
+    second: Glass_Shatter_V1_A_142
+  - first:
+      213: 6326540860828165701
+    second: Glass_Shatter_V1_A_143
+  - first:
+      213: 6298377607319628228
+    second: Glass_Shatter_V1_A_144
+  - first:
+      213: 3047133356159746623
+    second: Glass_Shatter_V1_A_145
+  - first:
+      213: -341409829800659623
+    second: Glass_Shatter_V1_A_146
+  - first:
+      213: -2575445080360476471
+    second: Glass_Shatter_V1_A_147
+  - first:
+      213: -9166624443988494010
+    second: Glass_Shatter_V1_A_148
+  - first:
+      213: -1712088758167937344
+    second: Glass_Shatter_V1_A_149
+  - first:
+      213: -5333651706608427584
+    second: Glass_Shatter_V1_A_150
+  - first:
+      213: 6445648327661961781
+    second: Glass_Shatter_V1_A_151
+  - first:
+      213: -1056071630253827381
+    second: Glass_Shatter_V1_A_152
+  - first:
+      213: -8364362333263810026
+    second: Glass_Shatter_V1_A_153
+  - first:
+      213: -678315404934278826
+    second: Glass_Shatter_V1_A_154
+  - first:
+      213: -2840716260502967342
+    second: Glass_Shatter_V1_A_155
+  - first:
+      213: 6648551648786632349
+    second: Glass_Shatter_V1_A_156
+  - first:
+      213: 9177773741014819908
+    second: Glass_Shatter_V1_A_157
+  - first:
+      213: 263568049559894080
+    second: Glass_Shatter_V1_A_158
+  - first:
+      213: 3409681090920251158
+    second: Glass_Shatter_V1_A_159
+  - first:
+      213: 6199569067697630578
+    second: Glass_Shatter_V1_A_160
+  - first:
+      213: 2954775201317667853
+    second: Glass_Shatter_V1_A_161
+  - first:
+      213: -8568742400477956708
+    second: Glass_Shatter_V1_A_162
+  - first:
+      213: -1010230584550010509
+    second: Glass_Shatter_V1_A_163
+  - first:
+      213: -4087931717443862822
+    second: Glass_Shatter_V1_A_164
+  - first:
+      213: -1471114225471911433
+    second: Glass_Shatter_V1_A_165
+  - first:
+      213: -917564577823730920
+    second: Glass_Shatter_V1_A_166
+  - first:
+      213: 2635777138093144436
+    second: Glass_Shatter_V1_A_167
+  - first:
+      213: 6311049830417095917
+    second: Glass_Shatter_V1_A_168
+  - first:
+      213: -8779709370785176591
+    second: Glass_Shatter_V1_A_169
+  - first:
+      213: -2162232872311594233
+    second: Glass_Shatter_V1_A_170
+  - first:
+      213: -8665011777081828229
+    second: Glass_Shatter_V1_A_171
+  - first:
+      213: 6093239362196909580
+    second: Glass_Shatter_V1_A_172
+  - first:
+      213: -1560067992486297314
+    second: Glass_Shatter_V1_A_173
+  - first:
+      213: -1713937411708986226
+    second: Glass_Shatter_V1_A_174
+  - first:
+      213: -1473685066274593198
+    second: Glass_Shatter_V1_A_175
+  - first:
+      213: 6650732329300510273
+    second: Glass_Shatter_V1_A_176
+  - first:
+      213: 2505215995765232207
+    second: Glass_Shatter_V1_A_177
+  - first:
+      213: 289099744420012222
+    second: Glass_Shatter_V1_A_178
+  - first:
+      213: -7512675499040198006
+    second: Glass_Shatter_V1_A_179
+  - first:
+      213: -1926150140369375799
+    second: Glass_Shatter_V1_A_180
+  - first:
+      213: -4496825159556957157
+    second: Glass_Shatter_V1_A_181
+  - first:
+      213: -2000221841618254082
+    second: Glass_Shatter_V1_A_182
+  - first:
+      213: -8104657273352546095
+    second: Glass_Shatter_V1_A_183
+  - first:
+      213: 7628330730417799716
+    second: Glass_Shatter_V1_A_184
+  - first:
+      213: -8562279334948123187
+    second: Glass_Shatter_V1_A_185
+  - first:
+      213: 7199809659725189459
+    second: Glass_Shatter_V1_A_186
+  - first:
+      213: -5603183097719565664
+    second: Glass_Shatter_V1_A_187
+  - first:
+      213: 3977695661408805747
+    second: Glass_Shatter_V1_A_188
+  - first:
+      213: 7827123503093360017
+    second: Glass_Shatter_V1_A_189
+  - first:
+      213: 3012352238318390061
+    second: Glass_Shatter_V1_A_190
+  - first:
+      213: -7919132878464836781
+    second: Glass_Shatter_V1_A_191
+  - first:
+      213: 4131268922721972684
+    second: Glass_Shatter_V1_A_192
+  - first:
+      213: 1093623915087281556
+    second: Glass_Shatter_V1_A_193
+  - first:
+      213: -5560763510200083887
+    second: Glass_Shatter_V1_A_194
+  - first:
+      213: -2862372293516175064
+    second: Glass_Shatter_V1_A_195
+  - first:
+      213: 5841959795356924341
+    second: Glass_Shatter_V1_A_196
+  - first:
+      213: 8143426838119218661
+    second: Glass_Shatter_V1_A_197
+  - first:
+      213: -5864053167544975172
+    second: Glass_Shatter_V1_A_198
+  - first:
+      213: 4230335169806015018
+    second: Glass_Shatter_V1_A_199
+  - first:
+      213: -6913379597687962052
+    second: Glass_Shatter_V1_A_200
+  - first:
+      213: -6314538588958673007
+    second: Glass_Shatter_V1_A_201
+  - first:
+      213: -3350180219945646196
+    second: Glass_Shatter_V1_A_202
+  - first:
+      213: -3926189237249348616
+    second: Glass_Shatter_V1_A_203
+  - first:
+      213: 8077969648216035268
+    second: Glass_Shatter_V1_A_204
+  - first:
+      213: -5078770726398196712
+    second: Glass_Shatter_V1_A_205
+  - first:
+      213: -5003888134419700348
+    second: Glass_Shatter_V1_A_206
+  - first:
+      213: 8161195066279636204
+    second: Glass_Shatter_V1_A_207
+  - first:
+      213: 4465930472862085898
+    second: Glass_Shatter_V1_A_208
+  - first:
+      213: 2610775729034495063
+    second: Glass_Shatter_V1_A_209
+  - first:
+      213: -874142190586692120
+    second: Glass_Shatter_V1_A_210
+  - first:
+      213: -1715134332871454548
+    second: Glass_Shatter_V1_A_211
+  - first:
+      213: -5287649025146203538
+    second: Glass_Shatter_V1_A_212
+  - first:
+      213: -3983857449269518748
+    second: Glass_Shatter_V1_A_213
+  - first:
+      213: 1250498121077748509
+    second: Glass_Shatter_V1_A_214
+  - first:
+      213: 559785486801473257
+    second: Glass_Shatter_V1_A_215
+  - first:
+      213: 1674165410426837615
+    second: Glass_Shatter_V1_A_216
+  - first:
+      213: -4565791433240222150
+    second: Glass_Shatter_V1_A_217
+  - first:
+      213: -578101896698900923
+    second: Glass_Shatter_V1_A_218
+  - first:
+      213: -5962814792031598419
+    second: Glass_Shatter_V1_A_219
+  - first:
+      213: 8231505017881429149
+    second: Glass_Shatter_V1_A_220
+  - first:
+      213: -926155091905996328
+    second: Glass_Shatter_V1_A_221
+  - first:
+      213: 2166220568785967008
+    second: Glass_Shatter_V1_A_222
+  - first:
+      213: -6601774237256465821
+    second: Glass_Shatter_V1_A_223
+  - first:
+      213: -2706906985986996238
+    second: Glass_Shatter_V1_A_224
+  - first:
+      213: -8393947550094793034
+    second: Glass_Shatter_V1_A_225
+  - first:
+      213: 211082334432191573
+    second: Glass_Shatter_V1_A_226
+  - first:
+      213: -4400096473876294327
+    second: Glass_Shatter_V1_A_227
+  - first:
+      213: -8381821502802799467
+    second: Glass_Shatter_V1_A_228
+  - first:
+      213: 8237320682859193802
+    second: Glass_Shatter_V1_A_229
+  - first:
+      213: 224459114251168759
+    second: Glass_Shatter_V1_A_230
+  - first:
+      213: 6899987529273278592
+    second: Glass_Shatter_V1_A_231
+  - first:
+      213: -8968967082969689499
+    second: Glass_Shatter_V1_A_232
+  - first:
+      213: -7211628485054821519
+    second: Glass_Shatter_V1_A_233
+  - first:
+      213: -8195802437488314672
+    second: Glass_Shatter_V1_A_234
+  - first:
+      213: -5052146267654414687
+    second: Glass_Shatter_V1_A_235
+  - first:
+      213: 8905799929977090827
+    second: Glass_Shatter_V1_A_236
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c639007b7afe7a43a269d828f92e0d3
+      internalID: -1196509205923578621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3ca847cd28994040ab514a8128f9271
+      internalID: -1896845104249328770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c4bd183612069b4abd029a29738f0b6
+      internalID: 9107511250227615930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c56324c6f8cf62b47b2ed3a06e31e371
+      internalID: -4067005520333007308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 486eb601a8a44964eb4a81a703b5b786
+      internalID: 6353500800304954038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c512bf745b1c4f24794f567fc799eac6
+      internalID: 8078126429287833491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6ff9a0e9fa46753448f3bf24b0d0cc83
+      internalID: 3704993335494044451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c2d72b625a905f42aa3846f9056d8b6
+      internalID: 8872376901489765000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53120f54843448642aa2f569b00f5cad
+      internalID: -3400746194530186824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e68d5143e32a3fb49899f273f5dc6680
+      internalID: 8385147380338369805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36b3c287f1b224a40b594b92a65fd738
+      internalID: 298346786618197413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 46b4dad7f302f3c44ac562d0b71d40c1
+      internalID: -9030174227253522462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4dea0ebc9363e46478d695f0640734bd
+      internalID: -8646947672967369939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 785b3d1782bf69d4e975e4d43baf47f5
+      internalID: 6412106898408403383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0eb76cedf7550842a9b3cb95383eb94
+      internalID: 9000778992973964767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b64028f3446e534aac6dbed450fb2a0
+      internalID: -8916665921840138474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36ffe0fc37af2d8429471685d13a07b8
+      internalID: -2445017902738254702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f465dec9a9a911f4398c10a174288fbe
+      internalID: 5810961148472366500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 045e32b13d2aa424ba0b799d93382af8
+      internalID: -4002382701348975210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 761317815336a024286ddd457368a352
+      internalID: 4055239370745579579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 973d8706a1d8b3e439a9d56a060f4a76
+      internalID: 3742644795922817204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00a255dfcd1109940bd4d1d4f7860229
+      internalID: -4306314952637083895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0028c481241b84419bfa512301111e0
+      internalID: -6407997089250130048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d00d7d2277a24a4a873720093db55a8
+      internalID: -1911232269129141797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fab5ca8632beba4bbe94de68ee091e6
+      internalID: 7943232957279865783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb722aa57df5cc543b751b9106f0ac94
+      internalID: -7286669643175391733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0b34e4f02bf8fc143b2df7effd56b8fe
+      internalID: -8748313733118454898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 10468a80f8f911d418063ab0043ff9c0
+      internalID: -6217293828196977806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12fbdde7b89c1314d9cc77fc59578078
+      internalID: 6179588378844674459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd654ba469e656d4c8730dddcbd1968e
+      internalID: 6218206299357665268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e73f1befa1105441a5071736bc116c5
+      internalID: -4199313091857873745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 05b35db7712b4af4ea15c6c08ae7b43f
+      internalID: -6915908656394860708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4f4006ad365f97438f837d1e1d373c3
+      internalID: -8045791340968245075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44d6df7251f34da49ab47f1ce5ee328a
+      internalID: 3925950766644496073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7fbb544016730c940b5cd5427dec925e
+      internalID: 2596261553658383981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb8bbf3c82363a844b10e1d945a35fef
+      internalID: -5037140937939855069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 78c0c43a6efe61c4a97900dd6510869d
+      internalID: -2850904472623061360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3c0031d8e9493b4083fd52ae6e2d42f
+      internalID: 1100910841783755917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1cf68c910aac5874e9f6a3f5105dfc6e
+      internalID: -692006651413357340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b57191a1a3b4d35479dce08f206dddb4
+      internalID: -7646718192598090079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e80648fc47222dc458be3c98b91b4154
+      internalID: -8403076155076585507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 56d524983be96dc40969367dea6bb6c8
+      internalID: 7477965441008074148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a3bae1dcc3154241b2292caa6abb64d
+      internalID: 2486909094857364529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6905181bd12047c4e9c8a327e8f4fe61
+      internalID: 234841742033832458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f222df0572c80a44b9d5b97a85b42c9
+      internalID: -6892624230786219453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be1fbabc4951e224db4a1e96fa367a44
+      internalID: 3526375988912329483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f8bec1342adba3544b07fdda3e338e89
+      internalID: 8242568245036419659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c832ca92cb0ac81499a97cb155cdeb0b
+      internalID: 8875919593717034869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dde0b5f828e1d0746b8f7217f491d2b3
+      internalID: 828628232925864219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12f57a830df56aa4a86c631641d5d320
+      internalID: 8886046971288997783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9d34d40db29c8fb4891d3fe4006ce0da
+      internalID: -2834813035023009950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebc4483e62694544086bf8b6aa15ec76
+      internalID: 2647048981391425420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Glass_Shatter_V1_A_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cf1ccd2bd3906bf4f945efb340991635
+      internalID: 7170724485416998337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 33ddab4e6fd98674786bbed873b933ef
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Glass_Shatter_V1_A_0: -1196509205923578621
+      Glass_Shatter_V1_A_1: -1896845104249328770
+      Glass_Shatter_V1_A_10: 298346786618197413
+      Glass_Shatter_V1_A_100: 1790435693087862893
+      Glass_Shatter_V1_A_101: -6613756206825017977
+      Glass_Shatter_V1_A_102: 347727047187787014
+      Glass_Shatter_V1_A_103: -823859139471813755
+      Glass_Shatter_V1_A_104: 3176045272066821073
+      Glass_Shatter_V1_A_105: 6438043441265324054
+      Glass_Shatter_V1_A_106: -2661745104659967368
+      Glass_Shatter_V1_A_107: -8259906050168374094
+      Glass_Shatter_V1_A_108: 168620582211047565
+      Glass_Shatter_V1_A_109: 2543730891895878484
+      Glass_Shatter_V1_A_11: -9030174227253522462
+      Glass_Shatter_V1_A_110: -7452012191715650636
+      Glass_Shatter_V1_A_111: -5280870411127814909
+      Glass_Shatter_V1_A_112: -122359694047684094
+      Glass_Shatter_V1_A_113: 3164183302775627225
+      Glass_Shatter_V1_A_114: -8368451302672860281
+      Glass_Shatter_V1_A_115: 4930051774346457624
+      Glass_Shatter_V1_A_116: -8126326526805269633
+      Glass_Shatter_V1_A_117: 7579880235166179985
+      Glass_Shatter_V1_A_118: 5631170072166378736
+      Glass_Shatter_V1_A_119: -125038325151419272
+      Glass_Shatter_V1_A_12: -8646947672967369939
+      Glass_Shatter_V1_A_120: 1524688847082470136
+      Glass_Shatter_V1_A_121: -942037380073016260
+      Glass_Shatter_V1_A_122: -5761682314972060919
+      Glass_Shatter_V1_A_123: 3901182492228832329
+      Glass_Shatter_V1_A_124: 1962841152460708952
+      Glass_Shatter_V1_A_125: -7566961432672329312
+      Glass_Shatter_V1_A_126: -9101557468816358850
+      Glass_Shatter_V1_A_127: -4312027348534527387
+      Glass_Shatter_V1_A_128: -1267511662256094171
+      Glass_Shatter_V1_A_129: 5264675428208757762
+      Glass_Shatter_V1_A_13: 6412106898408403383
+      Glass_Shatter_V1_A_130: 5993441885308157739
+      Glass_Shatter_V1_A_131: 6970799351681697481
+      Glass_Shatter_V1_A_132: -3613185002651370076
+      Glass_Shatter_V1_A_133: -8611282713932468569
+      Glass_Shatter_V1_A_134: 4383658420251596646
+      Glass_Shatter_V1_A_135: -7136288219337509230
+      Glass_Shatter_V1_A_136: 4696834578715575891
+      Glass_Shatter_V1_A_137: 7143883955231332356
+      Glass_Shatter_V1_A_138: -3648882132622411166
+      Glass_Shatter_V1_A_139: -194197381766685469
+      Glass_Shatter_V1_A_14: 9000778992973964767
+      Glass_Shatter_V1_A_140: 5418904128516116181
+      Glass_Shatter_V1_A_141: 3475336046610846750
+      Glass_Shatter_V1_A_142: -7668491403691984822
+      Glass_Shatter_V1_A_143: 6326540860828165701
+      Glass_Shatter_V1_A_144: 6298377607319628228
+      Glass_Shatter_V1_A_145: 3047133356159746623
+      Glass_Shatter_V1_A_146: -341409829800659623
+      Glass_Shatter_V1_A_147: -2575445080360476471
+      Glass_Shatter_V1_A_148: -9166624443988494010
+      Glass_Shatter_V1_A_149: -1712088758167937344
+      Glass_Shatter_V1_A_15: -8916665921840138474
+      Glass_Shatter_V1_A_150: -5333651706608427584
+      Glass_Shatter_V1_A_151: 6445648327661961781
+      Glass_Shatter_V1_A_152: -1056071630253827381
+      Glass_Shatter_V1_A_153: -8364362333263810026
+      Glass_Shatter_V1_A_154: -678315404934278826
+      Glass_Shatter_V1_A_155: -2840716260502967342
+      Glass_Shatter_V1_A_156: 6648551648786632349
+      Glass_Shatter_V1_A_157: 9177773741014819908
+      Glass_Shatter_V1_A_158: 263568049559894080
+      Glass_Shatter_V1_A_159: 3409681090920251158
+      Glass_Shatter_V1_A_16: -2445017902738254702
+      Glass_Shatter_V1_A_160: 6199569067697630578
+      Glass_Shatter_V1_A_161: 2954775201317667853
+      Glass_Shatter_V1_A_162: -8568742400477956708
+      Glass_Shatter_V1_A_163: -1010230584550010509
+      Glass_Shatter_V1_A_164: -4087931717443862822
+      Glass_Shatter_V1_A_165: -1471114225471911433
+      Glass_Shatter_V1_A_166: -917564577823730920
+      Glass_Shatter_V1_A_167: 2635777138093144436
+      Glass_Shatter_V1_A_168: 6311049830417095917
+      Glass_Shatter_V1_A_169: -8779709370785176591
+      Glass_Shatter_V1_A_17: 5810961148472366500
+      Glass_Shatter_V1_A_170: -2162232872311594233
+      Glass_Shatter_V1_A_171: -8665011777081828229
+      Glass_Shatter_V1_A_172: 6093239362196909580
+      Glass_Shatter_V1_A_173: -1560067992486297314
+      Glass_Shatter_V1_A_174: -1713937411708986226
+      Glass_Shatter_V1_A_175: -1473685066274593198
+      Glass_Shatter_V1_A_176: 6650732329300510273
+      Glass_Shatter_V1_A_177: 2505215995765232207
+      Glass_Shatter_V1_A_178: 289099744420012222
+      Glass_Shatter_V1_A_179: -7512675499040198006
+      Glass_Shatter_V1_A_18: -4002382701348975210
+      Glass_Shatter_V1_A_180: -1926150140369375799
+      Glass_Shatter_V1_A_181: -4496825159556957157
+      Glass_Shatter_V1_A_182: -2000221841618254082
+      Glass_Shatter_V1_A_183: -8104657273352546095
+      Glass_Shatter_V1_A_184: 7628330730417799716
+      Glass_Shatter_V1_A_185: -8562279334948123187
+      Glass_Shatter_V1_A_186: 7199809659725189459
+      Glass_Shatter_V1_A_187: -5603183097719565664
+      Glass_Shatter_V1_A_188: 3977695661408805747
+      Glass_Shatter_V1_A_189: 7827123503093360017
+      Glass_Shatter_V1_A_19: 4055239370745579579
+      Glass_Shatter_V1_A_190: 3012352238318390061
+      Glass_Shatter_V1_A_191: -7919132878464836781
+      Glass_Shatter_V1_A_192: 4131268922721972684
+      Glass_Shatter_V1_A_193: 1093623915087281556
+      Glass_Shatter_V1_A_194: -5560763510200083887
+      Glass_Shatter_V1_A_195: -2862372293516175064
+      Glass_Shatter_V1_A_196: 5841959795356924341
+      Glass_Shatter_V1_A_197: 8143426838119218661
+      Glass_Shatter_V1_A_198: -5864053167544975172
+      Glass_Shatter_V1_A_199: 4230335169806015018
+      Glass_Shatter_V1_A_2: 9107511250227615930
+      Glass_Shatter_V1_A_20: 3742644795922817204
+      Glass_Shatter_V1_A_200: -6913379597687962052
+      Glass_Shatter_V1_A_201: -6314538588958673007
+      Glass_Shatter_V1_A_202: -3350180219945646196
+      Glass_Shatter_V1_A_203: -3926189237249348616
+      Glass_Shatter_V1_A_204: 8077969648216035268
+      Glass_Shatter_V1_A_205: -5078770726398196712
+      Glass_Shatter_V1_A_206: -5003888134419700348
+      Glass_Shatter_V1_A_207: 8161195066279636204
+      Glass_Shatter_V1_A_208: 4465930472862085898
+      Glass_Shatter_V1_A_209: 2610775729034495063
+      Glass_Shatter_V1_A_21: -4306314952637083895
+      Glass_Shatter_V1_A_210: -874142190586692120
+      Glass_Shatter_V1_A_211: -1715134332871454548
+      Glass_Shatter_V1_A_212: -5287649025146203538
+      Glass_Shatter_V1_A_213: -3983857449269518748
+      Glass_Shatter_V1_A_214: 1250498121077748509
+      Glass_Shatter_V1_A_215: 559785486801473257
+      Glass_Shatter_V1_A_216: 1674165410426837615
+      Glass_Shatter_V1_A_217: -4565791433240222150
+      Glass_Shatter_V1_A_218: -578101896698900923
+      Glass_Shatter_V1_A_219: -5962814792031598419
+      Glass_Shatter_V1_A_22: -6407997089250130048
+      Glass_Shatter_V1_A_220: 8231505017881429149
+      Glass_Shatter_V1_A_221: -926155091905996328
+      Glass_Shatter_V1_A_222: 2166220568785967008
+      Glass_Shatter_V1_A_223: -6601774237256465821
+      Glass_Shatter_V1_A_224: -2706906985986996238
+      Glass_Shatter_V1_A_225: -8393947550094793034
+      Glass_Shatter_V1_A_226: 211082334432191573
+      Glass_Shatter_V1_A_227: -4400096473876294327
+      Glass_Shatter_V1_A_228: -8381821502802799467
+      Glass_Shatter_V1_A_229: 8237320682859193802
+      Glass_Shatter_V1_A_23: -1911232269129141797
+      Glass_Shatter_V1_A_230: 224459114251168759
+      Glass_Shatter_V1_A_231: 6899987529273278592
+      Glass_Shatter_V1_A_232: -8968967082969689499
+      Glass_Shatter_V1_A_233: -7211628485054821519
+      Glass_Shatter_V1_A_234: -8195802437488314672
+      Glass_Shatter_V1_A_235: -5052146267654414687
+      Glass_Shatter_V1_A_236: 8905799929977090827
+      Glass_Shatter_V1_A_24: 7943232957279865783
+      Glass_Shatter_V1_A_25: -7286669643175391733
+      Glass_Shatter_V1_A_26: -8748313733118454898
+      Glass_Shatter_V1_A_27: -6217293828196977806
+      Glass_Shatter_V1_A_28: 6179588378844674459
+      Glass_Shatter_V1_A_29: 6218206299357665268
+      Glass_Shatter_V1_A_3: -4067005520333007308
+      Glass_Shatter_V1_A_30: -4199313091857873745
+      Glass_Shatter_V1_A_31: -6915908656394860708
+      Glass_Shatter_V1_A_32: -8045791340968245075
+      Glass_Shatter_V1_A_33: 3925950766644496073
+      Glass_Shatter_V1_A_34: 2596261553658383981
+      Glass_Shatter_V1_A_35: -5037140937939855069
+      Glass_Shatter_V1_A_36: -2850904472623061360
+      Glass_Shatter_V1_A_37: 1100910841783755917
+      Glass_Shatter_V1_A_38: -692006651413357340
+      Glass_Shatter_V1_A_39: -7646718192598090079
+      Glass_Shatter_V1_A_4: 6353500800304954038
+      Glass_Shatter_V1_A_40: -8403076155076585507
+      Glass_Shatter_V1_A_41: 7477965441008074148
+      Glass_Shatter_V1_A_42: 2486909094857364529
+      Glass_Shatter_V1_A_43: 234841742033832458
+      Glass_Shatter_V1_A_44: -6892624230786219453
+      Glass_Shatter_V1_A_45: 3526375988912329483
+      Glass_Shatter_V1_A_46: 8242568245036419659
+      Glass_Shatter_V1_A_47: 8875919593717034869
+      Glass_Shatter_V1_A_48: 828628232925864219
+      Glass_Shatter_V1_A_49: 8886046971288997783
+      Glass_Shatter_V1_A_5: 8078126429287833491
+      Glass_Shatter_V1_A_50: -2834813035023009950
+      Glass_Shatter_V1_A_51: 2647048981391425420
+      Glass_Shatter_V1_A_52: 7170724485416998337
+      Glass_Shatter_V1_A_53: -1977480078353861422
+      Glass_Shatter_V1_A_54: 1598388100812908160
+      Glass_Shatter_V1_A_55: -1904270373533398050
+      Glass_Shatter_V1_A_56: 3534893951024118294
+      Glass_Shatter_V1_A_57: 4701677254683269385
+      Glass_Shatter_V1_A_58: 4205666820047920404
+      Glass_Shatter_V1_A_59: 4323415160052915331
+      Glass_Shatter_V1_A_6: 3704993335494044451
+      Glass_Shatter_V1_A_60: 3552455938914240105
+      Glass_Shatter_V1_A_61: -6516408260671501490
+      Glass_Shatter_V1_A_62: 6274657287487688468
+      Glass_Shatter_V1_A_63: 4231732984488079945
+      Glass_Shatter_V1_A_64: -4718628478753635264
+      Glass_Shatter_V1_A_65: -4304513532870491267
+      Glass_Shatter_V1_A_66: -918731752501893874
+      Glass_Shatter_V1_A_67: -5780076901943698711
+      Glass_Shatter_V1_A_68: 6735819284165374925
+      Glass_Shatter_V1_A_69: -4190349890508652167
+      Glass_Shatter_V1_A_7: 8872376901489765000
+      Glass_Shatter_V1_A_70: -7596219196473219772
+      Glass_Shatter_V1_A_71: -8460444467075598891
+      Glass_Shatter_V1_A_72: 4951789792563694725
+      Glass_Shatter_V1_A_73: 8362044638095903597
+      Glass_Shatter_V1_A_74: 136668219006219961
+      Glass_Shatter_V1_A_75: -4959753503646480469
+      Glass_Shatter_V1_A_76: -8742066755448751068
+      Glass_Shatter_V1_A_77: 6274567152545979089
+      Glass_Shatter_V1_A_78: 3196030302123185422
+      Glass_Shatter_V1_A_79: -6521919020894988068
+      Glass_Shatter_V1_A_8: -3400746194530186824
+      Glass_Shatter_V1_A_80: 8505340165738060637
+      Glass_Shatter_V1_A_81: 2440373502051882904
+      Glass_Shatter_V1_A_82: -125458067389469479
+      Glass_Shatter_V1_A_83: 7597915572114028002
+      Glass_Shatter_V1_A_84: 9006972686583073947
+      Glass_Shatter_V1_A_85: 6234384116331389186
+      Glass_Shatter_V1_A_86: 4268137163164725526
+      Glass_Shatter_V1_A_87: 4675010059989014042
+      Glass_Shatter_V1_A_88: 1084240588534305037
+      Glass_Shatter_V1_A_89: -4401408590340383421
+      Glass_Shatter_V1_A_9: 8385147380338369805
+      Glass_Shatter_V1_A_90: -5926725050005525924
+      Glass_Shatter_V1_A_91: 2289862278390494077
+      Glass_Shatter_V1_A_92: 2504162777010362750
+      Glass_Shatter_V1_A_93: -5336160296967984437
+      Glass_Shatter_V1_A_94: -3724867055007243892
+      Glass_Shatter_V1_A_95: 637682321380367352
+      Glass_Shatter_V1_A_96: 5194687308360913202
+      Glass_Shatter_V1_A_97: 8770925387268253031
+      Glass_Shatter_V1_A_98: -6427573343567075997
+      Glass_Shatter_V1_A_99: -806305561922034043
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

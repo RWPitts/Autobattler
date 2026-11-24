@@ -18,52 +18,45 @@ MonoBehaviour:
   threat: 1
   team:
     placements:
-    - unit: {fileID: 11400000, guid: 29ff23a42b5a24c46a30d2f87cfafe83, type: 2}
-      rank: 1
+    - unit: {fileID: 11400000, guid: 218afda2135b4c948c33ce53323a2f47, type: 2}
+      rank: 3
       riseEvery: 3
-      riseStep: 1
-      joinOffset: 0
-      column: 4
-      row: 5
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      rank: 1
-      riseEvery: 2
-      riseStep: 1
-      joinOffset: 0
-      column: 4
-      row: 3
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      rank: 2
-      riseEvery: 0
-      riseStep: 2
-      joinOffset: 0
-      column: 5
-      row: 5
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      rank: 4
-      riseEvery: 2
-      riseStep: 1
-      joinOffset: 0
-      column: 3
-      row: 5
-    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
-      rank: 1
-      riseEvery: 2
       riseStep: 1
       joinOffset: 0
       column: 6
-      row: 4
-    - unit: {fileID: 11400000, guid: ee4c69979b04d336d1244d907ff0e6fe, type: 2}
+      row: 3
+    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
       rank: 4
       riseEvery: 3
-      riseStep: 2
-      joinOffset: 2
-      column: 4
+      riseStep: 1
+      joinOffset: 0
+      column: 2
       row: 4
-    - unit: {fileID: 11400000, guid: 463972c982d1cfd332a36e23dc93c4b8, type: 2}
+    - unit: {fileID: 11400000, guid: 14fd8b767b504af08d7eafb43d7c9bf3, type: 2}
+      rank: 4
+      riseEvery: 3
+      riseStep: 1
+      joinOffset: 0
+      column: 3
+      row: 3
+    - unit: {fileID: 11400000, guid: 93cd884f61c1be6270cda86026f5d2eb, type: 2}
       rank: 1
+      riseEvery: 3
+      riseStep: 2
+      joinOffset: 0
+      column: 2
+      row: 5
+    - unit: {fileID: 11400000, guid: 218afda2135b4c948c33ce53323a2f47, type: 2}
+      rank: 3
+      riseEvery: 1
+      riseStep: 1
+      joinOffset: 3
+      column: 3
+      row: 5
+    - unit: {fileID: 11400000, guid: 14fd8b767b504af08d7eafb43d7c9bf3, type: 2}
+      rank: 6
       riseEvery: 2
       riseStep: 2
-      joinOffset: 3
-      column: 0
-      row: 5
+      joinOffset: 4
+      column: 5
+      row: 3

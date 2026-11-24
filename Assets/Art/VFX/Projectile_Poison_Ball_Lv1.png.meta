@@ -1,0 +1,1545 @@
+fileFormatVersion: 2
+guid: d6dd8666da90dae4bbe95c123e60ebb0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3676982355053636349
+    second: Projectile_Poison_Ball_Lv1_0
+  - first:
+      213: -667305745421136588
+    second: Projectile_Poison_Ball_Lv1_1
+  - first:
+      213: 8574132982792716679
+    second: Projectile_Poison_Ball_Lv1_2
+  - first:
+      213: 8552864902171501358
+    second: Projectile_Poison_Ball_Lv1_3
+  - first:
+      213: 462448153133106325
+    second: Projectile_Poison_Ball_Lv1_4
+  - first:
+      213: 7795652383449471145
+    second: Projectile_Poison_Ball_Lv1_5
+  - first:
+      213: -6767130375186994582
+    second: Projectile_Poison_Ball_Lv1_6
+  - first:
+      213: 7655150728815366555
+    second: Projectile_Poison_Ball_Lv1_7
+  - first:
+      213: 1812213209307963879
+    second: Projectile_Poison_Ball_Lv1_8
+  - first:
+      213: -9145172194771574388
+    second: Projectile_Poison_Ball_Lv1_9
+  - first:
+      213: 7368014407034301345
+    second: Projectile_Poison_Ball_Lv1_10
+  - first:
+      213: 2351549100298773377
+    second: Projectile_Poison_Ball_Lv1_11
+  - first:
+      213: 6693899641515176595
+    second: Projectile_Poison_Ball_Lv1_12
+  - first:
+      213: 6433226774973813472
+    second: Projectile_Poison_Ball_Lv1_13
+  - first:
+      213: -1256155045154558782
+    second: Projectile_Poison_Ball_Lv1_14
+  - first:
+      213: -3971432380194874109
+    second: Projectile_Poison_Ball_Lv1_15
+  - first:
+      213: 5194365419952312455
+    second: Projectile_Poison_Ball_Lv1_16
+  - first:
+      213: -6251825279180905618
+    second: Projectile_Poison_Ball_Lv1_17
+  - first:
+      213: 7612330192057491025
+    second: Projectile_Poison_Ball_Lv1_18
+  - first:
+      213: 2825025671909520086
+    second: Projectile_Poison_Ball_Lv1_19
+  - first:
+      213: -595151253947234598
+    second: Projectile_Poison_Ball_Lv1_20
+  - first:
+      213: -8553861950368218849
+    second: Projectile_Poison_Ball_Lv1_21
+  - first:
+      213: 8800816106597238237
+    second: Projectile_Poison_Ball_Lv1_22
+  - first:
+      213: 3637793147345283260
+    second: Projectile_Poison_Ball_Lv1_23
+  - first:
+      213: -5069401419409645772
+    second: Projectile_Poison_Ball_Lv1_24
+  - first:
+      213: -7730185425008686543
+    second: Projectile_Poison_Ball_Lv1_25
+  - first:
+      213: -5183063841141355111
+    second: Projectile_Poison_Ball_Lv1_26
+  - first:
+      213: -4465636087140961390
+    second: Projectile_Poison_Ball_Lv1_27
+  - first:
+      213: 8498566748685545784
+    second: Projectile_Poison_Ball_Lv1_28
+  - first:
+      213: -4598701459359980531
+    second: Projectile_Poison_Ball_Lv1_29
+  - first:
+      213: -8268752153238201373
+    second: Projectile_Poison_Ball_Lv1_30
+  - first:
+      213: 3484497606488471333
+    second: Projectile_Poison_Ball_Lv1_31
+  - first:
+      213: -5646656632286087341
+    second: Projectile_Poison_Ball_Lv1_32
+  - first:
+      213: -5261507691500580562
+    second: Projectile_Poison_Ball_Lv1_33
+  - first:
+      213: 7899913985375570861
+    second: Projectile_Poison_Ball_Lv1_34
+  - first:
+      213: 5943478656594082983
+    second: Projectile_Poison_Ball_Lv1_35
+  - first:
+      213: 1292586302300742396
+    second: Projectile_Poison_Ball_Lv1_36
+  - first:
+      213: 5376431613864599840
+    second: Projectile_Poison_Ball_Lv1_37
+  - first:
+      213: 6733776204646259702
+    second: Projectile_Poison_Ball_Lv1_38
+  - first:
+      213: 4207521696194279761
+    second: Projectile_Poison_Ball_Lv1_39
+  - first:
+      213: 7750050337855685667
+    second: Projectile_Poison_Ball_Lv1_40
+  - first:
+      213: -5255015446952394520
+    second: Projectile_Poison_Ball_Lv1_41
+  - first:
+      213: 3135663036993336498
+    second: Projectile_Poison_Ball_Lv1_42
+  - first:
+      213: -623073351920842214
+    second: Projectile_Poison_Ball_Lv1_43
+  - first:
+      213: 7876897138912005925
+    second: Projectile_Poison_Ball_Lv1_44
+  - first:
+      213: 3430915783371630183
+    second: Projectile_Poison_Ball_Lv1_45
+  - first:
+      213: 8035063773904089556
+    second: Projectile_Poison_Ball_Lv1_46
+  - first:
+      213: -4893855160497811293
+    second: Projectile_Poison_Ball_Lv1_47
+  - first:
+      213: -7421542165397521215
+    second: Projectile_Poison_Ball_Lv1_48
+  - first:
+      213: -5350199392457377061
+    second: Projectile_Poison_Ball_Lv1_49
+  - first:
+      213: 927304391729079162
+    second: Projectile_Poison_Ball_Lv1_50
+  - first:
+      213: 3241856283007551422
+    second: Projectile_Poison_Ball_Lv1_51
+  - first:
+      213: -953474158623103758
+    second: Projectile_Poison_Ball_Lv1_52
+  - first:
+      213: -8888845231127847906
+    second: Projectile_Poison_Ball_Lv1_53
+  - first:
+      213: 791268811092855228
+    second: Projectile_Poison_Ball_Lv1_54
+  - first:
+      213: -3777631816806348419
+    second: Projectile_Poison_Ball_Lv1_55
+  - first:
+      213: 8371847977202091909
+    second: Projectile_Poison_Ball_Lv1_56
+  - first:
+      213: 6469722161123133667
+    second: Projectile_Poison_Ball_Lv1_57
+  - first:
+      213: 4143826886988622946
+    second: Projectile_Poison_Ball_Lv1_58
+  - first:
+      213: 2066678369488592279
+    second: Projectile_Poison_Ball_Lv1_59
+  - first:
+      213: -8856295020895955056
+    second: Projectile_Poison_Ball_Lv1_60
+  - first:
+      213: 8939012309132951524
+    second: Projectile_Poison_Ball_Lv1_61
+  - first:
+      213: 4137355470180018175
+    second: Projectile_Poison_Ball_Lv1_62
+  - first:
+      213: 9055968789449656427
+    second: Projectile_Poison_Ball_Lv1_63
+  - first:
+      213: -1642698487237037456
+    second: Projectile_Poison_Ball_Lv1_64
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 95786122ce5fe994c86b933e3db84e83
+      internalID: -3676982355053636349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c979fcf45f4ac1449a446ad83471324
+      internalID: -667305745421136588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7e4ce470a5537ca4fac6fca2e450ad68
+      internalID: 8574132982792716679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: feac18aa3b2a34847804ab47ef90b3e8
+      internalID: 8552864902171501358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c2abb986a3600b459c60acc0726bae5
+      internalID: 462448153133106325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7f2973235ae76f045824ba50c66d329d
+      internalID: 7795652383449471145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e964627f51b0ca84bba87d68d987cf15
+      internalID: -6767130375186994582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 242ebb72e9f54514a9587eb6786df2f1
+      internalID: 7655150728815366555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c39139d22297ec4fb6d9898eaf51c71
+      internalID: 1812213209307963879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_9
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0896f271bde3a41479dec60df3461da1
+      internalID: -9145172194771574388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 67d2b000368b08148ab3431412d1881d
+      internalID: 7368014407034301345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_11
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 697063b308daf5540a7d94f270c01686
+      internalID: 2351549100298773377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_12
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ebd065be5fa3b0149bd66c287e0c68f2
+      internalID: 6693899641515176595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_13
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff0e01c3567a7ee499f8b5e95c13602f
+      internalID: 6433226774973813472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_14
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4cd499beb2175b4aa2a7cec0a757d2e
+      internalID: -1256155045154558782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_15
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14abf4a3631e4494285171e65d188c04
+      internalID: -3971432380194874109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb7cf4890bb926a498ed7ad86e295a78
+      internalID: 5194365419952312455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_17
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01d3e0e1548b5064baddb1955159e224
+      internalID: -6251825279180905618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_18
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68bca64dbb9f3b542a98132688c0d71b
+      internalID: 7612330192057491025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8e1abb41952b71a4fa6682202f2c43aa
+      internalID: 2825025671909520086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b4f6e400715fbc4597254255397fd47
+      internalID: -595151253947234598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_21
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0a67c7f56fb1d74ea2ea55001cb8b9a
+      internalID: -8553861950368218849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_22
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4f1793c23fae976409bd7715437cc52b
+      internalID: 8800816106597238237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_23
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6e238d67c0f59f41b4d95cd9f8e05bb
+      internalID: 3637793147345283260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 32fbe296450f3004cb2eaa3b74c49d28
+      internalID: -5069401419409645772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 434b80053907d9441919ae5256235e95
+      internalID: -7730185425008686543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_26
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fade9391fcd403a41b997053c1529775
+      internalID: -5183063841141355111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_27
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c77625e0f69614141b9204ec3a26f554
+      internalID: -4465636087140961390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b0a91ef7fb5402438b10d601aaf0b35
+      internalID: 8498566748685545784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbd02c31003046344934102048e9015d
+      internalID: -4598701459359980531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_30
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aef1f1e7ccb07bb47ad7f9f175c7d2ff
+      internalID: -8268752153238201373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_31
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab969ecd893e2bf43a75d13a7a81560a
+      internalID: 3484497606488471333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6aa5a5d5b627f21438c80995389ca666
+      internalID: -5646656632286087341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_33
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6740ab3bb2e343547aae4541ff211cba
+      internalID: -5261507691500580562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_34
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be14c4f67d5c75c42998f5f401925814
+      internalID: 7899913985375570861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_35
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53d7ae3cfa31a094e934b465c3f2f2a7
+      internalID: 5943478656594082983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_36
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dde59cdb43d6ef54bac9587bc32f3ae6
+      internalID: 1292586302300742396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_37
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bdc1f1cc8da220f40afe27879693d07a
+      internalID: 5376431613864599840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_38
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2ec31104107fa841b73f17524d981f9
+      internalID: 6733776204646259702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_39
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63cd06763c7dfd144b5c4c7bb4c4c424
+      internalID: 4207521696194279761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cee29e2d1ac7b0c4481ffe45f2b72a2f
+      internalID: 7750050337855685667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_41
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 657302cc7025aa94992061d133d4daaf
+      internalID: -5255015446952394520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_42
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9328cb25f5b19bf4bb7a5c5e21911bdb
+      internalID: 3135663036993336498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_43
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3815864635a4d2c469af46b0189ebcb3
+      internalID: -623073351920842214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_44
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d159d83b6f69e5a4e83f7b4bd03de2db
+      internalID: 7876897138912005925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_45
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9db73ed64e41314b8b50c62f6929ef9
+      internalID: 3430915783371630183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_46
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9559a96428fd57541b94a3956ed24179
+      internalID: 8035063773904089556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_47
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c882204aef1b240937061cfc2f428c
+      internalID: -4893855160497811293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92d6a79dc2a246546b556fa3f4d1e29f
+      internalID: -7421542165397521215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_49
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9bbe8454108db1249a5449ffe6f88c99
+      internalID: -5350199392457377061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_50
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aff2adb466975745b0adf3e9298ae7d
+      internalID: 927304391729079162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_51
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f36f513c5c19dd24d82437bcff0e6788
+      internalID: 3241856283007551422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Projectile_Poison_Ball_Lv1_52
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c8141234ec8cc7947a79fd858ccdf714
+      internalID: -953474158623103758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: ad8010c414ae42746982e0924645d502
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Projectile_Poison_Ball_Lv1_0: -3676982355053636349
+      Projectile_Poison_Ball_Lv1_1: -667305745421136588
+      Projectile_Poison_Ball_Lv1_10: 7368014407034301345
+      Projectile_Poison_Ball_Lv1_11: 2351549100298773377
+      Projectile_Poison_Ball_Lv1_12: 6693899641515176595
+      Projectile_Poison_Ball_Lv1_13: 6433226774973813472
+      Projectile_Poison_Ball_Lv1_14: -1256155045154558782
+      Projectile_Poison_Ball_Lv1_15: -3971432380194874109
+      Projectile_Poison_Ball_Lv1_16: 5194365419952312455
+      Projectile_Poison_Ball_Lv1_17: -6251825279180905618
+      Projectile_Poison_Ball_Lv1_18: 7612330192057491025
+      Projectile_Poison_Ball_Lv1_19: 2825025671909520086
+      Projectile_Poison_Ball_Lv1_2: 8574132982792716679
+      Projectile_Poison_Ball_Lv1_20: -595151253947234598
+      Projectile_Poison_Ball_Lv1_21: -8553861950368218849
+      Projectile_Poison_Ball_Lv1_22: 8800816106597238237
+      Projectile_Poison_Ball_Lv1_23: 3637793147345283260
+      Projectile_Poison_Ball_Lv1_24: -5069401419409645772
+      Projectile_Poison_Ball_Lv1_25: -7730185425008686543
+      Projectile_Poison_Ball_Lv1_26: -5183063841141355111
+      Projectile_Poison_Ball_Lv1_27: -4465636087140961390
+      Projectile_Poison_Ball_Lv1_28: 8498566748685545784
+      Projectile_Poison_Ball_Lv1_29: -4598701459359980531
+      Projectile_Poison_Ball_Lv1_3: 8552864902171501358
+      Projectile_Poison_Ball_Lv1_30: -8268752153238201373
+      Projectile_Poison_Ball_Lv1_31: 3484497606488471333
+      Projectile_Poison_Ball_Lv1_32: -5646656632286087341
+      Projectile_Poison_Ball_Lv1_33: -5261507691500580562
+      Projectile_Poison_Ball_Lv1_34: 7899913985375570861
+      Projectile_Poison_Ball_Lv1_35: 5943478656594082983
+      Projectile_Poison_Ball_Lv1_36: 1292586302300742396
+      Projectile_Poison_Ball_Lv1_37: 5376431613864599840
+      Projectile_Poison_Ball_Lv1_38: 6733776204646259702
+      Projectile_Poison_Ball_Lv1_39: 4207521696194279761
+      Projectile_Poison_Ball_Lv1_4: 462448153133106325
+      Projectile_Poison_Ball_Lv1_40: 7750050337855685667
+      Projectile_Poison_Ball_Lv1_41: -5255015446952394520
+      Projectile_Poison_Ball_Lv1_42: 3135663036993336498
+      Projectile_Poison_Ball_Lv1_43: -623073351920842214
+      Projectile_Poison_Ball_Lv1_44: 7876897138912005925
+      Projectile_Poison_Ball_Lv1_45: 3430915783371630183
+      Projectile_Poison_Ball_Lv1_46: 8035063773904089556
+      Projectile_Poison_Ball_Lv1_47: -4893855160497811293
+      Projectile_Poison_Ball_Lv1_48: -7421542165397521215
+      Projectile_Poison_Ball_Lv1_49: -5350199392457377061
+      Projectile_Poison_Ball_Lv1_5: 7795652383449471145
+      Projectile_Poison_Ball_Lv1_50: 927304391729079162
+      Projectile_Poison_Ball_Lv1_51: 3241856283007551422
+      Projectile_Poison_Ball_Lv1_52: -953474158623103758
+      Projectile_Poison_Ball_Lv1_53: -8888845231127847906
+      Projectile_Poison_Ball_Lv1_54: 791268811092855228
+      Projectile_Poison_Ball_Lv1_55: -3777631816806348419
+      Projectile_Poison_Ball_Lv1_56: 8371847977202091909
+      Projectile_Poison_Ball_Lv1_57: 6469722161123133667
+      Projectile_Poison_Ball_Lv1_58: 4143826886988622946
+      Projectile_Poison_Ball_Lv1_59: 2066678369488592279
+      Projectile_Poison_Ball_Lv1_6: -6767130375186994582
+      Projectile_Poison_Ball_Lv1_60: -8856295020895955056
+      Projectile_Poison_Ball_Lv1_61: 8939012309132951524
+      Projectile_Poison_Ball_Lv1_62: 4137355470180018175
+      Projectile_Poison_Ball_Lv1_63: 9055968789449656427
+      Projectile_Poison_Ball_Lv1_64: -1642698487237037456
+      Projectile_Poison_Ball_Lv1_7: 7655150728815366555
+      Projectile_Poison_Ball_Lv1_8: 1812213209307963879
+      Projectile_Poison_Ball_Lv1_9: -9145172194771574388
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

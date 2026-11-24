@@ -101,6 +101,24 @@ namespace Autobattler
         [SerializeField, Range(0f, 1f), Tooltip("How far toward the stun colour a stunned unit is tinted (1 is fully grey).")]
         private float stunTintAmount = 0.75f;
 
+        [SerializeField, Tooltip("The colour a frozen unit is tinted toward.")]
+        private Color freezeColor = new Color(0.4f, 0.85f, 1f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward the ice colour a frozen unit is tinted (1 is fully icy).")]
+        private float freezeTintAmount = 0.8f;
+
+        [SerializeField, Tooltip("The colour a hexed unit is tinted toward.")]
+        private Color hexColor = new Color(0.7f, 0.3f, 1f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward the hex colour a hexed unit is tinted (1 is fully purple).")]
+        private float hexTintAmount = 0.5f;
+
+        [SerializeField, Tooltip("The colour a poisoned unit is tinted toward.")]
+        private Color poisonColor = new Color(0.4f, 0.9f, 0.2f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward the poison colour a poisoned unit is tinted (1 is fully green).")]
+        private float poisonTintAmount = 0.45f;
+
         [Header("Rage")]
         [SerializeField, Tooltip("The colour a raging unit is tinted toward.")]
         private Color rageColor = new Color(1f, 0.25f, 0.2f, 1f);
@@ -121,6 +139,9 @@ namespace Autobattler
         private Color flashColor = Color.white;
         private Color shownFlashColor = Color.white;
         private bool isStunned;
+        private bool isFrozen;
+        private bool isHexed;
+        private bool isPoisoned;
         private bool isRaging;
         private bool isRooted;
         private bool isDying;
@@ -176,6 +197,9 @@ namespace Autobattler
         {
             state = new UnitDisplayState(maxHp, maxMana, isWounded);
             isStunned = false;
+            isFrozen = false;
+            isHexed = false;
+            isPoisoned = false;
             isRaging = false;
             isRooted = false;
             isDying = false;
@@ -267,16 +291,31 @@ namespace Autobattler
 
         public void SetStatus(StatusKind kind, bool active)
         {
-            if (kind == StatusKind.Stun)
+            switch (kind)
             {
-                isStunned = active;
-                RefreshColor();
+                case StatusKind.Stun:
+                    isStunned = active;
+                    break;
+                case StatusKind.Freeze:
+                    isFrozen = active;
+                    break;
+                case StatusKind.Hex:
+                    isHexed = active;
+                    break;
+                default:
+                    isRooted = active;
+                    rootRing.enabled = active && !isDying;
+                    return;
             }
-            else
-            {
-                isRooted = active;
-                rootRing.enabled = active && !isDying;
-            }
+
+            RefreshColor();
+        }
+
+        /// <summary>A poisoned unit is tinted green until the poison wears off.</summary>
+        public void SetPoison(bool active)
+        {
+            isPoisoned = active;
+            RefreshColor();
         }
 
         /// <summary>A raging unit is tinted red while its rage lasts.</summary>
@@ -447,7 +486,11 @@ namespace Autobattler
 
         private void RefreshColor()
         {
-            Color color = isRaging ? Color.Lerp(teamColor, rageColor, rageTintAmount) : teamColor;
+            Color color = teamColor;
+            color = isPoisoned ? Color.Lerp(color, poisonColor, poisonTintAmount) : color;
+            color = isHexed ? Color.Lerp(color, hexColor, hexTintAmount) : color;
+            color = isRaging ? Color.Lerp(color, rageColor, rageTintAmount) : color;
+            color = isFrozen ? Color.Lerp(color, freezeColor, freezeTintAmount) : color;
             body.color = isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;
         }
     }

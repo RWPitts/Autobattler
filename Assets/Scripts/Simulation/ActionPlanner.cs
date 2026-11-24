@@ -23,7 +23,7 @@ namespace Autobattler.Simulation
             unit.BlockedCell = null;
 
             BattleUnit target = Targeting.EnsureTarget(state, unit);
-            if (target == null || unit.Status.IsStunned(state.Tick))
+            if (target == null || unit.Status.CannotAct(state.Tick))
             {
                 return default;
             }

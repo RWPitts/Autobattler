@@ -1,0 +1,1845 @@
+fileFormatVersion: 2
+guid: 66202b34bfe72094791dcf678012a543
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4996469795479104152
+    second: Hex_Buff_V1_0
+  - first:
+      213: 1690076970480151967
+    second: Hex_Buff_V1_1
+  - first:
+      213: -3250438583747719068
+    second: Hex_Buff_V1_2
+  - first:
+      213: -3589461723947345278
+    second: Hex_Buff_V1_3
+  - first:
+      213: -2369553159046291054
+    second: Hex_Buff_V1_4
+  - first:
+      213: -3480780736902216246
+    second: Hex_Buff_V1_5
+  - first:
+      213: 7574982552365271577
+    second: Hex_Buff_V1_6
+  - first:
+      213: -3748552037234234480
+    second: Hex_Buff_V1_7
+  - first:
+      213: -6160046213423968244
+    second: Hex_Buff_V1_8
+  - first:
+      213: 610502971046338703
+    second: Hex_Buff_V1_9
+  - first:
+      213: -5611105605011609841
+    second: Hex_Buff_V1_10
+  - first:
+      213: -7566561145349022505
+    second: Hex_Buff_V1_11
+  - first:
+      213: 609111843952238696
+    second: Hex_Buff_V1_12
+  - first:
+      213: -3457225524277145220
+    second: Hex_Buff_V1_13
+  - first:
+      213: -7515056363439850889
+    second: Hex_Buff_V1_14
+  - first:
+      213: -814951897777674445
+    second: Hex_Buff_V1_15
+  - first:
+      213: -4219136206358343998
+    second: Hex_Buff_V1_16
+  - first:
+      213: 7601007572672841609
+    second: Hex_Buff_V1_17
+  - first:
+      213: -3621074778993829883
+    second: Hex_Buff_V1_18
+  - first:
+      213: -9016654620864114518
+    second: Hex_Buff_V1_19
+  - first:
+      213: -1434238606891306525
+    second: Hex_Buff_V1_20
+  - first:
+      213: 6056786653969163758
+    second: Hex_Buff_V1_21
+  - first:
+      213: -5436135264544686125
+    second: Hex_Buff_V1_22
+  - first:
+      213: -5185454210737390215
+    second: Hex_Buff_V1_23
+  - first:
+      213: 6887292746839928464
+    second: Hex_Buff_V1_24
+  - first:
+      213: 9061135350993400465
+    second: Hex_Buff_V1_25
+  - first:
+      213: 5843607137249859983
+    second: Hex_Buff_V1_26
+  - first:
+      213: 4843630535568293842
+    second: Hex_Buff_V1_27
+  - first:
+      213: 6756052866246863877
+    second: Hex_Buff_V1_28
+  - first:
+      213: 5534774454044249536
+    second: Hex_Buff_V1_29
+  - first:
+      213: -957737918413926897
+    second: Hex_Buff_V1_30
+  - first:
+      213: 5592803396443547699
+    second: Hex_Buff_V1_31
+  - first:
+      213: 2290000235138525006
+    second: Hex_Buff_V1_32
+  - first:
+      213: -7350565136298581005
+    second: Hex_Buff_V1_33
+  - first:
+      213: -7794122123747205705
+    second: Hex_Buff_V1_34
+  - first:
+      213: -8729152886255091491
+    second: Hex_Buff_V1_35
+  - first:
+      213: 5487939877493171616
+    second: Hex_Buff_V1_36
+  - first:
+      213: -738586111180855718
+    second: Hex_Buff_V1_37
+  - first:
+      213: 3233512027767937893
+    second: Hex_Buff_V1_38
+  - first:
+      213: 2653745553863587138
+    second: Hex_Buff_V1_39
+  - first:
+      213: 6594217107782549776
+    second: Hex_Buff_V1_40
+  - first:
+      213: 6559695816673691161
+    second: Hex_Buff_V1_41
+  - first:
+      213: 3259239593132235298
+    second: Hex_Buff_V1_42
+  - first:
+      213: -8265971361339511049
+    second: Hex_Buff_V1_43
+  - first:
+      213: -2206934309123864825
+    second: Hex_Buff_V1_44
+  - first:
+      213: -7595891548383142225
+    second: Hex_Buff_V1_45
+  - first:
+      213: 383815231569524487
+    second: Hex_Buff_V1_46
+  - first:
+      213: -2298979372729758768
+    second: Hex_Buff_V1_47
+  - first:
+      213: -8220770925881766194
+    second: Hex_Buff_V1_48
+  - first:
+      213: 2923772656739071081
+    second: Hex_Buff_V1_49
+  - first:
+      213: 7111767358483055576
+    second: Hex_Buff_V1_50
+  - first:
+      213: -6304980601448448
+    second: Hex_Buff_V1_51
+  - first:
+      213: 3590001551415535307
+    second: Hex_Buff_V1_52
+  - first:
+      213: 4489312564281499184
+    second: Hex_Buff_V1_53
+  - first:
+      213: -5281241894377265077
+    second: Hex_Buff_V1_54
+  - first:
+      213: 3989646025291559460
+    second: Hex_Buff_V1_55
+  - first:
+      213: 7136951738632695565
+    second: Hex_Buff_V1_56
+  - first:
+      213: -2366115951740316573
+    second: Hex_Buff_V1_57
+  - first:
+      213: -5064685331625015977
+    second: Hex_Buff_V1_58
+  - first:
+      213: -7996419045205714376
+    second: Hex_Buff_V1_59
+  - first:
+      213: -9170206763924803356
+    second: Hex_Buff_V1_60
+  - first:
+      213: -826180958637157834
+    second: Hex_Buff_V1_61
+  - first:
+      213: -3604397295854790897
+    second: Hex_Buff_V1_62
+  - first:
+      213: 3481919659977287421
+    second: Hex_Buff_V1_63
+  - first:
+      213: 7544983858337656775
+    second: Hex_Buff_V1_64
+  - first:
+      213: 1855085398350733630
+    second: Hex_Buff_V1_65
+  - first:
+      213: -4804068653877763246
+    second: Hex_Buff_V1_66
+  - first:
+      213: 7482781574116060609
+    second: Hex_Buff_V1_67
+  - first:
+      213: 3688933137686384982
+    second: Hex_Buff_V1_68
+  - first:
+      213: 4690459563170782710
+    second: Hex_Buff_V1_69
+  - first:
+      213: -1088660157024030981
+    second: Hex_Buff_V1_70
+  - first:
+      213: -5247846711311427171
+    second: Hex_Buff_V1_71
+  - first:
+      213: 5430766927051648311
+    second: Hex_Buff_V1_72
+  - first:
+      213: -3887017480477106049
+    second: Hex_Buff_V1_73
+  - first:
+      213: 3316108949328424889
+    second: Hex_Buff_V1_74
+  - first:
+      213: -2144000314265785048
+    second: Hex_Buff_V1_75
+  - first:
+      213: -7819245571007306518
+    second: Hex_Buff_V1_76
+  - first:
+      213: -2308378588971148133
+    second: Hex_Buff_V1_77
+  - first:
+      213: -7077540430964324472
+    second: Hex_Buff_V1_78
+  - first:
+      213: -698592236210035817
+    second: Hex_Buff_V1_79
+  - first:
+      213: 8260884645779862099
+    second: Hex_Buff_V1_80
+  - first:
+      213: -1469098520423164028
+    second: Hex_Buff_V1_81
+  - first:
+      213: -7102841073329078377
+    second: Hex_Buff_V1_82
+  - first:
+      213: 6674295800084353598
+    second: Hex_Buff_V1_83
+  - first:
+      213: -8072097407802063770
+    second: Hex_Buff_V1_84
+  - first:
+      213: 1068971038450709505
+    second: Hex_Buff_V1_85
+  - first:
+      213: -2974727454864601323
+    second: Hex_Buff_V1_86
+  - first:
+      213: 8839875118448978834
+    second: Hex_Buff_V1_87
+  - first:
+      213: -2029106952327857655
+    second: Hex_Buff_V1_88
+  - first:
+      213: 6930304951619765529
+    second: Hex_Buff_V1_89
+  - first:
+      213: -5319069218685589041
+    second: Hex_Buff_V1_90
+  - first:
+      213: 1171205604090276984
+    second: Hex_Buff_V1_91
+  - first:
+      213: 1690454016794141958
+    second: Hex_Buff_V1_92
+  - first:
+      213: -5323894664503375418
+    second: Hex_Buff_V1_93
+  - first:
+      213: -6760326318010859837
+    second: Hex_Buff_V1_94
+  - first:
+      213: -243156548148708186
+    second: Hex_Buff_V1_95
+  - first:
+      213: 922357878531435651
+    second: Hex_Buff_V1_96
+  - first:
+      213: -5115811573439756407
+    second: Hex_Buff_V1_97
+  - first:
+      213: 1352969653762996773
+    second: Hex_Buff_V1_98
+  - first:
+      213: 4700591346395603480
+    second: Hex_Buff_V1_99
+  - first:
+      213: -9200711242134584508
+    second: Hex_Buff_V1_100
+  - first:
+      213: 511911045988438219
+    second: Hex_Buff_V1_101
+  - first:
+      213: -4088846430821546356
+    second: Hex_Buff_V1_102
+  - first:
+      213: -1714624145244876992
+    second: Hex_Buff_V1_103
+  - first:
+      213: 4671672229444277559
+    second: Hex_Buff_V1_104
+  - first:
+      213: 1011270695146184288
+    second: Hex_Buff_V1_105
+  - first:
+      213: 4069781043807299636
+    second: Hex_Buff_V1_106
+  - first:
+      213: 683468566667437823
+    second: Hex_Buff_V1_107
+  - first:
+      213: -5225131478418200181
+    second: Hex_Buff_V1_108
+  - first:
+      213: -6724600237378633096
+    second: Hex_Buff_V1_109
+  - first:
+      213: 3708609659052826514
+    second: Hex_Buff_V1_110
+  - first:
+      213: 8146448469351790596
+    second: Hex_Buff_V1_111
+  - first:
+      213: 7197937468207294188
+    second: Hex_Buff_V1_112
+  - first:
+      213: 6769640165947650816
+    second: Hex_Buff_V1_113
+  - first:
+      213: 7742921890961446231
+    second: Hex_Buff_V1_114
+  - first:
+      213: -2298107354071097797
+    second: Hex_Buff_V1_115
+  - first:
+      213: -5463321845975214581
+    second: Hex_Buff_V1_116
+  - first:
+      213: 8333709882227900522
+    second: Hex_Buff_V1_117
+  - first:
+      213: -3691866744380762745
+    second: Hex_Buff_V1_118
+  - first:
+      213: -2095362514507577640
+    second: Hex_Buff_V1_119
+  - first:
+      213: -1610086788507517383
+    second: Hex_Buff_V1_120
+  - first:
+      213: 4920342821150467045
+    second: Hex_Buff_V1_121
+  - first:
+      213: -7777664574204770321
+    second: Hex_Buff_V1_122
+  - first:
+      213: -3831625605409540453
+    second: Hex_Buff_V1_123
+  - first:
+      213: -6813523784107719711
+    second: Hex_Buff_V1_124
+  - first:
+      213: -271429728078266226
+    second: Hex_Buff_V1_125
+  - first:
+      213: -6502118733694020774
+    second: Hex_Buff_V1_126
+  - first:
+      213: -145122927066944508
+    second: Hex_Buff_V1_127
+  - first:
+      213: 4820055806308173613
+    second: Hex_Buff_V1_128
+  - first:
+      213: -8346484837965399738
+    second: Hex_Buff_V1_129
+  - first:
+      213: -8720985928116808802
+    second: Hex_Buff_V1_130
+  - first:
+      213: 4434107231182123597
+    second: Hex_Buff_V1_131
+  - first:
+      213: 5899024796989905521
+    second: Hex_Buff_V1_132
+  - first:
+      213: 7396335838837501271
+    second: Hex_Buff_V1_133
+  - first:
+      213: -8504850449128204179
+    second: Hex_Buff_V1_134
+  - first:
+      213: 1224212465287731119
+    second: Hex_Buff_V1_135
+  - first:
+      213: -227742305861316335
+    second: Hex_Buff_V1_136
+  - first:
+      213: -362480450380703167
+    second: Hex_Buff_V1_137
+  - first:
+      213: -8811345564427146307
+    second: Hex_Buff_V1_138
+  - first:
+      213: -5662885125864787906
+    second: Hex_Buff_V1_139
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hex_Buff_V1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 337d38d0159f380428b549d2fcdf228c
+      internalID: 4996469795479104152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c81113fcd09d87d45b77bfa856ef2a21
+      internalID: 1690076970480151967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a11ad672cecce4440940d7e2cc5adfad
+      internalID: -3250438583747719068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90a4678309c9bc749af03fa802be2ede
+      internalID: -3589461723947345278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d7eba013650f8d488d0276fbcc1334d
+      internalID: -2369553159046291054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1881c203ca13fdd4bb73395fc740b72e
+      internalID: -3480780736902216246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad0d4c0d6f69a04418a586b46c09559e
+      internalID: 7574982552365271577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a3c91569d4a376a4086480dbc2efcfd5
+      internalID: -3748552037234234480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b18f0bc51c3a8db408d4c3b1ce90db64
+      internalID: -6160046213423968244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f006e84c1d2b7449b97033c55c0102c
+      internalID: 610502971046338703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 48608bdfa9333724981c0e825ee8a0af
+      internalID: -5611105605011609841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28810d61bbe3e0145bbed407eabfd69c
+      internalID: -7566561145349022505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a54d24c1c508e794daed25534d6fa70a
+      internalID: 609111843952238696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5996f19228f3c774091bc76c4e4497f1
+      internalID: -3457225524277145220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b4c8358cf557534aacf69e20b768730
+      internalID: -7515056363439850889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5ee9cd6111316f43921bd6adfd6f191
+      internalID: -814951897777674445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03a55c5d54f74c44bab7cf0238a65dec
+      internalID: -4219136206358343998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d69d9da4761513c4bbb92b4da9f22738
+      internalID: 7601007572672841609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5314c22911e58254d96c5d811f729a89
+      internalID: -3621074778993829883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2c23e8d7362804f48a5635ad3adacb41
+      internalID: -9016654620864114518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2939f527d1f130b4cbed6042facd3414
+      internalID: -1434238606891306525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a8b6ed724f532604d97ea65143e139c9
+      internalID: 6056786653969163758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ef8d1972fcfc3f4ebae4c004dc89db3
+      internalID: -5436135264544686125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 244ef104a31386347af230c29fadeb5c
+      internalID: -5185454210737390215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 08331ef937443f040ad4adbde0290c2a
+      internalID: 6887292746839928464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4783389ef4d3e1145ab6c1f25b6cbbc0
+      internalID: 9061135350993400465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e52bffd577e3fed45ad915dca7acbe61
+      internalID: 5843607137249859983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c077f6aaf80d4c24fb3bed0edbc8b679
+      internalID: 4843630535568293842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 45a53a37aae321c4b96f10279eee6b2f
+      internalID: 6756052866246863877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8a363dfd0c761e4998a31a122397cb0
+      internalID: 5534774454044249536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c22d0c50d61f6614b81a6f113a0ba928
+      internalID: -957737918413926897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7581ab00755936e4bb67233d35bb5e19
+      internalID: 5592803396443547699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 86c49fa05bdd8c640a740ec871e832ee
+      internalID: 2290000235138525006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eec3809002512db47860d417d82d1962
+      internalID: -7350565136298581005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6de4771360efed346939cbba62412d97
+      internalID: -7794122123747205705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1aa93cdd92b45a84ca34c7cad02d244e
+      internalID: -8729152886255091491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc6382cee58679745a10d6966f92b1c8
+      internalID: 5487939877493171616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 06a3467810b010f459caf541bc6cb562
+      internalID: -738586111180855718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3f425f08bbeaa5458ea9433086c6c2e
+      internalID: 3233512027767937893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0706664ddeb70f945b2ffbcaf2aaa7b7
+      internalID: 2653745553863587138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43c2453f805622548a9e2961249b8a2e
+      internalID: 6594217107782549776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b98c711edf1988e47a8672e1f6b86f14
+      internalID: 6559695816673691161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61ebc983e9c5313459d3ffcc3eef9e96
+      internalID: 3259239593132235298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fd0832f6a1107504388d4ddcdfa2c7a8
+      internalID: -8265971361339511049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2062fdf5787ea15419a77d0f7f533cee
+      internalID: -2206934309123864825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6381279c240358f41947d516ad256efd
+      internalID: -7595891548383142225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2584002332b908843af94f270bf43bcf
+      internalID: 383815231569524487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f34a41329a8fa8840abd3dc4eb872e29
+      internalID: -2298979372729758768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1896c8cc88006244a1ea77cec9dc1c3
+      internalID: -8220770925881766194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0fd1fecf5d6e1842affaca230d0241f
+      internalID: 2923772656739071081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 301dca0bedb551049b51733ac2a90642
+      internalID: 7111767358483055576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9a305d329e9ed8428eaef0e34e20348
+      internalID: -6304980601448448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hex_Buff_V1_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e00233ef0e22474a8d784b6959b0a13
+      internalID: 3590001551415535307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 9bd853022d2494941a3cf7e6eaf2e14f
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hex_Buff_V1_0: 4996469795479104152
+      Hex_Buff_V1_1: 1690076970480151967
+      Hex_Buff_V1_10: -5611105605011609841
+      Hex_Buff_V1_100: -9200711242134584508
+      Hex_Buff_V1_101: 511911045988438219
+      Hex_Buff_V1_102: -4088846430821546356
+      Hex_Buff_V1_103: -1714624145244876992
+      Hex_Buff_V1_104: 4671672229444277559
+      Hex_Buff_V1_105: 1011270695146184288
+      Hex_Buff_V1_106: 4069781043807299636
+      Hex_Buff_V1_107: 683468566667437823
+      Hex_Buff_V1_108: -5225131478418200181
+      Hex_Buff_V1_109: -6724600237378633096
+      Hex_Buff_V1_11: -7566561145349022505
+      Hex_Buff_V1_110: 3708609659052826514
+      Hex_Buff_V1_111: 8146448469351790596
+      Hex_Buff_V1_112: 7197937468207294188
+      Hex_Buff_V1_113: 6769640165947650816
+      Hex_Buff_V1_114: 7742921890961446231
+      Hex_Buff_V1_115: -2298107354071097797
+      Hex_Buff_V1_116: -5463321845975214581
+      Hex_Buff_V1_117: 8333709882227900522
+      Hex_Buff_V1_118: -3691866744380762745
+      Hex_Buff_V1_119: -2095362514507577640
+      Hex_Buff_V1_12: 609111843952238696
+      Hex_Buff_V1_120: -1610086788507517383
+      Hex_Buff_V1_121: 4920342821150467045
+      Hex_Buff_V1_122: -7777664574204770321
+      Hex_Buff_V1_123: -3831625605409540453
+      Hex_Buff_V1_124: -6813523784107719711
+      Hex_Buff_V1_125: -271429728078266226
+      Hex_Buff_V1_126: -6502118733694020774
+      Hex_Buff_V1_127: -145122927066944508
+      Hex_Buff_V1_128: 4820055806308173613
+      Hex_Buff_V1_129: -8346484837965399738
+      Hex_Buff_V1_13: -3457225524277145220
+      Hex_Buff_V1_130: -8720985928116808802
+      Hex_Buff_V1_131: 4434107231182123597
+      Hex_Buff_V1_132: 5899024796989905521
+      Hex_Buff_V1_133: 7396335838837501271
+      Hex_Buff_V1_134: -8504850449128204179
+      Hex_Buff_V1_135: 1224212465287731119
+      Hex_Buff_V1_136: -227742305861316335
+      Hex_Buff_V1_137: -362480450380703167
+      Hex_Buff_V1_138: -8811345564427146307
+      Hex_Buff_V1_139: -5662885125864787906
+      Hex_Buff_V1_14: -7515056363439850889
+      Hex_Buff_V1_15: -814951897777674445
+      Hex_Buff_V1_16: -4219136206358343998
+      Hex_Buff_V1_17: 7601007572672841609
+      Hex_Buff_V1_18: -3621074778993829883
+      Hex_Buff_V1_19: -9016654620864114518
+      Hex_Buff_V1_2: -3250438583747719068
+      Hex_Buff_V1_20: -1434238606891306525
+      Hex_Buff_V1_21: 6056786653969163758
+      Hex_Buff_V1_22: -5436135264544686125
+      Hex_Buff_V1_23: -5185454210737390215
+      Hex_Buff_V1_24: 6887292746839928464
+      Hex_Buff_V1_25: 9061135350993400465
+      Hex_Buff_V1_26: 5843607137249859983
+      Hex_Buff_V1_27: 4843630535568293842
+      Hex_Buff_V1_28: 6756052866246863877
+      Hex_Buff_V1_29: 5534774454044249536
+      Hex_Buff_V1_3: -3589461723947345278
+      Hex_Buff_V1_30: -957737918413926897
+      Hex_Buff_V1_31: 5592803396443547699
+      Hex_Buff_V1_32: 2290000235138525006
+      Hex_Buff_V1_33: -7350565136298581005
+      Hex_Buff_V1_34: -7794122123747205705
+      Hex_Buff_V1_35: -8729152886255091491
+      Hex_Buff_V1_36: 5487939877493171616
+      Hex_Buff_V1_37: -738586111180855718
+      Hex_Buff_V1_38: 3233512027767937893
+      Hex_Buff_V1_39: 2653745553863587138
+      Hex_Buff_V1_4: -2369553159046291054
+      Hex_Buff_V1_40: 6594217107782549776
+      Hex_Buff_V1_41: 6559695816673691161
+      Hex_Buff_V1_42: 3259239593132235298
+      Hex_Buff_V1_43: -8265971361339511049
+      Hex_Buff_V1_44: -2206934309123864825
+      Hex_Buff_V1_45: -7595891548383142225
+      Hex_Buff_V1_46: 383815231569524487
+      Hex_Buff_V1_47: -2298979372729758768
+      Hex_Buff_V1_48: -8220770925881766194
+      Hex_Buff_V1_49: 2923772656739071081
+      Hex_Buff_V1_5: -3480780736902216246
+      Hex_Buff_V1_50: 7111767358483055576
+      Hex_Buff_V1_51: -6304980601448448
+      Hex_Buff_V1_52: 3590001551415535307
+      Hex_Buff_V1_53: 4489312564281499184
+      Hex_Buff_V1_54: -5281241894377265077
+      Hex_Buff_V1_55: 3989646025291559460
+      Hex_Buff_V1_56: 7136951738632695565
+      Hex_Buff_V1_57: -2366115951740316573
+      Hex_Buff_V1_58: -5064685331625015977
+      Hex_Buff_V1_59: -7996419045205714376
+      Hex_Buff_V1_6: 7574982552365271577
+      Hex_Buff_V1_60: -9170206763924803356
+      Hex_Buff_V1_61: -826180958637157834
+      Hex_Buff_V1_62: -3604397295854790897
+      Hex_Buff_V1_63: 3481919659977287421
+      Hex_Buff_V1_64: 7544983858337656775
+      Hex_Buff_V1_65: 1855085398350733630
+      Hex_Buff_V1_66: -4804068653877763246
+      Hex_Buff_V1_67: 7482781574116060609
+      Hex_Buff_V1_68: 3688933137686384982
+      Hex_Buff_V1_69: 4690459563170782710
+      Hex_Buff_V1_7: -3748552037234234480
+      Hex_Buff_V1_70: -1088660157024030981
+      Hex_Buff_V1_71: -5247846711311427171
+      Hex_Buff_V1_72: 5430766927051648311
+      Hex_Buff_V1_73: -3887017480477106049
+      Hex_Buff_V1_74: 3316108949328424889
+      Hex_Buff_V1_75: -2144000314265785048
+      Hex_Buff_V1_76: -7819245571007306518
+      Hex_Buff_V1_77: -2308378588971148133
+      Hex_Buff_V1_78: -7077540430964324472
+      Hex_Buff_V1_79: -698592236210035817
+      Hex_Buff_V1_8: -6160046213423968244
+      Hex_Buff_V1_80: 8260884645779862099
+      Hex_Buff_V1_81: -1469098520423164028
+      Hex_Buff_V1_82: -7102841073329078377
+      Hex_Buff_V1_83: 6674295800084353598
+      Hex_Buff_V1_84: -8072097407802063770
+      Hex_Buff_V1_85: 1068971038450709505
+      Hex_Buff_V1_86: -2974727454864601323
+      Hex_Buff_V1_87: 8839875118448978834
+      Hex_Buff_V1_88: -2029106952327857655
+      Hex_Buff_V1_89: 6930304951619765529
+      Hex_Buff_V1_9: 610502971046338703
+      Hex_Buff_V1_90: -5319069218685589041
+      Hex_Buff_V1_91: 1171205604090276984
+      Hex_Buff_V1_92: 1690454016794141958
+      Hex_Buff_V1_93: -5323894664503375418
+      Hex_Buff_V1_94: -6760326318010859837
+      Hex_Buff_V1_95: -243156548148708186
+      Hex_Buff_V1_96: 922357878531435651
+      Hex_Buff_V1_97: -5115811573439756407
+      Hex_Buff_V1_98: 1352969653762996773
+      Hex_Buff_V1_99: 4700591346395603480
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
