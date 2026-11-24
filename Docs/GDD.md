@@ -151,6 +151,7 @@ in width, so enemies must too)
     another unit. It is a passive with no mana and no cast, and a backstab hit has its own flash, sound and number colour.
 59. **Flanking waits for build step 6:** an enemy group that flanks an edge lane needs new movement in the simulation,
     so the five threats of this version are Dives your back line, Punishes bunched units, Armored, Warded and Sustains.
+    (Item 64 supersedes this: the Raider's charge is that movement, so the sixth threat is back.)
 
 **v4.2** (decided 2026-11-23: the Act 1 roster, so every class has more than one way to play)
 
@@ -164,6 +165,17 @@ in width, so enemies must too)
     armor and magic resist reduction, poison that halves healing, Rage, edge-lane movement and gold from kills.
 63. **The roster is built before gear and traits** (build step 4d), because traits are designed over the roster, and the
     variety the roster brings arrives sooner.
+64. **The last three roster pieces:** the *Flanks an edge lane* threat is back, the treant is a battle-only unit, and
+    Pickpocket gold is the player's alone.
+    - A Raider charges down the nearer edge lane at the start of the fight, at three times its walking pace. With both
+      edges as near, it takes the edge with fewer enemy units in it, then column 0 for both teams. It stops in the cell
+      before the first enemy unit in that lane, or in the enemy's back row when the lane is empty, then fights as normal.
+      A blocked path ends the charge where it stands. The answer is a unit in your edge lanes.
+    - A Grove Keeper's treant grows in the empty cell in front of it (the nearest empty cell of its side when that one is
+      taken). It counts as a unit for ending the fight and scales with the Keeper's rank. It never reaches the bench, a
+      save, XP, wounds, the unit limits or the shop, and its damage and damage taken count for the Keeper in the recap.
+    - A Cutpurse steals 1 gold with each killing blow. Only the player's Cutpurses pay: the gold comes with the fight's
+      income after a win, a loss or a draw, and the Act boss pays no gold, stolen gold included, unless it is beaten.
 
 ## 1. Core design pillars and modes
 
@@ -307,7 +319,7 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   - *Punishes bunched units* (area damage)
   - *Armored* (high armor: needs magic damage) or *Warded* (high magic resist: needs physical damage)
   - *Sustains* (healers to burst first)
-  - *Flanks an edge lane* waits for build step 6 (it needs new movement in the simulation).
+  - *Flanks an edge lane* (Raiders charge down an edge lane and hit what stands there or behind it)
 - **Enemy units grow in rank and in width within a stage:** each unit of a group lists the floor of the stage it joins
   on (an offset from the first floor, 0 = from the start), the rank it joins with and how its rank rises after that.
   The preview shows the team as it is on that stop's floor, ranks included.

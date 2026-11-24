@@ -60,10 +60,19 @@ namespace Autobattler
         /// <summary>The flash of a Deadeye's double damage on a wounded target.</summary>
         public const string EXECUTE = "execute";
 
+        /// <summary>The dust a Raider kicks up at each step of its charge, and where it lands.</summary>
+        public const string DASH_DUST = "smoke_puff";
+
+        /// <summary>A treant grows out of the ground.</summary>
+        public const string TREANT_GROW = "treant_grow";
+
+        /// <summary>The flash of coins where a Cutpurse lands a killing blow.</summary>
+        public const string COIN_FLASH = "coin_flash";
+
         /// <summary>Not a library entry: as a unit's ability projectile it means no projectile at all (empty keeps the arrow).</summary>
         public const string NO_PROJECTILE = "none";
 
         /// <summary>Every library entry above; the library must hold them all.</summary>
-        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE };
+        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH };
     }
 }

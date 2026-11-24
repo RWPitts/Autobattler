@@ -49,6 +49,8 @@ namespace Autobattler
                     return "warded";
                 case EnemyThreat.Sustains:
                     return "sustains";
+                case EnemyThreat.FlanksEdge:
+                    return "flanks";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(threat), threat, "Unknown enemy threat.");
             }

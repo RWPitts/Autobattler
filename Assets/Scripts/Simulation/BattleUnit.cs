@@ -5,10 +5,11 @@ namespace Autobattler.Simulation
     /// <summary>The live state of one unit during a fight.</summary>
     internal sealed class BattleUnit
     {
-        public BattleUnit(int id, Team team, UnitPlacement placement)
+        public BattleUnit(int id, Team team, UnitPlacement placement, BattleUnit summoner = null)
         {
             Id = id;
             Team = team;
+            Summoner = summoner;
             Definition = placement.Definition;
             Rank = placement.Rank;
             Cell = placement.Cell;
@@ -24,6 +25,10 @@ namespace Autobattler.Simulation
 
         public int Id { get; }
         public Team Team { get; }
+
+        /// <summary>The unit that grew this one (a treant's Grove Keeper); null for a unit placed before the fight.</summary>
+        public BattleUnit Summoner { get; }
+
         public UnitDefinition Definition { get; }
         public int Rank { get; }
         public AbilityDefinition Ability { get; }
@@ -61,6 +66,32 @@ namespace Autobattler.Simulation
         private int poisonLastTick = NOT_POISONED;
 
         private const int NOT_POISONED = -1;
+
+        /// <summary>True while a Raider is on its opening charge: it steps toward its stop cell instead of fighting.</summary>
+        public bool IsCharging { get; private set; }
+
+        /// <summary>True once the charge's first step has been taken and announced, so its end is announced too.</summary>
+        public bool ChargeAnnounced { get; set; }
+
+        /// <summary>The edge column the charge runs down, the forward rank it stops on, and the ticks each of its steps takes.</summary>
+        public int ChargeColumn { get; private set; }
+
+        public int ChargeStopRank { get; private set; }
+
+        public int ChargeStepTicks { get; private set; }
+
+        public void BeginCharge(int column, int stopRank, int stepTicks)
+        {
+            IsCharging = true;
+            ChargeColumn = column;
+            ChargeStopRank = stopRank;
+            ChargeStepTicks = stepTicks;
+        }
+
+        public void EndCharge()
+        {
+            IsCharging = false;
+        }
 
         /// <summary>The rage state last announced in the event list, so a change is reported once.</summary>
         public bool RageAnnounced { get; set; }

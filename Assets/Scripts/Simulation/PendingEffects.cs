@@ -17,6 +17,7 @@ namespace Autobattler.Simulation
         private readonly List<ShieldEntry> shields = new List<ShieldEntry>();
         private readonly List<StatusEntry> statuses = new List<StatusEntry>();
         private readonly List<PoisonEntry> poisons = new List<PoisonEntry>();
+        private readonly List<SummonEntry> summons = new List<SummonEntry>();
 
         public PendingEffects(BattleState state)
         {
@@ -34,6 +35,12 @@ namespace Autobattler.Simulation
         public void AddPoison(BattleUnit source, BattleUnit victim, int perPulse)
         {
             poisons.Add(new PoisonEntry(source, victim, perPulse));
+        }
+
+        /// <summary>Queues a summon; the unit grows when the tick's effects land, in the cell chosen then (see SummonPlacement).</summary>
+        public void AddSummon(BattleUnit source, UnitDefinition unit)
+        {
+            summons.Add(new SummonEntry(source, unit));
         }
 
         public void AddHeal(BattleUnit source, BattleUnit target, int amount)
@@ -59,6 +66,7 @@ namespace Autobattler.Simulation
             ApplyShields();
             ApplyStatuses();
             ApplyPoisons();
+            ApplySummons();
         }
 
         /// <summary>Crit, counter multiplier and the victim's armor or magic resist (halved while it is hexed) turn a base damage into what lands.</summary>
@@ -137,6 +145,7 @@ namespace Autobattler.Simulation
                 lostHp = target.Hp - 1;
             }
 
+            bool wasUp = target.Hp > 0;
             target.Hp -= lostHp;
             if (!entry.IsPoison)
             {
@@ -151,6 +160,20 @@ namespace Autobattler.Simulation
                 int healed = Math.Min(HealingReceived(target, ward.PassiveAmount), target.MaxHp - target.Hp);
                 target.Hp += healed;
                 state.Emit(BattleEvent.Saved(state.Tick, target.Id, ward.Id, healed));
+            }
+
+            if (wasUp && target.Hp <= 0)
+            {
+                StealOnKill(entry, target);
+            }
+        }
+
+        /// <summary>A Cutpurse that lands the killing blow of a basic attack or a cast steals gold. Thorns and poison are not blows it lands.</summary>
+        private void StealOnKill(DamageEntry entry, BattleUnit victim)
+        {
+            if (entry.Source.Definition.Passive == UnitPassive.Pickpocket && !entry.IsThorns && !entry.IsPoison)
+            {
+                state.Emit(BattleEvent.Pickpocketed(state.Tick, entry.Source.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
             }
         }
 
@@ -250,6 +273,20 @@ namespace Autobattler.Simulation
             poisons.Clear();
         }
 
+        /// <summary>Grows each queued unit in the order the summoners cast. A summoner whose side has no empty cell grows nothing.</summary>
+        private void ApplySummons()
+        {
+            foreach (SummonEntry entry in summons)
+            {
+                if (SummonPlacement.TryFindCell(state.Grid, entry.Source, out Cell cell))
+                {
+                    state.AddSummoned(entry.Source, entry.Unit, cell);
+                }
+            }
+
+            summons.Clear();
+        }
+
         private readonly struct DamageEntry
         {
             public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
@@ -321,6 +358,18 @@ namespace Autobattler.Simulation
             public BattleUnit Source { get; }
             public BattleUnit Target { get; }
             public int PerPulse { get; }
+        }
+
+        private readonly struct SummonEntry
+        {
+            public SummonEntry(BattleUnit source, UnitDefinition unit)
+            {
+                Source = source;
+                Unit = unit;
+            }
+
+            public BattleUnit Source { get; }
+            public UnitDefinition Unit { get; }
         }
 
         private readonly struct StatusEntry

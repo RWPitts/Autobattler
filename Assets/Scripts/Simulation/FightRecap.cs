@@ -43,7 +43,8 @@ namespace Autobattler.Simulation
 
     /// <summary>
     /// The end-of-fight summary: every unit's damage dealt, damage taken, healing done and time of death, built from a
-    /// <see cref="BattleResult"/>. Each team lists its units by damage dealt, most first, and by unit id on ties.
+    /// <see cref="BattleResult"/>. Each team lists its units by damage dealt, most first, and by unit id on ties. A unit grown during the fight
+    /// (a treant) is not listed: what it dealt and took counts for the unit that grew it.
     /// </summary>
     public sealed class FightRecap
     {
@@ -96,10 +97,17 @@ namespace Autobattler.Simulation
                 }
             }
 
+            CreditSummonersWithTheirUnits(result, dealt, taken, healing);
+
             var teamA = new List<UnitRecap>();
             var teamB = new List<UnitRecap>();
             foreach (UnitFinalState unit in result.Units)
             {
+                if (unit.IsSummoned)
+                {
+                    continue;
+                }
+
                 var recap = new UnitRecap(unit.Id, unit.Team, unit.Definition.Name, unit.Rank, dealt[unit.Id], taken[unit.Id], healing[unit.Id], deathTicks[unit.Id]);
                 (unit.Team == Team.TeamA ? teamA : teamB).Add(recap);
             }
@@ -107,6 +115,20 @@ namespace Autobattler.Simulation
             teamA.Sort(ByDamageDealt);
             teamB.Sort(ByDamageDealt);
             return new FightRecap(teamA, teamB);
+        }
+
+        /// <summary>The damage a summoned unit dealt and took, and the healing it gave, count for the unit that grew it; the summoned unit has no row of its own.</summary>
+        private static void CreditSummonersWithTheirUnits(BattleResult result, int[] dealt, int[] taken, int[] healing)
+        {
+            foreach (UnitFinalState unit in result.Units)
+            {
+                if (unit.IsSummoned)
+                {
+                    dealt[unit.SummonerId] += dealt[unit.Id];
+                    taken[unit.SummonerId] += taken[unit.Id];
+                    healing[unit.SummonerId] += healing[unit.Id];
+                }
+            }
         }
 
         private static void AddToSource(int[] totals, BattleEvent battleEvent)

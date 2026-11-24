@@ -93,7 +93,7 @@ namespace Autobattler.Simulation.Tests
             var cells = new List<Cell>();
             cells.AddRange(teamA.Placements.Select(p => p.Cell));
             cells.AddRange(teamB.Placements.Select(p => p.Cell));
-            var alive = Enumerable.Repeat(true, cells.Count).ToArray();
+            var alive = Enumerable.Repeat(true, cells.Count).ToList();
 
             var occupiedAtTickStart = new HashSet<Cell>(cells);
             var claimedThisTick = new HashSet<Cell>();
@@ -111,6 +111,13 @@ namespace Autobattler.Simulation.Tests
                 if (e.Type == BattleEventType.Died)
                 {
                     alive[e.UnitId] = false;
+                }
+                else if (e.Type == BattleEventType.Summoned)
+                {
+                    Assert.That(e.UnitId, Is.EqualTo(cells.Count), "a grown unit takes the next id");
+                    Assert.That(cells.Where((c, i) => alive[i]).Contains(e.To), Is.False, "tick " + e.Tick + ": a treant grew on the occupied " + e.To);
+                    cells.Add(e.To);
+                    alive.Add(true);
                 }
                 else if (e.Type == BattleEventType.Moved)
                 {

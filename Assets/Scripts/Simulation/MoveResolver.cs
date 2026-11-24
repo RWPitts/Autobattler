@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace Autobattler.Simulation
 {
     /// <summary>
@@ -7,7 +9,7 @@ namespace Autobattler.Simulation
     internal static class MoveResolver
     {
         /// <summary>Intents and units are indexed by unit id.</summary>
-        public static void Resolve(UnitIntent[] intents, BattleUnit[] units)
+        public static void Resolve(UnitIntent[] intents, IReadOnlyList<BattleUnit> units)
         {
             for (int i = 0; i < intents.Length; i++)
             {

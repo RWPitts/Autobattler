@@ -123,6 +123,18 @@ namespace Autobattler
                 case BattleEventType.PoisonEnded:
                     views[battleEvent.UnitId].SetPoison(false);
                     break;
+                case BattleEventType.Summoned:
+                    HandleSummoned(battleEvent, time);
+                    break;
+                case BattleEventType.ChargeStarted:
+                    effects.ChargeStarted(views[battleEvent.UnitId]);
+                    break;
+                case BattleEventType.ChargeEnded:
+                    HandleChargeEnded(battleEvent, time);
+                    break;
+                case BattleEventType.Pickpocketed:
+                    HandlePickpocketed(battleEvent);
+                    break;
                 case BattleEventType.Died:
                     HandleDied(battleEvent, time);
                     break;
@@ -145,11 +157,51 @@ namespace Autobattler
                 Color team = view.TeamColor;
                 Schedule(landTime, () => effects.PlayEffect(landing, destination, destination, landTime, team));
             }
+            else if (battleEvent.Amount > 0)
+            {
+                float stepSeconds = BattleTime.TickToSeconds(battleEvent.Amount);
+                view.SlideTo(destination, time, stepSeconds);
+                view.Dash(time, stepSeconds);
+                effects.ChargeStep(view, BoardLayout.CellToWorld(battleEvent.From), time);
+            }
             else
             {
                 int moveInterval = result.Units[battleEvent.UnitId].Definition.MoveInterval;
                 view.SlideTo(destination, time, BattleTime.TickToSeconds(moveInterval));
             }
+        }
+
+        /// <summary>A treant appears: it grows on its cell (the summoner's own impact look plays there) and, being a unit of the fight, can be hit from now on.</summary>
+        private void HandleSummoned(BattleEvent battleEvent, float time)
+        {
+            UnitView treant = views[battleEvent.UnitId];
+            UnitView summoner = views[battleEvent.OtherUnitId];
+            Vector3 place = BoardLayout.CellToWorld(battleEvent.To);
+            treant.Grow(place, time);
+            effects.TreantGrown(place);
+            effects.PlayEffect(looks[battleEvent.OtherUnitId].AbilityImpact, place, summoner.Position, time, summoner.TeamColor);
+        }
+
+        /// <summary>A charge ends once the Raider's last step has finished sliding: it squashes on landing, with dust, a thud and a shake.</summary>
+        private void HandleChargeEnded(BattleEvent battleEvent, float time)
+        {
+            UnitView raider = views[battleEvent.UnitId];
+            float landTime = Mathf.Max(time, raider.MoveEndsAt);
+            Schedule(landTime, () =>
+            {
+                raider.WindUp(landTime);
+                effects.ChargeEnded(raider);
+            });
+        }
+
+        /// <summary>A Cutpurse killed a unit: the coin flash shows once the killing blow has landed on the victim.</summary>
+        private void HandlePickpocketed(BattleEvent battleEvent)
+        {
+            UnitView thief = views[battleEvent.UnitId];
+            UnitView victim = views[battleEvent.OtherUnitId];
+            bool paysPlayer = result.Units[battleEvent.UnitId].Team == Team.TeamA;
+            float showTime = Mathf.Max(BattleTime.TickToSeconds(battleEvent.Tick), victim.HitLandsAt);
+            Schedule(showTime, () => effects.Pickpocketed(thief, victim.Position, battleEvent.Amount, paysPlayer));
         }
 
         private void HandleAttacked(BattleEvent battleEvent, float time)
@@ -184,7 +236,7 @@ namespace Autobattler
             effects.PlayEffect(look.AbilityCast, caster.Position, caster.Position, time, caster.TeamColor);
 
             AbilityDefinition ability = result.Units[battleEvent.UnitId].Definition.Ability;
-            if (ability == null || ability.HasLeap)
+            if (ability == null || ability.HasLeap || ability.Targeting == AbilityTargeting.Self)
             {
                 return;
             }

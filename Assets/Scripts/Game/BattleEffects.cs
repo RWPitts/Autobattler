@@ -113,6 +113,22 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a lightning bolt or a volley is cast, in world units.")]
         private float spreadCastShakeStrength = 0.03f;
 
+        [Header("Raider, treant and Pickpocket")]
+        [SerializeField, Tooltip("Burst colour of the dust a Raider kicks up when its charge starts and where it lands.")]
+        private Color dustColor = new Color(0.85f, 0.75f, 0.6f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Raider's charge ends, in world units.")]
+        private float chargeEndShakeStrength = 0.06f;
+
+        [SerializeField, Tooltip("Burst colour when a treant grows.")]
+        private Color treantColor = new Color(0.4f, 0.85f, 0.3f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a treant grows, in world units.")]
+        private float treantShakeStrength = 0.04f;
+
+        [SerializeField, Tooltip("Burst colour of the coins where a Cutpurse lands a killing blow.")]
+        private Color coinColor = new Color(1f, 0.82f, 0.2f, 1f);
+
         [Header("Rank-up")]
         [SerializeField, Tooltip("Sparkle colour of a unit that ranks up from the fight.")]
         private Color rankUpColor = new Color(1f, 0.9f, 0.4f, 1f);
@@ -335,6 +351,52 @@ namespace Autobattler
             {
                 player.Stop(handle);
                 rageLoops.Remove(unit);
+            }
+        }
+
+        /// <summary>A Raider starts its charge: a whoosh and a puff of dust where it leaves from.</summary>
+        public void ChargeStarted(UnitView raider)
+        {
+            bursts.Emit(BurstKind.StatusApplied, raider.Position, dustColor);
+            sounds.Play(SoundCue.ChargeDash);
+        }
+
+        /// <summary>One step of a charge: dust on the cell the Raider just left, so the dash leaves a trail.</summary>
+        public void ChargeStep(UnitView raider, Vector3 leftCell, float startTime)
+        {
+            player.PlayAt(EffectNames.DASH_DUST, leftCell, leftCell, startTime, raider.TeamColor, 0.8f);
+        }
+
+        /// <summary>A charge ends: a cloud of dust, a thud and a shake where the Raider stopped.</summary>
+        public void ChargeEnded(UnitView raider)
+        {
+            player.PlayNow(EffectNames.DASH_DUST, raider.Position);
+            bursts.Emit(BurstKind.Hit, raider.Position, dustColor);
+            sounds.Play(SoundCue.Thud);
+            shake.Shake(chargeEndShakeStrength);
+        }
+
+        /// <summary>A treant grows on <paramref name="place"/>: green growth, a creak and a small shake.</summary>
+        public void TreantGrown(Vector3 place)
+        {
+            player.PlayNow(EffectNames.TREANT_GROW, place);
+            bursts.Emit(BurstKind.Heal, place, treantColor);
+            sounds.Play(SoundCue.TreantGrow);
+            shake.Shake(treantShakeStrength);
+        }
+
+        /// <summary>
+        /// A Cutpurse lands a killing blow: a coin flash where the victim fell, and for the player's own Cutpurse a gold "+1" over it and
+        /// a coin sound. An enemy Cutpurse gets the flash only: it steals nothing from the player.
+        /// </summary>
+        public void Pickpocketed(UnitView thief, Vector3 victimPosition, int gold, bool paysPlayer)
+        {
+            player.PlayNow(EffectNames.COIN_FLASH, victimPosition);
+            bursts.Emit(BurstKind.Heal, victimPosition, coinColor);
+            if (paysPlayer)
+            {
+                numbers.ShowGold(thief, gold);
+                sounds.Play(SoundCue.Coin);
             }
         }
 

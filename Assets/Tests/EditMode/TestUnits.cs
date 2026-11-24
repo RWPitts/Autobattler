@@ -113,7 +113,8 @@ namespace Autobattler.Simulation.Tests
             return new[]
             {
                 Tank(), Diver(), Archer(), Mage(), Healer(), Shieldbearer(), Templar(), HighPriest(), Bramblekin(), Berserker(),
-                Frostcaller(), Stormcaller(), Longbow(), Sharpshooter(), Hexer(), Plaguebringer()
+                Frostcaller(), Stormcaller(), Longbow(), Sharpshooter(), Hexer(), Plaguebringer(),
+                RosterUnits.Raider(), RosterUnits.Keeper(RosterUnits.Treant(), 150), RosterUnits.Cutpurse(30, 150)
             };
         }
 

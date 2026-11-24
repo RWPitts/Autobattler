@@ -77,12 +77,15 @@ namespace Autobattler
             IsPaused = isPaused;
         }
 
-        /// <summary>Puts the fight's units on their starting cells and plays it. <paramref name="starts"/> is in unit-id order: team A, then team B.</summary>
+        /// <summary>
+        /// Puts the fight's units on their starting cells and plays it. <paramref name="starts"/> is in unit-id order: team A, then
+        /// team B, one for each unit placed before the fight. A unit grown during it (a treant) waits hidden until it appears.
+        /// </summary>
         public void Play(BattleResult fightResult, IReadOnlyList<UnitStart> starts)
         {
-            if (starts.Count != fightResult.Units.Count)
+            if (starts.Count != PlacedCount(fightResult))
             {
-                throw new ArgumentException("There must be one start for each unit of the fight.", nameof(starts));
+                throw new ArgumentException("There must be one start for each unit placed before the fight.", nameof(starts));
             }
 
             Stop();
@@ -136,7 +139,7 @@ namespace Autobattler
         {
             for (int i = 0; i < views.Count; i++)
             {
-                if (result.Units[i].Team == Team.TeamA && startCells[i] == boardCell)
+                if (result.Units[i].Team == Team.TeamA && !result.Units[i].IsSummoned && startCells[i] == boardCell)
                 {
                     effects.RankUp(views[i], rank);
                     return;
@@ -210,21 +213,55 @@ namespace Autobattler
             hitStopLeft = Mathf.Max(hitStopLeft, seconds);
         }
 
+        private static int PlacedCount(BattleResult fightResult)
+        {
+            int count = 0;
+            foreach (UnitFinalState unit in fightResult.Units)
+            {
+                count += unit.IsSummoned ? 0 : 1;
+            }
+
+            return count;
+        }
+
         private void SpawnUnits(IReadOnlyList<UnitStart> starts)
         {
-            for (int i = 0; i < starts.Count; i++)
+            for (int i = 0; i < result.Units.Count; i++)
             {
                 UnitFinalState unit = result.Units[i];
-                UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(starts[i].Cell), Quaternion.identity, unitsRoot);
+                UnitStart start = unit.IsSummoned ? SummonedStart(starts[unit.SummonerId], i) : starts[i];
+                UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(start.Cell), Quaternion.identity, unitsRoot);
                 view.name = unit.Definition.Name + " " + i;
 
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
-                view.Initialize(starts[i].Sprite, color, unit.Rank, unit.MaxHp, maxMana, starts[i].IsWounded);
+                view.Initialize(start.Sprite, color, unit.Rank, unit.MaxHp, maxMana, start.IsWounded);
+                if (unit.IsSummoned)
+                {
+                    view.HideUntilGrown();
+                }
+
                 views.Add(view);
-                startCells.Add(starts[i].Cell);
-                looks.Add(starts[i].Effects);
+                startCells.Add(start.Cell);
+                looks.Add(start.Effects);
             }
+        }
+
+        /// <summary>The start of a unit grown during the fight: the look of its summoner's summoned unit, on the cell the Summoned event names.</summary>
+        private UnitStart SummonedStart(UnitStart summoner, int unitId)
+        {
+            UnitAsset asset = summoner.Summons;
+            Cell cell = default;
+            foreach (BattleEvent battleEvent in result.Events)
+            {
+                if (battleEvent.Type == BattleEventType.Summoned && battleEvent.UnitId == unitId)
+                {
+                    cell = battleEvent.To;
+                    break;
+                }
+            }
+
+            return new UnitStart(asset != null ? asset.BodySprite : null, cell, false, asset != null ? asset.Effects : default);
         }
 
         private void AdvanceViews()

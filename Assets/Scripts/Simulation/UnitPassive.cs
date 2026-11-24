@@ -24,6 +24,12 @@ namespace Autobattler.Simulation
         Deadeye,
 
         /// <summary>Once a fight, the first tick an enemy is next to it, every enemy next to it is frozen.</summary>
-        RimBurst
+        RimBurst,
+
+        /// <summary>At the start of the fight, charges down the nearest edge lane, then fights as normal.</summary>
+        Flank,
+
+        /// <summary>Every killing blow it lands (a basic attack or a cast) steals gold; only a player's Cutpurse pays out.</summary>
+        Pickpocket
     }
 }

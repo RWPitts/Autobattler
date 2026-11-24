@@ -56,6 +56,10 @@ namespace Autobattler
                     return "passive.deadeye." + part;
                 case UnitPassive.RimBurst:
                     return "passive.rime_burst." + part;
+                case UnitPassive.Flank:
+                    return "passive.flank." + part;
+                case UnitPassive.Pickpocket:
+                    return "passive.pickpocket." + part;
                 default:
                     return null;
             }
@@ -82,6 +86,8 @@ namespace Autobattler
                     return Fill(text("ability.effect.hex"), Seconds(effect.Amount));
                 case AbilityEffectKind.Poison:
                     return Fill(text("ability.effect.poison"), scaled, Seconds(SimulationRules.POISON_TICKS), Seconds(SimulationRules.POISON_PULSE_TICKS));
+                case AbilityEffectKind.Summon:
+                    return Fill(text("ability.effect.summon"), SimulationRules.ScaleByRank(effect.Summoned.MaxHp, rank));
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
             }

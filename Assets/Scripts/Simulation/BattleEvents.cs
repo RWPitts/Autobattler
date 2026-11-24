@@ -17,6 +17,10 @@ namespace Autobattler.Simulation
         RageEnded,
         PoisonApplied,
         PoisonEnded,
+        Summoned,
+        ChargeStarted,
+        ChargeEnded,
+        Pickpocketed,
         Died,
         FightEnded
     }
@@ -24,7 +28,7 @@ namespace Autobattler.Simulation
     /// <summary>
     /// One thing that happened in a fight. Which fields are filled depends on the type:
     /// <list type="bullet">
-    /// <item>Moved: UnitId, From, To (also used for a leap's landing).</item>
+    /// <item>Moved: UnitId, From, To (also used for a leap's landing). Amount is the ticks a Raider's charge step takes, 0 for any other move.</item>
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
     /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
     /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker, IsExecute
@@ -40,6 +44,13 @@ namespace Autobattler.Simulation
     /// <item>RageStarted, RageEnded: UnitId drops below half HP, or climbs back to it.</item>
     /// <item>PoisonApplied: UnitId is poisoned by OtherUnitId for Amount ticks (a poison already on it is replaced). Each pulse is a
     /// Damaged event with IsPoison, from the poisoner; PoisonEnded: the poison wears off UnitId (a unit that dies ends it with no event).</item>
+    /// <item>Summoned: UnitId is a new unit (a treant) that OtherUnitId grew on the cell To, with Amount max HP. Its id comes after every
+    /// unit placed before the fight. A cast that finds no empty cell grows nothing and has no Summoned event.</item>
+    /// <item>ChargeStarted: UnitId (a Raider) starts its charge from From toward To, the cell it means to stop on, taking Amount ticks per
+    /// step. Each step of it is a Moved event with Amount set to those ticks.</item>
+    /// <item>ChargeEnded: UnitId's charge is over, on the cell To (it arrived, or something stood in its way).</item>
+    /// <item>Pickpocketed: UnitId (a Cutpurse) lands the killing blow on OtherUnitId and steals Amount gold. It is told for either team;
+    /// only a player's Cutpurse pays the player.</item>
     /// <item>Died: UnitId dies.</item>
     /// <item>FightEnded: Winner.</item>
     /// </list>
@@ -114,9 +125,9 @@ namespace Autobattler.Simulation
         public Cell To { get; }
         public BattleWinner Winner { get; }
 
-        internal static BattleEvent Moved(int tick, int unitId, Cell fromCell, Cell toCell)
+        internal static BattleEvent Moved(int tick, int unitId, Cell fromCell, Cell toCell, int chargeStepTicks = 0)
         {
-            return new BattleEvent(tick, BattleEventType.Moved, unitId, fromCell: fromCell, toCell: toCell);
+            return new BattleEvent(tick, BattleEventType.Moved, unitId, amount: chargeStepTicks, fromCell: fromCell, toCell: toCell);
         }
 
         internal static BattleEvent Attacked(int tick, int unitId, int targetId)
@@ -189,6 +200,26 @@ namespace Autobattler.Simulation
         internal static BattleEvent PoisonEnded(int tick, int unitId)
         {
             return new BattleEvent(tick, BattleEventType.PoisonEnded, unitId);
+        }
+
+        internal static BattleEvent Summoned(int tick, int unitId, int summonerId, Cell cell, int maxHp)
+        {
+            return new BattleEvent(tick, BattleEventType.Summoned, unitId, summonerId, maxHp, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent ChargeStarted(int tick, int unitId, Cell fromCell, Cell stopCell, int stepTicks)
+        {
+            return new BattleEvent(tick, BattleEventType.ChargeStarted, unitId, amount: stepTicks, fromCell: fromCell, toCell: stopCell);
+        }
+
+        internal static BattleEvent ChargeEnded(int tick, int unitId, Cell cell)
+        {
+            return new BattleEvent(tick, BattleEventType.ChargeEnded, unitId, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent Pickpocketed(int tick, int thiefId, int victimId, int gold)
+        {
+            return new BattleEvent(tick, BattleEventType.Pickpocketed, thiefId, victimId, gold);
         }
 
         internal static BattleEvent Died(int tick, int unitId)

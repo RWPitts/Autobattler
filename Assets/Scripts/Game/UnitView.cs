@@ -94,6 +94,16 @@ namespace Autobattler
         [SerializeField, Range(0f, 1f), Tooltip("How tall a dying unit stays as it collapses, as a share of its resting height.")]
         private float collapseHeight = 0.15f;
 
+        [Header("Charge and grow")]
+        [SerializeField, Range(0f, 1f), Tooltip("How much a unit stretches along its charge at the middle of each charge step: wider and flatter by this share (0.3 is 30 percent).")]
+        private float dashStretch = 0.3f;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds a unit grown during the fight (a treant) takes to grow to full size, at 1x speed.")]
+        private float growSeconds = 0.5f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger a growing unit gets before it settles to full size (1.15 is 15 percent).")]
+        private float growOvershoot = 1.15f;
+
         [Header("Status")]
         [SerializeField, Tooltip("The colour a stunned unit is tinted toward.")]
         private Color stunColor = new Color(0.5f, 0.5f, 0.5f, 1f);
@@ -146,6 +156,7 @@ namespace Autobattler
         private bool isRooted;
         private bool isDying;
         private bool isFinished;
+        private bool startsHidden;
         private float deathStart;
 
         private Vector3 moveFrom;
@@ -160,6 +171,8 @@ namespace Autobattler
         private TimedEffect glowEffect;
         private TimedEffect flash;
         private TimedEffect knockback;
+        private TimedEffect dash;
+        private TimedEffect grow;
         private Vector3 lungeDirection;
         private Vector3 knockbackDirection;
 
@@ -169,6 +182,9 @@ namespace Autobattler
 
         /// <summary>Whether the unit is still standing on the board: not dying and not gone.</summary>
         public bool IsOnField => gameObject.activeInHierarchy && !isDying;
+
+        /// <summary>The playback time the unit's current slide or leap ends.</summary>
+        public float MoveEndsAt => moveStart + moveSeconds;
 
         /// <summary>The time the unit lands from a leap; hits it deals before then wait for it.</summary>
         public float AirborneUntil { get; private set; } = float.NegativeInfinity;
@@ -210,12 +226,14 @@ namespace Autobattler
             glowEffect.Cancel();
             flash.Cancel();
             knockback.Cancel();
+            dash.Cancel();
+            grow.Cancel();
             AirborneUntil = float.NegativeInfinity;
             HitLandsAt = float.NegativeInfinity;
             moveFrom = moveTo = startPosition;
             moveSeconds = 0f;
 
-            gameObject.SetActive(true);
+            gameObject.SetActive(!startsHidden);
             bars.gameObject.SetActive(true);
             bars.Refresh(state);
             rootRing.enabled = false;
@@ -244,6 +262,30 @@ namespace Autobattler
         public void PopRank(float seconds, float overshoot)
         {
             bars.PopRank(seconds, overshoot);
+        }
+
+        /// <summary>A unit grown during the fight waits out of sight (also after a replay) until <see cref="Grow"/>.</summary>
+        public void HideUntilGrown()
+        {
+            startsHidden = true;
+            gameObject.SetActive(false);
+        }
+
+        /// <summary>The unit appears on <paramref name="position"/> and grows to full size.</summary>
+        public void Grow(Vector3 position, float startTime)
+        {
+            startPosition = position;
+            moveFrom = moveTo = position;
+            moveSeconds = 0f;
+            transform.position = position;
+            gameObject.SetActive(true);
+            grow.Begin(startTime, growSeconds);
+        }
+
+        /// <summary>The stretch of one step of a charge.</summary>
+        public void Dash(float startTime, float seconds)
+        {
+            dash.Begin(startTime, seconds);
         }
 
         public void NoteIncomingHit(float landTime)
@@ -399,8 +441,10 @@ namespace Autobattler
         {
             float pulseScale = 1f + (castPulseScale - 1f) * pulse.Arc(now);
             float squash = windUpSquash * windUp.Arc(now);
-            float shapeX = 1f + squash;
-            float shapeY = 1f - squash;
+            float stretch = dashStretch * dash.Arc(now);
+            float growth = GrowthAt(now);
+            float shapeX = (1f + squash + stretch) * growth;
+            float shapeY = (1f - squash - stretch * 0.5f) * growth;
             if (isDying)
             {
                 float progress = FadeProgress(now);
@@ -411,6 +455,21 @@ namespace Autobattler
             body.transform.localScale = new Vector3(bodyRestScale.x * pulseScale * shapeX, bodyRestScale.y * pulseScale * shapeY, bodyRestScale.z);
             float bottomAnchorShift = bodyRestScale.y * 0.5f * pulseScale * (1f - shapeY);
             body.transform.localPosition = bodyRestPosition + Vector3.down * bottomAnchorShift;
+        }
+
+        /// <summary>1 at rest; while the unit grows it rises from a sliver to a little past full size and settles.</summary>
+        private float GrowthAt(float now)
+        {
+            float progress = grow.Progress(now);
+            if (progress < 0f)
+            {
+                return 1f;
+            }
+
+            const float peak = 0.7f;
+            return progress < peak
+                ? Mathf.Lerp(0.1f, growOvershoot, progress / peak)
+                : Mathf.Lerp(growOvershoot, 1f, (progress - peak) / (1f - peak));
         }
 
         private void UpdateGlow(float now)

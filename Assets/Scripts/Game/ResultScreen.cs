@@ -54,6 +54,7 @@ namespace Autobattler
         private VisualElement recapRows;
         private VisualElement runRow;
         private Label runGold;
+        private Label runPickpocket;
         private Label runNote;
         private HeartsView heartsView;
         private PanelEffects effects;
@@ -85,6 +86,7 @@ namespace Autobattler
             recapRows = root.Q("recap-rows");
             runRow = root.Q("run-row");
             runGold = root.Q<Label>("run-gold");
+            runPickpocket = root.Q<Label>("run-pickpocket");
             runNote = root.Q<Label>("run-note");
             heartsView = new HeartsView(root.Q("run-hearts"));
             effects = new PanelEffects(root.Q("result-effects"));
@@ -145,6 +147,8 @@ namespace Autobattler
 
             RunFightSummary summary = runSummary.Value;
             runGold.text = GameText.Format("result.gold_gained", summary.GoldGained);
+            runPickpocket.text = GameText.Format("result.pickpocket", summary.PickpocketGold);
+            runPickpocket.style.display = summary.PickpocketGold > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             heartsView.Show(summary.Hearts);
             runNote.text = NoteOf(summary);
             runNote.style.display = string.IsNullOrEmpty(runNote.text) ? DisplayStyle.None : DisplayStyle.Flex;

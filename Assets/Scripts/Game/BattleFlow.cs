@@ -163,19 +163,19 @@ namespace Autobattler
             OnPhaseChanged?.Invoke();
         }
 
-        /// <summary>The sprites and start cells of a fight's units in unit-id order: team A (from the catalog), then the enemy team.</summary>
+        /// <summary>The sprites and start cells of a fight's placed units in unit-id order: team A (from the catalog), then the enemy team. Units grown during the fight take their look from their summoner's start.</summary>
         private List<UnitStart> UnitStartsOf(TeamSetup teamA, EnemyTeam enemy)
         {
             var starts = new List<UnitStart>();
             foreach (UnitPlacement placement in teamA.Placements)
             {
                 UnitAsset unit = Catalog.Get(placement.Definition.Name);
-                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, placement.IsWounded, unit.Effects));
+                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, placement.IsWounded, unit.Effects, unit.SummonedUnit));
             }
 
             foreach (PlacementEntry placement in enemy.Placements)
             {
-                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, false, placement.Unit.Effects));
+                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, false, placement.Unit.Effects, placement.Unit.SummonedUnit));
             }
 
             return starts;

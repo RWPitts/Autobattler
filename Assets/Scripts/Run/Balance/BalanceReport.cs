@@ -101,6 +101,9 @@ namespace Autobattler.Run
                     case AbilityEffectKind.Poison:
                         parts.Add("poison " + effect.Amount + " magic x" + SimulationRules.POISON_TICKS / SimulationRules.POISON_PULSE_TICKS + " r" + effect.Radius);
                         break;
+                    case AbilityEffectKind.Summon:
+                        parts.Add("summon " + effect.Summoned.MaxHp + " hp " + effect.Summoned.AttackDamage + " dmg " + effect.Summoned.Armor + " armor");
+                        break;
                     default:
                         parts.Add("root " + effect.Amount);
                         break;

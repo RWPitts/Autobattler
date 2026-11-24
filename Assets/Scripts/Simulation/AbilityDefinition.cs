@@ -16,10 +16,13 @@ namespace Autobattler.Simulation
         EnemyBackline,
 
         /// <summary>The caster and every living ally next to it (Chebyshev distance 1, diagonals included).</summary>
-        SelfAndAdjacentAllies
+        SelfAndAdjacentAllies,
+
+        /// <summary>The caster itself, with no enemy needed in range (a summon).</summary>
+        Self
     }
 
-    /// <summary>A named list of effects cast on one target. Healing and shields go with the ally targetings; everything else is hostile.</summary>
+    /// <summary>A named list of effects cast on one target. Healing and shields go with the ally targetings, a summon with Self; everything else is hostile.</summary>
     public sealed class AbilityDefinition
     {
         private readonly AbilityEffect[] effects;
@@ -54,6 +57,11 @@ namespace Autobattler.Simulation
             if (helpsAllies != targetsAllies)
             {
                 throw new ArgumentException("Heal and shield effects go with the ally targetings (MostHurtAlly, SelfAndAdjacentAllies), and nothing else does.");
+            }
+
+            if ((effect.Kind == AbilityEffectKind.Summon) != (Targeting == AbilityTargeting.Self))
+            {
+                throw new ArgumentException("A summon goes with Self targeting, and nothing else does.");
             }
 
             if (effect.Kind == AbilityEffectKind.Leap && Targeting != AbilityTargeting.EnemyBackline)

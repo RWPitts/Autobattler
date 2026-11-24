@@ -47,6 +47,12 @@ namespace Autobattler.Simulation
         /// <summary>A poisoned unit receives its healing divided by this (half). Shields are not healing.</summary>
         public const int POISON_HEALING_DIVISOR = 2;
 
+        /// <summary>A Raider's charge steps take its move interval divided by this (three times as fast), and at least one tick.</summary>
+        public const int FLANK_SPEED_FACTOR = 3;
+
+        /// <summary>The gold a Cutpurse steals with each killing blow.</summary>
+        public const int PICKPOCKET_GOLD = 1;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

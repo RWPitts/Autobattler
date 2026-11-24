@@ -5,7 +5,10 @@ namespace Autobattler.Simulation
         None,
         Move,
         Attack,
-        Cast
+        Cast,
+
+        /// <summary>A step of a Raider's opening charge: it moves like Move but on the charge's own pace.</summary>
+        Charge
     }
 
     /// <summary>What one unit decided to do this tick, from the start-of-tick snapshot.</summary>
@@ -32,6 +35,11 @@ namespace Autobattler.Simulation
         public static UnitIntent Move(Cell destination)
         {
             return new UnitIntent { Kind = IntentKind.Move, HasDestination = true, Destination = destination };
+        }
+
+        public static UnitIntent Charge(Cell destination)
+        {
+            return new UnitIntent { Kind = IntentKind.Charge, HasDestination = true, Destination = destination };
         }
 
         public static UnitIntent Cast(BattleUnit target)

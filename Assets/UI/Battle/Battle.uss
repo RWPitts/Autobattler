@@ -210,6 +210,15 @@
     -unity-font-style: bold;
 }
 
+.run-pickpocket {
+    display: none;
+    margin-right: 36px;
+    margin-left: -20px;
+    font-size: 24px;
+    color: rgb(255, 232, 140);
+    -unity-font-style: bold;
+}
+
 .run-hearts {
     margin-right: 0;
 }

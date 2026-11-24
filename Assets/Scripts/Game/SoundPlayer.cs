@@ -66,7 +66,11 @@ namespace Autobattler
         RimBurst,
         HexCast,
         PoisonApplied,
-        PoisonPulse
+        PoisonPulse,
+
+        // Raider and treant: the charge's whoosh and a treant growing. The landing reuses Thud and a Cutpurse's gold reuses Coin.
+        ChargeDash,
+        TreantGrow
     }
 
     /// <summary>

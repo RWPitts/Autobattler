@@ -37,6 +37,9 @@ namespace Autobattler.Tests
             ("unit.sharpshooter.name", 3, UnitClass.Ranger),
             ("unit.hexer.name", 2, UnitClass.Warlock),
             ("unit.plaguebringer.name", 3, UnitClass.Warlock),
+            ("unit.cutpurse.name", 1, UnitClass.Rogue),
+            ("unit.raider.name", 2, UnitClass.Barbarian),
+            ("unit.grove_keeper.name", 3, UnitClass.Druid),
         };
 
         private UnitCatalogAsset asset;
@@ -49,7 +52,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void BuildsTheTwentyOneEntriesInTheFixedOrderWithTheirPricesAndClasses()
+        public void BuildsTheTwentyFourEntriesInTheFixedOrderWithTheirPricesAndClasses()
         {
             UnitCatalog catalog = asset.BuildCatalog();
 

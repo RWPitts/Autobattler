@@ -151,6 +151,15 @@ namespace Autobattler.Run
             return isBoss && outcome != FightOutcome.Win ? 0 : FightGold(floor, outcome);
         }
 
+        /// <summary>
+        /// The gold the player's Cutpurses stole in a fight pays like the fight's income does: after a win, a loss or a draw, but not
+        /// at the Act boss unless the boss was beaten.
+        /// </summary>
+        public static int PickpocketPay(int stolen, FightOutcome outcome, bool isBoss)
+        {
+            return isBoss && outcome != FightOutcome.Win ? 0 : stolen;
+        }
+
         /// <summary>The hearts it costs to bring back a unit of this rank (1 to 9) that died in a loss.</summary>
         public static int BringBackCost(int rank)
         {

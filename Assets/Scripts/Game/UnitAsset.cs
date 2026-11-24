@@ -60,7 +60,7 @@ namespace Autobattler
         private int maxMana = 100;
 
         [Header("Passive")]
-        [SerializeField, Tooltip("A rule the unit carries all fight long, with no mana: Backstab doubles its basic attacks against a target that is attacking someone else, Guard takes half the damage aimed at the ally behind it, Death Ward saves the first ally that would fall, Thorns hurts melee attackers, Rage speeds it up below half HP. None for most units.")]
+        [SerializeField, Tooltip("A rule the unit carries all fight long, with no mana: Backstab doubles its basic attacks against a target that is attacking someone else, Guard takes half the damage aimed at the ally behind it, Death Ward saves the first ally that would fall, Thorns hurts melee attackers, Rage speeds it up below half HP, Deadeye shoots the weakest enemy, Rime Burst freezes adjacent foes, Flank charges down an edge lane at the start of the fight, Pickpocket steals gold with each killing blow. None for most units.")]
         private UnitPassive passive;
 
         [SerializeField, Min(0), Tooltip("The passive's number at rank 1 (ranks scale it): the damage Thorns returns per hit, or the HP Death Ward heals on top of 1 HP. The other passives have no number.")]
@@ -70,7 +70,7 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the ability's name in Text.csv. Unused when the effects list is empty.")]
         private string abilityNameKey;
 
-        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline.")]
+        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline, a summon with Self.")]
         private AbilityTargeting abilityTargeting;
 
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a unit with no ability.")]
@@ -86,6 +86,23 @@ namespace Autobattler
         public int Cost => cost;
         public Sprite BodySprite => bodySprite;
         public UnitEffects Effects => effects;
+
+        /// <summary>The battle-only unit this unit's ability grows (a Grove Keeper's treant), or null.</summary>
+        public UnitAsset SummonedUnit
+        {
+            get
+            {
+                foreach (AbilityEffectEntry entry in abilityEffects)
+                {
+                    if (entry.SummonedUnit != null)
+                    {
+                        return entry.SummonedUnit;
+                    }
+                }
+
+                return null;
+            }
+        }
 
         /// <summary>The simulation's view of this unit. Its Name is the name text key, not the shown text.</summary>
         public UnitDefinition ToDefinition()

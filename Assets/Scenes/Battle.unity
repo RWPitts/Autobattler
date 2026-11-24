@@ -1613,12 +1613,14 @@ MonoBehaviour:
   critFontSize: 48
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   critColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+  backstabColor: {r: 1, g: 0.3, b: 0.55, a: 1}
   healColor: {r: 0.35, g: 1, b: 0.45, a: 1}
   shieldColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   thornsColor: {r: 0.55, g: 0.85, b: 0.2, a: 1}
   poisonFontSize: 24
   poisonColor: {r: 0.45, g: 0.95, b: 0.25, a: 1}
   executeColor: {r: 1, g: 0.5, b: 0.1, a: 1}
+  goldColor: {r: 1, g: 0.82, b: 0.2, a: 1}
 --- !u!114 &532299832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1987,6 +1989,14 @@ MonoBehaviour:
       particleSpeed: 420
       particleSize: 14
       particleSeconds: 0.45
+      floatSeconds: 0.9
+      floatRisePixels: 60
+      rankPopSeconds: 0.35
+      rankPopOvershoot: 1.8
+      rankUpMultiplier: 1.6
+      rankUpShake: 0.04
+      rankUpUiShakePixels: 5
+      rankUpUiShakeSeconds: 0.2
     levelUp:
       popupSeconds: 0.9
       popupOvershoot: 1.3
@@ -8233,6 +8243,12 @@ MonoBehaviour:
   - cue: 43
     clip: {fileID: 8300000, guid: d32525a5db0909d43ae639a5fd5f6d5c, type: 3}
     volume: 0.3
+  - cue: 44
+    clip: {fileID: 8300000, guid: 75e223af93f74275a871f5692d5173c6, type: 3}
+    volume: 0.55
+  - cue: 45
+    clip: {fileID: 8300000, guid: b6231c1a27b44202aa11d8a2af23b1df, type: 3}
+    volume: 0.5
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16
@@ -8478,8 +8494,10 @@ MonoBehaviour:
   hitStopSeconds: 0.04
   critShakeStrength: 0.05
   deathShakeStrength: 0.09
+  backstabShakeStrength: 0.03
   hitColor: {r: 1, g: 1, b: 1, a: 1}
   critColor: {r: 1, g: 0.85, b: 0.1, a: 1}
+  backstabColor: {r: 1, g: 0.3, b: 0.55, a: 1}
   healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
   stunColor: {r: 1, g: 0.95, b: 0.4, a: 1}
   rootColor: {r: 1, g: 0.6, b: 0.2, a: 1}
@@ -8498,6 +8516,15 @@ MonoBehaviour:
   executeShakeStrength: 0.06
   rimeBurstShakeStrength: 0.05
   spreadCastShakeStrength: 0.03
+  dustColor: {r: 0.85, g: 0.75, b: 0.6, a: 1}
+  chargeEndShakeStrength: 0.06
+  treantColor: {r: 0.4, g: 0.85, b: 0.3, a: 1}
+  treantShakeStrength: 0.04
+  coinColor: {r: 1, g: 0.82, b: 0.2, a: 1}
+  rankUpColor: {r: 1, g: 0.9, b: 0.4, a: 1}
+  rankUpPopSeconds: 0.35
+  rankUpPopOvershoot: 1.8
+  rankUpShakeStrength: 0.04
 --- !u!4 &2099426455
 Transform:
   m_ObjectHideFlags: 0

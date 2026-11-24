@@ -31,7 +31,7 @@ namespace Autobattler.Tests
         [Test]
         public void TheAssetsConvertToTheRunRulesCatalogs()
         {
-            Assert.AreEqual(21, content.Units.Entries.Count);
+            Assert.AreEqual(24, content.Units.Entries.Count);
             Assert.AreEqual(14, content.Groups.Groups.Count);
             Assert.AreEqual(4, content.Events.Events.Count);
         }

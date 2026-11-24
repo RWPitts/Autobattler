@@ -6,6 +6,8 @@ namespace Autobattler.Simulation
     /// <summary>Everything a fight holds: the clock, the units, the board, the events so far.</summary>
     internal sealed class BattleState
     {
+        private const int EXTRA_UNIT_CAPACITY = 8;
+
         public BattleState(int seed, TeamSetup teamA, TeamSetup teamB, CounterTable counters)
         {
             Random = new SeededRandom(seed);
@@ -13,13 +15,14 @@ namespace Autobattler.Simulation
             Grid = new BattleGrid();
             Events = new List<BattleEvent>(512);
 
-            Units = new BattleUnit[teamA.Placements.Count + teamB.Placements.Count];
+            Units = new List<BattleUnit>(teamA.Placements.Count + teamB.Placements.Count + EXTRA_UNIT_CAPACITY);
             int nextId = AddTeam(Team.TeamA, teamA, 0);
             AddTeam(Team.TeamB, teamB, nextId);
         }
 
         public int Tick { get; set; }
-        public BattleUnit[] Units { get; }
+        /// <summary>Indexed by unit id: team A's placements, team B's, then every unit grown in the fight in the order it appeared.</summary>
+        public List<BattleUnit> Units { get; }
         public BattleGrid Grid { get; }
         public List<BattleEvent> Events { get; }
         public CounterTable Counters { get; }
@@ -30,6 +33,16 @@ namespace Autobattler.Simulation
         public void Emit(BattleEvent battleEvent)
         {
             Events.Add(battleEvent);
+        }
+
+        /// <summary>Puts a new unit on the board mid-fight, with the next unit id, and tells the event list. The cell must be free.</summary>
+        public BattleUnit AddSummoned(BattleUnit summoner, UnitDefinition definition, Cell cell)
+        {
+            var unit = new BattleUnit(Units.Count, summoner.Team, new UnitPlacement(definition, summoner.Rank, cell), summoner);
+            Units.Add(unit);
+            Grid.Place(unit);
+            Emit(BattleEvent.Summoned(Tick, unit.Id, summoner.Id, cell, unit.MaxHp));
+            return unit;
         }
 
         public bool HasLivingUnits(Team team)
@@ -61,7 +74,7 @@ namespace Autobattler.Simulation
                 }
 
                 var unit = new BattleUnit(id, team, placement);
-                Units[id] = unit;
+                Units.Add(unit);
                 Grid.Place(unit);
                 id++;
             }

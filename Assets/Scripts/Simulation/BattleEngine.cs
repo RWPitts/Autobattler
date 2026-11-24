@@ -15,7 +15,7 @@ namespace Autobattler.Simulation
         private readonly PendingEffects pending;
         private readonly AbilitySystem abilities;
         private readonly ActionPlanner planner;
-        private readonly UnitIntent[] intents;
+        private UnitIntent[] intents;
 
         private BattleEngine(BattleState state)
         {
@@ -23,7 +23,8 @@ namespace Autobattler.Simulation
             pending = new PendingEffects(state);
             abilities = new AbilitySystem(state, state.Grid, pending);
             planner = new ActionPlanner(state, new PathFinder(state.Grid), abilities);
-            intents = new UnitIntent[state.Units.Length];
+            intents = new UnitIntent[state.Units.Count];
+            FlankCharge.Arm(state);
         }
 
         /// <summary>Plays a whole fight with no class counters.</summary>
@@ -73,6 +74,11 @@ namespace Autobattler.Simulation
 
         private void PlayTick()
         {
+            if (intents.Length != state.Units.Count)
+            {
+                intents = new UnitIntent[state.Units.Count];
+            }
+
             for (int i = 0; i < intents.Length; i++)
             {
                 BattleUnit unit = state.Units[i];
@@ -142,12 +148,28 @@ namespace Autobattler.Simulation
 
             Cell from = unit.Cell;
             state.Grid.Move(unit, intent.Destination);
+            int chargeStepTicks = 0;
             if (intent.Kind == IntentKind.Move)
             {
                 unit.MoveCooldown = unit.Definition.MoveInterval;
             }
+            else if (intent.Kind == IntentKind.Charge)
+            {
+                chargeStepTicks = unit.ChargeStepTicks;
+                unit.MoveCooldown = chargeStepTicks;
+                AnnounceCharge(unit, from);
+            }
 
-            state.Emit(BattleEvent.Moved(state.Tick, unit.Id, from, intent.Destination));
+            state.Emit(BattleEvent.Moved(state.Tick, unit.Id, from, intent.Destination, chargeStepTicks));
+        }
+
+        private void AnnounceCharge(BattleUnit unit, Cell from)
+        {
+            if (!unit.ChargeAnnounced)
+            {
+                unit.ChargeAnnounced = true;
+                state.Emit(BattleEvent.ChargeStarted(state.Tick, unit.Id, from, FlankCharge.StopCell(unit), unit.ChargeStepTicks));
+            }
         }
 
         private void ResolveDeaths()
@@ -223,12 +245,12 @@ namespace Autobattler.Simulation
 
         private UnitFinalState[] CollectFinalStates()
         {
-            var finalStates = new UnitFinalState[state.Units.Length];
+            var finalStates = new UnitFinalState[state.Units.Count];
             for (int i = 0; i < finalStates.Length; i++)
             {
                 BattleUnit unit = state.Units[i];
                 finalStates[i] = new UnitFinalState(unit.Id, unit.Team, unit.Definition, unit.Rank, unit.Cell,
-                    Math.Max(0, unit.Hp), unit.MaxHp, unit.Mana, unit.IsAlive);
+                    Math.Max(0, unit.Hp), unit.MaxHp, unit.Mana, unit.IsAlive, unit.Summoner?.Id ?? BattleEvent.NO_UNIT);
             }
 
             return finalStates;

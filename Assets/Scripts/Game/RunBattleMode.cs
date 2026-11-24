@@ -75,9 +75,11 @@ namespace Autobattler
             bool isBoss = run.CurrentStop.Type == StopType.Boss;
             List<Slot> fallen = FightFallen.SlotsOf(run.Prep.Roster, result);
             List<int> fallenIds = FallenUnitIds(result);
-            run.ResolveFight(outcome, fallen);
+            int stolen = FightPickpocket.GoldOf(result);
+            run.ResolveFight(outcome, fallen, stolen);
             bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
-            return new RunFightSummary(run.Prep.Gold - goldBefore, run.Hearts, isLoss ? new List<int>() : fallenIds, isLoss ? fallenIds.Count : 0, isBoss && outcome != FightOutcome.Win);
+            return new RunFightSummary(run.Prep.Gold - goldBefore, run.Hearts, isLoss ? new List<int>() : fallenIds, isLoss ? fallenIds.Count : 0, isBoss && outcome != FightOutcome.Win,
+                RunRules.PickpocketPay(stolen, outcome, isBoss));
         }
 
         public BattleNext Continue()
@@ -96,13 +98,13 @@ namespace Autobattler
             return BattleNext.Map;
         }
 
-        /// <summary>The unit ids (in the fight) of the player's units that fell.</summary>
+        /// <summary>The unit ids (in the fight) of the player's units that fell. A treant is not one of them.</summary>
         private static List<int> FallenUnitIds(BattleResult result)
         {
             var ids = new List<int>();
             foreach (UnitFinalState unit in result.Units)
             {
-                if (unit.Team == Team.TeamA && !unit.IsAlive)
+                if (unit.Team == Team.TeamA && !unit.IsAlive && !unit.IsSummoned)
                 {
                     ids.Add(unit.Id);
                 }

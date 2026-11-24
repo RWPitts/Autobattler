@@ -110,6 +110,9 @@ namespace Autobattler.Simulation
                         }
 
                         break;
+                    case AbilityEffectKind.Summon:
+                        effects.AddSummon(caster, effect.Summoned);
+                        break;
                 }
             }
         }
@@ -142,6 +145,7 @@ namespace Autobattler.Simulation
                 case AbilityTargeting.MostHurtAlly:
                     return Targeting.FindMostHurtAlly(state, caster);
                 case AbilityTargeting.SelfAndAdjacentAllies:
+                case AbilityTargeting.Self:
                     return caster;
                 default:
                     return Targeting.FindBacklineEnemy(state, caster);

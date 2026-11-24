@@ -87,6 +87,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of the number of a Deadeye's double damage on a wounded target.")]
         private Color executeColor = new Color(1f, 0.5f, 0.1f, 1f);
 
+        [SerializeField, Tooltip("Colour of the gold number a player's Cutpurse earns with a killing blow.")]
+        private Color goldColor = new Color(1f, 0.82f, 0.2f, 1f);
+
         private readonly List<ActiveNumber> active = new List<ActiveNumber>();
         private readonly Stack<Label> spare = new Stack<Label>();
         private NumberStack stack;
@@ -140,6 +143,12 @@ namespace Autobattler
         public void ShowExecute(UnitView unit, int amount)
         {
             Show(unit, NumberKind.Execute, amount, true);
+        }
+
+        /// <summary>The gold a player's Cutpurse earned with a killing blow: a "+1" in gold over the Cutpurse.</summary>
+        public void ShowGold(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.Gold, amount, false);
         }
 
         public void Clear()
@@ -234,6 +243,7 @@ namespace Autobattler
             {
                 case NumberKind.Heal:
                 case NumberKind.Shield:
+                case NumberKind.Gold:
                     return "+" + total;
                 case NumberKind.Absorbed:
                     return "(" + total + ")";
@@ -272,6 +282,11 @@ namespace Autobattler
             if (kind == NumberKind.Execute)
             {
                 return executeColor;
+            }
+
+            if (kind == NumberKind.Gold)
+            {
+                return goldColor;
             }
 
             return isCrit ? critColor : normalColor;

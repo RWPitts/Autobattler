@@ -11,7 +11,8 @@ namespace Autobattler.Simulation
         Root,
         Shield,
         Hex,
-        Poison
+        Poison,
+        Summon
     }
 
     /// <summary>Which enemies a damage effect reaches around the target it is cast on.</summary>
@@ -30,13 +31,14 @@ namespace Autobattler.Simulation
     /// <summary>One building block of an ability. Build them with the static methods.</summary>
     public readonly struct AbilityEffect
     {
-        private AbilityEffect(AbilityEffectKind kind, DamageType damageType, int amount, int radius, AbilityArea area)
+        private AbilityEffect(AbilityEffectKind kind, DamageType damageType, int amount, int radius, AbilityArea area, UnitDefinition summoned = null)
         {
             Kind = kind;
             DamageType = damageType;
             Amount = amount;
             Radius = radius;
             Area = area;
+            Summoned = summoned;
         }
 
         public AbilityEffectKind Kind { get; }
@@ -53,6 +55,9 @@ namespace Autobattler.Simulation
 
         /// <summary>For damage: whether it reaches a radius around the target, the target's lane or the target's row.</summary>
         public AbilityArea Area { get; }
+
+        /// <summary>For a summon: the unit that grows, at rank 1 stats (the summoner's rank scales its HP and damage like any unit's). Null for every other effect.</summary>
+        public UnitDefinition Summoned { get; }
 
         public static AbilityEffect Damage(DamageType damageType, int amount, int radius = 0, AbilityArea area = AbilityArea.Radius)
         {
@@ -116,6 +121,20 @@ namespace Autobattler.Simulation
             }
 
             return new AbilityEffect(AbilityEffectKind.Poison, DamageType.Magic, amountPerPulse, radius, AbilityArea.Radius);
+        }
+
+        /// <summary>
+        /// Grows <paramref name="unit"/> for the caster's team in the empty cell in front of the caster (or the nearest empty cell on the
+        /// caster's side). The new unit fights until the fight ends and counts as a unit for ending it. Only valid on abilities that target the caster.
+        /// </summary>
+        public static AbilityEffect Summon(UnitDefinition unit)
+        {
+            if (unit == null)
+            {
+                throw new ArgumentNullException(nameof(unit));
+            }
+
+            return new AbilityEffect(AbilityEffectKind.Summon, DamageType.Physical, 0, 0, AbilityArea.Radius, unit);
         }
 
         private static void RequirePositive(int value, string name)

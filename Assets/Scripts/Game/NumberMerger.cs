@@ -24,7 +24,10 @@ namespace Autobattler
         Poison,
 
         /// <summary>The double damage of a Deadeye on a wounded target, shown big in its own colour.</summary>
-        Execute
+        Execute,
+
+        /// <summary>The gold a player's Cutpurse earns with a killing blow.</summary>
+        Gold
     }
 
     /// <summary>One number that keeps ticking up: the total of the quick hits merged into it.</summary>

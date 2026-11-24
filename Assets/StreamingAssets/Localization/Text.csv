@@ -261,3 +261,16 @@ ability.effect.damage_lane,{0} {1} damage to every enemy in the target's lane
 ability.effect.damage_row,{0} {1} damage to every enemy in the target's row
 ability.effect.hex,halve the target's armor and magic resist for {0:0.#} s
 ability.effect.poison,"poison the target and the enemies next to it: {0} magic damage every {2:0.#} s for {1:0.#} s, and half healing"
+unit.cutpurse.name,Cutpurse
+unit.raider.name,Raider
+unit.grove_keeper.name,Grove Keeper
+unit.treant.name,Treant
+ability.summon_treant.name,Summon Treant
+ability.effect.summon,grow a treant with {0} HP in the empty cell in front of it
+passive.flank.name,Flank
+passive.flank.line,At the start of the fight it charges down the nearest edge lane and stops before the first enemy there.
+passive.pickpocket.name,Pickpocket
+passive.pickpocket.line,Steals 1 gold with every killing blow it lands. Only your own Cutpurses pay you.
+result.pickpocket,Pickpocket +{0}
+threat.flanks.name,Flanks an edge lane
+threat.flanks.line,Raiders charge down an edge lane: guard your edges.

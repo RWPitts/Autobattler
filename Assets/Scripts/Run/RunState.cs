@@ -184,7 +184,8 @@ namespace Autobattler.Run
         /// fight the player is back on the map.
         /// </summary>
         /// <param name="fallen">The board slots of the player's units that fell, each once. Null for none.</param>
-        public RunResult ResolveFight(FightOutcome outcome, IReadOnlyCollection<Slot> fallen = null)
+        /// <param name="pickpocketGold">The gold the player's Cutpurses stole (<see cref="FightPickpocket.GoldOf"/>); it is paid with the income, and not at all after an unbeaten boss.</param>
+        public RunResult ResolveFight(FightOutcome outcome, IReadOnlyCollection<Slot> fallen = null, int pickpocketGold = 0)
         {
             if (Phase != RunPhase.Prep)
             {
@@ -200,7 +201,7 @@ namespace Autobattler.Run
             MapStop stop = CurrentStop;
             bool isBoss = stop.Type == StopType.Boss;
             bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
-            Prep.AddGold(RunRules.FightGold(stop.Id.Floor, outcome, isBoss));
+            Prep.AddGold(RunRules.FightGold(stop.Id.Floor, outcome, isBoss) + RunRules.PickpocketPay(pickpocketGold, outcome, isBoss));
             RecordOutcome(outcome);
             HealFighters();
             List<FallenUnit> dead = ApplyFallen(fallen, isLoss);

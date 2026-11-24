@@ -28,6 +28,11 @@ namespace Autobattler.Simulation
                 return default;
             }
 
+            if (unit.IsCharging)
+            {
+                return PlanCharge(unit, blockedCell);
+            }
+
             if (unit.AttackCooldown == 0 && abilities.TryPlanCast(unit, blockedCell, out UnitIntent cast))
             {
                 return cast;
@@ -39,6 +44,26 @@ namespace Autobattler.Simulation
             }
 
             return PlanMove(unit, target, blockedCell);
+        }
+
+        /// <summary>
+        /// The next step of a Raider's charge. The charge ends, with an event if it had started, when the Raider has arrived or no step
+        /// is open (a unit in the way, or a cell it lost a contest for). Between steps it waits.
+        /// </summary>
+        private UnitIntent PlanCharge(BattleUnit unit, Cell? blockedCell)
+        {
+            if (!FlankCharge.TryGetStep(state.Grid, unit, blockedCell, out Cell step))
+            {
+                unit.EndCharge();
+                if (unit.ChargeAnnounced)
+                {
+                    state.Emit(BattleEvent.ChargeEnded(state.Tick, unit.Id, unit.Cell));
+                }
+
+                return default;
+            }
+
+            return unit.MoveCooldown > 0 || !unit.Status.CanMove(state.Tick) ? default : UnitIntent.Charge(step);
         }
 
         private UnitIntent PlanMove(BattleUnit unit, BattleUnit target, Cell? blockedCell)

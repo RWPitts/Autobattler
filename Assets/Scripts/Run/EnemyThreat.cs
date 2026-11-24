@@ -19,6 +19,9 @@ namespace Autobattler.Run
         Warded,
 
         /// <summary>Healers keep the group alive, so damage has to burst through their healing.</summary>
-        Sustains
+        Sustains,
+
+        /// <summary>Raiders charge down an edge lane and hit whatever stands there or behind it: an open edge suffers. New values go at the end: group assets store the number.</summary>
+        FlanksEdge
     }
 }

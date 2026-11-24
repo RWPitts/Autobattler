@@ -12,6 +12,7 @@
             <ui:Label name="result-banner" class="result-banner" />
             <ui:VisualElement name="run-row" class="run-row">
                 <ui:Label name="run-gold" class="run-gold" />
+                <ui:Label name="run-pickpocket" class="run-pickpocket" />
                 <ui:VisualElement name="run-hearts" class="hearts-row run-hearts" />
                 <ui:Label name="run-note" class="run-note" />
             </ui:VisualElement>

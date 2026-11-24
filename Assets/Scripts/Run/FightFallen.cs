@@ -17,7 +17,7 @@ namespace Autobattler.Run
             var fallen = new List<Slot>();
             foreach (UnitFinalState unit in result.Units)
             {
-                if (unit.Team == Team.TeamA && !unit.IsAlive && unit.Id < fightOrder.Count)
+                if (unit.Team == Team.TeamA && !unit.IsAlive && !unit.IsSummoned && unit.Id < fightOrder.Count)
                 {
                     fallen.Add(fightOrder[unit.Id]);
                 }

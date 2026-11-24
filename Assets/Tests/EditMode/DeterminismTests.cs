@@ -69,7 +69,7 @@ namespace Autobattler.Simulation.Tests
                 Assert.That(result.Events.Count, Is.GreaterThan(50));
                 CollectionAssert.AreEqual(
                     result.Events.Select(e => Describe(e, e.UnitId, e.OtherUnitId, e.From, e.To)).OrderBy(s => s, StringComparer.Ordinal).ToList(),
-                    result.Events.Select(e => DescribeMirrored(e, TEAM_SIZE)).OrderBy(s => s, StringComparer.Ordinal).ToList(),
+                    result.Events.Select(e => DescribeMirrored(result, e, TEAM_SIZE)).OrderBy(s => s, StringComparer.Ordinal).ToList(),
                     "formation " + formation + ": every event has a mirrored twin");
             }
         }
@@ -99,19 +99,6 @@ namespace Autobattler.Simulation.Tests
             stopwatch.Stop();
             TestContext.WriteLine("1000 fights: " + stopwatch.ElapsedMilliseconds + " ms, " + events + " events");
             Assert.That(stopwatch.ElapsedMilliseconds, Is.LessThan(5000));
-        }
-
-        private static string DescribeMirrored(BattleEvent e, int teamSize)
-        {
-            int MirrorUnit(int id) => id < 0 ? id : (id < teamSize ? id + teamSize : id - teamSize);
-            Cell from = e.Type == BattleEventType.Moved ? MirrorCell(e.From) : e.From;
-            Cell to = e.Type == BattleEventType.Moved ? MirrorCell(e.To) : e.To;
-            return Describe(e, MirrorUnit(e.UnitId), MirrorUnit(e.OtherUnitId), from, to);
-        }
-
-        private static string Describe(BattleEvent e, int unitId, int otherUnitId, Cell from, Cell to)
-        {
-            return string.Join("|", e.Tick, e.Type, unitId, otherUnitId, e.Amount, e.IsCrit, e.DamageType, e.Status, from, to, e.Winner);
         }
     }
 }
