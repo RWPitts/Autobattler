@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.2)
+# Game Design Document: Shattered Realms (v4.3)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
@@ -176,6 +176,15 @@ in width, so enemies must too)
       save, XP, wounds, the unit limits or the shop, and its damage and damage taken count for the Keeper in the recap.
     - A Cutpurse steals 1 gold with each killing blow. Only the player's Cutpurses pay: the gold comes with the fight's
       income after a win, a loss or a draw, and the Act boss pays no gold, stolen gold included, unless it is beaten.
+
+**v4.3** (decided 2026-11-24 after reviewing the build order against the finished roster, the monster-enemy test and
+play-testing, where most fights ended in a loss or a draw)
+
+65. **Two steps come before gear and traits:** the verdict on the monster-enemy test (build step 4e) and a difficulty
+    pass (4f). Traits, gear and the Act 1 content all depend on what the enemies are and how hard fights are, and the
+    power from gear and boons would hide an early game that is too hard.
+66. **Gear and traits are designed over the roster before they are built** (build step 5): the ability items date from
+    v2.1 and now overlap roster moves, and class breakpoints must fit 3 units per class.
 
 ## 1. Core design pillars and modes
 
@@ -606,6 +615,8 @@ Assets/
 
 ## 6. Build order
 
+Steps 1 to 4d are built.
+
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
    abilities, damage, the event list; tests that the same fight always plays out the same.
 2. **Battle screen, feel first:** `Temp_` placeholder sprites play a fight at 1x/2x/4x with hit-flash, hit-stop, sound
@@ -619,12 +630,29 @@ Assets/
     backstabber) and placeholder enemy groups with threats, so the formation check has something to measure.
 4d. **Act 1 roster:** the 24 Act 1 units from the roster table and the fight-engine pieces they need, in three
     hand-offs: protection (shields, Guard, Death Ward, Thorns, Rage); shapes and debuffs; movement, summons and gold.
-5. **Gear and traits:** 3 gear slots and the 4 ability items, class and origin traits with breakpoints. (Lore counters
-   were built early, after Phase 3.)
+4e. **Monster-enemy verdict:** play-test the `test/monster-enemies` branch (the counter wheel is off, and the 9 normal
+    groups are built from 13 monsters that copy roster moves), then decide whether enemies are monsters, whether the
+    elites and the boss become monsters too, and whether the counter wheel goes for good. If the test is kept, record
+    it in this document, together with the threat-core rule chosen on the branch (a threat comes from a core of about
+    half the group, never every unit), explain or fix the branch's 8 failing tests and merge it. If not, drop the
+    branch.
+4f. **Difficulty pass:** the early game should be won most of the time, even with semi-bad choices. Find out why so
+    many fights end in a loss or a draw (draws may come from timeouts or from healing and shield stalemates), then
+    choose the fix: lower bands, an imperfect reference board in the Balance Report beside the cheapest winning one,
+    or a formation check that starts at the mid stage. Done once, before gear and boons add player power and before
+    step 6 tunes the full set of groups.
+5. **Gear and traits:** designed over the roster first, then built: 3 gear slots, the ability items, and class and
+   origin traits with breakpoints. The design gives the 24 units their origins, sets breakpoints that fit 3 units per
+   class, and makes items that change how a unit's move plays rather than repeat one. The v2.1 items overlap the
+   roster: the Veilstep Dagger is the Nightblade's leap, the Necromancer's skeleton is a summon, and Polymorph needs a
+   new engine piece. If the counter wheel goes (step 4e), traits alone carry a class's identity. (Lore counters were
+   built early, after Phase 3.)
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
-   possible Act 1 bosses, each with a twist.
-7. **First-run teaching and unlocks between runs.**
+   possible Act 1 bosses, each with a twist. If enemies are monsters (step 4e), the groups draw on the two monster
+   packs (about 34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
+7. **First-run teaching and unlocks between runs.** If the counter wheel goes (step 4e), the teaching covers threats
+   instead of counters, and the teaching order in section 1 ("Teaching and unlocks") changes to match.
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
    the progress-matched queue on a backend.
