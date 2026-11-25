@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59f9c76d81996254188401c6369593d4, type: 3}
+  m_Name: Temp_Ghost
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
+  nameKey: unit.ghost.name
+  unitClass: 8
+  originKey: 
+  cost: 3
+  bodySprite: {fileID: 21300000, guid: 9c1d283544cb489d953691fdc9ed4fa5, type: 3}
+  maxHp: 620
+  attackDamage: 38
+  attackDamageType: 1
+  armor: 0
+  magicResist: 15
+  attackRange: 3
+  attackInterval: 22
+  moveInterval: 10
+  critEvery: 4
+  maxMana: 60
+  passive: 0
+  passiveAmount: 0
+  abilityNameKey: ability.wisp_blast.name
+  abilityTargeting: 0
+  abilityEffects:
+  - kind: 0
+    damageType: 1
+    amount: 200
+    radius: 1
+  effects:
+    attackEffect: orb_energy
+    attackImpact: impact_energy
+    abilityCast: 
+    abilityProjectile: fireball
+    abilityImpact: explosion_fire

@@ -286,3 +286,12 @@ unit.wolf.name,Wolf
 ability.mend.name,Mend
 ability.venom_bite.name,Venom Bite
 ability.swoop.name,Swoop
+unit.spider.name,Spider
+unit.ghost.name,Ghost
+unit.jellyfish.name,Jellyfish
+unit.lizard.name,Lizard
+unit.golem.name,Golem
+ability.web.name,Web
+ability.wisp_blast.name,Wisp Blast
+ability.shock.name,Shock
+ability.stone_ward.name,Stone Ward

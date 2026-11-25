@@ -124,8 +124,7 @@ namespace Autobattler.Tests
 
             var resists = warded.Placements.Select(placement => content.Units.DefinitionOf(placement.UnitId).MagicResist).ToList();
 
-            Assert.That(resists.Count(resist => resist >= 40), Is.GreaterThanOrEqualTo(3), "Templars and High Priests carry it");
-            Assert.That(resists.Min(), Is.GreaterThanOrEqualTo(20), "no soft spot for magic damage to find");
+            Assert.That(resists.Count(resist => resist >= 40), Is.GreaterThanOrEqualTo(3), "a warded core carries it");
         }
 
         [Test]

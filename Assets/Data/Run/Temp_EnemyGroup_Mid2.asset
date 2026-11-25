@@ -18,36 +18,36 @@ MonoBehaviour:
   threat: 1
   team:
     placements:
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
+    - unit: {fileID: 11400000, guid: fba8ff97d0224b259998bba5f7fc5ff9, type: 2}
       rank: 4
       riseEvery: 0
       riseStep: 1
       joinOffset: 0
       column: 0
       row: 5
-    - unit: {fileID: 11400000, guid: 14fd8b767b504af08d7eafb43d7c9bf3, type: 2}
+    - unit: {fileID: 11400000, guid: a2d4c2f56139458e899074b0471f55e1, type: 2}
       rank: 2
       riseEvery: 2
       riseStep: 1
       joinOffset: 0
       column: 3
       row: 4
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
+    - unit: {fileID: 11400000, guid: fba8ff97d0224b259998bba5f7fc5ff9, type: 2}
       rank: 5
-      riseEvery: 3
+      riseEvery: 0
       riseStep: 1
       joinOffset: 0
       column: 2
       row: 3
-    - unit: {fileID: 11400000, guid: 38ecb8a6fe4b36f4d91b59a2f857ff79, type: 2}
+    - unit: {fileID: 11400000, guid: 06ba63ac96ae4b08b6e3ba5285126857, type: 2}
       rank: 2
       riseEvery: 1
       riseStep: 2
       joinOffset: 4
       column: 6
       row: 4
-    - unit: {fileID: 11400000, guid: fd6971d5131ed704a8b1bafab25d2526, type: 2}
-      rank: 5
+    - unit: {fileID: 11400000, guid: fba8ff97d0224b259998bba5f7fc5ff9, type: 2}
+      rank: 4
       riseEvery: 2
       riseStep: 1
       joinOffset: 4

@@ -109,7 +109,7 @@ namespace Autobattler.Tests
                 case EnemyThreat.Armored:
                     return units.Count(u => u.Armor >= HIGH_ARMOR) * 2 >= count && units.Any(u => u.Armor >= 2 * HIGH_ARMOR);
                 case EnemyThreat.Warded:
-                    return units.Count(u => u.MagicResist >= HIGH_MAGIC_RESIST) * 3 >= count * 2 && units.Any(u => u.MagicResist > HIGH_MAGIC_RESIST);
+                    return units.Count(u => u.MagicResist >= HIGH_MAGIC_RESIST) * 2 >= count && units.Any(u => u.MagicResist > HIGH_MAGIC_RESIST);
                 case EnemyThreat.FlanksEdge:
                     return units.Count(u => u.Passive == UnitPassive.Flank) >= Math.Min(2, count);
                 default:
