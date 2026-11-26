@@ -1,7 +1,7 @@
 # Game Design Document: Shattered Realms (v4.4)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
-- **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
+- **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
 - **Platform:** PC (Windows) on Steam first, mouse and keyboard. Mobile can follow later.
 - **Pricing:** one-time price with a free demo. Online rewards stay cosmetic-only.
 - **Engine:** Unity 6000.6 (URP 2D), C#, with a deterministic seeded simulation (mulberry32) and a team snapshot layer
@@ -321,6 +321,10 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   - Every path can reach at least one merchant in floors 5–10.
   - Floor 13 is all camps, right before the boss.
   - About half the stops are fights.
+- **On screen:** the map is drawn as one continuous realm that the party crosses left to right toward the boss's lair.
+  Stops sit loosely along winding roads, so floors never show as rows; the player never sees floor numbers or the word
+  "floor" (the top bar shows the stops left to the boss). Floors stay the rules' unit: gold, elite pools and enemy ranks
+  still follow them.
 - **Stop types:**
   - **Fight:** a normal campaign fight, with prep first.
   - **Elite:** a harder fight that drops gear; the main source of gear in a run. Until gear exists (build step 5), an
