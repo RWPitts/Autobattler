@@ -190,21 +190,6 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void AVersionFourSaveCanContinueAfterItsPartyProgressMigrates()
-        {
-            RunSaveData data = RunState.Start(contentAsset.BuildContent(), SEED).Save();
-            data.version = 4;
-            data.prep.partyLevel = 4;
-            data.prep.partyXp = 15;
-            store.Write(data);
-
-            Assert.AreEqual(SaveStatus.Valid, session.CheckSave());
-            Assert.IsTrue(session.TryContinue(out string problem), problem);
-            Assert.AreEqual(6, session.Active.Prep.Party.Level);
-            Assert.AreEqual(0, session.Active.Prep.Party.Xp);
-        }
-
-        [Test]
         public void ASaveWithAnUnknownEnemyGroupIsInvalid()
         {
             RunSaveData data = RunState.Start(contentAsset.BuildContent(), SEED).Save();

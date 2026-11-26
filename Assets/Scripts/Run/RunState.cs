@@ -19,6 +19,7 @@ namespace Autobattler.Run
         private UnitOffer[] offers = Array.Empty<UnitOffer>();
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
+        private List<StopId> path = new List<StopId>();
 
         /// <summary>Whether a Fallen step has ended in this run: only the first one, after a loss or a boss draw, brings units back healthy.</summary>
         private bool hadFallenStep;
@@ -59,6 +60,9 @@ namespace Autobattler.Run
 
         /// <summary>The stop the player is on, or null before the first move.</summary>
         public StopId? Position => position;
+
+        /// <summary>The stops the player has moved to, in order, the current one last (empty before the first move).</summary>
+        public IReadOnlyList<StopId> Path => path;
 
         public MapStop CurrentStop => position.HasValue ? Map.Stop(position.Value) : null;
 
@@ -124,12 +128,12 @@ namespace Autobattler.Run
         public static RunState Load(RunContent content, RunSaveData data)
         {
             RunSaveException.Require(data != null, "There is no save to load.");
-            RunSaveData currentData = RunSaveCodec.MigrateToCurrentVersion(data);
-            ActMap map = ActMap.FromSave(currentData.map);
+            RunSaveException.Require(data.version == RunRules.SAVE_VERSION, "The save has version " + data.version + ", not " + RunRules.SAVE_VERSION + ".");
+            ActMap map = ActMap.FromSave(data.map);
             RunSaveCodec.CheckContent(map, content);
-            PrepState prep = PrepState.Restore(content.Units, currentData.prep);
-            var run = new RunState(content, currentData.seed, map, prep, SeededRandom.FromState(currentData.rewardRandomState));
-            run.ReadProgress(currentData);
+            PrepState prep = PrepState.Restore(content.Units, data.prep);
+            var run = new RunState(content, data.seed, map, prep, SeededRandom.FromState(data.rewardRandomState));
+            run.ReadProgress(data);
             return run;
         }
 
@@ -144,6 +148,8 @@ namespace Autobattler.Run
                 rewardRandomState = rewardRandom.State,
                 positionFloor = position?.Floor ?? 0,
                 positionIndex = position?.Index ?? 0,
+                pathFloors = RunSaveCodec.WritePathFloors(path),
+                pathIndices = RunSaveCodec.WritePathIndices(path),
                 phase = Phase,
                 status = Status,
                 hearts = Hearts,
@@ -572,6 +578,7 @@ namespace Autobattler.Run
             FightsDrawn = data.fightsDrawn;
             hadFallenStep = data.hadFallenStep;
             position = data.positionFloor == 0 ? (StopId?)null : new StopId(data.positionFloor, data.positionIndex);
+            path = RunSaveCodec.ReadPath(Map, data);
             offers = RunSaveCodec.ReadOffers(content, data);
             fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster);
         }
@@ -579,6 +586,7 @@ namespace Autobattler.Run
         private void Arrive(StopId id)
         {
             position = id;
+            path.Add(id);
             FloorReached = Math.Max(FloorReached, id.Floor);
             switch (Map.Stop(id).Type)
             {

@@ -11,7 +11,7 @@ namespace Autobattler.Run
     [Serializable]
     public sealed class RunSaveData
     {
-        /// <summary>The save format (<see cref="RunRules.SAVE_VERSION"/>); supported older formats are migrated when loaded.</summary>
+        /// <summary>The save format (<see cref="RunRules.SAVE_VERSION"/>); a save of any other version is refused.</summary>
         public int version;
 
         public int seed;
@@ -23,6 +23,13 @@ namespace Autobattler.Run
         public int positionFloor;
 
         public int positionIndex;
+
+        /// <summary>The floors of the stops walked, in order, the current one last (empty before the first move).</summary>
+        public int[] pathFloors;
+
+        /// <summary>The stop indices of the stops walked, matching <see cref="pathFloors"/>.</summary>
+        public int[] pathIndices;
+
         public RunPhase phase;
         public RunStatus status;
         public int hearts;

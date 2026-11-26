@@ -4,89 +4,9 @@ using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
-    /// <summary>The run-level parts of a save (offers, and checks that a saved run fits the map and the content), apart from the map and the prep state, which read and write themselves.</summary>
+    /// <summary>The run-level parts of a save (offers, the path walked, and checks that a saved run fits the map and the content), apart from the map and the prep state, which read and write themselves.</summary>
     internal static class RunSaveCodec
     {
-        private static readonly int[] VERSION_FOUR_XP_TO_NEXT = { 2, 6, 10, 20, 32 };
-
-        public static RunSaveData MigrateToCurrentVersion(RunSaveData data)
-        {
-            if (data.version == RunRules.SAVE_VERSION)
-            {
-                return data;
-            }
-
-            RunSaveException.Require(data.version == RunRules.MIN_SUPPORTED_SAVE_VERSION, "The save has version " + data.version + ", not " + RunRules.SAVE_VERSION + ".");
-            RunSaveException.Require(data.prep != null, "The save has no prep state.");
-            PrepSaveData prep = CopyPrep(data.prep);
-            MigrateVersionFourPartyProgress(prep);
-            return CopyRun(data, prep);
-        }
-
-        private static PrepSaveData CopyPrep(PrepSaveData data)
-        {
-            return new PrepSaveData
-            {
-                gold = data.gold,
-                randomState = data.randomState,
-                partyLevel = data.partyLevel,
-                partyXp = data.partyXp,
-                classes = data.classes,
-                shopCards = data.shopCards,
-                shopFrozen = data.shopFrozen,
-                units = data.units,
-            };
-        }
-
-        private static RunSaveData CopyRun(RunSaveData data, PrepSaveData prep)
-        {
-            return new RunSaveData
-            {
-                version = RunRules.SAVE_VERSION,
-                seed = data.seed,
-                map = data.map,
-                prep = prep,
-                rewardRandomState = data.rewardRandomState,
-                positionFloor = data.positionFloor,
-                positionIndex = data.positionIndex,
-                phase = data.phase,
-                status = data.status,
-                hearts = data.hearts,
-                floorReached = data.floorReached,
-                fightsWon = data.fightsWon,
-                fightsLost = data.fightsLost,
-                fightsDrawn = data.fightsDrawn,
-                hadFallenStep = data.phase == RunPhase.Fallen ? data.fightsLost > 1 : data.fightsLost > 0,
-                offers = data.offers,
-                fallen = data.fallen,
-            };
-        }
-
-        private static void MigrateVersionFourPartyProgress(PrepSaveData prep)
-        {
-            bool levelFits = prep.partyLevel >= 1 && prep.partyLevel <= RunRules.MAX_PARTY_LEVEL;
-            RunSaveException.Require(levelFits, "The saved party level does not exist.");
-            int oldXpToNext = prep.partyLevel == RunRules.MAX_PARTY_LEVEL ? 0 : VERSION_FOUR_XP_TO_NEXT[prep.partyLevel - 1];
-            bool xpFits = prep.partyXp >= 0 && prep.partyXp < System.Math.Max(oldXpToNext, 1);
-            RunSaveException.Require(xpFits, "The saved party XP does not fit its version 4 level.");
-
-            int totalXp = prep.partyXp;
-            for (int level = 1; level < prep.partyLevel; level++)
-            {
-                totalXp += VERSION_FOUR_XP_TO_NEXT[level - 1];
-            }
-
-            int currentLevel = 1;
-            while (currentLevel < RunRules.MAX_PARTY_LEVEL && totalXp >= RunRules.XpToNext(currentLevel))
-            {
-                totalXp -= RunRules.XpToNext(currentLevel);
-                currentLevel++;
-            }
-
-            prep.partyLevel = currentLevel;
-            prep.partyXp = currentLevel == RunRules.MAX_PARTY_LEVEL ? 0 : totalXp;
-        }
-
         public static OfferSaveData[] WriteOffers(UnitOffer[] offers)
         {
             var saved = new OfferSaveData[offers.Length];
@@ -155,6 +75,74 @@ namespace Autobattler.Run
             }
 
             return fallen;
+        }
+
+        public static int[] WritePathFloors(IReadOnlyList<StopId> path)
+        {
+            var floors = new int[path.Count];
+            for (int i = 0; i < floors.Length; i++)
+            {
+                floors[i] = path[i].Floor;
+            }
+
+            return floors;
+        }
+
+        public static int[] WritePathIndices(IReadOnlyList<StopId> path)
+        {
+            var indices = new int[path.Count];
+            for (int i = 0; i < indices.Length; i++)
+            {
+                indices[i] = path[i].Index;
+            }
+
+            return indices;
+        }
+
+        /// <summary>Reads the stops walked: it starts on floor 1, each step is linked from the one before, and it ends on the saved position (empty before the first move).</summary>
+        public static List<StopId> ReadPath(ActMap map, RunSaveData data)
+        {
+            RunSaveException.Require(data.pathFloors != null && data.pathIndices != null, "The save has no path.");
+            RunSaveException.Require(data.pathFloors.Length == data.pathIndices.Length, "The saved path's floors and stops do not match.");
+            bool hasPosition = data.positionFloor != 0;
+            RunSaveException.Require(hasPosition == (data.pathFloors.Length > 0), "The saved path does not fit the position.");
+
+            var path = new List<StopId>();
+            for (int i = 0; i < data.pathFloors.Length; i++)
+            {
+                var step = new StopId(data.pathFloors[i], data.pathIndices[i]);
+                RunSaveException.Require(map.Contains(step), "A step of the saved path is not on the map.");
+                if (i == 0)
+                {
+                    RunSaveException.Require(step.Floor == 1, "The saved path does not start on floor 1.");
+                }
+                else
+                {
+                    RunSaveException.Require(IsLinked(map, path[i - 1], step), "A step of the saved path is not linked from the one before it.");
+                }
+
+                path.Add(step);
+            }
+
+            if (hasPosition)
+            {
+                RunSaveException.Require(path[path.Count - 1] == new StopId(data.positionFloor, data.positionIndex), "The saved path does not end on the position.");
+            }
+
+            return path;
+        }
+
+        private static bool IsLinked(ActMap map, StopId from, StopId to)
+        {
+            foreach (StopId link in map.Stop(from).Links)
+            {
+                if (link == to)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>Checks that every enemy group and event the saved map names exists in the content.</summary>

@@ -89,10 +89,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheSaveVersionIsNowFive()
+        public void TheSaveVersionIsNowSix()
         {
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(5));
-            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(5));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(6));
+            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(6));
         }
 
         [Test]
