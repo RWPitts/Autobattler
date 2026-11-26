@@ -77,6 +77,9 @@ namespace Autobattler.Run
         public const int MIN_STOPS_PER_FLOOR = 3;
         public const int MAX_STOPS_PER_FLOOR = 4;
         public const int MAX_LINKS_PER_STOP = 2;
+        // A link climbs or drops at most this part of the floor's height (a stop's place on its floor is (index + 0.5) / stops),
+        // which is one row of a 3-stop floor, so the curved roads stay clear of the stops they pass. Links into the boss are free.
+        public const int LINK_SHIFT_PARTS = 3;
         public const int FIGHT_ONLY_FLOORS = 3;
         public const int CAMP_FLOOR = 13;
         public const int MAX_MAP_TRIES = 200;

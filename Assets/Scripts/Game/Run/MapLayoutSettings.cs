@@ -3,41 +3,49 @@ using UnityEngine;
 
 namespace Autobattler
 {
-    /// <summary>The spacing of the map: how wide it is, how far apart the floors are, and how much each stop is nudged off the grid. All lengths are in the map canvas's own points.</summary>
+    /// <summary>
+    /// Where the map's stops stand on its fixed 1920x1080 canvas: the start point on the left, floors 1 to 13 as columns
+    /// running right, the boss on the right, how much each stop is nudged off the grid, and how much the roads bend. All
+    /// lengths are in the canvas's own points.
+    /// </summary>
     [Serializable]
     public sealed class MapLayoutSettings
     {
-        [SerializeField, Min(300f), Tooltip("Width of the map. The stops of a floor are spread evenly across it, inside the side margin.")]
-        private float width = 1000f;
+        [SerializeField, Tooltip("Where the first roads start, left of floor 1.")]
+        private Vector2 startPoint = new Vector2(58f, 572f);
 
-        [SerializeField, Min(0f), Tooltip("Points between the map's left and right edges and the centres of the outermost stops.")]
-        private float sideMargin = 80f;
+        [SerializeField, Tooltip("The x of floor 1's column. Keep it far enough right of the start point that the roads to the top and bottom stops of floor 1 stay clear of its middle stops.")]
+        private float firstFloorX = 145f;
 
-        [SerializeField, Min(100f), Tooltip("Points from the centre of one floor to the centre of the next. Stops are 56 across (the boss 92): keep this about 3 stop widths or more, so neighbouring floors never touch and links stay clear of other stops.")]
-        private float floorSpacing = 170f;
+        [SerializeField, Tooltip("The x of the last floor before the boss. The floors between are spaced evenly; keep the spacing above 1.15 stop widths plus twice the x nudge.")]
+        private float lastFloorX = 1530f;
 
-        [SerializeField, Min(0f), Tooltip("Points from the top edge of the map to the boss's centre.")]
-        private float topMargin = 80f;
+        [SerializeField, Tooltip("The y of the top edge of the band a floor's stops are spread over, in their order from top to bottom.")]
+        private float bandTop = 250f;
 
-        [SerializeField, Min(100f), Tooltip("Points from floor 1 down to the start point where the first links begin. Keep it near the floor spacing, so the first links do not run through the other stops of floor 1.")]
-        private float startDistance = 170f;
+        [SerializeField, Tooltip("The y of the bottom edge of that band.")]
+        private float bandBottom = 900f;
 
-        [SerializeField, Min(0f), Tooltip("Points from the start point to the bottom edge of the map.")]
-        private float bottomMargin = 40f;
+        [SerializeField, Min(0f), Tooltip("The most a stop is nudged left or right (each stop has its own fixed nudge), so the map does not look like a grid.")]
+        private float nudgeX = 16f;
 
-        [SerializeField, Min(0f), Tooltip("The most a stop is nudged sideways (each stop has its own fixed nudge), so the map does not look like a grid.")]
-        private float jitterX = 16f;
+        [SerializeField, Min(0f), Tooltip("The most a stop is nudged up or down.")]
+        private float nudgeY = 20f;
 
-        [SerializeField, Min(0f), Tooltip("The most a stop is nudged up or down. Keep it small: neighbouring floors must still have clear space between them.")]
-        private float jitterY = 8f;
+        [SerializeField, Tooltip("The centre of the boss's lair.")]
+        private Vector2 bossCenter = new Vector2(1732f, 600f);
 
-        public float Width => width;
-        public float SideMargin => sideMargin;
-        public float FloorSpacing => floorSpacing;
-        public float TopMargin => topMargin;
-        public float StartDistance => startDistance;
-        public float BottomMargin => bottomMargin;
-        public float JitterX => jitterX;
-        public float JitterY => jitterY;
+        [SerializeField, Range(0f, 1f), Tooltip("How much the roads curve: how far each end's handle reaches, as a fraction of the road's straight length. 0 draws straight roads.")]
+        private float roadBend = 0.25f;
+
+        public Vector2 StartPoint => startPoint;
+        public float FirstFloorX => firstFloorX;
+        public float LastFloorX => lastFloorX;
+        public float BandTop => bandTop;
+        public float BandBottom => bandBottom;
+        public float NudgeX => nudgeX;
+        public float NudgeY => nudgeY;
+        public Vector2 BossCenter => bossCenter;
+        public float RoadBend => roadBend;
     }
 }

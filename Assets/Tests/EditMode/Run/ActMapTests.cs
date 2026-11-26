@@ -68,6 +68,28 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void NoLinkClimbsOrDropsMoreThanOneRow()
+        {
+            AssertRuleHolds(MapProbe.LinkShiftProblems);
+        }
+
+        [TestCase(0, 3, 1, 3, true)]
+        [TestCase(2, 3, 1, 3, true)]
+        [TestCase(1, 4, 2, 4, true)]
+        [TestCase(1, 4, 0, 3, true)]
+        [TestCase(0, 3, 1, 4, true)]
+        [TestCase(2, 4, 0, 4, false)]
+        [TestCase(0, 4, 1, 3, false)]
+        [TestCase(1, 4, 2, 3, false)]
+        [TestCase(1, 3, 0, 4, false)]
+        [TestCase(0, 4, 0, 1, true)]
+        [TestCase(3, 4, 0, 1, true)]
+        public void ALinkMayMoveAtMostOneRowOfAThreeStopFloor(int fromIndex, int fromSize, int toIndex, int toSize, bool allowed)
+        {
+            Assert.That(MapLinker.IsWithinOneRow(fromIndex, fromSize, toIndex, toSize), Is.EqualTo(allowed));
+        }
+
+        [Test]
         public void EveryStopIsReachableFromFloorOneAndLeadsToTheBoss()
         {
             AssertRuleHolds(MapProbe.ReachabilityProblems);

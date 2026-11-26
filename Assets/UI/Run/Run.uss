@@ -155,7 +155,7 @@
     border-radius: 6px;
 }
 
-.map-links {
+.map-roads {
     position: absolute;
     left: 0;
     top: 0;
@@ -165,21 +165,21 @@
 
 .stop {
     position: absolute;
-    width: 56px;
-    height: 56px;
+    width: 72px;
+    height: 72px;
     margin: 0;
     padding: 0;
     background-color: var(--panel);
     border-width: 3px;
     border-bottom-width: 5px;
     border-color: var(--ink);
-    border-radius: 28px;
+    border-radius: 36px;
 }
 
 .stop--boss {
-    width: 92px;
-    height: 92px;
-    border-radius: 46px;
+    width: 140px;
+    height: 140px;
+    border-radius: 70px;
 }
 
 .stop-icon {
@@ -192,6 +192,11 @@
 
 .stop--passed {
     opacity: 0.4;
+}
+
+.stop--visited {
+    border-color: var(--gold-dark);
+    opacity: 0.75;
 }
 
 .stop--reachable {

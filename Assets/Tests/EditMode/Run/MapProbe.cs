@@ -134,6 +134,35 @@ namespace Autobattler.Run.Tests
             return problems;
         }
 
+        /// <summary>
+        /// No link climbs or drops more than a third of the floor's height, one row of a 3-stop floor (a stop's place on its
+        /// floor is (index + 0.5) / stops). Links into the boss are left out.
+        /// </summary>
+        public static List<string> LinkShiftProblems(ActMap map)
+        {
+            const double MAX_SHIFT = 1.0 / 3.0;
+            const double ROUNDING = 1e-9;
+            var problems = new List<string>();
+            for (int floor = 1; floor < RunRules.ACT_FLOORS; floor++)
+            {
+                int size = map.Floor(floor).Count;
+                int nextSize = map.Floor(floor + 1).Count;
+                foreach (MapStop stop in map.Floor(floor))
+                {
+                    foreach (StopId link in stop.Links)
+                    {
+                        double shift = Math.Abs((stop.Id.Index + 0.5) / size - (link.Index + 0.5) / nextSize);
+                        if (shift > MAX_SHIFT + ROUNDING)
+                        {
+                            problems.Add(stop.Id + " of " + size + " links to " + link + " of " + nextSize + ", a shift of " + shift.ToString("0.000"));
+                        }
+                    }
+                }
+            }
+
+            return problems;
+        }
+
         /// <summary>Every stop can be reached from floor 1, and every stop leads to the boss.</summary>
         public static List<string> ReachabilityProblems(ActMap map)
         {

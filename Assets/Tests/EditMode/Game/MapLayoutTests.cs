@@ -7,90 +7,75 @@ using UnityEngine;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// Checks where the map's stops are drawn, over many seeds: inside the canvas, in order, never overlapping, with clear space
-    /// between neighbouring floors, no link crossing another or running through a stop it does not connect.
+    /// Checks where the map's stops and roads are drawn with the default numbers, over many seeds: inside the canvas and their
+    /// band, floors left to right, never crowding each other or the screen's panels, no road crossing another or running past
+    /// a stop it does not join.
     /// </summary>
     public class MapLayoutTests
     {
-        private const float CLEAR_ROWS = 1.5f * MapLayout.STOP_DIAMETER;
-        private const float LINK_MARGIN = 6f;
-        private const int SEEDS = 60;
+        private const int SEEDS = 200;
+        private const float FLOOR_GAP = 60f;
+        private const float STOP_SPACING = 1.15f;
+        private const float ROAD_MARGIN = 8f;
 
-        private RunContent content;
-
-        [SetUp]
-        public void LoadContent()
+        /// <summary>The panels drawn over the map: the top bar's left part, the legend and the boss card.</summary>
+        private static readonly Rect[] HUD_RECTS =
         {
-            content = AssetDatabase.LoadAssetAtPath<RunContentAsset>("Assets/Data/Run/Temp_RunContent.asset").BuildContent();
-        }
+            Rect.MinMaxRect(0f, 0f, 720f, 130f),
+            Rect.MinMaxRect(25f, 990f, 680f, 1065f),
+            Rect.MinMaxRect(1595f, 680f, 1890f, 990f),
+        };
 
-        [Test]
-        public void EveryStopIsInsideTheCanvas()
+        private readonly MapLayoutSettings settings = new MapLayoutSettings();
+        private List<LaidOutMap> maps;
+
+        [OneTimeSetUp]
+        public void LayOutMaps()
         {
-            foreach (ActMap map in Maps())
+            RunContent content = AssetDatabase.LoadAssetAtPath<RunContentAsset>("Assets/Data/Run/Temp_RunContent.asset").BuildContent();
+            maps = new List<LaidOutMap>();
+            for (int seed = 1; seed <= SEEDS; seed++)
             {
-                MapLayout layout = LayoutOf(map);
-                foreach (StopCenter stop in Centers(map, layout))
-                {
-                    float radius = layout.DiameterOf(stop.Id) / 2f;
-                    Assert.That(stop.Center.x, Is.InRange(radius, layout.Width - radius), stop.Id.ToString());
-                    Assert.That(stop.Center.y, Is.InRange(radius, layout.Height - radius), stop.Id.ToString());
-                }
+                maps.Add(new LaidOutMap(RunState.Start(content, seed).Map, settings));
             }
         }
 
         [Test]
-        public void NoStopOverlapsAnother()
+        public void EveryStopIsInsideTheCanvasAndItsBand()
         {
-            foreach (ActMap map in Maps())
+            foreach (LaidOutMap map in maps)
             {
-                MapLayout layout = LayoutOf(map);
-                List<StopCenter> centers = Centers(map, layout);
-                for (int a = 0; a < centers.Count; a++)
+                foreach (StopCenter stop in map.Centers)
                 {
-                    for (int b = a + 1; b < centers.Count; b++)
+                    float radius = map.Layout.DiameterOf(stop.Id) / 2f;
+                    Assert.That(stop.Center.x, Is.InRange(radius, MapLayout.CANVAS_WIDTH - radius), stop.Id.ToString());
+                    Assert.That(stop.Center.y, Is.InRange(radius, MapLayout.CANVAS_HEIGHT - radius), stop.Id.ToString());
+                    if (stop.Id.Floor >= map.Map.FloorCount)
                     {
-                        float needed = (layout.DiameterOf(centers[a].Id) + layout.DiameterOf(centers[b].Id)) / 2f;
-                        Assert.Greater(Vector2.Distance(centers[a].Center, centers[b].Center), needed, centers[a].Id + " and " + centers[b].Id);
+                        continue;
                     }
+
+                    float bandY = map.Layout.BandY(stop.Id.Index, map.Map.Floor(stop.Id.Floor).Count);
+                    Assert.That(stop.Center.y, Is.InRange(settings.BandTop - settings.NudgeY, settings.BandBottom + settings.NudgeY), stop.Id.ToString());
+                    Assert.That(stop.Center.y, Is.InRange(bandY - settings.NudgeY, bandY + settings.NudgeY), stop.Id.ToString());
+                    float floorX = map.Layout.FloorX(stop.Id.Floor);
+                    Assert.That(stop.Center.x, Is.InRange(floorX - settings.NudgeX, floorX + settings.NudgeX), stop.Id.ToString());
                 }
             }
         }
 
         [Test]
-        public void StopsOfAFloorKeepTheirOrderWithAStopWidthBetweenThem()
+        public void EveryStopOfAFloorIsWellRightOfEveryStopOfTheFloorBefore()
         {
-            foreach (ActMap map in Maps())
+            foreach (LaidOutMap map in maps)
             {
-                MapLayout layout = LayoutOf(map);
-                for (int floor = 1; floor <= map.FloorCount; floor++)
+                for (int floor = 2; floor <= map.Map.FloorCount; floor++)
                 {
-                    for (int index = 1; index < map.Floor(floor).Count; index++)
+                    foreach (MapStop right in map.Map.Floor(floor))
                     {
-                        float left = layout.CenterOf(new StopId(floor, index - 1), map.Floor(floor).Count).x;
-                        float right = layout.CenterOf(new StopId(floor, index), map.Floor(floor).Count).x;
-                        Assert.Greater(right - left, 2f * MapLayout.STOP_DIAMETER, "floor " + floor);
-                    }
-                }
-            }
-        }
-
-        [Test]
-        public void StopsOfNeighbouringFloorsKeepOneAndAHalfStopWidthsOfClearSpaceBetweenThem()
-        {
-            foreach (ActMap map in Maps())
-            {
-                MapLayout layout = LayoutOf(map);
-                for (int floor = 2; floor <= map.FloorCount; floor++)
-                {
-                    foreach (MapStop upper in map.Floor(floor))
-                    {
-                        foreach (MapStop lower in map.Floor(floor - 1))
+                        foreach (MapStop left in map.Map.Floor(floor - 1))
                         {
-                            float upperY = layout.CenterOf(upper.Id, map.Floor(floor).Count).y;
-                            float lowerY = layout.CenterOf(lower.Id, map.Floor(floor - 1).Count).y;
-                            float clear = lowerY - upperY - (layout.DiameterOf(upper.Id) + layout.DiameterOf(lower.Id)) / 2f;
-                            Assert.GreaterOrEqual(clear, CLEAR_ROWS, upper.Id + " over " + lower.Id);
+                            Assert.GreaterOrEqual(map.CenterOf(right.Id).x - map.CenterOf(left.Id).x, FLOOR_GAP, left.Id + " and " + right.Id);
                         }
                     }
                 }
@@ -98,35 +83,111 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void TheBossIsInTheMiddleAtTheTop()
+        public void TheBossIsAtItsPoint()
         {
-            ActMap map = Maps()[0];
-            MapLayout layout = LayoutOf(map);
-            Vector2 boss = layout.CenterOf(map.Boss.Id, 1);
+            LaidOutMap map = maps[0];
 
-            Assert.AreEqual(layout.Width / 2f, boss.x, 0.001f);
-            foreach (StopCenter stop in Centers(map, layout))
+            Assert.AreEqual(settings.BossCenter, map.CenterOf(map.Map.Boss.Id));
+        }
+
+        [Test]
+        public void TheStartIsLeftOfEveryStopOfFloorOne()
+        {
+            foreach (LaidOutMap map in maps)
             {
-                Assert.LessOrEqual(boss.y, stop.Center.y);
+                foreach (MapStop stop in map.Map.Floor(1))
+                {
+                    Assert.Less(map.Layout.StartPoint.x, map.CenterOf(stop.Id).x - MapLayout.STOP_DIAMETER / 2f, stop.Id.ToString());
+                }
             }
         }
 
         [Test]
-        public void TheStartPointIsBelowEveryStopOfFloorOne()
+        public void AFloorsStopsKeepTheirOrderFromTopToBottom()
         {
-            ActMap map = Maps()[0];
-            MapLayout layout = LayoutOf(map);
-
-            foreach (MapStop stop in map.Floor(1))
+            foreach (LaidOutMap map in maps)
             {
-                Assert.Greater(layout.StartPoint.y, layout.CenterOf(stop.Id, map.Floor(1).Count).y + MapLayout.STOP_DIAMETER);
+                for (int floor = 1; floor < map.Map.FloorCount; floor++)
+                {
+                    for (int index = 1; index < map.Map.Floor(floor).Count; index++)
+                    {
+                        float above = map.CenterOf(new StopId(floor, index - 1)).y;
+                        float below = map.CenterOf(new StopId(floor, index)).y;
+                        Assert.Greater(below, above, "floor " + floor);
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void NoTwoStopsAreCloserThanOneAndALittleStopWidths()
+        {
+            foreach (LaidOutMap map in maps)
+            {
+                List<StopCenter> centers = map.Centers;
+                for (int a = 0; a < centers.Count; a++)
+                {
+                    for (int b = a + 1; b < centers.Count; b++)
+                    {
+                        float needed = STOP_SPACING * (map.Layout.DiameterOf(centers[a].Id) + map.Layout.DiameterOf(centers[b].Id)) / 2f;
+                        Assert.GreaterOrEqual(Vector2.Distance(centers[a].Center, centers[b].Center), needed, centers[a].Id + " and " + centers[b].Id);
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void NoTwoRoadsCross()
+        {
+            foreach (LaidOutMap map in maps)
+            {
+                IReadOnlyList<MapRoad> roads = map.Roads.All;
+                for (int a = 0; a < roads.Count; a++)
+                {
+                    for (int b = a + 1; b < roads.Count; b++)
+                    {
+                        if (ShareAnEnd(roads[a], roads[b]) || !BoundsOf(roads[a]).Overlaps(BoundsOf(roads[b])))
+                        {
+                            continue;
+                        }
+
+                        Assert.IsFalse(Cross(roads[a], roads[b]), NameOf(roads[a]) + " crosses " + NameOf(roads[b]));
+                    }
+                }
+            }
+        }
+
+        [Test]
+        public void NoRoadRunsCloseToAStopItDoesNotJoin()
+        {
+            foreach (LaidOutMap map in maps)
+            {
+                foreach (MapRoad road in map.Roads.All)
+                {
+                    Rect bounds = BoundsOf(road);
+                    foreach (StopCenter stop in map.Centers)
+                    {
+                        if (stop.Id == road.To || (road.From.HasValue && stop.Id == road.From.Value))
+                        {
+                            continue;
+                        }
+
+                        float needed = map.Layout.DiameterOf(stop.Id) / 2f + ROAD_MARGIN;
+                        if (stop.Center.x < bounds.xMin - needed || stop.Center.x > bounds.xMax + needed)
+                        {
+                            continue;
+                        }
+
+                        Assert.GreaterOrEqual(DistanceToRoad(stop.Center, road), needed, NameOf(road) + " passes " + stop.Id);
+                    }
+                }
             }
         }
 
         [Test]
         public void AStopAlwaysStandsInTheSamePlace()
         {
-            MapLayout layout = new MapLayout(new MapLayoutSettings(), RunRules.BOSS_FLOOR);
+            var layout = new MapLayout(new MapLayoutSettings(), RunRules.BOSS_FLOOR);
             var id = new StopId(5, 2);
 
             Assert.AreEqual(layout.CenterOf(id, 4), layout.CenterOf(id, 4));
@@ -134,136 +195,111 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void NoLinkCrossesAnotherOnScreen()
+        public void EveryStopStaysClearOfTheScreensPanels()
         {
-            foreach (ActMap map in Maps())
+            foreach (LaidOutMap map in maps)
             {
-                MapLayout layout = LayoutOf(map);
-                for (int floor = 1; floor < map.FloorCount; floor++)
+                foreach (StopCenter stop in map.Centers)
                 {
-                    var segments = new List<(StopId from, StopId to)>();
-                    foreach (MapStop stop in map.Floor(floor))
+                    float radius = map.Layout.DiameterOf(stop.Id) / 2f;
+                    foreach (Rect panel in HUD_RECTS)
                     {
-                        foreach (StopId link in stop.Links)
-                        {
-                            segments.Add((stop.Id, link));
-                        }
-                    }
-
-                    for (int a = 0; a < segments.Count; a++)
-                    {
-                        for (int b = a + 1; b < segments.Count; b++)
-                        {
-                            if (segments[a].from == segments[b].from || segments[a].to == segments[b].to)
-                            {
-                                continue;
-                            }
-
-                            Assert.IsFalse(Crosses(map, layout, segments[a], segments[b]), "floor " + floor);
-                        }
+                        Vector2 nearest = new Vector2(Mathf.Clamp(stop.Center.x, panel.xMin, panel.xMax), Mathf.Clamp(stop.Center.y, panel.yMin, panel.yMax));
+                        Assert.GreaterOrEqual(Vector2.Distance(nearest, stop.Center), radius, stop.Id + " under the panel at " + panel);
                     }
                 }
             }
         }
 
-        [Test]
-        public void NoLinkRunsThroughAStopItDoesNotConnect()
+        private static bool ShareAnEnd(MapRoad first, MapRoad second)
         {
-            foreach (ActMap map in Maps())
-            {
-                MapLayout layout = LayoutOf(map);
-                List<StopCenter> centers = Centers(map, layout);
-                foreach (MapStop stop in map.Floor(1))
-                {
-                    AssertClear(layout, centers, null, stop.Id, layout.StartPoint, layout.CenterOf(stop.Id, map.Floor(1).Count));
-                }
+            return first.From == second.From || first.To == second.To || first.From == second.To || second.From == first.To;
+        }
 
-                for (int floor = 1; floor < map.FloorCount; floor++)
+        private static string NameOf(MapRoad road)
+        {
+            return (road.From.HasValue ? road.From.Value.ToString() : "start") + "->" + road.To;
+        }
+
+        private static Rect BoundsOf(MapRoad road)
+        {
+            Vector2 min = road.Points[0];
+            Vector2 max = road.Points[0];
+            foreach (Vector2 point in road.Points)
+            {
+                min = Vector2.Min(min, point);
+                max = Vector2.Max(max, point);
+            }
+
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        private static bool Cross(MapRoad first, MapRoad second)
+        {
+            for (int i = 1; i < first.Points.Count; i++)
+            {
+                for (int j = 1; j < second.Points.Count; j++)
                 {
-                    foreach (MapStop stop in map.Floor(floor))
+                    if (SegmentsCross(first.Points[i - 1], first.Points[i], second.Points[j - 1], second.Points[j]))
                     {
-                        foreach (StopId link in stop.Links)
-                        {
-                            AssertClear(layout, centers, stop.Id, link, layout.CenterOf(stop.Id, map.Floor(floor).Count), layout.CenterOf(link, map.Floor(link.Floor).Count));
-                        }
+                        return true;
                     }
                 }
             }
+
+            return false;
         }
 
-        [Test]
-        public void TheScrollOffsetPutsTheFocusThatFarUpTheViewAndStaysInsideTheMap()
+        private static bool SegmentsCross(Vector2 a, Vector2 b, Vector2 c, Vector2 d)
         {
-            Assert.AreEqual(400f, MapScroller.TargetOffset(1000f, 800f, 2400f, 0.25f), 0.001f, "the focus a quarter of the way up");
-            Assert.AreEqual(0f, MapScroller.TargetOffset(100f, 800f, 2400f, 0.25f), 0.001f, "not above the top of the map");
-            Assert.AreEqual(1600f, MapScroller.TargetOffset(2300f, 800f, 2400f, 0.25f), 0.001f, "not below the bottom of the map");
-            Assert.AreEqual(0f, MapScroller.TargetOffset(500f, 800f, 600f, 0.25f), 0.001f, "a map shorter than the view does not scroll");
-        }
-
-        private List<ActMap> Maps()
-        {
-            var maps = new List<ActMap>();
-            for (int seed = 1; seed <= SEEDS; seed++)
-            {
-                maps.Add(RunState.Start(content, seed).Map);
-            }
-
-            return maps;
-        }
-
-        private static MapLayout LayoutOf(ActMap map)
-        {
-            return new MapLayout(new MapLayoutSettings(), map.FloorCount);
-        }
-
-        private static List<StopCenter> Centers(ActMap map, MapLayout layout)
-        {
-            var centers = new List<StopCenter>();
-            for (int floor = 1; floor <= map.FloorCount; floor++)
-            {
-                foreach (MapStop stop in map.Floor(floor))
-                {
-                    centers.Add(new StopCenter(stop.Id, layout.CenterOf(stop.Id, map.Floor(floor).Count)));
-                }
-            }
-
-            return centers;
-        }
-
-        /// <summary>Asserts every stop but the link's own two ends is a stop's radius and a margin away from the link.</summary>
-        private static void AssertClear(MapLayout layout, List<StopCenter> centers, StopId? from, StopId to, Vector2 start, Vector2 end)
-        {
-            foreach (StopCenter stop in centers)
-            {
-                if (stop.Id == to || (from.HasValue && stop.Id == from.Value))
-                {
-                    continue;
-                }
-
-                float distance = DistanceToSegment(stop.Center, start, end);
-                Assert.GreaterOrEqual(distance, layout.DiameterOf(stop.Id) / 2f + LINK_MARGIN, "the link to " + to + " passes " + stop.Id);
-            }
-        }
-
-        private static float DistanceToSegment(Vector2 point, Vector2 start, Vector2 end)
-        {
-            Vector2 along = end - start;
-            float t = Mathf.Clamp01(Vector2.Dot(point - start, along) / along.sqrMagnitude);
-            return Vector2.Distance(point, start + along * t);
-        }
-
-        private static bool Crosses(ActMap map, MapLayout layout, (StopId from, StopId to) first, (StopId from, StopId to) second)
-        {
-            Vector2 a = layout.CenterOf(first.from, map.Floor(first.from.Floor).Count);
-            Vector2 b = layout.CenterOf(first.to, map.Floor(first.to.Floor).Count);
-            Vector2 c = layout.CenterOf(second.from, map.Floor(second.from.Floor).Count);
-            Vector2 d = layout.CenterOf(second.to, map.Floor(second.to.Floor).Count);
             return Side(a, b, c) * Side(a, b, d) < 0f && Side(c, d, a) * Side(c, d, b) < 0f;
         }
 
         private static float Side(Vector2 from, Vector2 to, Vector2 point)
         {
             return (to.x - from.x) * (point.y - from.y) - (to.y - from.y) * (point.x - from.x);
+        }
+
+        private static float DistanceToRoad(Vector2 point, MapRoad road)
+        {
+            float nearest = float.MaxValue;
+            for (int i = 1; i < road.Points.Count; i++)
+            {
+                Vector2 start = road.Points[i - 1];
+                Vector2 along = road.Points[i] - start;
+                float t = Mathf.Clamp01(Vector2.Dot(point - start, along) / along.sqrMagnitude);
+                nearest = Mathf.Min(nearest, Vector2.Distance(point, start + along * t));
+            }
+
+            return nearest;
+        }
+
+        /// <summary>A map with its layout, its roads and every stop's centre.</summary>
+        private sealed class LaidOutMap
+        {
+            public LaidOutMap(ActMap map, MapLayoutSettings settings)
+            {
+                Map = map;
+                Layout = new MapLayout(settings, map.FloorCount);
+                Roads = new MapRoads(map, Layout);
+                for (int floor = 1; floor <= map.FloorCount; floor++)
+                {
+                    foreach (MapStop stop in map.Floor(floor))
+                    {
+                        Centers.Add(new StopCenter(stop.Id, CenterOf(stop.Id)));
+                    }
+                }
+            }
+
+            public ActMap Map { get; }
+            public MapLayout Layout { get; }
+            public MapRoads Roads { get; }
+            public List<StopCenter> Centers { get; } = new List<StopCenter>();
+
+            public Vector2 CenterOf(StopId id)
+            {
+                return Layout.CenterOf(id, Map.Floor(id.Floor).Count);
+            }
         }
 
         private readonly struct StopCenter

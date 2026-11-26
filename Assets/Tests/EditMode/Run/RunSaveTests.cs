@@ -140,6 +140,11 @@ namespace Autobattler.Run.Tests
         {
             RunState run = NewRun(4);
             GoToBoss(run);
+            foreach ((Slot slot, OwnedUnit _) in run.Prep.Roster.Occupied())
+            {
+                run.Prep.Roster.Remove(slot);
+            }
+
             PlaceUnit(run, BoardSlot(0));
             run.ResolveFight(bossResult, bossResult == FightOutcome.Loss ? new[] { BoardSlot(0) } : null);
             if (run.Phase == RunPhase.Fallen)
