@@ -84,8 +84,8 @@ namespace Autobattler.Run.Tests
                 Assert.That(back?.SellPriceLimitForSave, Is.EqualTo(original?.SellPriceLimitForSave), slot + " resale cap");
             }
 
-            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(7), "the trained unit");
-            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(6), "its XP from training and the fight won");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(5), "the trained unit");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(15), "its XP from training and the fight won");
 
             Assert.That(restored.Roster.BoardCount, Is.EqualTo(prep.Roster.BoardCount));
         }

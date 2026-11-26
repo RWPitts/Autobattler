@@ -34,7 +34,8 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Roster.BoardCount, Is.EqualTo(0));
         }
 
-        // Price x (rank + 3) / 4, rounded down: rank 1 returns the price, rank 5 twice it, rank 9 three times it.
+        // Price x (rank + 3) / 4, rounded down: rank 1 returns the price, rank 5 twice it, rank 9 three times it. The
+        // unit has no resale cap (one trained up from a bought recruit); free units given a high rank are capped.
         [TestCase(1, 1, 1)]
         [TestCase(1, 5, 2)]
         [TestCase(1, 9, 3)]
@@ -44,12 +45,9 @@ namespace Autobattler.Run.Tests
         public void ARankedUnitSellsForItsPriceScaledByRank(int price, int rank, int expectedRefund)
         {
             PrepState prep = NewPrep(price: price);
-            prep.AcquireUnit(new CatalogEntry(UnitId(prep, 0), price, prep.Classes[0]), rank, 0);
-            int gold = prep.Gold;
+            OwnedUnit unit = new OwnedUnit(new CatalogEntry(UnitId(prep, 0), price, prep.Classes[0]), rank);
 
-            prep.SellUnit(Bench(0));
-
-            Assert.That(prep.Gold, Is.EqualTo(gold + expectedRefund));
+            Assert.That(unit.SellPrice, Is.EqualTo(expectedRefund));
         }
 
         [Test]

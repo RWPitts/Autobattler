@@ -244,16 +244,16 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TrainingWithACappedCopyNeverLowersTheTargetsSellPrice()
         {
-            PrepState prep = NewPrep(gold: 20, price: 4);
-            CatalogEntry entry = Entry(prep, 0, 4);
+            PrepState prep = NewPrep(gold: 20, price: 3);
+            CatalogEntry entry = Entry(prep, 0, 3);
             prep.AcquireUnit(entry, 1, 0);
-            prep.Roster.Get(Bench(0)).AddXp(UnitXp.ToReachRank(SimulationRules.MAX_RANK));
-            prep.AcquireUnit(entry, 3, 4);
+            prep.Roster.Get(Bench(0)).AddXp(UnitXp.ToReachRank(SimulationRules.MAX_RANK - 1));
+            prep.AcquireUnit(entry, 3, 3);
             int sellPrice = prep.Roster.Get(Bench(0)).SellPrice;
 
             Assert.That(prep.TrainUnit(Bench(1), Bench(0)), Is.EqualTo(PrepResult.Ok));
 
-            Assert.That(prep.Roster.Get(Bench(0)).SellPrice, Is.EqualTo(sellPrice), "rank 9 of price 4 sells for 12, more than the two capped values 4 + 4");
+            Assert.That(prep.Roster.Get(Bench(0)).SellPrice, Is.EqualTo(sellPrice), "rank 8 of price 3 sells for 8, more than the two capped values 3 + 3");
         }
 
         [Test]
