@@ -329,6 +329,7 @@
     right: 40px;
     top: 100px;
     width: 390px;
+    border-width: 2px;
     border-color: rgb(200, 110, 255);
 }
 

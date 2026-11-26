@@ -61,7 +61,7 @@
 
 .chip--level {
     width: 340px;
-    padding: 0 16px;
+    padding: 0 22px;
 }
 
 .level-row {

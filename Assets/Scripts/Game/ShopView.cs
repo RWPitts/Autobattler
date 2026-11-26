@@ -229,11 +229,13 @@ namespace Autobattler
                 {
                     Button.style.backgroundColor = settings.FrostFill;
                     Button.style.borderTopColor = Button.style.borderBottomColor = Button.style.borderLeftColor = Button.style.borderRightColor = settings.FrostBorder;
+                    Button.style.borderTopWidth = Button.style.borderBottomWidth = Button.style.borderLeftWidth = Button.style.borderRightWidth = settings.FrostBorderWidth;
                 }
                 else
                 {
                     Button.style.backgroundColor = StyleKeyword.Null;
                     Button.style.borderTopColor = Button.style.borderBottomColor = Button.style.borderLeftColor = Button.style.borderRightColor = StyleKeyword.Null;
+                    Button.style.borderTopWidth = Button.style.borderBottomWidth = Button.style.borderLeftWidth = Button.style.borderRightWidth = StyleKeyword.Null;
                 }
             }
 

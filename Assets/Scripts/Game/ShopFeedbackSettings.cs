@@ -22,6 +22,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The border colour of a card while the shop is frozen.")]
         private Color frostBorder = new Color(0.75f, 0.92f, 1f, 1f);
 
+        [SerializeField, Min(1f), Tooltip("The border width, in pixels, of a card while the shop is frozen.")]
+        private float frostBorderWidth = 2f;
+
         [SerializeField, Tooltip("The colour of the sparkles that burst off the cards when the shop freezes.")]
         private Color frostSparkle = new Color(0.8f, 0.95f, 1f, 1f);
 
@@ -48,6 +51,7 @@ namespace Autobattler
         public float SlideDistance => slideDistance;
         public Color FrostFill => frostFill;
         public Color FrostBorder => frostBorder;
+        public float FrostBorderWidth => frostBorderWidth;
         public Color FrostSparkle => frostSparkle;
         public int FrostSparkleCount => frostSparkleCount;
         public float FrostSparkleSpeed => frostSparkleSpeed;
