@@ -67,7 +67,7 @@ namespace Autobattler
         /// </summary>
         public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false)
         {
-            return new InspectorSubject(asset.ToDefinition(), unit.Rank, asset.PortraitSprite, tint, GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded);
+            return new InspectorSubject(asset.ToDefinition(), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded);
         }
 
         /// <summary>A shop card, as a recruit at the party level's recruit rank with its price; when the player already owns the unit, it says what training with the copy would give.</summary>
@@ -75,7 +75,7 @@ namespace Autobattler
         {
             int rank = RunRules.RecruitRankAtPartyLevel(partyLevel);
             string hint = isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(rank)) : null;
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, tint, GameText.Format("inspector.shop_card", card.Price), false, false, hint);
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.shop_card", card.Price), false, false, hint);
         }
 
         /// <summary>A unit a reward or the merchant offers, at its rank: it shows its price (or that it is free), and what training with it would give when the player owns the unit.</summary>
@@ -83,13 +83,13 @@ namespace Autobattler
         {
             string note = offer.Price == 0 ? GameText.Get("inspector.offer_free") : GameText.Format("inspector.offer_cost", offer.Price);
             string hint = isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(offer.Rank)) : null;
-            return new InspectorSubject(asset.ToDefinition(), offer.Rank, asset.PortraitSprite, tint, note, false, false, hint);
+            return new InspectorSubject(asset.ToDefinition(), offer.Rank, asset.PortraitSprite, asset.IconTint(tint), note, false, false, hint);
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>
         public static InspectorSubject Enemy(UnitAsset asset, int rank, Color tint)
         {
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, tint, GameText.Get("inspector.enemy"), true, false);
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.enemy"), true, false);
         }
 
         /// <summary>A unit of the fight on screen (either team), read-only.</summary>

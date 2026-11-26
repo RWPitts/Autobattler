@@ -198,7 +198,8 @@ namespace Autobattler
                 return;
             }
 
-            UnitIcons.ShowShape(card.Icon, loop.Catalog.Get(entry.Id).PortraitSprite, loop.PlayerColor);
+            UnitAsset asset = loop.Catalog.Get(entry.Id);
+            UnitIcons.ShowShape(card.Icon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
             card.Name.text = GameText.Get(entry.Id);
             ClassBand.Show(card.Button, entry.Class);
             card.Class.text = ClassText.NameOf(entry.Class);
@@ -238,6 +239,11 @@ namespace Autobattler
                 copy.style.marginLeft = copy.style.marginRight = copy.style.marginTop = copy.style.marginBottom = 0f;
                 copy.style.backgroundColor = Button.resolvedStyle.backgroundColor;
                 copy.style.borderTopColor = copy.style.borderBottomColor = copy.style.borderLeftColor = copy.style.borderRightColor = Button.resolvedStyle.borderTopColor;
+                ClassBand.Copy(Button, copy);
+
+                var band = new VisualElement();
+                band.AddToClassList("class-band");
+                copy.Add(band);
 
                 var top = new VisualElement();
                 top.AddToClassList("card-top");

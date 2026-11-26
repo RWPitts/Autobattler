@@ -56,7 +56,7 @@ namespace Autobattler
 
             var icon = new VisualElement { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("team-icon");
-            UnitIcons.ShowShape(icon, placement.Unit.PortraitSprite, tint);
+            UnitIcons.ShowShape(icon, placement.Unit.PortraitSprite, placement.Unit.IconTint(tint));
             row.Add(icon);
 
             var name = new Label(GameText.Get(placement.Unit.NameKey)) { pickingMode = PickingMode.Ignore };

@@ -130,7 +130,7 @@ namespace Autobattler
             }
 
             UnitFinalState state = result.Units[nearest];
-            unit = new FightUnitInfo(state.Definition, state.Rank, views[nearest].PortraitSprite, views[nearest].TeamColor, state.Team == Team.TeamB);
+            unit = new FightUnitInfo(state.Definition, state.Rank, views[nearest].PortraitSprite, views[nearest].IconTint, state.Team == Team.TeamB);
             return true;
         }
 

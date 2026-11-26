@@ -135,7 +135,8 @@ namespace Autobattler
                     continue;
                 }
 
-                UnitIcons.ShowShape(elements.Icon, loop.Catalog.Get(unit.Entry.Id).PortraitSprite, loop.PlayerColor);
+                UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
+                UnitIcons.ShowShape(elements.Icon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
                 UnitIcons.ShowRank(elements.Rank, unit.Rank);
                 elements.Wound.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
             }

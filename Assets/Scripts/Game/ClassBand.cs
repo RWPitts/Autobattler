@@ -21,6 +21,15 @@ namespace Autobattler
             }
         }
 
+        /// <summary>Gives a copy of a card the same class band as the card.</summary>
+        public static void Copy(VisualElement from, VisualElement to)
+        {
+            foreach (string styleClass in styleClasses)
+            {
+                to.EnableInClassList(styleClass, from.ClassListContains(styleClass));
+            }
+        }
+
         private static string[] BuildStyleClasses()
         {
             var classes = (UnitClass[])Enum.GetValues(typeof(UnitClass));

@@ -38,6 +38,7 @@ namespace Autobattler
             price = Label("card-price");
             top.Add(icon);
             top.Add(price);
+            button.Add(Child("class-band"));
             button.Add(top);
 
             name = Label("card-name");
@@ -56,6 +57,7 @@ namespace Autobattler
         public void ShowTaken()
         {
             button.AddToClassList(EMPTY_CLASS);
+            ClassBand.Show(button, null);
         }
 
         /// <param name="actionText">What pressing the card does ("Buy", "Take").</param>
@@ -65,7 +67,8 @@ namespace Autobattler
         {
             button.RemoveFromClassList(EMPTY_CLASS);
             button.EnableInClassList(BLOCKED_CLASS, isBlocked);
-            UnitIcons.ShowShape(icon, asset.PortraitSprite, tint);
+            UnitIcons.ShowShape(icon, asset.PortraitSprite, asset.IconTint(tint));
+            ClassBand.Show(button, asset.UnitClass);
             price.text = offer.Price > 0 ? GameText.Format("price.format", offer.Price) : GameText.Get("reward.free");
             price.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
             name.text = GameText.Get(asset.NameKey);

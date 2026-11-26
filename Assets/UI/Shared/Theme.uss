@@ -39,10 +39,16 @@
     --class-warlock: #9B5BD4;
     --class-barbarian: #E2603F;
     --class-monster: #A08B74;
+    --focus-ring: #FFFFFF;
 
     --font-title: url("../../Art/UI/Fonts/LilitaOne-Regular SDF.asset");
     --font-body: url("../../Art/UI/Fonts/Nunito-SemiBold SDF.asset");
     --font-strong: url("../../Art/UI/Fonts/Nunito-ExtraBold SDF.asset");
     -unity-font-definition: var(--font-body);
     color: var(--cream);
+}
+
+/* A white frame on the focused button, only after keyboard or gamepad navigation (FocusRing adds .focus-visible). */
+.focus-visible Button:focus {
+    border-color: var(--focus-ring);
 }

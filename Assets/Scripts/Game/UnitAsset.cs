@@ -93,6 +93,9 @@ namespace Autobattler
         public Sprite BodySprite => bodySprite;
         public GameObject CharacterPrefab => characterPrefab;
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : bodySprite;
+
+        /// <summary>The tint for this unit's UI icon: a character portrait shows in its own colours, a plain shape takes the team colour.</summary>
+        public Color IconTint(Color teamColor) => portraitSprite != null ? Color.white : teamColor;
         public UnitEffects Effects => effects;
 
         /// <summary>The battle-only unit this unit's ability grows (a Grove Keeper's treant), or null.</summary>

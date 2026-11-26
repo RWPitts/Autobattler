@@ -208,6 +208,9 @@ namespace Autobattler
         public Sprite BodySprite => body.sprite;
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : body.sprite;
 
+        /// <summary>The tint for this unit's UI icon: a character keeps its own colours, a plain shape takes the team colour.</summary>
+        public Color IconTint => visualRoot != null && visualRoot != body.transform ? Color.white : teamColor;
+
         /// <summary>Whether the unit is still standing on the board: not dying and not gone.</summary>
         public bool IsOnField => gameObject.activeInHierarchy && !isDying;
 

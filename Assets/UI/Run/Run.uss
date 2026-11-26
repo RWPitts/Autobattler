@@ -625,6 +625,10 @@
 }
 
 /* An offer sits on the cream panel card, so it takes the deeper cream to stand out from it. */
+.offer-card .class-band {
+    margin: -12px -12px 4px -12px;
+}
+
 .shop-card.offer-card {
     background-color: var(--cream-2);
 }

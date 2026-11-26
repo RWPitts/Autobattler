@@ -1091,6 +1091,7 @@ GameObject:
   - component: {fileID: 1643979799}
   - component: {fileID: 1643979798}
   - component: {fileID: 1643979797}
+  - component: {fileID: 1643979800}
   m_Layer: 0
   m_Name: MapUI
   m_TagString: Untagged
@@ -1242,6 +1243,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1643979800
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1643979796}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5b3d80765522f749bb9406aa50d324f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.FocusRing
+  document: {fileID: 1643979798}
 --- !u!114 &1796999688
 MonoBehaviour:
   m_ObjectHideFlags: 0

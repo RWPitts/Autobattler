@@ -32,8 +32,7 @@
     transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.speed-button:hover,
-.speed-button:focus {
+.speed-button:hover {
     background-color: var(--button-hover);
     translate: 0 -2px;
 }
@@ -49,8 +48,7 @@
     background-color: var(--gold);
 }
 
-.speed-button--selected:hover,
-.speed-button--selected:focus {
+.speed-button--selected:hover {
     background-color: var(--gold-hi);
 }
 
@@ -223,8 +221,7 @@
     transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.continue-button:hover,
-.continue-button:focus {
+.continue-button:hover {
     background-color: var(--gold-hi);
     translate: 0 -2px;
 }
@@ -240,8 +237,7 @@
     background-color: var(--button);
 }
 
-.replay-button:hover,
-.replay-button:focus {
+.replay-button:hover {
     background-color: var(--button-hover);
     translate: 0 -2px;
 }
@@ -434,16 +430,14 @@
     transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.fallen-button:hover,
-.fallen-button:focus {
+.fallen-button:hover {
     translate: 0 -2px;
 }
 
 /* Pressed, and the chosen one of the pair stays pressed in */
 .fallen-button:active,
 .fallen-button--chosen,
-.fallen-button--chosen:hover,
-.fallen-button--chosen:focus {
+.fallen-button--chosen:hover {
     translate: 0 2px;
     border-bottom-width: 3px;
 }
@@ -454,8 +448,7 @@
     background-color: var(--gold);
 }
 
-.fallen-button--back:hover,
-.fallen-button--back:focus {
+.fallen-button--back:hover {
     background-color: var(--gold-hi);
 }
 
@@ -469,8 +462,7 @@
     background-color: var(--button);
 }
 
-.fallen-button--let-go:hover,
-.fallen-button--let-go:focus {
+.fallen-button--let-go:hover {
     background-color: var(--button-hover);
 }
 

@@ -121,5 +121,26 @@ namespace Autobattler.Tests
             effect.FindPropertyRelative("amount").intValue = amount;
             effect.FindPropertyRelative("radius").intValue = radius;
         }
+
+        [Test]
+        public void ACharacterPortraitShowsInItsOwnColours()
+        {
+            var texture = new Texture2D(4, 4);
+            Sprite portrait = Sprite.Create(texture, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f));
+            SerializedObject serialized = new SerializedObject(asset);
+            serialized.FindProperty("portraitSprite").objectReferenceValue = portrait;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            Assert.AreEqual(Color.white, asset.IconTint(Color.blue));
+
+            Object.DestroyImmediate(portrait);
+            Object.DestroyImmediate(texture);
+        }
+
+        [Test]
+        public void APlainShapeTakesTheTeamColour()
+        {
+            Assert.AreEqual(Color.blue, asset.IconTint(Color.blue));
+        }
     }
 }

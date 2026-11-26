@@ -170,7 +170,7 @@ namespace Autobattler
 
             var icon = new VisualElement { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("fallen-icon");
-            UnitIcons.ShowShape(icon, asset.PortraitSprite, loop.PlayerColor);
+            UnitIcons.ShowShape(icon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
             root.Add(icon);
 
             var info = new VisualElement { pickingMode = PickingMode.Ignore };
