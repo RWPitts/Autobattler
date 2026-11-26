@@ -9,7 +9,7 @@
 .hearts-icon {
     width: 40px;
     height: 40px;
-    background-image: url("../../Art/Temp/Temp_Heart.png");
+    background-image: url("../../Art/UI/Heart.png");
     -unity-background-image-tint-color: rgb(235, 70, 80);
 }
 

@@ -12,7 +12,7 @@ namespace Autobattler
     {
         [Header("Links")]
         [SerializeField, Tooltip("A link between two stops that cannot be taken now.")]
-        private Color dimLinkColor = new Color(0.55f, 0.6f, 0.75f, 0.3f);
+        private Color dimLinkColor = new Color(0.275f, 0.373f, 0.471f, 1f);
 
         [SerializeField, Min(1f), Tooltip("Pixels across of a link that cannot be taken now.")]
         private float dimLinkWidth = 3f;

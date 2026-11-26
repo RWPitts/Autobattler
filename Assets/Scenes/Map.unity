@@ -1117,7 +1117,7 @@ MonoBehaviour:
   menus: {fileID: 32194367}
   toastSeconds: 1.8
   map:
-    dimLinkColor: {r: 0.55, g: 0.6, b: 0.75, a: 0.3}
+    dimLinkColor: {r: 0.275, g: 0.373, b: 0.471, a: 1}
     dimLinkWidth: 3
     openLinkColor: {r: 1, g: 0.84, b: 0.25, a: 0.9}
     openLinkWidth: 5
