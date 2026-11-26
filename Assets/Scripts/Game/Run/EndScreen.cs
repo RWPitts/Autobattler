@@ -36,8 +36,8 @@ namespace Autobattler
         [SerializeField, Tooltip("The colours the particles of a win take, in turn.")]
         private Color[] victoryColors =
         {
-            new Color(1f, 0.84f, 0.25f, 1f),
-            new Color(1f, 1f, 1f, 1f),
+            new Color(0.949f, 0.702f, 0.239f, 1f),
+            new Color(1f, 0.945f, 0.839f, 1f),
             new Color(0.55f, 0.8f, 1f, 1f),
             new Color(1f, 0.6f, 0.4f, 1f),
         };
@@ -46,8 +46,8 @@ namespace Autobattler
         private Color[] defeatColors =
         {
             new Color(0.55f, 0.2f, 0.22f, 1f),
-            new Color(0.4f, 0.42f, 0.5f, 1f),
-            new Color(0.25f, 0.25f, 0.3f, 1f),
+            new Color(0.21f, 0.2f, 0.37f, 1f),
+            new Color(0.102f, 0.078f, 0.149f, 1f),
         };
 
         public float BannerPopSeconds => bannerPopSeconds;

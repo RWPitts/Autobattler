@@ -29,6 +29,16 @@
     --camp: #6ED278;
     --boss: #C86EFF;
 
+    --class-paladin: #8FB8E8;
+    --class-rogue: #6E7389;
+    --class-druid: #4FA36A;
+    --class-wizard: #5B6FE0;
+    --class-cleric: #F2A7C3;
+    --class-ranger: #C98A4B;
+    --class-warlock: #9B5BD4;
+    --class-barbarian: #E2603F;
+    --class-monster: #A08B74;
+
     --font-title: url("../../Art/UI/Fonts/LilitaOne-Regular SDF.asset");
     --font-body: url("../../Art/UI/Fonts/Nunito-SemiBold SDF.asset");
     --font-strong: url("../../Art/UI/Fonts/Nunito-ExtraBold SDF.asset");

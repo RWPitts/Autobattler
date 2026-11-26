@@ -18,7 +18,7 @@ namespace Autobattler
         private float flashSeconds = 0.25f;
 
         [SerializeField, Tooltip("Colour of the flash, the ring, the particles and the XP number.")]
-        private Color burstColor = new Color(1f, 0.92f, 0.5f, 1f);
+        private Color burstColor = new Color(1f, 0.827f, 0.431f, 1f);
 
         [SerializeField, Range(0f, 1f), Tooltip("How opaque the flash over the trained unit's place is at its start (the burst colour's own alpha is multiplied by this).")]
         private float flashAlpha = 0.8f;

@@ -1117,11 +1117,11 @@ MonoBehaviour:
   menus: {fileID: 32194367}
   toastSeconds: 1.8
   map:
-    dimLinkColor: {r: 0.275, g: 0.373, b: 0.471, a: 1}
+    dimLinkColor: {r: 0.36, g: 0.34, b: 0.58, a: 1}
     dimLinkWidth: 3
-    openLinkColor: {r: 1, g: 0.84, b: 0.25, a: 0.9}
+    openLinkColor: {r: 0.949, g: 0.702, b: 0.239, a: 0.9}
     openLinkWidth: 5
-    arrivalLinkColor: {r: 1, g: 1, b: 1, a: 1}
+    arrivalLinkColor: {r: 1, g: 0.945, b: 0.839, a: 1}
     arrivalLinkWidth: 7
     pulsePeriodSeconds: 1.2
     pulseScale: 1.12
@@ -1132,7 +1132,7 @@ MonoBehaviour:
     arrivalBurstSpeed: 210
     arrivalBurstSize: 8
     arrivalBurstSeconds: 0.6
-    arrivalColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+    arrivalColor: {r: 1, g: 0.827, b: 0.431, a: 1}
     arrivalRingSize: 130
     scrollFocusFromBottom: 0.35
     scrollSeconds: 0.6
@@ -1176,7 +1176,7 @@ MonoBehaviour:
     burstSpeed: 240
     burstSize: 9
     burstSeconds: 0.6
-    goldColor: {r: 1, g: 0.84, b: 0.25, a: 1}
+    goldColor: {r: 0.949, g: 0.702, b: 0.239, a: 1}
     xpColor: {r: 0.55, g: 0.8, b: 1, a: 1}
     heartColor: {r: 1, g: 0.45, b: 0.5, a: 1}
     unitColor: {r: 0.5, g: 1, b: 0.6, a: 1}
@@ -1196,14 +1196,14 @@ MonoBehaviour:
     burstSize: 12
     burstSeconds: 1.3
     victoryColors:
-    - {r: 1, g: 0.84, b: 0.25, a: 1}
-    - {r: 1, g: 1, b: 1, a: 1}
+    - {r: 0.949, g: 0.702, b: 0.239, a: 1}
+    - {r: 1, g: 0.945, b: 0.839, a: 1}
     - {r: 0.55, g: 0.8, b: 1, a: 1}
     - {r: 1, g: 0.6, b: 0.4, a: 1}
     defeatColors:
     - {r: 0.55, g: 0.2, b: 0.22, a: 1}
-    - {r: 0.4, g: 0.42, b: 0.5, a: 1}
-    - {r: 0.25, g: 0.25, b: 0.3, a: 1}
+    - {r: 0.21, g: 0.2, b: 0.37, a: 1}
+    - {r: 0.102, g: 0.078, b: 0.149, a: 1}
 --- !u!114 &1643979798
 MonoBehaviour:
   m_ObjectHideFlags: 0

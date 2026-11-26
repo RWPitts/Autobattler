@@ -19,7 +19,7 @@ namespace Autobattler
         private float coinSize = 18f;
 
         [SerializeField, Tooltip("Colour of a coin.")]
-        private Color coinColor = new Color(1f, 0.84f, 0.25f, 1f);
+        private Color coinColor = new Color(0.949f, 0.702f, 0.239f, 1f);
 
         [SerializeField, Min(0.05f), Tooltip("Real seconds a coin takes to fly to the gold counter.")]
         private float flySeconds = 0.35f;

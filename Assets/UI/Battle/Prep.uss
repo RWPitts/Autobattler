@@ -1,5 +1,6 @@
 /* The prep half of the battle screen. Laid out for 1920x1080: the board (drawn in the world) fills the middle,
-   the top bar sits above it, the bench and the shop row below it, the inspector on its right. */
+   the top bar sits above it, the bench and the shop row below it, the inspector on its right. Storybook Shards
+   (Docs/ArtDirection.md): dark ink-framed chips on top, cream unit cards with a class band below, gold buttons. */
 
 .prep-root {
     position: absolute;
@@ -25,11 +26,14 @@
     margin-right: 12px;
     padding: 0 18px;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.5);
-    border-radius: 32px;
+    background-color: var(--panel);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 16px;
     font-size: 28px;
-    color: var(--text-light-2);
-    -unity-font-style: bold;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
 
@@ -39,7 +43,7 @@
 
 .chip--gold {
     width: 190px;
-    color: rgb(255, 214, 64);
+    color: var(--gold);
 }
 
 .chip--hearts {
@@ -61,7 +65,7 @@
 
 .chip--level {
     width: 340px;
-    padding: 0 22px;
+    padding: 0 20px;
 }
 
 .level-row {
@@ -70,9 +74,9 @@
 }
 
 .level-text {
-    font-size: 26px;
-    color: var(--text-light-2);
-    -unity-font-style: bold;
+    font-size: 24px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
 }
 
 .level-text--xp {
@@ -80,45 +84,55 @@
 }
 
 .xp-track {
-    height: 12px;
-    margin-top: 4px;
+    height: 14px;
+    margin-top: 3px;
     background-color: var(--panel-deep);
-    border-radius: 6px;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 7px;
+    overflow: hidden;
 }
 
 .xp-fill {
     width: 0;
-    height: 12px;
+    height: 10px;
     background-color: var(--gold);
-    border-radius: 6px;
+    border-radius: 5px;
 }
 
+/* Fight is the screen's main call to action, so it is the gold primary button. */
 .fight-button {
     width: 300px;
     height: 68px;
     margin: 0;
     padding: 0;
     font-size: 40px;
-    color: rgb(255, 255, 255);
-    background-color: rgb(56, 160, 88);
-    border-width: 0;
-    border-radius: 8px;
-    -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    color: var(--ink);
+    background-color: var(--gold);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.fight-button:hover {
-    background-color: rgb(76, 186, 108);
+.fight-button:hover,
+.fight-button:focus {
+    background-color: var(--gold-hi);
+    translate: 0 -2px;
 }
 
 .fight-button:active {
-    background-color: rgb(44, 128, 70);
-    scale: 0.97 0.97;
+    background-color: var(--gold-dark);
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .fight-button:disabled {
     opacity: 0.35;
+    translate: 0 0;
 }
 
 /* Board labels and hint */
@@ -128,8 +142,10 @@
     top: 100px;
     width: 324px;
     font-size: 30px;
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--ink);
 }
 
 .board-label--enemy {
@@ -154,8 +170,8 @@
 .threat-box__name {
     white-space: normal;
     font-size: 24px;
-    -unity-font-style: bold;
     color: rgb(255, 196, 90);
+    -unity-font-definition: var(--font-title);
 }
 
 .threat-box__line {
@@ -180,11 +196,11 @@
     position: absolute;
     display: none;
     border-width: 4px;
-    border-radius: 8px;
+    border-radius: 10px;
 }
 
 .board-marker--selection {
-    border-color: rgb(255, 214, 64);
+    border-color: var(--gold);
 }
 
 .board-marker--cursor {
@@ -192,7 +208,7 @@
     background-color: rgba(120, 225, 150, 0.22);
 }
 
-/* Bench */
+/* Bench: an empty slot is a dark well, a slot with a unit is a small cream card with its class band. */
 
 .bench {
     position: absolute;
@@ -210,14 +226,23 @@
     margin: 0 4px;
     align-items: center;
     justify-content: center;
-    background-color: rgba(35, 55, 75, 0.75);
+    background-color: var(--cream);
     border-width: 3px;
+    border-bottom-width: 7px;
     border-color: var(--ink);
-    border-radius: 10px;
+    border-radius: 12px;
+}
+
+.bench-slot--empty {
+    background-color: rgba(42, 39, 73, 0.75);
+}
+
+.bench-slot--empty .class-band {
+    display: none;
 }
 
 .bench-slot--selected {
-    border-color: rgb(255, 214, 64);
+    border-color: var(--gold);
 }
 
 .bench-slot--lifted .slot-icon {
@@ -227,16 +252,17 @@
 .slot-icon {
     width: 64px;
     height: 64px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
-/* The rank badge: a round chip with the unit's rank number (bench slots, the inspector, the army strip, offers, the enemy preview) */
+/* The rank badge: a small dark sticker with the unit's rank number in gold (bench slots, the inspector, the army
+   strip, offers, the enemy preview) */
 
 .rank-holder {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 6px;
+    bottom: 2px;
     flex-direction: row;
     justify-content: center;
 }
@@ -249,17 +275,18 @@
 }
 
 .rank-badge {
-    min-width: 28px;
-    height: 28px;
+    min-width: 30px;
+    height: 30px;
     padding: 0 6px;
     font-size: 20px;
-    color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    color: var(--gold);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
-    background-color: rgb(18, 20, 28);
+    background-color: var(--panel-deep);
     border-width: 2px;
-    border-color: rgb(255, 214, 64);
-    border-radius: 14px;
+    border-bottom-width: 4px;
+    border-color: var(--ink);
+    border-radius: 10px;
 }
 
 /* Shop row */
@@ -274,28 +301,50 @@
     align-items: center;
 }
 
+/* A trading card: cream face, ink frame, a band in the unit's class colour across the top. */
 .shop-card {
     width: 232px;
-    height: 160px;
+    height: 164px;
     margin: 0 16px 0 0;
-    padding: 10px;
+    padding: 0 10px 6px 10px;
     align-items: stretch;
     justify-content: flex-start;
-    background-color: var(--panel);
-    border-width: 1px;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
     border-color: var(--ink);
-    border-radius: 12px;
+    border-radius: 14px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.shop-card:hover {
-    background-color: var(--button);
-    border-color: var(--gold);
+.shop-card:hover,
+.shop-card:focus {
+    background-color: rgb(255, 248, 232);
+    translate: 0 -2px;
+}
+
+.shop-card:active {
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .shop-card--empty,
-.shop-card--empty:hover {
-    background-color: rgba(35, 55, 75, 0.35);
-    border-color: var(--panel);
+.shop-card--empty:hover,
+.shop-card--empty:focus,
+.shop-card--empty:active {
+    background-color: rgba(42, 39, 73, 0.6);
+    border-color: rgba(26, 20, 38, 0.6);
+    border-bottom-width: 7px;
+    translate: 0 0;
+}
+
+/* The shop is frozen: the cards turn icy (pale blue face, frost-blue frame) until the next round. */
+.shop-card--frozen,
+.shop-card--frozen:hover,
+.shop-card--frozen:focus {
+    background-color: rgb(214, 238, 252);
+    border-color: rgb(70, 150, 215);
 }
 
 .shop-card--empty > * {
@@ -306,83 +355,155 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-    height: 72px;
+    height: 62px;
 }
 
 .card-icon {
-    width: 64px;
-    height: 64px;
+    width: 56px;
+    height: 56px;
 }
 
 .card-price {
-    font-size: 38px;
-    color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    font-size: 36px;
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-title);
 }
 
 .card-name {
-    margin-top: 6px;
+    margin-top: 2px;
     font-size: 24px;
-    color: rgb(240, 240, 245);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-left;
 }
 
 .card-class {
-    font-size: 22px;
-    color: var(--text-light-2);
+    font-size: 20px;
+    color: var(--text-ink-2);
     -unity-text-align: middle-left;
+}
+
+/* The class band: a strip across the top of a unit card or bench slot, coloured by the card--<class> class on it. */
+
+.class-band {
+    height: 12px;
+    margin: 0 -10px 4px -10px;
+    background-color: var(--cream-2);
+    border-bottom-width: 2px;
+    border-color: var(--ink);
+    border-top-left-radius: 11px;
+    border-top-right-radius: 11px;
+}
+
+.bench-slot .class-band {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 10px;
+    margin: 0;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+}
+
+.class--paladin .class-band {
+    background-color: var(--class-paladin);
+}
+
+.class--rogue .class-band {
+    background-color: var(--class-rogue);
+}
+
+.class--druid .class-band {
+    background-color: var(--class-druid);
+}
+
+.class--wizard .class-band {
+    background-color: var(--class-wizard);
+}
+
+.class--cleric .class-band {
+    background-color: var(--class-cleric);
+}
+
+.class--ranger .class-band {
+    background-color: var(--class-ranger);
+}
+
+.class--warlock .class-band {
+    background-color: var(--class-warlock);
+}
+
+.class--barbarian .class-band {
+    background-color: var(--class-barbarian);
+}
+
+.class--monster .class-band {
+    background-color: var(--class-monster);
 }
 
 .shop-button {
     width: 170px;
-    height: 160px;
+    height: 164px;
     margin: 0 12px 0 0;
     padding: 0;
     align-items: center;
     justify-content: center;
     background-color: var(--gold);
-    border-width: 0;
-    border-radius: 8px;
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.shop-button:hover {
+.shop-button:hover,
+.shop-button:focus {
     background-color: var(--gold-hi);
+    translate: 0 -2px;
 }
 
 .shop-button:active {
     background-color: var(--gold-dark);
-    scale: 0.97 0.97;
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .shop-button-title {
     font-size: 30px;
-    color: rgb(255, 255, 255);
-    -unity-font-definition: var(--font-strong);
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .shop-button-sub {
     margin-top: 6px;
-    font-size: 30px;
-    color: rgb(255, 214, 64);
-    -unity-font-definition: var(--font-strong);
+    font-size: 28px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .freeze-button--on {
-    background-color: rgb(70, 170, 235);
-    border-width: 5px;
-    border-color: rgb(215, 242, 255);
+    background-color: rgb(120, 200, 245);
+}
+
+.freeze-button--on:hover,
+.freeze-button--on:focus {
+    background-color: rgb(160, 220, 250);
+}
+
+.freeze-button--on:active {
+    background-color: rgb(80, 170, 225);
 }
 
 .shop-button.unaffordable {
     opacity: 0.6;
 }
 
+/* Can't-afford red, darkened to read on the cream card and the gold button */
 .unaffordable.card-price,
 .unaffordable .shop-button-sub {
-    color: rgb(255, 105, 105);
+    color: rgb(190, 40, 40);
 }
 
 .sell-label {
@@ -392,11 +513,14 @@
     right: 0;
     bottom: 0;
     display: none;
-    background-color: rgba(176, 44, 44, 0.8);
-    border-radius: 12px;
+    background-color: rgba(176, 44, 44, 0.9);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 16px;
     font-size: 52px;
-    color: rgb(255, 255, 255);
-    -unity-font-style: bold;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
 
@@ -404,7 +528,7 @@
     display: flex;
 }
 
-/* Inspector */
+/* Inspector: a cream reading card */
 
 .inspector {
     position: absolute;
@@ -413,10 +537,11 @@
     width: 372px;
     padding: 16px;
     display: none;
-    background-color: rgba(35, 55, 75, 0.92);
-    border-width: 1px;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
     border-color: var(--ink);
-    border-radius: 12px;
+    border-radius: 16px;
 }
 
 .inspector-header {
@@ -437,13 +562,13 @@
 
 .inspector-name {
     font-size: 30px;
-    color: rgb(240, 240, 245);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .inspector-class {
     font-size: 24px;
-    color: var(--text-light-2);
+    color: var(--text-ink-2);
 }
 
 .inspector-rank-row {
@@ -451,14 +576,16 @@
     align-items: center;
 }
 
-/* The XP bar of an owned unit: a dark track with a gold fill and the XP in numbers over it */
+/* The XP bar of an owned unit: a cream well with a gold fill and the XP in numbers over it */
 
 .inspector-xp {
-    height: 26px;
+    height: 28px;
     margin-bottom: 10px;
     justify-content: center;
-    background-color: var(--panel);
-    border-radius: 6px;
+    background-color: var(--cream-2);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
     overflow: hidden;
 }
 
@@ -468,13 +595,13 @@
     top: 0;
     bottom: 0;
     width: 0;
-    background-color: rgb(176, 138, 24);
+    background-color: var(--gold);
 }
 
 .inspector-xp-text {
     font-size: 18px;
-    color: rgb(240, 240, 245);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
 
@@ -487,69 +614,75 @@
 
 .stat-name {
     font-size: 24px;
-    color: var(--text-light-2);
+    color: var(--text-ink-2);
 }
 
 .stat-value {
     font-size: 24px;
-    color: rgb(240, 240, 245);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .inspector-ability-name {
     margin-top: 10px;
     font-size: 24px;
-    color: rgb(150, 205, 255);
-    -unity-font-style: bold;
+    color: rgb(40, 110, 190);
+    -unity-font-definition: var(--font-strong);
 }
 
 .inspector-ability {
     font-size: 22px;
-    color: var(--text-light-2);
+    color: var(--text-ink-2);
     white-space: normal;
 }
 
 .inspector-note {
     margin-top: 10px;
     font-size: 24px;
-    color: rgb(255, 214, 64);
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-strong);
 }
 
 .inspector-note--enemy {
-    color: rgb(255, 130, 130);
+    color: rgb(196, 56, 56);
 }
 
 .inspector-wounded {
     display: none;
     margin-top: 6px;
     font-size: 24px;
-    color: rgb(255, 130, 140);
-    -unity-font-style: bold;
+    color: rgb(196, 56, 72);
+    -unity-font-definition: var(--font-strong);
     white-space: normal;
 }
 
 .heal-button {
     display: none;
-    height: 56px;
+    height: 60px;
     margin: 12px 0 0 0;
     padding: 0;
     font-size: 28px;
-    color: rgb(255, 255, 255);
+    color: var(--cream);
     background-color: rgb(46, 150, 90);
-    border-width: 0;
-    border-radius: 8px;
-    -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.heal-button:hover {
+.heal-button:hover,
+.heal-button:focus {
     background-color: rgb(60, 180, 110);
+    translate: 0 -2px;
 }
 
 .heal-button:active {
     background-color: rgb(36, 120, 72);
-    scale: 0.97 0.97;
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 /* The mark of a Wounded unit on its bench slot, top right */
@@ -565,26 +698,31 @@
 }
 
 .sell-button {
-    height: 56px;
+    height: 60px;
     margin: 12px 0 0 0;
     padding: 0;
     font-size: 28px;
-    color: rgb(255, 255, 255);
+    color: var(--cream);
     background-color: rgb(176, 60, 60);
-    border-width: 0;
-    border-radius: 8px;
-    -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.sell-button:hover {
+.sell-button:hover,
+.sell-button:focus {
     background-color: rgb(204, 80, 80);
+    translate: 0 -2px;
 }
 
 .sell-button:active {
     background-color: rgb(140, 48, 48);
-    scale: 0.97 0.97;
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 /* A see-through cover that catches clicks on the board while a fight is on screen (the prep root, which catches
@@ -614,10 +752,10 @@
     height: 140px;
     display: none;
     font-size: 96px;
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
-    -unity-text-outline-width: 3px;
-    -unity-text-outline-color: rgba(0, 0, 0, 0.85);
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--ink);
 }
 
 /* Toast and drag ghost */
@@ -627,12 +765,15 @@
     left: 32px;
     top: 790px;
     width: 480px;
-    height: 64px;
-    background-color: rgba(150, 40, 40, 0.94);
-    border-radius: 10px;
-    font-size: 30px;
-    color: rgb(255, 255, 255);
-    -unity-font-style: bold;
+    height: 68px;
+    background-color: var(--panel-deep);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+    font-size: 28px;
+    color: rgb(255, 150, 150);
+    -unity-font-definition: var(--font-strong);
     -unity-text-align: middle-center;
     opacity: 0;
     scale: 0.95 0.95;
@@ -658,40 +799,52 @@
     height: 80px;
 }
 
-/* The "Show targets" toggle, on the left of the board under the "Your team" label */
+/* The "Show targets" toggle, on the left of the board under the "Your team" label: night-blue, gold while on */
 
 .targets-button {
     position: absolute;
     left: 40px;
     top: 500px;
     width: 300px;
-    height: 56px;
+    height: 60px;
     margin: 0;
     padding: 0;
     font-size: 26px;
-    color: var(--text-light-2);
-    background-color: rgba(0, 0, 0, 0.5);
-    border-width: 2px;
-    border-color: rgba(0, 0, 0, 0);
-    border-radius: 8px;
+    color: var(--cream);
+    background-color: var(--button);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
     -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.targets-button:hover {
-    background-color: rgba(70, 95, 120, 0.85);
+.targets-button:hover,
+.targets-button:focus {
+    background-color: var(--button-hover);
+    translate: 0 -2px;
 }
 
 .targets-button:active {
-    background-color: rgba(40, 58, 76, 0.85);
-    scale: 0.97 0.97;
+    background-color: var(--button-press);
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .targets-button--on {
-    color: rgb(255, 255, 255);
+    color: var(--ink);
     background-color: var(--gold);
-    border-color: rgb(150, 200, 255);
+}
+
+.targets-button--on:hover,
+.targets-button--on:focus {
+    background-color: var(--gold-hi);
+}
+
+.targets-button--on:active {
+    background-color: var(--gold-dark);
 }
 
 /* Inspector: what training the shown unit with a copy would do */
@@ -700,8 +853,8 @@
     display: none;
     margin-top: 6px;
     font-size: 24px;
-    color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-strong);
     white-space: normal;
 }
 
@@ -711,15 +864,16 @@
     position: absolute;
     display: none;
     width: 260px;
-    height: 44px;
+    height: 46px;
     translate: -50% -100%;
     font-size: 26px;
-    color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    color: var(--gold);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
     background-color: var(--panel-deep);
     border-width: 2px;
-    border-color: rgb(255, 214, 64);
+    border-bottom-width: 4px;
+    border-color: var(--ink);
     border-radius: 10px;
 }
 
@@ -731,6 +885,8 @@
     margin-left: -180px;
     font-size: 40px;
     color: rgb(150, 205, 255);
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--ink);
 }

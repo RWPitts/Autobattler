@@ -12,19 +12,19 @@ namespace Autobattler
     {
         [Header("Links")]
         [SerializeField, Tooltip("A link between two stops that cannot be taken now.")]
-        private Color dimLinkColor = new Color(0.275f, 0.373f, 0.471f, 1f);
+        private Color dimLinkColor = new Color(0.36f, 0.34f, 0.58f, 1f);
 
         [SerializeField, Min(1f), Tooltip("Pixels across of a link that cannot be taken now.")]
         private float dimLinkWidth = 3f;
 
         [SerializeField, Tooltip("A link you can take now (from your stop to the stops you can pick).")]
-        private Color openLinkColor = new Color(1f, 0.84f, 0.25f, 0.9f);
+        private Color openLinkColor = new Color(0.949f, 0.702f, 0.239f, 0.9f);
 
         [SerializeField, Min(1f), Tooltip("Pixels across of a link you can take now.")]
         private float openLinkWidth = 5f;
 
         [SerializeField, Tooltip("The link as it fills in on arriving at a stop.")]
-        private Color arrivalLinkColor = new Color(1f, 1f, 1f, 1f);
+        private Color arrivalLinkColor = new Color(1f, 0.945f, 0.839f, 1f);
 
         [SerializeField, Min(1f), Tooltip("Pixels across of the link as it fills in.")]
         private float arrivalLinkWidth = 7f;
@@ -59,7 +59,7 @@ namespace Autobattler
         private float arrivalBurstSeconds = 0.6f;
 
         [SerializeField, Tooltip("The colour of the arrival particles and ring.")]
-        private Color arrivalColor = new Color(1f, 0.85f, 0.35f, 1f);
+        private Color arrivalColor = new Color(1f, 0.827f, 0.431f, 1f);
 
         [SerializeField, Min(1f), Tooltip("Pixels across the ring around the stop grows to.")]
         private float arrivalRingSize = 130f;

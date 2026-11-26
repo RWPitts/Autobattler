@@ -18,7 +18,7 @@ namespace Autobattler
         private float popupRisePixels = 40f;
 
         [SerializeField, Tooltip("Colour of the \"Level up!\" text.")]
-        private Color popupColor = new Color(1f, 0.9f, 0.35f, 1f);
+        private Color popupColor = new Color(1f, 0.827f, 0.431f, 1f);
 
         [SerializeField, Min(0f), Tooltip("Real seconds after the level-up before the units counter and level chip pulse (the XP bar fills first).")]
         private float pulseDelaySeconds = 0.25f;

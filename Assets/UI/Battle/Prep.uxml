@@ -30,41 +30,49 @@
         </ui:VisualElement>
         <ui:VisualElement name="bench" class="bench">
             <ui:VisualElement name="bench-slot-0" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-1" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-2" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-3" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-4" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-5" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-6" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-7" class="bench-slot">
+                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
@@ -72,6 +80,7 @@
         </ui:VisualElement>
         <ui:VisualElement name="shop-row" class="shop-row">
             <ui:Button name="shop-card-0" class="shop-card">
+                <ui:VisualElement name="card-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
                     <ui:VisualElement name="card-icon" class="card-icon" picking-mode="Ignore" />
                     <ui:Label name="card-price" class="card-price" picking-mode="Ignore" />
@@ -80,6 +89,7 @@
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
             </ui:Button>
             <ui:Button name="shop-card-1" class="shop-card">
+                <ui:VisualElement name="card-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
                     <ui:VisualElement name="card-icon" class="card-icon" picking-mode="Ignore" />
                     <ui:Label name="card-price" class="card-price" picking-mode="Ignore" />
@@ -88,6 +98,7 @@
                 <ui:Label name="card-class" class="card-class" picking-mode="Ignore" />
             </ui:Button>
             <ui:Button name="shop-card-2" class="shop-card">
+                <ui:VisualElement name="card-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement class="card-top" picking-mode="Ignore">
                     <ui:VisualElement name="card-icon" class="card-icon" picking-mode="Ignore" />
                     <ui:Label name="card-price" class="card-price" picking-mode="Ignore" />

@@ -1,43 +1,56 @@
+/* The fight half of the battle screen: the speed buttons, the floating numbers, the result card and the Fallen
+   screen. Storybook Shards (Docs/ArtDirection.md): dark ink-framed speed buttons, cream reading cards for the result
+   and the Fallen screen, gold for the main button. */
+
 .speed-panel {
     position: absolute;
     right: 32px;
     top: 24px;
     flex-direction: row;
     padding: 8px;
-    background-color: rgba(0, 0, 0, 0.45);
-    border-radius: 12px;
+    background-color: var(--panel-deep);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 16px;
 }
 
 .speed-button {
     width: 96px;
-    height: 56px;
+    height: 60px;
     margin: 0 4px;
     padding: 0;
     font-size: 28px;
-    color: var(--text-light-2);
+    color: var(--cream);
     background-color: var(--button);
-    border-width: 0;
-    border-radius: 8px;
-    -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.speed-button:hover {
+.speed-button:hover,
+.speed-button:focus {
     background-color: var(--button-hover);
+    translate: 0 -2px;
 }
 
 .speed-button:active {
     background-color: var(--button-press);
-    scale: 0.97 0.97;
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .speed-button--selected {
-    color: rgb(255, 255, 255);
+    color: var(--ink);
     background-color: var(--gold);
 }
 
-.speed-button--selected:hover {
+.speed-button--selected:hover,
+.speed-button--selected:focus {
     background-color: var(--gold-hi);
 }
 
@@ -57,9 +70,9 @@
     position: absolute;
     translate: -50% -50%;
     white-space: nowrap;
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-title);
     -unity-text-outline-width: 2px;
-    -unity-text-outline-color: rgb(0, 0, 0);
+    -unity-text-outline-color: var(--ink);
 }
 
 .result-overlay {
@@ -70,7 +83,7 @@
     bottom: 0;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: var(--backdrop);
     opacity: 0;
     transition-property: opacity;
     transition-duration: 0.2s;
@@ -83,10 +96,11 @@
 .result-card {
     align-items: center;
     padding: 24px 40px 28px 40px;
-    background-color: rgba(35, 55, 75, 0.97);
-    border-width: 1px;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
     border-color: var(--ink);
-    border-radius: 12px;
+    border-radius: 16px;
     scale: 0.95 0.95;
     transition-property: scale;
     transition-duration: 0.2s;
@@ -99,10 +113,8 @@
 .result-banner {
     margin-bottom: 16px;
     font-size: 104px;
-    color: rgb(240, 240, 245);
-    -unity-font-style: bold;
-    -unity-text-outline-width: 4px;
-    -unity-text-outline-color: rgb(0, 0, 0);
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
     scale: 0.6 0.6;
     transition-property: scale;
     transition-duration: 0.35s;
@@ -114,15 +126,15 @@
 }
 
 .result-banner--victory {
-    color: rgb(255, 214, 64);
+    color: var(--gold-dark);
 }
 
 .result-banner--defeat {
-    color: rgb(255, 92, 92);
+    color: rgb(196, 52, 52);
 }
 
 .result-banner--draw {
-    color: rgb(190, 194, 206);
+    color: var(--text-ink-2);
 }
 
 .recap-rows {
@@ -133,18 +145,19 @@
     margin-top: 14px;
     margin-bottom: 4px;
     font-size: 26px;
-    color: var(--text-light-2);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .recap-row {
     flex-direction: row;
     height: 40px;
     align-items: center;
+    margin-bottom: 3px;
+    background-color: var(--cream-2);
     border-left-width: 6px;
     border-left-color: rgba(0, 0, 0, 0);
-    background-color: var(--panel);
-    margin-bottom: 2px;
+    border-radius: 6px;
 }
 
 .recap-row--team-a {
@@ -152,7 +165,7 @@
 }
 
 .recap-row--team-b {
-    border-left-color: rgb(255, 89, 89);
+    border-left-color: rgb(230, 72, 72);
 }
 
 .recap-row--header {
@@ -164,12 +177,14 @@
     margin-left: 0;
     margin-right: 0;
     font-size: 26px;
-    color: var(--text-light-2);
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .recap-row--header .recap-cell {
     font-size: 22px;
-    color: var(--text-light-3);
+    color: var(--text-ink-2);
+    -unity-font-definition: var(--font-strong);
 }
 
 .recap-cell--name {
@@ -189,42 +204,52 @@
     margin-top: 24px;
 }
 
+/* Continue (and the Fallen screen's Confirm) is the gold primary button; Replay is the night-blue secondary. */
 .replay-button,
 .continue-button {
     width: 260px;
-    height: 64px;
+    height: 68px;
     margin: 0 12px;
     padding: 0;
-    font-size: 30px;
-    color: rgb(255, 255, 255);
+    font-size: 32px;
+    color: var(--ink);
     background-color: var(--gold);
-    border-width: 0;
-    border-radius: 8px;
-    -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.replay-button:hover {
+.continue-button:hover,
+.continue-button:focus {
     background-color: var(--gold-hi);
-}
-
-.replay-button:active {
-    background-color: var(--gold-dark);
-    scale: 0.97 0.97;
-}
-
-.continue-button {
-    background-color: rgb(56, 160, 88);
-}
-
-.continue-button:hover {
-    background-color: rgb(76, 186, 108);
+    translate: 0 -2px;
 }
 
 .continue-button:active {
-    background-color: rgb(44, 128, 70);
-    scale: 0.97 0.97;
+    background-color: var(--gold-dark);
+    translate: 0 2px;
+    border-bottom-width: 3px;
+}
+
+.replay-button {
+    color: var(--cream);
+    background-color: var(--button);
+}
+
+.replay-button:hover,
+.replay-button:focus {
+    background-color: var(--button-hover);
+    translate: 0 -2px;
+}
+
+.replay-button:active {
+    background-color: var(--button-press);
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 /* The run summary on the result card: gold gained, the hearts, and a note on the units that were Wounded or fell. */
@@ -240,8 +265,8 @@
 .run-gold {
     margin-right: 36px;
     font-size: 34px;
-    color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-title);
 }
 
 .run-pickpocket {
@@ -249,19 +274,25 @@
     margin-right: 36px;
     margin-left: -20px;
     font-size: 24px;
-    color: rgb(255, 232, 140);
-    -unity-font-style: bold;
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-strong);
 }
 
 .run-hearts {
     margin-right: 0;
 }
 
+/* The hearts count is pink for the dark top bar; on these cream cards it takes a deeper red. */
+.result-card .hearts-count,
+.fallen-card .hearts-count {
+    color: rgb(196, 52, 72);
+}
+
 .run-note {
     margin-left: 24px;
     font-size: 28px;
-    color: rgb(255, 130, 130);
-    -unity-font-style: bold;
+    color: rgb(196, 56, 56);
+    -unity-font-definition: var(--font-strong);
 }
 
 /* The Wounded tag beside a unit's name in the recap table (it pops in a moment after the card) */
@@ -269,14 +300,16 @@
 .recap-wound {
     position: absolute;
     left: 232px;
-    top: 7px;
-    height: 26px;
+    top: 5px;
+    height: 30px;
     padding: 0 8px;
     font-size: 18px;
-    color: rgb(255, 255, 255);
+    color: var(--cream);
     background-color: rgb(176, 60, 70);
-    border-radius: 13px;
-    -unity-font-style: bold;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 10px;
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
 
@@ -291,7 +324,7 @@
     bottom: 0;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.7);
+    background-color: var(--backdrop);
     opacity: 0;
     transition-property: opacity;
     transition-duration: 0.2s;
@@ -304,10 +337,11 @@
 .fallen-card {
     align-items: center;
     padding: 24px 40px 28px 40px;
-    background-color: rgba(35, 55, 75, 0.97);
-    border-width: 1px;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
     border-color: var(--ink);
-    border-radius: 12px;
+    border-radius: 16px;
     scale: 0.95 0.95;
     transition-property: scale;
     transition-duration: 0.2s;
@@ -319,17 +353,15 @@
 
 .fallen-title {
     font-size: 72px;
-    color: rgb(255, 92, 92);
-    -unity-font-style: bold;
-    -unity-text-outline-width: 3px;
-    -unity-text-outline-color: rgb(0, 0, 0);
+    color: rgb(196, 52, 52);
+    -unity-font-definition: var(--font-title);
 }
 
 .fallen-text {
     margin-top: 4px;
     margin-bottom: 14px;
     font-size: 26px;
-    color: var(--text-light-2);
+    color: var(--text-ink-2);
 }
 
 .fallen-rows {
@@ -342,20 +374,20 @@
     height: 92px;
     margin-bottom: 6px;
     padding: 0 16px;
-    background-color: var(--panel);
+    background-color: var(--cream-2);
     border-left-width: 6px;
-    border-left-color: rgb(255, 89, 89);
-    border-radius: 8px;
+    border-left-color: rgb(230, 72, 72);
+    border-radius: 10px;
 }
 
 .fallen-row--back {
-    border-left-color: rgb(255, 205, 110);
-    background-color: rgba(255, 205, 110, 0.12);
+    border-left-color: var(--gold);
+    background-color: rgb(250, 216, 140);
 }
 
 .fallen-row--gone {
-    border-left-color: rgb(110, 114, 126);
-    background-color: rgba(255, 255, 255, 0.03);
+    border-left-color: rgb(140, 132, 150);
+    background-color: rgb(232, 220, 200);
 }
 
 .fallen-icon {
@@ -370,13 +402,14 @@
 
 .fallen-name {
     font-size: 30px;
-    color: var(--text-light-2);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .fallen-rank {
     font-size: 24px;
-    color: rgb(255, 214, 64);
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-title);
 }
 
 .fallen-name,
@@ -388,29 +421,41 @@
 }
 
 .fallen-button {
-    height: 60px;
+    height: 62px;
     margin: 0 0 0 12px;
     padding: 0 12px;
     font-size: 26px;
-    color: rgb(255, 255, 255);
     border-width: 3px;
-    border-color: rgba(0, 0, 0, 0);
-    border-radius: 8px;
-    -unity-font-definition: var(--font-strong);
-    transition-property: background-color, scale;
-    transition-duration: 0.15s, 0.08s;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.fallen-button:active {
-    scale: 0.97 0.97;
+.fallen-button:hover,
+.fallen-button:focus {
+    translate: 0 -2px;
+}
+
+/* Pressed, and the chosen one of the pair stays pressed in */
+.fallen-button:active,
+.fallen-button--chosen,
+.fallen-button--chosen:hover,
+.fallen-button--chosen:focus {
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .fallen-button--back {
     width: 290px;
+    color: var(--ink);
     background-color: var(--gold);
 }
 
-.fallen-button--back:hover {
+.fallen-button--back:hover,
+.fallen-button--back:focus {
     background-color: var(--gold-hi);
 }
 
@@ -420,19 +465,17 @@
 
 .fallen-button--let-go {
     width: 150px;
+    color: var(--cream);
     background-color: var(--button);
 }
 
-.fallen-button--let-go:hover {
+.fallen-button--let-go:hover,
+.fallen-button--let-go:focus {
     background-color: var(--button-hover);
 }
 
 .fallen-button--let-go:active {
     background-color: var(--button-press);
-}
-
-.fallen-button--chosen {
-    border-color: rgb(255, 255, 255);
 }
 
 .fallen-footer {
@@ -445,13 +488,14 @@
 .fallen-hearts-label {
     margin-right: 14px;
     font-size: 28px;
-    color: var(--text-light-2);
+    color: var(--text-ink-2);
 }
 
 .fallen-hint {
     margin: 0 24px;
     font-size: 24px;
-    color: rgb(255, 214, 64);
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-strong);
 }
 
 .result-effects {

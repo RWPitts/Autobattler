@@ -12,6 +12,7 @@ namespace Autobattler
     {
         private const string SELECTED_CLASS = "bench-slot--selected";
         private const string LIFTED_CLASS = "bench-slot--lifted";
+        private const string EMPTY_CLASS = "bench-slot--empty";
 
         private readonly BattleFlow loop;
         private readonly UnitSelection selection;
@@ -123,6 +124,8 @@ namespace Autobattler
                 OwnedUnit unit = loop.State.Roster.Get(slot);
                 SlotElements elements = slots[i];
                 elements.Root.EnableInClassList(SELECTED_CLASS, selection.IsSelected(slot));
+                elements.Root.EnableInClassList(EMPTY_CLASS, unit == null);
+                ClassBand.Show(elements.Root, unit?.Entry.Class);
 
                 if (unit == null)
                 {

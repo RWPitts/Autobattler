@@ -25,7 +25,7 @@ namespace Autobattler
         private float burstSeconds = 0.6f;
 
         [SerializeField, Tooltip("The particles of a gold payment or gain.")]
-        private Color goldColor = new Color(1f, 0.84f, 0.25f, 1f);
+        private Color goldColor = new Color(0.949f, 0.702f, 0.239f, 1f);
 
         [SerializeField, Tooltip("The particles of XP.")]
         private Color xpColor = new Color(0.55f, 0.8f, 1f, 1f);

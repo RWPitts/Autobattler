@@ -13,6 +13,7 @@ namespace Autobattler
     public sealed class ShopView
     {
         private const string EMPTY_CLASS = "shop-card--empty";
+        private const string FROZEN_CARD_CLASS = "shop-card--frozen";
         private const string UNAFFORDABLE_CLASS = "unaffordable";
         private const string FROZEN_CLASS = "freeze-button--on";
         private const string SELL_CLASS = "shop-row--sell";
@@ -193,16 +194,17 @@ namespace Autobattler
             card.Button.EnableInClassList(EMPTY_CLASS, entry == null);
             if (entry == null)
             {
-                card.SetFrost(false, settings);
+                card.SetFrost(false);
                 return;
             }
 
             UnitIcons.ShowShape(card.Icon, loop.Catalog.Get(entry.Id).PortraitSprite, loop.PlayerColor);
             card.Name.text = GameText.Get(entry.Id);
+            ClassBand.Show(card.Button, entry.Class);
             card.Class.text = ClassText.NameOf(entry.Class);
             card.Price.text = GameText.Format("price.format", entry.Price);
             card.Price.EnableInClassList(UNAFFORDABLE_CLASS, gold < entry.Price);
-            card.SetFrost(isFrozen, settings);
+            card.SetFrost(isFrozen);
         }
 
         private readonly struct Card
@@ -223,20 +225,9 @@ namespace Autobattler
             public Label Price { get; }
 
             /// <summary>Tints the card icy while the shop is frozen, or puts its normal look back.</summary>
-            public void SetFrost(bool isFrozen, ShopFeedbackSettings settings)
+            public void SetFrost(bool isFrozen)
             {
-                if (isFrozen)
-                {
-                    Button.style.backgroundColor = settings.FrostFill;
-                    Button.style.borderTopColor = Button.style.borderBottomColor = Button.style.borderLeftColor = Button.style.borderRightColor = settings.FrostBorder;
-                    Button.style.borderTopWidth = Button.style.borderBottomWidth = Button.style.borderLeftWidth = Button.style.borderRightWidth = settings.FrostBorderWidth;
-                }
-                else
-                {
-                    Button.style.backgroundColor = StyleKeyword.Null;
-                    Button.style.borderTopColor = Button.style.borderBottomColor = Button.style.borderLeftColor = Button.style.borderRightColor = StyleKeyword.Null;
-                    Button.style.borderTopWidth = Button.style.borderBottomWidth = Button.style.borderLeftWidth = Button.style.borderRightWidth = StyleKeyword.Null;
-                }
+                Button.EnableInClassList(FROZEN_CARD_CLASS, isFrozen);
             }
 
             /// <summary>A plain copy of the card (same look and text) added to the overlay at the card's place.</summary>
