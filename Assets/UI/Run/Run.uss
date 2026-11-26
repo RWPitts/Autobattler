@@ -350,6 +350,11 @@
     color: rgb(140, 60, 200);
 }
 
+/* The legend sits on the violet panel, where the threat cards' dark red is too dim: a light shade of the fight red. */
+.legend .card-title {
+    color: rgb(255, 140, 140);
+}
+
 .preview-card {
     right: 40px;
     top: 596px;

@@ -126,7 +126,7 @@
 }
 
 .result-banner--victory {
-    color: var(--gold-dark);
+    color: var(--gold-ink);
 }
 
 .result-banner--defeat {
@@ -265,7 +265,7 @@
 .run-gold {
     margin-right: 36px;
     font-size: 34px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-title);
 }
 
@@ -274,7 +274,7 @@
     margin-right: 36px;
     margin-left: -20px;
     font-size: 24px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);
 }
 
@@ -408,7 +408,7 @@
 
 .fallen-rank {
     font-size: 24px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-title);
 }
 
@@ -494,7 +494,7 @@
 .fallen-hint {
     margin: 0 24px;
     font-size: 24px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);
 }
 
