@@ -587,7 +587,7 @@
 
 .offer-card {
     width: 270px;
-    height: 268px;
+    height: 280px;
     margin: 0 14px;
     padding: 12px;
 }
