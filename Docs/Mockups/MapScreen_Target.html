@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!-- Target look for the map screen (polished Modern UI Pack theme), 1920x1080. Render to MapScreen_Target.png with
+     headless Chrome: chrome --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=1920,1080
+     --virtual-time-budget=3000 --screenshot=<png> <this file>. The texts are examples; the game's come from Text.csv. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Open Sans"; font-weight: 400; src: url("../../Assets/Art/UI/Fonts/OpenSans-Regular.ttf"); }
+@font-face { font-family: "Open Sans"; font-weight: 600; src: url("../../Assets/Art/UI/Fonts/OpenSans-Semibold.ttf"); }
+@font-face { font-family: "Open Sans"; font-weight: 700; src: url("../../Assets/Art/UI/Fonts/OpenSans-Bold.ttf"); }
+:root {
+  --panel-deep: rgb(35, 55, 75); --panel: rgb(45, 65, 85); --button: rgb(55, 75, 95); --button-hover: rgb(70, 95, 120);
+  --edge: rgba(255, 255, 255, 0.10); --text-2: rgba(255, 255, 255, 0.75); --text-3: rgba(255, 255, 255, 0.55);
+  --gold: rgb(255, 214, 64); --fight: rgb(230, 90, 90); --elite: rgb(255, 150, 50); --event: rgb(255, 224, 90);
+  --merchant: rgb(90, 200, 230); --camp: rgb(110, 210, 120); --boss: rgb(200, 110, 255); --threat: rgb(255, 196, 90);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; font-family: "Open Sans"; color: #fff;
+  background: radial-gradient(ellipse 900px 700px at 968px 640px, rgba(40, 70, 105, 0.45), transparent 70%),
+              linear-gradient(180deg, rgb(19, 26, 38) 0%, rgb(14, 16, 24) 100%); position: relative; }
+.abs { position: absolute; }
+.card { position: absolute; padding: 18px; background: linear-gradient(180deg, rgba(45, 65, 85, 0.96), rgba(35, 55, 75, 0.96));
+  border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); }
+
+/* Top bar */
+.top-bar { left: 24px; top: 12px; height: 76px; display: flex; align-items: center; gap: 12px; }
+.chip { height: 64px; border-radius: 32px; background: rgba(0, 0, 0, 0.5); border: 1px solid var(--edge);
+  display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 28px; font-weight: 700; color: var(--text-2); }
+.chip img { width: 40px; height: 40px; }
+
+/* Map */
+.map-panel { left: 460px; top: 104px; width: 1016px; height: 960px; border-radius: 16px; background: rgba(35, 55, 75, 0.30);
+  border: 1px solid var(--edge); overflow: hidden; }
+.map-svg { position: absolute; left: 0; top: 0;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0px, #000 120px, #000 900px, transparent 960px); }
+.scroll-track { left: 1000px; top: 8px; width: 10px; height: 944px; border-radius: 5px; background: rgba(0, 0, 0, 0.25); }
+.scroll-dragger { left: 0; top: 250px; width: 10px; height: 340px; border-radius: 5px; background: var(--button-hover); }
+
+/* Legend */
+.legend { left: 40px; top: 112px; width: 380px; }
+.card-label { font-size: 18px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-3); }
+.legend .card-label { margin-bottom: 8px; }
+.legend-row { display: flex; align-items: center; height: 64px; }
+.legend-row svg { width: 44px; height: 44px; margin-right: 14px; flex-shrink: 0; }
+.legend-name { font-size: 24px; font-weight: 600; line-height: 28px; }
+.legend-desc { font-size: 17px; color: var(--text-3); line-height: 22px; }
+.hint { left: 40px; bottom: 40px; width: 380px; padding: 16px 18px 16px 22px; border-left: 4px solid var(--gold);
+  background: rgba(0, 0, 0, 0.28); border-radius: 0 10px 10px 0; }
+.hint-main { font-size: 28px; font-weight: 600; color: #fff; }
+.hint-sub { font-size: 19px; color: var(--text-3); margin-top: 4px; }
+
+/* Right column */
+.boss-card { right: 40px; top: 100px; width: 390px; border: 2px solid var(--boss);
+  background: linear-gradient(180deg, rgba(80, 45, 110, 0.95), rgba(35, 55, 75, 0.96) 55%); }
+.boss-card .card-label { color: rgb(215, 150, 255); }
+.boss-name { font-size: 32px; font-weight: 700; color: rgb(225, 175, 255); margin: 2px 0 12px; }
+.boss-row { display: flex; gap: 14px; }
+.portrait { border-radius: 10px; background: radial-gradient(circle at 50% 40%, rgb(55, 80, 108), rgb(22, 33, 45));
+  border: 1px solid var(--edge); display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+.portrait img { image-rendering: pixelated; }
+.boss-portrait { width: 112px; height: 112px; border: 2px solid rgba(200, 110, 255, 0.7);
+  box-shadow: 0 0 18px rgba(200, 110, 255, 0.35) inset; }
+.threat-name { font-size: 22px; font-weight: 700; color: var(--threat); line-height: 28px; }
+.threat-line { font-size: 17px; color: var(--text-2); line-height: 22px; }
+.twist { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: rgba(0, 0, 0, 0.28); border: 1px solid rgba(200, 110, 255, 0.35); }
+.twist-name { font-size: 19px; font-weight: 700; color: rgb(215, 150, 255); }
+.twist-line { font-size: 17px; color: var(--text-2); line-height: 22px; }
+.mini-team { display: flex; gap: 8px; margin-top: 12px; }
+.mini-team .portrait { width: 50px; height: 50px; }
+.mini-team img { width: 40px; height: 40px; }
+.rank-badge { min-width: 28px; height: 28px; padding: 0 6px; border-radius: 14px; background: rgb(18, 20, 28);
+  border: 2px solid var(--gold); color: var(--gold); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.mini-team .rank-badge { position: absolute; right: -6px; bottom: -6px; min-width: 24px; height: 24px; font-size: 15px; }
+
+.preview-card { right: 40px; top: 514px; width: 390px; border: 2px solid rgba(255, 150, 50, 0.75); }
+.preview-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.preview-head svg { width: 52px; height: 52px; }
+.preview-card .card-label { color: var(--elite); }
+.preview-title { font-size: 28px; font-weight: 700; line-height: 32px; }
+.affix { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 8px 10px; border-radius: 8px; background: rgba(255, 150, 50, 0.12); }
+.affix-chip { padding: 2px 12px; border-radius: 13px; border: 2px solid var(--elite); color: var(--elite); font-size: 17px; font-weight: 700; white-space: nowrap; }
+.affix-line { font-size: 16px; color: var(--text-2); line-height: 20px; }
+.threat { margin-bottom: 10px; }
+.team-row { display: flex; align-items: center; height: 48px; padding: 0 6px; border-radius: 8px; }
+.team-row:nth-child(odd) { background: rgba(255, 255, 255, 0.04); }
+.team-row .portrait { width: 44px; height: 44px; margin-right: 12px; }
+.team-row img { width: 36px; height: 36px; }
+.unit-name { font-size: 21px; font-weight: 600; line-height: 24px; }
+.unit-class { font-size: 15px; color: var(--text-3); line-height: 18px; }
+.team-row .rank-badge { margin-left: auto; }
+.reward { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--edge);
+  font-size: 19px; color: rgb(130, 220, 140); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<!-- Shared icons, tints and filters -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="i-fight" viewBox="0 0 32 32">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M6 6 L20 20 M26 6 L12 20" stroke-width="3.4"/>
+        <path d="M17 23 L23 17 M9 17 L15 23" stroke-width="3"/>
+        <path d="M20.5 20.5 L25 25 M11.5 20.5 L7 25" stroke-width="3.6"/>
+      </g>
+      <circle cx="26.2" cy="26.2" r="2" fill="currentColor"/><circle cx="5.8" cy="26.2" r="2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-elite" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M8.6 12.4 C5 11.4 2.8 8.2 3 3.6 C5.2 6.8 7.4 8 11 9.2 Z M23.4 12.4 C27 11.4 29.2 8.2 29 3.6 C26.8 6.8 24.6 8 21 9.2 Z"/>
+      <path fill="currentColor" d="M16 8 C10 8 6.8 12 6.8 16.6 C6.8 19.6 8.4 21.6 10.4 22.6 L10.4 27 L21.6 27 L21.6 22.6 C23.6 21.6 25.2 19.6 25.2 16.6 C25.2 12 22 8 16 8 Z"/>
+      <circle cx="12.4" cy="17" r="2.8" fill="#16212d"/><circle cx="19.6" cy="17" r="2.8" fill="#16212d"/>
+      <path d="M16 19.6 L14.6 22 L17.4 22 Z" fill="#16212d"/>
+      <path d="M13.6 24 V27 M16 24 V27 M18.4 24 V27" stroke="#16212d" stroke-width="1.1"/>
+    </symbol>
+    <symbol id="i-event" viewBox="0 0 32 32">
+      <text x="16" y="26" text-anchor="middle" font-family="Open Sans" font-weight="700" font-size="27" fill="currentColor">?</text>
+    </symbol>
+    <symbol id="i-merchant" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M11 9 L12.6 3.6 L16 6.6 L19.4 3.6 L21 9 Z"/>
+      <path fill="currentColor" d="M12 9.6 L20 9.6 L18.6 12.4 C24 14.2 27 18.6 27 22.2 C27 26.2 23 28.4 16 28.4 C9 28.4 5 26.2 5 22.2 C5 18.6 8 14.2 13.4 12.4 Z"/>
+      <rect x="11.4" y="10.6" width="9.2" height="2.2" rx="1" fill="#16212d"/>
+      <circle cx="16" cy="21.4" r="4" fill="none" stroke="#16212d" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="i-camp" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M16 3.4 C19 8.6 23 11 23 16.4 C23 20.4 20 23 16 23 C12 23 9 20.4 9 16.4 C9 13 11.4 10.8 12.4 8.4 C13.4 10.8 14.4 12 15.6 12.6 C15 9.6 15.4 6.8 16 3.4 Z"/>
+      <path fill="#16212d" fill-opacity="0.5" d="M16 13.4 C17.6 15.8 19 16.8 19 18.8 C19 20.6 17.7 21.6 16 21.6 C14.3 21.6 13 20.6 13 18.8 C13 17 14.4 15.8 16 13.4 Z"/>
+      <path d="M6 27.4 L26 22.6 M6 22.6 L26 27.4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-boss" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M5.2 23.4 L4 9.6 L10.6 15.4 L16 5.4 L21.4 15.4 L28 9.6 L26.8 23.4 Z"/>
+      <rect x="5.2" y="25" width="21.6" height="3.4" rx="1.2" fill="currentColor"/>
+      <circle cx="16" cy="18.6" r="2" fill="#16212d"/><circle cx="10.4" cy="19.6" r="1.4" fill="#16212d"/><circle cx="21.6" cy="19.6" r="1.4" fill="#16212d"/>
+      <circle cx="4" cy="9" r="1.6" fill="currentColor"/><circle cx="16" cy="4.6" r="1.6" fill="currentColor"/><circle cx="28" cy="9" r="1.6" fill="currentColor"/>
+    </symbol>
+    <radialGradient id="stop-fill" cx="50%" cy="38%" r="62%">
+      <stop offset="0" stop-color="rgb(52,78,104)"/><stop offset="1" stop-color="rgb(24,36,50)"/>
+    </radialGradient>
+    <radialGradient id="gold-glow"><stop offset="0" stop-color="rgb(255,214,64)" stop-opacity="0.45"/><stop offset="1" stop-color="rgb(255,214,64)" stop-opacity="0"/></radialGradient>
+    <radialGradient id="soft-glow"><stop offset="0" stop-color="rgb(255,214,64)" stop-opacity="0.22"/><stop offset="1" stop-color="rgb(255,214,64)" stop-opacity="0"/></radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="desat"><feColorMatrix type="saturate" values="0.15"/></filter>
+    <filter id="t-heart"><feColorMatrix type="matrix" values="0.92 0 0 0 0  0 0.27 0 0 0  0 0 0.31 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-boss"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0 0.68 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-stone"><feColorMatrix type="matrix" values="0.80 0 0 0 0  0 0.74 0 0 0  0 0 0.66 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-wolf"><feColorMatrix type="matrix" values="0.74 0 0 0 0  0 0.78 0 0 0  0 0 0.86 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-bat"><feColorMatrix type="matrix" values="0.70 0 0 0 0  0 0.58 0 0 0  0 0 0.92 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-spider"><feColorMatrix type="matrix" values="0.62 0 0 0 0  0 0.84 0 0 0  0 0 0.50 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-sea"><feColorMatrix type="matrix" values="0.50 0 0 0 0  0 0.80 0 0 0  0 0 0.90 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-ghost"><feColorMatrix type="matrix" values="0.80 0 0 0 0  0 0.92 0 0 0  0 0 1 0 0  0 0 0 0.9 0"/></filter>
+    <clipPath id="leader-clip"><circle cx="0" cy="0" r="26"/></clipPath>
+  </defs>
+</svg>
+
+<!-- Top bar -->
+<div class="abs top-bar">
+  <div class="chip" style="width:250px">Floor 6 / 14</div>
+  <div class="chip" style="width:150px"><img src="../../Assets/Art/UI/Heart.png" style="filter:url(#t-heart)"><span style="font-size:34px;color:rgb(255,150,160)">8</span></div>
+  <div class="chip" style="width:190px;color:var(--gold)">
+    <svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="15" fill="rgb(255,214,64)"/><circle cx="17" cy="17" r="10.5" fill="none" stroke="rgb(190,140,20)" stroke-width="2.4"/><circle cx="12" cy="11" r="3" fill="#fff" fill-opacity="0.5"/></svg>
+    14 Gold</div>
+</div>
+
+<!-- Map -->
+<div class="abs map-panel">
+  <svg id="map" class="map-svg" width="1000" height="960" viewBox="0 0 1000 960"></svg>
+  <div class="abs scroll-track"><div class="abs scroll-dragger"></div></div>
+</div>
+
+<!-- Legend -->
+<div class="card legend">
+  <div class="card-label">Stops</div>
+  <div id="legend-rows"></div>
+</div>
+<div class="abs hint">
+  <div class="hint-main">Choose your next stop.</div>
+  <div class="hint-sub">Hover a fight to see its enemies.</div>
+</div>
+
+<!-- Boss card -->
+<div class="card boss-card">
+  <div class="card-label">The boss waits here</div>
+  <div class="boss-name">Stone Colossus</div>
+  <div class="boss-row">
+    <div class="portrait boss-portrait"><img src="../../Assets/Art/Temp/Temp_Golem.png" style="width:92px;height:92px;filter:url(#t-boss)"></div>
+    <div>
+      <div class="threat-name">Armored</div>
+      <div class="threat-line">Heavy armor shrugs off physical damage: bring magic.</div>
+    </div>
+  </div>
+  <div class="twist">
+    <div class="twist-name">Twist: Quake</div>
+    <div class="twist-line">Every 8 seconds, stuns your front row for 1 second.</div>
+  </div>
+  <div class="mini-team" id="boss-team"></div>
+</div>
+
+<!-- Enemy preview of the hovered stop -->
+<div class="card preview-card">
+  <div class="preview-head">
+    <svg viewBox="-34 -34 68 68"><circle r="31" fill="url(#stop-fill)" stroke="rgb(255,150,50)" stroke-width="3"/><use href="#i-elite" x="-17" y="-17" width="34" height="34" color="rgb(255,150,50)"/></svg>
+    <div><div class="card-label">Elite team</div><div class="preview-title">Floor 7 · Moon Pack</div></div>
+  </div>
+  <div class="affix"><div class="affix-chip">Enraged</div><div class="affix-line">Below half HP, they attack 30% faster.</div></div>
+  <div class="threat">
+    <div class="threat-name">Dives your back line</div>
+    <div class="threat-line">Leapers and backstabbers go straight for your back row.</div>
+  </div>
+  <div id="elite-team"></div>
+  <div class="reward"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M11 1 L13.6 8 L21 8.4 L15.2 13 L17.2 20.4 L11 16.2 L4.8 20.4 L6.8 13 L1 8.4 L8.4 8 Z" fill="rgb(130,220,140)"/></svg>Win: a piece of gear</div>
+</div>
+
+<script>
+const COLOR = { fight: "rgb(230,90,90)", elite: "rgb(255,150,50)", event: "rgb(255,224,90)", merchant: "rgb(90,200,230)",
+  camp: "rgb(110,210,120)", boss: "rgb(200,110,255)" };
+const GOLD = "rgb(255,214,64)";
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("map");
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  (parent || svg).appendChild(e);
+  return e;
+}
+
+// Floors 5 to 10 are in view; the player stands on floor 6 (stop B) and can move to q (elite, hovered) or r (event).
+const floorY = { 10: 70, 9: 240, 8: 410, 7: 580, 6: 750, 5: 920 };
+const S = {
+  a: [95, 915, "fight", "passed"], b: [365, 926, "fight", "visited"], c: [645, 912, "event", "passed"], d: [905, 922, "merchant", "passed"],
+  A: [218, 744, "fight", "passed"], B: [500, 752, "fight", "current"], C: [776, 746, "camp", "passed"],
+  p: [92, 586, "fight"], q: [372, 574, "elite", "hover"], r: [650, 584, "event", "reach"], s: [910, 576, "merchant"],
+  P: [228, 404, "fight"], Q: [512, 414, "camp"], R: [784, 406, "fight"],
+  w: [88, 246, "elite"], x: [354, 236, "fight"], y: [636, 244, "event"], z: [912, 238, "fight"],
+  T: [226, 76, "fight"], U: [504, 66, "elite"], V: [790, 74, "event"],
+};
+const LINK_STYLE = {
+  old: { stroke: "rgba(255,255,255,0.10)", "stroke-width": 2, "stroke-dasharray": "2 9", "stroke-linecap": "round" },
+  future: { stroke: "rgba(190,210,235,0.34)", "stroke-width": 3.2, "stroke-dasharray": "0.1 10", "stroke-linecap": "round" },
+  taken: { stroke: "rgba(255,214,64,0.78)", "stroke-width": 5, "stroke-linecap": "round", filter: "url(#glow)" },
+  reach: { stroke: GOLD, "stroke-width": 4.2, "stroke-dasharray": "12 9", "stroke-linecap": "round", filter: "url(#glow)" },
+};
+const P = id => (typeof id === "string" ? S[id] : id);
+const LINKS = [
+  [[150, 1110], "a", "old"], [[420, 1110], "b", "taken"], [[560, 1110], "c", "old"], [[820, 1110], "d", "old"],
+  ["a", "A", "old"], ["b", "A", "old"], ["b", "B", "taken"], ["c", "B", "old"], ["c", "C", "old"], ["d", "C", "old"],
+  ["A", "p", "old"], ["A", "q", "old"], ["C", "r", "old"], ["C", "s", "old"], ["B", "q", "reach"], ["B", "r", "reach"],
+  ["p", "P", "future"], ["q", "P", "future"], ["q", "Q", "future"], ["r", "Q", "future"], ["r", "R", "future"], ["s", "R", "future"],
+  ["P", "w", "future"], ["P", "x", "future"], ["Q", "x", "future"], ["Q", "y", "future"], ["R", "y", "future"], ["R", "z", "future"],
+  ["w", "T", "future"], ["x", "T", "future"], ["x", "U", "future"], ["y", "U", "future"], ["y", "V", "future"], ["z", "V", "future"],
+  ["T", [120, -110], "future"], ["T", [360, -110], "future"], ["U", [620, -110], "future"], ["V", [620, -110], "future"], ["V", [900, -110], "future"],
+];
+
+// The floor the player can move to is lit by a faint band; floor numbers run down the left edge.
+el("rect", { x: 0, y: floorY[7] - 62, width: 1000, height: 124, fill: "rgba(255,214,64,0.045)" });
+for (const f in floorY) {
+  const current = f == 6;
+  if (current) el("rect", { x: 0, y: floorY[f] - 18, width: 4, height: 36, rx: 2, fill: GOLD });
+  el("text", { x: 26, y: floorY[f] + 7, "text-anchor": "middle", "font-family": "Open Sans", "font-weight": current ? 700 : 600,
+    "font-size": current ? 22 : 18, fill: current ? GOLD : "rgba(255,255,255,0.32)" }).textContent = f;
+}
+
+function trimmed(from, to, r) {
+  const dx = to[0] - from[0], dy = to[1] - from[1], len = Math.hypot(dx, dy);
+  return [from[0] + dx / len * r, from[1] + dy / len * r];
+}
+for (const [f, t, style] of LINKS) {
+  const a = P(f), b = P(t);
+  const p1 = typeof f === "string" ? trimmed(a, b, 30) : a;
+  const p2 = typeof t === "string" ? trimmed(b, a, 30) : b;
+  el("line", Object.assign({ x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1] }, LINK_STYLE[style]));
+}
+
+function medallion(id) {
+  const [x, y, type, state] = S[id];
+  const g = el("g", { transform: `translate(${x},${y})` });
+  const color = COLOR[type];
+  if (state === "passed") { g.setAttribute("opacity", 0.33); g.setAttribute("filter", "url(#desat)"); }
+  if (state === "reach" || state === "hover") {
+    const big = state === "hover";
+    el("circle", { r: big ? 78 : 64, fill: "url(#soft-glow)" }, g);
+    el("circle", { r: big ? 48 : 43, fill: "none", stroke: GOLD, "stroke-opacity": 0.45, "stroke-width": 2 }, g);
+    el("circle", { r: big ? 60 : 53, fill: "none", stroke: GOLD, "stroke-opacity": 0.16, "stroke-width": 2 }, g);
+  }
+  if (state === "current") {
+    el("circle", { r: 74, fill: "url(#gold-glow)" }, g);
+    el("circle", { r: 33, fill: "rgb(60,52,30)", stroke: "#fff", "stroke-width": 5 }, g);
+    const leader = el("g", { "clip-path": "url(#leader-clip)" }, g);
+    el("circle", { r: 26, fill: "url(#stop-fill)" }, leader);
+    el("image", { href: "../../Assets/CharacterPrefabs/Crusader_Thumbnail.png", x: -82, y: -90, width: 164, height: 164 }, leader);
+    return;
+  }
+  const r = state === "hover" ? 35 : 30;
+  const ring = state === "reach" || state === "hover" || state === "visited" ? GOLD : color;
+  el("circle", { r, fill: "url(#stop-fill)", stroke: ring, "stroke-width": state === "reach" || state === "hover" ? 4.5 : 3,
+    "stroke-opacity": state === "visited" ? 0.7 : 0.9 }, g);
+  el("circle", { r: r - 6, fill: "none", stroke: "rgba(255,255,255,0.07)", "stroke-width": 1.5 }, g);
+  if (state === "hover") el("circle", { r: r + 4.5, fill: "none", stroke: "#fff", "stroke-opacity": 0.85, "stroke-width": 2 }, g);
+  const s = state === "hover" ? 40 : 34;
+  el("use", { href: `#i-${type}`, x: -s / 2, y: -s / 2, width: s, height: s, color, opacity: state === "visited" ? 0.55 : 1 }, g);
+  if (state === "visited") {
+    el("circle", { cx: 21, cy: 21, r: 11, fill: "rgb(56,160,88)", stroke: "rgb(14,16,24)", "stroke-width": 2.5 }, g);
+    el("path", { d: "M16 21 L19.6 24.6 L26 17.8", fill: "none", stroke: "#fff", "stroke-width": 2.8, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  }
+  if (state === "hover") {
+    el("path", { d: "M0 0 L0 24 L6.2 18 L10.4 27.6 L14.2 26 L10 16.8 L18.4 16.8 Z", transform: "translate(22,18)",
+      fill: "#fff", stroke: "#111", "stroke-width": 1.4, "stroke-linejoin": "round" }, g);
+  }
+}
+for (const id in S) if (S[id][3] === "passed") medallion(id);
+for (const id in S) if (S[id][3] !== "passed") medallion(id);
+
+// Legend
+const LEGEND = [
+  ["fight", "Fight", "A normal fight, with prep first."], ["elite", "Elite", "A harder fight that drops gear."],
+  ["event", "Event", "A story choice with a trade-off."], ["merchant", "Merchant", "Buy gear or rare units with gold."],
+  ["camp", "Camp", "Restore 3 hearts or take +4 XP."], ["boss", "Boss", "Ends the Act. It must be beaten."],
+];
+document.getElementById("legend-rows").innerHTML = LEGEND.map(([t, name, desc]) =>
+  `<div class="legend-row"><svg viewBox="-34 -34 68 68"><circle r="31" fill="url(#stop-fill)" stroke="${COLOR[t]}" stroke-width="3.5"/>` +
+  `<use href="#i-${t}" x="-18" y="-18" width="36" height="36" color="${COLOR[t]}"/></svg>` +
+  `<div><div class="legend-name">${name}</div><div class="legend-desc">${desc}</div></div></div>`).join("");
+
+// Enemy teams
+const sprite = (name, tint, size) => `<img src="../../Assets/Art/Temp/Temp_${name}.png" style="width:${size}px;height:${size}px;filter:url(#t-${tint})">`;
+const BOSS_TEAM = [["Golem", "stone", 5], ["Turtle", "sea", 4], ["Crab", "sea", 4], ["Beetle", "stone", 4], ["Ghost", "ghost", 3], ["Ghost", "ghost", 3]];
+document.getElementById("boss-team").innerHTML = BOSS_TEAM.map(([n, t, rank]) =>
+  `<div class="portrait">${sprite(n, t, 40)}<div class="rank-badge">${rank}</div></div>`).join("");
+const ELITE_TEAM = [["Wolf", "Moon Wolf", "Leaper", "wolf", 4], ["Wolf", "Moon Wolf", "Leaper", "wolf", 3], ["Bat", "Dusk Bat", "Backstabber", "bat", 3],
+  ["Spider", "Web Spinner", "Roots a target", "spider", 3], ["Golem", "Stone Guard", "Front line", "stone", 4]];
+document.getElementById("elite-team").innerHTML = ELITE_TEAM.map(([n, name, role, t, rank]) =>
+  `<div class="team-row"><div class="portrait">${sprite(n, t, 36)}</div><div><div class="unit-name">${name}</div>` +
+  `<div class="unit-class">Monster · ${role}</div></div><div class="rank-badge">${rank}</div></div>`).join("");
+</script>
+</body>
+</html>
