@@ -365,7 +365,7 @@
 
 .card-price {
     font-size: 36px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-title);
 }
 
@@ -639,7 +639,7 @@
 .inspector-note {
     margin-top: 10px;
     font-size: 24px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);
 }
 
@@ -765,13 +765,15 @@
     left: 32px;
     top: 790px;
     width: 480px;
-    height: 68px;
+    min-height: 68px;
+    padding: 6px 14px;
+    white-space: normal;
     background-color: var(--panel-deep);
     border-width: 3px;
     border-bottom-width: 7px;
     border-color: var(--ink);
     border-radius: 14px;
-    font-size: 28px;
+    font-size: 24px;
     color: rgb(255, 150, 150);
     -unity-font-definition: var(--font-strong);
     -unity-text-align: middle-center;
@@ -853,7 +855,7 @@
     display: none;
     margin-top: 6px;
     font-size: 24px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);
     white-space: normal;
 }

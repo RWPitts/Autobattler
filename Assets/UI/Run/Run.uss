@@ -422,7 +422,7 @@
 .panel-title {
     margin-bottom: 10px;
     font-size: 54px;
-    color: var(--gold-dark);
+    color: var(--gold-ink);
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
@@ -752,7 +752,7 @@
 }
 
 .end-banner--victory {
-    color: var(--gold-dark);
+    color: var(--gold-ink);
 }
 
 .end-banner--defeat {

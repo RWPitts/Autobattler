@@ -9,6 +9,7 @@
     --gold: #F2B33D;
     --gold-hi: #FFD36E;
     --gold-dark: #C98A2A;
+    --gold-ink: #8F5D14;
     --cream: #FFF1D6;
     --cream-2: #F1DDB6;
     --text-ink-2: #5A4D63;
