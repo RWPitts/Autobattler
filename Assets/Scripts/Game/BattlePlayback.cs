@@ -236,6 +236,7 @@ namespace Autobattler
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
                 view.Initialize(start.Sprite, color, unit.Rank, unit.MaxHp, maxMana, start.IsWounded, start.CharacterPrefab, start.FacesLeft, start.PortraitSprite);
+                view.FollowPlaybackClock();
                 if (unit.IsSummoned)
                 {
                     view.HideUntilGrown();

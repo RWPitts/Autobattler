@@ -16,6 +16,10 @@ namespace Autobattler
 
         private static readonly int FLASH_AMOUNT_ID = Shader.PropertyToID("_FlashAmount");
         private static readonly int FLASH_COLOR_ID = Shader.PropertyToID("_FlashColor");
+        private static readonly int IDLE_STATE_ID = Animator.StringToHash("Idle");
+        private static readonly int WALK_STATE_ID = Animator.StringToHash("Walk");
+        private static readonly int ATTACK_STATE_ID = Animator.StringToHash("Attack");
+        private static readonly int DEAD_STATE_ID = Animator.StringToHash("Dead1");
 
         [Header("Parts")]
         [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size. It needs a material with a Flash Amount property.")]
@@ -23,6 +27,9 @@ namespace Autobattler
 
         private Transform visualRoot;
         private Animator characterAnimator;
+        private bool followsPlaybackClock;
+        private int animationStateId;
+        private float animationStart;
         private SpriteRenderer[] characterRenderers = System.Array.Empty<SpriteRenderer>();
         private Color[] characterBaseColors = System.Array.Empty<Color>();
         private int[] characterSortingOffsets = System.Array.Empty<int>();
@@ -242,6 +249,7 @@ namespace Autobattler
                 {
                     characterBaseColors[i] = characterRenderers[i].color;
                     characterSortingOffsets[i] = characterRenderers[i].sortingOrder - baseSortingOrder;
+                    characterRenderers[i].sharedMaterial = body.sharedMaterial;
                 }
                 characterSortingGroupOffsets = new int[characterSortingGroups.Length];
                 int baseSortingGroupOrder = characterSortingGroups.Length > 0 ? characterSortingGroups[0].sortingOrder : 0;
@@ -270,8 +278,22 @@ namespace Autobattler
             }
             bodyRestScale = visualRoot.localScale;
             bodyRestPosition = visualRoot.localPosition;
+            shownFlash = -1f;
             bars.Initialize(rank, maxHp, maxMana, isWounded);
             ResetToStart();
+        }
+
+        /// <summary>
+        /// The character's animation follows the playback time given to <see cref="Advance"/> (speed buttons and
+        /// hit-stops included) instead of real time. Battles call it; the prep board leaves it on real time.
+        /// </summary>
+        public void FollowPlaybackClock()
+        {
+            followsPlaybackClock = true;
+            if (characterAnimator != null)
+            {
+                characterAnimator.speed = 0f;
+            }
         }
 
         /// <summary>Puts the unit back on its starting cell with full HP, no mana, no status and no running animation, ready to replay the fight.</summary>
@@ -309,7 +331,7 @@ namespace Autobattler
             transform.position = startPosition;
             visualRoot.localScale = bodyRestScale;
             visualRoot.localPosition = bodyRestPosition;
-            PlayAnimation("Idle");
+            PlayAnimation(IDLE_STATE_ID, 0f);
             RefreshColor();
             SetFlash(0f);
             UpdateCharacterFeedback(0f);
@@ -372,14 +394,14 @@ namespace Autobattler
         {
             StartMove(destination, startTime, seconds, 0f);
             isMoving = true;
-            PlayAnimation("Walk");
+            PlayAnimation(WALK_STATE_ID, startTime);
         }
 
         public void LeapTo(Vector3 destination, float startTime)
         {
             StartMove(destination, startTime, leapSeconds, leapArcHeight);
             isMoving = true;
-            PlayAnimation("Walk");
+            PlayAnimation(WALK_STATE_ID, startTime);
             AirborneUntil = startTime + leapSeconds;
         }
 
@@ -390,7 +412,7 @@ namespace Autobattler
             if (characterAnimator != null)
             {
                 attackAnimationEndsAt = startTime + attackAnimationSeconds;
-                PlayAnimation("Attack");
+                PlayAnimation(ATTACK_STATE_ID, startTime);
             }
         }
 
@@ -459,7 +481,7 @@ namespace Autobattler
             isDying = true;
             deathStart = startTime;
             isMoving = false;
-            PlayAnimation("Dead1");
+            PlayAnimation(DEAD_STATE_ID, startTime);
             rootRing.enabled = false;
             glow.enabled = false;
             bars.gameObject.SetActive(false);
@@ -479,14 +501,15 @@ namespace Autobattler
                 isMoving = false;
                 if (now >= attackAnimationEndsAt)
                 {
-                    PlayAnimation("Idle");
+                    PlayAnimation(IDLE_STATE_ID, now);
                 }
             }
             else if (!isMoving && !isDying && attackAnimationEndsAt > float.NegativeInfinity && now >= attackAnimationEndsAt)
             {
                 attackAnimationEndsAt = float.NegativeInfinity;
-                PlayAnimation("Idle");
+                PlayAnimation(IDLE_STATE_ID, now);
             }
+            StepAnimation(now);
             PoseBody(now);
             UpdateGlow(now);
             SetFlash(flashStrength * flash.FadeOut(now));
@@ -595,13 +618,23 @@ namespace Autobattler
                 return;
             }
 
-            flashBlock ??= new MaterialPropertyBlock();
-            body.GetPropertyBlock(flashBlock);
-            flashBlock.SetFloat(FLASH_AMOUNT_ID, amount);
-            flashBlock.SetColor(FLASH_COLOR_ID, flashColor);
-            body.SetPropertyBlock(flashBlock);
+            ApplyFlash(body, amount);
+            for (int i = 0; i < characterRenderers.Length; i++)
+            {
+                ApplyFlash(characterRenderers[i], amount);
+            }
             shownFlash = amount;
             shownFlashColor = flashColor;
+        }
+
+        /// <summary>Sets the flash on one renderer, reading its property block first so its sprite texture stays.</summary>
+        private void ApplyFlash(SpriteRenderer target, float amount)
+        {
+            flashBlock ??= new MaterialPropertyBlock();
+            target.GetPropertyBlock(flashBlock);
+            flashBlock.SetFloat(FLASH_AMOUNT_ID, amount);
+            flashBlock.SetColor(FLASH_COLOR_ID, flashColor);
+            target.SetPropertyBlock(flashBlock);
         }
 
         private float FadeProgress(float now)
@@ -654,29 +687,47 @@ namespace Autobattler
 
         private void RefreshColor()
         {
-            Color color = teamColor;
+            body.color = StatusTinted(teamColor);
+        }
+
+        /// <summary><paramref name="color"/> tinted by every status the unit has (poison, hex, rage, freeze, stun).</summary>
+        private Color StatusTinted(Color color)
+        {
             color = isPoisoned ? Color.Lerp(color, poisonColor, poisonTintAmount) : color;
             color = isHexed ? Color.Lerp(color, hexColor, hexTintAmount) : color;
             color = isRaging ? Color.Lerp(color, rageColor, rageTintAmount) : color;
             color = isFrozen ? Color.Lerp(color, freezeColor, freezeTintAmount) : color;
-            body.color = isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;
+            return isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;
         }
 
-        private void PlayAnimation(string stateName)
+        /// <summary>Starts an Animator state at playback time <paramref name="startTime"/> (on real time, right away, when not following the playback clock).</summary>
+        private void PlayAnimation(int stateId, float startTime)
         {
-            if (characterAnimator != null)
+            animationStateId = stateId;
+            animationStart = startTime;
+            if (characterAnimator != null && !followsPlaybackClock)
             {
-                characterAnimator.Play(stateName, 0, 0f);
+                characterAnimator.Play(stateId, 0, 0f);
             }
         }
 
+        /// <summary>Holds the current Animator state at the time the playback clock has reached in it.</summary>
+        private void StepAnimation(float now)
+        {
+            if (characterAnimator != null && followsPlaybackClock)
+            {
+                characterAnimator.PlayInFixedTime(animationStateId, 0, Mathf.Max(0f, now - animationStart));
+            }
+        }
+
+        /// <summary>The character's parts take the status tint and the death fade (the hit flash is in <see cref="SetFlash"/>).</summary>
         private void UpdateCharacterFeedback(float now)
         {
-            float flashAmount = flashStrength * flash.FadeOut(now);
+            Color tint = StatusTinted(Color.white);
             float fade = isDying ? 1f - FadeProgress(now) : 1f;
             for (int i = 0; i < characterRenderers.Length; i++)
             {
-                Color color = Color.Lerp(characterBaseColors[i], flashColor, flashAmount);
+                Color color = characterBaseColors[i] * tint;
                 color.a = characterBaseColors[i].a * fade;
                 characterRenderers[i].color = color;
             }
