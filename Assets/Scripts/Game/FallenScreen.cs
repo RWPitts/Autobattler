@@ -170,7 +170,8 @@ namespace Autobattler
 
             var icon = new VisualElement { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("fallen-icon");
-            UnitIcons.ShowShape(icon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
+            Color tint = asset.IconTint(loop.PlayerColor);
+            UnitIcons.ShowShape(icon, asset.PortraitSprite, tint);
             root.Add(icon);
 
             var info = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -194,7 +195,7 @@ namespace Autobattler
             root.Add(letGo);
 
             rowsHolder.Add(root);
-            return new RowViews(root, icon, back, letGo);
+            return new RowViews(root, icon, tint, back, letGo);
         }
 
         /// <summary>Redraws every row and Confirm from what the run says: the chosen buttons, the costs, what can be afforded.</summary>
@@ -214,7 +215,7 @@ namespace Autobattler
                 row.Back.SetEnabled(run.CheckBringBack(i) == RunResult.Ok);
                 row.LetGo.EnableInClassList(CHOSEN_CLASS, isGone);
                 row.Icon.style.opacity = isGone ? feedback.LetGoOpacity : 1f;
-                row.Icon.style.unityBackgroundImageTintColor = isGone ? feedback.LetGoColor : loop.PlayerColor;
+                row.Icon.style.unityBackgroundImageTintColor = isGone ? feedback.LetGoColor : row.Tint;
             }
 
             bool canConfirm = run.CheckConfirmFallen() == RunResult.Ok;
@@ -264,7 +265,7 @@ namespace Autobattler
         /// <summary>The let-go unit fades and greys from its colour while its row sinks a little and settles back.</summary>
         private void Fade(RowViews row)
         {
-            Color from = loop.PlayerColor;
+            Color from = row.Tint;
             PanelTween.Run(
                 row.Icon,
                 feedback.LetGoFadeSeconds,
@@ -279,16 +280,20 @@ namespace Autobattler
 
         private readonly struct RowViews
         {
-            public RowViews(VisualElement root, VisualElement icon, Button back, Button letGo)
+            public RowViews(VisualElement root, VisualElement icon, Color tint, Button back, Button letGo)
             {
                 Root = root;
                 Icon = icon;
+                Tint = tint;
                 Back = back;
                 LetGo = letGo;
             }
 
             public VisualElement Root { get; }
             public VisualElement Icon { get; }
+
+            /// <summary>The icon's own colour: the portrait's colours, or the team tint for a monster shape.</summary>
+            public Color Tint { get; }
             public Button Back { get; }
             public Button LetGo { get; }
         }

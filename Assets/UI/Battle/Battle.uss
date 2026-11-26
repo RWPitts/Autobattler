@@ -497,3 +497,9 @@
     right: 0;
     bottom: 0;
 }
+
+/* A white frame on the focused button, only after keyboard or gamepad navigation (FocusRing adds .focus-visible).
+   Last in this sheet so it wins over the button rules above; the theme sheet loses to screen sheets. */
+.focus-visible Button:focus {
+    border-color: var(--focus-ring);
+}

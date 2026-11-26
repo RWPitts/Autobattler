@@ -47,8 +47,3 @@
     -unity-font-definition: var(--font-body);
     color: var(--cream);
 }
-
-/* A white frame on the focused button, only after keyboard or gamepad navigation (FocusRing adds .focus-visible). */
-.focus-visible Button:focus {
-    border-color: var(--focus-ring);
-}
