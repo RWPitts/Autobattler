@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<!-- Art direction mood test A, "Storybook Shards": the map screen of MapScreen_Target.html in the proposed look, 1920x1080.
+     Render to ArtDir_A_StorybookShards.png with headless Chrome (needs internet for the Google Fonts):
+     chrome --headless=new --allow-file-access-from-files --hide-scrollbars --window-size=1920,1080
+     --virtual-time-budget=5000 --screenshot=<png> <this file>. The texts are examples; the game's come from Text.csv. -->
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;700;800;900&display=block">
+<style>
+:root {
+  --ink: #1A1426; --void: #1E2140; --gold: #F2B33D; --gold-hi: #FFD36E; --cream: #FFF1D6; --cream-2: #F1DDB6;
+  --text-ink-2: #5A4D63; --text-light-2: rgba(255, 241, 214, 0.74);
+  --fight: #E65A5A; --elite: #FF9632; --event: #FFE05A; --merchant: #5AC8E6; --camp: #6ED278; --boss: #C86EFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { width: 1920px; height: 1080px; overflow: hidden; font-family: Nunito; font-weight: 700; color: var(--cream);
+  background: var(--void); position: relative; }
+.abs { position: absolute; }
+.display { font-family: "Lilita One"; font-weight: 400; }
+.ink-card { position: absolute; border: 3px solid var(--ink); border-radius: 16px; }
+.dark { background: linear-gradient(180deg, #34315C 0%, #2A2749 100%);
+  box-shadow: 0 4px 0 var(--ink), inset 0 3px 0 rgba(255, 255, 255, 0.09), inset 0 -6px 0 rgba(0, 0, 0, 0.24); }
+.cream { background: var(--cream); color: var(--ink); box-shadow: 0 4px 0 var(--ink), inset 0 -6px 0 var(--cream-2); }
+.tab { position: absolute; left: 16px; top: -20px; height: 34px; padding: 0 14px; border: 3px solid var(--ink); border-radius: 10px;
+  box-shadow: 0 3px 0 var(--ink), inset 0 -4px 0 rgba(0, 0, 0, 0.2); font: 900 15px Nunito; letter-spacing: 1.6px;
+  text-transform: uppercase; display: flex; align-items: center; color: var(--cream); }
+
+/* Top bar: dark ink chips */
+.top-bar { left: 24px; top: 16px; display: flex; gap: 14px; }
+.chip { height: 64px; border: 3px solid var(--ink); border-radius: 16px; background: linear-gradient(180deg, #36335F, #2A2749);
+  box-shadow: 0 4px 0 var(--ink), inset 0 3px 0 rgba(255, 255, 255, 0.09), inset 0 -6px 0 rgba(0, 0, 0, 0.26);
+  display: flex; align-items: center; justify-content: center; gap: 10px; font-family: "Lilita One"; font-size: 30px;
+  color: var(--cream); text-shadow: 0 3px 0 var(--ink); }
+
+/* Map: no frame, the shards float in the void */
+.map { left: 460px; top: 104px; width: 1016px; height: 960px; }
+.map-svg { position: absolute; left: 0; top: 0; overflow: visible;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0px, #000 115px, #000 885px, transparent 960px); }
+.scroll-track { left: 999px; top: 14px; width: 15px; height: 930px; border-radius: 8px; background: rgba(12, 10, 28, 0.6);
+  border: 3px solid var(--ink); }
+.scroll-dragger { left: -3px; top: 250px; width: 15px; height: 340px; border-radius: 8px; border: 3px solid var(--ink);
+  background: linear-gradient(90deg, #7A71B4 0 45%, #5A5390 45%); }
+
+/* Legend */
+.legend { left: 40px; top: 122px; width: 380px; padding: 24px 16px 10px 14px; }
+.legend .tab { background: #B9851F; }
+.legend-row { display: flex; align-items: center; height: 66px; }
+.legend-row svg { width: 64px; height: 64px; margin-right: 12px; flex-shrink: 0; }
+.legend-name { font-family: "Lilita One"; font-size: 25px; line-height: 28px; text-shadow: 0 2px 0 var(--ink); }
+.legend-desc { font-size: 16.5px; color: var(--text-light-2); line-height: 21px; }
+.hint { left: 40px; bottom: 44px; width: 380px; padding: 14px 18px 16px 18px; display: flex; gap: 14px; align-items: center; }
+.hint svg { width: 46px; height: 46px; flex-shrink: 0; }
+.hint-main { font-family: "Lilita One"; font-size: 26px; line-height: 32px; white-space: nowrap; color: var(--gold-hi); text-shadow: 0 3px 0 var(--ink); }
+.hint-sub { font-size: 18px; color: var(--text-light-2); }
+
+/* Right column: cream reading cards */
+.boss-card { right: 40px; top: 114px; width: 390px; padding: 24px 18px 18px; }
+.boss-card .tab { background: #8A44C8; }
+.boss-name { font-family: "Lilita One"; font-size: 36px; line-height: 40px; color: #5B2390; margin-bottom: 10px; }
+.boss-row { display: flex; gap: 14px; }
+.tile { border: 3px solid var(--ink); border-radius: 12px; background: radial-gradient(circle at 50% 38%, #46417A, #23203F);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0; position: relative; }
+.tile img { image-rendering: pixelated; }
+.boss-portrait { width: 112px; height: 112px; background: radial-gradient(circle at 50% 42%, #7A44AE, #2A1846); box-shadow: 0 3px 0 var(--ink); }
+.threat-name { font-family: "Lilita One"; font-size: 24px; line-height: 28px; color: #C4471A; }
+.threat-line { font-size: 17px; color: var(--text-ink-2); line-height: 22px; }
+.twist { margin-top: 12px; padding: 8px 12px 9px; border-radius: 12px; background: #EFDDF6; border: 2.5px solid var(--ink); }
+.twist-name { font-family: "Lilita One"; font-size: 21px; color: #6B2BA8; }
+.twist-line { font-size: 16.5px; color: var(--text-ink-2); line-height: 21px; }
+.mini-team { display: flex; gap: 10px; margin-top: 14px; }
+.mini-team .tile { width: 48px; height: 48px; border-width: 2.5px; }
+.mini-team img { width: 38px; height: 38px; }
+.rank { min-width: 28px; height: 28px; padding: 0 5px; border-radius: 14px; background: var(--gold); border: 2.5px solid var(--ink);
+  color: var(--ink); font-family: "Lilita One"; font-size: 17px; display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 -3px 0 #C98A2A; }
+.mini-team .rank { position: absolute; right: -9px; bottom: -9px; min-width: 24px; height: 24px; font-size: 14px; }
+
+.preview-card { right: 40px; top: 530px; width: 390px; padding: 22px 16px 10px; }
+.preview-card .tab { background: #E0761C; }
+.preview-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.preview-head svg { width: 54px; height: 54px; flex-shrink: 0; }
+.preview-title { font-family: "Lilita One"; font-size: 30px; line-height: 34px; }
+.affix { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; padding: 5px 10px; border-radius: 12px;
+  background: #FCDDB4; border: 2.5px solid var(--ink); }
+.affix-chip { padding: 0 11px; border-radius: 10px; border: 2.5px solid var(--ink); background: var(--elite); color: var(--ink);
+  font-family: "Lilita One"; font-size: 18px; line-height: 26px; box-shadow: 0 2px 0 var(--ink); }
+.affix-line { font-size: 15.5px; color: var(--text-ink-2); line-height: 19px; }
+.threat { margin-bottom: 6px; }
+.team-row { display: flex; align-items: center; height: 48px; padding: 0 6px; border-radius: 10px; }
+.team-row:nth-child(odd) { background: rgba(26, 20, 38, 0.07); }
+.team-row .tile { width: 42px; height: 42px; margin-right: 12px; border-width: 2.5px; }
+.team-row img { width: 34px; height: 34px; }
+.unit-name { font-family: "Lilita One"; font-size: 22px; line-height: 24px; }
+.unit-class { font-size: 14.5px; color: var(--text-ink-2); line-height: 17px; }
+.team-row .rank { margin-left: auto; }
+.reward { display: flex; align-items: center; gap: 10px; margin-top: 6px; padding-top: 6px; border-top: 2.5px dashed rgba(26, 20, 38, 0.25);
+  font-family: "Lilita One"; font-size: 21px; color: #2E8A4A; }
+</style>
+</head>
+<body>
+
+<!-- Shared places, gradients and filters -->
+<svg width="0" height="0" style="position:absolute">
+  <defs id="defs">
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="bigglow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="soft" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="haze" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="far" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="passed"><feColorMatrix type="saturate" values="0.2"/>
+      <feComponentTransfer><feFuncR type="linear" slope="0.6"/><feFuncG type="linear" slope="0.6"/><feFuncB type="linear" slope="0.72"/></feComponentTransfer></filter>
+    <filter id="sticker-cream" x="-30%" y="-30%" width="160%" height="160%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="7.5" result="d2"/><feFlood flood-color="#1A1426"/><feComposite in2="d2" operator="in" result="ink"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d1"/><feFlood flood-color="#FFF1D6"/><feComposite in2="d1" operator="in" result="cream"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="cream"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sticker-gold" x="-30%" y="-30%" width="160%" height="160%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="6.5" result="d2"/><feFlood flood-color="#1A1426"/><feComposite in2="d2" operator="in" result="ink"/>
+      <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="d1"/><feFlood flood-color="#F2B33D"/><feComposite in2="d1" operator="in" result="gold"/>
+      <feMerge><feMergeNode in="ink"/><feMergeNode in="gold"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="t-boss"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0 0.72 0 0 0  0 0 1 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-stone"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0 0.80 0 0 0  0 0 0.72 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-wolf"><feColorMatrix type="matrix" values="0.80 0 0 0 0  0 0.84 0 0 0  0 0 0.95 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-bat"><feColorMatrix type="matrix" values="0.78 0 0 0 0  0 0.64 0 0 0  0 0 0.98 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-spider"><feColorMatrix type="matrix" values="0.70 0 0 0 0  0 0.90 0 0 0  0 0 0.52 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-sea"><feColorMatrix type="matrix" values="0.52 0 0 0 0  0 0.86 0 0 0  0 0 0.94 0 0  0 0 0 1 0"/></filter>
+    <filter id="t-ghost"><feColorMatrix type="matrix" values="0.86 0 0 0 0  0 0.95 0 0 0  0 0 1 0 0  0 0 0 0.9 0"/></filter>
+    <radialGradient id="torch"><stop offset="0" stop-color="#FFC75A" stop-opacity="0.5"/><stop offset="0.5" stop-color="#FFB040" stop-opacity="0.16"/><stop offset="1" stop-color="#FFB040" stop-opacity="0"/></radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36E" stop-opacity="0"/><stop offset="1" stop-color="#FFD36E" stop-opacity="0.42"/></linearGradient>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14162E"/><stop offset="0.5" stop-color="#1E2140"/><stop offset="1" stop-color="#1A1B3A"/></linearGradient>
+    <radialGradient id="bg-warm" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#FF9A3D" stop-opacity="0.2"/><stop offset="1" stop-color="#FF9A3D" stop-opacity="0"/></radialGradient>
+
+    <g id="sword">
+      <path d="M-5 0 L-5 -36 L0 -45 L5 -36 L5 0 Z" fill="#E6EAF2"/>
+      <path d="M0 -42 L3.3 -35.5 L3.3 -1.6 L0 -1.6 Z" fill="#AEB5CB" stroke="none"/>
+      <rect x="-3.5" y="5" width="7" height="12" rx="2" fill="#6B4428"/>
+      <rect x="-14" y="-2" width="28" height="7" rx="3.5" fill="#F2B33D"/>
+      <circle cy="20" r="4.5" fill="#F2B33D"/>
+    </g>
+
+    <!-- Places: base centre at (50, 90), 3.4 ink line at 100 units -->
+    <symbol id="p-fight" viewBox="0 0 100 100">
+      <g stroke="#1A1426" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 90 Q50 77 76 90 Z" fill="#7B5535"/>
+        <rect x="45.5" y="50" width="9" height="40" rx="2" fill="#A06E40"/>
+        <g transform="translate(50 58) rotate(-36)"><use href="#sword"/></g>
+        <g transform="translate(50 58) rotate(36)"><use href="#sword"/></g>
+        <circle cx="50" cy="52" r="18" fill="#E65A5A"/>
+        <path d="M50 34 A18 18 0 0 1 50 70 Z" fill="#B53A4A" stroke="none"/>
+        <circle cx="50" cy="52" r="18" fill="none"/>
+        <circle cx="50" cy="52" r="6.5" fill="#F2B33D"/>
+      </g>
+    </symbol>
+    <symbol id="p-elite" viewBox="0 0 100 100">
+      <g stroke="#1A1426" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="44" cy="46" r="14" fill="#FF9632" opacity="0.55" stroke="none" filter="url(#bigglow)"/>
+        <path d="M35 17 L35 3" fill="none"/>
+        <path d="M35 3 L54 6.5 L47 9.5 L54 13 L35 14 Z" fill="#FF9632"/>
+        <path d="M28 90 L31 30 L31 17 L40 17 L40 24 L46 24 L46 12 L55 12 L55 21 L59 27 L63 21 L69 29 L72 90 Z" fill="#A29BBE"/>
+        <path d="M55 21 L59 27 L63 21 L69 29 L72 90 L57 90 L56 40 Z" fill="#746C96" stroke="none"/>
+        <path d="M28 90 L31 30 L31 17 L40 17 L40 24 L46 24 L46 12 L55 12 L55 21 L59 27 L63 21 L69 29 L72 90 Z" fill="none"/>
+        <path d="M34 62 h8 M50 66 h9 M35 76 h6 M60 44 h6" stroke-width="2.2" opacity="0.5"/>
+        <path d="M60 28 L56 37 L60 44 L56 53" fill="none" stroke-width="2.4"/>
+        <path d="M38 53 L38 43 Q44 34 50 43 L50 53 Z" fill="#FF9632"/>
+        <path d="M41.5 52 L41.5 44 Q44 40 46.5 44 L46.5 52 Z" fill="#FFE08A" stroke="none"/>
+        <path d="M42 90 L42 78 Q50 68 58 78 L58 90 Z" fill="#3A2230"/>
+        <path d="M45.5 90 L45.5 80 Q50 74 54.5 80 L54.5 90 Z" fill="#FF9632" stroke="none" opacity="0.85"/>
+        <path d="M17 90 L20 84 L27 85 L29 90 Z" fill="#8F88AE"/>
+        <path d="M71 90 L74 82 L81 84 L84 90 Z" fill="#8F88AE"/>
+      </g>
+    </symbol>
+    <symbol id="p-event" viewBox="0 0 100 100">
+      <g stroke="#1A1426" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="50" cy="46" r="18" fill="#FFE05A" opacity="0.4" stroke="none" filter="url(#bigglow)"/>
+        <g transform="rotate(-5 50 90)">
+          <path d="M33 90 L30 46 Q31 16 50 13 Q69 16 70 46 L67 90 Z" fill="#A3A0C0"/>
+          <path d="M57 15 Q69 19 70 46 L67 90 L57 90 Q62 50 57 15 Z" fill="#74719A" stroke="none"/>
+          <path d="M33 90 L30 46 Q31 16 50 13 Q69 16 70 46 L67 90 Z" fill="none"/>
+          <path d="M41 38 Q41 28 50 28 Q59 28 59 36 Q59 42 50 45 L50 52" fill="none" stroke="#FFE05A" stroke-width="5.5" filter="url(#glow)"/>
+          <path d="M41 38 Q41 28 50 28 Q59 28 59 36 Q59 42 50 45 L50 52" fill="none" stroke="#FFF8D2" stroke-width="1.8"/>
+          <circle cx="50" cy="61.5" r="3.6" fill="#FFE05A" stroke="none" filter="url(#glow)"/>
+          <path d="M31 90 Q34 79 42 83 Q47 77 53 85 Q57 82 60 90 Z" fill="#6FAE4A" stroke-width="2.6"/>
+        </g>
+        <path d="M20 22 Q20 30 28 30 Q20 30 20 38 Q20 30 12 30 Q20 30 20 22 Z" fill="#FFE05A" stroke="none" filter="url(#glow)"/>
+        <path d="M82 40 Q82 46 88 46 Q82 46 82 52 Q82 46 76 46 Q82 46 82 40 Z" fill="#FFE05A" stroke="none" filter="url(#glow)"/>
+      </g>
+    </symbol>
+    <symbol id="p-merchant" viewBox="0 0 100 100">
+      <g stroke="#1A1426" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="11" cy="46" r="11" fill="#5AC8E6" opacity="0.6" stroke="none" filter="url(#bigglow)"/>
+        <path d="M80 67 L97 73" stroke-width="8"/><path d="M80 67 L97 73" stroke="#A06E40" stroke-width="2.6"/>
+        <path d="M18 56 L20 32 Q49 12 78 32 L80 56 Z" fill="#5AC8E6"/>
+        <path d="M33 56 L33 25 L42 22.6 L42 56 Z M56 56 L56 22.6 L65 25 L65 56 Z" fill="#FFF1D6" stroke="none"/>
+        <path d="M18 56 L20 32 Q49 12 78 32 L80 56" fill="none"/>
+        <rect x="14" y="60" width="70" height="17" rx="3" fill="#A06E40"/>
+        <rect x="15.7" y="69" width="66.6" height="6.3" fill="#7B5535" stroke="none"/>
+        <rect x="14" y="60" width="70" height="17" rx="3" fill="none"/>
+        <path d="M16 53 H82 V58 Q76.5 65 71 58 Q65.5 65 60 58 Q54.5 65 49 58 Q43.5 65 38 58 Q32.5 65 27 58 Q21.5 65 16 58 Z" fill="#3A9CC0"/>
+        <circle cx="31" cy="78" r="12" fill="#6B4428"/><path d="M31 68 V88 M21 78 H41" stroke-width="2"/><circle cx="31" cy="78" r="4" fill="#F2B33D" stroke-width="2.4"/>
+        <circle cx="67" cy="78" r="12" fill="#6B4428"/><path d="M67 68 V88 M57 78 H77" stroke-width="2"/><circle cx="67" cy="78" r="4" fill="#F2B33D" stroke-width="2.4"/>
+        <path d="M20 33 L11 39" fill="none" stroke-width="2.6"/>
+        <rect x="6" y="39" width="10" height="13" rx="2.5" fill="#5AC8E6"/>
+        <rect x="8.6" y="42" width="4.8" height="7" rx="1.5" fill="#EAFBFF" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="p-camp" viewBox="0 0 100 100">
+      <g stroke="#1A1426" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <circle cx="83" cy="78" r="13" fill="#FF9A3D" opacity="0.55" stroke="none" filter="url(#bigglow)"/>
+        <path d="M42 26 L8 86" fill="none" stroke-width="1.8"/>
+        <path d="M12 90 L42 24 L72 90 Z" fill="#6ED278"/>
+        <path d="M42 24 L72 90 L56 90 Z" fill="#3E9D57" stroke="none"/>
+        <path d="M12 90 L42 24 L72 90 Z" fill="none"/>
+        <path d="M34 90 L43 54 L53 90 Z" fill="#2B1E1A"/>
+        <path d="M38.5 90 L43.5 68 L49 90 Z" fill="#FF9A3D" stroke="none" opacity="0.9"/>
+        <path d="M43 54 L34 90 L25 90 Z" fill="#B8EFC0"/>
+        <path d="M42 24 L42 12" fill="none"/><path d="M42 12 L54 15.5 L42 19 Z" fill="#F2B33D"/>
+        <path d="M74 90 L92 84 M74 84 L92 90" stroke-width="7.5"/>
+        <path d="M74 90 L92 84 M74 84 L92 90" stroke="#8A5A33" stroke-width="2.8"/>
+        <path d="M83 86 C76 80 78 72 83 63 C84 69 88 70 88 75 C90 73 90 71 90 69 C94 75 92 84 83 86 Z" fill="#FF8A3D"/>
+        <path d="M83 84.5 C80 82 81 78 83 75 C85 78 87 80.5 83 84.5 Z" fill="#FFE05A" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="p-boss" viewBox="0 0 100 100">
+      <g stroke="#1A1426" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="50" cy="42" rx="26" ry="30" fill="#C86EFF" opacity="0.45" stroke="none" filter="url(#bigglow)"/>
+        <path d="M28 70 L28 30 L34 14 L41 24 L50 6 L59 24 L66 14 L72 30 L72 70 Z" fill="#6A5794"/>
+        <path d="M50 6 L59 24 L66 14 L72 30 L72 70 L50 70 Z" fill="#4B3B72" stroke="none"/>
+        <path d="M28 70 L28 30 L34 14 L41 24 L50 6 L59 24 L66 14 L72 30 L72 70 Z" fill="none"/>
+        <path d="M57 22 L52 34 L58 44 L53 58" fill="none" stroke="#C86EFF" stroke-width="5" filter="url(#glow)"/>
+        <path d="M57 22 L52 34 L58 44 L53 58" fill="none" stroke-width="1.6"/>
+        <path d="M42 30 L46 36 L42 42 L38 36 Z" fill="#C86EFF" stroke-width="2.4"/>
+        <path d="M25 63 L75 63 L77 76 L23 76 Z" fill="#C86EFF"/>
+        <rect x="15" y="54" width="14" height="30" rx="4" fill="#7E6BAA"/>
+        <rect x="71" y="54" width="14" height="30" rx="4" fill="#5A4884"/>
+        <rect x="11" y="80" width="78" height="10" rx="3" fill="#6E5E96"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- The void: cool, deep and quiet, with drifting fragments and rising embers -->
+<svg id="bg" class="abs" style="left:0;top:0" width="1920" height="1080" viewBox="0 0 1920 1080"></svg>
+
+<!-- Top bar -->
+<div class="abs top-bar">
+  <div class="chip" style="width:250px">Floor 6 / 14</div>
+  <div class="chip" style="width:150px">
+    <svg width="40" height="38" viewBox="0 0 34 32"><path d="M17 29 C9 23 3 18 3 11.5 C3 7 6.5 4 10.5 4 C13.5 4 15.6 5.7 17 8 C18.4 5.7 20.5 4 23.5 4 C27.5 4 31 7 31 11.5 C31 18 25 23 17 29 Z" fill="#F0506E" stroke="#1A1426" stroke-width="2.6" stroke-linejoin="round"/><path d="M23 9 C27 9 28.6 12 27.6 15 C26 19 22 22.4 17.6 25.6" fill="none" stroke="#C23452" stroke-width="3" stroke-linecap="round"/><ellipse cx="10" cy="10.5" rx="3" ry="2.2" fill="#FFF1D6" opacity="0.85"/></svg>
+    <span style="font-size:34px;color:#FFB4C0">8</span></div>
+  <div class="chip" style="width:196px;color:var(--gold-hi)">
+    <svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="#F2B33D" stroke="#1A1426" stroke-width="2.8"/><circle cx="18" cy="18" r="9.5" fill="none" stroke="#C98A2A" stroke-width="2.4"/><path d="M8 22 A11 11 0 0 0 28 22" fill="none" stroke="#C98A2A" stroke-width="2.4" opacity="0.6"/><ellipse cx="12.5" cy="11.5" rx="3" ry="2.2" fill="#FFF1D6" opacity="0.8"/></svg>
+    14 Gold</div>
+</div>
+
+<!-- Map -->
+<div class="abs map">
+  <svg id="map" class="map-svg" width="1000" height="960" viewBox="0 0 1000 960"></svg>
+  <div class="abs scroll-track"><div class="abs scroll-dragger"></div></div>
+</div>
+
+<!-- Legend -->
+<div class="ink-card dark legend">
+  <div class="tab">Stops</div>
+  <div id="legend-rows"></div>
+</div>
+<div class="ink-card dark hint">
+  <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="#F2B33D" opacity="0.3" filter="url(#bigglow)"/>
+    <path d="M26 7 L26 45" stroke="#1A1426" stroke-width="7" stroke-linecap="round"/><path d="M26 7 L26 45" stroke="#A06E40" stroke-width="3" stroke-linecap="round"/>
+    <path d="M10 13 L36 13 L43 19.5 L36 26 L10 26 Z" fill="#F2B33D" stroke="#1A1426" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M42 30 L16 30 L9 36.5 L16 43 L42 43 Z" fill="#FFF1D6" stroke="#1A1426" stroke-width="3" stroke-linejoin="round"/></svg>
+  <div>
+    <div class="hint-main">Choose your next stop.</div>
+    <div class="hint-sub">Hover a fight to see its enemies.</div>
+  </div>
+</div>
+
+<!-- Boss card -->
+<div class="ink-card cream boss-card">
+  <div class="tab">The boss waits here</div>
+  <div class="boss-name">Stone Colossus</div>
+  <div class="boss-row">
+    <div class="tile boss-portrait"><img src="../../Assets/Art/Temp/Temp_Golem.png" style="width:90px;height:90px;filter:url(#t-boss)"></div>
+    <div>
+      <div class="threat-name">Armored</div>
+      <div class="threat-line">Heavy armor shrugs off physical damage: bring magic.</div>
+    </div>
+  </div>
+  <div class="twist">
+    <div class="twist-name">Twist: Quake</div>
+    <div class="twist-line">Every 8 seconds, stuns your front row for 1 second.</div>
+  </div>
+  <div class="mini-team" id="boss-team"></div>
+</div>
+
+<!-- Enemy preview of the hovered stop -->
+<div class="ink-card cream preview-card">
+  <div class="tab">Elite team</div>
+  <div class="preview-head">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#2C2A4E" stroke="#1A1426" stroke-width="5"/>
+      <ellipse cx="50" cy="82" rx="34" ry="10" fill="url(#pool-elite)"/><use href="#p-elite" x="12" y="6" width="76" height="76"/></svg>
+    <div class="preview-title">Floor 7 · Moon Pack</div>
+  </div>
+  <div class="affix"><div class="affix-chip">Enraged</div><div class="affix-line">Below half HP, they attack 30% faster.</div></div>
+  <div class="threat">
+    <div class="threat-name">Dives your back line</div>
+    <div class="threat-line">Leapers and backstabbers go straight for your back row.</div>
+  </div>
+  <div id="elite-team"></div>
+  <div class="reward"><svg width="24" height="24" viewBox="0 0 22 22"><path d="M11 1 L13.6 8 L21 8.4 L15.2 13 L17.2 20.4 L11 16.2 L4.8 20.4 L6.8 13 L1 8.4 L8.4 8 Z" fill="#5CCB78" stroke="#1A1426" stroke-width="1.8" stroke-linejoin="round"/></svg>Win: a piece of gear</div>
+</div>
+
+<script>
+const INK = "#1A1426", GOLD = "#F2B33D", CREAM = "#FFF1D6";
+const COLOR = { fight: "#E65A5A", elite: "#FF9632", event: "#FFE05A", merchant: "#5AC8E6", camp: "#6ED278", boss: "#C86EFF" };
+const NS = "http://www.w3.org/2000/svg";
+let seed = 7;
+const rnd = (a = 0, b = 1) => { seed = (seed * 1664525 + 1013904223) % 4294967296; return a + (b - a) * seed / 4294967296; };
+const pts = a => a.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e);
+  return e;
+}
+
+// Light pools in each stop colour: the stop colours live on as light, so the types stay readable.
+const defs = document.getElementById("defs");
+for (const t in COLOR) {
+  const g = el("radialGradient", { id: `pool-${t}` }, defs);
+  el("stop", { offset: 0, "stop-color": COLOR[t], "stop-opacity": 0.8 }, g);
+  el("stop", { offset: 0.55, "stop-color": COLOR[t], "stop-opacity": 0.3 }, g);
+  el("stop", { offset: 1, "stop-color": COLOR[t], "stop-opacity": 0 }, g);
+}
+
+// A floating rock fragment: flat top, pointed underside, lit top facet.
+function fragment(parent, cx, cy, r, near, grass) {
+  const top = [[cx - r, cy - r * 0.18], [cx - r * 0.45, cy - r * 0.42], [cx + r * 0.3, cy - r * 0.36], [cx + r, cy - r * 0.12]];
+  const bot = [[cx + r * 0.68, cy + r * 0.34], [cx + r * rnd(-0.2, 0.25), cy + r * rnd(1.0, 1.45)], [cx - r * 0.62, cy + r * 0.3]];
+  const g = el("g", {}, parent);
+  const d = "M" + pts(top.concat(bot)) + " Z";
+  el("path", { d, fill: near ? "#463E64" : "#272A52" }, g);
+  el("path", { d: "M" + pts(top.concat([[cx + r * 0.6, cy + r * 0.08], [cx - r * 0.6, cy + r * 0.04]])) + " Z", fill: near ? "#655C86" : "#33376B" }, g);
+  if (grass) el("path", { d: "M" + pts(top) + " L" + pts(top.slice().reverse().map(([x, y]) => [x, y + r * 0.2])) + " Z", fill: "#62A346" }, g);
+  if (near) el("path", { d, fill: "none", stroke: INK, "stroke-width": 2.6, "stroke-linejoin": "round" }, g);
+  return g;
+}
+function ember(parent, x, y, r) {
+  const c = ["#FFB347", "#FF8A3D", "#FFD36E"][Math.floor(rnd() * 3)];
+  if (rnd() < 0.5) el("line", { x1: x, y1: y + r, x2: x + rnd(-3, 3), y2: y + r + rnd(8, 22), stroke: c, "stroke-width": r * 0.8, "stroke-linecap": "round", opacity: 0.28 }, parent);
+  el("circle", { cx: x, cy: y, r, fill: c, opacity: rnd(0.4, 0.95), filter: "url(#glow)" }, parent);
+}
+
+// ---- Background ----
+const bg = document.getElementById("bg");
+el("rect", { width: 1920, height: 1080, fill: "url(#bg-grad)" }, bg);
+el("ellipse", { cx: 330, cy: 260, rx: 420, ry: 260, fill: "#4A2E7A", opacity: 0.32, filter: "url(#haze)" }, bg);
+el("ellipse", { cx: 1620, cy: 860, rx: 420, ry: 260, fill: "#1F5A70", opacity: 0.28, filter: "url(#haze)" }, bg);
+el("ellipse", { cx: 968, cy: 520, rx: 560, ry: 420, fill: "#3C4796", opacity: 0.22, filter: "url(#haze)" }, bg);
+el("rect", { width: 1920, height: 1080, fill: "url(#bg-warm)" }, bg);
+seed = 11;
+for (let i = 0; i < 160; i++) el("circle", { cx: rnd(0, 1920), cy: rnd(0, 1080), r: rnd(0.6, 1.7), fill: rnd() < 0.7 ? CREAM : "#B9C6FF", opacity: rnd(0.12, 0.5) }, bg);
+const farG = el("g", { filter: "url(#far)", opacity: 0.8 }, bg);
+for (let i = 0; i < 26; i++) fragment(farG, rnd(0, 1920), rnd(0, 1080), rnd(5, 22), false, false);
+// a few nearer fragments in the empty spaces, with faint rising streaks under them
+for (const [x, y, r, grass] of [[236, 760, 46, true], [118, 640, 14, false], [372, 892, 12, false], [760, 52, 16, false], [1180, 40, 11, false], [1350, 70, 20, true], [1890, 500, 18, false], [450, 1050, 14, false]]) {
+  for (let k = -1; k <= 1; k += 2) el("line", { x1: x + k * r * 0.3, y1: y + r * 1.4, x2: x + k * r * 0.3, y2: y + r * 1.4 + r * 1.6, stroke: CREAM, "stroke-width": 2, "stroke-linecap": "round", opacity: 0.08 }, bg);
+  const g = fragment(bg, x, y, r, true, grass);
+  if (grass && r > 30) {
+    el("rect", { x: x - 6, y: y - r * 0.62, width: 5, height: 14, fill: "#7B5535", stroke: INK, "stroke-width": 2.2 }, g);
+    el("circle", { cx: x - 3.5, cy: y - r * 0.62 - 7, r: 11, fill: "#E39A35", stroke: INK, "stroke-width": 2.2 }, g);
+    el("circle", { cx: x - 7, cy: y - r * 0.62 - 10, r: 5, fill: "#F6C15A" }, g);
+  }
+}
+for (let i = 0; i < 80; i++) ember(bg, rnd(0, 1920), 1080 - Math.pow(rnd(), 1.8) * 1080, rnd(1.2, 3.2));
+
+// ---- Map ----
+const svg = document.getElementById("map");
+const gVoid = el("g", {}, svg), gBack = el("g", {}, svg), gShards = el("g", {}, svg), gLight = el("g", {}, svg);
+const gTop = el("g", {}, svg), gPlaces = el("g", {}, svg), gTags = el("g", {}, svg);
+
+// Floors 5 to 10 are in view; the player stands on floor 6 (stop B) and can move to q (elite, hovered) or r (event).
+const floorY = { 10: 70, 9: 240, 8: 410, 7: 580, 6: 750, 5: 920 };
+const S = {
+  a: [95, 915, "fight", "passed"], b: [365, 926, "fight", "visited"], c: [645, 912, "event", "passed"], d: [905, 922, "merchant", "passed"],
+  A: [218, 744, "fight", "passed"], B: [500, 752, "fight", "current"], C: [776, 746, "camp", "passed"],
+  p: [92, 586, "fight"], q: [372, 574, "elite", "hover"], r: [650, 584, "event", "reach"], s: [910, 576, "merchant"],
+  P: [228, 404, "fight"], Q: [512, 414, "camp"], R: [784, 406, "fight"],
+  w: [88, 246, "elite"], x: [354, 236, "fight"], y: [636, 244, "event"], z: [912, 238, "fight"],
+  T: [226, 76, "fight"], U: [504, 66, "elite"], V: [790, 74, "event"],
+};
+const BASE = 16; // the ground point of a place sits this far below its stop centre
+const ground = id => (typeof id === "string" ? [S[id][0], S[id][1] + BASE] : id);
+const LINKS = [
+  [[150, 1110], "a", "old"], [[420, 1110], "b", "taken"], [[560, 1110], "c", "old"], [[820, 1110], "d", "old"],
+  ["a", "A", "old"], ["b", "A", "old"], ["b", "B", "taken"], ["c", "B", "old"], ["c", "C", "old"], ["d", "C", "old"],
+  ["A", "p", "old"], ["A", "q", "old"], ["C", "r", "old"], ["C", "s", "old"], ["B", "q", "reach"], ["B", "r", "reach"],
+  ["p", "P", "future"], ["q", "P", "future"], ["q", "Q", "future"], ["r", "Q", "future"], ["r", "R", "future"], ["s", "R", "future"],
+  ["P", "w", "future"], ["P", "x", "future"], ["Q", "x", "future"], ["Q", "y", "future"], ["R", "y", "future"], ["R", "z", "future"],
+  ["w", "T", "future"], ["x", "T", "future"], ["x", "U", "future"], ["y", "U", "future"], ["y", "V", "future"], ["z", "V", "future"],
+  ["T", [120, -110], "future"], ["T", [360, -110], "future"], ["U", [620, -110], "future"], ["V", [620, -110], "future"], ["V", [900, -110], "future"],
+];
+// Each floor row sits on one or two floating shards of the Wildwood.
+const SHARDS = { 10: [[118, 640], [668, 904]], 9: [[30, 486], [514, 976]], 8: [[120, 642], [670, 900]], 7: [[26, 978]], 6: [[112, 874]], 5: [[28, 494], [522, 976]] };
+
+function tree(g, x, y, s, amber) {
+  el("rect", { x: x - 2.6 * s, y: y - 12 * s, width: 5.2 * s, height: 12 * s, fill: "#7B5535", stroke: INK, "stroke-width": 2.4 }, g);
+  el("circle", { cx: x, cy: y - 19 * s, r: 11 * s, fill: amber ? "#E39A35" : "#4F8F3B", stroke: INK, "stroke-width": 2.4 }, g);
+  el("circle", { cx: x - 3.4 * s, cy: y - 22.5 * s, r: 5.6 * s, fill: amber ? "#F6C15A" : "#76B653" }, g);
+}
+function pine(g, x, y, s) {
+  el("rect", { x: x - 2.4 * s, y: y - 9 * s, width: 4.8 * s, height: 9 * s, fill: "#7B5535", stroke: INK, "stroke-width": 2.4 }, g);
+  el("path", { d: `M${x - 10 * s} ${y - 8 * s} L${x} ${y - 36 * s} L${x + 10 * s} ${y - 8 * s} Z`, fill: "#3F7F3A" }, g);
+  el("path", { d: `M${x - 9 * s} ${y - 9 * s} L${x} ${y - 34 * s} L${x} ${y - 9 * s} Z`, fill: "#5E9E4A" }, g);
+  el("path", { d: `M${x - 10 * s} ${y - 8 * s} L${x} ${y - 36 * s} L${x + 10 * s} ${y - 8 * s} Z`, fill: "none", stroke: INK, "stroke-width": 2.4, "stroke-linejoin": "round" }, g);
+}
+function bush(g, x, y) {
+  el("path", { d: `M${x - 13} ${y} Q${x - 14} ${y - 12} ${x - 4} ${y - 11} Q${x + 1} ${y - 19} ${x + 8} ${y - 11} Q${x + 15} ${y - 9} ${x + 13} ${y} Z`, fill: "#4F8F3B", stroke: INK, "stroke-width": 2.4, "stroke-linejoin": "round" }, g);
+  el("circle", { cx: x - 4, cy: y - 8, r: 3.6, fill: "#76B653" }, g);
+}
+function rock(g, x, y) {
+  el("path", { d: `M${x - 9} ${y} L${x - 7} ${y - 8} L${x + 1} ${y - 11} L${x + 9} ${y - 6} L${x + 10} ${y} Z`, fill: "#8C86A8", stroke: INK, "stroke-width": 2.4, "stroke-linejoin": "round" }, g);
+}
+function flowers(g, x, y) {
+  for (const [dx, dy, c] of [[-6, -2, GOLD], [0, -6, CREAM], [6, -1, GOLD]]) el("circle", { cx: x + dx, cy: y + dy, r: 2.6, fill: c, stroke: INK, "stroke-width": 1.4 }, g);
+}
+
+function shard(f, x0, x1) {
+  const y = floorY[f], reachable = f == 7;
+  const g = el("g", {}, gShards);
+  const n = Math.max(8, Math.round((x1 - x0) / 24));
+  const midY = y + 12, back = [], front = [], under = [], prof = [];
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, x = x0 + (x1 - x0) * t, p = Math.pow(Math.sin(Math.PI * t), 0.32), inner = i > 0 && i < n;
+    prof.push(p);
+    back.push([x, midY - 27 * p + (inner ? rnd(-3, 3) : 0)]);
+    front.push([x, midY + 21 * p + (inner ? rnd(-1.5, 1.5) : 0)]);
+  }
+  for (let i = n; i >= 0; i--) {
+    const p = Math.pow(Math.sin(Math.PI * i / n), 0.8), inner = i > 0 && i < n;
+    const spike = i % 2 === 0 ? rnd(12, 30) : rnd(0, 7);
+    under.push([front[i][0] + (inner ? rnd(-5, 5) : 0), front[i][1] + 4 + (20 + spike) * p]);
+  }
+  // rocky underside: dark rock, a lit band, a dirt band under the grass, glowing cracks
+  const rockD = `M${pts(front)} L${pts(under)} Z`;
+  el("path", { d: rockD, fill: "#433B60" }, g);
+  const lit = front.map(([x, fy], i) => [x, fy + (under[n - i][1] - fy) * 0.42]);
+  el("path", { d: `M${pts(front)} L${pts(lit.slice().reverse())} Z`, fill: "#615882" }, g);
+  el("path", { d: `M${pts(front)} L${pts(front.map(([x, fy], i) => [x, fy + 9 * prof[i] + 2]).reverse())} Z`, fill: "#8A5E3A" }, g);
+  el("path", { d: rockD, fill: "none", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, g);
+  for (let k = 0; k < Math.max(1, Math.round((x1 - x0) / 280)); k++) {
+    const i = 2 + Math.floor(rnd() * (n - 4));
+    let [cx, cy] = front[i]; cy += 11;
+    const crack = [[cx, cy]];
+    for (let s = 0; s < 3; s++) { cx += rnd(-7, 7); cy += rnd(5, 7); crack.push([cx, cy]); }
+    el("path", { d: "M" + pts(crack), fill: "none", stroke: INK, "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+    el("path", { d: "M" + pts(crack), fill: "none", stroke: reachable ? "#FFD36E" : GOLD, "stroke-width": 2.2, "stroke-linecap": "round", "stroke-linejoin": "round",
+      filter: "url(#glow)", opacity: reachable ? 1 : 0.6 }, g);
+  }
+  // debris breaking off below
+  for (let k = 0; k < 2; k++) {
+    const i = 1 + Math.floor(rnd() * (n - 2));
+    fragment(g, under[n - i][0] + rnd(-10, 10), under[n - i][1] + rnd(16, 32), rnd(5, 9), true, false);
+  }
+  // mossy top with a scalloped grass lip
+  let top = `M${pts(back)}`;
+  for (let i = n; i > 0; i--) {
+    const [ax, ay] = front[i], [bx, by] = front[i - 1], sag = 3 + 6 * Math.min(prof[i], prof[i - 1]);
+    top += ` Q${((ax + bx) / 2).toFixed(1)} ${((ay + by) / 2 + sag).toFixed(1)} ${bx.toFixed(1)} ${by.toFixed(1)}`;
+  }
+  top += " Z";
+  el("path", { d: top, fill: "#5E9E44" }, g);
+  const band = back.map(([x, by], i) => [x, by + (front[i][1] - by) * rnd(0.4, 0.48)]);
+  el("path", { d: `M${pts(back)} L${pts(band.reverse())} Z`, fill: "#84C257" }, g);
+  el("path", { d: top, fill: "none", stroke: INK, "stroke-width": 3, "stroke-linejoin": "round" }, g);
+  // little trees, bushes, rocks and amber flowers, kept clear of the stops
+  const stopsX = Object.values(S).filter(s => Math.abs(s[1] - y) < 40).map(s => s[0]);
+  const deco = [];
+  for (let x = x0 + 26; x < x1 - 22; x += rnd(26, 40)) {
+    if (stopsX.some(sx => Math.abs(sx - x) < 64)) continue;
+    const i = Math.round((x - x0) / (x1 - x0) * n);
+    deco.push([x, back[i][1] + (front[i][1] - back[i][1]) * rnd(0.2, 0.5), rnd()]);
+  }
+  deco.sort((a, b) => a[1] - b[1]);
+  for (const [x, dy, k] of deco) {
+    if (k < 0.24) tree(g, x, dy, rnd(0.8, 1.05), rnd() < 0.4);
+    else if (k < 0.4) pine(g, x, dy, rnd(0.8, 1));
+    else if (k < 0.62) bush(g, x, dy);
+    else if (k < 0.74) rock(g, x, dy);
+    else if (k < 0.92) flowers(g, x, dy);
+  }
+}
+
+seed = 23;
+for (let i = 0; i < 12; i++) fragment(gVoid, rnd(0, 1000), 160 + Math.floor(rnd() * 5) * 170 + rnd(-12, 12), rnd(5, 11), true, false);
+
+function trimmed(from, to, r) {
+  const dx = to[0] - from[0], dy = to[1] - from[1], len = Math.hypot(dx, dy);
+  return [from[0] + dx / len * r, from[1] + dy / len * r];
+}
+// Paths ahead are threads of light between shards (behind the rock); the path taken and the next steps glow on top.
+for (const [f, t, style] of LINKS) {
+  const a = ground(f), b = ground(t);
+  const p1 = typeof f === "string" ? trimmed(a, b, 26) : a, p2 = typeof t === "string" ? trimmed(b, a, 30) : b;
+  const line = { x1: p1[0], y1: p1[1], x2: p2[0], y2: p2[1], "stroke-linecap": "round" };
+  if (style === "old") el("line", Object.assign({ stroke: CREAM, "stroke-opacity": 0.16, "stroke-width": 3, "stroke-dasharray": "0.1 10" }, line), gBack);
+  if (style === "future") el("line", Object.assign({ stroke: CREAM, "stroke-opacity": 0.55, "stroke-width": 4.2, "stroke-dasharray": "0.1 11", filter: "url(#glow)" }, line), gBack);
+  if (style === "taken") {
+    el("line", Object.assign({ stroke: INK, "stroke-width": 11 }, line), gTop);
+    el("line", Object.assign({ stroke: GOLD, "stroke-width": 5.5, filter: "url(#glow)" }, line), gTop);
+  }
+  if (style === "reach") {
+    el("line", Object.assign({ stroke: INK, "stroke-width": 10.5, "stroke-dasharray": "14 16" }, line), gTop);
+    el("line", Object.assign({ stroke: "#FFD36E", "stroke-width": 5, "stroke-dasharray": "14 16", filter: "url(#glow)" }, line), gTop);
+  }
+}
+seed = 5;
+for (const f of [10, 9, 8, 7, 6, 5]) for (const [x0, x1] of SHARDS[f]) shard(f, x0, x1);
+
+function place(id) {
+  const [x, y, type, state] = S[id];
+  const by = y + BASE;
+  const g = el("g", {}, gPlaces);
+  const dim = state === "passed" || state === "visited";
+  if (dim) { g.setAttribute("filter", "url(#passed)"); g.setAttribute("opacity", state === "visited" ? 0.9 : 0.75); }
+  if (state === "current") {
+    el("circle", { cx: x, cy: by - 34, r: 120, fill: "url(#torch)" }, gLight);
+    el("ellipse", { cx: x, cy: by, rx: 50, ry: 15, fill: "none", stroke: INK, "stroke-width": 7.5 }, g);
+    el("ellipse", { cx: x, cy: by, rx: 50, ry: 15, fill: "rgba(242,179,61,0.25)", stroke: GOLD, "stroke-width": 3.5 }, g);
+    el("image", { href: "../../Assets/CharacterPrefabs/Crusader_Thumbnail.png", x: x - 118, y: by - 160, width: 236, height: 236 }, g);
+    for (let i = 0; i < 9; i++) ember(gLight, x + rnd(-80, 80), by - rnd(30, 150), rnd(1.4, 2.8));
+    return;
+  }
+  el("ellipse", { cx: x, cy: by + 1, rx: 54, ry: 18, fill: `url(#pool-${type})`, opacity: dim ? 0.5 : 0.95 }, g);
+  el("ellipse", { cx: x, cy: by, rx: 30, ry: 6.5, fill: INK, opacity: 0.35 }, g);
+  const hover = state === "hover", reach = state === "reach";
+  if (hover || reach) {
+    el("rect", { x: x - 30, y: by - 150, width: 60, height: 150, fill: "url(#beam)", filter: "url(#bigglow)" }, gLight);
+    const rx = hover ? 60 : 52, ry = hover ? 18 : 15.5;
+    el("ellipse", { cx: x, cy: by, rx, ry, fill: "none", stroke: INK, "stroke-width": 7.5 }, g);
+    el("ellipse", { cx: x, cy: by, rx, ry, fill: "none", stroke: hover ? CREAM : GOLD, "stroke-width": 3.5 }, g);
+  }
+  const size = hover ? 108 : reach ? 96 : 88;
+  const use = el("use", { href: `#p-${type}`, x: x - size / 2, y: by - size * 0.9, width: size, height: size }, g);
+  if (hover) use.setAttribute("filter", "url(#sticker-cream)");
+  if (reach) use.setAttribute("filter", "url(#sticker-gold)");
+  if (state === "visited") {
+    el("circle", { cx: x + 30, cy: by - 14, r: 12, fill: "#4FBF6A", stroke: INK, "stroke-width": 3 }, g);
+    el("path", { d: `M${x + 24.5} ${by - 14} L${x + 28.5} ${by - 10} L${x + 35.5} ${by - 18}`, fill: "none", stroke: CREAM, "stroke-width": 3.2, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  }
+  if (hover) {
+    el("path", { d: "M0 0 L0 26 L6.6 19.4 L11 29.6 L15.2 27.8 L10.8 18 L19.6 18 Z", transform: `translate(${x + 24},${by - 50})`,
+      fill: CREAM, stroke: INK, "stroke-width": 2.6, "stroke-linejoin": "round" }, g);
+  }
+}
+for (const f of [10, 9, 8, 7, 6, 5]) for (const id in S) if (Math.abs(S[id][1] - floorY[f]) < 40) place(id);
+
+// Floor numbers on small stone tags at the left end of each shard
+for (const f in floorY) {
+  const cur = f == 6, y = floorY[f] + 12;
+  el("circle", { cx: 22, cy: y, r: cur ? 20 : 16, fill: cur ? GOLD : "#2C2A4E", stroke: INK, "stroke-width": 3 }, gTags);
+  el("text", { x: 22, y: y + (cur ? 8 : 6.5), "text-anchor": "middle", "font-family": "Lilita One", "font-size": cur ? 23 : 18,
+    fill: cur ? INK : "rgba(255,241,214,0.75)" }, gTags).textContent = f;
+}
+
+// Legend
+const LEGEND = [
+  ["fight", "Fight", "A normal fight, with prep first."], ["elite", "Elite", "A harder fight that drops gear."],
+  ["event", "Event", "A story choice with a trade-off."], ["merchant", "Merchant", "Buy gear or rare units with gold."],
+  ["camp", "Camp", "Restore 3 hearts or take +4 XP."], ["boss", "Boss", "Ends the Act. It must be beaten."],
+];
+document.getElementById("legend-rows").innerHTML = LEGEND.map(([t, name, desc]) =>
+  `<div class="legend-row"><svg viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="44" ry="13" fill="url(#pool-${t})"/>` +
+  `<use href="#p-${t}" x="2" y="0" width="96" height="96"/></svg>` +
+  `<div><div class="legend-name">${name}</div><div class="legend-desc">${desc}</div></div></div>`).join("");
+
+// Enemy teams
+const sprite = (name, tint, size) => `<img src="../../Assets/Art/Temp/Temp_${name}.png" style="width:${size}px;height:${size}px;filter:url(#t-${tint})">`;
+const BOSS_TEAM = [["Golem", "stone", 5], ["Turtle", "sea", 4], ["Crab", "sea", 4], ["Beetle", "stone", 4], ["Ghost", "ghost", 3], ["Ghost", "ghost", 3]];
+document.getElementById("boss-team").innerHTML = BOSS_TEAM.map(([n, t, rank]) =>
+  `<div class="tile">${sprite(n, t, 38)}<div class="rank">${rank}</div></div>`).join("");
+const ELITE_TEAM = [["Wolf", "Moon Wolf", "Leaper", "wolf", 4], ["Wolf", "Moon Wolf", "Leaper", "wolf", 3], ["Bat", "Dusk Bat", "Backstabber", "bat", 3],
+  ["Spider", "Web Spinner", "Roots a target", "spider", 3], ["Golem", "Stone Guard", "Front line", "stone", 4]];
+document.getElementById("elite-team").innerHTML = ELITE_TEAM.map(([n, name, role, t, rank]) =>
+  `<div class="team-row"><div class="tile">${sprite(n, t, 34)}</div><div><div class="unit-name">${name}</div>` +
+  `<div class="unit-class">Monster · ${role}</div></div><div class="rank">${rank}</div></div>`).join("");
+</script>
+</body>
+</html>
