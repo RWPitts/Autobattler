@@ -5,7 +5,7 @@
     flex-direction: row;
     padding: 8px;
     background-color: rgba(0, 0, 0, 0.45);
-    border-radius: 10px;
+    border-radius: 12px;
 }
 
 .speed-button {
@@ -14,24 +14,35 @@
     margin: 0 4px;
     padding: 0;
     font-size: 28px;
-    color: rgb(235, 235, 240);
-    background-color: rgb(58, 60, 72);
+    color: var(--text-2);
+    background-color: var(--button);
     border-width: 0;
     border-radius: 8px;
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .speed-button:hover {
-    background-color: rgb(82, 86, 104);
+    background-color: var(--button-hover);
+}
+
+.speed-button:active {
+    background-color: var(--button-press);
+    scale: 0.97 0.97;
 }
 
 .speed-button--selected {
     color: rgb(255, 255, 255);
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
 }
 
 .speed-button--selected:hover {
-    background-color: rgb(72, 148, 240);
+    background-color: var(--accent-hover);
+}
+
+.speed-button--selected:active {
+    background-color: var(--accent-press);
 }
 
 .float-layer {
@@ -62,7 +73,7 @@
     background-color: rgba(0, 0, 0, 0.55);
     opacity: 0;
     transition-property: opacity;
-    transition-duration: 0.3s;
+    transition-duration: 0.2s;
 }
 
 .result-overlay--visible {
@@ -72,8 +83,17 @@
 .result-card {
     align-items: center;
     padding: 24px 40px 28px 40px;
-    background-color: rgba(18, 20, 28, 0.97);
-    border-radius: 16px;
+    background-color: rgba(35, 55, 75, 0.97);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 12px;
+    scale: 0.95 0.95;
+    transition-property: scale;
+    transition-duration: 0.2s;
+}
+
+.result-overlay--visible .result-card {
+    scale: 1 1;
 }
 
 .result-banner {
@@ -113,7 +133,7 @@
     margin-top: 14px;
     margin-bottom: 4px;
     font-size: 26px;
-    color: rgb(200, 204, 216);
+    color: var(--text-2);
     -unity-font-style: bold;
 }
 
@@ -123,7 +143,7 @@
     align-items: center;
     border-left-width: 6px;
     border-left-color: rgba(0, 0, 0, 0);
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: var(--row);
     margin-bottom: 2px;
 }
 
@@ -142,12 +162,12 @@
 
 .recap-cell {
     font-size: 26px;
-    color: rgb(235, 235, 240);
+    color: var(--text-2);
 }
 
 .recap-row--header .recap-cell {
     font-size: 22px;
-    color: rgb(150, 156, 172);
+    color: var(--text-3);
 }
 
 .recap-cell--name {
@@ -175,14 +195,21 @@
     padding: 0;
     font-size: 30px;
     color: rgb(255, 255, 255);
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
     border-width: 0;
-    border-radius: 10px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .replay-button:hover {
-    background-color: rgb(72, 148, 240);
+    background-color: var(--accent-hover);
+}
+
+.replay-button:active {
+    background-color: var(--accent-press);
+    scale: 0.97 0.97;
 }
 
 .continue-button {
@@ -191,6 +218,11 @@
 
 .continue-button:hover {
     background-color: rgb(76, 186, 108);
+}
+
+.continue-button:active {
+    background-color: rgb(44, 128, 70);
+    scale: 0.97 0.97;
 }
 
 /* The run summary on the result card: gold gained, the hearts, and a note on the units that were Wounded or fell. */
@@ -260,7 +292,7 @@
     background-color: rgba(0, 0, 0, 0.7);
     opacity: 0;
     transition-property: opacity;
-    transition-duration: 0.3s;
+    transition-duration: 0.2s;
 }
 
 .fallen-overlay--visible {
@@ -270,8 +302,17 @@
 .fallen-card {
     align-items: center;
     padding: 24px 40px 28px 40px;
-    background-color: rgba(18, 20, 28, 0.97);
-    border-radius: 16px;
+    background-color: rgba(35, 55, 75, 0.97);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 12px;
+    scale: 0.95 0.95;
+    transition-property: scale;
+    transition-duration: 0.2s;
+}
+
+.fallen-overlay--visible .fallen-card {
+    scale: 1 1;
 }
 
 .fallen-title {
@@ -286,7 +327,7 @@
     margin-top: 4px;
     margin-bottom: 14px;
     font-size: 26px;
-    color: rgb(190, 194, 206);
+    color: var(--text-2);
 }
 
 .fallen-rows {
@@ -299,7 +340,7 @@
     height: 92px;
     margin-bottom: 6px;
     padding: 0 16px;
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: var(--row);
     border-left-width: 6px;
     border-left-color: rgb(255, 89, 89);
     border-radius: 8px;
@@ -327,7 +368,7 @@
 
 .fallen-name {
     font-size: 30px;
-    color: rgb(235, 235, 240);
+    color: var(--text-2);
     -unity-font-style: bold;
 }
 
@@ -344,26 +385,40 @@
     color: rgb(255, 255, 255);
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0);
-    border-radius: 10px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
+}
+
+.fallen-button:active {
+    scale: 0.97 0.97;
 }
 
 .fallen-button--back {
     width: 290px;
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
 }
 
 .fallen-button--back:hover {
-    background-color: rgb(76, 150, 240);
+    background-color: var(--accent-hover);
+}
+
+.fallen-button--back:active {
+    background-color: var(--accent-press);
 }
 
 .fallen-button--let-go {
     width: 150px;
-    background-color: rgb(96, 100, 116);
+    background-color: var(--button);
 }
 
 .fallen-button--let-go:hover {
-    background-color: rgb(120, 124, 140);
+    background-color: var(--button-hover);
+}
+
+.fallen-button--let-go:active {
+    background-color: var(--button-press);
 }
 
 .fallen-button--chosen {
@@ -380,7 +435,7 @@
 .fallen-hearts-label {
     margin-right: 14px;
     font-size: 28px;
-    color: rgb(190, 194, 206);
+    color: var(--text-2);
 }
 
 .fallen-hint {

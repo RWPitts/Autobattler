@@ -35,7 +35,7 @@
 .start-subtitle {
     margin-bottom: 70px;
     font-size: 44px;
-    color: rgb(170, 178, 200);
+    color: var(--text-2);
 }
 
 .menu-button {
@@ -45,14 +45,21 @@
     padding: 0;
     font-size: 42px;
     color: rgb(255, 255, 255);
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
     border-width: 0;
-    border-radius: 14px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .menu-button:hover {
-    background-color: rgb(72, 148, 240);
+    background-color: var(--accent-hover);
+}
+
+.menu-button:active {
+    background-color: var(--accent-press);
+    scale: 0.97 0.97;
 }
 
 .menu-button--continue {
@@ -63,12 +70,20 @@
     background-color: rgb(76, 186, 108);
 }
 
+.menu-button--continue:active {
+    background-color: rgb(44, 128, 70);
+}
+
 .menu-button--quiet {
-    background-color: rgb(70, 74, 92);
+    background-color: var(--button);
 }
 
 .menu-button--quiet:hover {
-    background-color: rgb(92, 98, 120);
+    background-color: var(--button-hover);
+}
+
+.menu-button--quiet:active {
+    background-color: var(--button-press);
 }
 
 .start-message {
@@ -112,23 +127,23 @@
 /* The scroll bar, in the dark of the rest of the screen instead of the default light grey. */
 .map-scroll .unity-scroller--vertical {
     width: 16px;
-    background-color: rgb(24, 27, 38);
+    background-color: var(--panel-deep);
 }
 
 .map-scroll .unity-scroller__low-button,
 .map-scroll .unity-scroller__high-button {
-    background-color: rgb(46, 50, 68);
-    border-color: rgb(46, 50, 68);
+    background-color: var(--button);
+    border-color: var(--button);
 }
 
 .map-scroll .unity-base-slider__tracker {
-    background-color: rgb(24, 27, 38);
-    border-color: rgb(24, 27, 38);
+    background-color: var(--panel-deep);
+    border-color: var(--panel-deep);
 }
 
 .map-scroll .unity-base-slider__dragger {
-    background-color: rgb(96, 102, 130);
-    border-color: rgb(96, 102, 130);
+    background-color: var(--button-hover);
+    border-color: var(--button-hover);
     border-radius: 6px;
 }
 
@@ -146,9 +161,9 @@
     height: 56px;
     margin: 0;
     padding: 0;
-    background-color: rgba(18, 20, 28, 0.92);
+    background-color: rgba(35, 55, 75, 0.92);
     border-width: 3px;
-    border-color: rgb(90, 96, 120);
+    border-color: var(--edge);
     border-radius: 28px;
 }
 
@@ -176,7 +191,7 @@
 }
 
 .stop--reachable:hover {
-    background-color: rgb(52, 58, 82);
+    background-color: var(--button-hover);
 }
 
 .stop--current {
@@ -242,7 +257,7 @@
     bottom: 40px;
     width: 380px;
     font-size: 28px;
-    color: rgb(200, 206, 220);
+    color: var(--text-2);
     white-space: normal;
 }
 
@@ -251,10 +266,10 @@
 .side-card {
     position: absolute;
     padding: 14px;
-    background-color: rgba(18, 20, 28, 0.92);
-    border-width: 2px;
-    border-color: rgb(70, 74, 92);
-    border-radius: 14px;
+    background-color: rgba(35, 55, 75, 0.92);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 12px;
 }
 
 .legend {
@@ -278,7 +293,7 @@
 
 .legend-name {
     font-size: 26px;
-    color: rgb(225, 228, 240);
+    color: var(--text-2);
 }
 
 .card-title {
@@ -300,13 +315,13 @@
 .threat-line {
     margin-bottom: 8px;
     font-size: 19px;
-    color: rgb(190, 196, 214);
+    color: var(--text-2);
     white-space: normal;
 }
 
 .card-hint {
     font-size: 24px;
-    color: rgb(190, 196, 214);
+    color: var(--text-2);
     white-space: normal;
 }
 
@@ -343,13 +358,13 @@
 .team-name {
     flex-grow: 1;
     font-size: 24px;
-    color: rgb(235, 238, 248);
+    color: var(--text-2);
 }
 
 .team-class {
     margin-right: 12px;
     font-size: 21px;
-    color: rgb(160, 168, 190);
+    color: var(--text-2);
 }
 
 .team-rank {
@@ -384,10 +399,10 @@
 
 .panel-card {
     padding: 30px 40px;
-    background-color: rgb(26, 29, 40);
-    border-width: 3px;
-    border-color: rgb(90, 96, 120);
-    border-radius: 18px;
+    background-color: var(--panel);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 12px;
 }
 
 .panel-title {
@@ -401,7 +416,7 @@
 .panel-text {
     margin-bottom: 22px;
     font-size: 28px;
-    color: rgb(200, 206, 220);
+    color: var(--text-2);
     white-space: normal;
     -unity-text-align: middle-center;
 }
@@ -418,22 +433,33 @@
     padding: 0 24px;
     font-size: 34px;
     color: rgb(255, 255, 255);
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
     border-width: 0;
-    border-radius: 12px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .panel-button:hover {
-    background-color: rgb(72, 148, 240);
+    background-color: var(--accent-hover);
+}
+
+.panel-button:active {
+    background-color: var(--accent-press);
+    scale: 0.97 0.97;
 }
 
 .panel-button--quiet {
-    background-color: rgb(70, 74, 92);
+    background-color: var(--button);
 }
 
 .panel-button--quiet:hover {
-    background-color: rgb(92, 98, 120);
+    background-color: var(--button-hover);
+}
+
+.panel-button--quiet:active {
+    background-color: var(--button-press);
 }
 
 /* Event */
@@ -456,20 +482,27 @@
     padding: 0 24px;
     font-size: 30px;
     color: rgb(255, 255, 255);
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
     border-width: 0;
-    border-radius: 12px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
     white-space: normal;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .choice-button:hover {
-    background-color: rgb(72, 148, 240);
+    background-color: var(--accent-hover);
+}
+
+.choice-button:active {
+    background-color: var(--accent-press);
+    scale: 0.97 0.97;
 }
 
 .choice-button:disabled {
-    background-color: rgb(58, 62, 78);
-    color: rgb(130, 136, 154);
+    background-color: var(--panel-deep);
+    color: var(--text-3);
     opacity: 1;
 }
 
@@ -503,15 +536,22 @@
     padding: 12px;
     align-items: center;
     justify-content: center;
-    background-color: rgb(34, 38, 52);
-    border-width: 3px;
-    border-color: rgb(90, 96, 120);
-    border-radius: 14px;
+    background-color: var(--button);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 12px;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .camp-option:hover {
-    background-color: rgb(46, 52, 72);
-    border-color: rgb(52, 128, 224);
+    background-color: var(--button-hover);
+    border-color: var(--accent);
+}
+
+.camp-option:active {
+    background-color: var(--button-press);
+    scale: 0.97 0.97;
 }
 
 .camp-option:disabled {
@@ -521,7 +561,7 @@
 .camp-option-title {
     font-size: 44px;
     color: rgb(255, 255, 255);
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-semibold);
 }
 
 .camp-option-desc {
@@ -550,6 +590,15 @@
     height: 268px;
     margin: 0 14px;
     padding: 12px;
+}
+
+/* An offer sits on a panel card, so it takes the button shade to stand out from it. */
+.shop-card.offer-card {
+    background-color: var(--button);
+}
+
+.shop-card.offer-card:hover {
+    background-color: var(--button-hover);
 }
 
 .offer-card .card-top {
@@ -585,7 +634,7 @@
     color: rgb(255, 255, 255);
     background-color: rgb(56, 160, 88);
     border-radius: 8px;
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-semibold);
     -unity-text-align: middle-center;
 }
 
@@ -603,7 +652,7 @@
 .army-title {
     margin-bottom: 10px;
     font-size: 24px;
-    color: rgb(160, 168, 190);
+    color: var(--text-2);
 }
 
 .army-strip {
@@ -619,9 +668,9 @@
     margin: 3px;
     align-items: center;
     justify-content: center;
-    background-color: rgba(18, 20, 28, 0.75);
+    background-color: rgba(35, 55, 75, 0.75);
     border-width: 2px;
-    border-color: rgb(70, 74, 92);
+    border-color: var(--edge);
     border-radius: 8px;
 }
 
@@ -688,7 +737,7 @@
 
 .end-stat {
     font-size: 38px;
-    color: rgb(235, 238, 248);
+    color: var(--text-2);
 }
 
 /* Messages and floating text */

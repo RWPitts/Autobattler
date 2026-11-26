@@ -1,0 +1,22 @@
+/* The game's look (from Modern UI Pack): the palette and the fonts every sheet uses. Imported by BattleTheme.tss after
+   Unity's default theme, so it reaches every screen. Colours that carry meaning (gold, the reds, the greens, the class
+   colours) are typed out where they are used instead. */
+
+:root {
+    --panel-deep: rgb(35, 55, 75);
+    --panel: rgb(45, 65, 85);
+    --button: rgb(55, 75, 95);
+    --button-hover: rgb(70, 95, 120);
+    --button-press: rgb(40, 58, 76);
+    --accent: rgb(15, 150, 253);
+    --accent-hover: rgb(60, 170, 255);
+    --accent-press: rgb(10, 120, 210);
+    --row: rgba(255, 255, 255, 0.04);
+    --track: rgba(255, 255, 255, 0.06);
+    --edge: rgba(255, 255, 255, 0.10);
+    --text-2: rgba(255, 255, 255, 0.75);
+    --text-3: rgba(255, 255, 255, 0.55);
+    --font-regular: url("../../Art/UI/Fonts/OpenSans-Regular SDF.asset");
+    --font-semibold: url("../../Art/UI/Fonts/OpenSans-Semibold SDF.asset");
+    -unity-font-definition: var(--font-regular);
+}

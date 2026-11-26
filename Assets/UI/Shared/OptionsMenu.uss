@@ -19,7 +19,7 @@
 .options-label {
     width: 320px;
     font-size: 34px;
-    color: rgb(215, 220, 235);
+    color: var(--text-2);
 }
 
 .options-control {
@@ -61,7 +61,7 @@
 
 .options-slider .unity-base-slider__tracker {
     height: 12px;
-    background-color: rgb(52, 56, 74);
+    background-color: var(--button);
     border-width: 0;
     border-radius: 6px;
 }

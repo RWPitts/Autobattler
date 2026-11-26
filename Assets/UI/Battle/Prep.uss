@@ -26,9 +26,9 @@
     padding: 0 18px;
     justify-content: center;
     background-color: rgba(0, 0, 0, 0.5);
-    border-radius: 10px;
+    border-radius: 32px;
     font-size: 28px;
-    color: rgb(235, 235, 240);
+    color: var(--text-2);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
 }
@@ -71,7 +71,7 @@
 
 .level-text {
     font-size: 26px;
-    color: rgb(235, 235, 240);
+    color: var(--text-2);
     -unity-font-style: bold;
 }
 
@@ -82,14 +82,14 @@
 .xp-track {
     height: 12px;
     margin-top: 4px;
-    background-color: rgba(255, 255, 255, 0.15);
+    background-color: var(--track);
     border-radius: 6px;
 }
 
 .xp-fill {
     width: 0;
     height: 12px;
-    background-color: rgb(120, 200, 255);
+    background-color: var(--accent);
     border-radius: 6px;
 }
 
@@ -102,12 +102,19 @@
     color: rgb(255, 255, 255);
     background-color: rgb(56, 160, 88);
     border-width: 0;
-    border-radius: 12px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .fight-button:hover {
     background-color: rgb(76, 186, 108);
+}
+
+.fight-button:active {
+    background-color: rgb(44, 128, 70);
+    scale: 0.97 0.97;
 }
 
 .fight-button:disabled {
@@ -155,7 +162,7 @@
     margin-top: 4px;
     white-space: normal;
     font-size: 20px;
-    color: rgb(200, 206, 220);
+    color: var(--text-2);
 }
 
 .hint-label {
@@ -165,7 +172,7 @@
     width: 304px;
     white-space: normal;
     font-size: 30px;
-    color: rgb(200, 206, 220);
+    color: var(--text-2);
     -unity-text-align: middle-center;
 }
 
@@ -203,9 +210,9 @@
     margin: 0 4px;
     align-items: center;
     justify-content: center;
-    background-color: rgba(18, 20, 28, 0.75);
+    background-color: rgba(35, 55, 75, 0.75);
     border-width: 3px;
-    border-color: rgb(70, 74, 92);
+    border-color: var(--edge);
     border-radius: 10px;
 }
 
@@ -274,21 +281,21 @@
     padding: 10px;
     align-items: stretch;
     justify-content: flex-start;
-    background-color: rgb(34, 38, 52);
-    border-width: 3px;
-    border-color: rgb(90, 96, 120);
+    background-color: var(--panel);
+    border-width: 1px;
+    border-color: var(--edge);
     border-radius: 12px;
 }
 
 .shop-card:hover {
-    background-color: rgb(46, 52, 72);
-    border-color: rgb(52, 128, 224);
+    background-color: var(--button);
+    border-color: var(--accent);
 }
 
 .shop-card--empty,
 .shop-card--empty:hover {
-    background-color: rgba(18, 20, 28, 0.35);
-    border-color: rgba(90, 96, 120, 0.35);
+    background-color: rgba(35, 55, 75, 0.35);
+    border-color: var(--row);
 }
 
 .shop-card--empty > * {
@@ -323,7 +330,7 @@
 
 .card-class {
     font-size: 22px;
-    color: rgb(160, 168, 190);
+    color: var(--text-2);
     -unity-text-align: middle-left;
 }
 
@@ -334,26 +341,33 @@
     padding: 0;
     align-items: center;
     justify-content: center;
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
     border-width: 0;
-    border-radius: 12px;
+    border-radius: 8px;
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .shop-button:hover {
-    background-color: rgb(72, 148, 240);
+    background-color: var(--accent-hover);
+}
+
+.shop-button:active {
+    background-color: var(--accent-press);
+    scale: 0.97 0.97;
 }
 
 .shop-button-title {
     font-size: 30px;
     color: rgb(255, 255, 255);
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-semibold);
 }
 
 .shop-button-sub {
     margin-top: 6px;
     font-size: 30px;
     color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-semibold);
 }
 
 .freeze-button--on {
@@ -399,10 +413,10 @@
     width: 372px;
     padding: 16px;
     display: none;
-    background-color: rgba(18, 20, 28, 0.92);
-    border-width: 2px;
-    border-color: rgb(70, 74, 92);
-    border-radius: 14px;
+    background-color: rgba(35, 55, 75, 0.92);
+    border-width: 1px;
+    border-color: var(--edge);
+    border-radius: 12px;
 }
 
 .inspector-header {
@@ -429,7 +443,7 @@
 
 .inspector-class {
     font-size: 24px;
-    color: rgb(160, 168, 190);
+    color: var(--text-2);
 }
 
 .inspector-rank-row {
@@ -443,7 +457,7 @@
     height: 26px;
     margin-bottom: 10px;
     justify-content: center;
-    background-color: rgb(34, 38, 52);
+    background-color: var(--panel);
     border-radius: 6px;
     overflow: hidden;
 }
@@ -473,7 +487,7 @@
 
 .stat-name {
     font-size: 24px;
-    color: rgb(160, 168, 190);
+    color: var(--text-2);
 }
 
 .stat-value {
@@ -491,7 +505,7 @@
 
 .inspector-ability {
     font-size: 22px;
-    color: rgb(200, 206, 220);
+    color: var(--text-2);
     white-space: normal;
 }
 
@@ -523,12 +537,19 @@
     color: rgb(255, 255, 255);
     background-color: rgb(46, 150, 90);
     border-width: 0;
-    border-radius: 10px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .heal-button:hover {
     background-color: rgb(60, 180, 110);
+}
+
+.heal-button:active {
+    background-color: rgb(36, 120, 72);
+    scale: 0.97 0.97;
 }
 
 /* The mark of a Wounded unit on its bench slot, top right */
@@ -551,12 +572,19 @@
     color: rgb(255, 255, 255);
     background-color: rgb(176, 60, 60);
     border-width: 0;
-    border-radius: 10px;
-    -unity-font-style: bold;
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .sell-button:hover {
     background-color: rgb(204, 80, 80);
+}
+
+.sell-button:active {
+    background-color: rgb(140, 48, 48);
+    scale: 0.97 0.97;
 }
 
 /* A see-through cover that catches clicks on the board while a fight is on screen (the prep root, which catches
@@ -607,12 +635,14 @@
     -unity-font-style: bold;
     -unity-text-align: middle-center;
     opacity: 0;
-    transition-property: opacity;
+    scale: 0.95 0.95;
+    transition-property: opacity, scale;
     transition-duration: 0.2s;
 }
 
 .toast--visible {
     opacity: 1;
+    scale: 1 1;
 }
 
 .drag-ghost {
@@ -639,21 +669,28 @@
     margin: 0;
     padding: 0;
     font-size: 26px;
-    color: rgb(235, 235, 240);
+    color: var(--text-2);
     background-color: rgba(0, 0, 0, 0.5);
     border-width: 2px;
-    border-color: rgb(90, 96, 120);
-    border-radius: 10px;
-    -unity-font-style: bold;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 8px;
+    -unity-font-definition: var(--font-semibold);
+    transition-property: background-color, scale;
+    transition-duration: 0.15s, 0.08s;
 }
 
 .targets-button:hover {
-    background-color: rgba(40, 46, 66, 0.85);
+    background-color: rgba(70, 95, 120, 0.85);
+}
+
+.targets-button:active {
+    background-color: rgba(40, 58, 76, 0.85);
+    scale: 0.97 0.97;
 }
 
 .targets-button--on {
     color: rgb(255, 255, 255);
-    background-color: rgb(52, 128, 224);
+    background-color: var(--accent);
     border-color: rgb(150, 200, 255);
 }
 
@@ -680,7 +717,7 @@
     color: rgb(255, 214, 64);
     -unity-font-style: bold;
     -unity-text-align: middle-center;
-    background-color: rgb(18, 20, 28);
+    background-color: var(--panel-deep);
     border-width: 2px;
     border-color: rgb(255, 214, 64);
     border-radius: 10px;
