@@ -1,22 +1,37 @@
-/* The game's look (from Modern UI Pack): the palette and the fonts every sheet uses. Imported by BattleTheme.tss after
-   Unity's default theme, so it reaches every screen. Colours that carry meaning (gold, the reds, the greens, the class
-   colours) are typed out where they are used instead. */
+/* The Storybook Shards look (Docs/ArtDirection.md): ink-framed sticker shapes, cream reading cards on dark night-blue
+   surfaces, gold for anything you can press. Imported by BattleTheme.tss after Unity's default theme, so it reaches
+   every screen. Frames are a 3px --ink border with a 7px bottom edge (the solid sticker shadow); small things use 2px
+   and 4px. Colours that carry meaning (the reds, the greens, the class colours) are typed out where they are used. */
 
 :root {
-    --panel-deep: rgb(35, 55, 75);
-    --panel: rgb(45, 65, 85);
-    --button: rgb(55, 75, 95);
-    --button-hover: rgb(70, 95, 120);
-    --button-press: rgb(40, 58, 76);
-    --accent: rgb(15, 150, 253);
-    --accent-hover: rgb(60, 170, 255);
-    --accent-press: rgb(10, 120, 210);
-    --row: rgba(255, 255, 255, 0.04);
-    --track: rgba(255, 255, 255, 0.06);
-    --edge: rgba(255, 255, 255, 0.10);
-    --text-2: rgba(255, 255, 255, 0.75);
-    --text-3: rgba(255, 255, 255, 0.55);
-    --font-regular: url("../../Art/UI/Fonts/OpenSans-Regular SDF.asset");
-    --font-semibold: url("../../Art/UI/Fonts/OpenSans-Semibold SDF.asset");
-    -unity-font-definition: var(--font-regular);
+    --ink: #1A1426;
+    --void: #1E2140;
+    --gold: #F2B33D;
+    --gold-hi: #FFD36E;
+    --gold-dark: #C98A2A;
+    --cream: #FFF1D6;
+    --cream-2: #F1DDB6;
+    --text-ink-2: #5A4D63;
+    --text-light-2: rgba(255, 241, 214, 0.74);
+    --text-light-3: rgba(255, 241, 214, 0.5);
+
+    --panel: #36335F;
+    --panel-deep: #2A2749;
+    --button: #403C70;
+    --button-hover: #4B4682;
+    --button-press: #2A2749;
+    --backdrop: rgba(30, 33, 64, 0.72);
+
+    --fight: #E65A5A;
+    --elite: #FF9632;
+    --event: #FFE05A;
+    --merchant: #5AC8E6;
+    --camp: #6ED278;
+    --boss: #C86EFF;
+
+    --font-title: url("../../Art/UI/Fonts/LilitaOne-Regular SDF.asset");
+    --font-body: url("../../Art/UI/Fonts/Nunito-SemiBold SDF.asset");
+    --font-strong: url("../../Art/UI/Fonts/Nunito-ExtraBold SDF.asset");
+    -unity-font-definition: var(--font-body);
+    color: var(--cream);
 }

@@ -19,7 +19,7 @@
 .options-label {
     width: 320px;
     font-size: 34px;
-    color: var(--text-2);
+    color: var(--text-ink-2);
 }
 
 .options-control {
@@ -31,8 +31,8 @@
 .options-value {
     width: 110px;
     font-size: 34px;
-    color: rgb(255, 255, 255);
-    -unity-font-style: bold;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-right;
 }
 
@@ -40,7 +40,8 @@
     width: 260px;
     margin: 0 6px 0 0;
     font-size: 32px;
-    color: rgb(255, 255, 255);
+    color: var(--ink);
+    -unity-font-definition: var(--font-strong);
     -unity-text-align: middle-center;
 }
 
@@ -60,10 +61,11 @@
 }
 
 .options-slider .unity-base-slider__tracker {
-    height: 12px;
-    background-color: var(--button);
-    border-width: 0;
-    border-radius: 6px;
+    height: 14px;
+    background-color: var(--cream-2);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 7px;
 }
 
 .options-slider .unity-base-slider__dragger-border {
@@ -75,18 +77,16 @@
     height: 36px;
     margin-top: -18px;
     top: 50%;
-    background-color: rgb(255, 214, 64);
+    background-color: var(--gold);
     border-width: 3px;
-    border-color: rgba(255, 255, 255, 0);
+    border-color: var(--ink);
     border-radius: 18px;
 }
 
-.options-slider:hover .unity-base-slider__dragger {
-    background-color: rgb(255, 228, 120);
-}
-
+.options-slider:hover .unity-base-slider__dragger,
 .options-slider:focus .unity-base-slider__dragger {
-    border-color: rgb(255, 255, 255);
+    background-color: var(--gold-hi);
+    scale: 1.12 1.12;
 }
 
 .options-card .menu-item {

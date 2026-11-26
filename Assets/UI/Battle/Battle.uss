@@ -14,11 +14,11 @@
     margin: 0 4px;
     padding: 0;
     font-size: 28px;
-    color: var(--text-2);
+    color: var(--text-light-2);
     background-color: var(--button);
     border-width: 0;
     border-radius: 8px;
-    -unity-font-definition: var(--font-semibold);
+    -unity-font-definition: var(--font-strong);
     transition-property: background-color, scale;
     transition-duration: 0.15s, 0.08s;
 }
@@ -34,15 +34,15 @@
 
 .speed-button--selected {
     color: rgb(255, 255, 255);
-    background-color: var(--accent);
+    background-color: var(--gold);
 }
 
 .speed-button--selected:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--gold-hi);
 }
 
 .speed-button--selected:active {
-    background-color: var(--accent-press);
+    background-color: var(--gold-dark);
 }
 
 .float-layer {
@@ -85,7 +85,7 @@
     padding: 24px 40px 28px 40px;
     background-color: rgba(35, 55, 75, 0.97);
     border-width: 1px;
-    border-color: var(--edge);
+    border-color: var(--ink);
     border-radius: 12px;
     scale: 0.95 0.95;
     transition-property: scale;
@@ -133,7 +133,7 @@
     margin-top: 14px;
     margin-bottom: 4px;
     font-size: 26px;
-    color: var(--text-2);
+    color: var(--text-light-2);
     -unity-font-style: bold;
 }
 
@@ -143,7 +143,7 @@
     align-items: center;
     border-left-width: 6px;
     border-left-color: rgba(0, 0, 0, 0);
-    background-color: var(--row);
+    background-color: var(--panel);
     margin-bottom: 2px;
 }
 
@@ -164,12 +164,12 @@
     margin-left: 0;
     margin-right: 0;
     font-size: 26px;
-    color: var(--text-2);
+    color: var(--text-light-2);
 }
 
 .recap-row--header .recap-cell {
     font-size: 22px;
-    color: var(--text-3);
+    color: var(--text-light-3);
 }
 
 .recap-cell--name {
@@ -197,20 +197,20 @@
     padding: 0;
     font-size: 30px;
     color: rgb(255, 255, 255);
-    background-color: var(--accent);
+    background-color: var(--gold);
     border-width: 0;
     border-radius: 8px;
-    -unity-font-definition: var(--font-semibold);
+    -unity-font-definition: var(--font-strong);
     transition-property: background-color, scale;
     transition-duration: 0.15s, 0.08s;
 }
 
 .replay-button:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--gold-hi);
 }
 
 .replay-button:active {
-    background-color: var(--accent-press);
+    background-color: var(--gold-dark);
     scale: 0.97 0.97;
 }
 
@@ -306,7 +306,7 @@
     padding: 24px 40px 28px 40px;
     background-color: rgba(35, 55, 75, 0.97);
     border-width: 1px;
-    border-color: var(--edge);
+    border-color: var(--ink);
     border-radius: 12px;
     scale: 0.95 0.95;
     transition-property: scale;
@@ -329,7 +329,7 @@
     margin-top: 4px;
     margin-bottom: 14px;
     font-size: 26px;
-    color: var(--text-2);
+    color: var(--text-light-2);
 }
 
 .fallen-rows {
@@ -342,7 +342,7 @@
     height: 92px;
     margin-bottom: 6px;
     padding: 0 16px;
-    background-color: var(--row);
+    background-color: var(--panel);
     border-left-width: 6px;
     border-left-color: rgb(255, 89, 89);
     border-radius: 8px;
@@ -370,7 +370,7 @@
 
 .fallen-name {
     font-size: 30px;
-    color: var(--text-2);
+    color: var(--text-light-2);
     -unity-font-style: bold;
 }
 
@@ -396,7 +396,7 @@
     border-width: 3px;
     border-color: rgba(0, 0, 0, 0);
     border-radius: 8px;
-    -unity-font-definition: var(--font-semibold);
+    -unity-font-definition: var(--font-strong);
     transition-property: background-color, scale;
     transition-duration: 0.15s, 0.08s;
 }
@@ -407,15 +407,15 @@
 
 .fallen-button--back {
     width: 290px;
-    background-color: var(--accent);
+    background-color: var(--gold);
 }
 
 .fallen-button--back:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--gold-hi);
 }
 
 .fallen-button--back:active {
-    background-color: var(--accent-press);
+    background-color: var(--gold-dark);
 }
 
 .fallen-button--let-go {
@@ -445,7 +445,7 @@
 .fallen-hearts-label {
     margin-right: 14px;
     font-size: 28px;
-    color: var(--text-2);
+    color: var(--text-light-2);
 }
 
 .fallen-hint {

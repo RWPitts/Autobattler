@@ -17,5 +17,5 @@
     margin-left: 10px;
     font-size: 34px;
     color: rgb(255, 150, 160);
-    -unity-font-style: bold;
+    -unity-font-definition: var(--font-title);
 }

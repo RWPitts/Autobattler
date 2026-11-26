@@ -16,7 +16,7 @@
     right: 0;
     bottom: 0;
     display: none;
-    background-color: rgba(4, 6, 12, 0.72);
+    background-color: var(--backdrop);
 }
 
 .menu-instance {
@@ -29,33 +29,37 @@
     justify-content: center;
 }
 
+/* A cream reading card in an ink sticker frame (3px outline, a 7px bottom edge for the shadow). */
+
 .menu-card {
     display: none;
     padding: 30px 44px 36px 44px;
     align-items: center;
-    background-color: var(--panel);
-    border-width: 1px;
-    border-color: var(--edge);
-    border-radius: 12px;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 16px;
 }
 
 .menu-title {
     margin-bottom: 18px;
     font-size: 64px;
-    color: rgb(255, 214, 64);
-    -unity-font-style: bold;
+    color: var(--gold-dark);
+    -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
 
 .menu-text {
     margin-bottom: 18px;
     font-size: 36px;
-    color: rgb(240, 240, 245);
+    color: var(--ink);
     white-space: normal;
     -unity-text-align: middle-center;
 }
 
-/* Buttons: a hover lightens, a press darkens and shrinks a little, and the one with keyboard or gamepad focus has a white outline. */
+/* Buttons: ink-framed stickers. A hover (or keyboard and gamepad focus) brightens and lifts; a press sinks into the
+   shadow. Gold is the primary action; the rest are night-blue with cream text. */
 
 .menu-item {
     width: 480px;
@@ -63,46 +67,50 @@
     margin: 8px 0;
     padding: 0 24px;
     font-size: 36px;
-    color: rgb(255, 255, 255);
+    color: var(--cream);
     background-color: var(--button);
     border-width: 3px;
-    border-color: rgba(255, 255, 255, 0);
-    border-radius: 8px;
-    -unity-font-definition: var(--font-semibold);
-    transition-property: background-color, scale, border-color;
-    transition-duration: 0.15s, 0.08s, 0.15s;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-strong);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.menu-item:hover {
+.menu-item:hover,
+.menu-item:focus {
     background-color: var(--button-hover);
+    translate: 0 -2px;
 }
 
 .menu-item:active {
     background-color: var(--button-press);
-    scale: 0.97 0.97;
-}
-
-.menu-item:focus {
-    border-color: rgb(255, 255, 255);
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .menu-item--primary {
-    background-color: var(--accent);
+    color: var(--ink);
+    background-color: var(--gold);
+    -unity-font-definition: var(--font-title);
 }
 
-.menu-item--primary:hover {
-    background-color: var(--accent-hover);
+.menu-item--primary:hover,
+.menu-item--primary:focus {
+    background-color: var(--gold-hi);
 }
 
 .menu-item--primary:active {
-    background-color: var(--accent-press);
+    background-color: var(--gold-dark);
 }
 
 .menu-item--danger {
     background-color: rgb(176, 64, 64);
 }
 
-.menu-item--danger:hover {
+.menu-item--danger:hover,
+.menu-item--danger:focus {
     background-color: rgb(206, 84, 84);
 }
 
@@ -127,7 +135,7 @@
     display: none;
     align-items: center;
     justify-content: center;
-    background-color: rgba(0, 0, 0, 0.55);
+    background-color: var(--backdrop);
 }
 
 .menu-card--confirm {
@@ -140,50 +148,52 @@
     justify-content: center;
 }
 
-/* A small button that is one of a group, with one of them selected (the options' window mode and size). */
+/* A small button that is one of a group, with one of them selected in gold (the options' window mode and size). */
 
 .menu-toggle {
     height: 64px;
     margin: 0 6px 0 0;
     padding: 0 22px;
     font-size: 30px;
-    color: var(--text-2);
+    color: var(--cream);
     background-color: var(--button);
     border-width: 3px;
-    border-color: rgba(255, 255, 255, 0);
-    border-radius: 8px;
-    -unity-font-definition: var(--font-semibold);
-    transition-property: background-color, scale, border-color;
-    transition-duration: 0.15s, 0.08s, 0.15s;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-strong);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.menu-toggle:hover {
+.menu-toggle:hover,
+.menu-toggle:focus {
     background-color: var(--button-hover);
+    translate: 0 -2px;
 }
 
 .menu-toggle:active {
     background-color: var(--button-press);
-    scale: 0.97 0.97;
-}
-
-.menu-toggle:focus {
-    border-color: rgb(255, 255, 255);
+    translate: 0 2px;
+    border-bottom-width: 3px;
 }
 
 .menu-toggle--selected {
-    color: rgb(255, 255, 255);
-    background-color: var(--accent);
+    color: var(--ink);
+    background-color: var(--gold);
 }
 
-.menu-toggle--selected:hover {
-    background-color: var(--accent-hover);
+.menu-toggle--selected:hover,
+.menu-toggle--selected:focus {
+    background-color: var(--gold-hi);
 }
 
 .menu-toggle--selected:active {
-    background-color: var(--accent-press);
+    background-color: var(--gold-dark);
 }
 
 .menu-toggle--step {
     width: 64px;
     padding: 0;
+    -unity-font-definition: var(--font-title);
 }
