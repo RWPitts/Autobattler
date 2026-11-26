@@ -161,6 +161,8 @@
 }
 
 .recap-cell {
+    margin-left: 0;
+    margin-right: 0;
     font-size: 26px;
     color: var(--text-2);
 }
@@ -375,6 +377,14 @@
 .fallen-rank {
     font-size: 24px;
     color: rgb(255, 214, 64);
+}
+
+.fallen-name,
+.fallen-rank {
+    margin-top: 0;
+    margin-bottom: 0;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
 .fallen-button {
