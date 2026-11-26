@@ -1,6 +1,5 @@
 using Autobattler.Run;
 using Autobattler.Simulation;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Autobattler
@@ -14,15 +13,11 @@ namespace Autobattler
     {
         private const string ENEMY_NOTE_CLASS = "inspector-note--enemy";
 
-        private readonly CounterGlowSettings counterColors;
         private readonly VisualElement panel;
         private readonly VisualElement icon;
         private readonly Label nameLabel;
         private readonly Label classLabel;
         private readonly Label rankLabel;
-        private readonly VisualElement countersRow;
-        private readonly Label strongLabel;
-        private readonly Label weakLabel;
         private readonly VisualElement rankBadge;
         private readonly VisualElement xpBar;
         private readonly VisualElement xpFill;
@@ -41,9 +36,8 @@ namespace Autobattler
         private readonly Button healButton;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
-        /// <param name="counterColors">The glow colours of the board; the strong and weak class names in the two counter lines use the same ones.</param>
-        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, CounterGlowSettings counterColors)
-            : this(documentRoot, counterColors)
+        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands)
+            : this(documentRoot)
         {
             sellButton.clicked += () =>
             {
@@ -62,17 +56,13 @@ namespace Autobattler
         }
 
         /// <summary>An inspector that only describes units (no Sell button), for the run screens.</summary>
-        public UnitInspector(VisualElement documentRoot, CounterGlowSettings counterColors)
+        public UnitInspector(VisualElement documentRoot)
         {
-            this.counterColors = counterColors;
             panel = documentRoot.Q("inspector");
             icon = panel.Q("inspector-icon");
             nameLabel = panel.Q<Label>("inspector-name");
             classLabel = panel.Q<Label>("inspector-class");
             rankLabel = panel.Q<Label>("inspector-rank");
-            countersRow = panel.Q("inspector-counters");
-            strongLabel = panel.Q<Label>("inspector-strong");
-            weakLabel = panel.Q<Label>("inspector-weak");
             rankBadge = panel.Q("inspector-rank-badge");
             xpBar = panel.Q("inspector-xp");
             xpFill = panel.Q("inspector-xp-fill");
@@ -120,14 +110,6 @@ namespace Autobattler
             classLabel.text = ClassText.NameOf((UnitClass)definition.ClassId);
             rankLabel.text = GameText.Format("inspector.rank", rank);
             ShowXp(unit);
-            var unitClass = (UnitClass)definition.ClassId;
-            bool hasCounters = ClassCounters.HasCounters(unitClass);
-            countersRow.style.display = hasCounters ? DisplayStyle.Flex : DisplayStyle.None;
-            if (hasCounters)
-            {
-                strongLabel.text = GameText.Format("inspector.counter_strong", Colored(ClassText.NameOf(ClassCounters.StrongVs(unitClass)), counterColors.StrongColor));
-                weakLabel.text = GameText.Format("inspector.counter_weak", Colored(ClassText.NameOf(ClassCounters.WeakVs(unitClass)), counterColors.WeakColor));
-            }
 
             hpValue.text = SimulationRules.ScaleByRank(definition.MaxHp, rank).ToString();
             string damageType = GameText.Get(definition.AttackDamageType == DamageType.Magic ? "damage.magic" : "damage.physical");
@@ -164,11 +146,6 @@ namespace Autobattler
             bool isMax = unit.XpToNext == 0;
             xpFill.style.width = Length.Percent(isMax ? 100f : 100f * unit.Xp / unit.XpToNext);
             xpText.text = isMax ? GameText.Get("xp.max") : GameText.Format("xp.label", unit.Xp, unit.XpToNext);
-        }
-
-        private static string Colored(string text, Color color)
-        {
-            return "<color=#" + ColorUtility.ToHtmlStringRGB(color) + ">" + text + "</color>";
         }
     }
 }

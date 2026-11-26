@@ -16,7 +16,7 @@ namespace Autobattler.Simulation
         /// </summary>
         public static int[] Of(TeamSetup teamA, TeamSetup teamB)
         {
-            var state = new BattleState(0, teamA, teamB, CounterTable.NONE);
+            var state = new BattleState(0, teamA, teamB);
             var targets = new int[state.Units.Count];
             for (int i = 0; i < targets.Length; i++)
             {

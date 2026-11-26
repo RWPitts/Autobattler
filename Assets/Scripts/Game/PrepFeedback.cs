@@ -93,7 +93,7 @@ namespace Autobattler
         public void Sold(Slot slot, OwnedUnit unit)
         {
             sounds.Play(SoundCue.CoinSell);
-            sellEffect.Play(views.RectOf(slot), loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor, unit.SellPrice);
+            sellEffect.Play(views.RectOf(slot), loop.Catalog.Get(unit.Entry.Id).PortraitSprite, loop.PlayerColor, unit.SellPrice);
         }
 
         /// <summary>A Wounded unit was healed: a green flash over it, a sound (the hearts counter dips on its own as the redraw shows the new number).</summary>
@@ -186,7 +186,7 @@ namespace Autobattler
 
         private void HandleTrained(TrainInfo training)
         {
-            trainEffect.Play(training, loop.Catalog.Get(training.Entry.Id).BodySprite, loop.PlayerColor);
+            trainEffect.Play(training, loop.Catalog.Get(training.Entry.Id).PortraitSprite, loop.PlayerColor);
         }
 
         /// <summary>A unit ranked up from the fight that just ended: its unit on the fight screen shows the new rank with a flourish.</summary>

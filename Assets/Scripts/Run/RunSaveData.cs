@@ -11,7 +11,7 @@ namespace Autobattler.Run
     [Serializable]
     public sealed class RunSaveData
     {
-        /// <summary>The save format (<see cref="RunRules.SAVE_VERSION"/>); a save of another version is refused.</summary>
+        /// <summary>The save format (<see cref="RunRules.SAVE_VERSION"/>); supported older formats are migrated when loaded.</summary>
         public int version;
 
         public int seed;
@@ -30,6 +30,9 @@ namespace Autobattler.Run
         public int fightsWon;
         public int fightsLost;
         public int fightsDrawn;
+
+        /// <summary>Whether a Fallen step has ended in this run (a boss draw has one too, so the fight counts can't tell).</summary>
+        public bool hadFallenStep;
 
         /// <summary>The units on offer at an elite reward or the merchant (empty otherwise).</summary>
         public OfferSaveData[] offers;

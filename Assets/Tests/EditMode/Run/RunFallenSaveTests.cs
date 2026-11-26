@@ -84,15 +84,15 @@ namespace Autobattler.Run.Tests
             }
 
             Assert.That(loaded.Phase, Is.EqualTo(RunPhase.ChooseStop));
-            Assert.That(loaded.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.True);
+            Assert.That(loaded.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.False);
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
         }
 
         [Test]
-        public void TheSaveVersionIsNowFour()
+        public void TheSaveVersionIsNowFive()
         {
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(4));
-            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(4));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(5));
+            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(5));
         }
 
         [Test]

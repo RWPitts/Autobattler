@@ -94,14 +94,17 @@ namespace Autobattler.Run
 
             Gold -= card.Price;
             shop.TakeCard(cardIndex);
-            TakeIn(new OwnedUnit(card, RunRules.RECRUIT_RANK));
+            int recruitRank = RunRules.RecruitRankAtPartyLevel(party.Level);
+            int sellPriceLimit = recruitRank > RunRules.RECRUIT_RANK ? card.Price : 0;
+            TakeIn(new OwnedUnit(card, recruitRank, sellPriceLimit: sellPriceLimit));
             return PrepResult.Ok;
         }
 
         /// <summary>
         /// Takes in a unit that did not come from the shop (an elite reward, the merchant, an event). It costs
         /// <paramref name="price"/> gold (0 when free) and joins at the given rank. It needs a free bench slot. Raises
-        /// the same events as a bought card.
+        /// the same events as a bought card. Above the opening recruit rank it never sells for more than it cost, or than
+        /// its base price when it was free.
         /// </summary>
         public PrepResult AcquireUnit(CatalogEntry entry, int rank, int price)
         {
@@ -121,7 +124,8 @@ namespace Autobattler.Run
             }
 
             Gold -= price;
-            TakeIn(new OwnedUnit(entry, rank));
+            int sellPriceLimit = rank > RunRules.RECRUIT_RANK ? (price > 0 ? price : entry.Price) : 0;
+            TakeIn(new OwnedUnit(entry, rank, sellPriceLimit: sellPriceLimit));
             return PrepResult.Ok;
         }
 

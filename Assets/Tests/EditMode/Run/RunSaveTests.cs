@@ -265,7 +265,7 @@ namespace Autobattler.Run.Tests
             OwnedUnit unit = LoadFromJson(quiet, Json(run)).Prep.Roster.Get(RunTestSupport.Board(2, 2));
 
             Assert.That(unit.Entry.Id, Is.EqualTo(offer.Entry.Id));
-            Assert.That(unit.Rank, Is.EqualTo(RunRules.MERCHANT_RANK));
+            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
             Assert.That(unit.Xp, Is.EqualTo(0));
         }
 
@@ -291,6 +291,24 @@ namespace Autobattler.Run.Tests
             AssertRefused(data);
             data.version = 0;
             AssertRefused(data);
+        }
+
+        [Test]
+        public void AVersionFourPartyProgressMigratesWithoutMutatingTheInputSave()
+        {
+            RunSaveData data = SavedAtFirstPrep();
+            data.version = 4;
+            data.prep.partyLevel = 4;
+            data.prep.partyXp = 15;
+
+            RunState loaded = RunState.Load(Content, data);
+
+            Assert.That(loaded.Prep.Party.Level, Is.EqualTo(6));
+            Assert.That(loaded.Prep.Party.Xp, Is.EqualTo(0));
+            Assert.That(loaded.Save().version, Is.EqualTo(RunRules.SAVE_VERSION));
+            Assert.That(data.version, Is.EqualTo(4));
+            Assert.That(data.prep.partyLevel, Is.EqualTo(4));
+            Assert.That(data.prep.partyXp, Is.EqualTo(15));
         }
 
         [Test]

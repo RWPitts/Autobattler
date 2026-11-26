@@ -1,3 +1,5 @@
+using System;
+
 namespace Autobattler.Run
 {
     /// <summary>
@@ -6,12 +8,15 @@ namespace Autobattler.Run
     /// </summary>
     public sealed class OwnedUnit
     {
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false)
+        private int? sellPriceLimit;
+
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false, int sellPriceLimit = 0)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
             IsWounded = isWounded;
+            this.sellPriceLimit = sellPriceLimit > 0 ? sellPriceLimit : (int?)null;
         }
 
         public CatalogEntry Entry { get; }
@@ -30,7 +35,21 @@ namespace Autobattler.Run
         public bool IsWounded { get; private set; }
 
         /// <summary>What selling the unit returns.</summary>
-        public int SellPrice => UnitXp.SellPrice(Entry.Price, Rank);
+        public int SellPrice => sellPriceLimit.HasValue
+            ? Math.Min(UnitXp.SellPrice(Entry.Price, Rank), sellPriceLimit.Value)
+            : UnitXp.SellPrice(Entry.Price, Rank);
+
+        internal int SellPriceLimitForSave => sellPriceLimit ?? 0;
+
+        internal void MergeSellPriceLimit(OwnedUnit copy)
+        {
+            if (sellPriceLimit.HasValue || copy.sellPriceLimit.HasValue)
+            {
+                int targetValue = sellPriceLimit ?? Entry.Price;
+                int copyValue = copy.sellPriceLimit ?? copy.Entry.Price;
+                sellPriceLimit = Math.Max(SellPrice, targetValue + copyValue);
+            }
+        }
 
         internal void Wound()
         {

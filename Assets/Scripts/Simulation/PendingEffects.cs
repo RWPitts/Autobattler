@@ -27,7 +27,7 @@ namespace Autobattler.Simulation
         /// <summary>Queues damage; crit, counter multiplier and mitigation are worked out here.</summary>
         public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false, bool isExecute = false)
         {
-            int amount = MitigatedDamage(source, victim, baseDamage, type, isCrit);
+            int amount = MitigatedDamage(victim, baseDamage, type, isCrit);
             damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false));
         }
 
@@ -69,11 +69,10 @@ namespace Autobattler.Simulation
             ApplySummons();
         }
 
-        /// <summary>Crit, counter multiplier and the victim's armor or magic resist (halved while it is hexed) turn a base damage into what lands.</summary>
-        private int MitigatedDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit)
+        /// <summary>Crit and the victim's armor or magic resist (halved while it is hexed) turn a base damage into what lands.</summary>
+        private int MitigatedDamage(BattleUnit victim, int baseDamage, DamageType type, bool isCrit)
         {
-            int counterPermille = state.Counters.GetPermille(source.Definition.ClassId, victim.Definition.ClassId);
-            return DamageCalculator.Calculate(baseDamage, type, isCrit, counterPermille, victim.ArmorAt(state.Tick), victim.MagicResistAt(state.Tick));
+            return DamageCalculator.Calculate(baseDamage, type, isCrit, victim.ArmorAt(state.Tick), victim.MagicResistAt(state.Tick));
         }
 
         /// <summary>
@@ -90,7 +89,7 @@ namespace Autobattler.Simulation
                 }
 
                 BattleUnit source = victim.PoisonSource;
-                int amount = MitigatedDamage(source, victim, victim.PoisonPerPulse, DamageType.Magic, false);
+                int amount = MitigatedDamage(victim, victim.PoisonPerPulse, DamageType.Magic, false);
                 damages.Add(new DamageEntry(source, victim, amount, false, DamageType.Magic, false, false, false, false, false, true));
             }
         }

@@ -60,12 +60,12 @@ namespace Autobattler.Run.Tests
             prep.BuyXp();
             prep.BuyXp();
             Assert.That(prep.Party.Level, Is.EqualTo(3));
-            Assert.That(prep.Party.Xp, Is.EqualTo(0));
+            Assert.That(prep.Party.Xp, Is.EqualTo(2));
             Assert.That(prep.Gold, Is.EqualTo(4));
 
             prep.CompleteFight(FightOutcome.Win);
 
-            Assert.That(prep.Party.Xp, Is.EqualTo(2));
+            Assert.That(prep.Party.Xp, Is.EqualTo(4));
             Assert.That(prep.Gold, Is.EqualTo(4));
         }
 
@@ -74,9 +74,9 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = NewPrep();
 
-            // 2 XP for level 2, then 6, 10, 20 and 32 more: at 2 XP per fight that is fights 1, 4, 9, 19 and 35.
-            int[] fightsForLevel = { 0, 0, 1, 4, 9, 19, 35 };
-            for (int fight = 1; fight <= 35; fight++)
+            // 2, 4, 6, 8 and 10 XP to the next level: at 2 XP per fight the party reaches level 6 after 15 fights.
+            int[] fightsForLevel = { 0, 0, 1, 3, 6, 10, 15 };
+            for (int fight = 1; fight <= 15; fight++)
             {
                 prep.CompleteFight(FightOutcome.Win);
 
@@ -97,7 +97,7 @@ namespace Autobattler.Run.Tests
         public void TheMaximumLevelRefusesToSellXpAndChargesNothing()
         {
             PrepState prep = NewPrep(gold: 20);
-            for (int fight = 0; fight < 35; fight++)
+            for (int fight = 0; fight < 15; fight++)
             {
                 prep.CompleteFight(FightOutcome.Win);
             }

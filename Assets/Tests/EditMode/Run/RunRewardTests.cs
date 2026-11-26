@@ -5,7 +5,7 @@ using static Autobattler.Run.Tests.RunTestPlay;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>What an elite win offers (a free pick of 3 units) and what the merchant sells (3 units at rank 3 for 3 times the price).</summary>
+        /// <summary>What an elite win offers (a free pick of 3 units) and what the merchant sells (3 units at catch-up rank, with a rank 3 floor, for 3 times the price).</summary>
     public class RunRewardTests
     {
         /// <summary>Quiet events, so no event on the way to a stop hands the player a unit or changes hearts.</summary>
@@ -54,7 +54,7 @@ namespace Autobattler.Run.Tests
                 foreach (UnitOffer offer in run.Offers)
                 {
                     Assert.That(classes, Does.Contain(offer.Entry.Class), "seed " + seed);
-                    Assert.That(offer.Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
+                    Assert.That(offer.Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level)));
                     Assert.That(offer.Price, Is.EqualTo(0));
                 }
             }
@@ -116,7 +116,7 @@ namespace Autobattler.Run.Tests
 
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit.Entry, Is.SameAs(offer.Entry));
-            Assert.That(unit.Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
+            Assert.That(unit.Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level)));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.Offers, Is.Empty);
@@ -184,7 +184,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
 
             Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(3), "nothing merges");
-            Assert.That(run.Prep.Roster.Get(RunTestSupport.Bench(2)).Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
+            Assert.That(run.Prep.Roster.Get(RunTestSupport.Bench(2)).Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level)));
         }
 
         [Test]
@@ -215,7 +215,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheMerchantSellsThreeRankThreeUnitsAtThreeTimesTheirPrice()
+        public void TheMerchantSellsCatchUpRankUnitsWithARankThreeFloorAtThreeTimesTheirPrice()
         {
             for (int seed = 1; seed <= 20; seed++)
             {
@@ -226,7 +226,7 @@ namespace Autobattler.Run.Tests
                 foreach (UnitOffer offer in run.Offers)
                 {
                     Assert.That(classes, Does.Contain(offer.Entry.Class));
-                    Assert.That(offer.Rank, Is.EqualTo(RunRules.MERCHANT_RANK));
+                    Assert.That(offer.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
                     Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Price));
                 }
             }
@@ -244,7 +244,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Prep.Gold, Is.EqualTo(gold - offer.Price));
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit.Entry, Is.SameAs(offer.Entry));
-            Assert.That(unit.Rank, Is.EqualTo(RunRules.MERCHANT_RANK));
+            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Merchant));
             Assert.That(run.Offers[0], Is.Null);
             Assert.That(OfferedCount(run), Is.EqualTo(2));
@@ -303,16 +303,17 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMerchantUnitSellsBackForHalfAgainItsCatalogPriceSoBuyingAndSellingNeverMakesGold()
+        public void AMerchantUnitCannotBeSoldForItsPurchasePriceOrMore()
         {
             RunState run = AtMerchant();
-            CatalogEntry entry = run.Offers[0].Entry;
+            UnitOffer offer = run.Offers[0];
+            CatalogEntry entry = offer.Entry;
             int gold = run.Prep.Gold;
 
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
             run.Prep.SellUnit(RunTestSupport.Bench(0));
 
-            Assert.That(run.Prep.Gold, Is.EqualTo(gold - RunRules.MerchantPrice(entry.Price) + UnitXp.SellPrice(entry.Price, RunRules.MERCHANT_RANK)));
+            Assert.That(run.Prep.Gold, Is.EqualTo(gold - RunRules.MerchantPrice(entry.Price) + UnitXp.SellPrice(entry.Price, offer.Rank)));
             Assert.That(run.Prep.Gold, Is.LessThan(gold));
         }
 

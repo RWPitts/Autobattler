@@ -2041,13 +2041,6 @@ MonoBehaviour:
       endGap: 0.3
       sideOffset: 14
       stackSpread: 18
-    counterGlow:
-      strongColor: {r: 0.35, g: 0.9, b: 0.45, a: 1}
-      weakColor: {r: 0.62, g: 0.65, b: 0.72, a: 1}
-      outlineAlpha: 0.85
-      fillAlpha: 0.2
-      outlineWidth: 4
-      fadeInSeconds: 0.12
 --- !u!114 &741395118
 MonoBehaviour:
   m_ObjectHideFlags: 0

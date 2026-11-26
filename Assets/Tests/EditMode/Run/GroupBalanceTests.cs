@@ -11,7 +11,7 @@ namespace Autobattler.Run.Tests
 
         private static BalanceFights Fights()
         {
-            return new BalanceFights(CATALOG, BalanceTestUnits.Definition, ClassCounters.BuildTable());
+            return new BalanceFights(CATALOG, BalanceTestUnits.Definition);
         }
 
         [TestCase(BalanceTier.Early, 40, 70)]

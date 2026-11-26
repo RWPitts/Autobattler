@@ -81,10 +81,11 @@ namespace Autobattler.Run.Tests
                 Assert.That(back?.Entry.Id, Is.EqualTo(original?.Entry.Id), slot.ToString());
                 Assert.That(back?.Rank, Is.EqualTo(original?.Rank), slot.ToString());
                 Assert.That(back?.Xp, Is.EqualTo(original?.Xp), slot.ToString());
+                Assert.That(back?.SellPriceLimitForSave, Is.EqualTo(original?.SellPriceLimitForSave), slot + " resale cap");
             }
 
-            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(2), "the trained unit");
-            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(3), "its XP from the fight won");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(7), "the trained unit");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(6), "its XP from training and the fight won");
 
             Assert.That(restored.Roster.BoardCount, Is.EqualTo(prep.Roster.BoardCount));
         }
@@ -134,8 +135,8 @@ namespace Autobattler.Run.Tests
             restored.TrainUnit(Bench(1), Board(1, 1));
 
             Assert.That(Json(restored), Is.EqualTo(Json(prep)));
-            Assert.That(restored.Roster.Get(Board(1, 1))?.Rank, Is.EqualTo(2));
-            Assert.That(restored.Roster.Get(Board(1, 1))?.Xp, Is.EqualTo(3), "3 from the fight, 4 from training: 7 XP is rank 2 with 3 over");
+            Assert.That(restored.Roster.Get(Board(1, 1))?.Rank, Is.EqualTo(3));
+            Assert.That(restored.Roster.Get(Board(1, 1))?.Xp, Is.EqualTo(4), "the fight and training XP survive the restore");
         }
 
         [Test]

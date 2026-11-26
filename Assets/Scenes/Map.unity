@@ -1148,6 +1148,22 @@ MonoBehaviour:
     bottomMargin: 40
     jitterX: 16
     jitterY: 8
+  hearts:
+    dipSeconds: 0.4
+    dipScale: 0.7
+    shardCount: 8
+    shardSpeed: 170
+    shardSize: 7
+    shardSeconds: 0.5
+    shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+    swellSeconds: 0.45
+    swellScale: 1.5
+    sparkleCount: 14
+    sparkleSpeed: 200
+    sparkleSize: 8
+    sparkleSeconds: 0.7
+    sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
+    ringSize: 110
   gold:
     tickSeconds: 0.25
     flashSeconds: 0.2
@@ -1162,6 +1178,7 @@ MonoBehaviour:
     burstSeconds: 0.6
     goldColor: {r: 1, g: 0.84, b: 0.25, a: 1}
     xpColor: {r: 0.55, g: 0.8, b: 1, a: 1}
+    heartColor: {r: 1, g: 0.45, b: 0.5, a: 1}
     unitColor: {r: 0.5, g: 1, b: 0.6, a: 1}
     popSeconds: 0.4
     popOvershoot: 1.6
@@ -1187,13 +1204,6 @@ MonoBehaviour:
     - {r: 0.55, g: 0.2, b: 0.22, a: 1}
     - {r: 0.4, g: 0.42, b: 0.5, a: 1}
     - {r: 0.25, g: 0.25, b: 0.3, a: 1}
-  counterColors:
-    strongColor: {r: 0.35, g: 0.9, b: 0.45, a: 1}
-    weakColor: {r: 0.62, g: 0.65, b: 0.72, a: 1}
-    outlineAlpha: 0.85
-    fillAlpha: 0.2
-    outlineWidth: 4
-    fadeInSeconds: 0.12
 --- !u!114 &1643979798
 MonoBehaviour:
   m_ObjectHideFlags: 0

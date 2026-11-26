@@ -52,6 +52,7 @@ MonoBehaviour:
   rootRing: {fileID: 634481134024761740}
   glow: {fileID: 8490381937902684583}
   bars: {fileID: 7967246290876728441}
+  enemyBodySpriteScale: 0.9
   lungeDistance: 0.2
   lungeSeconds: 0.2
   windUpSquash: 0.18
@@ -514,7 +515,7 @@ MonoBehaviour:
   hpBarHeight: 0.1
   manaBarHeight: 0.06
   gap: 0.02
-  topInset: 0.02
+  edgeInset: 0.02
   tickWidth: 0.02
   rankSize: 0.17
   digitFill: 0.7

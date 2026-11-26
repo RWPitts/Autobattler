@@ -84,20 +84,6 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void TheCounterWheelNeverChangesATarget()
-        {
-            var counters = new CounterTable(new CounterRule(0, 1, 1200), new CounterRule(1, 0, 800));
-            UnitDefinition attacker = TestUnits.Melee(attackDamage: 100, classId: 0, ability: null);
-            TeamSetup teamA = TeamOf(Place(attacker, 3, 2));
-            TeamSetup teamB = TeamOf(Place(TestUnits.Melee(classId: 1), 2, 3), Place(TestUnits.Melee(classId: 0), 4, 3));
-
-            BattleResult result = BattleEngine.Simulate(1, teamA, teamB, counters);
-
-            int firstTarget = EventsOf(result, BattleEventType.Attacked, 0)[0].OtherUnitId;
-            Assert.That(FirstTargets.Of(teamA, teamB)[0], Is.EqualTo(firstTarget));
-        }
-
-        [Test]
         public void ARandomSetupAlwaysAgreesWithTheFight()
         {
             for (int seed = 1; seed <= 25; seed++)

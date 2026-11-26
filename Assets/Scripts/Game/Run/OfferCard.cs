@@ -65,7 +65,7 @@ namespace Autobattler
         {
             button.RemoveFromClassList(EMPTY_CLASS);
             button.EnableInClassList(BLOCKED_CLASS, isBlocked);
-            UnitIcons.ShowShape(icon, asset.BodySprite, tint);
+            UnitIcons.ShowShape(icon, asset.PortraitSprite, tint);
             price.text = offer.Price > 0 ? GameText.Format("price.format", offer.Price) : GameText.Get("reward.free");
             price.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
             name.text = GameText.Get(asset.NameKey);

@@ -209,6 +209,7 @@ namespace Autobattler.Run
             }
 
             OwnedUnit trained = Get(target);
+            trained.MergeSellPriceLimit(Get(copy));
             trained.AddXp(info.XpGained);
             Write(copy, null);
             return PrepResult.Ok;

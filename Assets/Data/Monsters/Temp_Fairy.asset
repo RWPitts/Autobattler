@@ -34,7 +34,7 @@ MonoBehaviour:
   abilityEffects:
   - kind: 1
     damageType: 0
-    amount: 160
+    amount: 70
     radius: 0
   effects:
     attackEffect: orb_light

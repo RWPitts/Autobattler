@@ -27,13 +27,8 @@ namespace Autobattler.Simulation
             FlankCharge.Arm(state);
         }
 
-        /// <summary>Plays a whole fight with no class counters.</summary>
+        /// <summary>Plays a whole fight.</summary>
         public static BattleResult Simulate(int seed, TeamSetup teamA, TeamSetup teamB)
-        {
-            return Simulate(seed, teamA, teamB, CounterTable.NONE);
-        }
-
-        public static BattleResult Simulate(int seed, TeamSetup teamA, TeamSetup teamB, CounterTable counters)
         {
             if (teamA == null)
             {
@@ -45,12 +40,7 @@ namespace Autobattler.Simulation
                 throw new ArgumentNullException(nameof(teamB));
             }
 
-            if (counters == null)
-            {
-                throw new ArgumentNullException(nameof(counters));
-            }
-
-            return new BattleEngine(new BattleState(seed, teamA, teamB, counters)).Run();
+            return new BattleEngine(new BattleState(seed, teamA, teamB)).Run();
         }
 
         private BattleResult Run()

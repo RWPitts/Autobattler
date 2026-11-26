@@ -30,11 +30,11 @@ namespace Autobattler.Run.Tests
 
         [TestCase(1, 3)]
         [TestCase(2, 4)]
-        [TestCase(4, 4)]
+        [TestCase(4, 5)]
         [TestCase(5, 5)]
-        [TestCase(9, 5)]
+        [TestCase(9, 6)]
         [TestCase(10, 6)]
-        [TestCase(14, 6)]
+        [TestCase(14, 7)]
         public void ANormalGroupMayFieldAsManyUnitsAsATypicalBoardHoldsOnTheFloor(int floor, int expected)
         {
             Assert.That(EnemyLimits.MaxUnitsOnFloor(GroupKind.Normal, floor), Is.EqualTo(expected));
@@ -90,7 +90,7 @@ namespace Autobattler.Run.Tests
             Assert.That(EnemyLimits.Violations(new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, EnemyThreat.Armored,
                 new[] { Unit(2, 0), Unit(2, 1), Unit(2, 2), Unit(2, 3), Unit(2, 4), Unit(2, 5) })), Is.Empty);
             Assert.That(EnemyLimits.Violations(new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, EnemyThreat.Armored,
-                new[] { Unit(2, 0), Unit(2, 1), Unit(2, 2), Unit(2, 3), Unit(2, 4), Unit(2, 5), Unit(2, 6) })), Is.Not.Empty);
+                new[] { Unit(2, 0), Unit(2, 1), Unit(2, 2), Unit(2, 3), Unit(2, 4), Unit(2, 5), Unit(2, 6), new EnemyPlacement("paladin", 2, 0, 1, new Cell(0, SimulationRules.ROWS_PER_TEAM + 1)) })), Is.Not.Empty);
         }
     }
 }

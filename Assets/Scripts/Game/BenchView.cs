@@ -132,7 +132,7 @@ namespace Autobattler
                     continue;
                 }
 
-                UnitIcons.ShowShape(elements.Icon, loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor);
+                UnitIcons.ShowShape(elements.Icon, loop.Catalog.Get(unit.Entry.Id).PortraitSprite, loop.PlayerColor);
                 UnitIcons.ShowRank(elements.Rank, unit.Rank);
                 elements.Wound.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
             }

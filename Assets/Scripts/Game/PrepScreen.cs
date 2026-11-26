@@ -64,7 +64,6 @@ namespace Autobattler
         private BoardHover hover;
         private TargetLinesView targetLines;
         private TargetsToggle targetsToggle;
-        private CounterGlowView counterGlow;
         private PrepFeedback feedback;
         private ThreatLine threatLine;
 
@@ -89,12 +88,11 @@ namespace Autobattler
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, previewSettings.CounterGlow), shop);
+            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands), shop);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
-            counterGlow = new CounterGlowView(root, loop, board, focus, inspection, previewSettings.CounterGlow);
             targetsToggle = new TargetsToggle(root, focus);
 
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
@@ -104,7 +102,7 @@ namespace Autobattler
             state.OnChanged += HandleStateChanged;
             loop.OnPhaseChanged += HandlePhaseChanged;
             selection.OnChanged += Refresh;
-            focus.OnChanged += inspection.Refresh;
+            focus.OnChanged += HandleFocusChanged;
             inspection.OnChanged += RefreshBoardPreviews;
             HandlePhaseChanged();
         }
@@ -123,6 +121,17 @@ namespace Autobattler
             {
                 loop.OnPhaseChanged -= HandlePhaseChanged;
             }
+
+            if (focus != null)
+            {
+                focus.OnChanged -= HandleFocusChanged;
+            }
+        }
+
+        private void HandleFocusChanged()
+        {
+            inspection.Refresh();
+            boardView.SetHoveredCell(focus.HoveredCell);
         }
 
         private void HandleStateChanged()
@@ -161,11 +170,10 @@ namespace Autobattler
             RefreshHint();
         }
 
-        /// <summary>Redraws what the board shows for the unit pointed at: the first-target lines and the counter glow.</summary>
+        /// <summary>Redraws what the board shows for the unit pointed at: the first-target lines.</summary>
         private void RefreshBoardPreviews()
         {
             targetLines.Refresh();
-            counterGlow.Refresh();
         }
 
         private void RefreshSelectionMarker()

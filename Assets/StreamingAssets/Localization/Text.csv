@@ -96,8 +96,6 @@ inspector.enemy,Enemy unit
 inspector.shop_card,In the shop for {0}g
 prep.level_up,Level up!
 inspector.yours,Your unit
-inspector.counter_strong,Strong vs {0}
-inspector.counter_weak,Weak vs {0}
 inspector.train_hint,You own this: train it for +{0} XP
 train.preview,+{0} XP → Rank {1}
 train.xp_gained,+{0} XP

@@ -8,10 +8,9 @@ namespace Autobattler.Simulation
     {
         private const int EXTRA_UNIT_CAPACITY = 8;
 
-        public BattleState(int seed, TeamSetup teamA, TeamSetup teamB, CounterTable counters)
+        public BattleState(int seed, TeamSetup teamA, TeamSetup teamB)
         {
             Random = new SeededRandom(seed);
-            Counters = counters;
             Grid = new BattleGrid();
             Events = new List<BattleEvent>(512);
 
@@ -25,7 +24,6 @@ namespace Autobattler.Simulation
         public List<BattleUnit> Units { get; }
         public BattleGrid Grid { get; }
         public List<BattleEvent> Events { get; }
-        public CounterTable Counters { get; }
 
         /// <summary>Seeded for the fight. No Phase 1 rule draws from it; random abilities will.</summary>
         public SeededRandom Random { get; }

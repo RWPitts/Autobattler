@@ -1,5 +1,6 @@
 using Autobattler.Simulation;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Autobattler
 {
@@ -20,16 +21,35 @@ namespace Autobattler
         [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size. It needs a material with a Flash Amount property.")]
         private SpriteRenderer body;
 
+        private Transform visualRoot;
+        private Animator characterAnimator;
+        private SpriteRenderer[] characterRenderers = System.Array.Empty<SpriteRenderer>();
+        private Color[] characterBaseColors = System.Array.Empty<Color>();
+        private int[] characterSortingOffsets = System.Array.Empty<int>();
+        private SortingGroup[] characterSortingGroups = System.Array.Empty<SortingGroup>();
+        private int[] characterSortingGroupOffsets = System.Array.Empty<int>();
+        private float attackAnimationEndsAt = float.NegativeInfinity;
+        private bool isMoving;
+        private Vector3 visualRestScale;
+        private Vector3 visualRestPosition;
+        private Sprite portraitSprite;
+
         [SerializeField, Tooltip("Ring at the unit's feet, shown while it is rooted.")]
         private SpriteRenderer rootRing;
 
         [SerializeField, Tooltip("Soft glow behind the body that flares when the unit casts.")]
         private SpriteRenderer glow;
 
-        [SerializeField, Tooltip("The rank badge and bars along the top of the unit's cell.")]
+        [SerializeField, Tooltip("The rank badge and bars along the bottom of the unit's cell.")]
         private UnitBars bars;
 
+        [SerializeField, Range(0.1f, 1f), Tooltip("Scale applied to enemy body sprites that do not have a character prefab.")]
+        private float enemyBodySpriteScale = 0.9f;
+
         [Header("Attack")]
+        [SerializeField, Min(0.05f), Tooltip("Playback-clock seconds the character's attack animation plays before returning to idle.")]
+        private float attackAnimationSeconds = 0.45f;
+
         [SerializeField, Min(0f), Tooltip("How far a melee unit lunges toward its target, in cells.")]
         private float lungeDistance = 0.2f;
 
@@ -179,6 +199,7 @@ namespace Autobattler
         public Vector3 Position => transform.position;
         public Color TeamColor => teamColor;
         public Sprite BodySprite => body.sprite;
+        public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : body.sprite;
 
         /// <summary>Whether the unit is still standing on the board: not dying and not gone.</summary>
         public bool IsOnField => gameObject.activeInHierarchy && !isDying;
@@ -194,16 +215,61 @@ namespace Autobattler
 
         /// <param name="maxMana">The mana needed to cast, or 0 for a unit with no ability (no mana bar).</param>
         /// <param name="isWounded">A Wounded unit shows its mark and starts at half HP.</param>
-        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, bool isWounded = false)
+        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, bool isWounded = false, GameObject characterPrefab = null, bool facesLeft = false, Sprite portraitSprite = null)
         {
             this.isWounded = isWounded;
             teamColor = color;
             this.maxHp = maxHp;
             this.maxMana = maxMana;
             startPosition = transform.position;
-            bodyRestScale = body.transform.localScale;
-            bodyRestPosition = body.transform.localPosition;
             body.sprite = sprite;
+            this.portraitSprite = portraitSprite;
+            if (characterPrefab != null)
+            {
+                GameObject character = Instantiate(characterPrefab, transform);
+                character.name = "Character";
+                visualRoot = character.transform;
+                visualRestScale = visualRoot.localScale;
+                visualRestPosition = visualRoot.localPosition;
+                visualRoot.localScale = new Vector3(Mathf.Abs(visualRestScale.x) * (facesLeft ? -1f : 1f), visualRestScale.y, visualRestScale.z);
+                characterAnimator = character.GetComponentInChildren<Animator>();
+                characterRenderers = character.GetComponentsInChildren<SpriteRenderer>(true);
+                characterSortingGroups = character.GetComponentsInChildren<SortingGroup>(true);
+                characterBaseColors = new Color[characterRenderers.Length];
+                characterSortingOffsets = new int[characterRenderers.Length];
+                int baseSortingOrder = characterRenderers.Length > 0 ? characterRenderers[0].sortingOrder : 0;
+                for (int i = 0; i < characterRenderers.Length; i++)
+                {
+                    characterBaseColors[i] = characterRenderers[i].color;
+                    characterSortingOffsets[i] = characterRenderers[i].sortingOrder - baseSortingOrder;
+                }
+                characterSortingGroupOffsets = new int[characterSortingGroups.Length];
+                int baseSortingGroupOrder = characterSortingGroups.Length > 0 ? characterSortingGroups[0].sortingOrder : 0;
+                for (int i = 0; i < characterSortingGroups.Length; i++)
+                {
+                    characterSortingGroupOffsets[i] = characterSortingGroups[i].sortingOrder - baseSortingGroupOrder;
+                }
+                body.enabled = false;
+            }
+            else
+            {
+                visualRoot = body.transform;
+                float bodyScale = facesLeft ? enemyBodySpriteScale : 1f;
+                visualRestScale = visualRoot.localScale * bodyScale;
+                visualRestScale.x *= facesLeft ? -1f : 1f;
+                visualRoot.localScale = visualRestScale;
+                visualRestPosition = facesLeft ? Vector3.zero : visualRoot.localPosition;
+                visualRoot.localPosition = visualRestPosition;
+                characterAnimator = null;
+                characterRenderers = System.Array.Empty<SpriteRenderer>();
+                characterBaseColors = System.Array.Empty<Color>();
+                characterSortingOffsets = System.Array.Empty<int>();
+                characterSortingGroups = System.Array.Empty<SortingGroup>();
+                characterSortingGroupOffsets = System.Array.Empty<int>();
+                body.enabled = true;
+            }
+            bodyRestScale = visualRoot.localScale;
+            bodyRestPosition = visualRoot.localPosition;
             bars.Initialize(rank, maxHp, maxMana, isWounded);
             ResetToStart();
         }
@@ -232,6 +298,8 @@ namespace Autobattler
             HitLandsAt = float.NegativeInfinity;
             moveFrom = moveTo = startPosition;
             moveSeconds = 0f;
+            isMoving = false;
+            attackAnimationEndsAt = float.NegativeInfinity;
 
             gameObject.SetActive(!startsHidden);
             bars.gameObject.SetActive(true);
@@ -239,10 +307,12 @@ namespace Autobattler
             rootRing.enabled = false;
             glow.enabled = false;
             transform.position = startPosition;
-            body.transform.localScale = bodyRestScale;
-            body.transform.localPosition = bodyRestPosition;
+            visualRoot.localScale = bodyRestScale;
+            visualRoot.localPosition = bodyRestPosition;
+            PlayAnimation("Idle");
             RefreshColor();
             SetFlash(0f);
+            UpdateCharacterFeedback(0f);
         }
 
         /// <summary>Applies an attack, damage, heal or cast to the shown HP and mana.</summary>
@@ -262,6 +332,11 @@ namespace Autobattler
         public void PopRank(float seconds, float overshoot)
         {
             bars.PopRank(seconds, overshoot);
+        }
+
+        public void SetBarsHovered(bool isHovered)
+        {
+            bars.SetHovered(isHovered);
         }
 
         /// <summary>A unit grown during the fight waits out of sight (also after a replay) until <see cref="Grow"/>.</summary>
@@ -296,11 +371,15 @@ namespace Autobattler
         public void SlideTo(Vector3 destination, float startTime, float seconds)
         {
             StartMove(destination, startTime, seconds, 0f);
+            isMoving = true;
+            PlayAnimation("Walk");
         }
 
         public void LeapTo(Vector3 destination, float startTime)
         {
             StartMove(destination, startTime, leapSeconds, leapArcHeight);
+            isMoving = true;
+            PlayAnimation("Walk");
             AirborneUntil = startTime + leapSeconds;
         }
 
@@ -308,6 +387,11 @@ namespace Autobattler
         public void WindUp(float startTime)
         {
             windUp.Begin(startTime, windUpSeconds);
+            if (characterAnimator != null)
+            {
+                attackAnimationEndsAt = startTime + attackAnimationSeconds;
+                PlayAnimation("Attack");
+            }
         }
 
         public void Lunge(Vector3 towardPosition, float startTime)
@@ -374,6 +458,8 @@ namespace Autobattler
         {
             isDying = true;
             deathStart = startTime;
+            isMoving = false;
+            PlayAnimation("Dead1");
             rootRing.enabled = false;
             glow.enabled = false;
             bars.gameObject.SetActive(false);
@@ -388,9 +474,23 @@ namespace Autobattler
             }
 
             transform.position = PositionAt(now) + LungeOffsetAt(now) + KnockbackOffsetAt(now);
+            if (isMoving && now >= MoveEndsAt)
+            {
+                isMoving = false;
+                if (now >= attackAnimationEndsAt)
+                {
+                    PlayAnimation("Idle");
+                }
+            }
+            else if (!isMoving && !isDying && attackAnimationEndsAt > float.NegativeInfinity && now >= attackAnimationEndsAt)
+            {
+                attackAnimationEndsAt = float.NegativeInfinity;
+                PlayAnimation("Idle");
+            }
             PoseBody(now);
             UpdateGlow(now);
             SetFlash(flashStrength * flash.FadeOut(now));
+            UpdateCharacterFeedback(now);
             UpdateSorting();
             UpdateFade(now);
         }
@@ -452,9 +552,9 @@ namespace Autobattler
                 shapeY *= Mathf.Lerp(1f, collapseHeight, progress);
             }
 
-            body.transform.localScale = new Vector3(bodyRestScale.x * pulseScale * shapeX, bodyRestScale.y * pulseScale * shapeY, bodyRestScale.z);
+            visualRoot.localScale = new Vector3(bodyRestScale.x * pulseScale * shapeX, bodyRestScale.y * pulseScale * shapeY, bodyRestScale.z);
             float bottomAnchorShift = bodyRestScale.y * 0.5f * pulseScale * (1f - shapeY);
-            body.transform.localPosition = bodyRestPosition + Vector3.down * bottomAnchorShift;
+            visualRoot.localPosition = bodyRestPosition + Vector3.down * bottomAnchorShift;
         }
 
         /// <summary>1 at rest; while the unit grows it rises from a sliver to a little past full size and settles.</summary>
@@ -539,6 +639,15 @@ namespace Autobattler
         {
             int order = BodySortingOrderAt(transform.position.y);
             body.sortingOrder = isDying ? order - SORTING_STEPS_PER_CELL * 2 : order;
+            for (int i = 0; i < characterRenderers.Length; i++)
+            {
+                characterRenderers[i].sortingOrder = body.sortingOrder + characterSortingOffsets[i];
+            }
+            for (int i = 0; i < characterSortingGroups.Length; i++)
+            {
+                characterSortingGroups[i].sortingLayerID = body.sortingLayerID;
+                characterSortingGroups[i].sortingOrder = body.sortingOrder + characterSortingGroupOffsets[i];
+            }
             rootRing.sortingOrder = body.sortingOrder - 1;
             glow.sortingOrder = body.sortingOrder - 2;
         }
@@ -551,6 +660,26 @@ namespace Autobattler
             color = isRaging ? Color.Lerp(color, rageColor, rageTintAmount) : color;
             color = isFrozen ? Color.Lerp(color, freezeColor, freezeTintAmount) : color;
             body.color = isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;
+        }
+
+        private void PlayAnimation(string stateName)
+        {
+            if (characterAnimator != null)
+            {
+                characterAnimator.Play(stateName, 0, 0f);
+            }
+        }
+
+        private void UpdateCharacterFeedback(float now)
+        {
+            float flashAmount = flashStrength * flash.FadeOut(now);
+            float fade = isDying ? 1f - FadeProgress(now) : 1f;
+            for (int i = 0; i < characterRenderers.Length; i++)
+            {
+                Color color = Color.Lerp(characterBaseColors[i], flashColor, flashAmount);
+                color.a = characterBaseColors[i].a * fade;
+                characterRenderers[i].color = color;
+            }
         }
     }
 }

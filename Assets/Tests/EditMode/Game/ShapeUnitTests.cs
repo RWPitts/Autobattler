@@ -133,15 +133,20 @@ namespace Autobattler.Tests
             var content = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
             EnemyGroupCatalog groups = content.Groups.BuildCatalog();
 
-            foreach (string id in new[] { "temp_mid2", "temp_late2", "temp_elite2", "temp_elite4" })
+            var bunchedGroups = groups.Groups.Where(group => group.Threat == EnemyThreat.PunishesBunched).ToList();
+            Assert.That(bunchedGroups, Is.Not.Empty);
+            foreach (EnemyGroup group in bunchedGroups)
             {
-                EnemyGroup group = groups.Groups.Single(candidate => candidate.Id == id);
-                Assert.That(group.Threat, Is.EqualTo(EnemyThreat.PunishesBunched), id);
-                Assert.That(group.Placements.Any(p => p.UnitId == "unit.stormcaller.name" || p.UnitId == "unit.longbow.name"), Is.True, id + " has a lane or row hitter");
+                Assert.That(group.Placements.Any(p => HitsALaneOrRow(content.Units.DefinitionOf(p.UnitId))), Is.True, group.Id + " has a lane or row hitter");
             }
 
             Assert.That(groups.Groups.Any(group => group.Threat == EnemyThreat.DivesBackLine && group.Placements.Any(p => p.UnitId == "unit.sharpshooter.name")), Is.True,
                 "a group that dives the back line has a Sharpshooter to hunt the weakest unit");
+        }
+
+        private static bool HitsALaneOrRow(UnitDefinition unit)
+        {
+            return unit.Ability != null && unit.Ability.Effects.Any(effect => effect.Area == AbilityArea.Lane || effect.Area == AbilityArea.Row);
         }
 
         [Test]

@@ -6,7 +6,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// Draws the units that rewards hand out, always from the run's classes: an elite's 3 free recruits (one of
-    /// them from the highest price tier the classes have), the merchant's 3 units at rank 3, and an event's random unit.
+    /// them from the highest price tier the classes have), the merchant's 3 ranked units, and an event's random unit.
     /// The 3 units of an offer differ whenever the classes have enough units.
     /// </summary>
     internal sealed class OfferRoller
@@ -28,7 +28,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>3 free recruits, one of the highest price tier, in a random order. Empty when the classes have no units.</summary>
-        public UnitOffer[] EliteOffers(SeededRandom random)
+        public UnitOffer[] EliteOffers(SeededRandom random, int recruitRank)
         {
             if (units.Count == 0)
             {
@@ -49,11 +49,11 @@ namespace Autobattler.Run
             others.Remove(guaranteed);
             List<CatalogEntry> picks = Draw(others, RunRules.OFFER_SIZE - 1, random);
             picks.Insert(random.NextInt(RunRules.OFFER_SIZE), guaranteed);
-            return ToOffers(picks, RunRules.RECRUIT_RANK, entry => 0);
+            return ToOffers(picks, recruitRank, entry => 0);
         }
 
-        /// <summary>3 units at rank 3, each priced at 3 times its catalog price. Empty when the classes have no units.</summary>
-        public UnitOffer[] MerchantOffers(SeededRandom random)
+        /// <summary>3 units at the greater of rank 3 and the catch-up rank, each priced at 3 times its catalog price. Empty when the classes have no units.</summary>
+        public UnitOffer[] MerchantOffers(SeededRandom random, int recruitRank)
         {
             if (units.Count == 0)
             {
@@ -61,7 +61,7 @@ namespace Autobattler.Run
             }
 
             List<CatalogEntry> picks = Draw(new List<CatalogEntry>(units), RunRules.OFFER_SIZE, random);
-            return ToOffers(picks, RunRules.MERCHANT_RANK, entry => RunRules.MerchantPrice(entry.Price));
+            return ToOffers(picks, Math.Max(RunRules.MERCHANT_RANK, recruitRank), entry => RunRules.MerchantPrice(entry.Price));
         }
 
         /// <summary>One unit of the run's classes at any price, or null when there are none.</summary>

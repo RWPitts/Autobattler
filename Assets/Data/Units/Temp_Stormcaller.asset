@@ -17,8 +17,10 @@ MonoBehaviour:
   originKey:
   cost: 2
   bodySprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
-  maxHp: 400
-  attackDamage: 24
+  characterPrefab: {fileID: 2292083277774894233, guid: 64af05f1cb9ab8e40ad6516b54c1b4db, type: 3}
+  portraitSprite: {fileID: 21300000, guid: fd093c4b3e1e8a94c96eaa3e01cd5b1a, type: 3}
+  maxHp: 460
+  attackDamage: 28
   attackDamageType: 1
   armor: 0
   magicResist: 15

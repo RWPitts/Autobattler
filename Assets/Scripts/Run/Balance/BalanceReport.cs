@@ -7,7 +7,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The balance report as text: the unit stats, the duel matrix, the equal-gold and equal-size matchups, the expected
-    /// gold and unit rank by floor and how hard every enemy group is against its target band on the first and last floor of its stage. It fights with the game's class counters.
+    /// gold and unit rank by floor and how hard every enemy group is against its target band on the first and last floor of its stage.
     /// </summary>
     public static class BalanceReport
     {
@@ -18,10 +18,10 @@ namespace Autobattler.Run
 
         public static string Build(UnitCatalog units, Func<string, UnitDefinition> definitionOf, EnemyGroupCatalog groups)
         {
-            var fights = new BalanceFights(units, definitionOf, ClassCounters.ForFights());
+            var fights = new BalanceFights(units, definitionOf);
             var text = new StringBuilder();
             text.AppendLine("BALANCE REPORT");
-            text.AppendLine("Fights use the game's class counters. The simulation has no random rule yet, so each of the "
+            text.AppendLine("The simulation has no random rule yet, so each of the "
                 + BalanceRules.TRIALS + " trials of a matchup is a different formation of the same units; a matchup is won with "
                 + BalanceRules.WIN_TRIALS + " or more of them (shown wins-losses, then draws if any).");
             AddUnits(text, units, fights);

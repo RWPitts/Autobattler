@@ -83,7 +83,7 @@ namespace Autobattler
             }
 
             TeamSetup teamA = State.BuildTeam(Catalog.DefinitionOf);
-            BattleResult result = BattleEngine.Simulate(mode.FightSeed, teamA, mode.BuildEnemyTeam(), ClassCounters.ForFights());
+            BattleResult result = BattleEngine.Simulate(mode.FightSeed, teamA, mode.BuildEnemyTeam());
             playback.Play(result, UnitStartsOf(teamA, Enemy));
             SetPhase(BattlePhase.Fight);
         }
@@ -170,12 +170,12 @@ namespace Autobattler
             foreach (UnitPlacement placement in teamA.Placements)
             {
                 UnitAsset unit = Catalog.Get(placement.Definition.Name);
-                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, placement.IsWounded, unit.Effects, unit.SummonedUnit));
+                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, placement.IsWounded, unit.Effects, unit.SummonedUnit, unit.CharacterPrefab, false, unit.PortraitSprite));
             }
 
             foreach (PlacementEntry placement in enemy.Placements)
             {
-                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, false, placement.Unit.Effects, placement.Unit.SummonedUnit));
+                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, false, placement.Unit.Effects, placement.Unit.SummonedUnit, placement.Unit.CharacterPrefab, true, placement.Unit.PortraitSprite));
             }
 
             return starts;

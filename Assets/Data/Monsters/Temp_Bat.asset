@@ -38,7 +38,7 @@ MonoBehaviour:
     radius: 0
   - kind: 0
     damageType: 0
-    amount: 150
+    amount: 50
     radius: 0
   effects:
     attackEffect: stab

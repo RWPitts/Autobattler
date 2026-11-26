@@ -5,13 +5,15 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// The cluster along the top edge of a unit's own cell, drawn with sprites: a rank badge, an HP bar with a tick every
-    /// 250 HP, and a mana bar. This object sits at the cell's centre; the layout hangs from the cell's top edge, so
-    /// the bars never reach into the cell above. Colours live on the sprites in the prefab; this class only places and
+    /// The cluster along the bottom edge of a unit's own cell, drawn with sprites: a rank badge, an HP bar with a tick every
+    /// 250 HP, and a mana bar. This object sits at the cell's centre; the layout stays within the cell. Colours live on the sprites in the prefab; this class only places and
     /// sizes them.
     /// </summary>
     public sealed class UnitBars : MonoBehaviour
     {
+        private const int DEFAULT_SORTING_ORDER = 50;
+        private const int HOVERED_SORTING_ORDER = 200;
+
         [Header("Sprites")]
         [SerializeField, Tooltip("Dark backing behind the HP bar.")]
         private SpriteRenderer hpBack;
@@ -53,8 +55,8 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Space between the rank badge, the HP bar and the mana bar.")]
         private float gap = 0.02f;
 
-        [SerializeField, Min(0f), Tooltip("Space between the cell's top edge and the first row (the rank badge).")]
-        private float topInset = 0.02f;
+        [SerializeField, Min(0f), Tooltip("Space between the cell's bottom edge and the first row (the rank badge).")]
+        private float edgeInset = 0.02f;
 
         [SerializeField, Min(0.01f), Tooltip("Width of one HP tick mark in world units.")]
         private float tickWidth = 0.02f;
@@ -80,6 +82,8 @@ namespace Autobattler
         private int hpPerTick = 250;
 
         private readonly List<SpriteRenderer> ticks = new List<SpriteRenderer>();
+        private SpriteRenderer[] barRenderers = System.Array.Empty<SpriteRenderer>();
+        private int[] sortingOffsets = System.Array.Empty<int>();
         private SpriteRenderer shieldFill;
         private bool hasMana;
 
@@ -87,10 +91,10 @@ namespace Autobattler
         public void Initialize(int rank, int maxHp, int maxMana, bool isWounded = false)
         {
             hasMana = maxMana > 0;
-            float top = BoardLayout.UNIT_SIZE / 2f - topInset;
-            float rankY = top - rankSize / 2f;
-            float hpY = top - rankSize - gap - hpBarHeight / 2f;
-            float manaY = top - rankSize - gap - hpBarHeight - gap - manaBarHeight / 2f;
+            float bottom = -BoardLayout.UNIT_SIZE / 2f + edgeInset;
+            float rankY = bottom + rankSize / 2f;
+            float hpY = bottom + rankSize + gap + hpBarHeight / 2f;
+            float manaY = bottom + rankSize + gap + hpBarHeight + gap + manaBarHeight / 2f;
 
             PlaceBack(hpBack, hpY, hpBarHeight);
             manaBack.gameObject.SetActive(hasMana);
@@ -100,6 +104,37 @@ namespace Autobattler
             LayoutWound(isWounded, rankY);
             LayoutTicks(maxHp, hpY);
             EnsureShieldFill();
+            CacheRenderers();
+            SetHovered(false);
+        }
+
+        /// <summary>Draws the bars behind all units unless this unit is hovered.</summary>
+        public void SetHovered(bool isHovered)
+        {
+            int baseOrder = isHovered ? HOVERED_SORTING_ORDER : DEFAULT_SORTING_ORDER;
+            for (int i = 0; i < barRenderers.Length; i++)
+            {
+                if (barRenderers[i] != null)
+                {
+                    barRenderers[i].sortingOrder = baseOrder + sortingOffsets[i];
+                }
+            }
+        }
+
+        private void CacheRenderers()
+        {
+            barRenderers = GetComponentsInChildren<SpriteRenderer>(true);
+            sortingOffsets = new int[barRenderers.Length];
+            int baseOrder = int.MaxValue;
+            for (int i = 0; i < barRenderers.Length; i++)
+            {
+                baseOrder = Mathf.Min(baseOrder, barRenderers[i].sortingOrder);
+            }
+
+            for (int i = 0; i < barRenderers.Length; i++)
+            {
+                sortingOffsets[i] = barRenderers[i].sortingOrder - baseOrder;
+            }
         }
 
         public void Refresh(UnitDisplayState state)

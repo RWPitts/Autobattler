@@ -15,7 +15,7 @@ namespace Autobattler.Run.Tests
             OwnedUnit unit = prep.Roster.Get(Bench(0));
             Assert.That(prep.Gold, Is.EqualTo(8));
             Assert.That(unit.Entry.Price, Is.EqualTo(2));
-            Assert.That(unit.Rank, Is.EqualTo(1));
+            Assert.That(unit.Rank, Is.EqualTo(RunRules.RECRUIT_RANK));
             Assert.That(unit.SellPrice, Is.EqualTo(2));
             Assert.That(prep.Roster.Get(Bench(1)), Is.Null);
         }

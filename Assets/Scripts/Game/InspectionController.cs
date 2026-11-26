@@ -87,7 +87,7 @@ namespace Autobattler
                 CatalogEntry card = loop.State.Shop.CardAt(hoveredCard);
                 if (card != null)
                 {
-                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.Owns(card));
+                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.Owns(card), loop.State.Party.Level);
                 }
             }
 

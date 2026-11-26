@@ -58,7 +58,7 @@ namespace Autobattler.Run.Tests
             Assert.That(trained[0].Entry.Id, Is.EqualTo(id));
             Assert.That(trained[0].Copy, Is.EqualTo(Bench(1)));
             Assert.That(trained[0].Target, Is.EqualTo(Board(2, 1)));
-            Assert.That(trained[0].XpGained, Is.EqualTo(RunRules.TRAIN_XP));
+            Assert.That(trained[0].XpGained, Is.EqualTo(RunRules.TRAIN_XP + UnitXp.Total(RunRules.RECRUIT_RANK, 0)));
             Assert.That(trained[0].RankedUp, Is.True);
             Assert.That(bought, Is.Empty);
         }
@@ -88,7 +88,7 @@ namespace Autobattler.Run.Tests
             prep.BuyXp();
             prep.BuyXp();
 
-            Assert.That(levelUps, Is.EqualTo(new[] { 2, 3 }));
+            Assert.That(levelUps, Is.EqualTo(new[] { 2, 3, 4 }));
         }
 
         [Test]

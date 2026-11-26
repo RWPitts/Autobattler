@@ -23,11 +23,11 @@ namespace Autobattler.Run.Tests
 
         [TestCase(1, 3)]
         [TestCase(2, 4)]
-        [TestCase(4, 4)]
+        [TestCase(4, 5)]
         [TestCase(5, 5)]
-        [TestCase(9, 5)]
+        [TestCase(9, 6)]
         [TestCase(10, 6)]
-        [TestCase(14, 6)]
+        [TestCase(14, 7)]
         public void TheBoardSizeComesFromTheTwoXpOfEveryEarlierFight(int floor, int boardSize)
         {
             Assert.That(BalanceEconomy.BoardSizeAtFloor(floor), Is.EqualTo(boardSize));

@@ -82,7 +82,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AUnitBroughtBackReturnsWoundedToItsSlotWithTheFightsXp()
+        public void AUnitBroughtBackAfterTheFirstLossReturnsHealthyWithTheFightsXp()
         {
             RunState run = LostWithFallen(2, RunRules.STARTING_HEARTS, 1, 2, 3);
             OwnedUnit unit = run.Fallen[0].Unit;
@@ -93,11 +93,27 @@ namespace Autobattler.Run.Tests
             Assert.That(run.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Roster.Get(BoardSlot(0)), Is.SameAs(unit));
-            Assert.That(unit.IsWounded, Is.True);
+            Assert.That(unit.IsWounded, Is.False);
             Assert.That(unit.TotalXp - xpBefore, Is.EqualTo(RunRules.FIGHT_UNIT_XP));
             Assert.That(run.Prep.Roster.Get(BoardSlot(1)), Is.Null, "the unit let go is gone");
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.Fallen, Is.Empty);
+        }
+
+        [Test]
+        public void AUnitBroughtBackAfterLaterLossesReturnsWounded()
+        {
+            RunState run = LostWithFallen(1, RunRules.STARTING_HEARTS, 1, 1);
+            run.BringBack(0);
+            Assert.That(run.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.False);
+
+            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.ResolveFight(FightOutcome.Loss, new[] { BoardSlot(0) }), Is.EqualTo(RunResult.Ok));
+            run.BringBack(0);
+            Assert.That(run.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
+
+            Assert.That(run.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.True);
         }
 
         [Test]
@@ -253,7 +269,7 @@ namespace Autobattler.Run.Tests
             run.ConfirmFallen();
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
             Assert.That(run.CurrentStop.Type, Is.EqualTo(StopType.Boss));
-            Assert.That(run.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.True);
+            Assert.That(run.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.False);
         }
 
         [Test]
@@ -269,6 +285,28 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Fallen));
             Assert.That(run.Prep.Roster.Get(BoardSlot(1)), Is.Null, "the unit died, it was not Wounded");
             Assert.That((run.FightsDrawn, run.FightsLost), Is.EqualTo((1, 0)), "still recorded as a draw");
+        }
+
+        [Test]
+        public void AFallenStepAfterABossDrawIsTheFirstOneEvenAfterASave()
+        {
+            RunContent content = RunTestContent.Create(QuietEvent());
+            RunState run = RunState.Start(content, 4);
+            GoToBoss(run);
+            PlaceUnit(run, BoardSlot(0));
+            PlaceUnit(run, BoardSlot(1));
+            run.ResolveFight(FightOutcome.Draw, new[] { BoardSlot(1) });
+            run.BringBack(0);
+            run.ConfirmFallen();
+            Assert.That(run.Prep.Roster.Get(BoardSlot(1)).IsWounded, Is.False, "the boss draw's Fallen step is the first");
+
+            RunState loaded = LoadFromJson(content, Json(run));
+            loaded.ResolveFight(FightOutcome.Loss, new[] { BoardSlot(1) });
+            loaded.BringBack(0);
+            loaded.ConfirmFallen();
+
+            Assert.That(loaded.FightsLost, Is.EqualTo(1));
+            Assert.That(loaded.Prep.Roster.Get(BoardSlot(1)).IsWounded, Is.True, "the first loss is the second Fallen step");
         }
 
         [Test]

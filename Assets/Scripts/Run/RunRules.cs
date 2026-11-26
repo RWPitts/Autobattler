@@ -1,4 +1,5 @@
 using System;
+using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
@@ -34,8 +35,30 @@ namespace Autobattler.Run
         public const int SELL_RANK_OFFSET = 3;
         public const int SELL_RANK_DIVISOR = 4;
 
-        /// <summary>The rank every recruit (the shop, rewards and events) joins at. One tuning value, decided in play tests.</summary>
-        public const int RECRUIT_RANK = 1;
+        /// <summary>The minimum rank a recruit joins at.</summary>
+        public const int RECRUIT_RANK = 2;
+
+        /// <summary>Starts recruits at rank 2, then gives replacements one rank above the party from level 3 onward.</summary>
+        public static int RecruitRankAtPartyLevel(int partyLevel)
+        {
+            if (partyLevel < 1 || partyLevel > MAX_PARTY_LEVEL)
+            {
+                throw new ArgumentOutOfRangeException(nameof(partyLevel));
+            }
+
+            return partyLevel < 3 ? RECRUIT_RANK : partyLevel + 1;
+        }
+
+        /// <summary>Preserves an event's authored rank unless campaign progress calls for a stronger recruit.</summary>
+        public static int RewardRecruitRank(int authoredRank, int partyLevel)
+        {
+            if (authoredRank < 1 || authoredRank > SimulationRules.MAX_RANK)
+            {
+                throw new ArgumentOutOfRangeException(nameof(authoredRank));
+            }
+
+            return Math.Max(authoredRank, RecruitRankAtPartyLevel(partyLevel));
+        }
 
         public const int MAX_PARTY_LEVEL = 6;
 
@@ -97,11 +120,12 @@ namespace Autobattler.Run
         // Bringing back a unit that died costs hearts by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9.
         public const int BRING_BACK_RANKS_PER_COST = 3;
 
-        public const int SAVE_VERSION = 4;
+        public const int SAVE_VERSION = 5;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 4;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
-        private static readonly int[] XP_TO_NEXT = { 2, 6, 10, 20, 32 };
+        private static readonly int[] XP_TO_NEXT = { 2, 4, 6, 8, 10 };
 
         // Rows are party levels 1 to 6; columns are the 1, 2 and 3 gold units.
         private static readonly int[,] SHOP_ODDS_PERCENT =

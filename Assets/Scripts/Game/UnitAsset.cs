@@ -28,6 +28,12 @@ namespace Autobattler
         [SerializeField, Tooltip("The sprite drawn for the unit. Temp_ shapes stand in until real art arrives.")]
         private Sprite bodySprite;
 
+        [SerializeField, Tooltip("The animated character prefab shown on the battle board.")]
+        private GameObject characterPrefab;
+
+        [SerializeField, Tooltip("The still portrait used in shop cards, bench slots and other UI icons.")]
+        private Sprite portraitSprite;
+
         [Header("Stats at 1 star")]
         [SerializeField, Min(1), Tooltip("Hit points. Stars scale this.")]
         private int maxHp = 300;
@@ -85,6 +91,8 @@ namespace Autobattler
         public string OriginKey => originKey;
         public int Cost => cost;
         public Sprite BodySprite => bodySprite;
+        public GameObject CharacterPrefab => characterPrefab;
+        public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : bodySprite;
         public UnitEffects Effects => effects;
 
         /// <summary>The battle-only unit this unit's ability grows (a Grove Keeper's treant), or null.</summary>

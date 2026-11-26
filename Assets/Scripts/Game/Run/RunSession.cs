@@ -70,7 +70,7 @@ namespace Autobattler
                 return SaveStatus.None;
             }
 
-            if (store.TryRead(out RunSaveData data, out string _) && data.version < RunRules.SAVE_VERSION)
+            if (store.TryRead(out RunSaveData data, out string _) && data.version < RunRules.MIN_SUPPORTED_SAVE_VERSION)
             {
                 return SaveStatus.OldVersion;
             }

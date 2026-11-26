@@ -5,22 +5,19 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Fights teams of catalog units against each other with the simulation, the way the game does (class counters on),
-    /// once per formation trial of the first team. The second team stays where it is put.
+    /// Fights teams of catalog units against each other with the simulation, the way the game does, once per formation
+    /// trial of the first team. The second team stays where it is put.
     /// </summary>
     public sealed class BalanceFights
     {
         private readonly Func<string, UnitDefinition> definitionOf;
-        private readonly CounterTable counters;
 
         /// <param name="catalog">The units that boards are built from.</param>
         /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
-        /// <param name="counters">The class counters the fights use; <see cref="ClassCounters.BuildTable"/> is the game's.</param>
-        public BalanceFights(UnitCatalog catalog, Func<string, UnitDefinition> definitionOf, CounterTable counters)
+        public BalanceFights(UnitCatalog catalog, Func<string, UnitDefinition> definitionOf)
         {
             Catalog = catalog ?? throw new ArgumentNullException(nameof(catalog));
             this.definitionOf = definitionOf ?? throw new ArgumentNullException(nameof(definitionOf));
-            this.counters = counters ?? throw new ArgumentNullException(nameof(counters));
         }
 
         public UnitCatalog Catalog { get; }
@@ -78,7 +75,7 @@ namespace Autobattler.Run
             foreach (bool mirrored in new[] { false, true })
             {
                 TeamSetup team = BoardFormation.Place(board, formation, mirrored, definitionOf);
-                if (FightOutcomes.Of(BattleEngine.Simulate(1, team, enemy, counters)) != FightOutcome.Win)
+                if (FightOutcomes.Of(BattleEngine.Simulate(1, team, enemy)) != FightOutcome.Win)
                 {
                     return false;
                 }
@@ -90,7 +87,7 @@ namespace Autobattler.Run
         private FightOutcome FightTrial(IReadOnlyList<BoardUnit> board, TeamSetup enemy, int trial)
         {
             TeamSetup team = BoardFormation.Place(board, trial, definitionOf, false);
-            return FightOutcomes.Of(BattleEngine.Simulate(trial + 1, team, enemy, counters));
+            return FightOutcomes.Of(BattleEngine.Simulate(trial + 1, team, enemy));
         }
     }
 }

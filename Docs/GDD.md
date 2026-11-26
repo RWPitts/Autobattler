@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.3)
+# Game Design Document: Shattered Realms (v4.4)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left
@@ -32,7 +32,7 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
     limited copy pool.
 11. **Run variety:** each run's shop uses 6 of the 8 classes, and each Act boss has a twist that punishes one kind of
     build.
-12. **Lore counters:** each class has exactly one strength and one weakness, at about 1.2× / 0.8×.
+12. **Lore counters:** each class has exactly one strength and one weakness, at about 1.2× / 0.8× (removed in v4.4).
 13. **Between runs:** players unlock content (units, items, starting options), never permanent power.
 14. **Map stops:** fights, elites, merchant, events, camp and the Act boss.
 15. **Enemies:** hand-made enemy groups per Act, drawn at random, plus designed bosses.
@@ -52,8 +52,8 @@ Decided on 2026-11-21 after reviewing v2.1 against autobattler genre research.
 
 **v2.5**
 
-24. **Lore counters now, as a class wheel** (moved forward from build step 5): each class beats the next one (section
-    3, Scenario C). The inspector shows each unit's strength and weakness, and hover colours mark them on the board.
+24. **Lore counters now, as a class wheel** (moved forward from build step 5; removed in v4.4): each class beats the
+    next one. The inspector shows each unit's strength and weakness, and hover colours mark them on the board.
 25. **Merges stay automatic.** Shop cards that would complete a merge show a ★★ / ★★★ badge, so buying the third copy
     is the player's choice. Copies from free rewards (events, merchant) will ask before merging.
 26. **First-target preview:** hovering or dragging a unit shows a line to the unit it will attack first, and a "Show
@@ -186,6 +186,21 @@ play-testing, where most fights ended in a loss or a draw)
 66. **Gear and traits are designed over the roster before they are built** (build step 5): the ability items date from
     v2.1 and now overlap roster moves, and class breakpoints must fit 3 units per class.
 
+**v4.4** (decided 2026-11-24 after the monster-enemy test and the difficulty review)
+
+67. **The counter wheel is removed for good:** no class deals more or less damage to another. A class's identity comes
+    from its traits (build step 5).
+68. **Every enemy is a monster:** normal groups, elites and the boss. The enemy preview shows the monsters. In Act 1,
+    monsters copy roster moves; build step 6 decides whether they get moves of their own.
+69. **The threat-core rule:** a group's threat comes from a core of about half its units, never every unit.
+70. **The difficulty fix (build step 4f) is the imperfect board check:** the Balance Report builds 16 seeded random
+    boards per measured floor, bought at the shop's odds for the party level, melee in front, at the expected unit gold
+    and ranks, and fights each in the 5 trial formations (80 fights per group and floor). The minimum won on both
+    floors: early 75%, mid 50%, late 35%, early elites 25%, late elites 20%, the boss 20%. Draws are at most 10% (the
+    boss 15%).
+71. **Lower early and mid bands, and a later formation check:** early 20–55% (was 40–70%), mid 40–75% (was 55–80%);
+    late, elite and boss bands are unchanged. The formation check starts at the mid stage.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -244,12 +259,12 @@ play-testing, where most fights ended in a loss or a draw)
   wall, the Raider an exposed edge, and divers the back line. Every enemy threat has units that create it and units
   that answer it (dives: Guard, Rime Burst and Thorns; Armored and Warded: Hex; Sustains: Blight; wounded veterans
   hunted by the Sharpshooter: Death Ward).
-- **The class is the shared identity** (counters, the class strip). Units of a class may share one drawing; the card
+- **The class is the shared identity** (traits, the class strip). Units of a class may share one drawing; the card
   carries the difference. No variants that only change stats.
 - **Cost rule:** a unit's price shows in its strength. At the same team size and rank, a team of 3-gold units beats a
   team of 1-gold units, and so does a team of 2-gold units. At equal gold, a 3-gold unit at rank 1 beats a 1-gold unit
-  trained with two copies in at least a third of the matchups. No unit wins all its duels at rank 1, so the class
-  counters and roles still decide close fights. The Balance Report editor tool checks these rules whenever units change.
+  trained with two copies in at least a third of the matchups. No unit wins all its duels at rank 1, so roles and
+  formations still decide close fights. The Balance Report editor tool checks these rules whenever units change.
 - **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
   easy copies are to find.
 - **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone
@@ -262,6 +277,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 
 - Every owned unit has a **rank (1–9)** and its own XP, separate from the party XP that raises the party level. The rank
   shows as a number badge on the unit and on its card, with an XP bar on the card.
+- **Party progress:** the party needs 2, 4, 6, 8, then 10 XP for each level from 1 to 6. Each fight grants 2 party XP,
+  so a player reaches level 6 after 15 fights without buying XP; buying XP or taking it at an event or camp speeds that up.
 - **Fighting:** each fight a unit is on the board for gives it 2 XP, +1 on a win.
 - **Training:** buying a unit you already own puts the copy on the bench as its own unit. Dragging it onto another unit
   of the same kind trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its rank and what it
@@ -272,9 +289,10 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 - **Power:** each rank adds 25% of the unit's rank-1 HP, attack damage and ability amounts (rank 9 = 3×).
 - **Targets the numbers are tuned to:** a unit fielded and winning from floor 1 is about rank 4 at the Act 1 boss, rank
   6 at the Act 2 boss and rank 7–8 at the end. Rank 9 is a chase: a favourite unit fed several copies.
-- **Recruits** from the shop and rewards join at rank 1. Whether later recruits should join higher (for example a
-  little below the team's ranks) is decided in play tests once the whole run is built; the recruit rank is one tuning
-  value.
+- **Recruits** from the shop and free rewards start at rank 2 through party level 2, then join one rank above the party.
+  This gives a run headroom to replace fallen units without losing its rank progress. Caught-up recruits cannot be sold
+  for more than their purchase price, or their base price when they were free. Merchant recruits are at least rank 3; event rewards keep their authored
+  rank when it is higher than the catch-up rank. Existing units keep their earned XP and rank.
 - **Selling** a unit returns its price scaled by rank, on the same curve as its power: price × (rank + 3) / 4, rounded
   down (rank 1 = its price, rank 5 = 2×, rank 9 = 3×). A rank 3 unit bought from the merchant at 3× sells for 1.5×, so
   buying and selling never makes gold.
@@ -284,7 +302,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 - **Win or draw:** units that fell are **Wounded**. A Wounded unit starts its next fight at half HP, then recovers.
   Healing it before that fight costs 1 heart.
 - **Loss:** units that fell **die**. A Fallen screen lists them with their ranks; for each one the player pays hearts to
-  bring it back (Wounded) or lets it go. Cost by rank: 1 heart (ranks 1–3), 2 (ranks 4–6), 3 (ranks 7–9).
+  bring it back (healthy after the first loss, Wounded after later losses) or lets it go. Cost by rank: 1 heart
+  (ranks 1–3), 2 (ranks 4–6), 3 (ranks 7–9).
 - **The Act boss:** a draw counts as a loss. A loss or draw at the boss pays no gold, and the fight is retried after
   another prep, so the boss can't be retried for income forever.
 - **Getting hearts back:** camps (+3 hearts) and events. Gear on a unit that dies returns to the inventory.
@@ -306,8 +325,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   - **Fight:** a normal campaign fight, with prep first.
   - **Elite:** a harder fight that drops gear; the main source of gear in a run. Until gear exists (build step 5), an
     elite win offers a pick of 1 of 3 free units, one of them a higher-cost unit.
-  - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units already at rank 3 for 3× their
-    price.
+  - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units at the current catch-up rank,
+    at least rank 3, for 3× their price.
   - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
   - **Camp:** a safe stop: restore 3 hearts, or take +4 party XP. Once gear exists, upgrading one piece of gear is
     added.
@@ -317,7 +336,7 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   are Wounded; in a loss the fallen die unless the player brings them back with hearts. At the Act boss a draw counts
   as a loss, though it is still recorded as a draw.
 - **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and ranks) and its threat. The
-  boss is always shown. Path choice can plan around counters.
+  boss is always shown. Path choice can plan around threats.
 - **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop;
   elites have their own early (floors 4–8) and late (floors 9–12) pools. Enemy units use the same unit moves as the
   player's roster.
@@ -336,11 +355,15 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   winning since floor 1 has on that floor (the Balance Report's expected-rank line). A normal group never fields more
   units than a typical player's board holds on that floor; elites and the boss may field up to 2 more. Both limits
   hold on every floor of a group's stage.
-- **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 40–70%, mid 55–80%, late 65–90%,
+- **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 20–55%, mid 40–75%, late 65–90%,
   elites 85–110%, the boss 95–115%. Every group must sit in its band on both the first and the last floor of its
   stage. The Balance Report's reference boards use the ranks a typical player has on that floor as well as the gold.
+- **Imperfect board check:** the Balance Report builds 16 seeded random boards per measured floor, bought at the shop's
+  odds for the party level, melee in front, at the expected unit gold and ranks, and fights each in the 5 trial
+  formations. On both measured floors they must win at least: early 75%, mid 50%, late 35%, early elites 25%, late
+  elites 20%, the boss 20%, with at most 10% draws (the boss 15%).
 - **Formation check:** the Balance Report tries each reference board in several formations (front-heavy, back-heavy,
-  spread, stacked on one edge). In every stage (early, mid and late groups, early and late elites), on both measured
+  spread, stacked on one edge). From the mid stage on (mid and late groups, early and late elites), on both measured
   floors, each formation must lose to at least one group at the expected gold and ranks: the best board of any reference
   archetype, spent up to the expected unit gold, must fail to win in that formation (or in its mirror image).
 - **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
@@ -357,7 +380,7 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 
 - **First run:** systems appear one at a time. Units, the shop and training come first; the party level after a couple
   of floors; hearts and the Fallen screen at the first loss; gear at the first elite, with forging taught when gear
-  first appears; then traits and counters.
+  first appears; then traits and threats.
 - **Later runs:** everything is shown from floor 1.
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
   never add permanent power, so online stays fair: nobody's team is stronger just from playing longer.
@@ -436,7 +459,7 @@ Bench units and unequipped items don't count.
   Tier 1 items. You click "Online Battle" in the top bar.
 - **Matchmaking:** the system looks for rival snapshots taken at Act 1, floor 5 (±1 floor) with a similar record, not
   a late-game roster.
-- **Outcome:** you test your positioning and lore counters against a real build, watch the 2D battle at 1x/2x/4x,
+- **Outcome:** you test your positioning and army against a real build, watch the 2D battle at 1x/2x/4x,
   collect profile stats or cosmetics, and click "Return to Run" right where you left off.
 
 ### Scenario B: direct friend challenge with a heavy imbalance warning
@@ -447,24 +470,10 @@ Bench units and unequipped items don't count.
   - Your TPV: 440 vs. Friend TPV: 1,290 (Severe Imbalance, ~2.9× power)
   - Breakdown note: "Friend has higher star tiers, a bigger party and ability-granting gear."
   - Buttons: [Fight Anyway (Unranked Friendly)] or [Cancel]
-- **Gameplay:** if you proceed, the battle still runs with full lore counters and gear abilities, allowing "David vs.
+- **Gameplay:** if you proceed, the battle still runs with full traits and gear abilities, allowing "David vs.
   Goliath" experiments, like testing whether a clever Veilstep Dagger + Polymorph combo can punch above its weight.
 
-### Scenario C: lore counters and ability-granting gear
-
-**Counter wheel:** each class beats the next class in the wheel. "Strong vs" means the class deals 1.2× damage to that
-class, which deals only 0.8× back. One wheel keeps the whole web small enough to learn without a wiki.
-
-| Class | Strong vs | Weak vs |
-|---|---|---|
-| Paladin | Ranger (arrows glance off plate) | Wizard |
-| Ranger | Druid (hunts beasts) | Paladin |
-| Druid | Cleric (roots pin the healer) | Ranger |
-| Cleric | Warlock (holy light breaks curses) | Druid |
-| Warlock | Barbarian (curses ignore brute HP) | Cleric |
-| Barbarian | Rogue (cleave catches divers) | Warlock |
-| Rogue | Wizard (dives the casters) | Barbarian |
-| Wizard | Paladin (magic bypasses plate) | Rogue |
+### Scenario C: ability-granting gear
 
 **Ability ideas from v2.1** (designed with the real units in build step 6):
 
@@ -492,7 +501,7 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
 |          [Speed: 1x | 2x | 4x]                                    [FIGHT]  |
 +-----------------------------------+-----------------------------------------+
-| LEFT: SYNERGIES & LORE COUNTERS   | CENTER: 7x6 GRID (LANE 0 AT THE TOP)    |
+| LEFT: SYNERGIES                   | CENTER: 7x6 GRID (LANE 0 AT THE TOP)    |
 | • Active Traits:                  |     YOUR TEAM      |      ENEMY TEAM    |
 |   Feyborn (2/3) • Radiant (2/2)   | Back   Mid  Front  |  Front  Mid   Back |
 | • Hovering Enemy shows:           | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
@@ -528,8 +537,6 @@ class, which deals only 0.8× back. One wheel keeps the whole web small enough t
   While dragging, the line updates for the cell under the cursor. A "Show targets" toggle draws every unit's line.
   Only the first target is shown, never the rest of the fight, so placement stays a decision rather than trial and
   error.
-- **Counter colours:** when a unit is hovered or selected, enemies it is strong against glow green and enemies it is
-  weak against glow grey. The inspector shows "Strong vs X · Weak vs Y".
 - **Shop:** 3 unit cards, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
   refreshes for free after each fight unless frozen; rerolling clears the freeze. Buying costs the unit's price, and
   selling refunds all the gold spent on it. The bench holds 8 units.
@@ -599,7 +606,7 @@ Assets/
     Simulation/              # plain C#, no UnityEngine (own asmdef)
       SeededRandom.cs        # mulberry32
       BattleEngine.cs        # fixed-timestep (20 ticks/s) combat loop, targeting, movement, abilities, events
-      DamageCalculator.cs    # armor / magic resist mitigation, lore multipliers, deterministic crits
+      DamageCalculator.cs    # armor / magic resist mitigation, deterministic crits
       AbilitySystem.cs       # base abilities + gear-granted ability overrides
       PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
       SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
@@ -615,7 +622,7 @@ Assets/
 
 ## 6. Build order
 
-Steps 1 to 4d are built.
+Steps 1 to 4e are built.
 
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
    abilities, damage, the event list; tests that the same fight always plays out the same.
@@ -630,29 +637,23 @@ Steps 1 to 4d are built.
     backstabber) and placeholder enemy groups with threats, so the formation check has something to measure.
 4d. **Act 1 roster:** the 24 Act 1 units from the roster table and the fight-engine pieces they need, in three
     hand-offs: protection (shields, Guard, Death Ward, Thorns, Rage); shapes and debuffs; movement, summons and gold.
-4e. **Monster-enemy verdict:** play-test the `test/monster-enemies` branch (the counter wheel is off, and the 9 normal
-    groups are built from 13 monsters that copy roster moves), then decide whether enemies are monsters, whether the
-    elites and the boss become monsters too, and whether the counter wheel goes for good. If the test is kept, record
-    it in this document, together with the threat-core rule chosen on the branch (a threat comes from a core of about
-    half the group, never every unit), explain or fix the branch's 8 failing tests and merge it. If not, drop the
-    branch.
-4f. **Difficulty pass:** the early game should be won most of the time, even with semi-bad choices. Find out why so
-    many fights end in a loss or a draw (draws may come from timeouts or from healing and shield stalemates), then
-    choose the fix: lower bands, an imperfect reference board in the Balance Report beside the cheapest winning one,
-    or a formation check that starts at the mid stage. Done once, before gear and boons add player power and before
-    step 6 tunes the full set of groups.
+4e. **Monster-enemy verdict (done):** the `test/monster-enemies` play-test was kept. Every enemy is a monster, the
+    counter wheel is removed, and a threat comes from a core of about half the group (v4.4, items 67–69).
+4f. **Difficulty pass:** the early game should be won most of the time, even with semi-bad choices. The fix is the
+    imperfect board check with lower early and mid bands and a formation check from the mid stage (v4.4, items 70–71),
+    built in hand-offs B, C1 and C2. Done once, before gear and boons add player power and before step 6 tunes the full
+    set of groups.
 5. **Gear and traits:** designed over the roster first, then built: 3 gear slots, the ability items, and class and
    origin traits with breakpoints. The design gives the 24 units their origins, sets breakpoints that fit 3 units per
    class, and makes items that change how a unit's move plays rather than repeat one. The v2.1 items overlap the
    roster: the Veilstep Dagger is the Nightblade's leap, the Necromancer's skeleton is a summon, and Polymorph needs a
-   new engine piece. If the counter wheel goes (step 4e), traits alone carry a class's identity. (Lore counters were
-   built early, after Phase 3.)
+   new engine piece. With the counter wheel gone, traits alone carry a class's identity.
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
-   possible Act 1 bosses, each with a twist. If enemies are monsters (step 4e), the groups draw on the two monster
-   packs (about 34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
-7. **First-run teaching and unlocks between runs.** If the counter wheel goes (step 4e), the teaching covers threats
-   instead of counters, and the teaching order in section 1 ("Teaching and unlocks") changes to match.
+   possible Act 1 bosses, each with a twist. Enemies are monsters, so the groups draw on the two monster packs (about
+   34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
+7. **First-run teaching and unlocks between runs.** The teaching covers threats, in the order of section 1 ("Teaching
+   and unlocks").
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
    the progress-matched queue on a backend.

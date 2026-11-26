@@ -5,10 +5,10 @@ namespace Autobattler.Run.Tests
     public class PartyLevelTests
     {
         [TestCase(1, 3, 2, 100, 0, 0)]
-        [TestCase(2, 4, 6, 75, 25, 0)]
-        [TestCase(3, 5, 10, 55, 35, 10)]
-        [TestCase(4, 6, 20, 40, 40, 20)]
-        [TestCase(5, 7, 32, 30, 40, 30)]
+        [TestCase(2, 4, 4, 75, 25, 0)]
+        [TestCase(3, 5, 6, 55, 35, 10)]
+        [TestCase(4, 6, 8, 40, 40, 20)]
+        [TestCase(5, 7, 10, 30, 40, 30)]
         [TestCase(6, 8, 0, 25, 40, 35)]
         public void RulesTableMatchesTheDesign(int level, int boardSize, int xpToNext, int odds1, int odds2, int odds3)
         {
@@ -53,7 +53,7 @@ namespace Autobattler.Run.Tests
             Assert.That(party.Level, Is.EqualTo(2));
             Assert.That(party.Xp, Is.EqualTo(0));
             Assert.That(party.BoardSize, Is.EqualTo(4));
-            Assert.That(party.XpToNext, Is.EqualTo(6));
+            Assert.That(party.XpToNext, Is.EqualTo(4));
         }
 
         [Test]
@@ -76,7 +76,7 @@ namespace Autobattler.Run.Tests
             party.AddXp(10);
 
             Assert.That(party.Level, Is.EqualTo(3));
-            Assert.That(party.Xp, Is.EqualTo(2));
+            Assert.That(party.Xp, Is.EqualTo(4));
         }
 
         [Test]
@@ -84,7 +84,7 @@ namespace Autobattler.Run.Tests
         {
             var party = new PartyLevel();
 
-            party.AddXp(2 + 6 + 10 + 20 + 32);
+            party.AddXp(2 + 4 + 6 + 8 + 10);
 
             Assert.That(party.Level, Is.EqualTo(RunRules.MAX_PARTY_LEVEL));
             Assert.That(party.IsMax, Is.True);

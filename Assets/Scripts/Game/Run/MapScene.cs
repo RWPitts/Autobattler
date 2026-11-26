@@ -55,9 +55,6 @@ namespace Autobattler
         [SerializeField, Tooltip("The banner and the particles of a win or a loss.")]
         private EndFeedbackSettings endFeedback = new EndFeedbackSettings();
 
-        [SerializeField, Tooltip("The colours of the strong and weak class names in the inspector.")]
-        private CounterGlowSettings counterColors = new CounterGlowSettings();
-
         private RunSession session;
         private RunState run;
         private VisualElement root;
@@ -85,7 +82,7 @@ namespace Autobattler
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
             var confirm = new ConfirmDialog(root, menus.Layers);
             var feedback = new StopFeedback(effects, sounds, stopFeedback);
-            var inspector = new UnitInspector(root, counterColors);
+            var inspector = new UnitInspector(root);
 
             var heartsView = new HeartsView(root.Q("hearts-chip"), hearts, effects);
             topBar = new RunTopBar(root, gold, heartsView);

@@ -19,21 +19,21 @@ MonoBehaviour:
   team:
     placements:
     - unit: {fileID: 11400000, guid: fe9a2b7ed77047c8b6173f122fa0d71e, type: 2}
-      rank: 7
+      rank: 6
       riseEvery: 0
       riseStep: 1
       joinOffset: 0
       column: 0
       row: 3
     - unit: {fileID: 11400000, guid: aac3092f63604b7ca7c5d2d253753ea2, type: 2}
-      rank: 7
+      rank: 6
       riseEvery: 0
       riseStep: 1
       joinOffset: 0
       column: 4
       row: 3
     - unit: {fileID: 11400000, guid: b28666325cac1954498afb752f38909b, type: 2}
-      rank: 5
+      rank: 4
       riseEvery: 0
       riseStep: 2
       joinOffset: 0
@@ -47,7 +47,7 @@ MonoBehaviour:
       column: 6
       row: 4
     - unit: {fileID: 11400000, guid: c4768fbf406143b896c2505539793afd, type: 2}
-      rank: 6
+      rank: 5
       riseEvery: 0
       riseStep: 1
       joinOffset: 0
@@ -61,7 +61,7 @@ MonoBehaviour:
       column: 2
       row: 4
     - unit: {fileID: 11400000, guid: 440e95c1114047f79ae8dba3731d93a7, type: 2}
-      rank: 7
+      rank: 6
       riseEvery: 0
       riseStep: 1
       joinOffset: 0

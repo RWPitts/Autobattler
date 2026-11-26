@@ -197,7 +197,7 @@ namespace Autobattler
                 return;
             }
 
-            UnitIcons.ShowShape(card.Icon, loop.Catalog.Get(entry.Id).BodySprite, loop.PlayerColor);
+            UnitIcons.ShowShape(card.Icon, loop.Catalog.Get(entry.Id).PortraitSprite, loop.PlayerColor);
             card.Name.text = GameText.Get(entry.Id);
             card.Class.text = ClassText.NameOf(entry.Class);
             card.Price.text = GameText.Format("price.format", entry.Price);

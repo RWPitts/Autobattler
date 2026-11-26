@@ -130,7 +130,7 @@ namespace Autobattler
             }
 
             UnitFinalState state = result.Units[nearest];
-            unit = new FightUnitInfo(state.Definition, state.Rank, views[nearest].BodySprite, views[nearest].TeamColor, state.Team == Team.TeamB);
+            unit = new FightUnitInfo(state.Definition, state.Rank, views[nearest].PortraitSprite, views[nearest].TeamColor, state.Team == Team.TeamB);
             return true;
         }
 
@@ -235,7 +235,7 @@ namespace Autobattler
 
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
-                view.Initialize(start.Sprite, color, unit.Rank, unit.MaxHp, maxMana, start.IsWounded);
+                view.Initialize(start.Sprite, color, unit.Rank, unit.MaxHp, maxMana, start.IsWounded, start.CharacterPrefab, start.FacesLeft, start.PortraitSprite);
                 if (unit.IsSummoned)
                 {
                     view.HideUntilGrown();
@@ -261,7 +261,7 @@ namespace Autobattler
                 }
             }
 
-            return new UnitStart(asset != null ? asset.BodySprite : null, cell, false, asset != null ? asset.Effects : default);
+            return new UnitStart(asset != null ? asset.BodySprite : null, cell, false, asset != null ? asset.Effects : default, null, asset != null ? asset.CharacterPrefab : null, summoner.FacesLeft, asset != null ? asset.PortraitSprite : null);
         }
 
         private void AdvanceViews()

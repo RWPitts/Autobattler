@@ -34,7 +34,7 @@ MonoBehaviour:
   abilityEffects:
   - kind: 7
     damageType: 1
-    amount: 40
+    amount: 30
     radius: 0
     area: 0
   effects:

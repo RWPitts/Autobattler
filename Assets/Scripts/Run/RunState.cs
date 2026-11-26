@@ -20,6 +20,9 @@ namespace Autobattler.Run
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
 
+        /// <summary>Whether a Fallen step has ended in this run: only the first one, after a loss or a boss draw, brings units back healthy.</summary>
+        private bool hadFallenStep;
+
         private RunState(RunContent content, int seed, ActMap map, PrepState prep, SeededRandom rewardRandom)
         {
             this.content = content;
@@ -121,12 +124,12 @@ namespace Autobattler.Run
         public static RunState Load(RunContent content, RunSaveData data)
         {
             RunSaveException.Require(data != null, "There is no save to load.");
-            RunSaveException.Require(data.version == RunRules.SAVE_VERSION, "The save has version " + data.version + ", not " + RunRules.SAVE_VERSION + ".");
-            ActMap map = ActMap.FromSave(data.map);
+            RunSaveData currentData = RunSaveCodec.MigrateToCurrentVersion(data);
+            ActMap map = ActMap.FromSave(currentData.map);
             RunSaveCodec.CheckContent(map, content);
-            PrepState prep = PrepState.Restore(content.Units, data.prep);
-            var run = new RunState(content, data.seed, map, prep, SeededRandom.FromState(data.rewardRandomState));
-            run.ReadProgress(data);
+            PrepState prep = PrepState.Restore(content.Units, currentData.prep);
+            var run = new RunState(content, currentData.seed, map, prep, SeededRandom.FromState(currentData.rewardRandomState));
+            run.ReadProgress(currentData);
             return run;
         }
 
@@ -148,6 +151,7 @@ namespace Autobattler.Run
                 fightsWon = FightsWon,
                 fightsLost = FightsLost,
                 fightsDrawn = FightsDrawn,
+                hadFallenStep = hadFallenStep,
                 offers = RunSaveCodec.WriteOffers(offers),
                 fallen = RunSaveCodec.WriteFallen(fallen),
             };
@@ -265,8 +269,9 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Chooses to bring a fallen unit back: it costs <see cref="FallenUnit.Cost"/> hearts now and it returns Wounded when
-        /// the step is confirmed. A unit already chosen to come back stays as it is; one chosen to be let go can still be
+        /// Chooses to bring a fallen unit back: it costs <see cref="FallenUnit.Cost"/> hearts now and it returns healthy after
+        /// the run's first loss, or Wounded after later losses.
+        /// A unit already chosen to come back stays as it is; one chosen to be let go can still be
         /// brought back until the step is confirmed.
         /// </summary>
         public RunResult BringBack(int index)
@@ -319,8 +324,8 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Ends the Fallen step once every unit has a choice. The units brought back return to the slot they fell from,
-        /// Wounded, with the XP of the fight; the others are gone. With no unit left on the board or the bench the run is
+        /// Ends the Fallen step once every unit has a choice. Units brought back after the first loss return healthy;
+        /// later revivals return Wounded. All keep the XP of the fight. Units let go are gone. With no unit left on the board or bench the run is
         /// lost. Otherwise the player preps for the boss again (after a boss loss) or is back on the map.
         /// </summary>
         public RunResult ConfirmFallen()
@@ -331,11 +336,21 @@ namespace Autobattler.Run
                 return check;
             }
 
+            bool isFirstLoss = !hadFallenStep;
+            hadFallenStep = true;
             foreach (FallenUnit unit in fallen)
             {
                 if (unit.Choice == FallenChoice.BringBack)
                 {
-                    unit.Unit.Wound();
+                    if (isFirstLoss)
+                    {
+                        unit.Unit.Heal();
+                    }
+                    else
+                    {
+                        unit.Unit.Wound();
+                    }
+
                     unit.Unit.AddXp(RunRules.FIGHT_UNIT_XP);
                     Prep.Roster.Place(unit.Slot, unit.Unit);
                 }
@@ -555,6 +570,7 @@ namespace Autobattler.Run
             FightsWon = data.fightsWon;
             FightsLost = data.fightsLost;
             FightsDrawn = data.fightsDrawn;
+            hadFallenStep = data.hadFallenStep;
             position = data.positionFloor == 0 ? (StopId?)null : new StopId(data.positionFloor, data.positionIndex);
             offers = RunSaveCodec.ReadOffers(content, data);
             fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster);
@@ -568,7 +584,8 @@ namespace Autobattler.Run
             {
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;
-                    offers = offerRoller.MerchantOffers(rewardRandom);
+                    int recruitRank = RunRules.RecruitRankAtPartyLevel(Prep.Party.Level);
+                    offers = offerRoller.MerchantOffers(rewardRandom, recruitRank);
                     break;
                 case StopType.Event:
                     Phase = RunPhase.Event;
@@ -670,7 +687,7 @@ namespace Autobattler.Run
         {
             if (stop.Type == StopType.Elite && outcome == FightOutcome.Win)
             {
-                offers = offerRoller.EliteOffers(rewardRandom);
+                offers = offerRoller.EliteOffers(rewardRandom, RunRules.RecruitRankAtPartyLevel(Prep.Party.Level));
                 Phase = RunPhase.EliteReward;
             }
             else if (stop.Type != StopType.Boss)
@@ -684,7 +701,8 @@ namespace Autobattler.Run
             CatalogEntry unit = offerRoller.RandomUnit(rewardRandom);
             if (unit != null)
             {
-                Prep.AcquireUnit(unit, rank, 0);
+                int recruitRank = RunRules.RewardRecruitRank(rank, Prep.Party.Level);
+                Prep.AcquireUnit(unit, recruitRank, 0);
             }
         }
 

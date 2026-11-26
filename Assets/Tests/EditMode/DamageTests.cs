@@ -6,54 +6,45 @@ namespace Autobattler.Simulation.Tests
 {
     public class DamageTests
     {
-        private const int NEUTRAL = SimulationRules.PERMILLE;
-
         [Test]
         public void ArmorReducesPhysicalDamageOnly()
         {
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, false, NEUTRAL, 100, 0), Is.EqualTo(50));
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, false, NEUTRAL, 0, 100), Is.EqualTo(100));
+            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, false, 100, 0), Is.EqualTo(50));
+            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, false, 0, 100), Is.EqualTo(100));
         }
 
         [Test]
         public void MagicResistReducesMagicDamageOnly()
         {
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Magic, false, NEUTRAL, 0, 100), Is.EqualTo(50));
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Magic, false, NEUTRAL, 100, 0), Is.EqualTo(100));
+            Assert.That(DamageCalculator.Calculate(100, DamageType.Magic, false, 0, 100), Is.EqualTo(50));
+            Assert.That(DamageCalculator.Calculate(100, DamageType.Magic, false, 100, 0), Is.EqualTo(100));
         }
 
         [Test]
         public void CritDealsOneAndAHalfTimesDamage()
         {
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, true, NEUTRAL, 0, 0), Is.EqualTo(150));
+            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, true, 0, 0), Is.EqualTo(150));
         }
 
         [Test]
-        public void CounterMultiplierScalesDamageInThousandths()
+        public void CritAndArmorCombineInOrder()
         {
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, false, 1200, 0, 0), Is.EqualTo(120));
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, false, 800, 0, 0), Is.EqualTo(80));
-        }
-
-        [Test]
-        public void CritCounterAndArmorCombineInOrder()
-        {
-            // 100 -> crit 150 -> counter 180 -> armor 100 halves it to 90.
-            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, true, 1200, 100, 0), Is.EqualTo(90));
+            // 100 -> crit 150 -> armor 100 halves it to 75.
+            Assert.That(DamageCalculator.Calculate(100, DamageType.Physical, true, 100, 0), Is.EqualTo(75));
         }
 
         [Test]
         public void DamageRoundsDown()
         {
             // 10 * 100 / 130 = 7.69...
-            Assert.That(DamageCalculator.Calculate(10, DamageType.Physical, false, NEUTRAL, 30, 0), Is.EqualTo(7));
+            Assert.That(DamageCalculator.Calculate(10, DamageType.Physical, false, 30, 0), Is.EqualTo(7));
         }
 
         [Test]
         public void DamageIsAtLeastOne()
         {
-            Assert.That(DamageCalculator.Calculate(1, DamageType.Physical, false, NEUTRAL, 1000, 0), Is.EqualTo(1));
-            Assert.That(DamageCalculator.Calculate(5, DamageType.Magic, false, 100, 0, 5000), Is.EqualTo(1));
+            Assert.That(DamageCalculator.Calculate(1, DamageType.Physical, false, 1000, 0), Is.EqualTo(1));
+            Assert.That(DamageCalculator.Calculate(5, DamageType.Magic, false, 0, 5000), Is.EqualTo(1));
         }
 
         [Test]
@@ -77,19 +68,6 @@ namespace Autobattler.Simulation.Tests
             BattleResult result = Fight(TeamOf(Place(attacker, 3, 2)), TeamOf(Place(TestUnits.Melee(), 3, 3)));
 
             Assert.That(EventsOf(result, BattleEventType.Damaged, 1).Any(e => e.IsCrit), Is.False);
-        }
-
-        [Test]
-        public void CounterTableChangesDamageInAFight()
-        {
-            var table = new CounterTable(new CounterRule(5, 6, 1200), new CounterRule(6, 5, 800));
-            var attacker = TestUnits.Melee(attackDamage: 100, classId: 5);
-            var defender = TestUnits.Melee(attackDamage: 100, classId: 6);
-
-            BattleResult result = BattleEngine.Simulate(1, TeamOf(Place(attacker, 3, 2)), TeamOf(Place(defender, 3, 3)), table);
-
-            Assert.That(EventsOf(result, BattleEventType.Damaged, 1)[0].Amount, Is.EqualTo(120));
-            Assert.That(EventsOf(result, BattleEventType.Damaged, 0)[0].Amount, Is.EqualTo(80));
         }
 
         [Test]

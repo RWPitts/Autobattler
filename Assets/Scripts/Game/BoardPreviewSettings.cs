@@ -41,36 +41,6 @@ namespace Autobattler
         public float StackSpread => stackSpread;
     }
 
-    /// <summary>How the counter glow looks: the units a hovered or selected unit is strong or weak against.</summary>
-    [Serializable]
-    public sealed class CounterGlowSettings
-    {
-        [SerializeField, Tooltip("Colour of the glow on units the focused unit is strong against (it deals extra damage to them).")]
-        private Color strongColor = new Color(0.35f, 0.9f, 0.45f, 1f);
-
-        [SerializeField, Tooltip("Colour of the glow on units the focused unit is weak against (they deal extra damage to it).")]
-        private Color weakColor = new Color(0.62f, 0.65f, 0.72f, 1f);
-
-        [SerializeField, Range(0f, 1f), Tooltip("How opaque the glow's outline is.")]
-        private float outlineAlpha = 0.85f;
-
-        [SerializeField, Range(0f, 1f), Tooltip("How opaque the glow's fill over the unit's cell is. Keep it low so the unit stays easy to see.")]
-        private float fillAlpha = 0.2f;
-
-        [SerializeField, Min(0f), Tooltip("Thickness of the glow's outline, in panel pixels.")]
-        private float outlineWidth = 4f;
-
-        [SerializeField, Min(0f), Tooltip("Real seconds a glow takes to fade in.")]
-        private float fadeInSeconds = 0.12f;
-
-        public Color StrongColor => strongColor;
-        public Color WeakColor => weakColor;
-        public float OutlineAlpha => outlineAlpha;
-        public float FillAlpha => fillAlpha;
-        public float OutlineWidth => outlineWidth;
-        public float FadeInSeconds => fadeInSeconds;
-    }
-
     /// <summary>The tuning of what the board shows when a unit is hovered, selected or dragged. It sits on the <see cref="PrepScreen"/> component.</summary>
     [Serializable]
     public sealed class BoardPreviewSettings
@@ -78,10 +48,6 @@ namespace Autobattler
         [SerializeField, Tooltip("The lines from a unit to the unit it attacks first.")]
         private TargetLineSettings targetLines = new TargetLineSettings();
 
-        [SerializeField, Tooltip("The green and grey glow on units a hovered or selected unit is strong or weak against.")]
-        private CounterGlowSettings counterGlow = new CounterGlowSettings();
-
         public TargetLineSettings TargetLines => targetLines;
-        public CounterGlowSettings CounterGlow => counterGlow;
     }
 }

@@ -85,7 +85,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 2));
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit, Is.Not.Null);
-            Assert.That(unit.Rank, Is.EqualTo(3));
+            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(3, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
             Assert.That(new List<UnitClass>(run.Prep.Classes), Does.Contain(unit.Entry.Class));
         }
 

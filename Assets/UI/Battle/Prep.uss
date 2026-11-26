@@ -657,16 +657,7 @@
     border-color: rgb(150, 200, 255);
 }
 
-/* Inspector: what the shown unit is strong and weak against, and what training it with a copy would do */
-
-.inspector-counters {
-    margin-bottom: 8px;
-}
-
-.inspector-counter {
-    font-size: 22px;
-    color: rgb(200, 206, 220);
-}
+/* Inspector: what training the shown unit with a copy would do */
 
 .inspector-hint {
     display: none;

@@ -34,7 +34,7 @@ MonoBehaviour:
   abilityEffects:
   - kind: 0
     damageType: 1
-    amount: 200
+    amount: 40
     radius: 1
   effects:
     attackEffect: orb_energy

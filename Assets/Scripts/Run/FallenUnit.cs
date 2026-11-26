@@ -6,7 +6,7 @@ namespace Autobattler.Run
         /// <summary>Not decided yet: the Fallen step can't be confirmed while any unit is.</summary>
         Undecided,
 
-        /// <summary>The player pays hearts for it; it comes back Wounded when the step is confirmed.</summary>
+        /// <summary>The player pays hearts for it; it returns healthy after the first loss and Wounded after later losses.</summary>
         BringBack,
 
         /// <summary>The player lets it go; it is gone for good when the step is confirmed.</summary>

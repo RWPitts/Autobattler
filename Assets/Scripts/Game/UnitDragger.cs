@@ -146,7 +146,7 @@ namespace Autobattler
             root.CapturePointer(pointerId);
 
             OwnedUnit unit = loop.State.Roster.Get(source);
-            UnitIcons.ShowShape(ghostIcon, loop.Catalog.Get(unit.Entry.Id).BodySprite, loop.PlayerColor);
+            UnitIcons.ShowShape(ghostIcon, loop.Catalog.Get(unit.Entry.Id).PortraitSprite, loop.PlayerColor);
             ghost.style.display = DisplayStyle.Flex;
 
             if (source.IsBench)

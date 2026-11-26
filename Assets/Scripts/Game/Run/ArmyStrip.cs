@@ -69,7 +69,7 @@ namespace Autobattler
 
             var icon = new VisualElement { pickingMode = PickingMode.Ignore };
             icon.AddToClassList("slot-icon");
-            UnitIcons.ShowShape(icon, catalog.Get(unit.Entry.Id).BodySprite, tint);
+            UnitIcons.ShowShape(icon, catalog.Get(unit.Entry.Id).PortraitSprite, tint);
             element.Add(icon);
 
             var rank = new VisualElement { pickingMode = PickingMode.Ignore };

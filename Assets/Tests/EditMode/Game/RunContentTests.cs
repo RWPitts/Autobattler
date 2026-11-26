@@ -140,7 +140,7 @@ namespace Autobattler.Tests
             Assert.IsTrue(AnyChoice(choice => choice.HeartsChange == -2 && choice.UnitRank == 3), "spend 2 hearts, gain a random rank 3 unit");
             Assert.IsTrue(AnyChoice(choice => choice.GoldChange == -5 && HasXp(choice, 6)), "pay 5 gold for 6 XP");
             Assert.IsTrue(AnyChoice(choice => choice.GoldChange == 6 && choice.UnitRank == 0), "take 6 gold");
-            Assert.IsTrue(AnyChoice(choice => choice.UnitRank == RunRules.RECRUIT_RANK && choice.GoldChange == 0), "take a random rank 1 unit");
+            Assert.IsTrue(AnyChoice(choice => choice.UnitRank == 1 && choice.GoldChange == 0), "take a random authored rank 1 unit");
         }
 
         [Test]

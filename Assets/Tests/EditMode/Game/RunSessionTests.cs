@@ -180,13 +180,28 @@ namespace Autobattler.Tests
         public void ASaveFromAnOlderVersionIsReportedAsOldAndCannotContinue()
         {
             RunSaveData data = RunState.Start(contentAsset.BuildContent(), SEED).Save();
-            data.version = RunRules.SAVE_VERSION - 1;
+            data.version = RunRules.SAVE_VERSION - 2;
             store.Write(data);
 
             Assert.AreEqual(SaveStatus.OldVersion, session.CheckSave());
             Assert.IsFalse(session.TryContinue(out string _));
             Assert.That(() => session.StartNew(SEED), Throws.Nothing, "a new run replaces the old file");
             Assert.AreEqual(SaveStatus.Valid, session.CheckSave());
+        }
+
+        [Test]
+        public void AVersionFourSaveCanContinueAfterItsPartyProgressMigrates()
+        {
+            RunSaveData data = RunState.Start(contentAsset.BuildContent(), SEED).Save();
+            data.version = 4;
+            data.prep.partyLevel = 4;
+            data.prep.partyXp = 15;
+            store.Write(data);
+
+            Assert.AreEqual(SaveStatus.Valid, session.CheckSave());
+            Assert.IsTrue(session.TryContinue(out string problem), problem);
+            Assert.AreEqual(6, session.Active.Prep.Party.Level);
+            Assert.AreEqual(0, session.Active.Prep.Party.Xp);
         }
 
         [Test]

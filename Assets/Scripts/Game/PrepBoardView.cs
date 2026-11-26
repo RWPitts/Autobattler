@@ -23,6 +23,22 @@ namespace Autobattler
         private Transform unitsRoot;
 
         private readonly Dictionary<Cell, UnitView> ownViews = new Dictionary<Cell, UnitView>();
+        private readonly Dictionary<Cell, UnitView> unitViews = new Dictionary<Cell, UnitView>();
+        private Cell? hoveredCell;
+
+        public void SetHoveredCell(Cell? cell)
+        {
+            if (hoveredCell.HasValue && unitViews.TryGetValue(hoveredCell.Value, out UnitView previous))
+            {
+                previous.SetBarsHovered(false);
+            }
+
+            hoveredCell = cell;
+            if (cell.HasValue && unitViews.TryGetValue(cell.Value, out UnitView hovered))
+            {
+                hovered.SetBarsHovered(true);
+            }
+        }
 
         /// <summary>Hides the player's unit on a cell, as the one being dragged. <see cref="ShowAllUnits"/> brings it back.</summary>
         public void HideUnitAt(Cell cell)
@@ -152,17 +168,23 @@ namespace Autobattler
                 return;
             }
 
+            Cell? cellToRehover = hoveredCell;
+
             for (int i = unitsRoot.childCount - 1; i >= 0; i--)
             {
                 Destroy(unitsRoot.GetChild(i).gameObject);
             }
 
             ownViews.Clear();
+            unitViews.Clear();
             SpawnOwnUnits();
             foreach (PlacementEntry placement in loop.Enemy.Placements)
             {
-                Spawn(placement.Unit, placement.Rank, placement.Cell, loop.EnemyColor);
+                Spawn(placement.Unit, placement.Rank, placement.Cell, loop.EnemyColor, false, true);
             }
+
+            hoveredCell = null;
+            SetHoveredCell(cellToRehover);
         }
 
         private void SpawnOwnUnits()
@@ -181,14 +203,15 @@ namespace Autobattler
             }
         }
 
-        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool isWounded = false)
+        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool isWounded = false, bool facesLeft = false)
         {
             UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(cell), Quaternion.identity, unitsRoot);
             view.name = unit.NameKey + " " + cell.Column + "," + cell.Row;
             UnitDefinition definition = unit.ToDefinition();
             int maxMana = definition.Ability != null ? definition.MaxMana : 0;
-            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, isWounded);
+            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, isWounded, unit.CharacterPrefab, facesLeft, unit.PortraitSprite);
             view.Advance(0f);
+            unitViews[cell] = view;
             return view;
         }
     }

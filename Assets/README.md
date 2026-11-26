@@ -45,7 +45,6 @@ tick, the ordered event list and each unit's final state. There are no `float` o
 | `Cell.cs`, `Team.cs`, `DamageType.cs`, `StatusKind.cs` | Small shared types. |
 | `UnitDefinition.cs`, `UnitPassive.cs`, `TeamSetup.cs` | The data a fight takes in: unit stats (with an optional passive and its number, which ranks scale: Backstab doubles basic attacks against a target that is attacking someone else, Guard, Death Ward, Thorns, Rage, Deadeye, Rime Burst), and the (unit, rank, cell) placements of a team. |
 | `AbilityDefinition.cs`, `AbilityEffect.cs` | Ability data: a targeting mode (the current target, the most-hurt ally, the enemy backline, or the caster and the allies next to it) plus a list of building blocks (damage, with a radius, lane or row area, heal, leap, stun, root, shield, hex, poison). |
-| `CounterTable.cs` | The (attacker class, defender class) damage multipliers, in thousandths. |
 | `BattleEngine.cs` | The tick loop (the only public entry point besides the first-target query). |
 | `FirstTargets.cs` | Each unit's first target at the start of a fight, for a pair of teams: it asks the engine's own targeting, so a preview can never disagree with a fight. It tells nothing else about the fight. |
 | `FightRecap.cs` | The end-of-fight summary built from a `BattleResult`: per unit, damage dealt, damage taken, healing done and death tick (integers, ticks), each team sorted by damage dealt. |
@@ -147,7 +146,6 @@ move or a training would work, without doing it (`CheckTrain` also says the XP a
 | File (`Scripts/Run/`) | Job |
 | --- | --- |
 | `RunRules.cs` | Every tuning number: shop size, reroll and XP prices, bench size, the rank and XP numbers (XP to the next rank, fight XP, training XP, the sell curve, the recruit and merchant ranks), and the party level table (board size, XP to next, shop odds). |
-| `ClassCounters.cs` | The class counter wheel and its two multipliers (1200 and 800 thousandths), and the simulation's `CounterTable` built from them. |
 | `PrepState.cs` | The actions: `BuyCard`, `SellUnit`, `MoveUnit`, `Reroll`, `ToggleFreeze`, `BuyXp`, `TrainUnit` and `CheckTrain`, `CompleteFight(outcome)` (party XP, and 2 XP for every unit on the board, 3 for a win), `AddGold`, `BuildTeam`. |
 | `Shop.cs`, `ShopRoller.cs` | The 3 cards (freeze, bought slots stay empty) and the roll: a price tier by the level's odds, then a unit uniformly from that tier. A tier with no units hands its odds to the next cheaper stocked tier, or else the next pricier one. |
 | `ClassRotation.cs` | Picks the 6 of 8 classes the run's shop sells. |
@@ -167,8 +165,7 @@ is separate. Selling returns the price scaled by rank.
 ## Practice loop and prep screen (Phase 3b)
 
 When the Battle scene is opened without a run it plays this placeholder loop; with a run active it plays that run's fight instead (see "Run screens"). The practice loop is a placeholder run on the Battle scene: prep, fight the round's enemy team, look at the result, Continue to the next
-round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no hearts, wounds or deaths, no map, no synergies and no gear yet (fights use the class counter wheel,
-`ClassCounters`), and the gold numbers are placeholders until Phase 4. On Play the `BattleFlow` object builds one `PrepState`
+round (+5 gold, +2 XP, a free shop refresh, the next enemy). There are no hearts, wounds or deaths, no map, no synergies and no gear yet, and the gold numbers are placeholders until Phase 4. On Play the `BattleFlow` object builds one `PrepState`
 from `Temp_UnitCatalog` with the run seed (the Inspector's, or a random one when it is 0; it is logged), 10 gold and
 round 1. The fight of a round uses the seed `runSeed * 31 + round`.
 
@@ -227,15 +224,12 @@ particles, rings, flashes and ghost copies of units over them).
 
 New sounds are in `SoundCue` (the new cues were appended; the scene's `SoundPlayer` holds their clips).
 
-## Counters, training and target previews (after the prep polish)
+## Training and target previews (after the prep polish)
 
 Four additions the first play-through asked for (GDD v2.5).
 
-**Class counter wheel.** Each class beats the next one in the wheel Paladin, Ranger, Druid, Cleric, Warlock, Barbarian,
-Rogue, Wizard (and back to the Paladin): it deals 1200/1000 damage to that class, which deals 800/1000 back. Every other
-pair is neutral. `ClassCounters` (in `Scripts/Run/`) holds the wheel and both multipliers once and builds the
-simulation's `CounterTable`; `BattleFlow.StartFight` hands that table to `BattleEngine.Simulate`, and a replay plays the
-same result again. The inspector shows two rows, "Strong vs X" and "Weak vs Y", with the class names in the glow colours.
+**Class counter wheel.** Removed in GDD v4.4 (build step 4e): a class's identity comes from its traits, and the damage
+chain is crit, then armor or magic resist. The counter glow and the inspector's "Strong vs / Weak vs" rows went with it.
 
 **Training.** Dragging a bench or board unit onto another unit of the same kind trains that unit (`UnitDragger`): while the
 pointer is over it a label shows "+N XP → Rank R" (`PrepState.CheckTrain`), and releasing calls `PrepState.TrainUnit`.
@@ -250,23 +244,18 @@ fight. Only first targets are shown, never the rest of the fight. Every line is 
 points (`TargetLineSpread`), so your lines (pointing up the screen) and the enemy's (down) in one column run side by side;
 lines of one direction that would lie exactly on top of each other take a further step each.
 
-**Counter glow.** The unit under the pointer, else the one the inspector shows (a selected unit, a clicked enemy, a hovered
-shop card), makes the units of the other team it is strong against glow green and the ones it is weak against glow grey.
-
 **Hover on the board.** During prep, pointing at any board unit, yours or the enemy's, shows it on the card like a shop
 card does (`InspectionController`: the shop card under the pointer, then the board unit under the pointer, then a clicked
 unit, then the selection). Fights stay click-to-pin.
 
 | File | Job |
 | --- | --- |
-| `Scripts/Run/ClassCounters.cs` | The wheel, `StrongVs`, `WeakVs`, `Permille` and `BuildTable`. |
 | `Scripts/Simulation/FirstTargets.cs` | Each unit's first target for a pair of teams. |
 | `Scripts/Game/TargetPreview.cs`, `HypotheticalPlacement.cs` | Plain code: the lines of a board (unit cell to target cell, by team), and "what if" copies of the player's team with a unit moved or placed from the bench. |
 | `Scripts/Game/BoardFocus.cs`, `BoardHover.cs` | What the pointer is on (hovered unit, dragged unit and the cell it is held over, the toggle), and the pointer tracking that fills it in. |
 | `Scripts/Game/TargetLinesView.cs`, `TargetLineLayer.cs`, `TargetsToggle.cs` | Chooses which lines to draw, draws them (a see-through layer, `Painter2D`), and the "Show targets" button. |
 | `Scripts/Game/TargetLineSpread.cs` | Plain maths: how far each line is shifted sideways so lines in a shared column do not overlap. |
-| `Scripts/Game/CounterGlowView.cs` | The green and grey glow on the board. |
-| `Scripts/Game/BoardPreviewSettings.cs` | The `[Tooltip]` values of the lines (width, alpha, arrowhead, gaps) and the glow (colours, outline, fill, fade); on the `PrepScreen` component. |
+| `Scripts/Game/BoardPreviewSettings.cs` | The `[Tooltip]` values of the lines (width, alpha, arrowhead, gaps); on the `PrepScreen` component. |
 
 ## Act run rules (Phase 4a)
 
@@ -290,7 +279,7 @@ action as before). Every action returns a `RunResult` (`Ok`, or the reason it wa
 `RunState.Start(content, seed)` makes a run (10 hearts, 10 gold); `RunState.Load(content, data)` and `Save()` round-trip it.
 `RunContent` bundles what a run draws from: the `UnitCatalog`, an `EnemyGroupCatalog` and an `EventCatalog` (plain data;
 the game layer builds them from assets, the tests in code). The fight itself stays in the simulation: the screen builds
-`run.Prep.BuildTeam(...)` and `run.CurrentGroup.BuildTeam(...)`, simulates with `run.FightSeed` and `ClassCounters.BuildTable()`,
+`run.Prep.BuildTeam(...)` and `run.CurrentGroup.BuildTeam(...)`, simulates with `run.FightSeed`,
 and reports `FightOutcomes.Of(result)` and `FightFallen.SlotsOf(run.Prep.Roster, result)` (the board slots of the player's units that fell, found by unit id because units move) to `ResolveFight`.
 
 **Wounds, deaths and hearts.** Every unit on the board fought, so `ResolveFight` first clears the wound of each (`OwnedUnit.IsWounded`), then, after a win or a draw, wounds the fallen; they keep their place and start the next fight at half HP (`UnitPlacement.IsWounded`, `SimulationRules.WoundedStartHp`). After a loss the fallen leave the roster for the Fallen step; bringing one back costs `RunRules.BringBackCost(rank)` hearts (1 for ranks 1 to 3, 2 for 4 to 6, 3 for 7 to 9), and on `ConfirmFallen` it returns Wounded to its slot with the fight's unit XP, while units let go are gone. Only units alive after the step get unit XP. When the step leaves no unit on the board or the bench the run is Lost; running out of hearts never ends it. Online and practice fights never wound or kill.

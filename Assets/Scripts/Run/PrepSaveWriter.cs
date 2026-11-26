@@ -62,6 +62,7 @@ namespace Autobattler.Run
                 rank = unit.Rank,
                 xp = unit.Xp,
                 wounded = unit.IsWounded,
+                sellPriceLimit = unit.SellPriceLimitForSave,
                 onBench = slot.IsBench,
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,

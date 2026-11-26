@@ -22,7 +22,7 @@ namespace Autobattler.Tests
         {
             var content = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
             Assert.IsNotNull(content, "Missing " + CONTENT_PATH);
-            fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf, ClassCounters.ForFights());
+            fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf);
         }
 
         [TestCase(1)]

@@ -31,6 +31,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void AFreeCaughtUpUnitSellsForItsBasePriceOnly()
+        {
+            PrepState prep = NewPrep(gold: 5);
+            CatalogEntry entry = Entry(prep, 0, 2);
+
+            Assert.That(prep.AcquireUnit(entry, 8, 0), Is.EqualTo(PrepResult.Ok));
+            prep.SellUnit(Bench(0));
+
+            Assert.That(prep.Gold, Is.EqualTo(7), "a free rank 8 unit of price 2 sells for 2, not 2 x 11 / 4 = 5");
+        }
+
+        [Test]
         public void APaidUnitCostsItsPriceAndSellsForLessAtItsRank()
         {
             PrepState prep = NewPrep(gold: 20);
