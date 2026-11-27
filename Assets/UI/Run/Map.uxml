@@ -16,10 +16,13 @@
             <ui:VisualElement name="map-view" class="map-view">
                 <ui:VisualElement name="map-canvas" class="map-canvas" />
             </ui:VisualElement>
-            <ui:VisualElement name="legend" class="side-card legend" />
-            <ui:Label name="map-hint" class="map-hint" picking-mode="Ignore" />
-            <ui:VisualElement name="boss-card" class="side-card boss-card" />
-            <ui:VisualElement name="preview-card" class="side-card preview-card" />
+            <ui:VisualElement name="legend" class="side-card legend" picking-mode="Ignore" />
+            <ui:VisualElement name="map-hint" class="map-hint" picking-mode="Ignore">
+                <ui:Label name="map-hint-main" class="map-hint-main" picking-mode="Ignore" />
+                <ui:Label name="map-hint-sub" class="map-hint-sub" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="boss-card" class="side-card boss-card" picking-mode="Ignore" />
+            <ui:VisualElement name="preview-card" class="side-card preview-card" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="event-panel" class="overlay">
             <ui:VisualElement class="panel-card event-card">
@@ -63,7 +66,10 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="run-top-bar" class="top-bar">
-            <ui:Label name="floor-label" class="chip chip--floor" />
+            <ui:VisualElement name="floor-chip" class="chip chip--floor">
+                <ui:VisualElement class="chip-boss-icon" picking-mode="Ignore" />
+                <ui:Label name="floor-label" class="chip-label" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:VisualElement name="hearts-chip" class="chip chip--hearts-map" />
             <ui:Label name="gold-label" class="chip chip--gold" />
         </ui:VisualElement>

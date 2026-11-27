@@ -59,7 +59,8 @@ namespace Autobattler
         private RunState run;
         private VisualElement root;
         private VisualElement mapScreen;
-        private Label hint;
+        private Label hintMain;
+        private Label hintSub;
         private StartScreen startScreen;
         private EnemyPreview preview;
         private MapView mapView;
@@ -76,7 +77,8 @@ namespace Autobattler
             session = RunSession.Ensure(content);
             root = GetComponent<UIDocument>().rootVisualElement.Q("run-root");
             mapScreen = root.Q("map-screen");
-            hint = root.Q<Label>("map-hint");
+            hintMain = root.Q<Label>("map-hint-main");
+            hintSub = root.Q<Label>("map-hint-sub");
 
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
@@ -87,7 +89,8 @@ namespace Autobattler
             var heartsView = new HeartsView(root.Q("hearts-chip"), hearts, effects);
             topBar = new RunTopBar(root, gold, heartsView);
             startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun, menus.OpenOptions, menus.QuitGame);
-            preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor);
+            var placement = new PreviewPlacement(map.PreviewGap, map.PreviewMargin, map.PreviewArrowInset);
+            preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor, placement);
             mapView = new MapView(root.Q("map-canvas"), map, mapLayout, preview, effects, sounds, ChooseStop);
             new MapFitter(root.Q("map-view"), root.Q("map-canvas"));
             BuildLegend(root.Q("legend"));
@@ -259,7 +262,8 @@ namespace Autobattler
             switch (run.Phase)
             {
                 case RunPhase.ChooseStop:
-                    hint.text = GameText.Get(run.Position.HasValue ? "map.hint.next" : "map.hint.first");
+                    hintMain.text = GameText.Get(run.Position.HasValue ? "map.hint.next" : "map.hint.first");
+                    hintSub.text = GameText.Get("map.hint.hover");
                     break;
                 case RunPhase.Event:
                     eventPanel.Show(run);
@@ -282,19 +286,20 @@ namespace Autobattler
             offerPanel.Hide();
             topBar.SetVisible(false);
             mapScreen.style.display = DisplayStyle.None;
-            hint.text = string.Empty;
+            hintMain.text = string.Empty;
+            hintSub.text = string.Empty;
         }
 
-        /// <summary>The legend of the map: one row per kind of stop, its shape and its name.</summary>
+        /// <summary>The legend of the map: a strip with a tag, then each kind of stop's picture and its name.</summary>
         private static void BuildLegend(VisualElement legend)
         {
             var title = new Label(GameText.Get("map.legend")) { pickingMode = PickingMode.Ignore };
-            title.AddToClassList("card-title");
+            title.AddToClassList("legend-tag");
             legend.Add(title);
             foreach (StopType type in new[] { StopType.Fight, StopType.Elite, StopType.Event, StopType.Merchant, StopType.Camp, StopType.Boss })
             {
                 var row = new VisualElement { pickingMode = PickingMode.Ignore };
-                row.AddToClassList("legend-row");
+                row.AddToClassList("legend-item");
                 row.AddToClassList(StopKinds.StyleClassOf(type));
                 var shape = new VisualElement { pickingMode = PickingMode.Ignore };
                 shape.AddToClassList("legend-icon");

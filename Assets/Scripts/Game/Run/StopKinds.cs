@@ -11,6 +11,12 @@ namespace Autobattler
             return "stop--" + Suffix(type);
         }
 
+        /// <summary>The style class of a map card's tag chip for this kind of stop (its colour).</summary>
+        public static string TagClassOf(StopType type)
+        {
+            return "card-tag--" + Suffix(type);
+        }
+
         public static string NameKeyOf(StopType type)
         {
             return "stop." + Suffix(type);

@@ -103,19 +103,52 @@
     -unity-text-align: middle-center;
 }
 
-/* Top bar of the map and the stop panels */
+/* Top bar of the map and the stop panels (A2: chips from the top-left corner, the stops-to-boss chip with a boss icon) */
+
+.top-bar {
+    left: 24px;
+    top: 16px;
+    height: 72px;
+}
+
+.top-bar .chip {
+    margin-right: 14px;
+    font-size: 30px;
+}
 
 .chip--floor {
-    width: 250px;
+    width: 318px;
+    padding: 0 16px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.chip-boss-icon {
+    width: 42px;
+    height: 42px;
+    margin-right: 8px;
+    background-image: url("../../Art/Map/Temp_Stop_Boss.png");
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.chip-label {
+    margin: 0;
+    padding: 0;
+    color: var(--cream);
 }
 
 .chip--hearts-map {
-    width: 150px;
+    width: 146px;
     padding: 0 10px;
     justify-content: center;
 }
 
 /* Map */
+
+.map-screen {
+    background-color: var(--void);
+}
 
 /* The map fills the screen; MapFitter scales its fixed 1920x1080 canvas to fit and centres it. */
 .map-view {
@@ -127,10 +160,13 @@
     overflow: hidden;
 }
 
-/* The canvas's width and height come from the map's layout (MapView); MapFitter scales it from its top-left corner. */
+/* The canvas's width and height come from the map's layout (MapView); MapFitter scales it from its top-left corner.
+   The realm is its picture, behind the roads and the stops. */
 .map-canvas {
     position: absolute;
     flex-shrink: 0;
+    background-image: url("../../Art/Map/Temp_Realm_Wildwood.png");
+    -unity-background-scale-mode: stretch-to-fill;
 }
 
 .map-roads {
@@ -141,120 +177,204 @@
     bottom: 0;
 }
 
+/* A stop is its hit box, centred on its ground point (where the roads end); its parts are placed around that point:
+   the place (the kind's picture), the gold ground ring, the party token and the visited check. */
 .stop {
     position: absolute;
     width: 72px;
     height: 72px;
     margin: 0;
     padding: 0;
-    background-color: var(--panel);
-    border-width: 3px;
-    border-bottom-width: 5px;
-    border-color: var(--ink);
-    border-radius: 36px;
-}
-
-.stop--boss {
-    width: 140px;
-    height: 140px;
-    border-radius: 70px;
-}
-
-.stop-icon {
-    position: absolute;
-    left: 10px;
-    top: 10px;
-    right: 10px;
-    bottom: 10px;
-}
-
-.stop--passed {
-    opacity: 0.4;
-}
-
-.stop--visited {
-    border-color: var(--gold-dark);
-    opacity: 0.75;
-}
-
-.stop--reachable {
-    border-color: var(--gold);
-    border-width: 4px;
-    border-bottom-width: 6px;
-}
-
-.stop--reachable:hover {
-    background-color: var(--button-hover);
-}
-
-.stop--current {
-    border-color: var(--cream);
-    border-width: 6px;
-    background-color: var(--gold-dark);
-}
-
-/* The legend row of the boss wears the boss stop's class for its icon; it must not take the boss marker's size. */
-.legend-row.stop--boss {
-    width: auto;
-    height: 44px;
+    background-color: rgba(0, 0, 0, 0);
     border-width: 0;
     border-radius: 0;
 }
 
-.stop--fight .stop-icon,
+.stop.stop--boss {
+    width: 140px;
+    height: 140px;
+}
+
+/* Normal places: 104x100, ground point (52, 82). */
+.stop-place {
+    position: absolute;
+    left: -16px;
+    top: -46px;
+    width: 104px;
+    height: 100px;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* The boss place: 212x186, ground point (106, 152). */
+.stop--boss .stop-place {
+    left: -36px;
+    top: -82px;
+    width: 212px;
+    height: 186px;
+}
+
+/* The ground ring: an ink ellipse with a gold one inside its band, on the place's pool. */
+.stop-ring {
+    position: absolute;
+    display: none;
+    left: -14px;
+    top: 21px;
+    width: 100px;
+    height: 30px;
+    border-width: 7px;
+    border-color: var(--ink);
+    border-radius: 50%;
+}
+
+.stop-ring-gold {
+    position: absolute;
+    left: -5px;
+    top: -5px;
+    right: -5px;
+    bottom: -5px;
+    border-width: 3px;
+    border-color: var(--gold);
+    border-radius: 50%;
+}
+
+.stop--boss .stop-ring {
+    left: -34px;
+    top: 40px;
+    width: 208px;
+    height: 60px;
+}
+
+.stop--reachable .stop-ring,
+.stop--current .stop-ring {
+    display: flex;
+}
+
+.stop--reachable:hover .stop-ring {
+    left: -22px;
+    top: 19px;
+    width: 116px;
+    height: 34px;
+}
+
+.stop--reachable:hover .stop-ring-gold {
+    border-color: var(--cream);
+}
+
+/* Party token: 137.5x178, ground point (66.4, 129.8). */
+.stop-token {
+    position: absolute;
+    display: none;
+    left: -30px;
+    top: -94px;
+    width: 138px;
+    height: 178px;
+    background-image: url("../../Art/Map/Temp_PartyToken.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.stop--current .stop-token {
+    display: flex;
+}
+
+.stop--current .stop-place {
+    display: none;
+}
+
+.stop--current .stop-ring {
+    left: -10px;
+    top: 22px;
+    width: 92px;
+    height: 28px;
+    background-color: rgba(242, 179, 61, 0.25);
+}
+
+.stop--boss.stop--current .stop-token {
+    left: 4px;
+    top: -60px;
+}
+
+/* Visited check: 26x26, centred 28 right of and 13 above the ground point. */
+.stop-check {
+    position: absolute;
+    display: none;
+    left: 51px;
+    top: 10px;
+    width: 26px;
+    height: 26px;
+    background-image: url("../../Art/Map/Temp_StopCheck.png");
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.stop--visited .stop-check {
+    display: flex;
+}
+
+.stop--visited .stop-place {
+    opacity: 0.9;
+    -unity-background-image-tint-color: rgb(205, 205, 218);
+}
+
+.stop--passed .stop-place {
+    opacity: 0.72;
+    -unity-background-image-tint-color: rgb(153, 153, 184);
+}
+
+.stop--fight .stop-place,
 .stop--fight .legend-icon {
-    background-image: url("../../Art/Temp/Temp_Square.png");
-    -unity-background-image-tint-color: rgb(230, 90, 90);
+    background-image: url("../../Art/Map/Temp_Stop_Fight.png");
 }
 
-.stop--elite .stop-icon,
+.stop--elite .stop-place,
 .stop--elite .legend-icon {
-    background-image: url("../../Art/Temp/Temp_Star.png");
-    -unity-background-image-tint-color: rgb(255, 150, 50);
+    background-image: url("../../Art/Map/Temp_Stop_Elite.png");
 }
 
-.stop--event .stop-icon,
+.stop--event .stop-place,
 .stop--event .legend-icon {
-    background-image: url("../../Art/Temp/Temp_Diamond.png");
-    -unity-background-image-tint-color: rgb(255, 224, 90);
+    background-image: url("../../Art/Map/Temp_Stop_Event.png");
 }
 
-.stop--merchant .stop-icon,
+.stop--merchant .stop-place,
 .stop--merchant .legend-icon {
-    background-image: url("../../Art/Temp/Temp_Circle.png");
-    -unity-background-image-tint-color: rgb(90, 200, 230);
+    background-image: url("../../Art/Map/Temp_Stop_Merchant.png");
 }
 
-.stop--camp .stop-icon,
+.stop--camp .stop-place,
 .stop--camp .legend-icon {
-    background-image: url("../../Art/Temp/Temp_Triangle.png");
-    -unity-background-image-tint-color: rgb(110, 210, 120);
+    background-image: url("../../Art/Map/Temp_Stop_Camp.png");
 }
 
-.stop--boss .stop-icon {
-    left: 14px;
-    top: 14px;
-    right: 14px;
-    bottom: 14px;
-}
-
-.stop--boss .stop-icon,
+.stop--boss .stop-place,
 .stop--boss .legend-icon {
-    background-image: url("../../Art/Temp/Temp_Hexagon.png");
-    -unity-background-image-tint-color: rgb(200, 110, 255);
+    background-image: url("../../Art/Map/Temp_Stop_Boss.png");
 }
+
+/* Hint under the top bar, in two tones */
 
 .map-hint {
     position: absolute;
-    left: 40px;
-    bottom: 40px;
-    width: 380px;
-    font-size: 28px;
-    color: var(--text-light-2);
-    white-space: normal;
+    left: 30px;
+    top: 94px;
+    flex-direction: row;
+    align-items: flex-end;
 }
 
-/* Side cards: the legend, the boss and the enemy preview */
+.map-hint-main {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: var(--gold-hi);
+    -unity-font-definition: var(--font-title);
+}
+
+.map-hint-sub {
+    margin: 0 0 1px 10px;
+    padding: 0;
+    font-size: 18px;
+    color: rgba(255, 241, 214, 0.74);
+}
+
+/* Side cards: the legend, the boss and the hover card. Each has a tag chip over its top edge. */
 
 .side-card {
     position: absolute;
@@ -266,114 +386,260 @@
     border-radius: 16px;
 }
 
+.card-tag {
+    position: absolute;
+    left: 12px;
+    top: -18px;
+    height: 28px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 16px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    letter-spacing: 1px;
+    background-color: var(--gold-dark);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 8px;
+}
+
+.card-tag--fight {
+    background-color: rgb(196, 52, 52);
+}
+
+.card-tag--elite {
+    background-color: #E0761C;
+}
+
+.card-tag--boss {
+    background-color: #8A44C8;
+}
+
+/* Legend: a strip in the bottom-left corner, each kind's picture and its name. */
+
 .legend {
-    left: 40px;
-    top: 112px;
-    width: 280px;
+    left: 25px;
+    bottom: 16px;
+    flex-direction: row;
+    align-items: center;
+    padding: 9px 2px 5px 14px;
 }
 
 .side-card.legend {
     background-color: var(--panel);
 }
 
-.legend-row {
+.legend-tag {
+    position: absolute;
+    left: 12px;
+    top: -14px;
+    height: 24px;
+    margin: 0;
+    padding: 0 10px;
+    font-size: 15px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    letter-spacing: 1px;
+    background-color: #B9851F;
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 8px;
+}
+
+.legend-item {
     flex-direction: row;
     align-items: center;
-    height: 44px;
+    margin-right: 12px;
 }
 
 .legend-icon {
-    position: relative;
-    width: 32px;
-    height: 32px;
-    margin-right: 14px;
+    width: 38px;
+    height: 38px;
+    margin-right: 3px;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .legend-name {
-    font-size: 26px;
-    color: var(--text-light-2);
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
 }
 
-.card-title {
-    margin-bottom: 8px;
-    font-size: 28px;
-    color: rgb(196, 52, 52);
+/* Threat and hint lines of the cards */
+
+.threat-name {
+    margin: 0 0 2px 0;
+    padding: 0;
+    font-size: 22px;
+    color: #D2601A;
     -unity-font-definition: var(--font-title);
     white-space: normal;
 }
 
-.threat-name {
-    margin-bottom: 2px;
-    font-size: 22px;
-    color: rgb(184, 96, 20);
-    -unity-font-definition: var(--font-strong);
-    white-space: normal;
-}
-
 .threat-line {
-    margin-bottom: 8px;
-    font-size: 19px;
-    color: var(--text-ink-2);
+    margin: 0 0 8px 0;
+    padding: 0;
+    font-size: 16px;
+    color: #5A4D63;
     white-space: normal;
 }
 
 .card-hint {
-    font-size: 24px;
-    color: var(--text-ink-2);
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    color: #5A4D63;
     white-space: normal;
 }
 
+/* Boss card: compact, in the bottom-right corner over the boss's side of the map. */
+
 .boss-card {
-    right: 40px;
-    top: 100px;
-    width: 390px;
+    right: 30px;
+    top: 698px;
+    width: 295px;
+    padding: 20px 6px 4px 14px;
 }
 
-.boss-card .card-title {
-    color: rgb(140, 60, 200);
+.boss-card .threat-name {
+    font-size: 21px;
 }
 
-/* The legend sits on the violet panel, where the threat cards' dark red is too dim: a light shade of the fight red. */
-.legend .card-title {
-    color: rgb(255, 140, 140);
+.boss-card .threat-line {
+    font-size: 15px;
+    margin-right: 8px;
 }
+
+.team-tiles {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.team-tile {
+    width: 38px;
+    height: 38px;
+    margin: 0 10px 10px 0;
+    background-color: var(--panel);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.team-tile-rank {
+    position: absolute;
+    right: -9px;
+    bottom: -9px;
+}
+
+.team-tile-rank .rank-badge {
+    min-width: 21px;
+    height: 21px;
+    padding: 0;
+    font-size: 13px;
+    color: var(--ink);
+    background-color: var(--gold);
+    border-width: 2px;
+    border-radius: 11px;
+}
+
+/* Hover card: beside the hovered stop (EnemyPreview places it), with a pointer on the side facing the stop. */
 
 .preview-card {
-    right: 40px;
-    top: 596px;
+    left: 0;
+    top: 0;
     width: 390px;
+    padding: 22px 16px 10px 16px;
     display: none;
+}
+
+.preview-arrow {
+    position: absolute;
+    left: -21px;
+    width: 30px;
+    height: 30px;
+    margin-top: -15px;
+    rotate: 45deg;
+    background-color: var(--cream);
+    border-color: var(--ink);
+    border-left-width: 3px;
+    border-bottom-width: 3px;
+}
+
+.preview-card--left .preview-arrow {
+    left: auto;
+    right: -21px;
+    border-left-width: 0;
+    border-bottom-width: 0;
+    border-top-width: 3px;
+    border-right-width: 3px;
 }
 
 .team-row {
     flex-direction: row;
     align-items: center;
-    height: 42px;
+    height: 48px;
+    padding: 0 6px;
+    border-radius: 8px;
+}
+
+.team-row--odd {
+    background-color: rgba(26, 20, 38, 0.07);
 }
 
 .team-icon {
-    width: 32px;
-    height: 32px;
-    margin-right: 12px;
+    width: 42px;
+    height: 42px;
+    margin-right: 10px;
+    background-color: var(--panel);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.team-text {
+    flex-grow: 1;
 }
 
 .team-name {
-    flex-grow: 1;
-    font-size: 24px;
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
     color: var(--ink);
     -unity-font-definition: var(--font-title);
 }
 
 .team-class {
-    margin-right: 12px;
-    font-size: 21px;
-    color: var(--text-ink-2);
+    margin: -3px 0 0 0;
+    padding: 0;
+    font-size: 15px;
+    color: #5A4D63;
 }
 
-.team-rank {
-    flex-direction: row;
-    width: 66px;
-    justify-content: flex-end;
+.team-rank .rank-badge {
+    min-width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 18px;
+    color: var(--ink);
+    background-color: var(--gold);
+    border-width: 2px;
+    border-radius: 14px;
+}
+
+.card-reward {
+    margin: 8px 0 0 0;
+    padding: 6px 0 0 0;
+    font-size: 21px;
+    color: #2E8A4A;
+    -unity-font-definition: var(--font-title);
+    border-top-width: 2px;
+    border-color: rgba(26, 20, 38, 0.2);
 }
 
 /* Panels (events, camp, merchant, elite reward) */
@@ -772,5 +1038,11 @@
 /* A white frame on the focused button, only after keyboard or gamepad navigation (FocusRing adds .focus-visible).
    Last in this sheet so it wins over the button rules above; the theme sheet loses to screen sheets. */
 .focus-visible Button:focus {
+    border-color: var(--focus-ring);
+}
+
+/* A stop has no frame of its own: its ground ring shows the focus instead. */
+.focus-visible .stop:focus .stop-ring {
+    display: flex;
     border-color: var(--focus-ring);
 }

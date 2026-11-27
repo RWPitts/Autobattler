@@ -115,6 +115,7 @@ map.stops_to_boss_one,1 stop to the boss
 prep.boss_fight,Boss fight
 map.hint.first,Choose where your run begins.
 map.hint.next,Choose your next stop.
+map.hint.hover,Hover a fight to see its enemies.
 map.legend,Stops
 stop.fight,Fight
 stop.elite,Elite
@@ -125,9 +126,10 @@ stop.boss,Boss
 stop.hint.event,Something strange awaits. You pick how to deal with it.
 stop.hint.merchant,Buy rank 3 units with your gold.
 stop.hint.camp,"Rest to restore hearts, or train for XP."
-preview.title_fight,Enemy team
+preview.title_fight,Fight
 preview.title_elite,Elite team
 preview.title_boss,The boss waits here
+preview.reward_elite,Win: pick 1 of 3 units
 preview.unit_stars,{0} ({1})
 prep.error.not_enough_hearts,Not enough hearts
 merchant.title,Merchant

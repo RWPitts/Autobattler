@@ -103,6 +103,16 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("Pixels across the ring around the stop grows to.")]
         private float arrivalRingSize = 130f;
 
+        [Header("Hover card")]
+        [SerializeField, Min(0f), Tooltip("Pixels between the hovered stop's box and its card.")]
+        private float previewGap = 30f;
+
+        [SerializeField, Min(0f), Tooltip("Pixels the hover card keeps from the screen's edges.")]
+        private float previewMargin = 16f;
+
+        [SerializeField, Min(0f), Tooltip("Pixels the hover card's pointer keeps from the card's top and bottom.")]
+        private float previewArrowInset = 34f;
+
         [Header("Units")]
         [SerializeField, Tooltip("The tint of the enemy units' shapes in the previews.")]
         private Color enemyColor = new Color(1f, 0.35f, 0.35f, 1f);
@@ -139,13 +149,16 @@ namespace Autobattler
         public float ArrivalBurstSeconds => arrivalBurstSeconds;
         public Color ArrivalColor => arrivalColor;
         public float ArrivalRingSize => arrivalRingSize;
+        public float PreviewGap => previewGap;
+        public float PreviewMargin => previewMargin;
+        public float PreviewArrowInset => previewArrowInset;
         public Color EnemyColor => enemyColor;
         public Color PlayerColor => playerColor;
     }
 
     /// <summary>
-    /// The map of the run on one fixed canvas, crossed from the start on the left to the boss on the right: a marker per stop
-    /// (its kind's shape), the curved roads between them (your path in gold, the roads you can take now dashed), your
+    /// The map of the run on one fixed canvas, crossed from the start on the left to the boss on the right: a place per stop
+    /// (its kind's picture standing on the realm), the curved roads between them (your path in gold, the roads you can take now dashed), your
     /// position, the stops you visited or passed by, and the stops you can pick pulsing. Hovering a stop shows its enemy team;
     /// clicking one you can pick hands it to the screen. It only reads the run; <see cref="PlayArrival"/> is the picture of
     /// moving to a stop.
@@ -153,7 +166,11 @@ namespace Autobattler
     public sealed class MapView
     {
         private const string STOP_CLASS = "stop";
-        private const string ICON_CLASS = "stop-icon";
+        private const string RING_CLASS = "stop-ring";
+        private const string RING_GOLD_CLASS = "stop-ring-gold";
+        private const string PLACE_CLASS = "stop-place";
+        private const string TOKEN_CLASS = "stop-token";
+        private const string CHECK_CLASS = "stop-check";
         private const string BOSS_CLASS = "stop--boss";
         private const string PASSED_CLASS = "stop--passed";
         private const string VISITED_CLASS = "stop--visited";
@@ -282,9 +299,11 @@ namespace Autobattler
                 button.AddToClassList(BOSS_CLASS);
             }
 
-            var icon = new VisualElement { pickingMode = PickingMode.Ignore };
-            icon.AddToClassList(ICON_CLASS);
-            button.Add(icon);
+            AddPart(button, PLACE_CLASS);
+            VisualElement ring = AddPart(button, RING_CLASS);
+            AddPart(ring, RING_GOLD_CLASS);
+            AddPart(button, TOKEN_CLASS);
+            AddPart(button, CHECK_CLASS);
 
             float size = layout.DiameterOf(stop.Id);
             Vector2 center = layout.CenterOf(stop.Id, stopsOnFloor);
@@ -293,10 +312,19 @@ namespace Autobattler
 
             StopId id = stop.Id;
             button.clicked += () => Choose(id);
-            button.RegisterCallback<PointerEnterEvent>(_ => preview.ShowStop(stop));
+            button.RegisterCallback<PointerEnterEvent>(_ => preview.ShowStop(stop, button.worldBound));
             button.RegisterCallback<PointerLeaveEvent>(_ => preview.Hide());
             buttons[id] = button;
             return button;
+        }
+
+        /// <summary>Adds one drawn part of a stop (its ring, place, party token or check badge); the USS shows each in its states.</summary>
+        private static VisualElement AddPart(VisualElement parent, string styleClass)
+        {
+            var part = new VisualElement { pickingMode = PickingMode.Ignore };
+            part.AddToClassList(styleClass);
+            parent.Add(part);
+            return part;
         }
 
         private void Choose(StopId id)
