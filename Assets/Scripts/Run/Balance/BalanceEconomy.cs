@@ -29,13 +29,19 @@ namespace Autobattler.Run
         /// <summary>The board size a player has on this floor with only the XP of the fights before it.</summary>
         public static int BoardSizeAtFloor(int floor)
         {
+            return RunRules.BoardSize(PartyLevelAtFloor(floor));
+        }
+
+        /// <summary>The party level a player has on this floor with only the XP of the fights before it (it sets the board size and the shop odds).</summary>
+        public static int PartyLevelAtFloor(int floor)
+        {
             var level = new PartyLevel();
             for (int earlier = 1; earlier < floor; earlier++)
             {
                 level.AddXp(RunRules.FIGHT_XP);
             }
 
-            return level.BoardSize;
+            return level.Level;
         }
 
         /// <summary>The XP a unit fielded for every earlier floor, each a won fight, has earned in fights on this floor.</summary>

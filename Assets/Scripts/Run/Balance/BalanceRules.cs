@@ -23,5 +23,14 @@ namespace Autobattler.Run
 
         /// <summary>The ratio shown when no reference board beats a group.</summary>
         public const int NO_WINNING_BOARD_PERCENT = 999;
+
+        /// <summary>How many random boards the imperfect board check fights every group with, on each measured floor.</summary>
+        public const int RANDOM_BOARDS = 16;
+
+        /// <summary>The seed the random boards are derived from: the same boards on every report, the same for every group on a floor.</summary>
+        public const int RANDOM_BOARD_SEED = 4004;
+
+        /// <summary>The most shop cards a random board rolls while it fills its slots, so a shop with nothing affordable left stops.</summary>
+        public const int RANDOM_BOARD_MAX_ROLLS = 200;
     }
 }

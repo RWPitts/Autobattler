@@ -38,6 +38,7 @@ namespace Autobattler.Run
             AddGroups(text, checker.CheckAll(groups));
             AddEnemyLimits(text, groups);
             AddFormationCheck(text, new FormationCheck(fights).CheckAll(groups));
+            AddRandomBoardCheck(text, new RandomBoardCheck(fights).CheckAll(groups));
             return text.ToString();
         }
 
@@ -271,6 +272,24 @@ namespace Autobattler.Run
             }
 
             text.AppendLine(failed == 0 ? "Every formation loses to at least one group in every stage, on both floors." : failed + " formation(s) beat every group of a stage.");
+        }
+
+        private static void AddRandomBoardCheck(StringBuilder text, List<RandomBoardResult> results)
+        {
+            text.AppendLine().AppendLine("== Imperfect board check: " + BalanceRules.RANDOM_BOARDS + " random boards against every group, each in the " + BalanceRules.TRIALS + " trial formations ==");
+            text.AppendLine("(a board is a random class rotation, shop cards rolled at the party level's odds, every new unit that fits the expected unit gold bought until the board is full, "
+                + "and the gold left spent on training copies of random units; every group on a floor meets the same boards)");
+            text.AppendLine(Pad("group", 18) + Pad("floor", 6) + Pad("won", 13) + Pad("drawn", 11) + Pad("min win", 9) + Pad("max draw", 10) + "result");
+            int failed = 0;
+            foreach (RandomBoardResult result in results)
+            {
+                text.AppendLine(Pad(result.Group.Id, 18) + Pad(result.Floor.ToString(), 6)
+                    + Pad(result.Wins + "/" + result.Fights + " (" + result.WinPercent + "%)", 13) + Pad(result.Draws + " (" + result.DrawPercent + "%)", 11)
+                    + Pad(result.MinWinPercent + "%", 9) + Pad(result.MaxDrawPercent + "%", 10) + (result.Passes ? "ok" : "FAIL"));
+                failed += result.Passes ? 0 : 1;
+            }
+
+            text.AppendLine(failed == 0 ? "Random boards win often enough against every group, with few draws, on both floors." : failed + " group floor(s) fail the imperfect board check.");
         }
 
         /// <summary>The ranks of the group's units on the floor: one number when they all share it, else lowest-highest.</summary>
