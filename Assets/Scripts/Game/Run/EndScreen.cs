@@ -103,10 +103,10 @@ namespace Autobattler
             banner.EnableInClassList(DEFEAT_CLASS, !isWin);
             subtitle.text = GameText.Get(isWin ? "end.victory_sub" : "end.defeat_sub");
             stats.Clear();
-            AddStat("end.floor_reached", run.FloorReached);
-            AddStat("end.fights_won", run.FightsWon);
-            AddStat("end.fights_lost", run.FightsLost);
-            AddStat("end.fights_drawn", run.FightsDrawn);
+            AddStat(GameText.Format("end.stops_travelled", run.FloorReached, RunRules.BOSS_FLOOR));
+            AddStat(GameText.Format("end.fights_won", run.FightsWon));
+            AddStat(GameText.Format("end.fights_lost", run.FightsLost));
+            AddStat(GameText.Format("end.fights_drawn", run.FightsDrawn));
             screen.style.display = DisplayStyle.Flex;
 
             sounds.Play(isWin ? SoundCue.RunVictory : SoundCue.RunDefeat);
@@ -125,9 +125,9 @@ namespace Autobattler
             screen.style.display = DisplayStyle.None;
         }
 
-        private void AddStat(string key, int value)
+        private void AddStat(string text)
         {
-            var label = new Label(GameText.Format(key, value)) { pickingMode = PickingMode.Ignore };
+            var label = new Label(text) { pickingMode = PickingMode.Ignore };
             label.AddToClassList(STAT_CLASS);
             stats.Add(label);
         }

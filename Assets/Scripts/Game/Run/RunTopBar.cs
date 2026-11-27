@@ -3,7 +3,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The top bar of the map and its panels: the floor, the hearts (a heart icon with the number), and the gold.</summary>
+    /// <summary>The top bar of the map and its panels: the stops to the boss, the hearts (a heart icon with the number), and the gold.</summary>
     public sealed class RunTopBar
     {
         private readonly VisualElement bar;
@@ -37,12 +37,10 @@ namespace Autobattler
             bar.style.display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        /// <summary>Shows the run's floor, hearts and gold. Hearts and gold change with their feedback after the first call.</summary>
+        /// <summary>Shows the stops to the boss, the hearts and the gold. Hearts and gold change with their feedback after the first call.</summary>
         public void Refresh(RunState run)
         {
-            floorLabel.text = run.Position.HasValue
-                ? GameText.Format("map.floor_of", run.Position.Value.Floor, RunRules.BOSS_FLOOR)
-                : GameText.Get("map.floor_start");
+            floorLabel.text = StopsToBoss.Text(run.Position.HasValue ? run.Position.Value.Floor : 0);
             hearts.Update(run.Hearts);
             Gold.Show(run.Prep.Gold);
         }

@@ -294,7 +294,9 @@ reward; every other result returns to the map.
 
 **The map** (`ActMap`, 13 floors of 3 or 4 stops plus the boss on floor 14) is made once from the seed by `ActMapGenerator`.
 Each stop links to 1 or 2 stops of the next floor, drawn as one non-crossing staircase per floor pair (`MapLinker`), so every
-stop is reachable from floor 1 and leads to the boss. `StopTypePlanner` sets floors 1-3 to fights and floor 13 to camps.
+stop is reachable from floor 1 and leads to the boss. A link may climb or drop at most a third of the floor's height (a stop's
+place on its floor is `(index + 0.5) / stops`; `RunRules.LINK_SHIFT_PARTS`, `MapLinker.IsWithinOneRow`), so the curved roads
+on screen stay clear of the stops they pass; links into the boss are free. `StopTypePlanner` sets floors 1-3 to fights and floor 13 to camps.
 `ElitePlacer` puts elites on single stops of floors 4 to 12 (never a whole floor) so that the player picks how many to meet:
 the safest path from floor 1 to the boss meets exactly 1 elite and the riskiest meets 3 or 4. It first adds elites on random
 stops of paths that have none until every path has one (so the safest path ends with exactly 1), then adds more on random stops
@@ -310,7 +312,7 @@ from every floor-4 stop; 40-60 percent fights); a map that fails is thrown away 
 rolls (elite offers, merchant offers, an event's random unit) and each fight get streams derived from it (`RunSeeds`). The same
 seed and the same actions give the same run, across a save and load (`SeededRandom.State` / `FromState` carry a generator over).
 
-**Saving.** `RunState.Save()` returns a `RunSaveData` (plain data: `PrepSaveData`, `MapSaveData`, offers, the seed, position, hearts, the fallen units of a pending Fallen step,
+**Saving.** `RunState.Save()` returns a `RunSaveData` (plain data: `PrepSaveData`, `MapSaveData`, offers, the seed, position, the walked path (`RunState.Path`, one stop per floor, saved as `pathFloors` and `pathIndices` and checked by `RunSaveCodec`), hearts, the fallen units of a pending Fallen step,
 stats, `version` = `RunRules.SAVE_VERSION`, and the state of both random generators). The game layer writes it with
 `JsonUtility.ToJson` and reads it back with `JsonUtility.FromJson<RunSaveData>`; the fields are public because that is what it
 reads. Unity's JSON writes a null string as an empty one, so an empty id in a save means none. `Load` throws `RunSaveException` for
@@ -385,8 +387,8 @@ loads the Map, stays in prep for the boss, or opens the Fallen screen after a lo
 | `Run/RunContentAsset.cs`, `Run/EnemyGroupAsset.cs`, `Run/EnemyGroupCatalogAsset.cs`, `Run/EventAsset.cs`, `Run/EventChoiceEntry.cs`, `Run/EventEffectEntry.cs`, `Run/EventCatalogAsset.cs` | The content assets and their conversion to the 4a plain data. |
 | `Run/MapScene.cs` | The Map scene's controller: builds the screens, shows the one the run's phase asks for, plays the arrival at a stop, and holds the screen for a moment after an action so its feedback can be seen. |
 | `Run/StartScreen.cs`, `Run/ConfirmDialog.cs`, `Run/EndScreen.cs` | The start screen, the "are you sure" card (a new run over a save), and the end screens. |
-| `Run/MapView.cs`, `Run/MapLayout.cs`, `Run/MapLayoutSettings.cs`, `Run/MapScroller.cs`, `Run/MapLinksLayer.cs`, `Run/StopKinds.cs`, `Run/EnemyPreview.cs`, `Run/EnemyTeamCard.cs` | The map: where each stop is drawn (plain maths from `MapLayoutSettings`' spacing fields: 14 floors one above the other with clear space between them, the stops of a floor spread evenly in order so links never cross or run through another stop), the scroll view it sits in (`MapScroller`: opens on the player's floor, glides up as the player advances, scrolls with the wheel and by dragging the empty map; the legend, boss card, preview and top bar stay fixed), the links (`Painter2D`), the stop kinds' names and style classes, and the boss card and the hover card with an enemy team (shape, name, class, stars). |
-| `Run/RunTopBar.cs`, `Run/HeartsView.cs` | The floor, the hearts and the gold of the Map; the hearts counter, a heart icon with the number (also used in the prep top bar and on the result and Fallen screens). |
+| `Run/MapView.cs`, `Run/MapLayout.cs`, `Run/MapLayoutSettings.cs`, `Run/MapFitter.cs`, `Run/MapRoads.cs`, `Run/MapRoad.cs`, `Run/MapRoadsLayer.cs`, `Run/RoadStroke.cs`, `Run/RoadDots.cs`, `Run/StopKinds.cs`, `Run/EnemyPreview.cs`, `Run/EnemyTeamCard.cs` | The map: one realm on a fixed 1920x1080 canvas, crossed left to right (plain maths from `MapLayoutSettings`: the start point on the left, the 13 floors as evenly spaced columns, a floor's stops spread top to bottom in order with a fixed nudge each, the boss alone on the right), shown on one screen with no scrolling (`MapFitter` scales the canvas to fit the screen and centres it). The roads are curves (`MapRoads` builds them, `MapRoadsLayer` draws them with `Painter2D`): the walked path in gold, the roads you can take now dashed, the roads ahead dotted and the ones left behind faded; the stops show visited and passed states. Also the stop kinds' names and style classes, and the boss card and the hover card with an enemy team (shape, name, class, stars). |
+| `Run/RunTopBar.cs`, `Run/StopsToBoss.cs`, `Run/HeartsView.cs` | The stops to the boss ("14 stops to the boss", also in the prep top bar, which says "Boss fight" at the boss), the hearts and the gold of the Map; the hearts counter, a heart icon with the number (also used in the prep top bar and on the result and Fallen screens). |
 | `FallenScreen.cs`, `HealEffect.cs`, `BattleNext.cs` | The Fallen screen of the Battle scene (a row per fallen unit with Bring back and Let go, the hearts left, Confirm); the green flash of a heal; where the Battle scene goes after a result. |
 | `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp, the merchant and the elite reward (three unit cards with a rank badge, the hover inspector, your army under them), and the messages for refused actions. |
 | `Run/StopFeedback.cs`, `Run/PanelFloatText.cs` | What the stop panels play when the player acts; the rising text. |
@@ -397,7 +399,7 @@ the run's prep state or on the shared panel when the scene unloads (`PrepScreen.
 
 | Folder | What is in it |
 | --- | --- |
-| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, map, panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, rank badges and the toast) and `Hearts.uss` (the hearts counter, shared with the prep top bar and the result and Fallen screens). |
+| `UI/Run/` | `Map.uxml` and `Run.uss` (the Map scene's UI: start screen, the map (a `map-view` that fills the screen and holds the scaled `map-canvas`), panels, end screen, the inspector, the confirm card; it builds on `Prep.uss` for chips, cards, rank badges and the toast) and `Hearts.uss` (the hearts counter, shared with the prep top bar and the result and Fallen screens). |
 | `Scenes/Map.unity` | The Map scene: a camera, the event system, the sounds and `MapUI` (the UI document and `MapScene`). |
 
 ## Balance report (the fix pass after the design review)

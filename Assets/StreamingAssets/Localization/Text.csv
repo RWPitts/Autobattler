@@ -110,9 +110,9 @@ start.save_old,Your saved run is from an older version of the game and cannot co
 confirm.new_run,Start a new run? Your saved run will be lost.
 confirm.new_run.yes,New Run
 common.cancel,Cancel
-floor.label,Floor {0}
-map.floor_of,Floor {0} / {1}
-map.floor_start,Start
+map.stops_to_boss,{0} stops to the boss
+map.stops_to_boss_one,1 stop to the boss
+prep.boss_fight,Boss fight
 map.hint.first,Choose where your run begins.
 map.hint.next,Choose your next stop.
 map.legend,Stops
@@ -153,7 +153,7 @@ end.victory,Act 1 cleared
 end.victory_sub,The boss has fallen.
 end.defeat,Defeat
 end.defeat_sub,Every unit has fallen.
-end.floor_reached,Floor reached: {0}
+end.stops_travelled,Stops travelled: {0} of {1}
 end.fights_won,Fights won: {0}
 end.fights_lost,Fights lost: {0}
 end.fights_drawn,Fights drawn: {0}

@@ -1118,12 +1118,48 @@ MonoBehaviour:
   menus: {fileID: 32194367}
   toastSeconds: 1.8
   map:
-    dimLinkColor: {r: 0.36, g: 0.34, b: 0.58, a: 1}
-    dimLinkWidth: 3
-    openLinkColor: {r: 0.949, g: 0.702, b: 0.239, a: 0.9}
-    openLinkWidth: 5
-    arrivalLinkColor: {r: 1, g: 0.945, b: 0.839, a: 1}
-    arrivalLinkWidth: 7
+    roadDirt:
+      color: {r: 0.2, g: 0.353, b: 0.169, a: 0.36}
+      width: 17
+    behindRoadDirt:
+      color: {r: 0.2, g: 0.353, b: 0.169, a: 0.22}
+      width: 17
+    roadBed:
+      color: {r: 0.706, g: 0.553, b: 0.345, a: 0.85}
+      width: 10.5
+    behindRoadBed:
+      color: {r: 0.706, g: 0.553, b: 0.345, a: 0.5}
+      width: 10.5
+    behindDots:
+      color: {r: 1, g: 0.945, b: 0.839, a: 0.22}
+      size: 3
+      spacing: 10
+    aheadDots:
+      color: {r: 1, g: 0.945, b: 0.839, a: 0.8}
+      size: 4.4
+      spacing: 11
+    dotTrimStart: 24
+    dotTrimEnd: 28
+    bossTrimEnd: 60
+    pathInk:
+      color: {r: 0.102, g: 0.078, b: 0.149, a: 1}
+      width: 16
+    pathGold:
+      color: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+      width: 10
+    pathShine:
+      color: {r: 1, g: 0.89, b: 0.604, a: 0.8}
+      width: 2.6
+    openInk:
+      color: {r: 0.102, g: 0.078, b: 0.149, a: 1}
+      width: 13
+    openGold:
+      color: {r: 1, g: 0.827, b: 0.431, a: 1}
+      width: 6.5
+    openDashLength: 16
+    openGapLength: 14
+    openTrimStart: 34
+    openTrimEnd: 40
     pulsePeriodSeconds: 1.2
     pulseScale: 1.12
     arrivalFillSeconds: 0.45
@@ -1135,20 +1171,18 @@ MonoBehaviour:
     arrivalBurstSeconds: 0.6
     arrivalColor: {r: 1, g: 0.827, b: 0.431, a: 1}
     arrivalRingSize: 130
-    scrollFocusFromBottom: 0.35
-    scrollSeconds: 0.6
-    wheelScrollStep: 150
     enemyColor: {r: 1, g: 0.35, b: 0.35, a: 1}
     playerColor: {r: 0.3, g: 0.55, b: 1, a: 1}
   mapLayout:
-    width: 1000
-    sideMargin: 80
-    floorSpacing: 170
-    topMargin: 80
-    startDistance: 170
-    bottomMargin: 40
-    jitterX: 16
-    jitterY: 8
+    startPoint: {x: 58, y: 572}
+    firstFloorX: 145
+    lastFloorX: 1530
+    bandTop: 250
+    bandBottom: 900
+    nudgeX: 16
+    nudgeY: 20
+    bossCenter: {x: 1732, y: 600}
+    roadBend: 0.25
   hearts:
     dipSeconds: 0.4
     dipScale: 0.7

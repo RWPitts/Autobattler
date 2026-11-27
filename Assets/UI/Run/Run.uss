@@ -117,42 +117,20 @@
 
 /* Map */
 
-/* The map scrolls up and down inside this view, under the top bar and between the legend and the boss card. It is 16px wider than
-   the canvas so the scroll bar sits beside the map and the map stays centred. */
-.map-scroll {
+/* The map fills the screen; MapFitter scales its fixed 1920x1080 canvas to fit and centres it. */
+.map-view {
     position: absolute;
-    left: 460px;
-    top: 104px;
-    width: 1016px;
-    height: 960px;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
 }
 
-/* The canvas's width and height come from the map's layout settings (MapView). */
+/* The canvas's width and height come from the map's layout (MapView); MapFitter scales it from its top-left corner. */
 .map-canvas {
+    position: absolute;
     flex-shrink: 0;
-}
-
-/* The scroll bar, in the dark of the rest of the screen instead of the default light grey. */
-.map-scroll .unity-scroller--vertical {
-    width: 16px;
-    background-color: var(--panel-deep);
-}
-
-.map-scroll .unity-scroller__low-button,
-.map-scroll .unity-scroller__high-button {
-    background-color: var(--button);
-    border-color: var(--button);
-}
-
-.map-scroll .unity-base-slider__tracker {
-    background-color: var(--panel-deep);
-    border-color: var(--panel-deep);
-}
-
-.map-scroll .unity-base-slider__dragger {
-    background-color: var(--button-hover);
-    border-color: var(--button-hover);
-    border-radius: 6px;
 }
 
 .map-roads {

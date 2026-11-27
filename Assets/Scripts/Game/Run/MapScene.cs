@@ -89,6 +89,7 @@ namespace Autobattler
             startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun, menus.OpenOptions, menus.QuitGame);
             preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor);
             mapView = new MapView(root.Q("map-canvas"), map, mapLayout, preview, effects, sounds, ChooseStop);
+            new MapFitter(root.Q("map-view"), root.Q("map-canvas"));
             BuildLegend(root.Q("legend"));
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
