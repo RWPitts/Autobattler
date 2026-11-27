@@ -15,7 +15,7 @@ namespace Autobattler.Tests
 
         private List<GroupBalance> results;
 
-        [SetUp]
+        [OneTimeSetUp]
         public void MeasureTheGroups()
         {
             var content = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
@@ -44,7 +44,7 @@ namespace Autobattler.Tests
             var fights = new BalanceFights(content.Units.BuildCatalog(), content.Units.DefinitionOf);
             List<FormationResult> formationResults = new FormationCheck(fights).CheckAll(content.Groups.BuildCatalog());
 
-            Assert.That(formationResults.Count, Is.EqualTo(5 * 2 * 4), "5 stages, 2 floors, 4 formations");
+            Assert.That(formationResults.Count, Is.EqualTo(4 * 2 * 4), "4 stages, 2 floors, 4 formations");
             foreach (FormationResult result in formationResults)
             {
                 Assert.IsTrue(result.Passes, result.Formation + " beats every group of the " + result.Stage + " on floor " + result.Floor + " (unit gold " + result.ExpectedUnitGold + ")");

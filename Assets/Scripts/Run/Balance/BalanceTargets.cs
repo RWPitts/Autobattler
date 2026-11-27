@@ -7,8 +7,8 @@ namespace Autobattler.Run
     {
         private static readonly BalanceBand[] BANDS =
         {
-            new BalanceBand(BalanceTier.Early, 40, 70),
-            new BalanceBand(BalanceTier.Mid, 55, 80),
+            new BalanceBand(BalanceTier.Early, 20, 55),
+            new BalanceBand(BalanceTier.Mid, 40, 75),
             new BalanceBand(BalanceTier.Late, 65, 90),
             new BalanceBand(BalanceTier.Elite, 85, 110),
             new BalanceBand(BalanceTier.Boss, 95, 115),

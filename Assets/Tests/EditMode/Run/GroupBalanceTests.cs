@@ -14,8 +14,8 @@ namespace Autobattler.Run.Tests
             return new BalanceFights(CATALOG, BalanceTestUnits.Definition);
         }
 
-        [TestCase(BalanceTier.Early, 40, 70)]
-        [TestCase(BalanceTier.Mid, 55, 80)]
+        [TestCase(BalanceTier.Early, 20, 55)]
+        [TestCase(BalanceTier.Mid, 40, 75)]
         [TestCase(BalanceTier.Late, 65, 90)]
         [TestCase(BalanceTier.Elite, 85, 110)]
         [TestCase(BalanceTier.Boss, 95, 115)]
@@ -87,11 +87,11 @@ namespace Autobattler.Run.Tests
             EnemyGroup group = BalanceTestUnits.Group("g", GroupKind.Normal, GroupStage.Early, ("paladin", 1));
             var win = new ReferenceWin(ReferenceArchetype.All[0], new[] { new BoardUnit(CATALOG.Find("paladin"), 1), new BoardUnit(CATALOG.Find("barbarian"), 2, 2) });
 
-            var result = new GroupBalance(group, 3, 17, 4, win);
+            var result = new GroupBalance(group, 3, 30, 4, win);
 
             Assert.That(win.Gold, Is.EqualTo(5), "2 gold for the paladin, 1 gold and two training copies for the barbarian");
-            Assert.That(result.RatioPercent, Is.EqualTo(29), "5 over 17 is 29.4 percent");
-            Assert.That(result.IsInBand, Is.False, "below the 40 to 70 band");
+            Assert.That(result.RatioPercent, Is.EqualTo(17), "5 over 30 is 16.7 percent");
+            Assert.That(result.IsInBand, Is.False, "below the 20 to 55 band");
             Assert.That(new GroupBalance(group, 3, 10, 4, win).IsInBand, Is.True, "50 percent");
         }
 

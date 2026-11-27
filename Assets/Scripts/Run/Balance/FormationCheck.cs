@@ -4,8 +4,8 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The formation check: no single formation may beat every group of a stage. For each stage (early, mid and late
-    /// groups, early and late elites) and each of its two measured floors, every <see cref="ReferenceFormation"/> must
+    /// The formation check: no single formation may beat every group of a stage. For each stage (mid and late groups,
+    /// early and late elites; the early groups are left out so the early game stays forgiving) and each of its two measured floors, every <see cref="ReferenceFormation"/> must
     /// lose to at least one group of the stage when a player has the unit gold and the ranks the report expects on that
     /// floor. A formation beats a group when the board of some reference archetype, spent up to the expected unit gold and
     /// stood in the formation, wins against it (and wins again mirrored left to right).
@@ -69,7 +69,6 @@ namespace Autobattler.Run
         {
             var stages = new List<FormationStage>
             {
-                new FormationStage("early groups", groups.NormalGroups(GroupStage.Early)),
                 new FormationStage("mid groups", groups.NormalGroups(GroupStage.Mid)),
                 new FormationStage("late groups", groups.NormalGroups(GroupStage.Late)),
                 new FormationStage("early elites", groups.EliteGroups(GroupStage.Early)),
