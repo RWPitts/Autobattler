@@ -260,14 +260,14 @@
     border-color: var(--cream);
 }
 
-/* Party token: 137.5x178, ground point (66.4, 129.8). */
+/* Party token: 69x89, ground point (33.2, 85.2): its feet. */
 .stop-token {
     position: absolute;
     display: none;
-    left: -30px;
-    top: -94px;
-    width: 138px;
-    height: 178px;
+    left: 3px;
+    top: -49px;
+    width: 69px;
+    height: 89px;
     background-image: url("../../Art/Map/Temp_PartyToken.png");
     -unity-background-scale-mode: stretch-to-fill;
 }
@@ -278,6 +278,11 @@
 
 .stop--current .stop-place {
     display: none;
+}
+
+/* The throne stays under the party on the boss stop. */
+.stop--boss.stop--current .stop-place {
+    display: flex;
 }
 
 .stop--current .stop-ring {
@@ -294,8 +299,8 @@
 }
 
 .stop--boss.stop--current .stop-token {
-    left: 4px;
-    top: -60px;
+    left: 37px;
+    top: -15px;
 }
 
 /* Visited check: 26x26, centred 28 right of and 13 above the ground point. */
