@@ -288,6 +288,11 @@
     background-color: rgba(242, 179, 61, 0.25);
 }
 
+.stop--boss.stop--current .stop-ring {
+    left: 24px;
+    top: 56px;
+}
+
 .stop--boss.stop--current .stop-token {
     left: 4px;
     top: -60px;
