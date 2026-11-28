@@ -7,8 +7,8 @@ namespace Autobattler.Run
     /// <summary>Turns the units on the board into the player's team (team A) for a fight.</summary>
     internal static class TeamBuilder
     {
-        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A Wounded unit starts the fight Wounded.</summary>
-        public static TeamSetup Build(Roster roster, Func<string, UnitDefinition> definitionOf)
+        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A Wounded unit starts the fight Wounded, and a promoted unit fights with its branch move.</summary>
+        public static TeamSetup Build(Roster roster, Func<string, MoveForm, UnitDefinition> definitionOf)
         {
             if (definitionOf == null)
             {
@@ -19,7 +19,7 @@ namespace Autobattler.Run
             foreach (Slot slot in FightOrder(roster))
             {
                 OwnedUnit unit = roster.Get(slot);
-                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id), unit.Rank, slot.Cell, null, unit.IsWounded));
+                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell, null, unit.IsWounded));
             }
 
             return new TeamSetup(placements);

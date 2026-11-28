@@ -36,7 +36,7 @@ namespace Autobattler.Run.Tests
             Dictionary<string, UnitDefinition> definitions = Definitions();
             var asked = new List<string>();
 
-            TeamSetup team = prep.BuildTeam(id =>
+            TeamSetup team = prep.BuildTeam((id, form) =>
             {
                 asked.Add(id);
                 return definitions[id];
@@ -66,7 +66,7 @@ namespace Autobattler.Run.Tests
             MoveOk(prep, Bench(2), Board(1, 0));
             Dictionary<string, UnitDefinition> definitions = Definitions();
 
-            TeamSetup team = prep.BuildTeam(id => definitions[id]);
+            TeamSetup team = prep.BuildTeam((id, form) => definitions[id]);
 
             Assert.That(team.Placements[0].Cell, Is.EqualTo(new Cell(1, 0)));
             Assert.That(team.Placements[1].Cell, Is.EqualTo(new Cell(6, 0)));
@@ -79,7 +79,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep();
             BuyUnits(prep, UnitId(prep, 0), 1);
 
-            TeamSetup team = prep.BuildTeam(id => Definitions()[id]);
+            TeamSetup team = prep.BuildTeam((id, form) => Definitions()[id]);
 
             Assert.That(team.Placements.Count, Is.EqualTo(0));
         }
@@ -98,7 +98,7 @@ namespace Autobattler.Run.Tests
             MoveOk(prep, Bench(0), Board(3, 2));
             var strong = new UnitDefinition("strong", 500, 50);
             var weak = new UnitDefinition("weak", 10, 1);
-            TeamSetup teamA = prep.BuildTeam(id => strong);
+            TeamSetup teamA = prep.BuildTeam((id, form) => strong);
             var teamB = new TeamSetup(new[] { new UnitPlacement(weak, 1, new Cell(3, 3)) });
 
             BattleResult result = BattleEngine.Simulate(1, teamA, teamB);

@@ -382,7 +382,7 @@ namespace Autobattler.Run.Tests
             PlaceUnit(run, BoardSlot(3, 0), 1, "Ranger2");
             PlaceUnit(run, BoardSlot(0, 1), 1, "Paladin1");
             var hp = new Dictionary<string, int> { { "Wizard3", 40 }, { "Ranger2", 1000000 }, { "Paladin1", 40 } };
-            TeamSetup teamA = run.Prep.BuildTeam(id => new UnitDefinition(id, hp[id], 1, attackRange: 1));
+            TeamSetup teamA = run.Prep.BuildTeam((id, form) => new UnitDefinition(id, hp[id], 1, attackRange: 1));
             var shooter = new UnitDefinition("Shooter", 1000000, 500, attackRange: 6);
             var teamB = new TeamSetup(new[]
             {

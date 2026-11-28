@@ -93,7 +93,7 @@ namespace Autobattler
 
             if (source.IsBench)
             {
-                var placement = new UnitPlacement(loop.Catalog.DefinitionOf(dragged.Entry.Id), dragged.Rank, target);
+                var placement = new UnitPlacement(loop.Catalog.DefinitionOf(dragged.Entry.Id, dragged.Form), dragged.Rank, target);
                 return HypotheticalPlacement.WithBenchUnitPlaced(team, placement);
             }
 

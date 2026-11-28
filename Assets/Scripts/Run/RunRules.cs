@@ -35,6 +35,12 @@ namespace Autobattler.Run
         public const int SELL_RANK_OFFSET = 3;
         public const int SELL_RANK_DIVISOR = 4;
 
+        /// <summary>The rank at which a unit may pick one of its 2 promotion branches, which reshapes its own move.</summary>
+        public const int PROMOTION_RANK = 4;
+
+        /// <summary>The rank at which a promoted unit's branch becomes its mastered move.</summary>
+        public const int MASTERY_RANK = 7;
+
         /// <summary>The minimum rank a recruit joins at.</summary>
         public const int RECRUIT_RANK = 2;
 

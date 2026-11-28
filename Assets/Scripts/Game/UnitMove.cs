@@ -1,0 +1,59 @@
+using System;
+using System.Collections.Generic;
+using Autobattler.Simulation;
+using UnityEngine;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// A unit's move as set in the Inspector: an ability (name, targeting and effects) or a passive, as a promotion
+    /// branch reshapes it. An empty move (no effects and no passive) means the branch keeps the unit's base move.
+    /// </summary>
+    [Serializable]
+    public sealed class UnitMove
+    {
+        [SerializeField, Tooltip("Text key of the move's ability name in Text.csv. Unused when the effects list is empty.")]
+        private string nameKey;
+
+        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline, a summon with Self.")]
+        private AbilityTargeting targeting;
+
+        [SerializeField, Tooltip("What the ability does, in order. Leave empty for a passive move.")]
+        private List<AbilityEffectEntry> effects = new List<AbilityEffectEntry>();
+
+        [SerializeField, Tooltip("The passive the move gives instead of an ability, or None for an ability move.")]
+        private UnitPassive passive;
+
+        [SerializeField, Min(0), Tooltip("The passive's number at rank 1 (ranks scale it), for the passives that have one.")]
+        private int passiveAmount;
+
+        public UnitPassive Passive => passive;
+        public int PassiveAmount => passiveAmount;
+
+        /// <summary>True when nothing is set, so the unit keeps its base move.</summary>
+        public bool IsEmpty => (effects == null || effects.Count == 0) && passive == UnitPassive.None;
+
+        /// <summary>The simulation ability, or null for a passive move.</summary>
+        public AbilityDefinition ToAbility()
+        {
+            return BuildAbility(nameKey, targeting, effects);
+        }
+
+        /// <summary>An ability from Inspector fields, or null when there are no effects. Shared with the unit's base move.</summary>
+        internal static AbilityDefinition BuildAbility(string nameKey, AbilityTargeting targeting, List<AbilityEffectEntry> effects)
+        {
+            if (effects == null || effects.Count == 0)
+            {
+                return null;
+            }
+
+            var built = new AbilityEffect[effects.Count];
+            for (int i = 0; i < built.Length; i++)
+            {
+                built[i] = effects[i].ToEffect();
+            }
+
+            return new AbilityDefinition(nameKey, targeting, built);
+        }
+    }
+}

@@ -21,5 +21,14 @@ namespace Autobattler.Run
 
         /// <summary>The Recruit dice have no rolls left this prep.</summary>
         NoRollsLeft,
+
+        /// <summary>The unit is below <see cref="RunRules.PROMOTION_RANK"/>, so it cannot pick a branch yet.</summary>
+        NotPromotable,
+
+        /// <summary>The unit already picked its branch; a pick is for good.</summary>
+        AlreadyPromoted,
+
+        /// <summary>The branch is not one of the 2 a unit can pick.</summary>
+        NoSuchBranch,
     }
 }

@@ -198,7 +198,7 @@ namespace Autobattler.Run
         /// <summary>
         /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/> (a unit of the same
         /// kind in another slot): the target gains the training XP plus everything the copy stood for, and the copy is
-        /// used up.
+        /// used up. The target keeps its own promotion branch; one with none takes the copy's.
         /// </summary>
         internal PrepResult Train(Slot copy, Slot target, out TrainInfo info)
         {
@@ -209,7 +209,13 @@ namespace Autobattler.Run
             }
 
             OwnedUnit trained = Get(target);
-            trained.MergeSellPriceLimit(Get(copy));
+            OwnedUnit source = Get(copy);
+            trained.MergeSellPriceLimit(source);
+            if (trained.Branch == PromotionBranch.None)
+            {
+                trained.Promote(source.Branch);
+            }
+
             trained.AddXp(info.XpGained);
             Write(copy, null);
             return PrepResult.Ok;
@@ -249,7 +255,10 @@ namespace Autobattler.Run
 
             int gained = RunRules.TRAIN_XP + source.TotalXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
-            info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter);
+            PromotionBranch branchAfter = trained.Branch != PromotionBranch.None ? trained.Branch : source.Branch;
+            bool unlocksPromotion = trained.Rank < RunRules.PROMOTION_RANK && rankAfter >= RunRules.PROMOTION_RANK && branchAfter == PromotionBranch.None;
+            bool masters = trained.Rank < RunRules.MASTERY_RANK && rankAfter >= RunRules.MASTERY_RANK && branchAfter != PromotionBranch.None;
+            info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPromotion, masters);
             return PrepResult.Ok;
         }
     }

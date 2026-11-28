@@ -59,5 +59,8 @@ namespace Autobattler.Run
         public int benchIndex;
         public int column;
         public int row;
+
+        /// <summary>The unit's <see cref="PromotionBranch"/> as a number: 0 none, 1 first, 2 second. Saves from before promotions have 0.</summary>
+        public int branch;
     }
 }

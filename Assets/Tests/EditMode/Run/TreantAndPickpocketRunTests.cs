@@ -109,7 +109,7 @@ namespace Autobattler.Run.Tests
             PlaceUnit(run, BoardSlot(3, 0), 1, "Keeper");
             var treant = new UnitDefinition("Treant", 40, 1, critEvery: 0);
             var keeper = new UnitDefinition("Keeper", 100000, 1, attackRange: 6, critEvery: 0, maxMana: 10, ability: new AbilityDefinition("Summon", AbilityTargeting.Self, AbilityEffect.Summon(treant)));
-            TeamSetup teamA = run.Prep.BuildTeam(id => keeper);
+            TeamSetup teamA = run.Prep.BuildTeam((id, form) => keeper);
             var teamB = new TeamSetup(new[] { new UnitPlacement(new UnitDefinition("Shooter", 100000, 30, attackRange: 6, critEvery: 0, passive: UnitPassive.Deadeye), 1, new Cell(3, 5)) });
 
             BattleResult result = BattleEngine.Simulate(3, teamA, teamB);
@@ -134,7 +134,7 @@ namespace Autobattler.Run.Tests
             PlaceUnit(run, BoardSlot(3, 0), 1, "Keeper");
             var treant = new UnitDefinition("Treant", 100000, 1, critEvery: 0);
             var keeper = new UnitDefinition("Keeper", 50, 1, attackRange: 6, critEvery: 0, maxMana: 10, ability: new AbilityDefinition("Summon", AbilityTargeting.Self, AbilityEffect.Summon(treant)));
-            TeamSetup teamA = run.Prep.BuildTeam(id => keeper);
+            TeamSetup teamA = run.Prep.BuildTeam((id, form) => keeper);
             var teamB = new TeamSetup(new[] { new UnitPlacement(new UnitDefinition("Shooter", 100000, 30, attackRange: 6, critEvery: 0), 1, new Cell(3, 5)) });
 
             BattleResult result = BattleEngine.Simulate(3, teamA, teamB);

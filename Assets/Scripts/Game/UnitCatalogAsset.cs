@@ -52,9 +52,16 @@ namespace Autobattler
         /// <exception cref="KeyNotFoundException">Neither list has a unit with this id.</exception>
         public UnitDefinition DefinitionOf(string id)
         {
+            return DefinitionOf(id, MoveForm.Base);
+        }
+
+        /// <summary>The simulation stats of the unit with this id, with the move of a promotion form (a player's unit). Enemies use the base move.</summary>
+        /// <exception cref="KeyNotFoundException">Neither list has a unit with this id.</exception>
+        public UnitDefinition DefinitionOf(string id, MoveForm form)
+        {
             UnitAsset unit = FindIn(units, id) ?? FindIn(monsters, id)
                 ?? throw new KeyNotFoundException("The unit catalog " + name + " has no unit or monster with the id " + id + ".");
-            return unit.ToDefinition();
+            return unit.ToDefinition(form);
         }
 
         private static UnitAsset FindIn(List<UnitAsset> list, string id)

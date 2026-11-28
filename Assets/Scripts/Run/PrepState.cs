@@ -70,6 +70,9 @@ namespace Autobattler.Run
         /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>), so a screen can show what happened.</summary>
         public event Action<TrainInfo> OnTrained;
 
+        /// <summary>Raised after <see cref="OnChanged"/> when a unit picked its promotion branch (<see cref="PromoteUnit"/>), with its slot.</summary>
+        public event Action<Slot> OnPromoted;
+
         /// <summary>Raised after <see cref="OnChanged"/> for every unit on the board that ranked up from a fight (<see cref="CompleteFight"/>), with its slot and new rank.</summary>
         public event Action<Slot, int> OnRankedUp;
 
@@ -320,6 +323,51 @@ namespace Autobattler.Run
             return roster.CheckTrain(copy, target, out preview);
         }
 
+        /// <summary>
+        /// Gives the unit in a slot the promotion branch the player picked, which reshapes its own move. A unit may pick
+        /// once it reaches <see cref="RunRules.PROMOTION_RANK"/>, any time during prep, and only once.
+        /// </summary>
+        public PrepResult PromoteUnit(Slot slot, PromotionBranch branch)
+        {
+            PrepResult result = CheckPromote(slot, branch);
+            if (result == PrepResult.Ok)
+            {
+                roster.Get(slot).Promote(branch);
+                NotifyChanged();
+                OnPromoted?.Invoke(slot);
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="PromoteUnit"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckPromote(Slot slot, PromotionBranch branch)
+        {
+            PrepResult check = Roster.Validate(slot);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            OwnedUnit unit = roster.Get(slot);
+            if (unit == null)
+            {
+                return PrepResult.EmptySlot;
+            }
+
+            if (branch != PromotionBranch.First && branch != PromotionBranch.Second)
+            {
+                return PrepResult.NoSuchBranch;
+            }
+
+            if (unit.Branch != PromotionBranch.None)
+            {
+                return PrepResult.AlreadyPromoted;
+            }
+
+            return unit.CanPromote ? PrepResult.Ok : PrepResult.NotPromotable;
+        }
+
         /// <summary>Pays for 3 new cards; it clears the freeze.</summary>
         public PrepResult Reroll()
         {
@@ -450,9 +498,9 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
-        /// <summary>The board as team A for a fight, each unit keeping its rank and cell.</summary>
-        /// <param name="definitionOf">Turns a catalog id into the unit's stats (the game layer supplies it).</param>
-        public TeamSetup BuildTeam(Func<string, UnitDefinition> definitionOf)
+        /// <summary>The board as team A for a fight, each unit keeping its rank, cell and promoted move.</summary>
+        /// <param name="definitionOf">Turns a catalog id and the unit's move form into the unit's stats and move (the game layer supplies it).</param>
+        public TeamSetup BuildTeam(Func<string, MoveForm, UnitDefinition> definitionOf)
         {
             return TeamBuilder.Build(roster, definitionOf);
         }

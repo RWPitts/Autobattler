@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// One kind of unit as data: its name, class, origin, cost, 1-star stats, ability and body sprite.
-    /// <see cref="ToDefinition"/> turns it into what the simulation fights with.
+    /// One kind of unit as data: its name, class, origin, cost, rank-1 stats, move, 2 promotion branches and body
+    /// sprite. <see cref="ToDefinition(MoveForm)"/> turns it into what the simulation fights with.
     /// </summary>
     [CreateAssetMenu(fileName = "Unit", menuName = "Autobattler/Unit")]
     public sealed class UnitAsset : ScriptableObject
@@ -22,7 +22,7 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the unit's origin name in Text.csv. Leave empty for none: origins are not designed yet.")]
         private string originKey;
 
-        [SerializeField, Range(1, RunRules.PRICE_TIERS), Tooltip("Shop price in gold, and the gold a one-star copy sells for.")]
+        [SerializeField, Range(1, RunRules.PRICE_TIERS), Tooltip("Shop price in gold, and the gold a rank-1 copy sells for.")]
         private int cost = 1;
 
         [SerializeField, Tooltip("The sprite drawn for the unit. Temp_ shapes stand in until real art arrives.")]
@@ -34,11 +34,11 @@ namespace Autobattler
         [SerializeField, Tooltip("The still portrait used in shop cards, bench slots and other UI icons.")]
         private Sprite portraitSprite;
 
-        [Header("Stats at 1 star")]
-        [SerializeField, Min(1), Tooltip("Hit points. Stars scale this.")]
+        [Header("Stats at rank 1")]
+        [SerializeField, Min(1), Tooltip("Hit points. Ranks scale this.")]
         private int maxHp = 300;
 
-        [SerializeField, Min(1), Tooltip("Damage of one basic attack. Stars scale this.")]
+        [SerializeField, Min(1), Tooltip("Damage of one basic attack. Ranks scale this.")]
         private int attackDamage = 20;
 
         [SerializeField, Tooltip("Physical damage is cut by the target's armor, magic damage by its magic resist.")]
@@ -82,6 +82,13 @@ namespace Autobattler
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a unit with no ability.")]
         private List<AbilityEffectEntry> abilityEffects = new List<AbilityEffectEntry>();
 
+        [Header("Promotions")]
+        [SerializeField, Tooltip("Branch A: answers a threat. At promotion rank it replaces the move above; empty keeps the base move.")]
+        private UnitPromotion firstPromotion = new UnitPromotion();
+
+        [SerializeField, Tooltip("Branch B: leans into one of the player's own formations. At promotion rank it replaces the move above; empty keeps the base move.")]
+        private UnitPromotion secondPromotion = new UnitPromotion();
+
         [Header("Looks")]
         [SerializeField, Tooltip("The names of the library effects the unit's attacks and ability show. Empty entries show nothing (a ranged unit then keeps the arrow).")]
         private UnitEffects effects;
@@ -97,6 +104,8 @@ namespace Autobattler
         /// <summary>The tint for this unit's UI icon: a character portrait shows in its own colours, a plain shape takes the team colour.</summary>
         public Color IconTint(Color teamColor) => portraitSprite != null ? Color.white : teamColor;
         public UnitEffects Effects => effects;
+        public UnitPromotion FirstPromotion => firstPromotion;
+        public UnitPromotion SecondPromotion => secondPromotion;
 
         /// <summary>The battle-only unit this unit's ability grows (a Grove Keeper's treant), or null.</summary>
         public UnitAsset SummonedUnit
@@ -115,9 +124,20 @@ namespace Autobattler
             }
         }
 
-        /// <summary>The simulation's view of this unit. Its Name is the name text key, not the shown text.</summary>
+        /// <summary>The simulation's view of this unit with its base move. Its Name is the name text key, not the shown text.</summary>
         public UnitDefinition ToDefinition()
         {
+            return ToDefinition(MoveForm.Base);
+        }
+
+        /// <summary>
+        /// The simulation's view of this unit with the move of a promotion form: every stat stays, only the ability and
+        /// passive change. A branch gives its move and a mastered branch its mastered move; an empty move falls back to
+        /// the one before it (mastered to the branch's move, the branch's move to the base move).
+        /// </summary>
+        public UnitDefinition ToDefinition(MoveForm form)
+        {
+            UnitMove move = MoveOf(form);
             return new UnitDefinition(
                 nameKey,
                 maxHp,
@@ -131,25 +151,28 @@ namespace Autobattler
                 critEvery,
                 maxMana,
                 (int)unitClass,
-                BuildAbility(),
-                passive,
-                passiveAmount);
+                move != null ? move.ToAbility() : UnitMove.BuildAbility(abilityNameKey, abilityTargeting, abilityEffects),
+                move != null ? move.Passive : passive,
+                move != null ? move.PassiveAmount : passiveAmount);
         }
 
-        private AbilityDefinition BuildAbility()
+        /// <summary>The promoted move the form fights with, or null for the base move.</summary>
+        private UnitMove MoveOf(MoveForm form)
         {
-            if (abilityEffects == null || abilityEffects.Count == 0)
+            UnitPromotion promotion = form.Branch == PromotionBranch.First ? firstPromotion
+                : form.Branch == PromotionBranch.Second ? secondPromotion
+                : null;
+            if (promotion == null)
             {
                 return null;
             }
 
-            var effects = new AbilityEffect[abilityEffects.Count];
-            for (int i = 0; i < effects.Length; i++)
+            if (form.IsMastered && promotion.Mastered != null && !promotion.Mastered.IsEmpty)
             {
-                effects[i] = abilityEffects[i].ToEffect();
+                return promotion.Mastered;
             }
 
-            return new AbilityDefinition(abilityNameKey, abilityTargeting, effects);
+            return promotion.Move != null && !promotion.Move.IsEmpty ? promotion.Move : null;
         }
     }
 }

@@ -67,7 +67,7 @@ namespace Autobattler
         /// </summary>
         public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false)
         {
-            return new InspectorSubject(asset.ToDefinition(), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded);
         }
 
         /// <summary>A shop card, as a recruit at the party level's recruit rank with its price; when the player already owns the unit, it says what training with the copy would give.</summary>

@@ -98,6 +98,7 @@ namespace Autobattler.Run
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,
                 row = slot.IsBench ? 0 : slot.Cell.Row,
+                branch = (int)unit.Branch,
             };
         }
     }

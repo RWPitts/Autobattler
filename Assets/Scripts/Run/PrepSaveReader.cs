@@ -120,10 +120,13 @@ namespace Autobattler.Run
                 && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1)
                 && saved.sellPriceLimit >= 0;
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
+            bool branchFits = saved.branch >= (int)PromotionBranch.None && saved.branch <= (int)PromotionBranch.Second
+                && (saved.branch == (int)PromotionBranch.None || saved.rank >= RunRules.PROMOTION_RANK);
+            RunSaveException.Require(branchFits, "A saved unit has a promotion branch it could not have.");
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, ReadSellPriceLimit(saved)));
+            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, ReadSellPriceLimit(saved), (PromotionBranch)saved.branch));
         }
 
         /// <summary>A save from before <see cref="UnitSaveData.hasSellPriceLimit"/> wrote 0 for no limit, so there a limit of 0 is none.</summary>
