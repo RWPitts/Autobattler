@@ -229,7 +229,8 @@ the unit a die shows is free, at the party level's recruit rank, and that unit s
 every later prep 3. A roll is one claim or one Pass, and the dice are thrown again after each while rolls are left;
 Rethrow pays 2 gold for a new throw of the same roll, so it keeps the rolls. A Dice run gets 35% of a Shop run's gold,
 since units cost nothing. Since claims are free, from level 4 the dice roll at lower odds than the shop: levels 4 and
-5 at the shop's level 3 odds, level 6 at its level 4 odds. Carving faces onto the dice at camps comes in hand-off D.
+5 at the shop's level 3 odds, level 6 at its level 4 odds. A Dice run's camps add a third choice, Carve: 2 faces of
+the dice, neither one already that class, become one of the run's classes for good.
 
 ### Units and roster
 
@@ -345,8 +346,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units at the current catch-up rank,
     at least rank 3, for 3× their price.
   - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
-  - **Camp:** a safe stop: restore 3 hearts, or take +4 party XP. Once gear exists, upgrading one piece of gear is
-    added.
+  - **Camp:** a safe stop: restore 3 hearts, or take +4 party XP. A Dice run can carve 2 dice faces into one class
+    instead. Once gear exists, upgrading one piece of gear is added.
   - **Act boss:** ends each Act. It must be beaten: a draw counts as a loss, a loss pays no gold, and the fight is
     retried after another prep.
 - **Results:** a win earns the +2 gold bonus and the units that fell are Wounded; a draw earns no bonus and the fallen
