@@ -123,6 +123,29 @@ namespace Autobattler.Run
         // Bringing back a unit that died costs hearts by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9.
         public const int BRING_BACK_RANKS_PER_COST = 3;
 
+        // Dice mode: units are claimed for free from the Recruit dice, so the run pays only the shop's spare gold.
+
+        /// <summary>The share of the shop's gold (start, fight pay, merchant prices) a Dice run gets, in percent.</summary>
+        public const int DICE_GOLD_PERCENT = 30;
+
+        /// <summary>How many Recruit dice a Dice run throws at once.</summary>
+        public const int DICE_COUNT = 3;
+
+        /// <summary>The faces on each Recruit die.</summary>
+        public const int DIE_FACES = 6;
+
+        /// <summary>The rolls (one claim or one pass each) every prep after the first gets.</summary>
+        public const int DICE_ROLLS_PER_PREP = 3;
+
+        /// <summary>The rolls of the first prep, so the first fight starts with about as many units as the shop gives.</summary>
+        public const int DICE_FIRST_PREP_ROLLS = 5;
+
+        /// <summary>The gold a new throw of the same roll costs.</summary>
+        public const int RETHROW_COST = 2;
+
+        /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
+        public const int CARVE_FACES = 2;
+
         public const int SAVE_VERSION = 6;
         public const int MIN_SUPPORTED_SAVE_VERSION = 6;
 
@@ -187,6 +210,33 @@ namespace Autobattler.Run
             return isBoss && outcome != FightOutcome.Win ? 0 : stolen;
         }
 
+        /// <summary>
+        /// Everything a fight of the run pays: its income (<see cref="FightGold(int, FightOutcome, bool)"/>) plus what the
+        /// Cutpurses stole (<see cref="PickpocketPay"/>). A Dice run gets <see cref="DiceGold"/> of the sum, rounded once.
+        /// </summary>
+        public static int FightPay(int floor, FightOutcome outcome, bool isBoss, int stolen, RunMode mode)
+        {
+            int shopPay = FightGold(floor, outcome, isBoss) + PickpocketPay(stolen, outcome, isBoss);
+            return mode == RunMode.Dice ? DiceGold(shopPay) : shopPay;
+        }
+
+        /// <summary>The gold a run starts with: 10 in the shop, its <see cref="DiceGold"/> share (3) with the dice.</summary>
+        public static int StartingGold(RunMode mode)
+        {
+            return mode == RunMode.Dice ? DiceGold(STARTING_GOLD) : STARTING_GOLD;
+        }
+
+        /// <summary>A Dice run's share of a shop amount of gold (0 or more): <see cref="DICE_GOLD_PERCENT"/> of it, rounded to the nearest whole gold.</summary>
+        public static int DiceGold(int shopGold)
+        {
+            if (shopGold < 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(shopGold));
+            }
+
+            return (shopGold * DICE_GOLD_PERCENT + PERCENT / 2) / PERCENT;
+        }
+
         /// <summary>The hearts it costs to bring back a unit of this rank (1 to 9) that died in a loss.</summary>
         public static int BringBackCost(int rank)
         {
@@ -238,10 +288,11 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>What the merchant asks for a rank 3 unit of a catalog price: three copies' worth.</summary>
-        public static int MerchantPrice(int unitPrice)
+        /// <summary>What the merchant asks for a rank 3 unit of a catalog price: three copies' worth, or its <see cref="DiceGold"/> share (1, 2 or 3) in a Dice run.</summary>
+        public static int MerchantPrice(int unitPrice, RunMode mode = RunMode.Shop)
         {
-            return unitPrice * MERCHANT_PRICE_MULTIPLIER;
+            int shopPrice = unitPrice * MERCHANT_PRICE_MULTIPLIER;
+            return mode == RunMode.Dice ? DiceGold(shopPrice) : shopPrice;
         }
     }
 }

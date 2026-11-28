@@ -10,13 +10,14 @@ namespace Autobattler.Run
     {
         private int? sellPriceLimit;
 
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false, int sellPriceLimit = 0)
+        /// <param name="sellPriceLimit">The most the unit ever sells for, or null for no limit. A claimed die face passes 0.</param>
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false, int? sellPriceLimit = null)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
             IsWounded = isWounded;
-            this.sellPriceLimit = sellPriceLimit > 0 ? sellPriceLimit : (int?)null;
+            this.sellPriceLimit = sellPriceLimit;
         }
 
         public CatalogEntry Entry { get; }

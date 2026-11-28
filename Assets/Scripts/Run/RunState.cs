@@ -113,11 +113,11 @@ namespace Autobattler.Run
         /// <summary>At an event stop: the event. Null in any other phase.</summary>
         public EventDefinition CurrentEvent => Phase == RunPhase.Event ? content.Events.Find(CurrentStop.EventId) : null;
 
-        /// <summary>Starts a run: a new map from the seed, 10 hearts, 10 gold and the player standing before floor 1.</summary>
-        public static RunState Start(RunContent content, int seed)
+        /// <summary>Starts a run: a new map from the seed, 10 hearts, the mode's starting gold and the player standing before floor 1.</summary>
+        public static RunState Start(RunContent content, int seed, RunMode mode = RunMode.Shop)
         {
             ActMap map = ActMapGenerator.Generate(seed, content);
-            var prep = new PrepState(content.Units, seed, RunRules.STARTING_GOLD);
+            var prep = new PrepState(content.Units, seed, RunRules.StartingGold(mode), mode);
             return new RunState(content, seed, map, prep, new SeededRandom(RunSeeds.Rewards(seed)));
         }
 
@@ -211,11 +211,11 @@ namespace Autobattler.Run
             MapStop stop = CurrentStop;
             bool isBoss = stop.Type == StopType.Boss;
             bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
-            Prep.AddGold(RunRules.FightGold(stop.Id.Floor, outcome, isBoss) + RunRules.PickpocketPay(pickpocketGold, outcome, isBoss));
+            Prep.AddGold(RunRules.FightPay(stop.Id.Floor, outcome, isBoss, pickpocketGold, Prep.Mode));
             RecordOutcome(outcome);
             HealFighters();
             List<FallenUnit> dead = ApplyFallen(fallen, isLoss);
-            Prep.CompleteFight(outcome);
+            Prep.CompleteFight(outcome, grantRolls: !(isBoss && outcome != FightOutcome.Win));
 
             if (isBoss && outcome == FightOutcome.Win)
             {
@@ -557,6 +557,39 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
+        /// <summary>
+        /// At a Dice run's camp: carve two different faces of the Recruit dice (0 to 17) into one of the run's classes for
+        /// good. Neither face may be that class already. It shows from the next prep.
+        /// </summary>
+        public RunResult CampCarve(UnitClass unitClass, int faceA, int faceB)
+        {
+            if (Phase != RunPhase.Camp)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (Prep.Mode != RunMode.Dice)
+            {
+                return RunResult.WrongMode;
+            }
+
+            if (!IsRunClass(unitClass) || !Prep.Dice.CanCarve(unitClass, faceA, faceB))
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            Prep.Dice.Carve(unitClass, faceA, faceB, Prep.Party.Level);
+            Prep.NotifyUnitsChanged();
+            Leave();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether a camp can carve faces into this class: a Dice run, one of the run's classes, and at least <see cref="RunRules.CARVE_FACES"/> faces of another class.</summary>
+        public bool CanCarve(UnitClass unitClass)
+        {
+            return Prep.Mode == RunMode.Dice && IsRunClass(unitClass) && Prep.Dice.CanTakeCarve(unitClass);
+        }
+
         /// <summary>The player gives the run up: it ends as a defeat, the same way losing every unit does. Does nothing once the run is over.</summary>
         public void Abandon()
         {
@@ -593,7 +626,7 @@ namespace Autobattler.Run
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;
                     int recruitRank = RunRules.RecruitRankAtPartyLevel(Prep.Party.Level);
-                    offers = offerRoller.MerchantOffers(rewardRandom, recruitRank);
+                    offers = offerRoller.MerchantOffers(rewardRandom, recruitRank, Prep.Mode);
                     break;
                 case StopType.Event:
                     Phase = RunPhase.Event;
@@ -723,6 +756,19 @@ namespace Autobattler.Run
 
             Leave();
             return RunResult.Ok;
+        }
+
+        private bool IsRunClass(UnitClass unitClass)
+        {
+            foreach (UnitClass runClass in Prep.Classes)
+            {
+                if (runClass == unitClass)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private void Leave()

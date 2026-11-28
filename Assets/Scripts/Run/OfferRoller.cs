@@ -52,8 +52,8 @@ namespace Autobattler.Run
             return ToOffers(picks, recruitRank, entry => 0);
         }
 
-        /// <summary>3 units at the greater of rank 3 and the catch-up rank, each priced at 3 times its catalog price. Empty when the classes have no units.</summary>
-        public UnitOffer[] MerchantOffers(SeededRandom random, int recruitRank)
+        /// <summary>3 units at the greater of rank 3 and the catch-up rank, each priced by <see cref="RunRules.MerchantPrice"/> for the run's mode. Empty when the classes have no units.</summary>
+        public UnitOffer[] MerchantOffers(SeededRandom random, int recruitRank, RunMode mode = RunMode.Shop)
         {
             if (units.Count == 0)
             {
@@ -61,7 +61,7 @@ namespace Autobattler.Run
             }
 
             List<CatalogEntry> picks = Draw(new List<CatalogEntry>(units), RunRules.OFFER_SIZE, random);
-            return ToOffers(picks, Math.Max(RunRules.MERCHANT_RANK, recruitRank), entry => RunRules.MerchantPrice(entry.Price));
+            return ToOffers(picks, Math.Max(RunRules.MERCHANT_RANK, recruitRank), entry => RunRules.MerchantPrice(entry.Price, mode));
         }
 
         /// <summary>One unit of the run's classes at any price, or null when there are none.</summary>

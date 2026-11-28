@@ -14,6 +14,8 @@ namespace Autobattler
                 case PrepResult.Ok:
                 case PrepResult.EmptyCard:
                 case PrepResult.EmptySlot:
+                case PrepResult.WrongMode:
+                case PrepResult.NoRollsLeft:
                     return null;
                 case PrepResult.NotEnoughGold:
                     return "prep.error.not_enough_gold";

@@ -76,7 +76,7 @@ namespace Autobattler.Run
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, saved.sellPriceLimit));
+            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, saved.sellPriceLimit > 0 ? saved.sellPriceLimit : (int?)null));
         }
     }
 }
