@@ -1,3 +1,4 @@
+using System;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine.UIElements;
@@ -34,11 +35,20 @@ namespace Autobattler
         private readonly Button sellButton;
         private readonly Label woundedLabel;
         private readonly Button healButton;
+        private readonly Button promoteButton;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
-        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands)
+        /// <param name="openPromotion">Opens the promotion choice for a unit, from the Promote button.</param>
+        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, Action<Slot> openPromotion)
             : this(documentRoot)
         {
+            promoteButton.clicked += () =>
+            {
+                if (selection.HasSelection)
+                {
+                    openPromotion(selection.Slot);
+                }
+            };
             sellButton.clicked += () =>
             {
                 if (selection.HasSelection && commands.Sell(selection.Slot) == PrepResult.Ok)
@@ -89,6 +99,8 @@ namespace Autobattler
             woundedLabel.text = GameText.Get("inspector.wounded");
             healButton = panel.Q<Button>("inspector-heal");
             healButton.text = GameText.Format("inspector.heal", RunRules.HEAL_COST);
+            promoteButton = panel.Q<Button>("inspector-promote");
+            promoteButton.text = GameText.Get("promotion.ui.promote");
         }
 
         /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>
@@ -132,6 +144,7 @@ namespace Autobattler
             sellButton.style.display = unit.CanSell ? DisplayStyle.Flex : DisplayStyle.None;
             woundedLabel.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
             healButton.style.display = unit.CanHeal ? DisplayStyle.Flex : DisplayStyle.None;
+            promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>The XP bar of an owned unit: filled by its progress to the next rank, with the numbers over it (MAX at the top rank).</summary>

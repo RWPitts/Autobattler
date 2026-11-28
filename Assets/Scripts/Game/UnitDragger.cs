@@ -236,7 +236,7 @@ namespace Autobattler
             boardView.ShowAllUnits();
         }
 
-        /// <summary>Shows "+N XP → Rank R" over the unit the dragged one would train when dropped on it, and hides the label for any other target.</summary>
+        /// <summary>Shows "+N XP → Rank R" (and "Promotes!" or "Masters!" under it when it does) over the unit the dragged one would train when dropped on it, and hides the label for any other target.</summary>
         private void ShowTrainPreview(Slot? target)
         {
             if (!target.HasValue || loop.State.CheckTrain(source, target.Value, out TrainInfo preview) != PrepResult.Ok)
@@ -245,7 +245,9 @@ namespace Autobattler
                 return;
             }
 
-            trainPreview.text = GameText.Format("train.preview", preview.XpGained, preview.RankAfter);
+            string noteKey = PromotionCards.TrainNoteKey(preview);
+            trainPreview.text = GameText.Format("train.preview", preview.XpGained, preview.RankAfter)
+                + (noteKey == null ? string.Empty : "\n" + GameText.Get(noteKey));
             Rect rect = target.Value.IsBench ? bench.RectOf(target.Value) : board.PanelRectOf(target.Value.Cell);
             trainPreview.style.left = rect.center.x;
             trainPreview.style.top = rect.y - TRAIN_LABEL_GAP;

@@ -47,6 +47,9 @@ namespace Autobattler
         [SerializeField, Tooltip("How the first-target lines and the counter glow on the board look.")]
         private BoardPreviewSettings previewSettings = new BoardPreviewSettings();
 
+        [SerializeField, Min(0.1f), Tooltip("Real seconds between the swells of the star badge on a unit that may pick its promotion branch.")]
+        private float badgePulseSeconds = 0.6f;
+
         private PrepState state;
         private VisualElement root;
         private VisualElement fightCatcher;
@@ -67,6 +70,9 @@ namespace Autobattler
         private TargetsToggle targetsToggle;
         private PrepFeedback feedback;
         private ThreatLine threatLine;
+        private PromotionPopup popup;
+        private PromotionBadges badges;
+        private PromotionTeaching teaching;
 
         private void Start()
         {
@@ -85,14 +91,17 @@ namespace Autobattler
             selection = new UnitSelection();
             board = new BoardPicker(root, worldCamera);
             focus = new BoardFocus();
+            popup = new PromotionPopup(documentRoot, loop, commands);
+            badges = new PromotionBadges(root, loop, board, badgePulseSeconds);
+            teaching = new PromotionTeaching(new PlayerPrefsStorage());
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands), shop, diceTray);
+            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, popup.Open), shop, diceTray);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
-            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen);
+            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
             targetsToggle = new TargetsToggle(root, focus);
@@ -102,6 +111,8 @@ namespace Autobattler
             commands.AttachFeedback(feedback);
 
             state.OnChanged += HandleStateChanged;
+            state.OnTrained += HandleTrained;
+            state.OnPromoted += HandlePromoted;
             loop.OnPhaseChanged += HandlePhaseChanged;
             selection.OnChanged += Refresh;
             focus.OnChanged += HandleFocusChanged;
@@ -116,6 +127,8 @@ namespace Autobattler
             if (state != null)
             {
                 state.OnChanged -= HandleStateChanged;
+                state.OnTrained -= HandleTrained;
+                state.OnPromoted -= HandlePromoted;
                 feedback?.Dispose();
             }
 
@@ -147,9 +160,28 @@ namespace Autobattler
             Refresh();
         }
 
+        /// <summary>Training that lets a unit pick its branch opens the choice at once.</summary>
+        private void HandleTrained(TrainInfo info)
+        {
+            if (info.UnlocksPromotion && loop.Phase == BattlePhase.Prep)
+            {
+                popup.Open(info.Target);
+            }
+        }
+
+        private void HandlePromoted(Slot slot)
+        {
+            popup.Close();
+        }
+
         private void HandlePhaseChanged()
         {
             bool isPrep = loop.Phase == BattlePhase.Prep;
+            if (!isPrep)
+            {
+                popup.Close();
+            }
+
             root.style.display = isPrep ? DisplayStyle.Flex : DisplayStyle.None;
             fightCatcher.style.display = isPrep ? DisplayStyle.None : DisplayStyle.Flex;
             focus.SetHovered(null);
@@ -172,6 +204,24 @@ namespace Autobattler
             inspection.Refresh();
             RefreshSelectionMarker();
             RefreshHint();
+            badges.Refresh();
+            TryTeach();
+        }
+
+        /// <summary>Opens the choice by itself the first time ever a unit may pick its branch during prep, so the player learns it exists.</summary>
+        private void TryTeach()
+        {
+            if (loop.Phase != BattlePhase.Prep || popup.IsOpen)
+            {
+                return;
+            }
+
+            Slot? unit = teaching.UnitToTeach(loop.State.Roster);
+            if (unit.HasValue)
+            {
+                popup.Open(unit.Value);
+                teaching.MarkDone();
+            }
         }
 
         /// <summary>Redraws what the board shows for the unit pointed at: the first-target lines.</summary>
