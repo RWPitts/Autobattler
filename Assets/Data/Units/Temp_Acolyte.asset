@@ -38,6 +38,78 @@ MonoBehaviour:
     damageType: 0
     amount: 100
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.watchful.name
+      targeting: 9
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.watchful
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.guardian_angel.name
+      targeting: 9
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 6
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.guardian_angel
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.dives
+  secondPromotion:
+    move:
+      nameKey: ability.halo.name
+      targeting: 1
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 100
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.halo
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.vigil.name
+      targeting: 1
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 100
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 5
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.vigil
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.tight_group
   effects:
     attackEffect: orb_light
     attackImpact: impact_light

@@ -38,6 +38,78 @@ MonoBehaviour:
     damageType: 0
     amount: 160
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.circle_of_mending.name
+      targeting: 1
+      effects:
+      - kind: 1
+        damageType: 0
+        amount: 160
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.circle_of_mending
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.second_wind.name
+      targeting: 1
+      effects:
+      - kind: 1
+        damageType: 0
+        amount: 160
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 4
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.second_wind
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.bunched
+  secondPromotion:
+    move:
+      nameKey: ability.lifeline.name
+      targeting: 8
+      effects:
+      - kind: 1
+        damageType: 0
+        amount: 160
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.lifeline
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.overflow.name
+      targeting: 8
+      effects:
+      - kind: 1
+        damageType: 0
+        amount: 160
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 2
+      riderAmount: 0
+      lineKey: ability.line.overflow
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.stacked_lane
   effects:
     attackEffect: orb_light
     attackImpact: impact_light

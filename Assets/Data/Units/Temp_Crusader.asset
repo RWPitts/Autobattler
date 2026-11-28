@@ -38,6 +38,78 @@ MonoBehaviour:
     damageType: 0
     amount: 30
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.hold_the_line.name
+      targeting: 0
+      effects:
+      - kind: 3
+        damageType: 0
+        amount: 30
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 1
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.hold_the_line
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.iron_gate.name
+      targeting: 0
+      effects:
+      - kind: 3
+        damageType: 0
+        amount: 30
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 2
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.iron_gate
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.flanks
+  secondPromotion:
+    move:
+      nameKey: ability.earthshaker.name
+      targeting: 4
+      effects:
+      - kind: 3
+        damageType: 0
+        amount: 30
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.earthshaker
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.quake.name
+      targeting: 4
+      effects:
+      - kind: 3
+        damageType: 0
+        amount: 30
+        radius: 2
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.quake
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.tight_group
   effects:
     attackEffect: slash_paladin
     attackImpact: 

@@ -40,6 +40,78 @@ MonoBehaviour:
     radius: 0
     area: 0
     summonedUnit: {fileID: 11400000, guid: fe0b84b5b01b4f0191021aeacfd12f59, type: 2}
+  firstPromotion:
+    move:
+      nameKey: ability.sapling_watch.name
+      targeting: 4
+      effects:
+      - kind: 8
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 11400000, guid: fe0b84b5b01b4f0191021aeacfd12f59, type: 2}
+      trigger: 3
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.sapling_watch
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.briar_treant.name
+      targeting: 4
+      effects:
+      - kind: 8
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 11400000, guid: ca7a46b0ab634cab8fa9682e2151c4c4, type: 2}
+      trigger: 3
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.briar_treant
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.flanks
+  secondPromotion:
+    move:
+      nameKey: ability.guardian_oak.name
+      targeting: 4
+      effects:
+      - kind: 8
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 11400000, guid: edfd52c461d74dd1943360853ca5f0d2, type: 2}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.guardian_oak
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.elder_oak.name
+      targeting: 4
+      effects:
+      - kind: 8
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 11400000, guid: 786166943d7347c5a3169a7e5abfd88b, type: 2}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.elder_oak
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.stacked_lane
   effects:
     attackEffect: orb_wind
     attackImpact: impact_wind

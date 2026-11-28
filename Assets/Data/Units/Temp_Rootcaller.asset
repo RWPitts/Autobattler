@@ -42,6 +42,102 @@ MonoBehaviour:
     damageType: 0
     amount: 60
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.choke.name
+      targeting: 10
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.choke
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.deep_roots.name
+      targeting: 10
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 3
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.deep_roots
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.bunched
+  secondPromotion:
+    move:
+      nameKey: ability.root_wall.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.root_wall
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.strangleweed.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 140
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.strangleweed
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.back_line
   effects:
     attackEffect: orb_wind
     attackImpact: impact_wind

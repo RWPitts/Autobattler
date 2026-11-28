@@ -342,6 +342,57 @@ ability.shadow_swap.name,Shadow Swap
 ability.line.shadow_swap,"swap cells with the back-most enemy, then {1} physical damage"
 ability.ambush.name,Ambush
 ability.line.ambush,"swap cells with the back-most enemy, then {1} physical damage and stun it for {2:0.#} s"
+ability.hold_the_line.name,Hold the Line
+ability.line.hold_the_line,"stun the target for {0:0.#} s, and it casts at once the first time an enemy comes next to it"
+ability.iron_gate.name,Iron Gate
+ability.line.iron_gate,"stun the target for {0:0.#} s, and it casts at once each time a new enemy comes next to it"
+ability.earthshaker.name,Earthshaker
+ability.line.earthshaker,stun every enemy next to it for {0:0.#} s
+ability.quake.name,Quake
+ability.line.quake,stun every enemy within 2 cells of it for {0:0.#} s
+ability.bastion_line.name,Bastion Line
+ability.line.bastion_line,shield itself and every ally in its row for {0}
+ability.rally.name,Rally
+ability.line.rally,"shield itself and every ally in its row for {0}, and it casts at once when an ally falls"
+ability.phalanx.name,Phalanx
+ability.line.phalanx,shield itself and every ally in its lane for {0}
+ability.retribution.name,Retribution
+ability.line.retribution,shield itself and every ally in its lane for {0}; an enemy that breaks one of these shields is stunned for {1:0.#} s
+ability.watchful.name,Watchful
+ability.line.watchful,"shield the most-hurt ally in its back row first, for {0}"
+ability.guardian_angel.name,Guardian Angel
+ability.line.guardian_angel,"shield the most-hurt ally in its back row first, for {0}, and it casts at once when an enemy first reaches its back row"
+ability.halo.name,Halo
+ability.line.halo,shield the most-hurt ally and every ally next to it for {0}
+ability.vigil.name,Vigil
+ability.line.vigil,"shield the most-hurt ally and every ally next to it for {0}, and it casts at once when an ally next to it falls"
+ability.circle_of_mending.name,Circle of Mending
+ability.line.circle_of_mending,heal the most-hurt ally and every ally next to it for {0}
+ability.second_wind.name,Second Wind
+ability.line.second_wind,"heal the most-hurt ally and every ally next to it for {0}, and it casts at once when an ally falls"
+ability.lifeline.name,Lifeline
+ability.line.lifeline,heal itself and every ally in its lane for {0}
+ability.overflow.name,Overflow
+ability.line.overflow,heal itself and every ally in its lane for {0}; healing past full HP becomes a shield
+ability.choke.name,Choke
+ability.line.choke,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it for {1:0.#} s"
+ability.deep_roots.name,Deep Roots
+ability.line.deep_roots,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it for {1:0.#} s; it also casts when the fight starts"
+ability.root_wall.name,Root Wall
+ability.line.root_wall,"{0} magic damage, and root every enemy in the target's row for {1:0.#} s"
+ability.strangleweed.name,Strangleweed
+ability.line.strangleweed,"{0} magic damage to every enemy in the target's row, and root them for {1:0.#} s"
+ability.sapling_watch.name,Sapling Watch
+ability.line.sapling_watch,grow a treant with {0} HP in the empty cell in front of it; it also does this when the fight starts
+ability.briar_treant.name,Briar Treant
+ability.line.briar_treant,grow a treant with {0} HP and Thorns in the empty cell in front of it; it also does this when the fight starts
+ability.guardian_oak.name,Guardian Oak
+ability.line.guardian_oak,"grow an oak with {0} HP in the empty cell in front of it, which guards the ally behind it in its lane"
+ability.elder_oak.name,Elder Oak
+ability.line.elder_oak,"grow an oak with {0} HP in the empty cell in front of it, which guards every ally behind it in its lane"
+unit.briar_treant.name,Briar Treant
+unit.guardian_oak.name,Guardian Oak
+unit.elder_oak.name,Elder Oak
 promotion.hint.dives,Answers dives
 promotion.hint.bunched,Answers area damage
 promotion.hint.armored,Answers armor

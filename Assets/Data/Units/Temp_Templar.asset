@@ -38,6 +38,78 @@ MonoBehaviour:
     damageType: 0
     amount: 140
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.bastion_line.name
+      targeting: 7
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.bastion_line
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.rally.name
+      targeting: 7
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 4
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.rally
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.bunched
+  secondPromotion:
+    move:
+      nameKey: ability.phalanx.name
+      targeting: 8
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.phalanx
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.retribution.name
+      targeting: 8
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 1
+      riderAmount: 20
+      lineKey: ability.line.retribution
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.stacked_lane
   effects:
     attackEffect: slash_paladin
     attackImpact: 
