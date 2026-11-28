@@ -363,6 +363,15 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   down (rank 1 = its price, rank 5 = 2×, rank 9 = 3×). A rank 3 unit bought from the merchant at 3× sells for 1.5×, so
   buying and selling never makes gold.
 
+**Promotions table.** Each unit's 2 branches: the rank-4 move, the rank-7 mastery and the hint tag. The other units'
+rows arrive with their content passes.
+
+| Unit (base move) | A: rank 4 | A: rank 7 | B: rank 4 | B: rank 7 |
+|---|---|---|---|---|
+| Shieldbearer (Guard) | **Sentinel**: takes half the damage aimed at any ally in its back row, wherever it stands. *Answers dives* | **Warden**: the attacker takes the guarded damage back as magic damage | **Bulwark**: guards every ally behind it in its lane, not only the nearest. *For a stacked lane* | **Rampart**: also guards the 2 cells diagonally behind it |
+| Stormcaller (Lightning Bolt) | **Lightning Rod**: the first time an enemy comes next to it, its mana fills and it casts at its next action. *Answers dives* | **Overcharge**: this happens for each new enemy that comes next to it, not once a fight | **Storm Lance**: fires down its own lane at any range; you aim it by where you place it. *For a set lane* | **Storm Front**: every enemy the bolt hits is also rooted for 1 s |
+| Nightblade (Backline Leap) | **Hunt**: leaps onto the enemy healer (a unit whose move heals or shields), else the back line. *Answers healers* | **Death Mark**: if the target falls, it leaps once more at once | **Shadow Swap**: swaps cells with the back-most enemy, so it lands inside your formation. *For a tight group* | **Ambush**: the swapped enemy is stunned for 1.5 s |
+
 ### Wounds, deaths and hearts
 
 - **Win or draw:** units that fell are **Wounded**. A Wounded unit starts its next fight at half HP, then recovers.
