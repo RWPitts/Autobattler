@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.5)
+# Game Design Document: Shattered Realms (v4.6)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -207,6 +207,21 @@ play-testing, where most fights ended in a loss or a draw)
     targets. The tests that check the real units and groups are switched off (`[Explicit]`) and the Balance Report
     runs only when asked for, so content numbers may sit outside their bands until the QA balance pass.
 
+**v4.6** (decided 2026-11-28: branching promotions, class-mate training and the Acts)
+
+73. **Rank 4 is a fork and rank 7 a mastery:** at rank 4 a unit picks 1 of 2 branches that reshape its own move
+    (target, shape, trigger or one extra effect, never stats); at rank 7 the chosen branch's move deepens. Rank 9 stays
+    a stat-only chase. The pick happens in prep and never blocks a fight (see "Ranks").
+74. **Gear never reshapes a move:** promotions reshape a unit's own move; gear adds a trigger-plus-effect on top. The
+    "ability-override gear" wording leaves this document. Promotions join the power budget; enemies don't promote.
+75. **Class-mate training:** any unit trains any unit of its class, by the same XP rule, so a veteran's XP is never
+    stranded when a stronger or newer class-mate shows up. A copy's branch passes only to a unit of the same kind.
+76. **Acts are wider, not higher:** Acts 2 and 3 each add 8 units, 1 per class, at tiers 1–3, as sidegrades. Nothing
+    leaves the pool, each unit has a first Act, and every recruit channel draws from the current Act's pool. The 6
+    rotated classes hold for the whole run.
+77. **One run-wide floor count:** income and the enemy rank rule count floors across the whole run (Act 2's floor 1 is
+    run floor 15). The save records the Act.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -215,13 +230,15 @@ play-testing, where most fights ended in a loss or a draw)
   boss) with no forced PvP and no turn timers.
 - **One set of rules for the whole run:** Acts add new units, enemies, bosses and events, never new systems.
 - **Full build depth:** recruit D&D-style classes, raise each unit's rank by fighting and training, raise the party
-  level to field more units, and equip Weapon, Armor and Trinket slots that boost stats or grant / override abilities.
+  level to field more units, and equip Weapon, Armor and Trinket slots that boost stats or add triggered effects.
 - **Hearts:** the run starts with 10 hearts. Hearts heal Wounded units and bring back units that died (see "Wounds,
   deaths and hearts"). Running out of hearts doesn't end the run; it means every death is final.
 - **The run ends** when a fight leaves the player with no living units on the board or the bench. Bench units don't
   fight, so a reserve on the bench is real insurance: the backup team always gets its chance.
 - **Online battles** never cost hearts and never wound or kill units.
 - **Economy:** the run starts with 10 gold. After every fight: 4 + floor number gold (capped at 12), plus 2 for a win.
+  The floor number is run-wide: floors count across the Acts (Act 2's floor 1 is run floor 15), so Acts 2 and 3 pay
+  the cap.
   Non-fight stops give no gold. No interest in v1. These are first numbers, tuned with the real content.
 
 **Dice mode (play-test).** A second way to recruit, picked when a run starts. 3 Recruit dice replace the shop. Claiming
@@ -230,14 +247,18 @@ every later prep 3. A roll is one claim or one Pass, and the dice are thrown aga
 Rethrow pays 2 gold for a new throw of the same roll, so it keeps the rolls. A Dice run gets 35% of a Shop run's gold,
 since units cost nothing. Since claims are free, from level 4 the dice roll at lower odds than the shop: levels 4 and
 5 at the shop's level 3 odds, level 6 at its level 4 odds. A Dice run's camps add a third choice, Carve: 2 faces of
-the dice, neither one already that class, become one of the run's classes for good.
+the dice, neither one already that class, become one of the run's classes for good. Claims at rank 4 or higher arrive
+unpromoted, with the badge, like any recruit (free copies reach mastery sooner; QA watches this). Faces are classes, so
+the new class-mates of later Acts join the dice by themselves.
 
 ### Units and roster
 
 - **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian.
 - **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
   make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
-- **Act 1 slice:** about 24 units, 3 per class, costing 1–3 gold. Higher-cost units join in later Acts.
+- **Act 1 slice:** about 24 units, 3 per class, costing 1–3 gold. Acts 2 and 3 each add 8 units, 1 per class, at
+  tiers 1–3, as sidegrades; nothing leaves the pool. Each unit has a first Act, and every recruit channel draws from
+  the current Act's pool (see "Acts" below).
 - **One clear move per unit,** readable from its card. Moves are abilities cast at full mana or passives with no mana.
   Numbers are first numbers, tuned with the Balance Report, and scale with rank.
 
@@ -281,9 +302,20 @@ the dice, neither one already that class, become one of the run's classes for go
   formations still decide close fights. The Balance Report editor tool checks these rules in the QA pass (item 72).
 - **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
   easy copies are to find.
-- **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone
-  Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a price tier with no units, that tier's
-  shop odds move to the next cheaper tier.
+- **Class rotation:** each run's shop draws from 6 of the 8 classes, picked once for the whole run, so runs push
+  different builds (Hearthstone Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a price
+  tier with no units, that tier's shop odds move to the next cheaper tier.
+- **Acts:** the run goes on past the Act 1 boss into Acts 2 and 3, wider, not higher.
+  - Each later Act adds 8 units, 1 per class, at tiers 1–3 (about 2/3/3, set by each unit's job). New units are
+    sidegrades: new moves that create or answer that Act's new threats, never bigger numbers than older units of
+    their tier. Nothing leaves: the pool grows 24 → 32 → 40 (18 → 24 → 30 in a 6-class rotation).
+  - Each unit carries the first Act it joins in. Every recruit channel (the shop, the dice, elite, merchant and event
+    offers) draws from the current Act's pool.
+  - New units join only the rotated classes, and every class keeps all 3 tiers, so the empty-tier rule stays a guard.
+  - Owned units keep their ranks through every Act, and class-mate training lets each Act's newcomer be fielded or fed
+    to a veteran. The cost rule holds within and across Acts.
+  - Party levels and shop odds don't change: level 6 lands around the Act 2 boss, and in Act 3 gold goes to rerolls
+    and gear.
 
 ### Ranks
 
@@ -294,13 +326,33 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 - **Party progress:** the party needs 2, 4, 6, 8, then 10 XP for each level from 1 to 6. Each fight grants 2 party XP,
   so a player reaches level 6 after 15 fights without buying XP; buying XP or taking it at an event or camp speeds that up.
 - **Fighting:** each fight a unit is on the board for gives it 2 XP, +1 on a win.
-- **Training:** buying a unit you already own puts the copy on the bench as its own unit. Dragging it onto another unit
-  of the same kind trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its rank and what it
-  earned in fights; a rank 3 copy trains for 15 XP), and the copy is used up. The
-  player chooses which unit gets trained, and whether to train at all. A shop card of a unit you own says so on hover
-  ("You own this: train it for +4 XP").
+- **Training:** every unit you buy or claim goes on the bench as its own unit. Dragging it onto another unit of the same
+  class (any kind) trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its rank and what it
+  earned in fights; a rank 3 copy trains for 15 XP), and the copy is used up. The player chooses which unit gets
+  trained, and whether to train at all. A shop card of a class you own says so on hover ("You own a Ranger: trains it
+  for +4 XP"). The trained unit keeps its own promotion branch; one with none takes the copy's branch, but only from a
+  unit of the same kind. A copy's branch is lost when the target has one or is another kind.
 - **XP to the next rank:** 4 + 3 × (rank − 1), i.e. 4, 7, 10, 13, 16, 19, 22, 25 (116 XP from rank 1 to 9).
 - **Power:** each rank adds 25% of the unit's rank-1 HP, attack damage and ability amounts (rank 9 = 3×).
+- **Promotions:** rank 4 is a fork and rank 7 a mastery; rank 9 stays a stat-only chase.
+  - At rank 4 the unit picks 1 of 2 branches. Each branch reshapes the unit's own move: its target, shape, trigger or
+    one extra effect, never its stats. Branch A answers a threat (dives, bunching, Armored, Warded, Sustains, edge
+    flanks); branch B leans into one of your own formations (a stacked lane, a tight group, a wide wall, an edge, the
+    back line). Neither is strictly better.
+  - At rank 7 the chosen branch's move deepens: it still changes how the move plays, not its numbers. There is no
+    second pick.
+  - A passive stays a passive and an ability an ability. The card still shows one move: the branch's move name and
+    line, with a hint tag ("Answers dives", "For a stacked lane").
+  - The pick happens during prep, whenever a unit is rank 4 or higher with no branch: a pulsing badge marks it and the
+    inspector has a Promote button. Training that crosses rank 4 opens the popup at once ("Later" closes it). A rank-up
+    from a fight waits for the next prep, where the next enemy is already shown. Recruits, claims, merchant and event
+    units at rank 4 or higher arrive unpromoted, with the badge only. A unit with no branch fights with its base move:
+    the game never picks for the player and never blocks a fight over a pick. Camps hold no picks.
+  - Selling doesn't change, and the branch goes with the unit. A Fallen unit brought back keeps its branch.
+  - Enemies don't promote (step 6 may author a branch on an elite or boss placement later). An online snapshot records
+    each unit as {unitId, rank, branch, cell, gear}.
+  - Hooks for leaders and boons (step 5b, not built): a leader "your units promote at rank 3"; a boon or camp
+    "Retrain: change one unit's branch".
 - **Targets the numbers are tuned to:** a unit fielded and winning from floor 1 is about rank 4 at the Act 1 boss, rank
   6 at the Act 2 boss and rank 7–8 at the end. Rank 9 is a chase: a favourite unit fed several copies.
 - **Recruits** from the shop and free rewards start at rank 2 through party level 2, then join one rank above the party.
@@ -370,9 +422,9 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   on (an offset from the first floor, 0 = from the start), the rank it joins with and how its rank rises after that.
   The preview shows the team as it is on that stop's floor, ranks included.
 - **The rank rule and the unit-count limits:** no enemy unit is more than 2 ranks above the rank a unit fielded and
-  winning since floor 1 has on that floor (the Balance Report's expected-rank line). A normal group never fields more
-  units than a typical player's board holds on that floor; elites and the boss may field up to 2 more. Both limits
-  hold on every floor of a group's stage.
+  winning since floor 1 has on that floor (the Balance Report's expected-rank line), counting floors run-wide (Act 2's
+  floor 1 is run floor 15). A normal group never fields more units than a typical player's board holds on that floor;
+  elites and the boss may field up to 2 more. Both limits hold on every floor of a group's stage.
 - **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 20–55%, mid 40–75%, late 65–90%,
   elites 85–110%, the boss 95–115%. Every group must sit in its band on both the first and the last floor of its
   stage. The Balance Report's reference boards use the ranks a typical player has on that floor as well as the gold.
@@ -393,12 +445,14 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 
 - The run saves automatically at every stop and after every fight. The start screen offers New Run and Continue.
 - Quitting mid-prep resumes at the start of that prep with the same shop, so reloading can't re-roll a shop.
+- The save records the Act (a save without one is in Act 1). Each Act's map comes from the run's seed and the Act.
 
 ### Teaching and unlocks
 
 - **First run:** systems appear one at a time. Units, the shop and training come first; the party level after a couple
-  of floors; hearts and the Fallen screen at the first loss; gear at the first elite, with forging taught when gear
-  first appears; then traits and threats.
+  of floors; promotions at the first rank 4 (the first unit that can promote opens the popup by itself); hearts and
+  the Fallen screen at the first loss; gear at the first elite, with forging taught when gear first appears; then
+  traits and threats.
 - **Later runs:** everything is shown from floor 1.
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
   never add permanent power, so online stays fair: nobody's team is stronger just from playing longer.
@@ -415,7 +469,7 @@ comes before decisions, never inside combat.
 - **Boons:** three times per run (after floor 3, after the first elite win, and around floor 9), pick 1 of 3 run-wide
   boons, with one reroll per pick. Boons change how the run plays rather than only adding power; early boons that
   just snowball a strong start are avoided (lesson from TFT's augments).
-- **Power budget:** gear, boons and elite rewards are counted together when tuning enemy difficulty, so stacked
+- **Power budget:** gear, boons, elite rewards and promotions are counted together when tuning enemy difficulty, so stacked
   power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
 - **Teaching:** leaders and boons are introduced by the first-run teaching (build step 7).
 - **Run omens** (one random rule per run, like Battlegrounds' Anomalies) are held back: they risk taking control away
@@ -454,6 +508,7 @@ $$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{RankMult}_{r_u
 - $\text{GearPower}_u$: sum of equipped Weapon, Armor and Trinket scores (Tier 1 stat gear, Tier 2 forged gear,
   ability-granting gear)
 - $\text{SynergyMod}_u$: 1.00 to 1.20 based on active class / origin traits on the board
+- Promotions add no term in v1. AI rivals (step 8) pick branches by a fixed rule.
 
 ### Team TPV
 
@@ -483,7 +538,7 @@ Bench units and unequipped items don't count.
 ### Scenario B: direct friend challenge with a heavy imbalance warning
 
 - **Flow:** you send a direct invite code to a friend near the end of Act 3 (TPV 1,290, several 2★ / 3★ units,
-  ability-override gear) while your run is at TPV 440.
+  ability-granting gear) while your run is at TPV 440.
 - **Warning modal:** before combat begins, the UI shows:
   - Your TPV: 440 vs. Friend TPV: 1,290 (Severe Imbalance, ~2.9× power)
   - Breakdown note: "Friend has higher star tiers, a bigger party and ability-granting gear."
@@ -492,6 +547,9 @@ Bench units and unequipped items don't count.
   Goliath" experiments, like testing whether a clever Veilstep Dagger + Polymorph combo can punch above its weight.
 
 ### Scenario C: ability-granting gear
+
+Gear adds a trigger-plus-effect on top of a unit's move; it never replaces or reshapes the move (promotions do that,
+v4.6, item 74).
 
 **Ability ideas from v2.1** (designed with the real units in build step 6):
 
@@ -532,7 +590,7 @@ Bench units and unequipped items don't count.
 | RIGHT: UNIT & GEAR INSPECTOR      |             Clash / Midline             |
 | • [R3 Radiant Paladin]            +-----------------------------------------+
 | • [Wpn] [Arm] [Trinket] slots     | BENCH (8 slots) | ARMORY (Wpn/Arm/Trk)  |
-| • Base Skill + Gear Override      +-----------------------------------------+
+| • Move + Gear Effects             +-----------------------------------------+
 |                                   | SHOP: [Reroll 2g] [XP 4g] [3 Unit Cards]|
 +-----------------------------------+-----------------------------------------+
 ```
@@ -545,10 +603,10 @@ Bench units and unequipped items don't count.
   | Party level | Board size | XP to next level | Shop odds: 1 / 2 / 3-gold units |
   |---|---|---|---|
   | 1 | 3 | 2 | 100 / 0 / 0 % |
-  | 2 | 4 | 6 | 75 / 25 / 0 % |
-  | 3 | 5 | 10 | 55 / 35 / 10 % |
-  | 4 | 6 | 20 | 40 / 40 / 20 % |
-  | 5 | 7 | 32 | 30 / 40 / 30 % |
+  | 2 | 4 | 4 | 75 / 25 / 0 % |
+  | 3 | 5 | 6 | 55 / 35 / 10 % |
+  | 4 | 6 | 8 | 40 / 40 / 20 % |
+  | 5 | 7 | 10 | 30 / 40 / 30 % |
   | 6 | 8 | max | 25 / 40 / 35 % |
 
 - **First-target preview:** hovering any unit (yours or the enemy's) draws a line to the unit it will attack first.
@@ -625,7 +683,7 @@ Assets/
       SeededRandom.cs        # mulberry32
       BattleEngine.cs        # fixed-timestep (20 ticks/s) combat loop, targeting, movement, abilities, events
       DamageCalculator.cs    # armor / magic resist mitigation, deterministic crits
-      AbilitySystem.cs       # base abilities + gear-granted ability overrides
+      AbilitySystem.cs       # base abilities, promotion forms and gear effects
       PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
       SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
       Matchmaker.cs          # progress-based queue matching + friend imbalance check
@@ -665,12 +723,17 @@ Steps 1 to 4e are built.
    origin traits with breakpoints. The design gives the 24 units their origins, sets breakpoints that fit 3 units per
    class, and makes items that change how a unit's move plays rather than repeat one. The v2.1 items overlap the
    roster: the Veilstep Dagger is the Nightblade's leap, the Necromancer's skeleton is a summon, and Polymorph needs a
-   new engine piece. With the counter wheel gone, traits alone carry a class's identity.
+   new engine piece. With the counter wheel gone, traits alone carry a class's identity. Promotions reshape a unit's
+   own move; gear adds a trigger-plus-effect on top and never replaces or reshapes a move. This step decides whether
+   to keep the `UnitPlacement.AbilityOverride` hook; promotions don't use it.
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
    possible Act 1 bosses, each with a twist. Enemies are monsters, so the groups draw on the two monster packs (about
    34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
+6b. **Acts 2-3:** the run continues past the Act 1 boss. Each Act gets its own map, enemy groups, events, boss and 8
+    new units; units get a first-Act field; income and the enemy rank rule use the run-wide floor; the save records
+    `act`. Designed in its own planning session after step 6.
 7. **First-run teaching and unlocks between runs.** The teaching covers threats, in the order of section 1 ("Teaching
    and unlocks").
 8. **Online (after the Act 1 slice):** friend codes or links that carry the whole team snapshot (no server needed), then
