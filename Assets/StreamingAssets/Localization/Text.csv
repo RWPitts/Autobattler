@@ -151,6 +151,13 @@ camp.rest_desc,Restore {0} hearts
 camp.train,Train
 camp.train_desc,Gain {0} XP
 camp.xp_gained,+{0} XP
+camp.carve,Carve
+camp.carve_desc,Carve {0} faces of your dice into one class
+camp.carve_pick_class,Choose a class
+camp.carve_pick_faces,Choose {0} faces to carve
+camp.carve_confirm,Carve them
+camp.carve_back,Back
+camp.carved,+{0} {1}
 end.victory,Act 1 cleared
 end.victory_sub,The boss has fallen.
 end.defeat,Defeat

@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest and training.</summary>
+    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest, training and carving.</summary>
     [Serializable]
     public sealed class StopFeedbackSettings
     {
@@ -54,6 +54,12 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Pixels the floating text rises.")]
         private float floatPixels = 70f;
 
+        [SerializeField, Tooltip("The chips of stone flying off a die face carved at a camp.")]
+        private Color chipColor = new Color(0.6f, 0.53f, 0.45f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Real seconds between the first and the second carved face popping.")]
+        private float carveStaggerSeconds = 0.15f;
+
         public float HoldSeconds => holdSeconds;
         public int BurstCount => burstCount;
         public float BurstSpeed => burstSpeed;
@@ -69,6 +75,8 @@ namespace Autobattler
         public float RefusedShakePixels => refusedShakePixels;
         public float FloatSeconds => floatSeconds;
         public float FloatPixels => floatPixels;
+        public Color ChipColor => chipColor;
+        public float CarveStaggerSeconds => carveStaggerSeconds;
     }
 
     /// <summary>
@@ -160,6 +168,23 @@ namespace Autobattler
             sounds.Play(SoundCue.XpGain);
             effects.Burst(center, settings.XpColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
             floatText.Show(center, GameText.Format("camp.xp_gained", amount), settings.XpColor);
+        }
+
+        /// <summary>Two die faces were carved into a class at a camp: each takes the class's band and pops, one after the other, with stone chips, a thud and the rank-up chime, and "+2 Rogue" rises.</summary>
+        public void FacesCarved(VisualElement firstFace, VisualElement secondFace, UnitClass unitClass)
+        {
+            VisualElement[] carved = { firstFace, secondFace };
+            for (int i = 0; i < carved.Length; i++)
+            {
+                ClassBand.Show(carved[i], unitClass);
+                PanelMotion.Pop(carved[i], settings.PopSeconds, settings.PopOvershoot, i * settings.CarveStaggerSeconds);
+                effects.Burst(carved[i].worldBound.center, settings.ChipColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
+            }
+
+            sounds.Play(SoundCue.Thud);
+            sounds.Play(SoundCue.RankUp);
+            Vector2 between = (firstFace.worldBound.center + secondFace.worldBound.center) * 0.5f;
+            floatText.Show(between, GameText.Format("camp.carved", carved.Length, ClassText.NameOf(unitClass)), settings.ChipColor);
         }
 
         /// <summary>A refused action: the error buzz and a wobble of what was pressed (the screen shows the reason).</summary>

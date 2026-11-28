@@ -881,6 +881,11 @@
     width: 900px;
 }
 
+/* A Dice run's camp has a third option, Carve: 3 x 392 + 80. */
+.camp-card--dice {
+    width: 1260px;
+}
+
 .camp-options {
     flex-direction: row;
     justify-content: center;
@@ -929,6 +934,124 @@
     color: var(--text-light-2);
     white-space: normal;
     -unity-text-align: middle-center;
+}
+
+/* The carve view of a Dice camp: the run's 6 classes, the 18 faces of the Recruit dice (3 dice of 3 x 2 faces), Back and Confirm. */
+.carve-view {
+    display: none;
+    align-items: center;
+}
+
+.carve-label {
+    margin: 6px 0 8px 0;
+    font-size: 28px;
+    color: var(--ink);
+    -unity-text-align: middle-center;
+}
+
+.carve-classes,
+.carve-dice {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.carve-class {
+    width: 170px;
+    height: 64px;
+    margin: 0 8px;
+    padding: 10px 6px 0 6px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--button);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.carve-class:hover {
+    background-color: var(--button-hover);
+    translate: 0 -2px;
+}
+
+.carve-class-name {
+    font-size: 24px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
+}
+
+.carve-class .class-band,
+.carve-face .class-band {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 10px;
+    margin: 0;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
+}
+
+.carve-class--selected,
+.carve-class--selected:hover {
+    border-color: var(--gold);
+    translate: 0 -4px;
+}
+
+.carve-class:disabled,
+.carve-face:disabled {
+    opacity: 0.4;
+}
+
+.carve-die {
+    width: 310px;
+    margin: 0 12px;
+    padding: 6px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    background-color: rgba(42, 39, 73, 0.15);
+    border-radius: 14px;
+}
+
+/* A die face: the die's cream face and ink frame, small, with its class band and name. */
+.carve-face {
+    width: 88px;
+    height: 72px;
+    margin: 4px;
+    padding: 10px 2px 0 2px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 5px;
+    border-color: var(--ink);
+    border-radius: 10px;
+    transition-property: background-color, translate;
+    transition-duration: 0.12s, 0.08s;
+}
+
+.carve-face:hover {
+    background-color: rgb(255, 248, 232);
+    translate: 0 -2px;
+}
+
+.carve-face-name {
+    font-size: 18px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+}
+
+.carve-face--selected,
+.carve-face--selected:hover {
+    border-color: var(--gold);
+    translate: 0 -4px;
+}
+
+.carve-confirm:disabled {
+    opacity: 0.4;
 }
 
 /* Merchant and elite reward */
