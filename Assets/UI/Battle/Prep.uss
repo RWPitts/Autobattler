@@ -635,6 +635,7 @@
     font-size: 24px;
     color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);
+    white-space: normal;
 }
 
 .inspector-note--enemy {
