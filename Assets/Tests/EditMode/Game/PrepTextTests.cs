@@ -39,6 +39,16 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void PromotionRefusalsSayWhatWentWrong()
+        {
+            PrepResult[] refusals = { PrepResult.NotPromotable, PrepResult.AlreadyPromoted, PrepResult.NoSuchBranch };
+            foreach (PrepResult result in refusals)
+            {
+                Assert.AreNotEqual("prep.error.invalid", PrepMessages.KeyFor(result), result.ToString());
+            }
+        }
+
+        [Test]
         public void EveryClassHasAName()
         {
             foreach (UnitClass unitClass in Enum.GetValues(typeof(UnitClass)))

@@ -354,3 +354,12 @@ promotion.hint.tight_group,For a tight group
 promotion.hint.wide_wall,For a wide wall
 promotion.hint.edge,For an edge lane
 promotion.hint.back_line,For a back line
+promotion.ui.title,Promotion!
+promotion.ui.subtitle,{0} reached Rank {1}. Pick one path for good.
+promotion.ui.later,Later
+promotion.ui.promote,Promote
+promotion.ui.preview_promotes,Promotes!
+promotion.ui.preview_masters,Masters!
+prep.error.not_promotable,This unit can't be promoted yet
+prep.error.already_promoted,This unit has already picked its path
+prep.error.no_such_branch,That path doesn't exist

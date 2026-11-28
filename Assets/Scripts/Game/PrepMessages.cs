@@ -34,10 +34,13 @@ namespace Autobattler
                 case PrepResult.InvalidCell:
                 case PrepResult.InvalidBenchSlot:
                 case PrepResult.InvalidCard:
-                case PrepResult.NotPromotable:
-                case PrepResult.AlreadyPromoted:
-                case PrepResult.NoSuchBranch:
                     return "prep.error.invalid";
+                case PrepResult.NotPromotable:
+                    return "prep.error.not_promotable";
+                case PrepResult.AlreadyPromoted:
+                    return "prep.error.already_promoted";
+                case PrepResult.NoSuchBranch:
+                    return "prep.error.no_such_branch";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(result), result, "Unknown prep result.");
             }

@@ -41,6 +41,28 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void FirstPromotableIsNullWhenNoUnitMayPick()
+        {
+            PrepState prep = PrepWith(RunRules.PROMOTION_RANK - 1);
+
+            Assert.That(prep.Roster.FirstPromotable(), Is.Null);
+        }
+
+        [Test]
+        public void FirstPromotableSkipsPromotedUnitsAndLooksAtTheBenchBeforeTheBoard()
+        {
+            PrepState prep = PrepWith(RunRules.PROMOTION_RANK, RunRules.PROMOTION_RANK - 1, RunRules.PROMOTION_RANK, RunRules.PROMOTION_RANK);
+            prep.PromoteUnit(Bench(0), PromotionBranch.First);
+            MoveOk(prep, Bench(2), Board(0, 0));
+
+            Assert.That(prep.Roster.FirstPromotable(), Is.EqualTo(Bench(3)), "the bench comes first");
+
+            prep.PromoteUnit(Bench(3), PromotionBranch.Second);
+
+            Assert.That(prep.Roster.FirstPromotable(), Is.EqualTo(Board(0, 0)));
+        }
+
+        [Test]
         public void AUnitBelowPromotionRankCannotPick()
         {
             PrepState prep = PrepWith(RunRules.PROMOTION_RANK - 1);

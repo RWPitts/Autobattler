@@ -12,7 +12,7 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool isWounded = false, bool canHeal = false)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool isWounded = false, bool canHeal = false, bool canPromote = false)
         {
             Definition = definition;
             Rank = rank;
@@ -27,6 +27,7 @@ namespace Autobattler
             ShowsXp = showsXp;
             IsWounded = isWounded;
             CanHeal = canHeal;
+            CanPromote = canPromote;
         }
 
         public UnitDefinition Definition { get; }
@@ -49,6 +50,9 @@ namespace Autobattler
         /// <summary>Whether the panel offers a Heal button.</summary>
         public bool CanHeal { get; }
 
+        /// <summary>Whether the panel offers a Promote button: the unit may pick its promotion branch now.</summary>
+        public bool CanPromote { get; }
+
         /// <summary>A line of advice under the note, such as that the player owns this unit and can train it. Null or empty for none.</summary>
         public string Hint { get; }
 
@@ -63,11 +67,12 @@ namespace Autobattler
 
         /// <summary>
         /// One of the player's units on the bench or board: it shows its refund and XP, says when it is Wounded, can be sold when
-        /// <paramref name="canSell"/> (it is the selected one) and healed when it is also Wounded and <paramref name="canHeal"/> (the selected unit of a run's prep).
+        /// <paramref name="canSell"/> (it is the selected one) and healed when it is also Wounded and <paramref name="canHeal"/> (the selected unit of a run's prep),
+        /// and promoted when it may pick its branch and <paramref name="canPromote"/> (the selected unit during prep).
         /// </summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false)
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false, bool canPromote = false)
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded, canPromote && unit.CanPromote);
         }
 
         /// <summary>A shop card, as a recruit at the party level's recruit rank with its price; when the player already owns the unit, it says what training with the copy would give.</summary>

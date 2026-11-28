@@ -68,6 +68,12 @@ namespace Autobattler
             return Report(state.TrainUnit(copy, target));
         }
 
+        /// <summary>Gives the unit in <paramref name="slot"/> the promotion branch the player picked; the screen answers the state's event.</summary>
+        public PrepResult Promote(Slot slot, PromotionBranch branch)
+        {
+            return Report(state.PromoteUnit(slot, branch));
+        }
+
         /// <summary>Heals the Wounded unit in a slot for a heart. A refusal shows its reason in a toast.</summary>
         public RunResult Heal(Slot slot)
         {

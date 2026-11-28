@@ -57,6 +57,20 @@ namespace Autobattler.Run
             return false;
         }
 
+        /// <summary>The first unit that may pick its promotion branch (bench in slot order, then the board row by row), or null when none may.</summary>
+        public Slot? FirstPromotable()
+        {
+            foreach ((Slot slot, OwnedUnit unit) in Occupied())
+            {
+                if (unit.CanPromote)
+                {
+                    return slot;
+                }
+            }
+
+            return null;
+        }
+
         /// <summary>Whether the player owns no unit at all, on the bench or the board.</summary>
         public bool IsEmpty => Occupied().Count == 0;
 
