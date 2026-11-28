@@ -679,6 +679,181 @@
     border-bottom-width: 3px;
 }
 
+/* Promotion: the gold Promote button in the inspector, the star badge of a unit that may pick its path, and the choice popup */
+
+.promote-button {
+    display: none;
+    height: 60px;
+    margin: 12px 0 0 0;
+    padding: 0;
+    font-size: 28px;
+    color: var(--ink);
+    background-color: var(--gold);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-title);
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.promote-button:hover {
+    background-color: var(--gold-hi);
+    translate: 0 -2px;
+}
+
+.promote-button:active {
+    background-color: var(--gold-dark);
+    translate: 0 2px;
+    border-bottom-width: 3px;
+}
+
+.promotion-badges {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.promotion-badge {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    width: 30px;
+    height: 30px;
+    background-image: url("../../Art/Temp/Temp_Star.png");
+    -unity-background-image-tint-color: var(--gold);
+    transition-property: scale, opacity;
+    transition-duration: 0.3s, 0.3s;
+}
+
+.slot-promote {
+    display: none;
+}
+
+.promotion-badge--pulse {
+    scale: 1.25 1.25;
+    opacity: 0.7;
+}
+
+.promotion-popup {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--backdrop);
+}
+
+.promotion-panel {
+    width: 900px;
+    align-items: center;
+    padding: 28px 40px 32px 40px;
+    background-color: var(--panel);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 18px;
+}
+
+.promotion-title {
+    font-size: 52px;
+    color: var(--gold);
+    -unity-font-definition: var(--font-title);
+}
+
+.promotion-subtitle {
+    margin: 6px 0 22px 0;
+    font-size: 26px;
+    color: var(--cream);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.promotion-cards {
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.promotion-card {
+    width: 380px;
+    margin: 0;
+    padding: 18px 20px 20px 20px;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.promotion-card--right {
+    margin-left: 24px;
+}
+
+.promotion-card:hover {
+    background-color: var(--cream-2);
+    translate: 0 -4px;
+}
+
+.promotion-card:active {
+    translate: 0 2px;
+    border-bottom-width: 3px;
+}
+
+.promotion-card__name {
+    font-size: 32px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+    white-space: normal;
+}
+
+.promotion-card__line {
+    margin-top: 8px;
+    font-size: 22px;
+    color: var(--ink);
+    white-space: normal;
+}
+
+.promotion-card__hint {
+    margin-top: 10px;
+    font-size: 20px;
+    color: var(--gold-ink);
+    -unity-font-style: italic;
+    white-space: normal;
+}
+
+.promotion-later {
+    height: 56px;
+    margin: 24px 0 0 0;
+    padding: 0 40px;
+    font-size: 26px;
+    color: var(--cream);
+    background-color: var(--button);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-font-definition: var(--font-title);
+}
+
+.promotion-later:hover {
+    background-color: var(--button-hover);
+}
+
+.promotion-later:active {
+    background-color: var(--button-press);
+    border-bottom-width: 3px;
+}
+
 /* The mark of a Wounded unit on its bench slot, top right */
 
 .slot-wound {

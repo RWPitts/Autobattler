@@ -144,6 +144,7 @@
             <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
             <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
             <ui:Label name="inspector-wounded" class="inspector-wounded" picking-mode="Ignore" />
+            <ui:Button name="inspector-promote" class="promote-button" />
             <ui:Button name="inspector-heal" class="heal-button" />
             <ui:Button name="inspector-sell" class="sell-button" />
         </ui:VisualElement>

@@ -5,6 +5,7 @@
     <ui:VisualElement name="prep-root" class="prep-root">
         <ui:VisualElement name="board-selection" class="board-marker board-marker--selection" picking-mode="Ignore" />
         <ui:VisualElement name="board-cursor" class="board-marker board-marker--cursor" picking-mode="Ignore" />
+        <ui:VisualElement name="promotion-badges" class="promotion-badges" picking-mode="Ignore" />
         <ui:Label name="enemy-label" class="board-label board-label--enemy" picking-mode="Ignore" />
         <ui:Label name="yours-label" class="board-label board-label--yours" picking-mode="Ignore" />
         <ui:VisualElement name="threat-box" class="threat-box" picking-mode="Ignore">
@@ -35,48 +36,56 @@
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-1" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-2" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-3" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-4" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-5" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-6" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement name="bench-slot-7" class="bench-slot">
                 <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
                 <ui:VisualElement name="slot-wound" class="slot-wound" picking-mode="Ignore" />
+                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="shop-row" class="shop-row">
@@ -202,7 +211,27 @@
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
         <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
         <ui:Label name="inspector-wounded" class="inspector-wounded" picking-mode="Ignore" />
+        <ui:Button name="inspector-promote" class="promote-button" />
         <ui:Button name="inspector-heal" class="heal-button" />
         <ui:Button name="inspector-sell" class="sell-button" />
+    </ui:VisualElement>
+    <ui:VisualElement name="promotion-popup" class="promotion-popup">
+        <ui:VisualElement class="promotion-panel">
+            <ui:Label name="promotion-title" class="promotion-title" />
+            <ui:Label name="promotion-subtitle" class="promotion-subtitle" />
+            <ui:VisualElement class="promotion-cards">
+                <ui:Button name="promotion-card-0" class="promotion-card">
+                    <ui:Label name="promotion-card-name" class="promotion-card__name" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-line" class="promotion-card__line" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-hint" class="promotion-card__hint" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="promotion-card-1" class="promotion-card promotion-card--right">
+                    <ui:Label name="promotion-card-name" class="promotion-card__name" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-line" class="promotion-card__line" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-hint" class="promotion-card__hint" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:Button name="promotion-later" class="promotion-later" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>
