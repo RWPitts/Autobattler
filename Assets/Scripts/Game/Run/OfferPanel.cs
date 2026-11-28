@@ -99,7 +99,7 @@ namespace Autobattler
                 return;
             }
 
-            inspector.Show(InspectorSubject.Offer(catalog.Get(offer.Entry.Id), offer, tint, run.Prep.Roster.Owns(offer.Entry)));
+            inspector.Show(InspectorSubject.Offer(catalog.Get(offer.Entry.Id), offer, tint, run.Prep.Roster.OwnsClassMate(offer.Entry)));
         }
 
         private void Choose(int index)

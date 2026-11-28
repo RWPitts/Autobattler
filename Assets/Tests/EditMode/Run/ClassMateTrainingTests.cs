@@ -1,0 +1,92 @@
+using NUnit.Framework;
+using static Autobattler.Run.Tests.RunTestSupport;
+
+namespace Autobattler.Run.Tests
+{
+    /// <summary>Any unit trains any unit of its class; a promotion branch passes only between units of the same kind.</summary>
+    public class ClassMateTrainingTests
+    {
+        private static CatalogEntry Kind(PrepState prep, int rotationIndex = 0)
+        {
+            return new CatalogEntry(UnitId(prep, rotationIndex), 1, prep.Classes[rotationIndex]);
+        }
+
+        /// <summary>Another kind of unit in the same class as <see cref="Kind"/>.</summary>
+        private static CatalogEntry ClassMate(PrepState prep, int rotationIndex = 0)
+        {
+            return new CatalogEntry(UnitId(prep, rotationIndex) + "Mate", 1, prep.Classes[rotationIndex]);
+        }
+
+        /// <summary>The unit to train on bench slot 0 and the copy on bench slot 1.</summary>
+        private static PrepState PrepWith(PrepState prep, CatalogEntry target, int targetRank, CatalogEntry copy, int copyRank)
+        {
+            prep.AcquireUnit(target, targetRank, 0);
+            prep.AcquireUnit(copy, copyRank, 0);
+            return prep;
+        }
+
+        [Test]
+        public void AClassMateOfAnotherKindTrains()
+        {
+            PrepState prep = NewPrep();
+            PrepWith(prep, Kind(prep), 1, ClassMate(prep), 1);
+
+            Assert.That(prep.TrainUnit(Bench(1), Bench(0)), Is.EqualTo(PrepResult.Ok));
+
+            OwnedUnit trained = prep.Roster.Get(Bench(0));
+            Assert.That(trained.Entry.Id, Is.EqualTo(UnitId(prep, 0)), "the target keeps its own kind");
+            Assert.That(trained.Rank, Is.EqualTo(2), "4 XP is what rank 1 needs");
+            Assert.That(prep.Roster.Get(Bench(1)), Is.Null);
+        }
+
+        [Test]
+        public void AUnitOfAnotherClassIsRefused()
+        {
+            PrepState prep = NewPrep();
+            PrepWith(prep, Kind(prep, 0), 1, Kind(prep, 1), 1);
+
+            Assert.That(prep.CheckTrain(Bench(1), Bench(0), out _), Is.EqualTo(PrepResult.NotSameUnit));
+            Assert.That(prep.TrainUnit(Bench(1), Bench(0)), Is.EqualTo(PrepResult.NotSameUnit));
+            Assert.That(prep.Roster.Get(Bench(1)), Is.Not.Null);
+        }
+
+        [Test]
+        public void ABranchIsNotPassedAcrossKinds()
+        {
+            PrepState prep = NewPrep();
+            PrepWith(prep, Kind(prep), 3, ClassMate(prep), RunRules.PROMOTION_RANK);
+            prep.PromoteUnit(Bench(1), PromotionBranch.Second);
+
+            prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview);
+            prep.TrainUnit(Bench(1), Bench(0));
+
+            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.None));
+            Assert.That(preview.UnlocksPromotion, Is.True, "it crosses rank 4 with no branch of its own");
+        }
+
+        [Test]
+        public void ABranchIsPassedWithinAKind()
+        {
+            PrepState prep = NewPrep();
+            PrepWith(prep, Kind(prep), 3, Kind(prep), RunRules.PROMOTION_RANK);
+            prep.PromoteUnit(Bench(1), PromotionBranch.Second);
+
+            prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview);
+            prep.TrainUnit(Bench(1), Bench(0));
+
+            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.Second));
+            Assert.That(preview.UnlocksPromotion, Is.False, "it arrives with the copy's branch");
+        }
+
+        [Test]
+        public void TheRosterKnowsWhenItOwnsAClassMate()
+        {
+            PrepState prep = NewPrep();
+            prep.AcquireUnit(Kind(prep, 0), 1, 0);
+
+            Assert.That(prep.Roster.OwnsClassMate(Kind(prep, 0)), Is.True);
+            Assert.That(prep.Roster.OwnsClassMate(ClassMate(prep, 0)), Is.True);
+            Assert.That(prep.Roster.OwnsClassMate(Kind(prep, 1)), Is.False);
+        }
+    }
+}

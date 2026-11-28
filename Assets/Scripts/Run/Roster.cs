@@ -43,12 +43,12 @@ namespace Autobattler.Run
             return slot.IsBench ? bench[slot.BenchIndex] : board[slot.Cell.Row, slot.Cell.Column];
         }
 
-        /// <summary>Whether the player owns a unit of this kind, on the bench or the board.</summary>
-        public bool Owns(CatalogEntry entry)
+        /// <summary>Whether the player owns a unit of this one's class (any kind), on the bench or the board: one it could train.</summary>
+        public bool OwnsClassMate(CatalogEntry entry)
         {
             foreach ((Slot _, OwnedUnit unit) in Occupied())
             {
-                if (unit.Entry.Id == entry.Id)
+                if (unit.Entry.Class == entry.Class)
                 {
                     return true;
                 }
@@ -196,9 +196,9 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/> (a unit of the same
-        /// kind in another slot): the target gains the training XP plus everything the copy stood for, and the copy is
-        /// used up. The target keeps its own promotion branch; one with none takes the copy's.
+        /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/> (any unit of the same
+        /// class in another slot): the target gains the training XP plus everything the copy stood for, and the copy is
+        /// used up. The target keeps its own promotion branch; one of the same kind with none takes the copy's.
         /// </summary>
         internal PrepResult Train(Slot copy, Slot target, out TrainInfo info)
         {
@@ -211,10 +211,7 @@ namespace Autobattler.Run
             OwnedUnit trained = Get(target);
             OwnedUnit source = Get(copy);
             trained.MergeSellPriceLimit(source);
-            if (trained.Branch == PromotionBranch.None)
-            {
-                trained.Promote(source.Branch);
-            }
+            trained.Promote(BranchAfterTraining(source, trained));
 
             trained.AddXp(info.XpGained);
             Write(copy, null);
@@ -243,7 +240,7 @@ namespace Autobattler.Run
                 return PrepResult.EmptySlot;
             }
 
-            if (copy.Equals(target) || source.Entry.Id != trained.Entry.Id)
+            if (copy.Equals(target) || source.Entry.Class != trained.Entry.Class)
             {
                 return PrepResult.NotSameUnit;
             }
@@ -255,11 +252,22 @@ namespace Autobattler.Run
 
             int gained = RunRules.TRAIN_XP + source.TotalXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
-            PromotionBranch branchAfter = trained.Branch != PromotionBranch.None ? trained.Branch : source.Branch;
+            PromotionBranch branchAfter = BranchAfterTraining(source, trained);
             bool unlocksPromotion = trained.Rank < RunRules.PROMOTION_RANK && rankAfter >= RunRules.PROMOTION_RANK && branchAfter == PromotionBranch.None;
             bool masters = trained.Rank < RunRules.MASTERY_RANK && rankAfter >= RunRules.MASTERY_RANK && branchAfter != PromotionBranch.None;
             info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPromotion, masters);
             return PrepResult.Ok;
+        }
+
+        /// <summary>The trained unit keeps its own branch; one with none takes the copy's, but only from a unit of the same kind (a branch reshapes that kind's own move).</summary>
+        private static PromotionBranch BranchAfterTraining(OwnedUnit source, OwnedUnit trained)
+        {
+            if (trained.Branch != PromotionBranch.None || source.Entry.Id != trained.Entry.Id)
+            {
+                return trained.Branch;
+            }
+
+            return source.Branch;
         }
     }
 }

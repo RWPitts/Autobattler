@@ -68,7 +68,7 @@ prep.error.bench_full,Bench full
 prep.error.board_full,Board full
 prep.error.max_level,Already at the highest level
 prep.error.max_rank,This unit is already at the highest rank
-prep.error.cannot_train,These two units cannot train each other
+prep.error.cannot_train,Only units of the same class can train each other
 prep.error.invalid,That can't be done
 inspector.stat.hp,HP
 inspector.stat.attack,Attack
@@ -96,7 +96,7 @@ inspector.enemy,Enemy unit
 inspector.shop_card,In the shop for {0}g
 prep.level_up,Level up!
 inspector.yours,Your unit
-inspector.train_hint,You own this: train it for +{0} XP
+inspector.train_hint,You own a {1}: trains it for +{0} XP
 train.preview,+{0} XP → Rank {1}
 train.xp_gained,+{0} XP
 rank.up,Rank {0}!

@@ -122,7 +122,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TrainingNeedsTwoUnitsOfTheSameKindInDifferentSlots()
+        public void TrainingNeedsTwoUnitsOfTheSameClassInDifferentSlots()
         {
             PrepState prep = NewPrep();
             prep.AcquireUnit(Entry(prep, 0), 1, 0);
@@ -257,14 +257,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheRosterKnowsWhichKindsAreOwned()
+        public void TheRosterKnowsWhichClassesAreOwned()
         {
             PrepState prep = NewPrep();
             CatalogEntry owned = Entry(prep, 0);
             prep.AcquireUnit(owned, 1, 0);
 
-            Assert.That(prep.Roster.Owns(owned), Is.True);
-            Assert.That(prep.Roster.Owns(Entry(prep, 1)), Is.False);
+            Assert.That(prep.Roster.OwnsClassMate(owned), Is.True);
+            Assert.That(prep.Roster.OwnsClassMate(Entry(prep, 1)), Is.False);
         }
 
         [Test]

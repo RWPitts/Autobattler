@@ -98,7 +98,7 @@ namespace Autobattler
                 CatalogEntry card = loop.State.Shop.CardAt(hoveredCard);
                 if (card != null)
                 {
-                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.Owns(card), loop.State.Party.Level);
+                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.OwnsClassMate(card), loop.State.Party.Level);
                 }
             }
 
@@ -107,7 +107,7 @@ namespace Autobattler
                 CatalogEntry face = loop.State.Dice.CardAt(hoveredFace);
                 if (face != null)
                 {
-                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.Owns(face), loop.State.Party.Level);
+                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.Party.Level);
                 }
             }
 
