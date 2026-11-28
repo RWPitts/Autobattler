@@ -56,6 +56,7 @@ namespace Autobattler
         private UnitSelection selection;
         private TopBarView topBar;
         private ShopView shop;
+        private DiceTrayView diceTray;
         private BenchView bench;
         private InspectionController inspection;
         private UnitDragger dragger;
@@ -87,8 +88,9 @@ namespace Autobattler
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
+            diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands), shop);
+            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands), shop, diceTray);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
@@ -96,7 +98,7 @@ namespace Autobattler
             targetsToggle = new TargetsToggle(root, focus);
 
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
-            feedback = new PrepFeedback(loop, root, effects, topBar, shop, bench, slotViews, sounds, shake, feedbackSettings);
+            feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings);
             commands.AttachFeedback(feedback);
 
             state.OnChanged += HandleStateChanged;
@@ -155,6 +157,7 @@ namespace Autobattler
             if (isPrep)
             {
                 threatLine.Show(loop.Threat);
+                diceTray.StartPrep();
                 Refresh();
                 feedback.PrepShown();
             }
@@ -164,6 +167,7 @@ namespace Autobattler
         {
             topBar.Refresh();
             shop.Refresh();
+            diceTray.Refresh();
             bench.Refresh();
             inspection.Refresh();
             RefreshSelectionMarker();
@@ -198,7 +202,7 @@ namespace Autobattler
             string key = null;
             if (loop.State.Roster.BoardCount == 0)
             {
-                key = HasBenchUnit() ? "hint.place_unit" : "hint.buy_unit";
+                key = HasBenchUnit() ? "hint.place_unit" : loop.State.Mode == RunMode.Dice ? "hint.claim_face" : "hint.buy_unit";
             }
 
             hintLabel.text = key == null ? string.Empty : GameText.Get(key);

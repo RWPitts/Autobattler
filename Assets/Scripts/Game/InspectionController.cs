@@ -6,8 +6,9 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// Decides which unit the inspector shows. During prep: the shop card under the pointer, else the board unit under
-    /// the pointer (the player's or the enemy's), else a unit the player clicked, else the selected unit of their own.
+    /// Decides which unit the inspector shows. During prep: the shop card or Recruit die under the pointer, else the
+    /// board unit under the pointer (the player's or the enemy's), else a unit the player clicked, else the selected
+    /// unit of their own.
     /// During a fight and its result: the unit the player clicked. Everything but the player's own selected unit is
     /// read-only. It only chooses what to show; it changes no game state.
     /// </summary>
@@ -18,6 +19,7 @@ namespace Autobattler
         private readonly BoardFocus focus;
         private readonly UnitInspector inspector;
         private int hoveredCard = -1;
+        private int hoveredFace = -1;
         private InspectorSubject? pinned;
 
         /// <summary>Raised whenever the inspector has been refreshed: what it shows may have changed.</summary>
@@ -26,19 +28,27 @@ namespace Autobattler
         /// <summary>What the inspector shows right now, or null when it is hidden.</summary>
         public InspectorSubject? Shown { get; private set; }
 
-        public InspectionController(BattleFlow loop, UnitSelection selection, BoardFocus focus, UnitInspector inspector, ShopView shop)
+        public InspectionController(BattleFlow loop, UnitSelection selection, BoardFocus focus, UnitInspector inspector, ShopView shop, DiceTrayView dice)
         {
             this.loop = loop;
             this.selection = selection;
             this.focus = focus;
             this.inspector = inspector;
             shop.OnCardHovered += SetHoveredCard;
+            dice.OnFaceHovered += SetHoveredFace;
         }
 
         /// <summary>The pointer is over a shop card (its index) or has left them all (-1).</summary>
         public void SetHoveredCard(int cardIndex)
         {
             hoveredCard = cardIndex;
+            Refresh();
+        }
+
+        /// <summary>The pointer is over a Recruit die (its index) or has left them all (-1).</summary>
+        public void SetHoveredFace(int die)
+        {
+            hoveredFace = die;
             Refresh();
         }
 
@@ -64,6 +74,7 @@ namespace Autobattler
         public void Reset()
         {
             hoveredCard = -1;
+            hoveredFace = -1;
             pinned = null;
             Refresh();
         }
@@ -82,12 +93,21 @@ namespace Autobattler
                 return pinned;
             }
 
-            if (hoveredCard >= 0)
+            if (hoveredCard >= 0 && loop.State.Shop != null)
             {
                 CatalogEntry card = loop.State.Shop.CardAt(hoveredCard);
                 if (card != null)
                 {
                     return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.Owns(card), loop.State.Party.Level);
+                }
+            }
+
+            if (hoveredFace >= 0 && loop.State.Dice != null)
+            {
+                CatalogEntry face = loop.State.Dice.CardAt(hoveredFace);
+                if (face != null)
+                {
+                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.Owns(face), loop.State.Party.Level);
                 }
             }
 

@@ -301,3 +301,12 @@ start.mode_shop_desc,Buy units with gold; reroll and freeze the shop.
 start.mode_dice,Dice
 start.mode_dice_desc,Claim free units from 3 dice; gold buys rethrows.
 start.mode_back,Back
+dice.rethrow,Rethrow
+dice.pass,Pass
+dice.rolls_left,{0} rolls left
+dice.rolls_left_one,1 roll left
+dice.rolls_used,No rolls left
+dice.no_rolls_retry,No rolls when you retry the boss
+hint.claim_face,Claim a unit from the dice
+prep.wrong_mode,Not in this kind of run
+inspector.dice_face,Free to claim; sells for nothing

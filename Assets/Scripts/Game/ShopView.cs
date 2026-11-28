@@ -95,13 +95,27 @@ namespace Autobattler
         public void Refresh()
         {
             PrepState state = loop.State;
+            bool hasShop = state.Shop != null;
+            DisplayStyle shopDisplay = hasShop ? DisplayStyle.Flex : DisplayStyle.None;
+            foreach (Card card in cards)
+            {
+                card.Button.style.display = shopDisplay;
+            }
+
+            rerollButton.style.display = shopDisplay;
+            freezeButton.style.display = shopDisplay;
+            xpButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.XP_PURCHASE_COST || state.Party.IsMax);
+            if (!hasShop)
+            {
+                return;
+            }
+
             for (int i = 0; i < cards.Length; i++)
             {
                 ShowCard(cards[i], state.Shop.CardAt(i), state.Gold, state.Shop.IsFrozen);
             }
 
             rerollButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.REROLL_COST);
-            xpButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.XP_PURCHASE_COST || state.Party.IsMax);
             bool frozen = state.Shop.IsFrozen;
             freezeButton.EnableInClassList(FROZEN_CLASS, frozen);
             freezeState.text = GameText.Get(frozen ? "toggle.on" : "toggle.off");

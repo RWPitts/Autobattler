@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <ui:Style src="Prep.uss" />
+    <ui:Style src="Dice.uss" />
     <ui:Style src="../Run/Hearts.uss" />
     <ui:VisualElement name="prep-root" class="prep-root">
         <ui:VisualElement name="board-selection" class="board-marker board-marker--selection" picking-mode="Ignore" />
@@ -79,6 +80,37 @@
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="shop-row" class="shop-row">
+            <ui:VisualElement name="dice-tray" class="dice-tray">
+                <ui:Button name="die-0" class="die">
+                    <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
+                    <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
+                    <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
+                    <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="die-1" class="die">
+                    <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
+                    <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
+                    <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
+                    <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="die-2" class="die">
+                    <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
+                    <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
+                    <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
+                    <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement name="dice-rolls" class="dice-rolls" picking-mode="Ignore">
+                    <ui:VisualElement name="dice-pips" class="dice-pips" picking-mode="Ignore" />
+                    <ui:Label name="dice-rolls-label" class="dice-rolls-label" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="rethrow-button" class="shop-button">
+                    <ui:Label name="rethrow-title" class="shop-button-title" picking-mode="Ignore" />
+                    <ui:Label name="rethrow-price" class="shop-button-sub" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="pass-button" class="shop-button">
+                    <ui:Label name="pass-title" class="shop-button-title" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
             <ui:Button name="shop-card-0" class="shop-card">
                 <ui:VisualElement name="card-band" class="class-band" picking-mode="Ignore" />
                 <ui:VisualElement class="card-top" picking-mode="Ignore">

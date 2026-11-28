@@ -1,0 +1,121 @@
+/* The Recruit dice of a Dice run, in the shop row in place of the cards, Reroll and Freeze: 3 dice (a cream face
+   with a frame tinted by the unit's price tier), the pips of the rolls left, Rethrow and Pass. Buy XP stays after
+   them. Width: 3 x 178 + 164 + 2 x 182 + XP 182 = 1244 of the row's 1290 px. */
+
+.dice-tray {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* A die: the shop card's cream face and ink frame, square. */
+.die {
+    width: 164px;
+    height: 164px;
+    margin: 0 14px 0 0;
+    padding: 0 10px 6px 10px;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.die:hover {
+    background-color: rgb(255, 248, 232);
+    translate: 0 -2px;
+}
+
+.die:active {
+    translate: 0 2px;
+    border-bottom-width: 3px;
+}
+
+.die .class-band {
+    align-self: stretch;
+}
+
+.die-icon {
+    width: 76px;
+    height: 76px;
+    margin-top: 6px;
+}
+
+.die-name {
+    font-size: 22px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+}
+
+/* The die's frame and corner dots, tinted by the unit's price tier. */
+.die-frame {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    background-image: url("../../Art/UI/Dice/Temp_DieFrame.png");
+}
+
+.die--tier-1 .die-frame {
+    -unity-background-image-tint-color: rgb(150, 110, 80);
+}
+
+.die--tier-2 .die-frame {
+    -unity-background-image-tint-color: rgb(70, 150, 215);
+}
+
+.die--tier-3 .die-frame {
+    -unity-background-image-tint-color: rgb(230, 160, 40);
+}
+
+.die--empty,
+.die--empty:hover,
+.die--empty:active {
+    background-color: rgba(42, 39, 73, 0.6);
+    border-color: rgba(26, 20, 38, 0.6);
+    border-bottom-width: 7px;
+    translate: 0 0;
+}
+
+.die--empty > * {
+    display: none;
+}
+
+/* The rolls left: a pip for each roll of this prep, the used ones dimmed, and a line under them. */
+.dice-rolls {
+    width: 150px;
+    margin-right: 14px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.dice-pips {
+    flex-direction: row;
+}
+
+.die-pip {
+    width: 22px;
+    height: 22px;
+    margin: 3px;
+    background-image: url("../../Art/UI/Dice/Temp_DiePip.png");
+    -unity-background-image-tint-color: var(--gold);
+}
+
+.die-pip--used {
+    -unity-background-image-tint-color: rgb(60, 55, 80);
+    opacity: 0.4;
+}
+
+.dice-rolls-label {
+    font-size: 22px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    white-space: normal;
+}

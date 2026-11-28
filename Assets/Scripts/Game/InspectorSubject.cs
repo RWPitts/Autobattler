@@ -74,16 +74,21 @@ namespace Autobattler
         public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint, bool isOwned, int partyLevel)
         {
             int rank = RunRules.RecruitRankAtPartyLevel(partyLevel);
-            string hint = isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(rank)) : null;
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.shop_card", card.Price), false, false, hint);
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.shop_card", card.Price), false, false, TrainHint(isOwned, rank));
+        }
+
+        /// <summary>A face of a Dice run's Recruit die, as a recruit at the party level's recruit rank: free to claim and worth nothing when sold; when the player already owns the unit, it says what training with the copy would give.</summary>
+        public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int partyLevel)
+        {
+            int rank = RunRules.RecruitRankAtPartyLevel(partyLevel);
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(isOwned, rank));
         }
 
         /// <summary>A unit a reward or the merchant offers, at its rank: it shows its price (or that it is free), and what training with it would give when the player owns the unit.</summary>
         public static InspectorSubject Offer(UnitAsset asset, UnitOffer offer, Color tint, bool isOwned)
         {
             string note = offer.Price == 0 ? GameText.Get("inspector.offer_free") : GameText.Format("inspector.offer_cost", offer.Price);
-            string hint = isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(offer.Rank)) : null;
-            return new InspectorSubject(asset.ToDefinition(), offer.Rank, asset.PortraitSprite, asset.IconTint(tint), note, false, false, hint);
+            return new InspectorSubject(asset.ToDefinition(), offer.Rank, asset.PortraitSprite, asset.IconTint(tint), note, false, false, TrainHint(isOwned, offer.Rank));
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>
@@ -96,6 +101,12 @@ namespace Autobattler
         public static InspectorSubject FightUnit(UnitDefinition definition, int rank, Sprite sprite, Color tint, bool isEnemy)
         {
             return new InspectorSubject(definition, rank, sprite, tint, GameText.Get(isEnemy ? "inspector.enemy" : "inspector.yours"), isEnemy, false);
+        }
+
+        /// <summary>What training an owned unit with a new copy at <paramref name="rank"/> would give, or null when the player doesn't own it.</summary>
+        private static string TrainHint(bool isOwned, int rank)
+        {
+            return isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(rank)) : null;
         }
     }
 }

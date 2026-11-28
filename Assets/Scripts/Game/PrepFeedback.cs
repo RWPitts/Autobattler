@@ -18,6 +18,7 @@ namespace Autobattler
         private readonly PanelEffects effects;
         private readonly TopBarView topBar;
         private readonly ShopView shop;
+        private readonly DiceTrayView diceTray;
         private readonly BenchView bench;
         private readonly SlotViews views;
         private readonly SoundPlayer sounds;
@@ -31,12 +32,13 @@ namespace Autobattler
         private bool isLevelUpPending;
         private bool isShopRefreshPending;
 
-        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings)
+        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings)
         {
             this.loop = loop;
             this.effects = effects;
             this.topBar = topBar;
             this.shop = shop;
+            this.diceTray = diceTray;
             this.bench = bench;
             this.views = views;
             this.sounds = sounds;
@@ -45,6 +47,7 @@ namespace Autobattler
             sellEffect = new SellEffect(effects, topBar.Gold, settings.Sell);
             healEffect = new HealEffect(effects, settings.Heal);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
+            Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
 
             loop.State.OnUnitBought += HandleUnitBought;
             loop.State.OnTrained += HandleTrained;
@@ -53,8 +56,12 @@ namespace Autobattler
             loop.State.OnShopRefreshed += HandleShopRefreshed;
         }
 
+        /// <summary>The juice of a Dice run's Recruit dice.</summary>
+        public DiceFeedback Dice { get; }
+
         public void Dispose()
         {
+            Dice.Dispose();
             if (loop.State == null)
             {
                 return;
@@ -81,6 +88,8 @@ namespace Autobattler
                 isShopRefreshPending = false;
                 PlayNewCards();
             }
+
+            Dice.PrepShown();
         }
 
         /// <summary>A card was bought.</summary>
@@ -175,6 +184,8 @@ namespace Autobattler
                     return topBar.UnitsChip;
                 case PrepResult.MaxLevel:
                     return topBar.LevelChip;
+                case PrepResult.NoRollsLeft:
+                    return diceTray.RollsElement;
                 default:
                     return null;
             }

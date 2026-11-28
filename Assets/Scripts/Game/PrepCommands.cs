@@ -1,3 +1,4 @@
+using System;
 using Autobattler.Run;
 
 namespace Autobattler
@@ -116,6 +117,42 @@ namespace Autobattler
         {
             state.ToggleFreeze();
             feedback?.FreezeToggled();
+        }
+
+        /// <summary>Claims the unit a Recruit die shows, for free; the claim effect plays from the state's event.</summary>
+        public PrepResult Claim(int die)
+        {
+            return DiceAction(() => state.ClaimFace(die));
+        }
+
+        /// <summary>Spends a roll to throw the dice again for free.</summary>
+        public PrepResult Pass()
+        {
+            return DiceAction(state.PassRoll);
+        }
+
+        /// <summary>Spends a roll and gold to throw the dice again.</summary>
+        public PrepResult Rethrow()
+        {
+            PrepResult result = DiceAction(state.Rethrow);
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Dice.Rethrown();
+            }
+
+            return result;
+        }
+
+        private PrepResult DiceAction(Func<PrepResult> action)
+        {
+            feedback?.Dice.ActionStarting();
+            PrepResult result = Report(action());
+            if (result != PrepResult.Ok)
+            {
+                feedback?.Dice.ActionRefused();
+            }
+
+            return result;
         }
 
         private PrepResult Report(PrepResult result)
