@@ -297,7 +297,8 @@ namespace Autobattler.Run
         private static void AddDiceRandomBoardCheck(StringBuilder text, List<RandomBoardResult> shopResults, List<RandomBoardResult> diceResults)
         {
             text.AppendLine().AppendLine("== Imperfect board check (Dice mode): " + BalanceRules.RANDOM_BOARDS + " Dice boards against every group, next to the shop's random boards ==");
-            text.AppendLine("(a board is a random class rotation and " + RunRules.DICE_COUNT + " uncarved dice thrown on every prep so far, each throw claiming a random useful face, "
+            text.AppendLine("(a board is a random class rotation and " + RunRules.DICE_COUNT + " uncarved dice thrown on every prep so far, each throw claiming a random useful face "
+                + "(on a full board a new unit costing more than the cheapest board unit replaces it), "
                 + "rethrown once while the rethrow gold lasts; the same seeds as the shop's boards)");
             text.AppendLine(Pad("group", 18) + Pad("floor", 6) + Pad("dice won", 10) + Pad("dice drawn", 12) + Pad("shop won", 10) + Pad("shop drawn", 12) + Pad("min win", 9) + "dice result");
             int failed = 0;

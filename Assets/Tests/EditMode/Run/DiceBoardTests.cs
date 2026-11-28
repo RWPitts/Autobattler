@@ -58,10 +58,10 @@ namespace Autobattler.Run.Tests
         {
             int[] floors = Enumerable.Range(1, 6).ToArray();
 
-            Assert.That(floors.Select(DiceEconomy.GoldBeforeFloor), Is.EqualTo(new[] { 3, 5, 7, 10, 13, 16 }));
-            Assert.That(floors.Select(DiceEconomy.ClaimsByFloor), Is.EqualTo(new[] { 5, 8, 11, 14, 17, 20 }));
-            Assert.That(DiceEconomy.XpBoughtBeforeFloor(1), Is.EqualTo(0), "1 of 3 gold set aside for XP buys nothing");
-            Assert.That(DiceEconomy.RethrowsBeforeFloor(1), Is.EqualTo(1), "2 of 3 gold pay one rethrow");
+            Assert.That(floors.Select(DiceEconomy.GoldBeforeFloor), Is.EqualTo(new[] { 4, 6, 9, 12, 16, 20 }));
+            Assert.That(floors.Select(DiceEconomy.ClaimsByFloor), Is.EqualTo(new[] { 7, 10, 13, 16, 19, 22 }));
+            Assert.That(DiceEconomy.XpBoughtBeforeFloor(1), Is.EqualTo(0), "2 of 4 gold set aside for XP buys nothing");
+            Assert.That(DiceEconomy.RethrowsBeforeFloor(1), Is.EqualTo(1), "2 of 4 gold pay one rethrow");
             Assert.That(DiceEconomy.PartyLevelAtFloor(1), Is.EqualTo(1));
         }
 
@@ -76,6 +76,54 @@ namespace Autobattler.Run.Tests
             Assert.That(shop.BoardsOn(4).Select(Describe), Is.EqualTo(plain.BoardsOn(4).Select(Describe)));
             Assert.That(dice.BoardsOn(4).Select(board => board.Length), Is.All.InRange(1, DiceEconomy.BoardSizeAtFloor(4)));
             Assert.That(dice.BoardsOn(4).Select(Describe), Is.Not.EqualTo(shop.BoardsOn(4).Select(Describe)));
+        }
+
+        [Test]
+        public void OnAFullBoardABetterNewUnitReplacesTheCheapestUnitWithTheFewestCopies()
+        {
+            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Price == 1).ToArray();
+            CatalogEntry better = CATALOG.Entries.First(entry => entry.Price == 2);
+            DiceClaims claims = FullBoardOf(cheap);
+
+            Assert.That(claims.UsefulFaces(new[] { better }, 3), Has.Member(better));
+
+            claims.Claim(better, 3);
+            BoardUnit[] board = claims.Board();
+
+            Assert.That(board.Length, Is.EqualTo(3));
+            Assert.That(board.Select(unit => unit.Entry), Has.Member(better));
+            Assert.That(board.Select(unit => unit.Entry), Has.Member(cheap[0]), "the unit with a copy stays");
+            Assert.That(board.Select(unit => unit.Entry), Has.No.Member(cheap[1]), "the earliest claimed unit with no copies goes");
+        }
+
+        [Test]
+        public void OnAFullBoardANewUnitNoPricierThanTheCheapestIsNotUseful()
+        {
+            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Price == 1).ToArray();
+            DiceClaims claims = FullBoardOf(cheap);
+            CatalogEntry otherCheap = new CatalogEntry("peasant", 1, UnitClass.Barbarian);
+
+            Assert.That(claims.UsefulFaces(new[] { otherCheap }, 3), Is.Empty);
+        }
+
+        [Test]
+        public void OnAFullBoardACopyOfABoardUnitBelowTheTopRankIsUseful()
+        {
+            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Price == 1).ToArray();
+            DiceClaims claims = FullBoardOf(cheap);
+
+            Assert.That(claims.UsefulFaces(new[] { cheap[2] }, 3), Is.EqualTo(new[] { cheap[2] }));
+        }
+
+        /// <summary>A size-3 board of the first three given units, the first of them with one copy.</summary>
+        private static DiceClaims FullBoardOf(CatalogEntry[] units)
+        {
+            var claims = new DiceClaims(0);
+            claims.Claim(units[0], 3);
+            claims.Claim(units[0], 3);
+            claims.Claim(units[1], 3);
+            claims.Claim(units[2], 3);
+            return claims;
         }
 
         private static string Describe(IEnumerable<BoardUnit> board)

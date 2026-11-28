@@ -219,9 +219,9 @@ play-testing, where most fights ended in a loss or a draw)
   Non-fight stops give no gold. No interest in v1. These are first numbers, tuned with the real content.
 
 **Dice mode (play-test).** A second way to recruit, picked when a run starts. 3 Recruit dice replace the shop. Claiming
-the unit a die shows is free, at the party level's recruit rank, and that unit sells for 0. The first prep has 5 rolls,
+the unit a die shows is free, at the party level's recruit rank, and that unit sells for 0. The first prep has 7 rolls,
 every later prep 3. A roll is one claim or one Pass, and the dice are thrown again after each while rolls are left;
-Rethrow pays 2 gold for a new throw of the same roll, so it keeps the rolls. A Dice run gets 30% of a Shop run's gold,
+Rethrow pays 2 gold for a new throw of the same roll, so it keeps the rolls. A Dice run gets 35% of a Shop run's gold,
 since units cost nothing. Carving faces onto the dice at camps comes in hand-off D.
 
 ### Units and roster

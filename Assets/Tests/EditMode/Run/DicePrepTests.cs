@@ -265,10 +265,10 @@ namespace Autobattler.Run.Tests
 
         [TestCase(0, 0)]
         [TestCase(7, 2)]
-        [TestCase(10, 3)]
+        [TestCase(10, 4)]
         [TestCase(5, 2)]
-        [TestCase(14, 4)]
-        public void DiceGoldIsThirtyPercentRoundedToTheNearest(int shopGold, int expected)
+        [TestCase(14, 5)]
+        public void DiceGoldIsThirtyFivePercentRoundedToTheNearest(int shopGold, int expected)
         {
             Assert.That(RunRules.DiceGold(shopGold), Is.EqualTo(expected));
         }
@@ -282,7 +282,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void DiceWinsPayASmallerShareOnEveryFloor()
         {
-            int[] expected = { 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 4, 4, 4, 4 };
+            int[] expected = { 2, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5 };
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
                 bool isBoss = floor == RunRules.BOSS_FLOOR;
@@ -292,10 +292,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ADiceRunStartsWithThreeGoldAndIsPaidItsShareAfterAFight()
+        public void ADiceRunStartsWithFourGoldAndIsPaidItsShareAfterAFight()
         {
             RunState run = NewDiceRun();
-            Assert.That(run.Prep.Gold, Is.EqualTo(3));
+            Assert.That(run.Prep.Gold, Is.EqualTo(4));
             Assert.That(RunRules.StartingGold(RunMode.Shop), Is.EqualTo(RunRules.STARTING_GOLD));
 
             MapStop stop = RunTestPlay.GoTo(run, StopType.Fight);

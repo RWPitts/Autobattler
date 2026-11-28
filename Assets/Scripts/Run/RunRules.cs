@@ -126,7 +126,7 @@ namespace Autobattler.Run
         // Dice mode: units are claimed for free from the Recruit dice, so the run pays only the shop's spare gold.
 
         /// <summary>The share of the shop's gold (start, fight pay, merchant prices) a Dice run gets, in percent.</summary>
-        public const int DICE_GOLD_PERCENT = 30;
+        public const int DICE_GOLD_PERCENT = 35;
 
         /// <summary>How many Recruit dice a Dice run throws at once.</summary>
         public const int DICE_COUNT = 3;
@@ -138,7 +138,7 @@ namespace Autobattler.Run
         public const int DICE_ROLLS_PER_PREP = 3;
 
         /// <summary>The rolls of the first prep, so the first fight starts with about as many units as the shop gives.</summary>
-        public const int DICE_FIRST_PREP_ROLLS = 5;
+        public const int DICE_FIRST_PREP_ROLLS = 7;
 
         /// <summary>The gold a new throw of the same roll costs.</summary>
         public const int RETHROW_COST = 2;
@@ -220,7 +220,7 @@ namespace Autobattler.Run
             return mode == RunMode.Dice ? DiceGold(shopPay) : shopPay;
         }
 
-        /// <summary>The gold a run starts with: 10 in the shop, its <see cref="DiceGold"/> share (3) with the dice.</summary>
+        /// <summary>The gold a run starts with: 10 in the shop, its <see cref="DiceGold"/> share (4) with the dice.</summary>
         public static int StartingGold(RunMode mode)
         {
             return mode == RunMode.Dice ? DiceGold(STARTING_GOLD) : STARTING_GOLD;
