@@ -7,17 +7,47 @@ namespace Autobattler.Run
     {
         public static PrepSaveData Write(PrepState prep, int randomState)
         {
-            return new PrepSaveData
+            var data = new PrepSaveData
             {
                 gold = prep.Gold,
                 randomState = randomState,
                 partyLevel = prep.Party.Level,
                 partyXp = prep.Party.Xp,
                 classes = WriteClasses(prep),
-                shopCards = WriteShopCards(prep.Shop),
-                shopFrozen = prep.Shop.IsFrozen,
                 units = WriteUnits(prep.Roster),
+                mode = (int)prep.Mode,
             };
+
+            if (prep.Mode == RunMode.Dice)
+            {
+                WriteDice(data, prep.Dice);
+            }
+            else
+            {
+                data.shopCards = WriteShopCards(prep.Shop);
+                data.shopFrozen = prep.Shop.IsFrozen;
+            }
+
+            return data;
+        }
+
+        private static void WriteDice(PrepSaveData data, DiceTray dice)
+        {
+            data.diceFaces = new int[DiceTray.FACE_COUNT];
+            for (int face = 0; face < data.diceFaces.Length; face++)
+            {
+                data.diceFaces[face] = (int)dice.FaceClass(face);
+            }
+
+            data.throwCards = new string[RunRules.DICE_COUNT];
+            data.throwFaces = new int[RunRules.DICE_COUNT];
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
+            {
+                data.throwCards[die] = dice.CardAt(die)?.Id ?? string.Empty;
+                data.throwFaces[die] = dice.ThrownFaceAt(die);
+            }
+
+            data.rollsLeft = dice.RollsLeft;
         }
 
         private static int[] WriteClasses(PrepState prep)
@@ -63,6 +93,7 @@ namespace Autobattler.Run
                 xp = unit.Xp,
                 wounded = unit.IsWounded,
                 sellPriceLimit = unit.SellPriceLimitForSave,
+                hasSellPriceLimit = unit.HasSellPriceLimit,
                 onBench = slot.IsBench,
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,

@@ -128,7 +128,8 @@ namespace Autobattler.Run
         public static RunState Load(RunContent content, RunSaveData data)
         {
             RunSaveException.Require(data != null, "There is no save to load.");
-            RunSaveException.Require(data.version == RunRules.SAVE_VERSION, "The save has version " + data.version + ", not " + RunRules.SAVE_VERSION + ".");
+            bool versionFits = data.version >= RunRules.MIN_SUPPORTED_SAVE_VERSION && data.version <= RunRules.SAVE_VERSION;
+            RunSaveException.Require(versionFits, "The save has version " + data.version + ", not " + RunRules.MIN_SUPPORTED_SAVE_VERSION + " to " + RunRules.SAVE_VERSION + ".");
             ActMap map = ActMap.FromSave(data.map);
             RunSaveCodec.CheckContent(map, content);
             PrepState prep = PrepState.Restore(content.Units, data.prep);

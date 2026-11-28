@@ -146,7 +146,7 @@ namespace Autobattler.Run
         /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
         public const int CARVE_FACES = 2;
 
-        public const int SAVE_VERSION = 6;
+        public const int SAVE_VERSION = 7;
         public const int MIN_SUPPORTED_SAVE_VERSION = 6;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };

@@ -44,8 +44,18 @@ namespace Autobattler.Run
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
-            shop = new Shop(new ShopRoller(catalog, Classes), random);
-            shop.Restore(PrepSaveReader.ReadShopCards(catalog, data), data.shopFrozen);
+            Mode = PrepSaveReader.ReadMode(data);
+            if (Mode == RunMode.Dice)
+            {
+                dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes));
+                PrepSaveReader.ReadThrow(dice, catalog, data);
+            }
+            else
+            {
+                shop = new Shop(new ShopRoller(catalog, Classes), random);
+                shop.Restore(PrepSaveReader.ReadShopCards(catalog, data), data.shopFrozen);
+            }
+
             PrepSaveReader.ReadParty(party, data);
             PrepSaveReader.ReadUnits(roster, catalog, data);
             Gold = data.gold;

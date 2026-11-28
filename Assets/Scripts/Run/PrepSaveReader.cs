@@ -37,6 +37,53 @@ namespace Autobattler.Run
             return cards;
         }
 
+        public static RunMode ReadMode(PrepSaveData data)
+        {
+            RunSaveException.Require(data.mode == (int)RunMode.Shop || data.mode == (int)RunMode.Dice, "The saved run mode does not exist.");
+            return (RunMode)data.mode;
+        }
+
+        /// <summary>The class of every tray face, each one of the run's rotation classes.</summary>
+        public static UnitClass[] ReadDiceFaces(PrepSaveData data, IReadOnlyList<UnitClass> classes)
+        {
+            RunSaveException.Require(data.diceFaces != null && data.diceFaces.Length == DiceTray.FACE_COUNT, "The saved dice do not have " + DiceTray.FACE_COUNT + " faces.");
+            var faces = new UnitClass[DiceTray.FACE_COUNT];
+            for (int face = 0; face < faces.Length; face++)
+            {
+                faces[face] = (UnitClass)data.diceFaces[face];
+                bool inRotation = data.diceFaces[face] >= 0 && data.diceFaces[face] < RunRules.CLASS_COUNT && Contains(classes, faces[face]);
+                RunSaveException.Require(inRotation, "A saved die face is not one of the run's classes.");
+            }
+
+            return faces;
+        }
+
+        /// <summary>Checks the saved throw and rolls left against the tray's faces and the catalog, then sets them on the tray without throwing.</summary>
+        public static void ReadThrow(DiceTray dice, UnitCatalog catalog, PrepSaveData data)
+        {
+            bool rollsFit = data.rollsLeft >= 0 && data.rollsLeft <= RunRules.DICE_FIRST_PREP_ROLLS;
+            RunSaveException.Require(rollsFit, "The saved rolls left are impossible.");
+            RunSaveException.Require(data.throwCards != null && data.throwCards.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " cards.");
+            RunSaveException.Require(data.throwFaces != null && data.throwFaces.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " faces.");
+            var cards = new CatalogEntry[RunRules.DICE_COUNT];
+            for (int die = 0; die < cards.Length; die++)
+            {
+                int face = data.throwFaces[die];
+                RunSaveException.Require(face >= 0 && face < RunRules.DIE_FACES, "A saved die landed on a face it does not have.");
+                if (string.IsNullOrEmpty(data.throwCards[die]))
+                {
+                    continue;
+                }
+
+                RunSaveException.Require(data.rollsLeft > 0, "The saved throw shows a unit with no rolls left.");
+                cards[die] = catalog.Find(data.throwCards[die]);
+                RunSaveException.Require(cards[die] != null, "The saved throw has a unit the catalog does not know: " + data.throwCards[die] + ".");
+                RunSaveException.Require(cards[die].Class == dice.Dice[die].FaceAt(face), "A saved die shows a unit of another class than its face.");
+            }
+
+            dice.Restore(cards, data.throwFaces, data.rollsLeft);
+        }
+
         public static void CheckCounters(PrepSaveData data)
         {
             RunSaveException.Require(data.gold >= 0, "The saved gold is negative.");
@@ -76,7 +123,31 @@ namespace Autobattler.Run
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, saved.sellPriceLimit > 0 ? saved.sellPriceLimit : (int?)null));
+            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, ReadSellPriceLimit(saved)));
+        }
+
+        /// <summary>A save from before <see cref="UnitSaveData.hasSellPriceLimit"/> wrote 0 for no limit, so there a limit of 0 is none.</summary>
+        private static int? ReadSellPriceLimit(UnitSaveData saved)
+        {
+            if (saved.hasSellPriceLimit)
+            {
+                return saved.sellPriceLimit;
+            }
+
+            return saved.sellPriceLimit > 0 ? saved.sellPriceLimit : (int?)null;
+        }
+
+        private static bool Contains(IReadOnlyList<UnitClass> classes, UnitClass unitClass)
+        {
+            for (int i = 0; i < classes.Count; i++)
+            {
+                if (classes[i] == unitClass)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
     }
 }

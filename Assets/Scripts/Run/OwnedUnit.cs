@@ -42,6 +42,8 @@ namespace Autobattler.Run
 
         internal int SellPriceLimitForSave => sellPriceLimit ?? 0;
 
+        internal bool HasSellPriceLimit => sellPriceLimit.HasValue;
+
         internal void MergeSellPriceLimit(OwnedUnit copy)
         {
             if (sellPriceLimit.HasValue || copy.sellPriceLimit.HasValue)
