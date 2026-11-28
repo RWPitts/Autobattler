@@ -277,7 +277,7 @@ since units cost nothing. Since claims are free, from level 4 the dice roll at l
 - **Cost rule:** a unit's price shows in its strength. At the same team size and rank, a team of 3-gold units beats a
   team of 1-gold units, and so does a team of 2-gold units. At equal gold, a 3-gold unit at rank 1 beats a 1-gold unit
   trained with two copies in at least a third of the matchups. No unit wins all its duels at rank 1, so roles and
-  formations still decide close fights. The Balance Report editor tool checks these rules whenever units change.
+  formations still decide close fights. The Balance Report editor tool checks these rules in the QA pass (item 72).
 - **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
   easy copies are to find.
 - **Class rotation:** each run's shop draws from 6 of the 8 classes, so runs push different builds (Hearthstone
