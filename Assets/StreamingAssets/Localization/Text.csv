@@ -295,3 +295,9 @@ ability.web.name,Web
 ability.wisp_blast.name,Wisp Blast
 ability.shock.name,Shock
 ability.stone_ward.name,Stone Ward
+start.mode_title,Choose how you recruit
+start.mode_shop,Shop
+start.mode_shop_desc,Buy units with gold; reroll and freeze the shop.
+start.mode_dice,Dice
+start.mode_dice_desc,Claim free units from 3 dice; gold buys rethrows.
+start.mode_back,Back
