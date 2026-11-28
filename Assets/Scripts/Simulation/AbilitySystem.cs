@@ -36,6 +36,18 @@ namespace Autobattler.Simulation
                 return false;
             }
 
+            if (ability.HasSwap)
+            {
+                // A swap moves the caster, so a rooted caster can't swap, like a leap.
+                if (!caster.Status.CanMove(state.Tick))
+                {
+                    return false;
+                }
+
+                intent = UnitIntent.Cast(target);
+                return true;
+            }
+
             if (!ability.HasLeap)
             {
                 intent = UnitIntent.Cast(target);
@@ -69,6 +81,7 @@ namespace Autobattler.Simulation
             state.Emit(BattleEvent.Cast(state.Tick, caster.Id, target.Id));
             caster.ResetMana();
             caster.AttackCooldown = caster.AttackInterval;
+            WatchForRecast(caster, target);
 
             foreach (AbilityEffect effect in caster.Ability.Effects)
             {
@@ -95,13 +108,16 @@ namespace Autobattler.Simulation
                         caster.Target = target;
                         break;
                     case AbilityEffectKind.Stun:
-                        effects.AddStatus(caster, target, StatusKind.Stun, effect.Amount);
+                        AddStatus(caster, target, effect, StatusKind.Stun);
                         break;
                     case AbilityEffectKind.Root:
-                        effects.AddStatus(caster, target, StatusKind.Root, effect.Amount);
+                        AddStatus(caster, target, effect, StatusKind.Root);
                         break;
                     case AbilityEffectKind.Hex:
-                        effects.AddStatus(caster, target, StatusKind.Hex, effect.Amount);
+                        AddStatus(caster, target, effect, StatusKind.Hex);
+                        break;
+                    case AbilityEffectKind.Swap:
+                        effects.AddSwap(caster, target);
                         break;
                     case AbilityEffectKind.Poison:
                         foreach (BattleUnit enemy in EnemiesHit(caster, target, effect))
@@ -115,6 +131,21 @@ namespace Autobattler.Simulation
                         break;
                 }
             }
+        }
+
+        /// <summary>
+        /// A recast-on-kill cast watches its target until the tick's damage has landed (see <see cref="CastTriggers"/>);
+        /// the recast itself watches nothing, so it never recasts.
+        /// </summary>
+        private static void WatchForRecast(BattleUnit caster, BattleUnit target)
+        {
+            if (!caster.Ability.RecastOnKill)
+            {
+                return;
+            }
+
+            caster.RecastWatch = caster.IsRecastReady ? null : target;
+            caster.IsRecastReady = false;
         }
 
         /// <summary>The allies a heal or shield reaches: the target alone, or for Sanctuary-style abilities the caster and every living ally next to it, in unit order.</summary>
@@ -147,6 +178,10 @@ namespace Autobattler.Simulation
                 case AbilityTargeting.SelfAndAdjacentAllies:
                 case AbilityTargeting.Self:
                     return caster;
+                case AbilityTargeting.EnemyHealer:
+                    return Targeting.FindHealerEnemy(state, caster);
+                case AbilityTargeting.EnemyOwnLane:
+                    return Targeting.FindOwnLaneEnemy(state, caster);
                 default:
                     return Targeting.FindBacklineEnemy(state, caster);
             }
@@ -190,16 +225,29 @@ namespace Autobattler.Simulation
         private void DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
             int damage = caster.ScaleByRank(effect.Amount);
-            if (effect.Area == AbilityArea.Radius && effect.Radius == 0)
-            {
-                effects.AddDamage(caster, target, damage, effect.DamageType, false);
-                return;
-            }
-
-            foreach (BattleUnit unit in EnemiesHit(caster, target, effect))
+            foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
                 effects.AddDamage(caster, unit, damage, effect.DamageType, false);
             }
+        }
+
+        private void AddStatus(BattleUnit caster, BattleUnit target, AbilityEffect effect, StatusKind kind)
+        {
+            foreach (BattleUnit unit in UnitsReached(caster, target, effect))
+            {
+                effects.AddStatus(caster, unit, kind, effect.Amount);
+            }
+        }
+
+        /// <summary>The units a damage or status effect reaches: the target alone at radius 0, else every enemy in its area.</summary>
+        private IEnumerable<BattleUnit> UnitsReached(BattleUnit caster, BattleUnit target, AbilityEffect effect)
+        {
+            if (effect.Area == AbilityArea.Radius && effect.Radius == 0)
+            {
+                return new[] { target };
+            }
+
+            return EnemiesHit(caster, target, effect);
         }
 
         /// <summary>The living enemies an effect reaches around its target, in unit order: its lane, its row, or the cells within its radius.</summary>

@@ -35,6 +35,16 @@ namespace Autobattler.Simulation
             unit.Cell = destination;
         }
 
+        /// <summary>Two units trade cells.</summary>
+        public void Swap(BattleUnit a, BattleUnit b)
+        {
+            Cell cellOfA = a.Cell;
+            a.Cell = b.Cell;
+            b.Cell = cellOfA;
+            occupants[IndexOf(a.Cell)] = a;
+            occupants[IndexOf(b.Cell)] = b;
+        }
+
         public void Remove(BattleUnit unit)
         {
             occupants[IndexOf(unit.Cell)] = null;

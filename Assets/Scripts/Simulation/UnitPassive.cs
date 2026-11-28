@@ -30,6 +30,18 @@ namespace Autobattler.Simulation
         Flank,
 
         /// <summary>Every killing blow it lands (a basic attack or a cast) steals gold; only a player's Cutpurse pays out.</summary>
-        Pickpocket
+        Pickpocket,
+
+        /// <summary>While alive, takes half of every hit aimed at any ally in its back row, wherever it stands.</summary>
+        Sentinel,
+
+        /// <summary>Sentinel, and an enemy whose hit it guarded takes the guarded share back as magic damage.</summary>
+        Warden,
+
+        /// <summary>While alive, takes half of every hit aimed at any ally behind it in its lane.</summary>
+        Bulwark,
+
+        /// <summary>Bulwark, and also guards the 2 cells diagonally behind it.</summary>
+        Rampart
     }
 }

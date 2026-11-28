@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Autobattler.Simulation
 {
@@ -56,6 +57,15 @@ namespace Autobattler.Simulation
 
         /// <summary>True once this unit's once-a-fight passive (Death Ward, Rime Burst) has been spent; a unit without one never sets it.</summary>
         public bool PassiveSpent { get; set; }
+
+        /// <summary>The enemies that have stood next to it, for its ability's trigger (see <see cref="CastTriggers"/>).</summary>
+        public HashSet<int> AdjacentEnemiesSeen { get; } = new HashSet<int>();
+
+        /// <summary>The target of this tick's recast-on-kill cast, watched until the tick's damage has landed; null otherwise.</summary>
+        public BattleUnit RecastWatch { get; set; }
+
+        /// <summary>True while the mana a kill refilled waits to be spent, so that next cast is the recast and does not recast.</summary>
+        public bool IsRecastReady { get; set; }
 
         /// <summary>Who poisoned the unit last, and the damage of each pulse (already scaled by that unit's rank). Only meaningful while poisoned.</summary>
         public BattleUnit PoisonSource { get; private set; }
@@ -197,6 +207,12 @@ namespace Autobattler.Simulation
         public void ResetMana()
         {
             Mana = 0;
+        }
+
+        /// <summary>Fills the mana so it casts at its next action. Nothing happens to a unit with no ability or no mana bar.</summary>
+        public void FillMana()
+        {
+            GainMana(Definition.MaxMana);
         }
 
         public void MarkDead()

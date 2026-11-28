@@ -18,6 +18,7 @@ namespace Autobattler.Simulation
         private readonly List<StatusEntry> statuses = new List<StatusEntry>();
         private readonly List<PoisonEntry> poisons = new List<PoisonEntry>();
         private readonly List<SummonEntry> summons = new List<SummonEntry>();
+        private readonly List<SwapEntry> swaps = new List<SwapEntry>();
 
         public PendingEffects(BattleState state)
         {
@@ -58,8 +59,15 @@ namespace Autobattler.Simulation
             statuses.Add(new StatusEntry(source, target, kind, ticks));
         }
 
+        /// <summary>Queues a cell swap between the caster and its target; swaps land first, before the tick's damage.</summary>
+        public void AddSwap(BattleUnit source, BattleUnit target)
+        {
+            swaps.Add(new SwapEntry(source, target));
+        }
+
         public void ApplyAll()
         {
+            ApplySwaps();
             QueuePoisonPulses();
             ApplyDamage();
             ApplyHeals();
@@ -122,6 +130,7 @@ namespace Autobattler.Simulation
             if (guardShare > 0)
             {
                 state.Emit(BattleEvent.Guarded(state.Tick, guard.Id, victim.Id, guardShare));
+                ReturnGuardedDamage(entry, guard, guardShare);
             }
 
             if (entry.IsBasicAttack)
@@ -174,6 +183,43 @@ namespace Autobattler.Simulation
             {
                 state.Emit(BattleEvent.Pickpocketed(state.Tick, entry.Source.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
             }
+        }
+
+        /// <summary>
+        /// A Warden sends the share it guarded back to the attacker as magic damage, cut by the attacker's magic resist. Like
+        /// thorns, it lands in the same pass and is never guarded nor sent back again.
+        /// </summary>
+        private void ReturnGuardedDamage(DamageEntry entry, BattleUnit guard, int guardShare)
+        {
+            if (!guard.IsAlive || !PassiveRules.ReturnsGuardedDamage(guard))
+            {
+                return;
+            }
+
+            int amount = MitigatedDamage(entry.Source, guardShare, DamageType.Magic, false);
+            damages.Add(new DamageEntry(guard, entry.Source, amount, false, DamageType.Magic, false, false, true, false, false, false));
+        }
+
+        /// <summary>A caster and its target trade cells, when both are still standing. Each move is announced like a step.</summary>
+        private void ApplySwaps()
+        {
+            foreach (SwapEntry entry in swaps)
+            {
+                BattleUnit caster = entry.Source;
+                BattleUnit target = entry.Target;
+                if (!caster.IsAlive || caster.Hp <= 0 || !target.IsAlive || target.Hp <= 0)
+                {
+                    continue;
+                }
+
+                Cell casterCell = caster.Cell;
+                Cell targetCell = target.Cell;
+                state.Grid.Swap(caster, target);
+                state.Emit(BattleEvent.Moved(state.Tick, caster.Id, casterCell, targetCell));
+                state.Emit(BattleEvent.Moved(state.Tick, target.Id, targetCell, casterCell));
+            }
+
+            swaps.Clear();
         }
 
         /// <summary>A melee attacker whose basic attack hit a Thorns unit takes the thorns damage: a fixed amount, which nothing mitigates.</summary>
@@ -369,6 +415,18 @@ namespace Autobattler.Simulation
 
             public BattleUnit Source { get; }
             public UnitDefinition Unit { get; }
+        }
+
+        private readonly struct SwapEntry
+        {
+            public SwapEntry(BattleUnit source, BattleUnit target)
+            {
+                Source = source;
+                Target = target;
+            }
+
+            public BattleUnit Source { get; }
+            public BattleUnit Target { get; }
         }
 
         private readonly struct StatusEntry

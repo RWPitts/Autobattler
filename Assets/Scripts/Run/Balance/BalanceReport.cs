@@ -108,6 +108,9 @@ namespace Autobattler.Run
                     case AbilityEffectKind.Summon:
                         parts.Add("summon " + effect.Summoned.MaxHp + " hp " + effect.Summoned.AttackDamage + " dmg " + effect.Summoned.Armor + " armor");
                         break;
+                    case AbilityEffectKind.Swap:
+                        parts.Add("swap");
+                        break;
                     default:
                         parts.Add("root " + effect.Amount);
                         break;

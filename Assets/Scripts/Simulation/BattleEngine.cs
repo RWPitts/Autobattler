@@ -89,6 +89,7 @@ namespace Autobattler.Simulation
 
             pending.ApplyAll();
             PassiveRules.TriggerRimBursts(state);
+            CastTriggers.Check(state);
             PassiveRules.AnnounceRage(state);
             ResolveDeaths();
         }

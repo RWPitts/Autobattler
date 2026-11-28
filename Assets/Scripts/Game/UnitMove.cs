@@ -15,11 +15,20 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the move's ability name in Text.csv. Unused when the effects list is empty.")]
         private string nameKey;
 
-        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline, a summon with Self.")]
+        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline or EnemyHealer, a swap with EnemyBackline, a summon with Self.")]
         private AbilityTargeting targeting;
 
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a passive move.")]
         private List<AbilityEffectEntry> effects = new List<AbilityEffectEntry>();
+
+        [SerializeField, Tooltip("What else fills the mana so it casts at its next action: an enemy first comes next to it, or each new enemy does. Mana from fighting always works too.")]
+        private AbilityTrigger trigger;
+
+        [SerializeField, Tooltip("If the cast's target falls, the mana fills once so it casts again at once; that recast does not recast.")]
+        private bool recastOnKill;
+
+        [SerializeField, Tooltip("Text key of the move's own one-line description in Text.csv, filled with its effects' amounts in order ({0}, {1}, ...). Empty builds the line from the effects.")]
+        private string lineKey;
 
         [SerializeField, Tooltip("The passive the move gives instead of an ability, or None for an ability move.")]
         private UnitPassive passive;
@@ -36,7 +45,8 @@ namespace Autobattler
         /// <summary>The simulation ability, or null for a passive move.</summary>
         public AbilityDefinition ToAbility()
         {
-            return BuildAbility(nameKey, targeting, effects);
+            AbilityDefinition ability = BuildAbility(nameKey, targeting, effects);
+            return ability?.WithTrigger(trigger).WithRecastOnKill(recastOnKill).WithLineKey(lineKey);
         }
 
         /// <summary>An ability from Inspector fields, or null when there are no effects. Shared with the unit's base move.</summary>

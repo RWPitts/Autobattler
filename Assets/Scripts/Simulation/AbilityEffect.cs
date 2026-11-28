@@ -12,10 +12,11 @@ namespace Autobattler.Simulation
         Shield,
         Hex,
         Poison,
-        Summon
+        Summon,
+        Swap
     }
 
-    /// <summary>Which enemies a damage effect reaches around the target it is cast on.</summary>
+    /// <summary>Which enemies a damage, stun, root or hex effect reaches around the target it is cast on.</summary>
     public enum AbilityArea
     {
         /// <summary>The cells within the effect's Chebyshev radius of the target (radius 0 is the target alone).</summary>
@@ -50,10 +51,10 @@ namespace Autobattler.Simulation
         /// </summary>
         public int Amount { get; }
 
-        /// <summary>For damage with the Radius area, and for poison: the Chebyshev radius around the target that is reached. 0 hits the target alone.</summary>
+        /// <summary>For damage, stun, root and hex with the Radius area, and for poison: the Chebyshev radius around the target that is reached. 0 hits the target alone.</summary>
         public int Radius { get; }
 
-        /// <summary>For damage: whether it reaches a radius around the target, the target's lane or the target's row.</summary>
+        /// <summary>For damage, stun, root and hex: whether it reaches a radius around the target, the target's lane or the target's row.</summary>
         public AbilityArea Area { get; }
 
         /// <summary>For a summon: the unit that grows, at rank 1 stats (the summoner's rank scales its HP and damage like any unit's). Null for every other effect.</summary>
@@ -62,11 +63,7 @@ namespace Autobattler.Simulation
         public static AbilityEffect Damage(DamageType damageType, int amount, int radius = 0, AbilityArea area = AbilityArea.Radius)
         {
             RequirePositive(amount, nameof(amount));
-            if (radius < 0 || (area != AbilityArea.Radius && radius != 0))
-            {
-                throw new ArgumentOutOfRangeException(nameof(radius), "A radius goes with the Radius area only.");
-            }
-
+            RequireAreaRadius(radius, area);
             return new AbilityEffect(AbilityEffectKind.Damage, damageType, amount, radius, area);
         }
 
@@ -89,23 +86,26 @@ namespace Autobattler.Simulation
             return new AbilityEffect(AbilityEffectKind.Leap, DamageType.Physical, 0, 0, AbilityArea.Radius);
         }
 
-        public static AbilityEffect Stun(int ticks)
+        public static AbilityEffect Stun(int ticks, int radius = 0, AbilityArea area = AbilityArea.Radius)
         {
             RequirePositive(ticks, nameof(ticks));
-            return new AbilityEffect(AbilityEffectKind.Stun, DamageType.Physical, ticks, 0, AbilityArea.Radius);
+            RequireAreaRadius(radius, area);
+            return new AbilityEffect(AbilityEffectKind.Stun, DamageType.Physical, ticks, radius, area);
         }
 
-        public static AbilityEffect Root(int ticks)
+        public static AbilityEffect Root(int ticks, int radius = 0, AbilityArea area = AbilityArea.Radius)
         {
             RequirePositive(ticks, nameof(ticks));
-            return new AbilityEffect(AbilityEffectKind.Root, DamageType.Physical, ticks, 0, AbilityArea.Radius);
+            RequireAreaRadius(radius, area);
+            return new AbilityEffect(AbilityEffectKind.Root, DamageType.Physical, ticks, radius, area);
         }
 
         /// <summary>Halves the target's armor and magic resist for this many ticks. A second hex refreshes it; it never stacks.</summary>
-        public static AbilityEffect Hex(int ticks)
+        public static AbilityEffect Hex(int ticks, int radius = 0, AbilityArea area = AbilityArea.Radius)
         {
             RequirePositive(ticks, nameof(ticks));
-            return new AbilityEffect(AbilityEffectKind.Hex, DamageType.Physical, ticks, 0, AbilityArea.Radius);
+            RequireAreaRadius(radius, area);
+            return new AbilityEffect(AbilityEffectKind.Hex, DamageType.Physical, ticks, radius, area);
         }
 
         /// <summary>
@@ -135,6 +135,20 @@ namespace Autobattler.Simulation
             }
 
             return new AbilityEffect(AbilityEffectKind.Summon, DamageType.Physical, 0, 0, AbilityArea.Radius, unit);
+        }
+
+        /// <summary>Swaps cells with the target, so the caster stands where the target stood and the target lands in the caster's cell. Only valid on abilities that target the enemy backline.</summary>
+        public static AbilityEffect Swap()
+        {
+            return new AbilityEffect(AbilityEffectKind.Swap, DamageType.Physical, 0, 0, AbilityArea.Radius);
+        }
+
+        private static void RequireAreaRadius(int radius, AbilityArea area)
+        {
+            if (radius < 0 || (area != AbilityArea.Radius && radius != 0))
+            {
+                throw new ArgumentOutOfRangeException(nameof(radius), "A radius goes with the Radius area only.");
+            }
         }
 
         private static void RequirePositive(int value, string name)

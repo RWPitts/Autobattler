@@ -21,14 +21,43 @@ namespace Autobattler
                 return passiveKey == null ? text("ability.summary.none") : Fill(text(passiveKey), SimulationRules.ScaleByRank(definition.PassiveAmount, rank));
             }
 
-            string description = null;
-            foreach (AbilityEffect effect in ability.Effects)
+            string description = ability.LineKey != null ? Fill(text(ability.LineKey), LineArguments(ability, rank)) : null;
+            if (description == null)
             {
-                string phrase = Describe(effect, ability.Targeting, rank, text);
-                description = description == null ? phrase : Fill(text("ability.summary.then"), description, phrase);
+                foreach (AbilityEffect effect in ability.Effects)
+                {
+                    string phrase = Describe(effect, ability.Targeting, rank, text);
+                    description = description == null ? phrase : Fill(text("ability.summary.then"), description, phrase);
+                }
             }
 
             return Fill(text("ability.summary.format"), definition.MaxMana, description);
+        }
+
+        /// <summary>One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, 0 for a leap or swap.</summary>
+        private static object[] LineArguments(AbilityDefinition ability, int rank)
+        {
+            var arguments = new object[ability.Effects.Count];
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                AbilityEffect effect = ability.Effects[i];
+                switch (effect.Kind)
+                {
+                    case AbilityEffectKind.Stun:
+                    case AbilityEffectKind.Root:
+                    case AbilityEffectKind.Hex:
+                        arguments[i] = Seconds(effect.Amount);
+                        break;
+                    case AbilityEffectKind.Summon:
+                        arguments[i] = SimulationRules.ScaleByRank(effect.Summoned.MaxHp, rank);
+                        break;
+                    default:
+                        arguments[i] = SimulationRules.ScaleByRank(effect.Amount, rank);
+                        break;
+                }
+            }
+
+            return arguments;
         }
 
         /// <summary>The text key of the name of the unit's one move (its ability, or failing that its passive), or null when it has none.</summary>
@@ -60,6 +89,14 @@ namespace Autobattler
                     return "passive.flank." + part;
                 case UnitPassive.Pickpocket:
                     return "passive.pickpocket." + part;
+                case UnitPassive.Sentinel:
+                    return "passive.sentinel." + part;
+                case UnitPassive.Warden:
+                    return "passive.warden." + part;
+                case UnitPassive.Bulwark:
+                    return "passive.bulwark." + part;
+                case UnitPassive.Rampart:
+                    return "passive.rampart." + part;
                 default:
                     return null;
             }
@@ -88,6 +125,8 @@ namespace Autobattler
                     return Fill(text("ability.effect.poison"), scaled, Seconds(SimulationRules.POISON_TICKS), Seconds(SimulationRules.POISON_PULSE_TICKS));
                 case AbilityEffectKind.Summon:
                     return Fill(text("ability.effect.summon"), SimulationRules.ScaleByRank(effect.Summoned.MaxHp, rank));
+                case AbilityEffectKind.Swap:
+                    return text("ability.effect.swap");
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
             }

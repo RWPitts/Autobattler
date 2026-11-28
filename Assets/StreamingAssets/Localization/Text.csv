@@ -317,3 +317,12 @@ dice.no_rolls_retry,No rolls when you retry the boss
 hint.claim_face,Claim a unit from the dice
 prep.wrong_mode,Not in this kind of run
 inspector.dice_face,Free to claim; sells for nothing
+ability.effect.swap,swap cells with the target
+passive.sentinel.name,Sentinel
+passive.sentinel.line,Takes half the damage aimed at any ally in its back row.
+passive.warden.name,Warden
+passive.warden.line,"Takes half the damage aimed at any ally in its back row, and the attacker takes that damage back as magic damage."
+passive.bulwark.name,Bulwark
+passive.bulwark.line,Takes half the damage aimed at every ally behind it in its lane.
+passive.rampart.name,Rampart
+passive.rampart.line,Takes half the damage aimed at every ally behind it in its lane and in the 2 cells diagonally behind it.

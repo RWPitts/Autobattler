@@ -101,6 +101,66 @@ namespace Autobattler.Simulation
             return best;
         }
 
+        /// <summary>The enemy healer (its ability heals or shields), the back-most first, then the lowest column; with none, the backline enemy.</summary>
+        public static BattleUnit FindHealerEnemy(BattleState state, BattleUnit unit)
+        {
+            BattleUnit best = null;
+
+            foreach (BattleUnit candidate in state.Units)
+            {
+                if (!candidate.IsAlive || candidate.Team == unit.Team || !IsHealer(candidate))
+                {
+                    continue;
+                }
+
+                if (best == null || IsNearerFarEnd(unit.Team, candidate, best))
+                {
+                    best = candidate;
+                }
+            }
+
+            return best ?? FindBacklineEnemy(state, unit);
+        }
+
+        /// <summary>The nearest living enemy in the unit's own lane, at any distance, then the first in unit order; null when the lane has none.</summary>
+        public static BattleUnit FindOwnLaneEnemy(BattleState state, BattleUnit unit)
+        {
+            BattleUnit best = null;
+
+            foreach (BattleUnit candidate in state.Units)
+            {
+                if (!candidate.IsAlive || candidate.Team == unit.Team || candidate.Cell.Column != unit.Cell.Column)
+                {
+                    continue;
+                }
+
+                if (best == null || BattleGrid.Distance(unit.Cell, candidate.Cell) < BattleGrid.Distance(unit.Cell, best.Cell))
+                {
+                    best = candidate;
+                }
+            }
+
+            return best;
+        }
+
+        private static bool IsHealer(BattleUnit unit)
+        {
+            if (unit.Ability == null)
+            {
+                return false;
+            }
+
+            foreach (AbilityEffect effect in unit.Ability.Effects)
+            {
+                if (effect.Kind == AbilityEffectKind.Heal || effect.Kind == AbilityEffectKind.Shield)
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         /// <summary>
         /// The living ally (the unit itself included) with the lowest HP fraction that is missing HP. Fractions are
         /// compared by cross-multiplying. Equal fractions go to the front-most ally, then the lowest column.
