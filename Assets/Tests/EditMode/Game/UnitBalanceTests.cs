@@ -8,6 +8,7 @@ namespace Autobattler.Tests
     /// The cost rule for the placeholder units, checked with the balance report's own fights: a unit's price must show in
     /// its strength, and no unit may beat everyone.
     /// </summary>
+    [Explicit("Balance passes wait for QA; run by name for a snapshot during feature development.")]
     public class UnitBalanceTests
     {
         private const string CONTENT_PATH = "Assets/Data/Run/Temp_RunContent.asset";

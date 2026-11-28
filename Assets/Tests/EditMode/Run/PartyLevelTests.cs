@@ -20,6 +20,41 @@ namespace Autobattler.Run.Tests
             Assert.That(odds1 + odds2 + odds3, Is.EqualTo(RunRules.PERCENT));
         }
 
+        [TestCase(1)]
+        [TestCase(2)]
+        [TestCase(3)]
+        public void DiceOddsMatchTheShopUpToLevelThree(int level)
+        {
+            for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
+            {
+                Assert.That(RunRules.DiceOddsPercent(level, price), Is.EqualTo(RunRules.ShopOddsPercent(level, price)));
+            }
+        }
+
+        [Test]
+        public void EveryDiceOddsRowSumsToOneHundred()
+        {
+            for (int level = 1; level <= RunRules.MAX_PARTY_LEVEL; level++)
+            {
+                int sum = 0;
+                for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
+                {
+                    sum += RunRules.DiceOddsPercent(level, price);
+                }
+
+                Assert.That(sum, Is.EqualTo(RunRules.PERCENT), "level " + level);
+            }
+        }
+
+        [Test]
+        public void DiceRollThreeGoldUnitsNoMoreOftenThanTheShopFromLevelFour()
+        {
+            for (int level = 4; level <= RunRules.MAX_PARTY_LEVEL; level++)
+            {
+                Assert.That(RunRules.DiceOddsPercent(level, 3), Is.LessThanOrEqualTo(RunRules.ShopOddsPercent(level, 3)), "level " + level);
+            }
+        }
+
         [Test]
         public void StartsAtLevelOneWithNoXp()
         {

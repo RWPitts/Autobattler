@@ -9,6 +9,7 @@ namespace Autobattler.Tests
     /// The placeholder enemy groups against the imperfect board check: random boards bought at the shop's odds must win
     /// often enough against every group, with few draws, so semi-bad choices still win most early fights.
     /// </summary>
+    [Explicit("Balance passes wait for QA; run by name for a snapshot during feature development.")]
     public class RandomBoardBalanceTests
     {
         private const string CONTENT_PATH = "Assets/Data/Run/Temp_RunContent.asset";

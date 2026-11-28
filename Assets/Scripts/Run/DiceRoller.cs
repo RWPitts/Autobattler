@@ -45,9 +45,9 @@ namespace Autobattler.Run
         {
             int roll = random.NextInt(RunRules.PERCENT);
             int tier = 0;
-            while (tier < RunRules.PRICE_TIERS - 1 && roll >= RunRules.ShopOddsPercent(partyLevel, tier + 1))
+            while (tier < RunRules.PRICE_TIERS - 1 && roll >= RunRules.DiceOddsPercent(partyLevel, tier + 1))
             {
-                roll -= RunRules.ShopOddsPercent(partyLevel, tier + 1);
+                roll -= RunRules.DiceOddsPercent(partyLevel, tier + 1);
                 tier++;
             }
 

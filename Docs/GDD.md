@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.4)
+# Game Design Document: Shattered Realms (v4.5)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -201,6 +201,12 @@ play-testing, where most fights ended in a loss or a draw)
 71. **Lower early and mid bands, and a later formation check:** early 20–55% (was 40–70%), mid 40–75% (was 55–80%);
     late, elite and boss bands are unchanged. The formation check starts at the mid stage.
 
+**v4.5** (decided 2026-11-28: balance waits for QA)
+72. **Balance passes happen in QA, not during feature development:** equipment, spells and player abilities will each
+    move the numbers, so tuning before they are in gets thrown away. The rules and bands in this document stay the
+    targets. The tests that check the real units and groups are switched off (`[Explicit]`) and the Balance Report
+    runs only when asked for, so content numbers may sit outside their bands until the QA balance pass.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -222,7 +228,8 @@ play-testing, where most fights ended in a loss or a draw)
 the unit a die shows is free, at the party level's recruit rank, and that unit sells for 0. The first prep has 7 rolls,
 every later prep 3. A roll is one claim or one Pass, and the dice are thrown again after each while rolls are left;
 Rethrow pays 2 gold for a new throw of the same roll, so it keeps the rolls. A Dice run gets 35% of a Shop run's gold,
-since units cost nothing. Carving faces onto the dice at camps comes in hand-off D.
+since units cost nothing. Since claims are free, from level 4 the dice roll at lower odds than the shop: levels 4 and
+5 at the shop's level 3 odds, level 6 at its level 4 odds. Carving faces onto the dice at camps comes in hand-off D.
 
 ### Units and roster
 

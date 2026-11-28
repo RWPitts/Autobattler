@@ -164,6 +164,18 @@ namespace Autobattler.Run
             { 25, 40, 35 },
         };
 
+        // Dice faces cost nothing, so from level 4 they roll at lower odds than the shop: levels 4 and 5 at the shop's
+        // level 3 odds, level 6 at its level 4 odds.
+        private static readonly int[,] DICE_ODDS_PERCENT =
+        {
+            { 100, 0, 0 },
+            { 75, 25, 0 },
+            { 55, 35, 10 },
+            { 55, 35, 10 },
+            { 55, 35, 10 },
+            { 40, 40, 20 },
+        };
+
         /// <summary>How many units a party level may place on the board (level 1 to 6).</summary>
         public static int BoardSize(int partyLevel)
         {
@@ -180,6 +192,12 @@ namespace Autobattler.Run
         public static int ShopOddsPercent(int partyLevel, int price)
         {
             return SHOP_ODDS_PERCENT[partyLevel - 1, price - 1];
+        }
+
+        /// <summary>The chance, in percent, that a Dice face rolls a unit of this price (1 to 3 gold) at a party level.</summary>
+        public static int DiceOddsPercent(int partyLevel, int price)
+        {
+            return DICE_ODDS_PERCENT[partyLevel - 1, price - 1];
         }
 
         /// <summary>
