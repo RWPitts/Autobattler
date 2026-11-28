@@ -55,11 +55,17 @@ namespace Autobattler.Simulation
         /// <summary>The tick at whose end the shield fades.</summary>
         public int ShieldFadesTick { get; private set; }
 
+        /// <summary>The unit that gave the shield last; null while it has never had one. A shield's rider (see <see cref="AbilityRider"/>) is its giver's.</summary>
+        public BattleUnit ShieldGiver { get; private set; }
+
         /// <summary>True once this unit's once-a-fight passive (Death Ward, Rime Burst) has been spent; a unit without one never sets it.</summary>
         public bool PassiveSpent { get; set; }
 
         /// <summary>The enemies that have stood next to it, for its ability's trigger (see <see cref="CastTriggers"/>).</summary>
         public HashSet<int> AdjacentEnemiesSeen { get; } = new HashSet<int>();
+
+        /// <summary>The enemies that have stood in its team's back row, for its ability's back-row trigger.</summary>
+        public BackRowWatch BackRowWatch { get; } = new BackRowWatch();
 
         /// <summary>The target of this tick's recast-on-kill cast, watched until the tick's damage has landed; null otherwise.</summary>
         public BattleUnit RecastWatch { get; set; }
@@ -181,9 +187,10 @@ namespace Autobattler.Simulation
             return true;
         }
 
-        /// <summary>Adds to the shield and gives it a fresh <see cref="SimulationRules.SHIELD_TICKS"/> to live from <paramref name="tick"/>.</summary>
-        public void AddShield(int amount, int tick)
+        /// <summary>Adds to the shield, made <paramref name="giver"/>'s, and gives it a fresh <see cref="SimulationRules.SHIELD_TICKS"/> to live from <paramref name="tick"/>.</summary>
+        public void AddShield(int amount, int tick, BattleUnit giver)
         {
+            ShieldGiver = giver;
             Shield += amount;
             ShieldFadesTick = tick + SimulationRules.SHIELD_TICKS;
         }

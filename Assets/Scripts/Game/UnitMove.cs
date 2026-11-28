@@ -15,17 +15,23 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the move's ability name in Text.csv. Unused when the effects list is empty.")]
         private string nameKey;
 
-        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with MostHurtAlly or SelfAndAdjacentAllies, a leap with EnemyBackline or EnemyHealer, a swap with EnemyBackline, a summon with Self.")]
+        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with the ally targetings (MostHurtAlly, MostHurtBackRowAlly, SelfAndAdjacentAllies, SelfAndRowAllies, SelfAndLaneAllies), a leap with EnemyBackline or EnemyHealer, a swap with EnemyBackline, a summon or area damage and statuses around the caster with Self.")]
         private AbilityTargeting targeting;
 
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a passive move.")]
         private List<AbilityEffectEntry> effects = new List<AbilityEffectEntry>();
 
-        [SerializeField, Tooltip("What else fills the mana so it casts at its next action: an enemy first comes next to it, or each new enemy does. Mana from fighting always works too.")]
+        [SerializeField, Tooltip("What else fills the mana so it casts at its next action: an enemy first comes next to it, or each new enemy does; the fight starts; an ally falls, or an ally next to it does; an enemy first stands in your back row. Mana from fighting always works too.")]
         private AbilityTrigger trigger;
 
         [SerializeField, Tooltip("If the cast's target falls, the mana fills once so it casts again at once; that recast does not recast.")]
         private bool recastOnKill;
+
+        [SerializeField, Tooltip("An extra rule on top of the effects: a shield it gave that breaks stuns the enemy that broke it, or healing past full HP becomes a shield.")]
+        private AbilityRider rider;
+
+        [SerializeField, Min(0), Tooltip("The rider's number: ticks of stun for ShieldBreakStun (20 ticks is 1 second). Unused by the other riders.")]
+        private int riderAmount;
 
         [SerializeField, Tooltip("Text key of the move's own one-line description in Text.csv, filled with its effects' amounts in order ({0}, {1}, ...). Empty builds the line from the effects.")]
         private string lineKey;
@@ -46,7 +52,7 @@ namespace Autobattler
         public AbilityDefinition ToAbility()
         {
             AbilityDefinition ability = BuildAbility(nameKey, targeting, effects);
-            return ability?.WithTrigger(trigger).WithRecastOnKill(recastOnKill).WithLineKey(lineKey);
+            return ability?.WithTrigger(trigger).WithRecastOnKill(recastOnKill).WithRider(rider, riderAmount).WithLineKey(lineKey);
         }
 
         /// <summary>An ability from Inspector fields, or null when there are no effects. Shared with the unit's base move.</summary>

@@ -2,7 +2,7 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// What else, besides full mana from fighting, fills a unit's mana so it casts at its next action. Mana from
-    /// fighting always works too.
+    /// fighting always works too. New values go at the end: unit assets store the number.
     /// </summary>
     public enum AbilityTrigger
     {
@@ -13,6 +13,18 @@ namespace Autobattler.Simulation
         FirstEnemyAdjacent,
 
         /// <summary>Each time an enemy it has not had next to it before comes next to it.</summary>
-        EachEnemyAdjacent
+        EachEnemyAdjacent,
+
+        /// <summary>Mana starts full, so it casts at its first action of the fight.</summary>
+        FightStart,
+
+        /// <summary>Each time an ally falls.</summary>
+        AllyFalls,
+
+        /// <summary>Each time an ally that stood next to it (diagonals included) falls.</summary>
+        AdjacentAllyFalls,
+
+        /// <summary>Each time an enemy first stands in its team's back row (see <see cref="BackRowWatch"/>).</summary>
+        EnemyReachesBackRow
     }
 }

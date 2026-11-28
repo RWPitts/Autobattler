@@ -91,14 +91,14 @@ namespace Autobattler.Simulation
                         DealDamage(caster, target, effect);
                         break;
                     case AbilityEffectKind.Heal:
-                        foreach (BattleUnit ally in AlliesReached(caster, target))
+                        foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
                             effects.AddHeal(caster, ally, caster.ScaleByRank(effect.Amount));
                         }
 
                         break;
                     case AbilityEffectKind.Shield:
-                        foreach (BattleUnit ally in AlliesReached(caster, target))
+                        foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
                             effects.AddShield(caster, ally, caster.ScaleByRank(effect.Amount));
                         }
@@ -148,21 +148,33 @@ namespace Autobattler.Simulation
             caster.IsRecastReady = false;
         }
 
-        /// <summary>The allies a heal or shield reaches: the target alone, or for Sanctuary-style abilities the caster and every living ally next to it, in unit order.</summary>
-        private IEnumerable<BattleUnit> AlliesReached(BattleUnit caster, BattleUnit target)
+        /// <summary>
+        /// The allies a heal or shield reaches, in unit order: the target and every living ally within the effect's radius
+        /// of it, or for the group targetings the caster and every living ally next to it, in its row or in its lane.
+        /// </summary>
+        private IEnumerable<BattleUnit> AlliesReached(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
-            if (caster.Ability.Targeting != AbilityTargeting.SelfAndAdjacentAllies)
-            {
-                yield return target;
-                yield break;
-            }
-
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.IsAlive && unit.Team == caster.Team && BattleGrid.Distance(caster.Cell, unit.Cell) <= 1)
+                if (unit.IsAlive && unit.Team == caster.Team && IsAllyReached(caster.Ability.Targeting, effect, caster.Cell, target.Cell, unit.Cell))
                 {
                     yield return unit;
                 }
+            }
+        }
+
+        private static bool IsAllyReached(AbilityTargeting targeting, AbilityEffect effect, Cell casterCell, Cell targetCell, Cell cell)
+        {
+            switch (targeting)
+            {
+                case AbilityTargeting.SelfAndAdjacentAllies:
+                    return BattleGrid.Distance(casterCell, cell) <= 1;
+                case AbilityTargeting.SelfAndRowAllies:
+                    return cell.Row == casterCell.Row;
+                case AbilityTargeting.SelfAndLaneAllies:
+                    return cell.Column == casterCell.Column;
+                default:
+                    return BattleGrid.Distance(targetCell, cell) <= effect.Radius;
             }
         }
 
@@ -176,15 +188,41 @@ namespace Autobattler.Simulation
                 case AbilityTargeting.MostHurtAlly:
                     return Targeting.FindMostHurtAlly(state, caster);
                 case AbilityTargeting.SelfAndAdjacentAllies:
-                case AbilityTargeting.Self:
+                case AbilityTargeting.SelfAndRowAllies:
+                case AbilityTargeting.SelfAndLaneAllies:
                     return caster;
+                case AbilityTargeting.Self:
+                    return IsAroundSelfWasted(caster, ability) ? null : caster;
+                case AbilityTargeting.MostHurtBackRowAlly:
+                    return Targeting.FindMostHurtBackRowAlly(state, caster);
                 case AbilityTargeting.EnemyHealer:
                     return Targeting.FindHealerEnemy(state, caster);
+                case AbilityTargeting.EnemyAreaCaster:
+                    return Targeting.FindAreaCasterEnemy(state, caster);
                 case AbilityTargeting.EnemyOwnLane:
                     return Targeting.FindOwnLaneEnemy(state, caster);
                 default:
                     return Targeting.FindBacklineEnemy(state, caster);
             }
+        }
+
+        /// <summary>A Self ability that hits an area around the caster waits until its first such effect reaches an enemy; a summon never waits.</summary>
+        private bool IsAroundSelfWasted(BattleUnit caster, AbilityDefinition ability)
+        {
+            foreach (AbilityEffect effect in ability.Effects)
+            {
+                if (AbilityDefinition.HitsArea(effect))
+                {
+                    foreach (BattleUnit unused in EnemiesHit(caster, caster, effect))
+                    {
+                        return false;
+                    }
+
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>

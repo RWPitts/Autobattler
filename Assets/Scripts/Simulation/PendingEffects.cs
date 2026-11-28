@@ -174,6 +174,22 @@ namespace Autobattler.Simulation
             {
                 StealOnKill(entry, target);
             }
+
+            if (absorbed > 0 && target.Shield == 0)
+            {
+                StunShieldBreaker(entry, target);
+            }
+        }
+
+        /// <summary>A shield whose giver's move has the shield-break stun rider broke: the enemy that broke it is stunned, landing with the tick's statuses.</summary>
+        private void StunShieldBreaker(DamageEntry entry, BattleUnit target)
+        {
+            BattleUnit giver = target.ShieldGiver;
+            AbilityDefinition giverAbility = giver?.Ability;
+            if (giverAbility != null && giverAbility.Rider == AbilityRider.ShieldBreakStun && entry.Source.Team != target.Team)
+            {
+                AddStatus(giver, entry.Source, StatusKind.Stun, giverAbility.RiderAmount);
+            }
         }
 
         /// <summary>A Cutpurse that lands the killing blow of a basic attack or a cast steals gold. Thorns and poison are not blows it lands.</summary>
@@ -251,17 +267,29 @@ namespace Autobattler.Simulation
         {
             foreach (HealEntry entry in heals)
             {
-                int restored = Math.Min(HealingReceived(entry.Target, entry.Amount), entry.Target.MaxHp - entry.Target.Hp);
-                if (restored <= 0)
+                int received = HealingReceived(entry.Target, entry.Amount);
+                int restored = Math.Min(received, entry.Target.MaxHp - entry.Target.Hp);
+                if (restored > 0)
                 {
-                    continue;
+                    entry.Target.Hp += restored;
+                    state.Emit(BattleEvent.Healed(state.Tick, entry.Target.Id, entry.Source.Id, restored));
                 }
 
-                entry.Target.Hp += restored;
-                state.Emit(BattleEvent.Healed(state.Tick, entry.Target.Id, entry.Source.Id, restored));
+                ShieldOverflow(entry, received - Math.Max(restored, 0));
             }
 
             heals.Clear();
+        }
+
+        /// <summary>Healing past full HP from a move with the overflow rider becomes a shield from the healer.</summary>
+        private void ShieldOverflow(HealEntry entry, int overflow)
+        {
+            AbilityDefinition ability = entry.Source.Ability;
+            if (overflow > 0 && entry.Target.Hp > 0 && ability != null && ability.Rider == AbilityRider.OverflowShield)
+            {
+                entry.Target.AddShield(overflow, state.Tick, entry.Source);
+                state.Emit(BattleEvent.ShieldApplied(state.Tick, entry.Target.Id, entry.Source.Id, overflow));
+            }
         }
 
         /// <summary>Healing a unit receives: halved while it is poisoned. Shields are not healing and are never halved.</summary>
@@ -279,7 +307,7 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
-                entry.Target.AddShield(entry.Amount, state.Tick);
+                entry.Target.AddShield(entry.Amount, state.Tick, entry.Source);
                 state.Emit(BattleEvent.ShieldApplied(state.Tick, entry.Target.Id, entry.Source.Id, entry.Amount));
             }
 

@@ -1,3 +1,5 @@
+using System;
+
 namespace Autobattler.Simulation
 {
     /// <summary>
@@ -104,11 +106,23 @@ namespace Autobattler.Simulation
         /// <summary>The enemy healer (its ability heals or shields), the back-most first, then the lowest column; with none, the backline enemy.</summary>
         public static BattleUnit FindHealerEnemy(BattleState state, BattleUnit unit)
         {
+            return FindEnemyWhoseMove(state, unit, IsHealer);
+        }
+
+        /// <summary>The enemy whose ability hits an area (a lane, a row or a radius), the back-most first, then the lowest column; with none, the backline enemy.</summary>
+        public static BattleUnit FindAreaCasterEnemy(BattleState state, BattleUnit unit)
+        {
+            return FindEnemyWhoseMove(state, unit, IsAreaCaster);
+        }
+
+        /// <summary>The enemy whose move passes the check, the back-most first, then the lowest column; with none, the backline enemy.</summary>
+        private static BattleUnit FindEnemyWhoseMove(BattleState state, BattleUnit unit, Func<BattleUnit, bool> moveCheck)
+        {
             BattleUnit best = null;
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team || !IsHealer(candidate))
+                if (!candidate.IsAlive || candidate.Team == unit.Team || !moveCheck(candidate))
                 {
                     continue;
                 }
@@ -143,6 +157,24 @@ namespace Autobattler.Simulation
             return best;
         }
 
+        private static bool IsAreaCaster(BattleUnit unit)
+        {
+            if (unit.Ability == null)
+            {
+                return false;
+            }
+
+            foreach (AbilityEffect effect in unit.Ability.Effects)
+            {
+                if (AbilityDefinition.HitsArea(effect))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
         private static bool IsHealer(BattleUnit unit)
         {
             if (unit.Ability == null)
@@ -167,11 +199,23 @@ namespace Autobattler.Simulation
         /// </summary>
         public static BattleUnit FindMostHurtAlly(BattleState state, BattleUnit unit)
         {
+            return FindMostHurtAlly(state, unit, false);
+        }
+
+        /// <summary>The most-hurt ally standing in the unit's team's back row; with none hurt there, the most-hurt ally anywhere.</summary>
+        public static BattleUnit FindMostHurtBackRowAlly(BattleState state, BattleUnit unit)
+        {
+            return FindMostHurtAlly(state, unit, true) ?? FindMostHurtAlly(state, unit, false);
+        }
+
+        private static BattleUnit FindMostHurtAlly(BattleState state, BattleUnit unit, bool backRowOnly)
+        {
             BattleUnit best = null;
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team != unit.Team || candidate.Hp >= candidate.MaxHp)
+                if (!candidate.IsAlive || candidate.Team != unit.Team || candidate.Hp >= candidate.MaxHp
+                    || (backRowOnly && !BackRowWatch.IsInBackRow(unit.Team, candidate.Cell)))
                 {
                     continue;
                 }

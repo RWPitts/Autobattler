@@ -25,6 +25,7 @@ namespace Autobattler.Simulation
             planner = new ActionPlanner(state, new PathFinder(state.Grid), abilities);
             intents = new UnitIntent[state.Units.Count];
             FlankCharge.Arm(state);
+            CastTriggers.CheckFightStart(state);
         }
 
         /// <summary>Plays a whole fight.</summary>
@@ -172,6 +173,7 @@ namespace Autobattler.Simulation
                     unit.MarkDead();
                     state.Grid.Remove(unit);
                     state.Emit(BattleEvent.Died(state.Tick, unit.Id));
+                    CastTriggers.CheckFallen(state, unit);
                 }
             }
         }

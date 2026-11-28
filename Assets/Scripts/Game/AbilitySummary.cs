@@ -34,11 +34,20 @@ namespace Autobattler
             return Fill(text("ability.summary.format"), definition.MaxMana, description);
         }
 
-        /// <summary>One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, 0 for a leap or swap.</summary>
+        /// <summary>
+        /// One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, 0 for a
+        /// leap or swap; then the shield-break stun's seconds, for a move with that rider.
+        /// </summary>
         private static object[] LineArguments(AbilityDefinition ability, int rank)
         {
-            var arguments = new object[ability.Effects.Count];
-            for (int i = 0; i < arguments.Length; i++)
+            bool hasRiderNumber = ability.Rider == AbilityRider.ShieldBreakStun;
+            var arguments = new object[ability.Effects.Count + (hasRiderNumber ? 1 : 0)];
+            if (hasRiderNumber)
+            {
+                arguments[arguments.Length - 1] = Seconds(ability.RiderAmount);
+            }
+
+            for (int i = 0; i < ability.Effects.Count; i++)
             {
                 AbilityEffect effect = ability.Effects[i];
                 switch (effect.Kind)

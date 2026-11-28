@@ -51,7 +51,7 @@ namespace Autobattler.Simulation
         /// </summary>
         public int Amount { get; }
 
-        /// <summary>For damage, stun, root and hex with the Radius area, and for poison: the Chebyshev radius around the target that is reached. 0 hits the target alone.</summary>
+        /// <summary>For damage, stun, root and hex with the Radius area, and for poison, heal and shield: the Chebyshev radius around the target that is reached. 0 reaches the target alone.</summary>
         public int Radius { get; }
 
         /// <summary>For damage, stun, root and hex: whether it reaches a radius around the target, the target's lane or the target's row.</summary>
@@ -67,17 +67,23 @@ namespace Autobattler.Simulation
             return new AbilityEffect(AbilityEffectKind.Damage, damageType, amount, radius, area);
         }
 
-        public static AbilityEffect Heal(int amount)
+        /// <summary>Heals each ally the ability reaches; a radius also heals every ally within it of a single ally target.</summary>
+        public static AbilityEffect Heal(int amount, int radius = 0)
         {
             RequirePositive(amount, nameof(amount));
-            return new AbilityEffect(AbilityEffectKind.Heal, DamageType.Physical, amount, 0, AbilityArea.Radius);
+            RequireAreaRadius(radius, AbilityArea.Radius);
+            return new AbilityEffect(AbilityEffectKind.Heal, DamageType.Physical, amount, radius, AbilityArea.Radius);
         }
 
-        /// <summary>Gives each ally the ability reaches a shield that takes damage before HP and fades after <see cref="SimulationRules.SHIELD_TICKS"/>.</summary>
-        public static AbilityEffect Shield(int amount)
+        /// <summary>
+        /// Gives each ally the ability reaches a shield that takes damage before HP and fades after <see cref="SimulationRules.SHIELD_TICKS"/>;
+        /// a radius also shields every ally within it of a single ally target.
+        /// </summary>
+        public static AbilityEffect Shield(int amount, int radius = 0)
         {
             RequirePositive(amount, nameof(amount));
-            return new AbilityEffect(AbilityEffectKind.Shield, DamageType.Physical, amount, 0, AbilityArea.Radius);
+            RequireAreaRadius(radius, AbilityArea.Radius);
+            return new AbilityEffect(AbilityEffectKind.Shield, DamageType.Physical, amount, radius, AbilityArea.Radius);
         }
 
         /// <summary>Jumps next to the target. Only valid on abilities that target the enemy backline.</summary>

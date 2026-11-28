@@ -1,12 +1,44 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Fills a unit's mana outside fighting, so it casts at its next action: its ability's trigger (an enemy comes next to
-    /// it) and a recast-on-kill whose target fell. Checked after the tick's damage has landed, before the dead are removed,
-    /// so it follows the positions the tick ended with and sees a target a Death Ward kept up as alive.
+    /// Fills a unit's mana outside fighting, so it casts at its next action: its ability's trigger and a recast-on-kill
+    /// whose target fell. <see cref="Check"/> runs after the tick's damage has landed, before the dead are removed, so it
+    /// follows the positions the tick ended with and sees a target a Death Ward kept up as alive. The fight-start and
+    /// ally-falls triggers have their own entry points.
     /// </summary>
     internal static class CastTriggers
     {
+        /// <summary>Fills the mana of every unit whose trigger is <see cref="AbilityTrigger.FightStart"/>.</summary>
+        public static void CheckFightStart(BattleState state)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit.Ability != null && unit.Ability.Trigger == AbilityTrigger.FightStart)
+                {
+                    unit.FillMana();
+                }
+            }
+        }
+
+        /// <summary>A unit has just fallen: fills the mana of its living allies whose trigger is an ally falling (next to them, for the adjacent one).</summary>
+        public static void CheckFallen(BattleState state, BattleUnit fallen)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (!unit.IsAlive || unit.Hp <= 0 || unit.Team != fallen.Team || unit.Ability == null)
+                {
+                    continue;
+                }
+
+                AbilityTrigger trigger = unit.Ability.Trigger;
+                bool wasNextToIt = BattleGrid.Distance(unit.Cell, fallen.Cell) <= 1;
+                if (trigger == AbilityTrigger.AllyFalls || (trigger == AbilityTrigger.AdjacentAllyFalls && wasNextToIt))
+                {
+                    unit.FillMana();
+                }
+            }
+        }
+
         public static void Check(BattleState state)
         {
             foreach (BattleUnit unit in state.Units)
@@ -24,7 +56,18 @@ namespace Autobattler.Simulation
         private static void CheckTrigger(BattleState state, BattleUnit unit)
         {
             AbilityTrigger trigger = unit.Ability.Trigger;
-            if (trigger == AbilityTrigger.FullMana || (trigger == AbilityTrigger.FirstEnemyAdjacent && unit.AdjacentEnemiesSeen.Count > 0))
+            if (trigger == AbilityTrigger.EnemyReachesBackRow)
+            {
+                if (unit.BackRowWatch.SeeNewArrivals(state, unit.Team))
+                {
+                    unit.FillMana();
+                }
+
+                return;
+            }
+
+            bool isAdjacentTrigger = trigger == AbilityTrigger.FirstEnemyAdjacent || trigger == AbilityTrigger.EachEnemyAdjacent;
+            if (!isAdjacentTrigger || (trigger == AbilityTrigger.FirstEnemyAdjacent && unit.AdjacentEnemiesSeen.Count > 0))
             {
                 return;
             }

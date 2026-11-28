@@ -25,12 +25,25 @@ namespace Autobattler.Simulation
         EnemyHealer,
 
         /// <summary>The nearest living enemy in the caster's own lane (column), at any distance; with none, no cast.</summary>
-        EnemyOwnLane
+        EnemyOwnLane,
+
+        /// <summary>The caster and every living ally in its row.</summary>
+        SelfAndRowAllies,
+
+        /// <summary>The caster and every living ally in its lane (column).</summary>
+        SelfAndLaneAllies,
+
+        /// <summary>The most-hurt ally in the caster's team's back row; with none hurt there, the most-hurt ally anywhere.</summary>
+        MostHurtBackRowAlly,
+
+        /// <summary>The enemy whose move hits an area, at any distance, the back-most first; with none, the enemy backline.</summary>
+        EnemyAreaCaster
     }
 
     /// <summary>
-    /// A named list of effects cast on one target. Healing and shields go with the ally targetings, a summon with Self;
-    /// everything else is hostile. A promoted move adds its trigger, recast and line with the <c>With</c> copy methods.
+    /// A named list of effects cast on one target. Healing and shields go with the ally targetings; a summon, and hostile
+    /// effects that reach an area around the caster, go with Self; everything else is hostile. A promoted move adds its
+    /// trigger, recast, rider and line with the <c>With</c> copy methods.
     /// </summary>
     public sealed class AbilityDefinition
     {
@@ -67,6 +80,11 @@ namespace Autobattler.Simulation
         /// <summary>If the cast's target falls, the caster's mana fills once so it casts again; that recast does not recast.</summary>
         public bool RecastOnKill { get; private set; }
 
+        /// <summary>An extra rule the move carries; <see cref="RiderAmount"/> is its number (ticks of stun for <see cref="AbilityRider.ShieldBreakStun"/>).</summary>
+        public AbilityRider Rider { get; private set; }
+
+        public int RiderAmount { get; private set; }
+
         /// <summary>Text key of the move's own one-line description, filled with its effects' amounts in order; null to build it from the effects.</summary>
         public string LineKey { get; private set; }
 
@@ -84,6 +102,19 @@ namespace Autobattler.Simulation
             return copy;
         }
 
+        public AbilityDefinition WithRider(AbilityRider rider, int amount)
+        {
+            if (rider == AbilityRider.ShieldBreakStun && amount <= 0)
+            {
+                throw new ArgumentOutOfRangeException(nameof(amount), "A shield-break stun needs its ticks.");
+            }
+
+            AbilityDefinition copy = Copy();
+            copy.Rider = rider;
+            copy.RiderAmount = rider == AbilityRider.None ? 0 : amount;
+            return copy;
+        }
+
         public AbilityDefinition WithLineKey(string lineKey)
         {
             AbilityDefinition copy = Copy();
@@ -93,21 +124,55 @@ namespace Autobattler.Simulation
 
         private AbilityDefinition Copy()
         {
-            return new AbilityDefinition(Name, Targeting, effects) { Trigger = Trigger, RecastOnKill = RecastOnKill, LineKey = LineKey };
+            return new AbilityDefinition(Name, Targeting, effects) { Trigger = Trigger, RecastOnKill = RecastOnKill, Rider = Rider, RiderAmount = RiderAmount, LineKey = LineKey };
+        }
+
+        /// <summary>True for the targetings that pick allies, which heals and shields need.</summary>
+        public static bool TargetsAllies(AbilityTargeting targeting)
+        {
+            return targeting == AbilityTargeting.MostHurtAlly || targeting == AbilityTargeting.SelfAndAdjacentAllies
+                   || targeting == AbilityTargeting.SelfAndRowAllies || targeting == AbilityTargeting.SelfAndLaneAllies
+                   || targeting == AbilityTargeting.MostHurtBackRowAlly;
+        }
+
+        /// <summary>True if the effect is damage, stun, root, hex or poison that reaches more than the unit it is cast on: a lane, a row or a radius above 0.</summary>
+        public static bool HitsArea(AbilityEffect effect)
+        {
+            switch (effect.Kind)
+            {
+                case AbilityEffectKind.Damage:
+                case AbilityEffectKind.Stun:
+                case AbilityEffectKind.Root:
+                case AbilityEffectKind.Hex:
+                case AbilityEffectKind.Poison:
+                    return effect.Area != AbilityArea.Radius || effect.Radius > 0;
+                default:
+                    return false;
+            }
         }
 
         private void ValidateEffect(AbilityEffect effect)
         {
             bool helpsAllies = effect.Kind == AbilityEffectKind.Heal || effect.Kind == AbilityEffectKind.Shield;
-            bool targetsAllies = Targeting == AbilityTargeting.MostHurtAlly || Targeting == AbilityTargeting.SelfAndAdjacentAllies;
-            if (helpsAllies != targetsAllies)
+            if (helpsAllies != TargetsAllies(Targeting))
             {
-                throw new ArgumentException("Heal and shield effects go with the ally targetings (MostHurtAlly, SelfAndAdjacentAllies), and nothing else does.");
+                throw new ArgumentException("Heal and shield effects go with the ally targetings, and nothing else does.");
             }
 
-            if ((effect.Kind == AbilityEffectKind.Summon) != (Targeting == AbilityTargeting.Self))
+            bool picksOneAlly = Targeting == AbilityTargeting.MostHurtAlly || Targeting == AbilityTargeting.MostHurtBackRowAlly;
+            if (helpsAllies && effect.Radius > 0 && !picksOneAlly)
             {
-                throw new ArgumentException("A summon goes with Self targeting, and nothing else does.");
+                throw new ArgumentException("A heal or shield radius goes with MostHurtAlly or MostHurtBackRowAlly targeting.");
+            }
+
+            if (effect.Kind == AbilityEffectKind.Summon && Targeting != AbilityTargeting.Self)
+            {
+                throw new ArgumentException("A summon goes with Self targeting.");
+            }
+
+            if (Targeting == AbilityTargeting.Self && effect.Kind != AbilityEffectKind.Summon && !HitsArea(effect))
+            {
+                throw new ArgumentException("Self targeting goes with a summon, or with damage, stun, root, hex or poison that reaches an area around the caster.");
             }
 
             if (effect.Kind == AbilityEffectKind.Leap && Targeting != AbilityTargeting.EnemyBackline && Targeting != AbilityTargeting.EnemyHealer)
