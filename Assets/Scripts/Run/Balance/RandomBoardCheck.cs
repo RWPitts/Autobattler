@@ -5,7 +5,8 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The imperfect board check: the early game must be won most of the time even with semi-bad choices. On each measured
-    /// floor every group is fought by <see cref="BalanceRules.RANDOM_BOARDS"/> <see cref="RandomBoard"/>s, each in the
+    /// floor every group is fought by <see cref="BalanceRules.RANDOM_BOARDS"/> <see cref="RandomBoard"/>s (or
+    /// <see cref="DiceBoard"/>s for a Dice run, from the same seeds), each in the
     /// <see cref="BalanceRules.TRIALS"/> trial formations, and must be won at least its minimum share of those fights with
     /// at most its share of draws. Every group on a floor meets the same boards.
     /// </summary>
@@ -15,11 +16,13 @@ namespace Autobattler.Run
         private const uint BOARD_MIX = 0x85EBCA6Bu;
 
         private readonly BalanceFights fights;
+        private readonly RunMode mode;
         private readonly Dictionary<int, BoardUnit[][]> boardsByFloor = new Dictionary<int, BoardUnit[][]>();
 
-        public RandomBoardCheck(BalanceFights fights)
+        public RandomBoardCheck(BalanceFights fights, RunMode mode = RunMode.Shop)
         {
             this.fights = fights;
+            this.mode = mode;
         }
 
         /// <summary>Every group of the catalog on each of its measured floors, in catalog order.</summary>
@@ -63,7 +66,10 @@ namespace Autobattler.Run
                 boards = new BoardUnit[BalanceRules.RANDOM_BOARDS][];
                 for (int index = 0; index < boards.Length; index++)
                 {
-                    boards[index] = RandomBoard.Build(fights.Catalog, floor, new SeededRandom(BoardSeed(floor, index)));
+                    var random = new SeededRandom(BoardSeed(floor, index));
+                    boards[index] = mode == RunMode.Dice
+                        ? DiceBoard.Build(fights.Catalog, floor, random)
+                        : RandomBoard.Build(fights.Catalog, floor, random);
                 }
 
                 boardsByFloor[floor] = boards;

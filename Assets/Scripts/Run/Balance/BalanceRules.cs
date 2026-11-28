@@ -32,5 +32,8 @@ namespace Autobattler.Run
 
         /// <summary>The most shop cards a random board rolls while it fills its slots, so a shop with nothing affordable left stops.</summary>
         public const int RANDOM_BOARD_MAX_ROLLS = 200;
+
+        /// <summary>The share of a Dice run's gold a typical player spends on XP; the rest goes on rethrows.</summary>
+        public const int DICE_XP_SPEND_PERCENT = 50;
     }
 }

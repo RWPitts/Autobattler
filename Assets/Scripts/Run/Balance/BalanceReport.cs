@@ -38,7 +38,10 @@ namespace Autobattler.Run
             AddGroups(text, checker.CheckAll(groups));
             AddEnemyLimits(text, groups);
             AddFormationCheck(text, new FormationCheck(fights).CheckAll(groups));
-            AddRandomBoardCheck(text, new RandomBoardCheck(fights).CheckAll(groups));
+            List<RandomBoardResult> shopResults = new RandomBoardCheck(fights).CheckAll(groups);
+            AddRandomBoardCheck(text, shopResults);
+            AddDiceEconomy(text);
+            AddDiceRandomBoardCheck(text, shopResults, new RandomBoardCheck(fights, RunMode.Dice).CheckAll(groups));
             return text.ToString();
         }
 
@@ -272,6 +275,43 @@ namespace Autobattler.Run
             }
 
             text.AppendLine(failed == 0 ? "Every formation loses to at least one group in every stage, on both floors." : failed + " formation(s) beat every group of a stage.");
+        }
+
+        private static void AddDiceEconomy(StringBuilder text)
+        {
+            text.AppendLine().AppendLine("== Expected Dice economy by floor (every earlier floor a won fight; " + BalanceRules.DICE_XP_SPEND_PERCENT + "% of the gold on XP, the rest on rethrows) ==");
+            text.AppendLine(Pad("floor", 7) + Pad("gold", 7) + Pad("xp bought", 11) + Pad("level", 7) + Pad("board", 7) + Pad("rethrows", 10) + "claims");
+            for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
+            {
+                text.AppendLine(Pad(floor.ToString(), 7) + Pad(DiceEconomy.GoldBeforeFloor(floor).ToString(), 7)
+                    + Pad(DiceEconomy.XpBoughtBeforeFloor(floor).ToString(), 11) + Pad(DiceEconomy.PartyLevelAtFloor(floor).ToString(), 7)
+                    + Pad(DiceEconomy.BoardSizeAtFloor(floor).ToString(), 7) + Pad(DiceEconomy.RethrowsBeforeFloor(floor).ToString(), 10)
+                    + DiceEconomy.ClaimsByFloor(floor));
+            }
+
+            text.AppendLine("gold, xp bought and rethrows are totals by that floor's prep; claims: every roll so far (" + RunRules.DICE_FIRST_PREP_ROLLS
+                + " at the first prep, then " + RunRules.DICE_ROLLS_PER_PREP + " per prep).");
+        }
+
+        /// <summary>Report-only: the Dice boards' results next to the shop boards' on every group floor; nothing here fails a test.</summary>
+        private static void AddDiceRandomBoardCheck(StringBuilder text, List<RandomBoardResult> shopResults, List<RandomBoardResult> diceResults)
+        {
+            text.AppendLine().AppendLine("== Imperfect board check (Dice mode): " + BalanceRules.RANDOM_BOARDS + " Dice boards against every group, next to the shop's random boards ==");
+            text.AppendLine("(a board is a random class rotation and " + RunRules.DICE_COUNT + " uncarved dice thrown on every prep so far, each throw claiming a random useful face, "
+                + "rethrown once while the rethrow gold lasts; the same seeds as the shop's boards)");
+            text.AppendLine(Pad("group", 18) + Pad("floor", 6) + Pad("dice won", 10) + Pad("dice drawn", 12) + Pad("shop won", 10) + Pad("shop drawn", 12) + Pad("min win", 9) + "dice result");
+            int failed = 0;
+            for (int i = 0; i < diceResults.Count; i++)
+            {
+                RandomBoardResult dice = diceResults[i];
+                RandomBoardResult shop = shopResults[i];
+                text.AppendLine(Pad(dice.Group.Id, 18) + Pad(dice.Floor.ToString(), 6)
+                    + Pad(dice.WinPercent + "%", 10) + Pad(dice.DrawPercent + "%", 12) + Pad(shop.WinPercent + "%", 10) + Pad(shop.DrawPercent + "%", 12)
+                    + Pad(dice.MinWinPercent + "%", 9) + (dice.Passes ? "ok" : "FAIL"));
+                failed += dice.Passes ? 0 : 1;
+            }
+
+            text.AppendLine(failed == 0 ? "Dice boards pass the imperfect board check on every group floor." : failed + " group floor(s) fail the imperfect board check in Dice mode (report only).");
         }
 
         private static void AddRandomBoardCheck(StringBuilder text, List<RandomBoardResult> results)
