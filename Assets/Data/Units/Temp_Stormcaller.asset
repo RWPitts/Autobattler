@@ -39,6 +39,76 @@ MonoBehaviour:
     amount: 120
     radius: 0
     area: 1
+  firstPromotion:
+    move:
+      nameKey: ability.lightning_rod.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      trigger: 1
+      recastOnKill: 0
+      lineKey: ability.line.lightning_rod
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.overcharge.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      trigger: 2
+      recastOnKill: 0
+      lineKey: ability.line.overcharge
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.dives
+  secondPromotion:
+    move:
+      nameKey: ability.storm_lance.name
+      targeting: 6
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      lineKey: ability.line.storm_lance
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.storm_front.name
+      targeting: 6
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 20
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      lineKey: ability.line.storm_front
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.set_lane
   effects:
     attackEffect: orb_energy
     attackImpact: impact_energy

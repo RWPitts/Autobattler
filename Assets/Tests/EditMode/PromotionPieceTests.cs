@@ -102,6 +102,23 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
+        public void EachNewEnemyComingNextToItFillsTheManaOfAnEachEnemyAdjacentTrigger()
+        {
+            var bolt = new AbilityDefinition("Bolt", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 5));
+            TeamSetup Walkers() => TeamOf(
+                Place(new UnitDefinition("Early", TestUnits.BIG_HP, 1, moveInterval: 10, critEvery: 0), 3, 3),
+                Place(new UnitDefinition("Late", TestUnits.BIG_HP, 1, moveInterval: 40, critEvery: 0), 5, 5));
+
+            BattleResult each = Fight(TeamOf(Place(Caster(bolt.WithTrigger(AbilityTrigger.EachEnemyAdjacent), NEVER_FULL), 3, 0)), Walkers());
+            BattleResult first = Fight(TeamOf(Place(Caster(bolt.WithTrigger(AbilityTrigger.FirstEnemyAdjacent), NEVER_FULL), 3, 0)), Walkers());
+
+            int[] casts = EventsOf(each, BattleEventType.Cast, 0).Select(e => e.Tick).ToArray();
+            Assert.That(casts.Length, Is.EqualTo(2), "one cast per walker");
+            Assert.That(casts[1], Is.GreaterThan(casts[0]), "on different ticks");
+            Assert.That(EventsOf(first, BattleEventType.Cast, 0).Count, Is.EqualTo(1));
+        }
+
+        [Test]
         public void EnemyOwnLaneGoesToTheEnemyInTheCastersLaneAtAnyRange()
         {
             var lance = new AbilityDefinition("Lance", AbilityTargeting.EnemyOwnLane, AbilityEffect.Damage(DamageType.Magic, 5));

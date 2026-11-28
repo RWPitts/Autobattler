@@ -326,3 +326,31 @@ passive.bulwark.name,Bulwark
 passive.bulwark.line,Takes half the damage aimed at every ally behind it in its lane.
 passive.rampart.name,Rampart
 passive.rampart.line,Takes half the damage aimed at every ally behind it in its lane and in the 2 cells diagonally behind it.
+ability.lightning_rod.name,Lightning Rod
+ability.line.lightning_rod,"{0} magic damage to every enemy in the target's lane, and it casts at once the first time an enemy comes next to it"
+ability.overcharge.name,Overcharge
+ability.line.overcharge,"{0} magic damage to every enemy in the target's lane, and it casts at once each time a new enemy comes next to it"
+ability.storm_lance.name,Storm Lance
+ability.line.storm_lance,"{0} magic damage to every enemy in its own lane, at any range"
+ability.storm_front.name,Storm Front
+ability.line.storm_front,"{0} magic damage to every enemy in its own lane, at any range, and root them for {1:0.#} s"
+ability.hunt.name,Hunt
+ability.line.hunt,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage"
+ability.death_mark.name,Death Mark
+ability.line.death_mark,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage; if the target falls, it does this once more"
+ability.shadow_swap.name,Shadow Swap
+ability.line.shadow_swap,"swap cells with the back-most enemy, then {1} physical damage"
+ability.ambush.name,Ambush
+ability.line.ambush,"swap cells with the back-most enemy, then {1} physical damage and stun it for {2:0.#} s"
+promotion.hint.dives,Answers dives
+promotion.hint.bunched,Answers area damage
+promotion.hint.armored,Answers armor
+promotion.hint.warded,Answers magic resist
+promotion.hint.sustains,Answers healers
+promotion.hint.flanks,Answers flanks
+promotion.hint.stacked_lane,For a stacked lane
+promotion.hint.set_lane,For a set lane
+promotion.hint.tight_group,For a tight group
+promotion.hint.wide_wall,For a wide wall
+promotion.hint.edge,For an edge lane
+promotion.hint.back_line,For a back line
