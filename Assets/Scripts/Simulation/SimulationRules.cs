@@ -23,6 +23,9 @@ namespace Autobattler.Simulation
         /// <summary>A shield fades this many ticks after it was given (4 seconds); a new shield gives the unit a fresh 4 seconds.</summary>
         public const int SHIELD_TICKS = 80;
 
+        /// <summary>After an ability gear piece fires, it can't fire again for this many ticks (2 seconds). Each piece keeps its own.</summary>
+        public const int GEAR_COOLDOWN_TICKS = 40;
+
         /// <summary>A Guard takes this fraction of the damage aimed at the ally it guards: 1 in GUARD_SHARE_DIVISOR (a half).</summary>
         public const int GUARD_SHARE_DIVISOR = 2;
 

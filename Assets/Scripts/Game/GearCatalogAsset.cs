@@ -6,8 +6,8 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// The normal gear pieces, one stat each, with their normal and Masterwork amounts. A piece is looked up by its id,
-    /// which is its name text key.
+    /// The gear pieces: the stat pieces, one stat each, with their normal and Masterwork amounts, and the ability pieces,
+    /// one trigger and one effect each. A piece is looked up by its id, which is its name text key.
     /// </summary>
     [CreateAssetMenu(fileName = "GearCatalog", menuName = "Autobattler/Gear Catalog")]
     public sealed class GearCatalogAsset : ScriptableObject
@@ -34,12 +34,46 @@ namespace Autobattler
             public int MasterworkAmount => masterworkAmount;
         }
 
-        [SerializeField, Tooltip("Every normal gear piece, one stat each.")]
+        /// <summary>One ability piece: when it fires and what it does.</summary>
+        [Serializable]
+        public sealed class AbilityEntry
+        {
+            [SerializeField, Tooltip("The text key of the piece's name in Text.csv; also the piece's id.")]
+            private string nameKey;
+
+            [SerializeField, Tooltip("When the piece fires. After firing it waits 2 seconds before it can fire again.")]
+            private GearTrigger trigger;
+
+            [SerializeField, Tooltip("What the piece does when it fires; it never changes the wearer's move.")]
+            private GearEffect effect;
+
+            [SerializeField, Min(0), Tooltip("DrainTargetMana, NearestAllyGainsMana: the mana (flat). ShieldSelf, ShieldAndManaSelf: the shield at rank 1 (scales with the wearer's rank). Unused by the other effects.")]
+            private int amount;
+
+            [SerializeField, Min(0), Tooltip("ShieldAndManaSelf only: the mana the wearer gains (flat).")]
+            private int mana;
+
+            [SerializeField, Min(0), Tooltip("HexTarget only: how many ticks the hex lasts (20 ticks a second).")]
+            private int ticks;
+
+            public string NameKey => nameKey;
+            public GearTrigger Trigger => trigger;
+            public GearEffect Effect => effect;
+            public int Amount => amount;
+            public int Mana => mana;
+            public int Ticks => ticks;
+        }
+
+        [SerializeField, Tooltip("Every stat piece, one stat each.")]
         private List<Entry> entries = new List<Entry>();
 
-        public IReadOnlyList<Entry> Entries => entries;
+        [SerializeField, Tooltip("Every ability piece, one trigger and one effect each.")]
+        private List<AbilityEntry> abilityPieces = new List<AbilityEntry>();
 
-        /// <summary>The entry with this id.</summary>
+        public IReadOnlyList<Entry> Entries => entries;
+        public IReadOnlyList<AbilityEntry> AbilityPieces => abilityPieces;
+
+        /// <summary>The stat piece entry with this id.</summary>
         /// <exception cref="KeyNotFoundException">No entry has this id.</exception>
         public Entry Get(string id)
         {
@@ -54,10 +88,22 @@ namespace Autobattler
             throw new KeyNotFoundException("The gear catalog " + name + " has no piece with the id " + id + ".");
         }
 
-        /// <summary>The fight's version of the piece with this id: a Normal or a Masterwork piece with its one buff.</summary>
+        /// <summary>
+        /// The fight's version of the piece with this id: a Normal or a Masterwork stat piece with its one buff, or an
+        /// ability piece with its trigger and effect (ability pieces have no Masterwork version, so <paramref name="masterwork"/>
+        /// is ignored for them).
+        /// </summary>
         /// <exception cref="KeyNotFoundException">No entry has this id.</exception>
         public GearPiece ToPiece(string id, bool masterwork)
         {
+            foreach (AbilityEntry ability in abilityPieces)
+            {
+                if (ability.NameKey == id)
+                {
+                    return new GearPiece(id, new GearAbility(ability.Trigger, ability.Effect, ability.Amount, ability.Mana, ability.Ticks));
+                }
+            }
+
             Entry entry = Get(id);
             int amount = masterwork ? entry.MasterworkAmount : entry.Amount;
             return new GearPiece(id, masterwork ? GearKind.Masterwork : GearKind.Normal, new GearBuff(entry.Stat, amount));

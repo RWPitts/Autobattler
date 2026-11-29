@@ -22,7 +22,9 @@ namespace Autobattler.Simulation
         ChargeEnded,
         Pickpocketed,
         Died,
-        FightEnded
+        FightEnded,
+        GearFired,
+        ManaChanged
     }
 
     /// <summary>
@@ -53,6 +55,11 @@ namespace Autobattler.Simulation
     /// only a player's Cutpurse pays the player.</item>
     /// <item>Died: UnitId dies.</item>
     /// <item>FightEnded: Winner.</item>
+    /// <item>GearFired: an ability gear piece on UnitId fires. Amount is the piece's slot index in the unit's gear; OtherUnitId is the
+    /// unit the effect acts on besides the wearer (the drained or hexed target, the ally given mana), NO_UNIT for an effect on the wearer alone.
+    /// Its effect follows: a ManaChanged at once, a shield or hex queued for the next tick.</item>
+    /// <item>ManaChanged: UnitId's mana is now Amount, set by gear (a Mana Vial's starting mana at tick 0, or an ability piece's gain,
+    /// drain or fill). Mana from attacking, being hit and casting is not told; the display repeats those rules.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -230,6 +237,16 @@ namespace Autobattler.Simulation
         internal static BattleEvent FightEnded(int tick, BattleWinner winner)
         {
             return new BattleEvent(tick, BattleEventType.FightEnded, winner: winner);
+        }
+
+        internal static BattleEvent GearFired(int tick, int wearerId, int targetId, int slot)
+        {
+            return new BattleEvent(tick, BattleEventType.GearFired, wearerId, targetId, slot);
+        }
+
+        internal static BattleEvent ManaChanged(int tick, int unitId, int mana)
+        {
+            return new BattleEvent(tick, BattleEventType.ManaChanged, unitId, amount: mana);
         }
     }
 }

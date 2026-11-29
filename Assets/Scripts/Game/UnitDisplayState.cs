@@ -4,9 +4,9 @@ using Autobattler.Simulation;
 namespace Autobattler
 {
     /// <summary>
-    /// The HP and mana a unit shows, rebuilt from battle events. The simulation reports damage and healing but not
-    /// mana, so the mana rules are repeated here (gain on attacking and on being hit, empty on a cast); a test checks
-    /// that replaying a fight ends on the simulation's own final HP and mana.
+    /// The HP and mana a unit shows, rebuilt from battle events. The simulation reports damage and healing, but mana
+    /// only when gear sets it, so the other mana rules are repeated here (gain on attacking and on being hit, empty on a
+    /// cast); a test checks that replaying a fight ends on the simulation's own final HP and mana.
     /// </summary>
     public sealed class UnitDisplayState
     {
@@ -63,6 +63,9 @@ namespace Autobattler
                     break;
                 case BattleEventType.Cast:
                     mana = 0;
+                    break;
+                case BattleEventType.ManaChanged:
+                    mana = Math.Min(maxMana, battleEvent.Amount);
                     break;
             }
         }

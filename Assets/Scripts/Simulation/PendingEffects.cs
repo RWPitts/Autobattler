@@ -175,6 +175,7 @@ namespace Autobattler.Simulation
 
             if (wasUp && target.Hp <= 0)
             {
+                target.KilledBy ??= entry.Source;
                 StealOnKill(entry, target);
             }
 

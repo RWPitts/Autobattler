@@ -137,16 +137,17 @@ namespace Autobattler.Tests
             Assert.That(bunchedGroups, Is.Not.Empty);
             foreach (EnemyGroup group in bunchedGroups)
             {
-                Assert.That(group.Placements.Any(p => HitsALaneOrRow(content.Units.DefinitionOf(p.UnitId))), Is.True, group.Id + " has a lane or row hitter");
+                Assert.That(group.Placements.Any(p => HitsAnArea(content.Units.DefinitionOf(p.UnitId))), Is.True, group.Id + " has an area hitter");
             }
 
             Assert.That(groups.Groups.Any(group => group.Threat == EnemyThreat.DivesBackLine && group.Placements.Any(p => p.UnitId == "unit.sharpshooter.name")), Is.True,
                 "a group that dives the back line has a Sharpshooter to hunt the weakest unit");
         }
 
-        private static bool HitsALaneOrRow(UnitDefinition unit)
+        /// <summary>True when its move hits more than one cell: a lane, a row, or a radius of 1 or more.</summary>
+        private static bool HitsAnArea(UnitDefinition unit)
         {
-            return unit.Ability != null && unit.Ability.Effects.Any(effect => effect.Area == AbilityArea.Lane || effect.Area == AbilityArea.Row);
+            return unit.Ability != null && unit.Ability.Effects.Any(effect => effect.Area == AbilityArea.Lane || effect.Area == AbilityArea.Row || effect.Radius >= 1);
         }
 
         [Test]

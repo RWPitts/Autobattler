@@ -102,6 +102,9 @@ namespace Autobattler
                     views[battleEvent.UnitId].ApplyToDisplay(battleEvent);
                     effects.ShieldEnded(views[battleEvent.UnitId]);
                     break;
+                case BattleEventType.ManaChanged:
+                    views[battleEvent.UnitId].ApplyToDisplay(battleEvent);
+                    break;
                 case BattleEventType.Guarded:
                     HandleGuarded(battleEvent, time);
                     break;

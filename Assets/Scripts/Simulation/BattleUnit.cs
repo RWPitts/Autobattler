@@ -16,6 +16,7 @@ namespace Autobattler.Simulation
             Cell = placement.Cell;
             Ability = Definition.Ability;
             gear = new GearBonuses(placement.Gear);
+            GearSlots = GearSlot.ListFor(placement.Gear);
 
             MaxHp = gear.RaiseByPercent(ScaleByRank(Definition.MaxHp), GearStat.MaxHp);
             AttackDamage = gear.RaiseByPercent(ScaleByRank(Definition.AttackDamage), GearStat.AttackDamage);
@@ -53,6 +54,12 @@ namespace Autobattler.Simulation
 
         /// <summary>The percent of the damage it deals that heals it back.</summary>
         public int LifestealPercent => gear.Get(GearStat.Lifesteal);
+
+        /// <summary>Its ability gear pieces, each with its own cooldown (see <see cref="GearTriggers"/>); empty without any.</summary>
+        public IReadOnlyList<GearSlot> GearSlots { get; }
+
+        /// <summary>The unit whose damage dropped it to 0 HP or below, set once; null while it has never dropped.</summary>
+        public BattleUnit KilledBy { get; set; }
 
         public StatusEffects Status { get; } = new StatusEffects();
 
@@ -165,6 +172,12 @@ namespace Autobattler.Simulation
             }
 
             Mana = Math.Min(Definition.MaxMana, Mana + amount);
+        }
+
+        /// <summary>Takes up to <paramref name="amount"/> mana away; mana never goes below 0.</summary>
+        public void LoseMana(int amount)
+        {
+            Mana = Math.Max(0, Mana - amount);
         }
 
         /// <summary>The armor the unit fights with at <paramref name="tick"/>: its own plus its gear's, halved while it is hexed.</summary>

@@ -5,7 +5,7 @@ namespace Autobattler.Simulation
     /// <summary>
     /// The fight loop. A fight is a pure function of (seed, team A, team B). Each tick every unit decides from
     /// the same snapshot, then casts and attacks queue their effects, steps are taken, all damage and healing
-    /// land, and only then do deaths resolve.
+    /// land, and only then do deaths resolve; last, the tick's events fire ability gear.
     /// </summary>
     public sealed class BattleEngine
     {
@@ -25,6 +25,7 @@ namespace Autobattler.Simulation
             planner = new ActionPlanner(state, new PathFinder(state.Grid), abilities);
             intents = new UnitIntent[state.Units.Count];
             FlankCharge.Arm(state);
+            GearEffects.AnnounceStartingMana(state);
             CastTriggers.CheckFightStart(state);
         }
 
@@ -65,6 +66,7 @@ namespace Autobattler.Simulation
 
         private void PlayTick()
         {
+            int firstEventOfTick = state.Events.Count;
             if (intents.Length != state.Units.Count)
             {
                 intents = new UnitIntent[state.Units.Count];
@@ -93,6 +95,7 @@ namespace Autobattler.Simulation
             CastTriggers.Check(state);
             PassiveRules.AnnounceRage(state);
             ResolveDeaths();
+            GearTriggers.Check(state, pending, firstEventOfTick);
         }
 
         private void Act(BattleUnit unit, UnitIntent intent)
