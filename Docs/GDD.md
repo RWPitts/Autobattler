@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.6)
+# Game Design Document: Shattered Realms (v4.7)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -222,6 +222,35 @@ play-testing, where most fights ended in a loss or a draw)
 77. **One run-wide floor count:** income and the enemy rank rule count floors across the whole run (Act 2's floor 1 is
     run floor 15). The save records the Act.
 
+**v4.7** (decided 2026-11-28: gear, recruiting by dice and traits)
+
+78. **Units are recruited only by dice** (replaces the Shop mode, item 31's elite and merchant units, the sell prices
+    of items 22 and 47, and the Dice run's 35% gold rule). The 3 Recruit dice are the only recruit channel besides
+    events. Unit tiers 1–3 replace gold prices in the tier rule, the odds and the class rotation, and the odds table is
+    the dice odds with the play-tested Dice rule folded in. Income is the full table again, since gold now buys gear.
+    Every unit releases for 0, so a free claim never turns into gold.
+79. **The shop sells gear:** 4 normal pieces each prep, with Reroll, Freeze and XP as before. An elite win offers a pick
+    of 1 of 3 higher-end pieces and the merchant sells them. Higher-end means Masterwork copies of the normal pieces
+    (bigger numbers) or the 12 ability pieces, which come only from elites and the merchant.
+80. **Untyped slots, forged at camps** (replaces the Weapon, Armor and Trinket slots and item 46's camp gear upgrade;
+    item 17's pips now show 1–3 slots): each unit starts with 1 slot, and a camp's Forge adds 1 to one unit, up to 3.
+    Slots survive death and revival, and training keeps the higher slot count. Camp choices: 3 hearts, +4 party XP,
+    Carve or Forge.
+81. **The Blacksmith stop:** 1–2 per Act 1 map at random. Combine two normal pieces into one that carries both buffs
+    (45 named recipes) for gold; Sacrifice any 2 pieces for 1 random normal piece, free.
+82. **Item rules:** every piece fits every unit, and one that does nothing on its unit is greyed on the card. Gear moves
+    freely in prep and on the map, sells for part of its price, and returns to the Armory when its unit dies, is
+    released or is trained away. No trait-granting gear (TFT's emblems).
+83. **9 normal pieces and 12 ability pieces:** the normal pieces follow TFT's 9 components, with lifesteal in place of
+    the emblem piece, and add move power. Each ability piece adds one trigger and one effect on top of the move. The
+    v2.1 examples are retired (the Veilstep leap, the Necromancer's summon and Polymorph overlapped roster moves or
+    needed a new engine), and the `UnitPlacement.AbilityOverride` hook is removed: placements carry their gear.
+84. **Traits:** 6 origins of 4 units (breakpoints 2/4) and 8 class traits (2/3 for the whole run, item 76); each unit
+    counts once. With the counter wheel gone, traits carry a class's identity.
+85. **Managing the party on the map:** gear, healing, training and releasing also work on the map; promotions wait for
+    prep and reviving stays on the Fallen screen. A unit list on the right of prep and the map shows the board's units
+    with their rank, a Healthy or Wounded mark and their gear.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -230,7 +259,8 @@ play-testing, where most fights ended in a loss or a draw)
   boss) with no forced PvP and no turn timers.
 - **One set of rules for the whole run:** Acts add new units, enemies, bosses and events, never new systems.
 - **Full build depth:** recruit D&D-style classes, raise each unit's rank by fighting and training, raise the party
-  level to field more units, and equip Weapon, Armor and Trinket slots that boost stats or add triggered effects.
+  level to field more units, and equip gear in 1–3 slots per unit that boosts stats or adds triggered effects (see
+  "Gear").
 - **Hearts:** the run starts with 10 hearts. Hearts heal Wounded units and bring back units that died (see "Wounds,
   deaths and hearts"). Running out of hearts doesn't end the run; it means every death is final.
 - **The run ends** when a fight leaves the player with no living units on the board or the bench. Bench units don't
@@ -239,55 +269,55 @@ play-testing, where most fights ended in a loss or a draw)
 - **Economy:** the run starts with 10 gold. After every fight: 4 + floor number gold (capped at 12), plus 2 for a win.
   The floor number is run-wide: floors count across the Acts (Act 2's floor 1 is run floor 15), so Acts 2 and 3 pay
   the cap.
-  Non-fight stops give no gold. No interest in v1. These are first numbers, tuned with the real content.
+  Non-fight stops give no gold. Gold buys gear, party XP, rerolls, rethrows and the blacksmith's combines; units are
+  never bought. No interest in v1. These are first numbers, tuned with the real content.
 
-**Dice mode (play-test).** A second way to recruit, picked when a run starts. 3 Recruit dice replace the shop. Claiming
-the unit a die shows is free, at the party level's recruit rank, and that unit sells for 0. The first prep has 7 rolls,
-every later prep 3. A roll is one claim or one Pass, and the dice are thrown again after each while rolls are left;
-Rethrow pays 2 gold for a new throw of the same roll, so it keeps the rolls. A Dice run gets 35% of a Shop run's gold,
-since units cost nothing. Since claims are free, from level 4 the dice roll at lower odds than the shop: levels 4 and
-5 at the shop's level 3 odds, level 6 at its level 4 odds. A Dice run's camps add a third choice, Carve: 2 faces of
-the dice, neither one already that class, become one of the run's classes for good. Claims at rank 4 or higher arrive
-unpromoted, with the badge, like any recruit (free copies reach mastery sooner; QA watches this). Faces are classes, so
-the new class-mates of later Acts join the dice by themselves.
+**Recruiting by dice.** Units are recruited only by the 3 Recruit dice; events may still give a unit. Each face of a
+die is a class: the die rolls a tier at the dice odds for the party level (section 4.1) and shows a unit of that class
+at that tier. Claiming it is free, at the party level's recruit rank. The first prep has 7 rolls, every later prep 3. A
+roll is one claim or one Pass, and the dice are thrown again after each while rolls are left; Rethrow pays 2 gold for a
+new throw of the same roll, so it keeps the rolls. A camp can Carve: 2 faces of the dice, neither one already that
+class, become one of the run's classes for good. Claims at rank 4 or higher arrive unpromoted, with the badge, like any
+recruit (free copies reach mastery sooner; QA watches this). Faces are classes, so the new class-mates of later Acts
+join the dice by themselves. Every unit releases for 0 gold, since claims are free.
 
 ### Units and roster
 
 - **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian.
-- **Units** combine a class and an origin trait (e.g. Radiant Paladin, Feyborn Rogue), like TFT. Two traits per unit
-  make pivots easier. Origins include Feyborn and Radiant; the rest are still to be designed.
-- **Act 1 slice:** about 24 units, 3 per class, costing 1–3 gold. Acts 2 and 3 each add 8 units, 1 per class, at
+- **Units** combine a class and an origin trait (e.g. Radiant Templar, Feyborn Backstabber), like TFT. Two traits per
+  unit make pivots easier. The 6 origins and the 8 class traits are in "Traits" below.
+- **Act 1 slice:** about 24 units, 3 per class, at tiers 1–3. Acts 2 and 3 each add 8 units, 1 per class, at
   tiers 1–3, as sidegrades; nothing leaves the pool. Each unit has a first Act, and every recruit channel draws from
   the current Act's pool (see "Acts" below).
 - **One clear move per unit,** readable from its card. Moves are abilities cast at full mana or passives with no mana.
   Numbers are first numbers, tuned with the Balance Report, and scale with rank.
 
-  | Class | Cost | Unit | Move |
-  |---|---|---|---|
-  | Paladin | 1 | Shieldbearer | **Guard** (passive): takes half the damage aimed at the ally behind it in its lane |
-  | Paladin | 2 | Crusader | **Bash**: hits its target and stuns it for 1.5 s |
-  | Paladin | 3 | Templar | **Sanctuary**: shields itself and every ally next to it |
-  | Cleric | 1 | Acolyte | **Blessing**: shields the most-hurt ally |
-  | Cleric | 2 | Priest | **Mend**: heals the most-hurt ally |
-  | Cleric | 3 | High Priest | **Death Ward** (passive): once a fight, the first ally that would fall lives, healed |
-  | Druid | 1 | Bramblekin | **Thorns** (passive): melee attackers take damage every time they hit it |
-  | Druid | 2 | Rootcaller | **Entangle**: magic damage, then roots the target for 3 s |
-  | Druid | 3 | Grove Keeper | **Summon Treant**: grows a treant blocker in the empty cell in front of it |
-  | Wizard | 1 | Frostcaller | **Rime Burst** (passive): when an enemy first reaches it, freezes adjacent foes 1.5 s |
-  | Wizard | 2 | Stormcaller | **Lightning Bolt**: hits every enemy in its target's lane |
-  | Wizard | 3 | Pyromancer | **Fireball**: magic damage to an area around its target |
-  | Ranger | 1 | Trapper | **Pinning Shot**: damage, then roots the target for 2 s |
-  | Ranger | 2 | Longbow | **Volley**: hits every enemy in its target's row (front, middle or back) |
-  | Ranger | 3 | Sharpshooter | **Deadeye** (passive): shoots the lowest-HP enemy in range; double damage below 30% HP |
-  | Warlock | 1 | Cultist | **Shadow Bolt**: magic damage to its target |
-  | Warlock | 2 | Hexer | **Hex**: the target loses half its armor and magic resist for 5 s |
-  | Warlock | 3 | Plaguebringer | **Blight**: poisons enemies around its target for 4 s; they receive half healing |
-  | Barbarian | 1 | Marauder | **Cleave**: physical damage around its target |
-  | Barbarian | 2 | Raider | **Flank** (passive): at the start of the fight, charges down the nearest edge lane |
-  | Barbarian | 3 | Berserker | **Rage** (passive): below half HP, attacks twice as fast and heals 25% of its damage |
-  | Rogue | 1 | Cutpurse | **Pickpocket** (passive): steals 1 gold when it lands a killing blow |
-  | Rogue | 2 | Nightblade | **Backline Leap**: leaps to the enemy back line and strikes |
-  | Rogue | 3 | Backstabber | **Backstab** (passive): double damage on a target that is attacking someone else |
+  | Class | Tier | Unit | Origin | Move |
+  |---|---|---|---|---|
+  | Paladin | 1 | Shieldbearer | Frostborn | **Guard** (passive): takes half the damage aimed at the ally behind it in its lane |
+  | Paladin | 2 | Crusader | Emberborn | **Bash**: hits its target and stuns it for 1.5 s |
+  | Paladin | 3 | Templar | Radiant | **Sanctuary**: shields itself and every ally next to it |
+  | Cleric | 1 | Acolyte | Radiant | **Blessing**: shields the most-hurt ally |
+  | Cleric | 2 | Priest | Feyborn | **Mend**: heals the most-hurt ally |
+  | Cleric | 3 | High Priest | Hollow | **Death Ward** (passive): once a fight, the first ally that would fall lives, healed |
+  | Druid | 1 | Bramblekin | Hollow | **Thorns** (passive): melee attackers take damage every time they hit it |
+  | Druid | 2 | Rootcaller | Frostborn | **Entangle**: magic damage, then roots the target for 3 s |
+  | Druid | 3 | Grove Keeper | Radiant | **Summon Treant**: grows a treant blocker in the empty cell in front of it |
+  | Wizard | 1 | Frostcaller | Frostborn | **Rime Burst** (passive): when an enemy first reaches it, freezes adjacent foes 1.5 s |
+  | Wizard | 2 | Stormcaller | Stormborn | **Lightning Bolt**: hits every enemy in its target's lane |
+  | Wizard | 3 | Pyromancer | Emberborn | **Fireball**: magic damage to an area around its target |
+  | Ranger | 1 | Trapper | Feyborn | **Pinning Shot**: damage, then roots the target for 2 s |
+  | Ranger | 2 | Longbow | Radiant | **Volley**: hits every enemy in its target's row (front, middle or back) |
+  | Ranger | 3 | Sharpshooter | Stormborn | **Deadeye** (passive): shoots the lowest-HP enemy in range; double damage below 30% HP |
+  | Warlock | 1 | Cultist | Emberborn | **Shadow Bolt**: magic damage to its target |
+  | Warlock | 2 | Hexer | Feyborn | **Hex**: the target loses half its armor and magic resist for 5 s |
+  | Warlock | 3 | Plaguebringer | Hollow | **Blight**: poisons enemies around its target for 4 s; they receive half healing |
+  | Barbarian | 1 | Marauder | Emberborn | **Cleave**: physical damage around its target |
+  | Barbarian | 2 | Raider | Stormborn | **Flank** (passive): at the start of the fight, charges down the nearest edge lane |
+  | Barbarian | 3 | Berserker | Frostborn | **Rage** (passive): below half HP, attacks twice as fast and heals 25% of its damage |
+  | Rogue | 1 | Cutpurse | Stormborn | **Pickpocket** (passive): steals 1 gold when it lands a killing blow |
+  | Rogue | 2 | Nightblade | Hollow | **Backline Leap**: leaps to the enemy back line and strikes |
+  | Rogue | 3 | Backstabber | Feyborn | **Backstab** (passive): double damage on a target that is attacking someone else |
 
 - **Moves pull against each other,** so the best formation changes with the enemy: Guard wants a stacked lane and
   Lightning Bolt punishes one; Sanctuary wants a tight group and Fireball and Cleave punish one; Volley punishes a wide
@@ -296,25 +326,25 @@ the new class-mates of later Acts join the dice by themselves.
   hunted by the Sharpshooter: Death Ward).
 - **The class is the shared identity** (traits, the class strip). Units of a class may share one drawing; the card
   carries the difference. No variants that only change stats.
-- **Cost rule:** a unit's price shows in its strength. At the same team size and rank, a team of 3-gold units beats a
-  team of 1-gold units, and so does a team of 2-gold units. At equal gold, a 3-gold unit at rank 1 beats a 1-gold unit
+- **Tier rule:** a unit's tier shows in its strength. At the same team size and rank, a team of tier 3 units beats a
+  team of tier 1 units, and so does a team of tier 2 units. A tier 3 unit at rank 1 beats a tier 1 unit
   trained with two copies in at least a third of the matchups. No unit wins all its duels at rank 1, so roles and
   formations still decide close fights. The Balance Report editor tool checks these rules in the QA pass (item 72).
-- **No limited copy pool:** in single-player there's no one to share a pool with, so the shop odds alone control how
+- **No limited copy pool:** in single-player there's no one to share a pool with, so the dice odds alone control how
   easy copies are to find.
-- **Class rotation:** each run's shop draws from 6 of the 8 classes, picked once for the whole run, so runs push
-  different builds (Hearthstone Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a price
-  tier with no units, that tier's shop odds move to the next cheaper tier.
+- **Class rotation:** each run's dice draw from 6 of the 8 classes, picked once for the whole run, so runs push
+  different builds (Hearthstone Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a tier
+  with no units, that tier's odds move to the next lower tier.
 - **Acts:** the run goes on past the Act 1 boss into Acts 2 and 3, wider, not higher.
   - Each later Act adds 8 units, 1 per class, at tiers 1–3 (about 2/3/3, set by each unit's job). New units are
     sidegrades: new moves that create or answer that Act's new threats, never bigger numbers than older units of
     their tier. Nothing leaves: the pool grows 24 → 32 → 40 (18 → 24 → 30 in a 6-class rotation).
-  - Each unit carries the first Act it joins in. Every recruit channel (the shop, the dice, elite, merchant and event
-    offers) draws from the current Act's pool.
+  - Each unit carries the first Act it joins in. Every recruit channel (the dice and event offers) draws from the
+    current Act's pool.
   - New units join only the rotated classes, and every class keeps all 3 tiers, so the empty-tier rule stays a guard.
   - Owned units keep their ranks through every Act, and class-mate training lets each Act's newcomer be fielded or fed
-    to a veteran. The cost rule holds within and across Acts.
-  - Party levels and shop odds don't change: level 6 lands around the Act 2 boss, and in Act 3 gold goes to rerolls
+    to a veteran. The tier rule holds within and across Acts.
+  - Party levels and dice odds don't change: level 6 lands around the Act 2 boss, and in Act 3 gold goes to rerolls
     and gear.
 
 ### Ranks
@@ -326,10 +356,11 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 - **Party progress:** the party needs 2, 4, 6, 8, then 10 XP for each level from 1 to 6. Each fight grants 2 party XP,
   so a player reaches level 6 after 15 fights without buying XP; buying XP or taking it at an event or camp speeds that up.
 - **Fighting:** each fight a unit is on the board for gives it 2 XP, +1 on a win.
-- **Training:** every unit you buy or claim goes on the bench as its own unit. Dragging it onto another unit of the same
-  class (any kind) trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its rank and what it
-  earned in fights; a rank 3 copy trains for 15 XP), and the copy is used up. The player chooses which unit gets
-  trained, and whether to train at all. A shop card of a class you own says so on hover ("You own a Ranger: trains it
+- **Training:** every unit you claim or get from an event goes on the bench as its own unit. Dragging it onto another
+  unit of the same class (any kind) trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its
+  rank and what it earned in fights; a rank 3 copy trains for 15 XP), and the copy is used up. The trained unit keeps
+  the higher slot count of the two, and the copy's gear returns to the Armory. The player chooses which unit gets
+  trained, and whether to train at all. A die showing a class you own says so on hover ("You own a Ranger: trains it
   for +4 XP"). The trained unit keeps its own promotion branch; one with none takes the copy's branch, but only from a
   unit of the same kind. A copy's branch is lost when the target has one or is another kind.
 - **XP to the next rank:** 4 + 3 × (rank − 1), i.e. 4, 7, 10, 13, 16, 19, 22, 25 (116 XP from rank 1 to 9).
@@ -345,23 +376,20 @@ All numbers in this section and the next are first numbers, tuned with the Balan
     line, with a hint tag ("Answers dives", "For a stacked lane").
   - The pick happens during prep, whenever a unit is rank 4 or higher with no branch: a pulsing badge marks it and the
     inspector has a Promote button. Training that crosses rank 4 opens the popup at once ("Later" closes it). A rank-up
-    from a fight waits for the next prep, where the next enemy is already shown. Recruits, claims, merchant and event
+    from a fight waits for the next prep, where the next enemy is already shown. Claims and event
     units at rank 4 or higher arrive unpromoted, with the badge only. A unit with no branch fights with its base move:
     the game never picks for the player and never blocks a fight over a pick. Camps hold no picks.
-  - Selling doesn't change, and the branch goes with the unit. A Fallen unit brought back keeps its branch.
+  - A Fallen unit brought back keeps its branch.
   - Enemies don't promote (step 6 may author a branch on an elite or boss placement later). An online snapshot records
     each unit as {unitId, rank, branch, cell, gear}.
   - Hooks for leaders and boons (step 5b, not built): a leader "your units promote at rank 3"; a boon or camp
     "Retrain: change one unit's branch".
 - **Targets the numbers are tuned to:** a unit fielded and winning from floor 1 is about rank 4 at the Act 1 boss, rank
   6 at the Act 2 boss and rank 7–8 at the end. Rank 9 is a chase: a favourite unit fed several copies.
-- **Recruits** from the shop and free rewards start at rank 2 through party level 2, then join one rank above the party.
-  This gives a run headroom to replace fallen units without losing its rank progress. Caught-up recruits cannot be sold
-  for more than their purchase price, or their base price when they were free. Merchant recruits are at least rank 3; event rewards keep their authored
-  rank when it is higher than the catch-up rank. Existing units keep their earned XP and rank.
-- **Selling** a unit returns its price scaled by rank, on the same curve as its power: price × (rank + 3) / 4, rounded
-  down (rank 1 = its price, rank 5 = 2×, rank 9 = 3×). A rank 3 unit bought from the merchant at 3× sells for 1.5×, so
-  buying and selling never makes gold.
+- **Recruits** (dice claims and event units) start at rank 2 through party level 2, then join one rank above the
+  party. This gives a run headroom to replace fallen units without losing its rank progress. Event rewards keep their
+  authored rank when it is higher than the catch-up rank. Existing units keep their earned XP and rank.
+- **Releasing** a unit frees its spot and returns no gold: every recruit is free. Its gear returns to the Armory.
 
 **Promotions table.** Each unit's 2 branches: the rank-4 move, the rank-7 mastery and the hint tag. The other units'
 rows arrive with their content passes.
@@ -378,16 +406,103 @@ rows arrive with their content passes.
 | Rootcaller (Entangle) | **Choke**: goes for the enemy whose move hits an area, at any range, so rooted casters can't walk into range. *Answers area damage* | **Deep Roots**: also casts when the fight starts | **Root Wall**: still damages only its target, but roots every enemy in the target's row. *For a back line* | **Strangleweed**: its damage hits the whole row too |
 | Grove Keeper (Summon Treant) | **Sapling Watch**: also grows a treant when the fight starts; stand it in the edge lane. *Answers flanks* | **Briar Treant**: its treants have Thorns | **Guardian Oak**: its treant has Guard, so it guards the ally behind it in its lane. *For a stacked lane* | **Elder Oak**: its treant has Bulwark, so it guards every ally behind it in its lane |
 
+### Gear
+
+All numbers are placeholders until the QA pass (item 72).
+
+- **Slots:** every unit has 1–3 untyped slots and starts with 1. A camp's Forge adds 1 slot to one unit, up to 3.
+  Slots belong to the unit: they survive its death and revival, and when a unit is trained into a class-mate, the
+  trained unit keeps the higher slot count of the two.
+- **Every piece fits every unit.** A piece that does nothing on its unit stays allowed, but its line on the card is
+  greyed ("No effect: passive move"): Runestone on a move with no amount (Guard, Flank), and Mana Vial, Bloodhorn or
+  Mirror of Last Light on a passive.
+- **Moving gear:** in prep and on the map, pieces move freely between units, the bench and the Armory, at no cost. A
+  piece sells for part of its price. Gear returns to the Armory when its unit dies, is released or is trained away.
+  The Armory has no size limit in v1.
+- **Where gear comes from:** the shop shows 4 normal pieces each prep (section 4.1); an elite win offers a pick of 1 of
+  3 higher-end pieces; the merchant sells higher-end pieces; events may give a piece. Higher-end pieces are
+  **Masterwork** copies of the normal pieces (gold frame, bigger numbers) or **ability pieces**, which come only from
+  elites and the merchant.
+- **Normal pieces (9):** general buffs, following TFT's 9 components with lifesteal in place of the emblem piece.
+
+  | Piece | Buff |
+  |---|---|
+  | Iron Sword | attack damage |
+  | Swift Bow | attack speed |
+  | Whetstone | crits come sooner (crits stay every Nth basic attack; a unit that never crits starts to) |
+  | Stout Belt | max HP |
+  | Iron Mail | armor |
+  | Warding Cloak | magic resist |
+  | Runestone | move power: a percentage on its move's damage, heal and shield amounts (the numbers rank scales) |
+  | Mana Vial | starting mana |
+  | Leech Charm | heals for part of all the damage it deals, attacks and moves |
+
+- **Ability pieces (12)** add one trigger and one effect on top of the unit's move and never reshape it (promotions do
+  that, item 74). "Its move fires" counts casts and passives alike, with a short gear cooldown so a passive that fires
+  often (Guard, Thorns) can't set it off on every hit.
+
+  | Trigger | Piece | Effect |
+  |---|---|---|
+  | Its move fires | Stormglass Prism | lightning arcs from its target to the nearest other enemy |
+  | Its move fires | Hexbound Tome | its target loses mana |
+  | Its move fires | Warden's Sigil | it shields itself |
+  | Its move fires | Kinship Band | the nearest ally gains mana |
+  | Its move fires | Gale Charm | its target is pushed 1 cell back |
+  | Its move fires | Withering Thorn | its target receives half healing for a few seconds (Blight's piece); answers *Sustains* |
+  | Its move fires | Sundering Spike | its target loses part of its armor and magic resist for a few seconds (Hex's piece); answers *Armored* and *Warded* |
+  | It gains a shield | Emberheart Aegis | adjacent enemies Burn |
+  | It lands a kill | Bloodhorn | it gains half its mana |
+  | An adjacent ally falls | Gravewarden's Lantern | it gains a shield and mana |
+  | First time below half HP | Mirror of Last Light | its mana fills |
+  | Start of the fight | War Banner | allies in its lane attack faster for a few seconds |
+
+- **The blacksmith** (a map stop) allows any number of actions per visit:
+  - **Combine** two normal pieces (two of the same piece too) into one piece that carries both buffs, for gold. The 9
+    normal pieces give 45 named recipes. Masterwork, combined and ability pieces can't be combined.
+  - **Sacrifice** any 2 pieces for 1 random normal piece (never a combined one), free.
+- **Not in v1:** trait-granting gear (TFT's emblems), and gear that replaces or reshapes a move (the
+  `UnitPlacement.AbilityOverride` hook is removed; a placement carries its gear).
+- **Saved:** each unit's slots and gear, and the Armory.
+
+### Traits
+
+- Each unit has a class and an origin. A trait counts each different unit on the board once: two Crusaders count as
+  one Paladin and one Emberborn. Bench units don't count. No gear grants a trait.
+- **Class traits** break at 2 and 3 for the whole run; later Acts' class-mates widen the choice instead (item 76).
+- **Origins:** 6 origins of 4 units, each spanning 4 classes, break at 2 and 4. A 6-class run keeps 2–4 units of each
+  origin, so the traits panel greys a breakpoint the run's rotation can't reach.
+
+  | Origin | Units | (2) | (4) |
+  |---|---|---|---|
+  | Radiant | Templar, Acolyte, Longbow, Grove Keeper | allies next to a Radiant unit regain HP over time | stronger, and reaches 2 cells |
+  | Frostborn | Shieldbearer, Frostcaller, Rootcaller, Berserker | enemies that hit one are Chilled (slower attacks) | an enemy Chilled 3 times in a row is frozen |
+  | Emberborn | Crusader, Marauder, Cultist, Pyromancer | attacks and moves set targets Burning | a Burning enemy that falls bursts, setting its neighbours Burning |
+  | Stormborn | Raider, Cutpurse, Stormcaller, Sharpshooter | a speed burst (moving and attacking) at the start of the fight | every few attacks, lightning arcs to a second enemy |
+  | Feyborn | Backstabber, Trapper, Hexer, Priest | the first hit each would take is ignored | that attacker is Charmed (can't attack) briefly |
+  | Hollow | Nightblade, Bramblekin, Plaguebringer, High Priest | they heal a little whenever any unit falls | once a fight, the first Hollow unit that would fall lives |
+
+  | Class | (2) | (3) |
+  |---|---|---|
+  | Paladin | Paladins start the fight with a shield | allies directly behind a Paladin in its lane do too |
+  | Cleric | a Cleric's overhealing becomes a shield | the overhealing also goes to the next most-hurt ally |
+  | Druid | a fallen Druid leaves a thornbush blocker (the treant engine) | the thornbush has Thorns |
+  | Wizard | Wizards start the fight with some mana | each Wizard cast gives the other Wizards mana |
+  | Ranger | more damage the farther the target | +1 range |
+  | Warlock | a Warlock's move Curses its target (it takes extra damage) | a Cursed enemy that falls passes the curse to the nearest enemy |
+  | Barbarian | more damage per adjacent enemy | they also take less damage |
+  | Rogue | the first hit on each new target crits | after a kill, it can't be targeted briefly |
+
 ### Wounds, deaths and hearts
 
 - **Win or draw:** units that fell are **Wounded**. A Wounded unit starts its next fight at half HP, then recovers.
-  Healing it before that fight costs 1 heart.
+  Healing it before that fight costs 1 heart, in prep or on the map.
 - **Loss:** units that fell **die**. A Fallen screen lists them with their ranks; for each one the player pays hearts to
   bring it back (healthy after the first loss, Wounded after later losses) or lets it go. Cost by rank: 1 heart
   (ranks 1–3), 2 (ranks 4–6), 3 (ranks 7–9).
 - **The Act boss:** a draw counts as a loss. A loss or draw at the boss pays no gold, and the fight is retried after
   another prep, so the boss can't be retried for income forever.
-- **Getting hearts back:** camps (+3 hearts) and events. Gear on a unit that dies returns to the inventory.
+- **Getting hearts back:** camps (+3 hearts) and events. Gear on a unit that dies returns to the Armory; its slots
+  stay with it if it is brought back.
 - **No reward for losing:** losing never pays better than winning. A loss pays the floor income without the win bonus,
   and costs units.
 
@@ -400,21 +515,28 @@ rows arrive with their content passes.
     riskiest 3–4, so taking on elites is a risk the player chooses. Floors 4–8 draw their elite from the early elite
     pool and floors 9–12 from the late one.
   - Every path can reach at least one merchant in floors 5–10.
+  - 1–2 blacksmiths sit on random stops in floors 4–12 (0–2 per map once Acts 2 and 3 exist), so finding one is a
+    lucky break, not a plan.
   - Floor 13 is all camps, right before the boss.
   - About half the stops are fights.
 - **On screen:** the map is drawn as one continuous realm that the party crosses left to right toward the boss's lair.
   Stops sit loosely along winding roads, so floors never show as rows; the player never sees floor numbers or the word
   "floor" (the top bar shows the stops left to the boss). Floors stay the rules' unit: gold, elite pools and enemy ranks
   still follow them.
+- **Managing the party on the map:** between stops the player can change gear (equip, unequip and move pieces between
+  units, the bench and the Armory), heal Wounded units with hearts, and train and release units, without waiting for
+  the next prep. The map shows the unit list (section 4.1), the bench and the Armory for this. Promotions still wait
+  for prep, where the next enemy is shown, and reviving stays on the Fallen screen right after a loss.
 - **Stop types:**
   - **Fight:** a normal campaign fight, with prep first.
-  - **Elite:** a harder fight that drops gear; the main source of gear in a run. Until gear exists (build step 5), an
-    elite win offers a pick of 1 of 3 free units, one of them a higher-cost unit.
-  - **Merchant:** buy gear or rare units with gold. Until gear exists, it sells 3 units at the current catch-up rank,
-    at least rank 3, for 3× their price.
+  - **Elite:** a harder fight; a win offers a pick of 1 of 3 higher-end pieces (Masterwork or ability pieces, see
+    "Gear"), the main source of higher-end gear.
+  - **Merchant:** sells higher-end pieces for gold.
   - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
-  - **Camp:** a safe stop: restore 3 hearts, or take +4 party XP. A Dice run can carve 2 dice faces into one class
-    instead. Once gear exists, upgrading one piece of gear is added.
+  - **Camp:** a safe stop: restore 3 hearts, take +4 party XP, Carve 2 dice faces into one class, or Forge a new slot
+    onto one unit (up to 3).
+  - **Blacksmith:** combine two normal pieces for gold, or sacrifice any 2 pieces for a random normal piece, free (see
+    "Gear").
   - **Act boss:** ends each Act. It must be beaten: a draw counts as a loss, a loss pays no gold, and the fight is
     retried after another prep.
 - **Results:** a win earns the +2 gold bonus and the units that fell are Wounded; a draw earns no bonus and the fallen
@@ -442,15 +564,18 @@ rows arrive with their content passes.
   elites and the boss may field up to 2 more. Both limits hold on every floor of a group's stage.
 - **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 20–55%, mid 40–75%, late 65–90%,
   elites 85–110%, the boss 95–115%. Every group must sit in its band on both the first and the last floor of its
-  stage. The Balance Report's reference boards use the ranks a typical player has on that floor as well as the gold.
-- **Imperfect board check:** the Balance Report builds 16 seeded random boards per measured floor, bought at the shop's
-  odds for the party level, melee in front, at the expected unit gold and ranks, and fights each in the 5 trial
+  stage. The Balance Report's reference boards use the ranks a typical player has on that floor as well as the unit
+  tier points (the sum of a board's unit tiers, where gold prices used to be; the QA pass sets their expected curve,
+  item 72).
+- **Imperfect board check:** the Balance Report builds 16 seeded random boards per measured floor, claimed at the dice
+  odds for the party level, melee in front, at the expected unit tier points and ranks, and fights each in the 5 trial
   formations. On both measured floors they must win at least: early 75%, mid 50%, late 35%, early elites 25%, late
   elites 20%, the boss 20%, with at most 10% draws (the boss 15%).
 - **Formation check:** the Balance Report tries each reference board in several formations (front-heavy, back-heavy,
   spread, stacked on one edge). From the mid stage on (mid and late groups, early and late elites), on both measured
-  floors, each formation must lose to at least one group at the expected gold and ranks: the best board of any reference
-  archetype, spent up to the expected unit gold, must fail to win in that formation (or in its mirror image).
+  floors, each formation must lose to at least one group at the expected tier points and ranks: the best board of any
+  reference archetype, built up to the expected unit tier points, must fail to win in that formation (or in its mirror
+  image).
 - **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
   start. Each boss has a twist that punishes one kind of build.
 - **Elite affixes:** elites roll a random affix (e.g. Enraged, Shielded) on top of their group, shown in the preview.
@@ -459,15 +584,16 @@ rows arrive with their content passes.
 ### Saving
 
 - The run saves automatically at every stop and after every fight. The start screen offers New Run and Continue.
-- Quitting mid-prep resumes at the start of that prep with the same shop, so reloading can't re-roll a shop.
+- Quitting mid-prep resumes at the start of that prep with the same shop and dice, so reloading can't re-roll them.
 - The save records the Act (a save without one is in Act 1). Each Act's map comes from the run's seed and the Act.
+- The save records each unit's slots and gear, and the Armory.
 
 ### Teaching and unlocks
 
-- **First run:** systems appear one at a time. Units, the shop and training come first; the party level after a couple
-  of floors; promotions at the first rank 4 (the first unit that can promote opens the popup by itself); hearts and
-  the Fallen screen at the first loss; gear at the first elite, with forging taught when gear first appears; then
-  traits and threats.
+- **First run:** systems appear one at a time. Units, the dice and training come first; the gear shop after the first
+  fights; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
+  opens the popup by itself); hearts and the Fallen screen at the first loss; higher-end gear at the first elite; Forge
+  at the first camp; the blacksmith on the first visit; then traits and threats.
 - **Later runs:** everything is shown from floor 1.
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
   never add permanent power, so online stays fair: nobody's team is stronger just from playing longer.
@@ -478,14 +604,14 @@ Every random layer gives the player a choice (pick 1 of 3, with a reroll), and f
 comes before decisions, never inside combat.
 
 - **Leaders:** at the start of each run, pick 1 of 3 leaders. Each has a passive that bends the run's strategy (e.g.
-  "your Rogues leap twice", "the shop shows 4 cards", "start with a rank 3 unit"), and may later get its own gear
+  "your Rogues leap twice", "the shop shows 5 gear cards", "start with a rank 3 unit"), and may later get its own gear
   pool. New leaders are unlocked between runs. (Hearthstone Battlegrounds' heroes and The Bazaar's hero item pools are
   the models.)
 - **Boons:** three times per run (after floor 3, after the first elite win, and around floor 9), pick 1 of 3 run-wide
   boons, with one reroll per pick. Boons change how the run plays rather than only adding power; early boons that
   just snowball a strong start are avoided (lesson from TFT's augments).
-- **Power budget:** gear, boons, elite rewards and promotions are counted together when tuning enemy difficulty, so stacked
-  power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
+- **Power budget:** gear and slots, boons, elite rewards and promotions are counted together when tuning enemy
+  difficulty, so stacked power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
 - **Teaching:** leaders and boons are introduced by the first-run teaching (build step 7).
 - **Run omens** (one random rule per run, like Battlegrounds' Anomalies) are held back: they risk taking control away
   from the player. They may return later as an unlockable variant mode.
@@ -519,9 +645,9 @@ HUD (only in the Online Battle modal).
 $$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{RankMult}_{r_u} + \text{GearPower}_u\Big) \times \text{SynergyMod}_u$$
 
 - $\text{RankMult}_{r_u}$: 1 + 0.25 × (rank − 1), so rank 1 = 1.00 and rank 9 = 3.00 (the same curve as a unit's power).
-  The scenario and dialog texts below still mention stars; they are reworded when online battles are built.
-- $\text{GearPower}_u$: sum of equipped Weapon, Armor and Trinket scores (Tier 1 stat gear, Tier 2 forged gear,
-  ability-granting gear)
+  The scenario and dialog texts below still mention stars and the old gear tiers; they are reworded when online
+  battles are built.
+- $\text{GearPower}_u$: sum of the scores of its 1–3 equipped pieces (normal, Masterwork, combined and ability pieces)
 - $\text{SynergyMod}_u$: 1.00 to 1.20 based on active class / origin traits on the board
 - Promotions add no term in v1. AI rivals (step 8) pick branches by a fixed rule.
 
@@ -529,7 +655,7 @@ $$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{RankMult}_{r_u
 
 $$\text{TeamTPV} = \sum_{u \in \text{ActiveBoard}} \text{UnitPower}(u) + (\text{ActiveUnitCount} \times 15)$$
 
-Bench units and unequipped items don't count.
+Bench units and gear in the Armory don't count.
 
 ### Matchmaking matrix
 
@@ -561,26 +687,20 @@ Bench units and unequipped items don't count.
 - **Gameplay:** if you proceed, the battle still runs with full traits and gear abilities, allowing "David vs.
   Goliath" experiments, like testing whether a clever Veilstep Dagger + Polymorph combo can punch above its weight.
 
-### Scenario C: ability-granting gear
+### Scenario C: gear in a run
 
 Gear adds a trigger-plus-effect on top of a unit's move; it never replaces or reshapes the move (promotions do that,
-v4.6, item 74).
+v4.6, item 74). The pieces are in "Gear" (section 1).
 
-**Ability ideas from v2.1** (designed with the real units in build step 6):
-
-- **Paladin:** radiant damage.
-- **Rogue:** leaps to the backline.
-- **Druid:** roots in an area, plus Bear Shift.
-- **Wizard:** magic damage that bypasses physical armor.
-- **Cleric / Ranger / Warlock:** healing and cleansing damage over time; armor shred and single-target damage against
-  the mid / backline; %HP curses and imp summons.
-
-**Ability gear examples:**
-
-- **Staff of the Necromancer:** raises a skeleton on the first enemy death.
-- **Veilstep Dagger:** start-of-combat backline teleport; its first hit is a guaranteed crit.
-- **Emberheart Aegis:** adjacent radiant burn.
-- **Tome of Polymorph:** turns the top-DPS enemy into a sheep on the first full-mana cast.
+- **Forge:** at the first camp the player forges a second slot onto their Templar.
+- **Elite pick:** an elite win on floor 6 offers a Masterwork Stout Belt, Emberheart Aegis and Hexbound Tome. The
+  player takes the Aegis for the Templar: whenever it gains a shield, adjacent enemies Burn. Sanctuary shields it, and
+  with two Paladins on the board (Paladin (2): start the fight with a shield) the first enemies to reach it burn from
+  the opening second.
+- **Blacksmith:** the Templar holds the Aegis and an Iron Mail, and the shop offers a second Iron Mail. At a blacksmith
+  two floors later the player combines the two Iron Mails into one piece with both buffs, so both slots keep working.
+- **On the map:** after the floor 8 fight the Templar is Wounded. On the map the player heals it for 1 heart and moves
+  a spare Leech Charm onto the Berserker before picking the path to the next elite.
 
 ## 4. UI and screen designs
 
@@ -590,47 +710,55 @@ v4.6, item 74).
 +-----------------------------------------------------------------------------+
 | TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Hearts: 10] [Party Lv.3: 4/5]       |
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
-|          [Speed: 1x | 2x | 4x]                                    [FIGHT]  |
-+-----------------------------------+-----------------------------------------+
-| LEFT: SYNERGIES                   | CENTER: 7x6 GRID (LANE 0 AT THE TOP)    |
-| • Active Traits:                  |     YOUR TEAM      |      ENEMY TEAM    |
-|   Feyborn (2/3) • Radiant (2/2)   | Back   Mid  Front  |  Front  Mid   Back |
-| • Hovering Enemy shows:           | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-|   Green = Advantage (1.2x)        | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-|   Grey  = Resisted (0.8x)         | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-|                                   | [   ] [   ] [   ]  |  [   ] [   ] [   ] |
-| RIGHT: UNIT & GEAR INSPECTOR      |             Clash / Midline             |
-| • [R3 Radiant Paladin]            +-----------------------------------------+
-| • [Wpn] [Arm] [Trinket] slots     | BENCH (8 slots) | ARMORY (Wpn/Arm/Trk)  |
-| • Move + Gear Effects             +-----------------------------------------+
-|                                   | SHOP: [Reroll 2g] [XP 4g] [3 Unit Cards]|
-+-----------------------------------+-----------------------------------------+
+|          [Speed: 1x | 2x | 4x]                                    [FIGHT]   |
++------------------+---------------------------------------+------------------+
+| LEFT: TRAITS     | CENTER: 7x6 GRID (LANE 0 AT THE TOP)  | RIGHT: UNIT LIST |
+| Paladin    2/3   |    YOUR TEAM       |    ENEMY TEAM    | (board units)    |
+| Radiant    2/4   | Back  Mid  Front   |  Front  Mid Back | R3 Templar       |
+| Frostborn  1/2   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |  Healthy [*][*]  |
+|                  | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] | R2 Priest        |
+| Hover a trait:   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |  Wounded [Heal]  |
+| who counts and   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |          [*]     |
+| what each        | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |                  |
+| breakpoint does  | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] | Hover a row: the |
+|                  | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] | unit card shows  |
+|                  |            Clash / Midline            | over the list    |
++------------------+---------------------------------------+------------------+
+| BENCH (8 slots)                    | ARMORY (unequipped gear)               |
++------------------------------------+----------------------------------------+
+| DICE: [3 dice] [Rethrow 2g] [Pass] | SHOP: [4 gear cards] [Reroll 2g]       |
+|                                    |       [Freeze] [XP 4g]                 |
++------------------------------------+----------------------------------------+
 ```
 
 - **One screen:** prep and combat share this screen. During prep, the enemy half shows the team you'll fight next.
   On FIGHT, units fight where they were placed; afterwards they return to their prep spots.
-- **Party level** sets the board size (Party Lv.3: 4/5 means 4 units placed out of 5) and the shop odds. The XP
+- **Party level** sets the board size (Party Lv.3: 4/5 means 4 units placed out of 5) and the dice odds. The XP
   button gives 4 XP for 4 gold, and every fight gives 2 XP.
 
-  | Party level | Board size | XP to next level | Shop odds: 1 / 2 / 3-gold units |
+  | Party level | Board size | XP to next level | Dice odds: tier 1 / 2 / 3 |
   |---|---|---|---|
   | 1 | 3 | 2 | 100 / 0 / 0 % |
   | 2 | 4 | 4 | 75 / 25 / 0 % |
   | 3 | 5 | 6 | 55 / 35 / 10 % |
-  | 4 | 6 | 8 | 40 / 40 / 20 % |
-  | 5 | 7 | 10 | 30 / 40 / 30 % |
-  | 6 | 8 | max | 25 / 40 / 35 % |
+  | 4 | 6 | 8 | 55 / 35 / 10 % |
+  | 5 | 7 | 10 | 55 / 35 / 10 % |
+  | 6 | 8 | max | 40 / 40 / 20 % |
 
 - **First-target preview:** hovering any unit (yours or the enemy's) draws a line to the unit it will attack first.
   While dragging, the line updates for the cell under the cursor. A "Show targets" toggle draws every unit's line.
   Only the first target is shown, never the rest of the fight, so placement stays a decision rather than trial and
   error.
-- **Shop:** 3 unit cards, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
-  refreshes for free after each fight unless frozen; rerolling clears the freeze. Buying costs the unit's price, and
-  selling refunds all the gold spent on it. The bench holds 8 units.
+- **Gear shop:** 4 normal pieces, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
+  refreshes for free after each fight unless frozen; rerolling clears the freeze. A piece costs its price and sells
+  for part of it.
+- **Dice:** the 3 Recruit dice with Rethrow (2g) and Pass (see "Recruiting by dice"). The bench holds 8 units; the
+  Armory holds unequipped gear.
+- **Unit list:** on the right of prep and the map, one row per board unit: its rank, a Healthy or Wounded mark (a
+  Wounded row has a Heal (1 heart) button) and its 1–3 gear slots. Hovering a row shows the unit card over the list.
+  Rows take dropped gear and training copies, so on the map the list is where gear, healing and training happen.
+- **Traits panel:** each active trait with its count and next breakpoint; hovering one shows which units count and
+  what each breakpoint does. A breakpoint this run's class rotation can't reach is greyed.
 
 ### 4.2 Online battle modal / hub (OnlineBattleModal)
 
@@ -675,9 +803,11 @@ v4.6, item 74).
 - **Facing:** units are drawn facing right; the enemy side shows them mirrored.
 - **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar, a rank number badge, and a Wounded mark
   on a unit that starts the fight wounded.
-- **Unit card:** rank, an XP bar, and the unit's move in one line.
+- **Unit card:** rank, an XP bar, its class and origin, the unit's move in one line, and a line per gear piece
+  (greyed when the piece does nothing on that unit).
 - **Fallen screen:** after a loss, lists the units that fell with their ranks and the hearts each costs to bring back.
-- **Gear pips:** 3 tiny slot pips (W / A / T) show in prep and on hover only, so fights stay readable.
+- **Gear pips:** 1–3 tiny slot pips, filled when a piece sits in the slot, show in prep, on the map and on hover only,
+  so fights stay readable.
 - **Fight recap:** after each fight, show each unit's damage dealt and taken and when each unit died, so a loss can be
   understood.
 
@@ -702,8 +832,9 @@ Assets/
       PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
       SnapshotService.cs     # serialize / deserialize team snapshots and friend invite codes
       Matchmaker.cs          # progress-based queue matching + friend imbalance check
-    Run/                     # plain C#, no UnityEngine (own asmdef): shop rolls, gold, party level, ranks and
-                             # training, bench and board, the dungeon map, hearts, wounds and deaths
+    Run/                     # plain C#, no UnityEngine (own asmdef): recruit dice, the gear shop, gold, party level,
+                             # ranks and training, gear slots and the Armory, bench and board, the dungeon map and the
+                             # blacksmith, hearts, wounds and deaths
     Data/                    # ScriptableObject definitions: classes, origins, units, items, traits, enemy groups
     Game/                    # map, prep and battle playback components, VFX
     UI/                      # unit inspector, online battle modal, imbalance warning
@@ -734,13 +865,46 @@ Steps 1 to 4e are built.
     imperfect board check with lower early and mid bands and a formation check from the mid stage (v4.4, items 70–71),
     built in hand-offs B, C1 and C2. Done once, before gear and boons add player power and before step 6 tunes the full
     set of groups.
-5. **Gear and traits:** designed over the roster first, then built: 3 gear slots, the ability items, and class and
-   origin traits with breakpoints. The design gives the 24 units their origins, sets breakpoints that fit 3 units per
-   class, and makes items that change how a unit's move plays rather than repeat one. The v2.1 items overlap the
-   roster: the Veilstep Dagger is the Nightblade's leap, the Necromancer's skeleton is a summon, and Polymorph needs a
-   new engine piece. With the counter wheel gone, traits alone carry a class's identity. Promotions reshape a unit's
-   own move; gear adds a trigger-plus-effect on top and never replaces or reshapes a move. This step decides whether
-   to keep the `UnitPlacement.AbilityOverride` hook; promotions don't use it.
+5. **Gear and traits** (v4.7, items 78–85), built in 9 hand-offs on Sonnet 5.5 high, in this order, each started with
+   its own yes. Each adds its player-facing text to `Text.csv`; numbers are placeholders on settings assets with
+   tooltips, and balance tests stay `[Explicit]` (item 72). The files are where each starts; its brief names the lines.
+   Then a play-check with the user.
+   - **5.1 Recruit by dice only:** the Shop mode, the mode pick and unit cards go; the 35% gold rule ends
+     (`RunRules.DICE_GOLD_PERCENT`); units release for 0; tiers replace gold costs; the odds table becomes the dice
+     odds; the Balance Report switches to dice odds and tier points. Elite and merchant units stay until 5.4. Files:
+     `Run/RunRules.cs`, `RunMode.cs`, `Shop.cs`, `ShopRoller.cs`, `PrepState.cs`, `CatalogEntry.cs`, `ClassRotation.cs`,
+     `Run/Balance/`, `Game/ShopView.cs`, `DiceTrayView.cs`, `Game/Run/StartScreen.cs`. Tests: the shop, buying,
+     selling, dice and economy tests updated.
+   - **5.2 Gear engine:** gear data (normal, Masterwork, combined, ability), the 9 stats with the new move power,
+     lifesteal and starting mana, `UnitPlacement` carrying its gear, the `AbilityOverride` hook removed. Files:
+     `Simulation/TeamSetup.cs`, `UnitDefinition.cs`, `BattleUnit.cs`, `BattleEngine.cs`, `DamageCalculator.cs`,
+     `AbilitySystem.cs`, `Game/HypotheticalPlacement.cs`, a gear asset in `Data/`. Tests: one per stat.
+   - **5.3 Ability pieces:** the 6 triggers, the gear cooldown and the 12 pieces, with new engine pieces (mana drain,
+     push, arc, Burning, a lane attack-speed buff) and Blight's and Hex's pieces reused. Files: `AbilityTrigger.cs`,
+     `CastTriggers.cs`, `AbilityRider.cs`, `StatusEffects.cs`, `StatusKind.cs`, `PendingEffects.cs`. Tests: one per
+     piece and trigger.
+   - **5.4 Gear in the run:** slots 1–3, the Armory, the 4-card gear shop, elite picks and merchant stock of higher-end
+     gear, the camp Forge (the camp gear upgrade dropped), the death, release and training rules, selling, the save.
+     Files: `Run/OwnedUnit.cs`, `PrepState.cs`, `Shop.cs`, `OfferRoller.cs`, `RunState.cs`, `RunSaveData.cs`,
+     `PrepSaveData.cs`, `PrepSaveReader.cs`, `PrepSaveWriter.cs`, `Game/Run/CampPanel.cs`, `OfferPanel.cs`. Tests:
+     Run tests for each rule and the save.
+   - **5.5 Blacksmith stop:** 1–2 per map on floors 4–12, Combine (gold) by the 45 recipes, Sacrifice (free), its stop
+     screen; it drafts the 45 names for the user to rename at the play-check. Files: `StopType.cs`,
+     `StopTypePlanner.cs`, `MapChecker.cs`, `StopContentAssigner.cs`, a panel beside `Game/Run/OfferPanel.cs`. Tests:
+     placement, recipes and sacrifice.
+   - **5.6 Prep gear UI:** the Armory strip, dragging pieces onto units and the bench, 1–3 pips, the card's gear lines
+     (greyed when useless), gear shop cards, and 3-channel juice (sight, sound, motion) for buying, equipping and
+     combining. Files: `Game/ShopView.cs`, `SlotViews.cs`, `UnitInspector.cs`, `UnitDragger.cs`, `PrepScreen.cs`,
+     `PrepFeedback.cs`, the Battle scene.
+   - **5.7 Unit list and the map:** the right-side unit list on prep and the map; on the map, gear, healing, training
+     and releasing with the bench and Armory strips. Files: `Game/Run/MapScene.cs`, `MapView.cs`, `ArmyStrip.cs`,
+     `HeartsView.cs`, `PrepScreen.cs`, the Map and Battle scenes. Tests: Run tests for the map-side actions.
+   - **5.8 Traits engine:** origins on the 24 units, counting each unit once, and the 14 effects with new engine pieces
+     (Chill, Charm, Curse, ignore-a-hit, speed burst, thornbush; Burning and arc from 5.3). Files: trait rules beside
+     `Simulation/PassiveRules.cs`, `UnitDefinition.cs`, `Game/UnitAsset.cs`, the 24 unit assets. Tests: one per trait
+     and breakpoint.
+   - **5.9 Traits UI:** the traits panel (counts, breakpoints, hover detail, greyed unreachable breakpoints) and the
+     card's class and origin. Files: `Game/ClassBand.cs`, `ClassText.cs`, `UnitInspector.cs`, the Battle scene.
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
