@@ -59,6 +59,12 @@ MonoBehaviour:
         radius: 0
         area: 0
         summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
       lineKey: ability.line.hunt
@@ -77,6 +83,12 @@ MonoBehaviour:
       - kind: 0
         damageType: 0
         amount: 150
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
         radius: 0
         area: 0
         summonedUnit: {fileID: 0}

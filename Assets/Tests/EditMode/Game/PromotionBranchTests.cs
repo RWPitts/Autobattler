@@ -17,6 +17,7 @@ namespace Autobattler.Tests
     {
         private const string UNITS_FOLDER = "Assets/Data/Units/";
         private const string TEXT_PATH = "Assets/StreamingAssets/Localization/Text.csv";
+        private const string CATALOG_PATH = "Assets/Data/Practice/Temp_UnitCatalog.asset";
         private const int BIG_HP = 100000;
         private const int NEVER_FULL = 100000;
         private const int QUICK_MANA = 10;
@@ -204,6 +205,20 @@ namespace Autobattler.Tests
             Assert.That(deathMark[1] - deathMark[0], Is.LessThan(hunt[1] - hunt[0]), "Death Mark: the healer fell, so it goes again at once");
         }
 
+        [Test]
+        public void NightbladeHuntPoisonsTheHealerItLandsOn()
+        {
+            bool HealerPoisoned(MoveForm form)
+            {
+                BattleResult result = Fight(new[] { Place(Body("Nightblade", form), 3, 0) }, Place(Mender(BIG_HP), 3, 3), Place(Turret(), 2, 5));
+                return Events(result, BattleEventType.PoisonApplied, 1).Any(e => e.Tick == FirstCastTick(result, 0));
+            }
+
+            Assert.That(HealerPoisoned(MoveForm.Base), Is.False, "base: no poison");
+            Assert.That(HealerPoisoned(FIRST), Is.True, "Hunt: the healer is poisoned");
+            Assert.That(HealerPoisoned(FIRST_MASTERED), Is.True, "Death Mark too");
+        }
+
         // Nightblade at (3, 0): the back-liner is unit 2 at (3, 5).
         private static BattleResult SwapFight(MoveForm form)
         {
@@ -303,7 +318,7 @@ namespace Autobattler.Tests
         public void AcolyteWatchfulShieldsTheBackRowFirstAndGuardianAngelCastsWhenAnEnemyReachesIt()
         {
             Assert.That(BackRowShielded(MoveForm.Base), Is.EqualTo(new[] { 1 }), "base: the most-hurt ally");
-            Assert.That(BackRowShielded(FIRST), Is.EqualTo(new[] { 2 }), "Watchful: the hurt back-row ally");
+            Assert.That(BackRowShielded(FIRST), Is.EqualTo(new[] { 1, 2 }), "Watchful: the hurt back-row ally and the most-hurt ally");
             Assert.That(CastsWhenAnEnemyReachesTheBackRow(FIRST), Is.EqualTo(0));
             Assert.That(CastsWhenAnEnemyReachesTheBackRow(FIRST_MASTERED), Is.EqualTo(1), "Guardian Angel: an enemy reached the back row");
         }
@@ -418,13 +433,32 @@ namespace Autobattler.Tests
             Assert.That(GuardedByTheTreant(SECOND_MASTERED), Is.EqualTo(new[] { 0, 1 }), "Elder Oak: everyone behind it");
         }
 
+        // The passive units get their branches in hand-off 5.4 Part B; take each off this list as it is built.
+        private static readonly string[] PASSIVE_UNITS_WAITING_FOR_PART_B =
+        {
+            "unit.backstabber.name", "unit.berserker.name", "unit.bramblekin.name", "unit.cutpurse.name",
+            "unit.frostcaller.name", "unit.high_priest.name", "unit.raider.name", "unit.sharpshooter.name"
+        };
+
+        [Test]
+        public void EveryCatalogUnitHasItsOwnMoveOnBothBranches()
+        {
+            var catalog = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH);
+            foreach (UnitAsset asset in catalog.Units.Where(u => !PASSIVE_UNITS_WAITING_FOR_PART_B.Contains(u.NameKey)))
+            {
+                Assert.That(asset.FirstPromotion.Move.IsEmpty, Is.False, asset.name + ": the first branch keeps the base move");
+                Assert.That(asset.SecondPromotion.Move.IsEmpty, Is.False, asset.name + ": the second branch keeps the base move");
+            }
+        }
+
         [Test]
         public void EveryFormHasItsNameLineAndHintInText()
         {
             GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
             string Text(string key) => table.Get(key, "en");
 
-            foreach (string unit in new[] { "Shieldbearer", "Stormcaller", "Nightblade", "Crusader", "Templar", "Acolyte", "Priest", "Rootcaller", "GroveKeeper" })
+            foreach (string unit in new[] { "Shieldbearer", "Stormcaller", "Nightblade", "Crusader", "Templar", "Acolyte", "Priest", "Rootcaller", "GroveKeeper",
+                         "Cultist", "Hexer", "Longbow", "Marauder", "Plaguebringer", "Pyromancer", "Trapper" })
             {
                 UnitAsset asset = Load(unit);
                 foreach (UnitPromotion promotion in new[] { asset.FirstPromotion, asset.SecondPromotion })

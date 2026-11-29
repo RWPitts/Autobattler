@@ -39,6 +39,90 @@ MonoBehaviour:
     amount: 80
     radius: 0
     area: 2
+  firstPromotion:
+    move:
+      nameKey: ability.suppressing_fire.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 20
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.suppressing_fire
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.opening_volley.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 20
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 3
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.opening_volley
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.dives
+  secondPromotion:
+    move:
+      nameKey: ability.plunging_fire.name
+      targeting: 2
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.plunging_fire
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.arrow_storm.name
+      targeting: 2
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 1
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.arrow_storm
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.back_line
   effects:
     attackEffect: 
     attackImpact: hit_impact

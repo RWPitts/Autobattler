@@ -320,13 +320,13 @@ ability.line.lightning_rod,"{0} magic damage to every enemy in the target's lane
 ability.overcharge.name,Overcharge
 ability.line.overcharge,"{0} magic damage to every enemy in the target's lane, and it casts at once each time a new enemy comes next to it"
 ability.storm_lance.name,Storm Lance
-ability.line.storm_lance,"{0} magic damage to every enemy in its own lane, at any range"
+ability.line.storm_lance,"{0} magic damage to every enemy in its own lane, at any range (with none there, in its target's lane)"
 ability.storm_front.name,Storm Front
-ability.line.storm_front,"{0} magic damage to every enemy in its own lane, at any range, and root them for {1:0.#} s"
+ability.line.storm_front,"{0} magic damage to every enemy in its own lane, at any range (with none there, in its target's lane), and root them for {1:0.#} s"
 ability.hunt.name,Hunt
-ability.line.hunt,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage"
+ability.line.hunt,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage, and poison it: {2} magic damage every second for 4 s, and half healing"
 ability.death_mark.name,Death Mark
-ability.line.death_mark,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage; if the target falls, it does this once more"
+ability.line.death_mark,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage, and poison it: {2} magic damage every second for 4 s, and half healing; if the target falls, it does this once more"
 ability.shadow_swap.name,Shadow Swap
 ability.line.shadow_swap,"swap cells with the back-most enemy, then {1} physical damage"
 ability.ambush.name,Ambush
@@ -348,9 +348,9 @@ ability.line.phalanx,shield itself and every ally in its lane for {0}
 ability.retribution.name,Retribution
 ability.line.retribution,shield itself and every ally in its lane for {0}; an enemy that breaks one of these shields is stunned for {1:0.#} s
 ability.watchful.name,Watchful
-ability.line.watchful,"shield the most-hurt ally in its back row first, for {0}"
+ability.line.watchful,shield 2 allies for {0}: the most-hurt ally in its back row and the most-hurt ally anywhere
 ability.guardian_angel.name,Guardian Angel
-ability.line.guardian_angel,"shield the most-hurt ally in its back row first, for {0}, and it casts at once when an enemy first reaches its back row"
+ability.line.guardian_angel,"shield 2 allies for {0}: the most-hurt ally in its back row and the most-hurt ally anywhere, and it casts at once when an enemy first reaches its back row"
 ability.halo.name,Halo
 ability.line.halo,shield the most-hurt ally and every ally next to it for {0}
 ability.vigil.name,Vigil
@@ -364,9 +364,9 @@ ability.line.lifeline,heal itself and every ally in its lane for {0}
 ability.overflow.name,Overflow
 ability.line.overflow,heal itself and every ally in its lane for {0}; healing past full HP becomes a shield
 ability.choke.name,Choke
-ability.line.choke,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it for {1:0.#} s"
+ability.line.choke,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it and every enemy next to it for {1:0.#} s"
 ability.deep_roots.name,Deep Roots
-ability.line.deep_roots,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it for {1:0.#} s; it also casts when the fight starts"
+ability.line.deep_roots,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it and every enemy next to it for {1:0.#} s; it also casts when the fight starts"
 ability.root_wall.name,Root Wall
 ability.line.root_wall,"{0} magic damage, and root every enemy in the target's row for {1:0.#} s"
 ability.strangleweed.name,Strangleweed
@@ -379,6 +379,62 @@ ability.guardian_oak.name,Guardian Oak
 ability.line.guardian_oak,"grow an oak with {0} HP in the empty cell in front of it, which guards the ally behind it in its lane"
 ability.elder_oak.name,Elder Oak
 ability.line.elder_oak,"grow an oak with {0} HP in the empty cell in front of it, which guards every ally behind it in its lane"
+ability.withering_bolt.name,Withering Bolt
+ability.line.withering_bolt,"{0} magic damage, and poison the target: {1} magic damage every second for 4 s, and half healing"
+ability.soul_harvest.name,Soul Harvest
+ability.line.soul_harvest,"{0} magic damage, and poison the target: {1} magic damage every second for 4 s, and half healing; if the target falls, it casts once more"
+ability.blood_rite.name,Blood Rite
+ability.line.blood_rite,"{0} magic damage, and it casts at once when an ally next to it falls"
+ability.dark_pact.name,Dark Pact
+ability.line.dark_pact,"{0} magic damage to the target and every enemy next to it, and it casts at once when an ally next to it falls"
+ability.unravel.name,Unravel
+ability.line.unravel,halve the armor and magic resist of every enemy in the target's lane for {0:0.#} s
+ability.doom.name,Doom
+ability.line.doom,halve the armor and magic resist of every enemy in the target's lane for {0:0.#} s; it also casts when the fight starts
+ability.hex_ward.name,Hex Ward
+ability.line.hex_ward,"halve the target's armor and magic resist for {0:0.#} s, and it casts at once when an enemy first reaches its back row"
+ability.witchs_circle.name,Witch's Circle
+ability.line.witchs_circle,"halve the armor and magic resist of the target and every enemy next to it for {0:0.#} s, and it casts at once when an enemy first reaches its back row"
+ability.suppressing_fire.name,Suppressing Fire
+ability.line.suppressing_fire,"{0} physical damage to every enemy in the target's row, and root them for {1:0.#} s"
+ability.opening_volley.name,Opening Volley
+ability.line.opening_volley,"{0} physical damage to every enemy in the target's row, and root them for {1:0.#} s; it also casts when the fight starts"
+ability.plunging_fire.name,Plunging Fire
+ability.line.plunging_fire,"{0} physical damage to every enemy in the enemy back row, at any range"
+ability.arrow_storm.name,Arrow Storm
+ability.line.arrow_storm,"{0} physical damage to every enemy in the enemy back row, at any range; if the target falls, it casts once more"
+ability.whirlwind.name,Whirlwind
+ability.line.whirlwind,{0} physical damage to every enemy next to it
+ability.reavers_circle.name,Reaver's Circle
+ability.line.reavers_circle,{0} physical damage to every enemy within 2 cells of it
+ability.reaping_line.name,Reaping Line
+ability.line.reaping_line,{0} physical damage to every enemy in the target's row
+ability.sunder.name,Sunder
+ability.line.sunder,"{0} physical damage to every enemy in the target's row, and halve their armor and magic resist for {1:0.#} s"
+ability.pestilence.name,Pestilence
+ability.line.pestilence,"poison the enemy healer (or the enemy backline if there is none) and the enemies next to it, at any range: {0} magic damage every second for 4 s, and half healing"
+ability.epidemic.name,Epidemic
+ability.line.epidemic,"poison the enemy healer (or the enemy backline if there is none) and the enemies next to it, at any range: {0} magic damage every second for 4 s, and half healing; it also casts when the fight starts"
+ability.plague_wind.name,Plague Wind
+ability.line.plague_wind,"poison every enemy in the target's row: {0} magic damage every second for 4 s, and half healing"
+ability.contagion.name,Contagion
+ability.line.contagion,"poison every enemy in the target's row: {0} magic damage every second for 4 s, and half healing; if the target falls, it casts once more"
+ability.flame_ward.name,Flame Ward
+ability.line.flame_ward,"{0} magic damage to every enemy next to it, and it casts at once the first time an enemy comes next to it"
+ability.inferno.name,Inferno
+ability.line.inferno,"{0} magic damage to every enemy next to it, and it casts at once each time a new enemy comes next to it"
+ability.meteor.name,Meteor
+ability.line.meteor,"{0} magic damage to the back-most enemy and every enemy next to it, at any range"
+ability.cinders.name,Cinders
+ability.line.cinders,"{0} magic damage to the back-most enemy and every enemy next to it, at any range; if the target falls, it casts once more"
+ability.tripwire.name,Tripwire
+ability.line.tripwire,"{0} physical damage and root the target for {1:0.#} s, and it casts at once when an enemy first reaches its back row"
+ability.bear_trap.name,Bear Trap
+ability.line.bear_trap,"{0} physical damage, root the target for {1:0.#} s and stun it for {2:0.#} s, and it casts at once when an enemy first reaches its back row"
+ability.kill_zone.name,Kill Zone
+ability.line.kill_zone,"{0} physical damage to the nearest enemy in its own lane, at any range, and root every enemy in that lane for {1:0.#} s (with none there, its target's lane)"
+ability.snare_chain.name,Snare Chain
+ability.line.snare_chain,"{0} physical damage to the nearest enemy in its own lane, at any range, and root every enemy in that lane for {1:0.#} s (with none there, its target's lane); if the target falls, it casts once more"
 unit.briar_treant.name,Briar Treant
 unit.guardian_oak.name,Guardian Oak
 unit.elder_oak.name,Elder Oak

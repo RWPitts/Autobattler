@@ -16,7 +16,7 @@ namespace Autobattler.Simulation
         Swap
     }
 
-    /// <summary>Which enemies a damage, stun, root or hex effect reaches around the target it is cast on.</summary>
+    /// <summary>Which enemies a damage, stun, root, hex or poison effect reaches around the target it is cast on.</summary>
     public enum AbilityArea
     {
         /// <summary>The cells within the effect's Chebyshev radius of the target (radius 0 is the target alone).</summary>
@@ -54,7 +54,7 @@ namespace Autobattler.Simulation
         /// <summary>For damage, stun, root and hex with the Radius area, and for poison, heal and shield: the Chebyshev radius around the target that is reached. 0 reaches the target alone.</summary>
         public int Radius { get; }
 
-        /// <summary>For damage, stun, root and hex: whether it reaches a radius around the target, the target's lane or the target's row.</summary>
+        /// <summary>For damage, stun, root, hex and poison: whether it reaches a radius around the target, the target's lane or the target's row.</summary>
         public AbilityArea Area { get; }
 
         /// <summary>For a summon: the unit that grows, at rank 1 stats (the summoner's rank scales its HP and damage like any unit's). Null for every other effect.</summary>
@@ -115,18 +115,15 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Poisons every enemy within the radius of the target: magic damage every <see cref="SimulationRules.POISON_PULSE_TICKS"/>
-        /// for <see cref="SimulationRules.POISON_TICKS"/>, and half healing while it lasts. A new poison replaces the old one.
+        /// Poisons every enemy in its area around the target (within the radius, or the target's lane or row): magic damage every
+        /// <see cref="SimulationRules.POISON_PULSE_TICKS"/> for <see cref="SimulationRules.POISON_TICKS"/>, and half healing while it
+        /// lasts. A new poison replaces the old one.
         /// </summary>
-        public static AbilityEffect Poison(int amountPerPulse, int radius = 1)
+        public static AbilityEffect Poison(int amountPerPulse, int radius = 1, AbilityArea area = AbilityArea.Radius)
         {
             RequirePositive(amountPerPulse, nameof(amountPerPulse));
-            if (radius < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(radius));
-            }
-
-            return new AbilityEffect(AbilityEffectKind.Poison, DamageType.Magic, amountPerPulse, radius, AbilityArea.Radius);
+            RequireAreaRadius(radius, area);
+            return new AbilityEffect(AbilityEffectKind.Poison, DamageType.Magic, amountPerPulse, radius, area);
         }
 
         /// <summary>

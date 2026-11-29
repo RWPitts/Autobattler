@@ -56,7 +56,7 @@ MonoBehaviour:
       - kind: 4
         damageType: 0
         amount: 60
-        radius: 0
+        radius: 1
         area: 0
         summonedUnit: {fileID: 0}
       trigger: 0
@@ -79,7 +79,7 @@ MonoBehaviour:
       - kind: 4
         damageType: 0
         amount: 60
-        radius: 0
+        radius: 1
         area: 0
         summonedUnit: {fileID: 0}
       trigger: 3

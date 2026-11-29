@@ -17,10 +17,10 @@ namespace Autobattler
         [SerializeField, Min(0), Tooltip("Damage, healing, shield or poison-pulse strength at rank 1 (ranks scale it), or the duration in ticks for stun, root and hex (20 ticks is 1 second). A leap and a swap ignore it.")]
         private int amount;
 
-        [SerializeField, Min(0), Tooltip("Damage, stun, root and hex with the Radius area, and poison: how many cells around the target are reached too. Heal and shield cast on one ally: how many cells around that ally are reached too. 0 reaches the target alone.")]
+        [SerializeField, Min(0), Tooltip("Damage, stun, root, hex and poison with the Radius area: how many cells around the target are reached too. Heal and shield cast on one ally: how many cells around that ally are reached too. 0 reaches the target alone.")]
         private int radius;
 
-        [SerializeField, Tooltip("Damage, stun, root and hex: Radius reaches the cells around the target, Lane every enemy in the target's column, Row every enemy in the target's row.")]
+        [SerializeField, Tooltip("Damage, stun, root, hex and poison: Radius reaches the cells around the target, Lane every enemy in the target's column, Row every enemy in the target's row.")]
         private AbilityArea area;
 
         [SerializeField, Tooltip("Summon only: the unit that grows (a treant). It is a battle-only unit asset, kept out of the unit catalog; the caster's rank scales its HP and damage.")]
@@ -48,7 +48,7 @@ namespace Autobattler
                 case AbilityEffectKind.Hex:
                     return AbilityEffect.Hex(amount, radius, area);
                 case AbilityEffectKind.Poison:
-                    return AbilityEffect.Poison(amount, radius);
+                    return AbilityEffect.Poison(amount, radius, area);
                 case AbilityEffectKind.Summon:
                     return AbilityEffect.Summon(summonedUnit.ToDefinition());
                 case AbilityEffectKind.Swap:

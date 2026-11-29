@@ -128,6 +128,26 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
+        public void EnemyOwnLaneFallsBackToTheCurrentTargetWhenTheLaneIsEmpty()
+        {
+            var lance = new AbilityDefinition("Lance", AbilityTargeting.EnemyOwnLane, AbilityEffect.Damage(DamageType.Magic, 5));
+            BattleResult result = Fight(TeamOf(Place(Caster(lance), 1, 0)), TeamOf(Place(TestUnits.Turret(), 3, 3)));
+
+            Assert.That(EventsOf(result, BattleEventType.Cast, 0).First().OtherUnitId, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ARowPoisonReachesEveryEnemyInTheTargetsRow()
+        {
+            var wind = new AbilityDefinition("Wind", AbilityTargeting.CurrentTarget, AbilityEffect.Poison(5, 0, AbilityArea.Row));
+            BattleResult result = Fight(TeamOf(Place(Caster(wind), 3, 0)), TeamOf(Place(TestUnits.Turret(), 3, 3), Place(TestUnits.Turret(), 0, 3), Place(TestUnits.Turret(), 3, 5)));
+
+            int tick = EventsOf(result, BattleEventType.Cast, 0).First().Tick;
+            var poisoned = EventsOf(result, BattleEventType.PoisonApplied).Where(e => e.Tick == tick).Select(e => e.UnitId);
+            Assert.That(poisoned, Is.EquivalentTo(new[] { 1, 2 }));
+        }
+
+        [Test]
         public void EnemyHealerGoesToTheEnemyWhoseMoveHealsBeforeTheBackLine()
         {
             var strike = new AbilityDefinition("Strike", AbilityTargeting.EnemyHealer, AbilityEffect.Damage(DamageType.Physical, 5));

@@ -150,13 +150,16 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// The allies a heal or shield reaches, in unit order: the target and every living ally within the effect's radius
-        /// of it, or for the group targetings the caster and every living ally next to it, in its row or in its lane.
+        /// of it, or for the group targetings the caster and every living ally next to it, in its row or in its lane. The
+        /// two-ally targeting also reaches the most-hurt ally anywhere (once, if that is the target).
         /// </summary>
         private IEnumerable<BattleUnit> AlliesReached(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
+            AbilityTargeting targeting = caster.Ability.Targeting;
+            BattleUnit second = targeting == AbilityTargeting.MostHurtBackRowAndMostHurtAlly ? Targeting.FindMostHurtAlly(state, caster) : null;
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.IsAlive && unit.Team == caster.Team && IsAllyReached(caster.Ability.Targeting, effect, caster.Cell, target.Cell, unit.Cell))
+                if (unit.IsAlive && unit.Team == caster.Team && (unit == second || IsAllyReached(targeting, effect, caster.Cell, target.Cell, unit.Cell)))
                 {
                     yield return unit;
                 }
@@ -183,8 +186,7 @@ namespace Autobattler.Simulation
             switch (ability.Targeting)
             {
                 case AbilityTargeting.CurrentTarget:
-                    bool inRange = BattleGrid.Distance(caster.Cell, caster.Target.Cell) <= caster.Definition.AttackRange;
-                    return inRange ? caster.Target : null;
+                    return CurrentTargetInRange(caster);
                 case AbilityTargeting.MostHurtAlly:
                     return Targeting.FindMostHurtAlly(state, caster);
                 case AbilityTargeting.SelfAndAdjacentAllies:
@@ -194,16 +196,23 @@ namespace Autobattler.Simulation
                 case AbilityTargeting.Self:
                     return IsAroundSelfWasted(caster, ability) ? null : caster;
                 case AbilityTargeting.MostHurtBackRowAlly:
+                case AbilityTargeting.MostHurtBackRowAndMostHurtAlly:
                     return Targeting.FindMostHurtBackRowAlly(state, caster);
                 case AbilityTargeting.EnemyHealer:
                     return Targeting.FindHealerEnemy(state, caster);
                 case AbilityTargeting.EnemyAreaCaster:
                     return Targeting.FindAreaCasterEnemy(state, caster);
                 case AbilityTargeting.EnemyOwnLane:
-                    return Targeting.FindOwnLaneEnemy(state, caster);
+                    return Targeting.FindOwnLaneEnemy(state, caster) ?? CurrentTargetInRange(caster);
                 default:
                     return Targeting.FindBacklineEnemy(state, caster);
             }
+        }
+
+        private static BattleUnit CurrentTargetInRange(BattleUnit caster)
+        {
+            bool inRange = BattleGrid.Distance(caster.Cell, caster.Target.Cell) <= caster.Definition.AttackRange;
+            return inRange ? caster.Target : null;
         }
 
         /// <summary>A Self ability that hits an area around the caster waits until its first such effect reaches an enemy; a summon never waits.</summary>

@@ -78,6 +78,17 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
+        public void TheTwoAllyTargetingShieldsTheHurtBackRowAllyAndTheMostHurtAllyOnceEach()
+        {
+            var watchful = new AbilityDefinition("Watchful", AbilityTargeting.MostHurtBackRowAndMostHurtAlly, AbilityEffect.Shield(5));
+            BattleResult two = Fight(TeamOf(Place(Caster(watchful), 6, 1), Wounded(3, 2), Wounded(0, 0)), TeamOf(Place(TestUnits.Turret(), 6, 5)));
+            BattleResult same = Fight(TeamOf(Place(Caster(watchful), 6, 1), Place(TestUnits.Turret(), 3, 2), Wounded(0, 0)), TeamOf(Place(TestUnits.Turret(), 6, 5)));
+
+            Assert.That(ReachedAtFirstCast(two, BattleEventType.ShieldApplied), Is.EquivalentTo(new[] { 1, 2 }));
+            Assert.That(ReachedAtFirstCast(same, BattleEventType.ShieldApplied), Is.EqualTo(new[] { 2 }), "the same ally is shielded once");
+        }
+
+        [Test]
         public void AHealRadiusAlsoReachesTheAlliesNextToTheTarget()
         {
             var circle = new AbilityDefinition("Circle", AbilityTargeting.MostHurtAlly, AbilityEffect.Shield(5, 1));

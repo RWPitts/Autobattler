@@ -38,6 +38,84 @@ MonoBehaviour:
     damageType: 0
     amount: 55
     radius: 1
+  firstPromotion:
+    move:
+      nameKey: ability.whirlwind.name
+      targeting: 4
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 55
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.whirlwind
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.reavers_circle.name
+      targeting: 4
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 55
+        radius: 2
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.reavers_circle
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.flanks
+  secondPromotion:
+    move:
+      nameKey: ability.reaping_line.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 55
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.reaping_line
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.sunder.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 55
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 6
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.sunder
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.wide_wall
   effects:
     attackEffect: slash_barbarian
     attackImpact: 

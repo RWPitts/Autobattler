@@ -24,7 +24,7 @@ namespace Autobattler.Simulation
         /// <summary>The enemy healer (a unit whose ability heals or shields), at any distance, the back-most first; with none, the enemy backline.</summary>
         EnemyHealer,
 
-        /// <summary>The nearest living enemy in the caster's own lane (column), at any distance; with none, no cast.</summary>
+        /// <summary>The nearest living enemy in the caster's own lane (column), at any distance; with none, the current target if it is within attack range.</summary>
         EnemyOwnLane,
 
         /// <summary>The caster and every living ally in its row.</summary>
@@ -37,7 +37,13 @@ namespace Autobattler.Simulation
         MostHurtBackRowAlly,
 
         /// <summary>The enemy whose move hits an area, at any distance, the back-most first; with none, the enemy backline.</summary>
-        EnemyAreaCaster
+        EnemyAreaCaster,
+
+        /// <summary>
+        /// Two allies: the one <see cref="MostHurtBackRowAlly"/> picks, and the most-hurt ally anywhere; one ally when they are
+        /// the same unit. New values go at the end: unit assets store the number.
+        /// </summary>
+        MostHurtBackRowAndMostHurtAlly
     }
 
     /// <summary>
@@ -132,7 +138,7 @@ namespace Autobattler.Simulation
         {
             return targeting == AbilityTargeting.MostHurtAlly || targeting == AbilityTargeting.SelfAndAdjacentAllies
                    || targeting == AbilityTargeting.SelfAndRowAllies || targeting == AbilityTargeting.SelfAndLaneAllies
-                   || targeting == AbilityTargeting.MostHurtBackRowAlly;
+                   || targeting == AbilityTargeting.MostHurtBackRowAlly || targeting == AbilityTargeting.MostHurtBackRowAndMostHurtAlly;
         }
 
         /// <summary>True if the effect is damage, stun, root, hex or poison that reaches more than the unit it is cast on: a lane, a row or a radius above 0.</summary>

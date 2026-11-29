@@ -41,7 +41,7 @@ MonoBehaviour:
   firstPromotion:
     move:
       nameKey: ability.watchful.name
-      targeting: 9
+      targeting: 11
       effects:
       - kind: 5
         damageType: 0
@@ -58,7 +58,7 @@ MonoBehaviour:
       passiveAmount: 0
     mastered:
       nameKey: ability.guardian_angel.name
-      targeting: 9
+      targeting: 11
       effects:
       - kind: 5
         damageType: 0

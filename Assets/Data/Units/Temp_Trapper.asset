@@ -42,6 +42,108 @@ MonoBehaviour:
     damageType: 0
     amount: 40
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.tripwire.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 6
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.tripwire
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.bear_trap.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 3
+        damageType: 0
+        amount: 20
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 6
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.bear_trap
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.dives
+  secondPromotion:
+    move:
+      nameKey: ability.kill_zone.name
+      targeting: 6
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.kill_zone
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.snare_chain.name
+      targeting: 6
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 1
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.snare_chain
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.set_lane
   effects:
     attackEffect: 
     attackImpact: hit_impact

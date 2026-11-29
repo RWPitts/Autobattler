@@ -39,6 +39,78 @@ MonoBehaviour:
     amount: 60
     radius: 1
     area: 0
+  firstPromotion:
+    move:
+      nameKey: ability.pestilence.name
+      targeting: 5
+      effects:
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.pestilence
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.epidemic.name
+      targeting: 5
+      effects:
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 3
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.epidemic
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.sustains
+  secondPromotion:
+    move:
+      nameKey: ability.plague_wind.name
+      targeting: 0
+      effects:
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.plague_wind
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.contagion.name
+      targeting: 0
+      effects:
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 1
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.contagion
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.wide_wall
   effects:
     attackEffect: orb_poison
     attackImpact: impact_poison

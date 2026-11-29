@@ -15,7 +15,7 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the move's ability name in Text.csv. Unused when the effects list is empty.")]
         private string nameKey;
 
-        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with the ally targetings (MostHurtAlly, MostHurtBackRowAlly, SelfAndAdjacentAllies, SelfAndRowAllies, SelfAndLaneAllies), a leap with EnemyBackline or EnemyHealer, a swap with EnemyBackline, a summon or area damage and statuses around the caster with Self.")]
+        [SerializeField, Tooltip("Who the ability is cast on. Heals and shields go with the ally targetings (MostHurtAlly, MostHurtBackRowAlly, MostHurtBackRowAndMostHurtAlly, SelfAndAdjacentAllies, SelfAndRowAllies, SelfAndLaneAllies), a leap with EnemyBackline or EnemyHealer, a swap with EnemyBackline, a summon or area damage and statuses around the caster with Self.")]
         private AbilityTargeting targeting;
 
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a passive move.")]

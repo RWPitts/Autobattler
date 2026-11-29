@@ -38,6 +38,90 @@ MonoBehaviour:
     damageType: 1
     amount: 100
     radius: 0
+  firstPromotion:
+    move:
+      nameKey: ability.withering_bolt.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.withering_bolt
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.soul_harvest.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      recastOnKill: 1
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.soul_harvest
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.sustains
+  secondPromotion:
+    move:
+      nameKey: ability.blood_rite.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 5
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.blood_rite
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: ability.dark_pact.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 100
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 5
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.dark_pact
+      passive: 0
+      passiveAmount: 0
+    hintKey: promotion.hint.tight_group
   effects:
     attackEffect: orb_darkness
     attackImpact: impact_darkness
