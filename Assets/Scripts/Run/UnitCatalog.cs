@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Every unit the shop can sell. The order of the entries is part of the rules: the shop picks among them in this
-    /// order, so the same seed gives the same shops only while the catalog keeps its order.
+    /// Every unit the dice can show. The order of the entries is part of the rules: the dice pick among them in this
+    /// order, so the same seed gives the same throws only while the catalog keeps its order.
     /// </summary>
     public sealed class UnitCatalog
     {

@@ -4,7 +4,7 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Saving and restoring a prep state: everything that decides what the player can do next must come back, and the shop's random numbers must continue.</summary>
+    /// <summary>Saving and restoring a prep state: everything that decides what the player can do next must come back, and the dice's random numbers must continue.</summary>
     public class PrepSaveTests
     {
         private static readonly UnitCatalog Catalog = TieredCatalog();
@@ -24,22 +24,22 @@ namespace Autobattler.Run.Tests
             return PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)));
         }
 
-        /// <summary>A prep state in a busy state: bought, trained, fought, moved, frozen and levelled.</summary>
+        /// <summary>A prep state in a busy state: recruited, trained, fought, moved, a roll passed and levelled.</summary>
         private static PrepState Busy()
         {
             PrepState prep = NewTiered();
             prep.BuyXp();
             prep.BuyXp();
-            string id = prep.Shop.CardAt(0).Id;
-            BuyUnits(prep, id, 3);
-            BuyUnits(prep, prep.Classes[1] + "1", 1);
-            BuyUnits(prep, prep.Classes[2] + "1", 2);
+            string id = prep.Dice.CardAt(0).Id;
+            RecruitUnits(prep, id, 3);
+            RecruitUnits(prep, prep.Classes[1] + "1", 1);
+            RecruitUnits(prep, prep.Classes[2] + "1", 2);
             prep.MoveUnit(Bench(0), Board(4, 1));
             prep.MoveUnit(Bench(1), Board(0, 2));
             prep.TrainUnit(Bench(2), Board(4, 1));
             prep.CompleteFight(FightOutcome.Win);
-            prep.BuyCard(FindCard(prep, prep.Classes[3] + "1"));
-            prep.ToggleFreeze();
+            RecruitUnit(prep, prep.Classes[3] + "1");
+            prep.PassRoll();
             return prep;
         }
 
@@ -62,8 +62,7 @@ namespace Autobattler.Run.Tests
             Assert.That(restored.Gold, Is.EqualTo(prep.Gold));
             Assert.That(restored.Party.Level, Is.EqualTo(prep.Party.Level));
             Assert.That(restored.Party.Xp, Is.EqualTo(prep.Party.Xp));
-            Assert.That(restored.Shop.IsFrozen, Is.True);
-            Assert.That(ShopText(restored), Is.EqualTo(ShopText(prep)));
+            Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)));
             Assert.That(restored.Classes, Is.EqualTo(prep.Classes));
         }
 
@@ -81,7 +80,6 @@ namespace Autobattler.Run.Tests
                 Assert.That(back?.Entry.Id, Is.EqualTo(original?.Entry.Id), slot.ToString());
                 Assert.That(back?.Rank, Is.EqualTo(original?.Rank), slot.ToString());
                 Assert.That(back?.Xp, Is.EqualTo(original?.Xp), slot.ToString());
-                Assert.That(back?.SellPriceLimitForSave, Is.EqualTo(original?.SellPriceLimitForSave), slot + " resale cap");
             }
 
             Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(5), "the trained unit");
@@ -91,31 +89,19 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ACardAlreadyBoughtStaysEmpty()
-        {
-            PrepState prep = NewTiered();
-            prep.BuyCard(1);
-
-            PrepState restored = Restored(prep);
-
-            Assert.That(restored.Shop.CardAt(1), Is.Null);
-            Assert.That(restored.Shop.CardAt(0)?.Id, Is.EqualTo(prep.Shop.CardAt(0)?.Id));
-        }
-
-        [Test]
-        public void ARestoredStateKeepsRollingTheShopsTheOriginalWould()
+        public void ARestoredStateKeepsThrowingTheDiceTheOriginalWould()
         {
             PrepState prep = Busy();
             PrepState restored = Restored(prep);
 
             for (int i = 0; i < 6; i++)
             {
-                prep.Reroll();
-                restored.Reroll();
-                Assert.That(ShopText(restored), Is.EqualTo(ShopText(prep)), "reroll " + i);
+                prep.Rethrow();
+                restored.Rethrow();
+                Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)), "rethrow " + i);
                 prep.CompleteFight(FightOutcome.Win);
                 restored.CompleteFight(FightOutcome.Win);
-                Assert.That(ShopText(restored), Is.EqualTo(ShopText(prep)), "refresh " + i);
+                Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)), "fight " + i);
             }
 
             Assert.That(Json(restored), Is.EqualTo(Json(prep)));
@@ -126,7 +112,7 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = NewTiered();
             string first = prep.Classes[0] + "1";
-            BuyUnits(prep, first, 2);
+            RecruitUnits(prep, first, 2);
             prep.MoveUnit(Bench(0), Board(1, 1));
             prep.CompleteFight(FightOutcome.Win);
             PrepState restored = Restored(prep);
@@ -160,7 +146,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ASavedShopOrUnitFromAnotherCatalogIsRefused()
+        public void ASavedThrowOrUnitFromAnotherCatalogIsRefused()
         {
             PrepSaveData data = NewTiered().Save();
             var smaller = new UnitCatalog(new[] { new CatalogEntry("Only", 1, UnitClass.Paladin) });

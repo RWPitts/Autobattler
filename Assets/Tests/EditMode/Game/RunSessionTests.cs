@@ -96,8 +96,8 @@ namespace Autobattler.Tests
         {
             RunState run = session.StartNew(SEED);
             run.MoveTo(run.Choices[0]);
-            run.Prep.BuyCard(0);
-            run.Prep.BuyCard(1);
+            run.Prep.ClaimFace(0);
+            run.Prep.ClaimFace(1);
             var first = Slot.Board(new Autobattler.Simulation.Cell(0, 0));
             var second = Slot.Board(new Autobattler.Simulation.Cell(1, 0));
             run.Prep.MoveUnit(Slot.Bench(0), first);
@@ -266,7 +266,7 @@ namespace Autobattler.Tests
         /// </summary>
         private static void PlayOut(RunState run, FightOutcome outcome)
         {
-            run.Prep.BuyCard(0);
+            run.Prep.ClaimFace(0);
             var cell = Slot.Board(new Autobattler.Simulation.Cell(0, 0));
             run.Prep.MoveUnit(Slot.Bench(0), cell);
             for (int step = 0; step < 400 && run.Phase != RunPhase.Over; step++)

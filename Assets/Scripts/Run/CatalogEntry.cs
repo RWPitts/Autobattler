@@ -2,28 +2,28 @@ using System;
 
 namespace Autobattler.Run
 {
-    /// <summary>One kind of unit the shop can sell: its catalog id, price (1 to 3 gold) and class.</summary>
+    /// <summary>One kind of unit the dice can show: its catalog id, tier (1 to 3) and class.</summary>
     public sealed class CatalogEntry
     {
-        public CatalogEntry(string id, int price, UnitClass unitClass)
+        public CatalogEntry(string id, int tier, UnitClass unitClass)
         {
             if (string.IsNullOrEmpty(id))
             {
                 throw new ArgumentException("A catalog entry needs an id.", nameof(id));
             }
 
-            if (price < 1 || price > RunRules.PRICE_TIERS)
+            if (tier < 1 || tier > RunRules.TIERS)
             {
-                throw new ArgumentOutOfRangeException(nameof(price));
+                throw new ArgumentOutOfRangeException(nameof(tier));
             }
 
             Id = id;
-            Price = price;
+            Tier = tier;
             Class = unitClass;
         }
 
         public string Id { get; }
-        public int Price { get; }
+        public int Tier { get; }
         public UnitClass Class { get; }
     }
 }

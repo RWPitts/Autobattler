@@ -227,9 +227,9 @@ namespace Autobattler.Run.Tests
 
         private static void PrepScript(RunState run)
         {
-            for (int card = 0; card < RunRules.SHOP_SIZE; card++)
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
-                run.Prep.BuyCard(card);
+                run.Prep.ClaimFace(die);
             }
 
             for (int slot = 0; slot < RunRules.BENCH_SLOTS; slot++)

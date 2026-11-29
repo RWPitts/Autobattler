@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Every tuning number of the prep rules (shop, bench, party level, ranks and training) and of the Act run (hearts, income, map,
+    /// Every tuning number of the prep rules (Recruit dice, bench, party level, ranks and training) and of the Act run (hearts, income, map,
     /// rewards, camps, saves), in one place. Money is whole gold and every chance and share is a whole percent, so the
     /// run code never needs fractions.
     /// </summary>
@@ -13,11 +13,9 @@ namespace Autobattler.Run
         public const int CLASS_COUNT = 8;
         public const int ROTATION_CLASS_COUNT = 6;
 
-        public const int PRICE_TIERS = 3;
-        public const int SHOP_SIZE = 3;
+        public const int TIERS = 3;
         public const int PERCENT = 100;
 
-        public const int REROLL_COST = 2;
         public const int XP_PURCHASE_COST = 4;
         public const int XP_PURCHASE_AMOUNT = 4;
         public const int FIGHT_XP = 2;
@@ -26,14 +24,12 @@ namespace Autobattler.Run
 
         // Unit ranks: XP to the next rank is RANK_XP_BASE + RANK_XP_STEP x (rank - 1). A unit gets FIGHT_UNIT_XP for every
         // fight it is on the board for, and WIN_UNIT_XP more when the fight is won. Training with a copy gives TRAIN_XP
-        // (plus everything the copy stood for). Selling returns price x (rank + SELL_RANK_OFFSET) / SELL_RANK_DIVISOR.
+        // (plus everything the copy stood for). Releasing a unit gives nothing back.
         public const int RANK_XP_BASE = 4;
         public const int RANK_XP_STEP = 3;
         public const int FIGHT_UNIT_XP = 2;
         public const int WIN_UNIT_XP = 1;
         public const int TRAIN_XP = 4;
-        public const int SELL_RANK_OFFSET = 3;
-        public const int SELL_RANK_DIVISOR = 4;
 
         /// <summary>The rank at which a unit may pick one of its 2 promotion branches, which reshapes its own move.</summary>
         public const int PROMOTION_RANK = 4;
@@ -129,12 +125,9 @@ namespace Autobattler.Run
         // Bringing back a unit that died costs hearts by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9.
         public const int BRING_BACK_RANKS_PER_COST = 3;
 
-        // Dice mode: units are claimed for free from the Recruit dice, so the run pays only the shop's spare gold.
+        // Recruit dice: the only way prep recruits units, claimed for free.
 
-        /// <summary>The share of the shop's gold (start, fight pay, merchant prices) a Dice run gets, in percent.</summary>
-        public const int DICE_GOLD_PERCENT = 35;
-
-        /// <summary>How many Recruit dice a Dice run throws at once.</summary>
+        /// <summary>How many Recruit dice are thrown at once.</summary>
         public const int DICE_COUNT = 3;
 
         /// <summary>The faces on each Recruit die.</summary>
@@ -143,7 +136,7 @@ namespace Autobattler.Run
         /// <summary>The rolls (one claim or one pass each) every prep after the first gets.</summary>
         public const int DICE_ROLLS_PER_PREP = 3;
 
-        /// <summary>The rolls of the first prep, so the first fight starts with about as many units as the shop gives.</summary>
+        /// <summary>The rolls of the first prep, so the first fight starts with a full board.</summary>
         public const int DICE_FIRST_PREP_ROLLS = 7;
 
         /// <summary>The gold a new throw of the same roll costs.</summary>
@@ -152,26 +145,15 @@ namespace Autobattler.Run
         /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
         public const int CARVE_FACES = 2;
 
-        public const int SAVE_VERSION = 7;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 6;
+        public const int SAVE_VERSION = 8;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 8;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
         private static readonly int[] XP_TO_NEXT = { 2, 4, 6, 8, 10 };
 
-        // Rows are party levels 1 to 6; columns are the 1, 2 and 3 gold units.
-        private static readonly int[,] SHOP_ODDS_PERCENT =
-        {
-            { 100, 0, 0 },
-            { 75, 25, 0 },
-            { 55, 35, 10 },
-            { 40, 40, 20 },
-            { 30, 40, 30 },
-            { 25, 40, 35 },
-        };
-
-        // Dice faces cost nothing, so from level 4 they roll at lower odds than the shop: levels 4 and 5 at the shop's
-        // level 3 odds, level 6 at its level 4 odds.
+        // Rows are party levels 1 to 6; columns are the tier 1, 2 and 3 units. Dice faces cost nothing, so the odds climb
+        // slowly: levels 3 to 5 share one row.
         private static readonly int[,] DICE_ODDS_PERCENT =
         {
             { 100, 0, 0 },
@@ -194,16 +176,10 @@ namespace Autobattler.Run
             return partyLevel >= MAX_PARTY_LEVEL ? 0 : XP_TO_NEXT[partyLevel - 1];
         }
 
-        /// <summary>The chance, in percent, that a shop card is a unit of this price (1 to 3 gold) at a party level.</summary>
-        public static int ShopOddsPercent(int partyLevel, int price)
+        /// <summary>The chance, in percent, that a Recruit die face rolls a unit of this tier (1 to 3) at a party level.</summary>
+        public static int DiceOddsPercent(int partyLevel, int tier)
         {
-            return SHOP_ODDS_PERCENT[partyLevel - 1, price - 1];
-        }
-
-        /// <summary>The chance, in percent, that a Dice face rolls a unit of this price (1 to 3 gold) at a party level.</summary>
-        public static int DiceOddsPercent(int partyLevel, int price)
-        {
-            return DICE_ODDS_PERCENT[partyLevel - 1, price - 1];
+            return DICE_ODDS_PERCENT[partyLevel - 1, tier - 1];
         }
 
         /// <summary>
@@ -236,29 +212,17 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Everything a fight of the run pays: its income (<see cref="FightGold(int, FightOutcome, bool)"/>) plus what the
-        /// Cutpurses stole (<see cref="PickpocketPay"/>). A Dice run gets <see cref="DiceGold"/> of the sum, rounded once.
+        /// Cutpurses stole (<see cref="PickpocketPay"/>).
         /// </summary>
-        public static int FightPay(int floor, FightOutcome outcome, bool isBoss, int stolen, RunMode mode)
+        public static int FightPay(int floor, FightOutcome outcome, bool isBoss, int stolen)
         {
-            int shopPay = FightGold(floor, outcome, isBoss) + PickpocketPay(stolen, outcome, isBoss);
-            return mode == RunMode.Dice ? DiceGold(shopPay) : shopPay;
+            return FightGold(floor, outcome, isBoss) + PickpocketPay(stolen, outcome, isBoss);
         }
 
-        /// <summary>The gold a run starts with: 10 in the shop, its <see cref="DiceGold"/> share (4) with the dice.</summary>
-        public static int StartingGold(RunMode mode)
+        /// <summary>The gold a run starts with.</summary>
+        public static int StartingGold()
         {
-            return mode == RunMode.Dice ? DiceGold(STARTING_GOLD) : STARTING_GOLD;
-        }
-
-        /// <summary>A Dice run's share of a shop amount of gold (0 or more): <see cref="DICE_GOLD_PERCENT"/> of it, rounded to the nearest whole gold.</summary>
-        public static int DiceGold(int shopGold)
-        {
-            if (shopGold < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(shopGold));
-            }
-
-            return (shopGold * DICE_GOLD_PERCENT + PERCENT / 2) / PERCENT;
+            return STARTING_GOLD;
         }
 
         /// <summary>The hearts it costs to bring back a unit of this rank (1 to 9) that died in a loss.</summary>
@@ -312,11 +276,10 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>What the merchant asks for a rank 3 unit of a catalog price: three copies' worth, or its <see cref="DiceGold"/> share (1, 2 or 3) in a Dice run.</summary>
-        public static int MerchantPrice(int unitPrice, RunMode mode = RunMode.Shop)
+        /// <summary>What the merchant asks for a rank 3 unit of a tier (1 to 3): tier x <see cref="MERCHANT_PRICE_MULTIPLIER"/> gold.</summary>
+        public static int MerchantPrice(int unitTier)
         {
-            int shopPrice = unitPrice * MERCHANT_PRICE_MULTIPLIER;
-            return mode == RunMode.Dice ? DiceGold(shopPrice) : shopPrice;
+            return unitTier * MERCHANT_PRICE_MULTIPLIER;
         }
     }
 }

@@ -52,11 +52,11 @@ namespace Autobattler
             Current = session;
         }
 
-        /// <summary>Starts a new run of a mode and saves it at once, so Continue finds the new run and never an older one.</summary>
-        public RunState StartNew(int seed, RunMode mode = RunMode.Shop)
+        /// <summary>Starts a new run and saves it at once, so Continue finds the new run and never an older one.</summary>
+        public RunState StartNew(int seed)
         {
             Detach();
-            Active = RunState.Start(Content(), seed, mode);
+            Active = RunState.Start(Content(), seed);
             Attach();
             store.Write(Active.Save());
             return Active;

@@ -17,10 +17,10 @@ namespace Autobattler
         private readonly Button continueRun;
         private readonly Label message;
         private readonly ConfirmDialog confirm;
-        private readonly Action<RunMode> onNewRun;
+        private readonly Action onNewRun;
         private SaveStatus status;
 
-        public StartScreen(VisualElement root, ConfirmDialog confirm, Action<RunMode> onNewRun, Action onContinue, Action onOptions, Action onQuit)
+        public StartScreen(VisualElement root, ConfirmDialog confirm, Action onNewRun, Action onContinue, Action onOptions, Action onQuit)
         {
             this.confirm = confirm;
             this.onNewRun = onNewRun;
@@ -47,8 +47,8 @@ namespace Autobattler
             quit.style.display = PlatformFeatures.CanQuit ? DisplayStyle.Flex : DisplayStyle.None;
 
             modes.Q<Label>("start-mode-title").text = GameText.Get("start.mode_title");
-            SetUpModeCard("start-mode-shop", "start.mode_shop", "start.mode_shop_desc", RunMode.Shop);
-            SetUpModeCard("start-mode-dice", "start.mode_dice", "start.mode_dice_desc", RunMode.Dice);
+            SetUpModeCard("start-mode-shop", "start.mode_shop", "start.mode_shop_desc");
+            SetUpModeCard("start-mode-dice", "start.mode_dice", "start.mode_dice_desc");
             Button back = modes.Q<Button>("start-mode-back");
             back.text = GameText.Get("start.mode_back");
             back.clicked += () => ShowModes(false);
@@ -72,12 +72,12 @@ namespace Autobattler
             screen.style.display = DisplayStyle.None;
         }
 
-        private void SetUpModeCard(string cardName, string nameKey, string descriptionKey, RunMode mode)
+        private void SetUpModeCard(string cardName, string nameKey, string descriptionKey)
         {
             Button card = modes.Q<Button>(cardName);
             card.Q<Label>("start-mode-name").text = GameText.Get(nameKey);
             card.Q<Label>("start-mode-desc").text = GameText.Get(descriptionKey);
-            card.clicked += () => Choose(mode);
+            card.clicked += Choose;
         }
 
         /// <summary>Swaps the menu buttons for the mode picker, or back.</summary>
@@ -87,15 +87,15 @@ namespace Autobattler
             modes.style.display = show ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
-        private void Choose(RunMode mode)
+        private void Choose()
         {
             if (status == SaveStatus.Valid)
             {
-                confirm.Ask(GameText.Get("confirm.new_run"), GameText.Get("confirm.new_run.yes"), () => onNewRun(mode));
+                confirm.Ask(GameText.Get("confirm.new_run"), GameText.Get("confirm.new_run.yes"), () => onNewRun());
             }
             else
             {
-                onNewRun(mode);
+                onNewRun();
             }
         }
     }

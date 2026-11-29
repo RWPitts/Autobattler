@@ -204,31 +204,29 @@ namespace Autobattler.Run.Tests
         [TestCase(FightOutcome.Win)]
         [TestCase(FightOutcome.Draw)]
         [TestCase(FightOutcome.Loss)]
-        public void EveryFightGivesTwoXpAndARefreshedShop(FightOutcome outcome)
+        public void EveryFightGivesTwoXpAndANewThrow(FightOutcome outcome)
         {
             RunState run = NewRun();
-            int refreshes = 0;
-            run.Prep.OnShopRefreshed += () => refreshes++;
+            int throws = 0;
+            run.Prep.OnDiceThrown += () => throws++;
             run.MoveTo(run.Choices[0]);
             int xpBefore = TotalXp(run.Prep.Party);
 
             run.ResolveFight(outcome);
 
             Assert.That(TotalXp(run.Prep.Party) - xpBefore, Is.EqualTo(RunRules.FIGHT_XP));
-            Assert.That(refreshes, Is.EqualTo(1));
+            Assert.That(throws, Is.EqualTo(1));
         }
 
         [Test]
-        public void AFrozenShopStaysThroughTheFightButTheGoldIsStillPaid()
+        public void AWonFirstFightPaysItsFullIncomeAndGivesTheNextPrepsRolls()
         {
             RunState run = NewRun();
             run.MoveTo(run.Choices[0]);
-            run.Prep.ToggleFreeze();
-            string cards = RunTestSupport.ShopText(run.Prep);
 
             run.ResolveFight(FightOutcome.Win);
 
-            Assert.That(RunTestSupport.ShopText(run.Prep), Is.EqualTo(cards.Replace(" frozen", string.Empty)));
+            Assert.That(run.Prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_ROLLS_PER_PREP));
             Assert.That(run.Prep.Gold, Is.EqualTo(17));
         }
 

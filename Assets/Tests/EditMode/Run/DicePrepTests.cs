@@ -5,28 +5,26 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>A Dice run's prep: rolls, free claims that sell for nothing, rethrows, passes, the mode checks, the Dice gold and the dice roller.</summary>
+    /// <summary>The prep's Recruit dice: rolls, free claims, rethrows, passes, the run's gold and the dice roller.</summary>
     public class DicePrepTests
     {
         private static readonly RunContent Content = RunTestContent.Create(RunTestPlay.QuietEvent());
 
-        private static PrepState NewDicePrep(int price = 1, int gold = RICH)
+        private static PrepState NewDicePrep(int tier = 1, int gold = RICH)
         {
-            return new PrepState(UniformCatalog(price), 1, gold, RunMode.Dice);
+            return new PrepState(UniformCatalog(tier), 1, gold);
         }
 
         private static RunState NewDiceRun()
         {
-            return RunState.Start(Content, 1, RunMode.Dice);
+            return RunState.Start(Content, 1);
         }
 
         [Test]
-        public void TheFirstPrepHasFiveRollsAndAThrowButNoShop()
+        public void TheFirstPrepHasItsRollsAndAThrow()
         {
             PrepState prep = NewDicePrep();
 
-            Assert.That(prep.Mode, Is.EqualTo(RunMode.Dice));
-            Assert.That(prep.Shop, Is.Null);
             Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
@@ -106,33 +104,6 @@ namespace Autobattler.Run.Tests
             int recruitRank = RunRules.RecruitRankAtPartyLevel(prep.Party.Level);
             Assert.That(recruitRank, Is.GreaterThan(RunRules.RECRUIT_RANK));
             Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(recruitRank));
-            Assert.That(prep.Roster.Get(Bench(0)).SellPrice, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void AClaimedUnitSellsForNothing()
-        {
-            PrepState prep = NewDicePrep(price: 3, gold: 5);
-            prep.ClaimFace(0);
-
-            Assert.That(prep.SellUnit(Bench(0)), Is.EqualTo(PrepResult.Ok));
-
-            Assert.That(prep.Gold, Is.EqualTo(5));
-        }
-
-        [Test]
-        public void ABoughtUnitTrainedWithAClaimedCopyKeepsItsBoughtValue()
-        {
-            PrepState prep = NewDicePrep(price: 3);
-            CatalogEntry entry = prep.Dice.CardAt(0);
-            prep.ClaimFace(0);
-            Assert.That(prep.AcquireUnit(entry, RunRules.RECRUIT_RANK, entry.Price), Is.EqualTo(PrepResult.Ok));
-            int boughtValue = prep.Roster.Get(Bench(1)).SellPrice;
-
-            Assert.That(prep.TrainUnit(Bench(0), Bench(1)), Is.EqualTo(PrepResult.Ok));
-
-            Assert.That(boughtValue, Is.EqualTo(entry.Price));
-            Assert.That(prep.Roster.Get(Bench(1)).SellPrice, Is.EqualTo(boughtValue));
         }
 
         [Test]
@@ -241,80 +212,39 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ADiceRunRefusesShopActions()
+        public void ARunStartsWithTenGold()
         {
-            PrepState prep = NewDicePrep();
-            int version = prep.Version;
-
-            Assert.That(prep.BuyCard(0), Is.EqualTo(PrepResult.WrongMode));
-            Assert.That(prep.Reroll(), Is.EqualTo(PrepResult.WrongMode));
-            Assert.That(prep.ToggleFreeze(), Is.EqualTo(PrepResult.WrongMode));
-            Assert.That(prep.Version, Is.EqualTo(version));
+            Assert.That(RunRules.StartingGold(), Is.EqualTo(10));
+            Assert.That(NewDiceRun().Prep.Gold, Is.EqualTo(10));
         }
 
         [Test]
-        public void AShopRunRefusesDiceActions()
+        public void AFightPaysItsFullIncome()
         {
-            PrepState prep = NewPrep();
-
-            Assert.That(prep.Dice, Is.Null);
-            Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.WrongMode));
-            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.WrongMode));
-            Assert.That(prep.PassRoll(), Is.EqualTo(PrepResult.WrongMode));
-        }
-
-        [TestCase(0, 0)]
-        [TestCase(7, 2)]
-        [TestCase(10, 4)]
-        [TestCase(5, 2)]
-        [TestCase(14, 5)]
-        public void DiceGoldIsThirtyFivePercentRoundedToTheNearest(int shopGold, int expected)
-        {
-            Assert.That(RunRules.DiceGold(shopGold), Is.EqualTo(expected));
-        }
-
-        [Test]
-        public void DiceGoldRefusesANegativeAmount()
-        {
-            Assert.Throws<System.ArgumentOutOfRangeException>(() => RunRules.DiceGold(-1));
-        }
-
-        [Test]
-        public void DiceWinsPayASmallerShareOnEveryFloor()
-        {
-            int[] expected = { 2, 3, 3, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5 };
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
                 bool isBoss = floor == RunRules.BOSS_FLOOR;
-                Assert.That(RunRules.FightPay(floor, FightOutcome.Win, isBoss, 0, RunMode.Dice), Is.EqualTo(expected[floor - 1]), "floor " + floor);
-                Assert.That(RunRules.FightPay(floor, FightOutcome.Win, isBoss, 0, RunMode.Shop), Is.EqualTo(RunRules.FightGold(floor, FightOutcome.Win, isBoss)));
+                Assert.That(RunRules.FightPay(floor, FightOutcome.Win, isBoss, 0), Is.EqualTo(RunRules.FightGold(floor, FightOutcome.Win, isBoss)), "floor " + floor);
             }
-        }
 
-        [Test]
-        public void ADiceRunStartsWithFourGoldAndIsPaidItsShareAfterAFight()
-        {
             RunState run = NewDiceRun();
-            Assert.That(run.Prep.Gold, Is.EqualTo(4));
-            Assert.That(RunRules.StartingGold(RunMode.Shop), Is.EqualTo(RunRules.STARTING_GOLD));
-
             MapStop stop = RunTestPlay.GoTo(run, StopType.Fight);
             int gold = run.Prep.Gold;
             run.ResolveFight(FightOutcome.Win);
 
-            Assert.That(run.Prep.Gold - gold, Is.EqualTo(RunRules.FightPay(stop.Id.Floor, FightOutcome.Win, false, 0, RunMode.Dice)));
+            Assert.That(run.Prep.Gold - gold, Is.EqualTo(System.Math.Min(4 + stop.Id.Floor, 12) + 2));
         }
 
-        [TestCase(1, 1)]
-        [TestCase(2, 2)]
-        [TestCase(3, 3)]
-        public void DiceMerchantPricesAreOneTwoAndThreeGold(int unitPrice, int expected)
+        [TestCase(1, 3)]
+        [TestCase(2, 6)]
+        [TestCase(3, 9)]
+        public void MerchantPricesAreThreeGoldPerTier(int tier, int expected)
         {
-            Assert.That(RunRules.MerchantPrice(unitPrice, RunMode.Dice), Is.EqualTo(expected));
+            Assert.That(RunRules.MerchantPrice(tier), Is.EqualTo(expected));
         }
 
         [Test]
-        public void TheDiceMerchantAsksTheDicePrices()
+        public void TheMerchantAsksThreeGoldPerTier()
         {
             RunState run = NewDiceRun();
             RunTestPlay.GoTo(run, StopType.Merchant);
@@ -322,7 +252,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Offers, Is.Not.Empty);
             foreach (UnitOffer offer in run.Offers)
             {
-                Assert.That(offer.Price, Is.EqualTo(RunRules.MerchantPrice(offer.Entry.Price, RunMode.Dice)));
+                Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Tier));
             }
         }
 

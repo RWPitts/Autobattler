@@ -6,31 +6,31 @@ namespace Autobattler.Run.Tests
 {
     internal static class RunTestSupport
     {
-        /// <summary>Enough gold that a test can reroll as often as it likes.</summary>
+        /// <summary>Enough gold that a test can rethrow as often as it likes.</summary>
         public const int RICH = 100000;
 
-        /// <summary>One unit per class, all at the same price, named after the class (so every card the shop shows has that price).</summary>
-        public static UnitCatalog UniformCatalog(int price = 1)
+        /// <summary>One unit per class, all at the same tier, named after the class (so every face the dice show has that tier).</summary>
+        public static UnitCatalog UniformCatalog(int tier = 1)
         {
             var entries = new List<CatalogEntry>();
             for (int i = 0; i < RunRules.CLASS_COUNT; i++)
             {
                 var unitClass = (UnitClass)i;
-                entries.Add(new CatalogEntry(unitClass.ToString(), price, unitClass));
+                entries.Add(new CatalogEntry(unitClass.ToString(), tier, unitClass));
             }
 
             return new UnitCatalog(entries);
         }
 
-        /// <summary>Every class has a 1, a 2 and a 3 gold unit (ids such as Paladin1, Paladin2, Paladin3).</summary>
+        /// <summary>Every class has a tier 1, 2 and 3 unit (ids such as Paladin1, Paladin2, Paladin3).</summary>
         public static UnitCatalog TieredCatalog()
         {
             return RunTestContent.TieredUnits();
         }
 
-        public static PrepState NewPrep(int price = 1, int seed = 1, int gold = RICH)
+        public static PrepState NewPrep(int tier = 1, int seed = 1, int gold = RICH)
         {
-            return new PrepState(UniformCatalog(price), seed, gold);
+            return new PrepState(UniformCatalog(tier), seed, gold);
         }
 
         /// <summary>The id of the unit of the run's n-th class (0 to 5) in a uniform catalog.</summary>
@@ -39,37 +39,37 @@ namespace Autobattler.Run.Tests
             return prep.Classes[rotationIndex].ToString();
         }
 
-        /// <summary>Rerolls until a card with this id shows, and returns that card's index.</summary>
-        public static int FindCard(PrepState prep, string id)
+        /// <summary>Throws the dice again (free, using no roll) until a die shows a unit with this id, and returns that unit.</summary>
+        public static CatalogEntry FindFace(PrepState prep, string id)
         {
             for (int attempt = 0; attempt < 1000; attempt++)
             {
-                for (int card = 0; card < RunRules.SHOP_SIZE; card++)
+                for (int die = 0; die < RunRules.DICE_COUNT; die++)
                 {
-                    if (prep.Shop.CardAt(card)?.Id == id)
+                    if (prep.Dice.CardAt(die)?.Id == id)
                     {
-                        return card;
+                        return prep.Dice.CardAt(die);
                     }
                 }
 
-                Assert.That(prep.Reroll(), Is.EqualTo(PrepResult.Ok));
+                prep.Dice.Throw(prep.Party.Level);
             }
 
-            Assert.Fail("The shop never showed " + id);
-            return -1;
+            Assert.Fail("The dice never showed " + id);
+            return null;
         }
 
-        /// <summary>Rerolls until a card with this id shows, then tries to buy it and returns that result.</summary>
-        public static PrepResult BuyUnit(PrepState prep, string id)
+        /// <summary>Takes in a unit with this id for free at the party level's recruit rank, as a claim does but without using a roll, and returns the result.</summary>
+        public static PrepResult RecruitUnit(PrepState prep, string id)
         {
-            return prep.BuyCard(FindCard(prep, id));
+            return prep.AcquireUnit(FindFace(prep, id), RunRules.RecruitRankAtPartyLevel(prep.Party.Level), 0);
         }
 
-        public static void BuyUnits(PrepState prep, string id, int count)
+        public static void RecruitUnits(PrepState prep, string id, int count)
         {
             for (int i = 0; i < count; i++)
             {
-                Assert.That(BuyUnit(prep, id), Is.EqualTo(PrepResult.Ok));
+                Assert.That(RecruitUnit(prep, id), Is.EqualTo(PrepResult.Ok));
             }
         }
 
@@ -79,7 +79,7 @@ namespace Autobattler.Run.Tests
             int[] rotationIndexes = { 0, 1, 2, 3, 4, 5, 0, 1 };
             foreach (int index in rotationIndexes)
             {
-                Assert.That(BuyUnit(prep, UnitId(prep, index)), Is.EqualTo(PrepResult.Ok));
+                Assert.That(RecruitUnit(prep, UnitId(prep, index)), Is.EqualTo(PrepResult.Ok));
             }
         }
 
@@ -107,16 +107,16 @@ namespace Autobattler.Run.Tests
             return count;
         }
 
-        /// <summary>The shop as text: the three card ids ("-" for an empty slot) and whether it is frozen.</summary>
-        public static string ShopText(PrepState prep)
+        /// <summary>The dice as text: the unit id each die shows ("-" for none) and the rolls left.</summary>
+        public static string DiceText(PrepState prep)
         {
             var ids = new List<string>();
-            for (int card = 0; card < RunRules.SHOP_SIZE; card++)
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
-                ids.Add(prep.Shop.CardAt(card)?.Id ?? "-");
+                ids.Add(prep.Dice.CardAt(die)?.Id ?? "-");
             }
 
-            return string.Join(",", ids) + (prep.Shop.IsFrozen ? " frozen" : "");
+            return string.Join(",", ids) + " rolls " + prep.Dice.RollsLeft;
         }
 
         public static void MoveOk(PrepState prep, Slot from, Slot to)

@@ -1,9 +1,9 @@
 namespace Autobattler.Run
 {
     /// <summary>One labelled matchup and what the first side did in it.</summary>
-    public sealed class CostMatchup
+    public sealed class TierMatchup
     {
-        public CostMatchup(string label, TrialTally tally)
+        public TierMatchup(string label, TrialTally tally)
         {
             Label = label;
             Tally = tally;

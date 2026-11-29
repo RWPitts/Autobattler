@@ -28,21 +28,10 @@ namespace Autobattler
             feedback = prepFeedback;
         }
 
-        public PrepResult Buy(int cardIndex)
-        {
-            PrepResult result = Report(state.BuyCard(cardIndex));
-            if (result == PrepResult.Ok)
-            {
-                feedback?.CardBought();
-            }
-
-            return result;
-        }
-
-        public PrepResult Sell(Slot slot)
+        public PrepResult Release(Slot slot)
         {
             OwnedUnit unit = state.Roster.Get(slot);
-            PrepResult result = Report(state.SellUnit(slot));
+            PrepResult result = Report(state.ReleaseUnit(slot));
             if (result == PrepResult.Ok)
             {
                 feedback?.Sold(slot, unit);
@@ -96,18 +85,6 @@ namespace Autobattler
             return result;
         }
 
-        public PrepResult Reroll()
-        {
-            feedback?.RerollStarting();
-            PrepResult result = Report(state.Reroll());
-            if (result != PrepResult.Ok)
-            {
-                feedback?.RerollRefused();
-            }
-
-            return result;
-        }
-
         public PrepResult BuyXp()
         {
             PrepResult result = Report(state.BuyXp());
@@ -117,12 +94,6 @@ namespace Autobattler
             }
 
             return result;
-        }
-
-        public void ToggleFreeze()
-        {
-            state.ToggleFreeze();
-            feedback?.FreezeToggled();
         }
 
         /// <summary>Claims the unit a Recruit die shows, for free; the claim effect plays from the state's event.</summary>

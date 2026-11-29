@@ -56,11 +56,5 @@ namespace Autobattler.Run
         {
             return Advance(1, 0, totalXp).Rank;
         }
-
-        /// <summary>What selling a unit of this catalog price and rank returns: price x (rank + 3) / 4, rounded down.</summary>
-        public static int SellPrice(int price, int rank)
-        {
-            return price * (rank + RunRules.SELL_RANK_OFFSET) / RunRules.SELL_RANK_DIVISOR;
-        }
     }
 }

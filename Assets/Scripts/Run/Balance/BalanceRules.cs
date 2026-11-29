@@ -12,9 +12,6 @@ namespace Autobattler.Run
         /// <summary>A matchup is won when at least this many of its trials are won (a majority).</summary>
         public const int WIN_TRIALS = 3;
 
-        /// <summary>The share of a player's gold that ends up in units (the rest goes on rerolls, XP and spare copies).</summary>
-        public const int UNIT_SPEND_PERCENT = 70;
-
         /// <summary>The XP a unit that is fielded for a won fight earns: 2 for being on the board and 1 for the win.</summary>
         public const int WON_FIGHT_UNIT_XP = RunRules.FIGHT_UNIT_XP + RunRules.WIN_UNIT_XP;
 
@@ -30,10 +27,13 @@ namespace Autobattler.Run
         /// <summary>The seed the random boards are derived from: the same boards on every report, the same for every group on a floor.</summary>
         public const int RANDOM_BOARD_SEED = 4004;
 
-        /// <summary>The most shop cards a random board rolls while it fills its slots, so a shop with nothing affordable left stops.</summary>
-        public const int RANDOM_BOARD_MAX_ROLLS = 200;
+        /// <summary>
+        /// Placeholder share of the income a typical player spends on recruiting (XP and rethrows); the rest stands for
+        /// gear, which is not built yet. QA sets it.
+        /// </summary>
+        public const int RECRUIT_SPEND_PERCENT = 35;
 
-        /// <summary>The share of a Dice run's gold a typical player spends on XP; the rest goes on rethrows.</summary>
+        /// <summary>The share of the recruiting gold a typical player spends on XP; the rest goes on rethrows.</summary>
         public const int DICE_XP_SPEND_PERCENT = 50;
     }
 }

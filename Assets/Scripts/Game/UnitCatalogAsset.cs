@@ -32,7 +32,7 @@ namespace Autobattler
                     throw new System.InvalidOperationException("The unit catalog " + name + " has an empty slot.");
                 }
 
-                entries.Add(new CatalogEntry(unit.NameKey, unit.Cost, unit.UnitClass));
+                entries.Add(new CatalogEntry(unit.NameKey, unit.Tier, unit.UnitClass));
             }
 
             return new UnitCatalog(entries);

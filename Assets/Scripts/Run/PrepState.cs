@@ -5,37 +5,25 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The player's prep screen state: gold, party level, shop or Recruit dice (by the <see cref="RunMode"/>), bench and
-    /// board (every unit with its own rank and XP). Every change goes through its methods, which return a
+    /// The player's prep screen state: gold, party level, the Recruit dice, bench and board (every unit with its own
+    /// rank and XP). Every change goes through its methods, which return a
     /// <see cref="PrepResult"/> (nothing changes unless it is Ok). All randomness comes from one seeded generator, so the
-    /// same seed and the same actions always give the same shops and throws.
+    /// same seed and the same actions always give the same throws.
     /// </summary>
     public sealed class PrepState
     {
         private readonly SeededRandom random;
-        private readonly Shop shop;
         private readonly DiceTray dice;
         private readonly Roster roster = new Roster();
         private readonly PartyLevel party = new PartyLevel();
 
-        /// <param name="seed">Seeds the class rotation and every shop roll or dice throw of the run.</param>
-        /// <param name="mode">Shop runs buy units from the shop; Dice runs claim them from the Recruit dice, which get <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls at the first prep.</param>
-        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0, RunMode mode = RunMode.Shop)
+        /// <param name="seed">Seeds the class rotation and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
+        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0)
         {
             random = new SeededRandom(seed);
             Classes = ClassRotation.Pick(random);
-            Mode = mode;
-            if (mode == RunMode.Dice)
-            {
-                dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes));
-                dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
-            }
-            else
-            {
-                shop = new Shop(new ShopRoller(catalog, Classes), random);
-                shop.Refresh(party.Level);
-            }
-
+            dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes));
+            dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
             Gold = startingGold;
         }
 
@@ -44,17 +32,8 @@ namespace Autobattler.Run
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
-            Mode = PrepSaveReader.ReadMode(data);
-            if (Mode == RunMode.Dice)
-            {
-                dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes));
-                PrepSaveReader.ReadThrow(dice, catalog, data);
-            }
-            else
-            {
-                shop = new Shop(new ShopRoller(catalog, Classes), random);
-                shop.Restore(PrepSaveReader.ReadShopCards(catalog, data), data.shopFrozen);
-            }
+            dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes));
+            PrepSaveReader.ReadThrow(dice, catalog, data);
 
             PrepSaveReader.ReadParty(party, data);
             PrepSaveReader.ReadUnits(roster, catalog, data);
@@ -64,8 +43,8 @@ namespace Autobattler.Run
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
         public event Action OnChanged;
 
-        /// <summary>Raised after <see cref="OnChanged"/> when a bought or received unit (<see cref="AcquireUnit"/>) took a bench slot.</summary>
-        public event Action<Slot> OnUnitBought;
+        /// <summary>Raised after <see cref="OnChanged"/> when a claimed or received unit (<see cref="ClaimFace"/>, <see cref="AcquireUnit"/>) took a bench slot.</summary>
+        public event Action<Slot> OnUnitJoined;
 
         /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>), so a screen can show what happened.</summary>
         public event Action<TrainInfo> OnTrained;
@@ -79,13 +58,10 @@ namespace Autobattler.Run
         /// <summary>Raised after <see cref="OnChanged"/> with the new level whenever the party level goes up.</summary>
         public event Action<int> OnLeveledUp;
 
-        /// <summary>Raised after <see cref="OnChanged"/> when the shop shows new cards: a reroll, or the free refresh after a fight (not while frozen).</summary>
-        public event Action OnShopRefreshed;
-
         /// <summary>Raised after <see cref="OnChanged"/> when the Recruit dice show a new throw: a rethrow, the next roll after a claim or a pass, or a new prep's first throw.</summary>
         public event Action OnDiceThrown;
 
-        /// <summary>Raised after <see cref="OnUnitBought"/> with the die (0 to 2) whose face was claimed.</summary>
+        /// <summary>Raised after <see cref="OnUnitJoined"/> with the die (0 to 2) whose face was claimed.</summary>
         public event Action<int> OnFaceClaimed;
 
         /// <summary>Raised after <see cref="OnChanged"/> when a roll was passed without a claim.</summary>
@@ -96,70 +72,22 @@ namespace Autobattler.Run
 
         public int Gold { get; private set; }
 
-        /// <summary>The 6 classes whose units this run's shop sells.</summary>
+        /// <summary>The 6 classes whose units this run's dice show.</summary>
         public IReadOnlyList<UnitClass> Classes { get; }
-
-        /// <summary>How this run recruits: from the shop or from the Recruit dice.</summary>
-        public RunMode Mode { get; }
 
         public PartyLevel Party => party;
 
-        /// <summary>The shop of a Shop run; null in a Dice run.</summary>
-        public Shop Shop => shop;
-
-        /// <summary>The Recruit dice of a Dice run; null in a Shop run.</summary>
+        /// <summary>The Recruit dice, the only way prep recruits units.</summary>
         public DiceTray Dice => dice;
 
         public Roster Roster => roster;
 
-        /// <summary>Buys a shop card (0 to 2) into the first free bench slot, as a new unit of its own even when a copy is owned; the card slot stays empty until the next refresh.</summary>
-        public PrepResult BuyCard(int cardIndex)
-        {
-            if (Mode != RunMode.Shop)
-            {
-                return PrepResult.WrongMode;
-            }
-
-            if (cardIndex < 0 || cardIndex >= RunRules.SHOP_SIZE)
-            {
-                return PrepResult.InvalidCard;
-            }
-
-            CatalogEntry card = shop.CardAt(cardIndex);
-            if (card == null)
-            {
-                return PrepResult.EmptyCard;
-            }
-
-            if (Gold < card.Price)
-            {
-                return PrepResult.NotEnoughGold;
-            }
-
-            if (!roster.HasFreeBenchSlot)
-            {
-                return PrepResult.BenchFull;
-            }
-
-            Gold -= card.Price;
-            shop.TakeCard(cardIndex);
-            int recruitRank = RunRules.RecruitRankAtPartyLevel(party.Level);
-            int? sellPriceLimit = recruitRank > RunRules.RECRUIT_RANK ? card.Price : (int?)null;
-            TakeIn(new OwnedUnit(card, recruitRank, sellPriceLimit: sellPriceLimit));
-            return PrepResult.Ok;
-        }
-
         /// <summary>
         /// Claims the unit a die (0 to 2) shows in the current throw, for free, into the first free bench slot. It joins at
-        /// the recruit rank and sells for nothing. It uses up a roll, and the dice are thrown again at once while rolls are left.
+        /// the recruit rank. It uses up a roll, and the dice are thrown again at once while rolls are left.
         /// </summary>
         public PrepResult ClaimFace(int die)
         {
-            if (Mode != RunMode.Dice)
-            {
-                return PrepResult.WrongMode;
-            }
-
             if (die < 0 || die >= RunRules.DICE_COUNT)
             {
                 return PrepResult.InvalidCard;
@@ -182,7 +110,7 @@ namespace Autobattler.Run
             }
 
             dice.UseRoll(party.Level);
-            TakeIn(new OwnedUnit(card, RunRules.RecruitRankAtPartyLevel(party.Level), sellPriceLimit: 0));
+            TakeIn(new OwnedUnit(card, RunRules.RecruitRankAtPartyLevel(party.Level)));
             OnFaceClaimed?.Invoke(die);
             RaiseIfThrown();
             return PrepResult.Ok;
@@ -191,11 +119,6 @@ namespace Autobattler.Run
         /// <summary>Pays <see cref="RunRules.RETHROW_COST"/> gold for a new throw of the same roll; the rolls left stay the same.</summary>
         public PrepResult Rethrow()
         {
-            if (Mode != RunMode.Dice)
-            {
-                return PrepResult.WrongMode;
-            }
-
             if (dice.RollsLeft == 0)
             {
                 return PrepResult.NoRollsLeft;
@@ -216,11 +139,6 @@ namespace Autobattler.Run
         /// <summary>Uses up a roll without claiming anything; the dice are thrown again at once while rolls are left.</summary>
         public PrepResult PassRoll()
         {
-            if (Mode != RunMode.Dice)
-            {
-                return PrepResult.WrongMode;
-            }
-
             if (dice.RollsLeft == 0)
             {
                 return PrepResult.NoRollsLeft;
@@ -234,10 +152,9 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Takes in a unit that did not come from the shop (an elite reward, the merchant, an event). It costs
+        /// Takes in a unit that did not come from the dice (an elite reward, the merchant, an event). It costs
         /// <paramref name="price"/> gold (0 when free) and joins at the given rank. It needs a free bench slot. Raises
-        /// the same events as a bought card. Above the opening recruit rank it never sells for more than it cost, or than
-        /// its base price when it was free.
+        /// the same events as a claimed face.
         /// </summary>
         public PrepResult AcquireUnit(CatalogEntry entry, int rank, int price)
         {
@@ -257,13 +174,12 @@ namespace Autobattler.Run
             }
 
             Gold -= price;
-            int? sellPriceLimit = rank > RunRules.RECRUIT_RANK ? (price > 0 ? price : entry.Price) : (int?)null;
-            TakeIn(new OwnedUnit(entry, rank, sellPriceLimit: sellPriceLimit));
+            TakeIn(new OwnedUnit(entry, rank));
             return PrepResult.Ok;
         }
 
-        /// <summary>Sells the unit in a slot for its price scaled by its rank: price x (rank + 3) / 4, rounded down.</summary>
-        public PrepResult SellUnit(Slot slot)
+        /// <summary>Releases the unit in a slot: it leaves the party and gives nothing back.</summary>
+        public PrepResult ReleaseUnit(Slot slot)
         {
             PrepResult check = Roster.Validate(slot);
             if (check != PrepResult.Ok)
@@ -278,7 +194,6 @@ namespace Autobattler.Run
             }
 
             roster.Remove(slot);
-            Gold += unit.SellPrice;
             NotifyChanged();
             return PrepResult.Ok;
         }
@@ -368,39 +283,6 @@ namespace Autobattler.Run
             return unit.CanPromote ? PrepResult.Ok : PrepResult.NotPromotable;
         }
 
-        /// <summary>Pays for 3 new cards; it clears the freeze.</summary>
-        public PrepResult Reroll()
-        {
-            if (Mode != RunMode.Shop)
-            {
-                return PrepResult.WrongMode;
-            }
-
-            if (Gold < RunRules.REROLL_COST)
-            {
-                return PrepResult.NotEnoughGold;
-            }
-
-            Gold -= RunRules.REROLL_COST;
-            shop.Reroll(party.Level);
-            NotifyChanged();
-            OnShopRefreshed?.Invoke();
-            return PrepResult.Ok;
-        }
-
-        /// <summary>Freezes or unfreezes the shop. It only fails in a Dice run, which has no shop.</summary>
-        public PrepResult ToggleFreeze()
-        {
-            if (Mode != RunMode.Shop)
-            {
-                return PrepResult.WrongMode;
-            }
-
-            shop.ToggleFreeze();
-            NotifyChanged();
-            return PrepResult.Ok;
-        }
-
         /// <summary>Pays 4 gold for 4 XP. Refused (and free) at the maximum party level.</summary>
         public PrepResult BuyXp()
         {
@@ -431,26 +313,17 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win), then a free shop refresh
-        /// (unless frozen), or in a Dice run the next prep's <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their
-        /// first throw. Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
+        /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win), then the next prep's
+        /// <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their first throw. Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
         /// different amounts.
         /// </summary>
-        /// <param name="grantRolls">False gives a Dice run no rolls for the next prep (a boss retry).</param>
+        /// <param name="grantRolls">False gives no rolls for the next prep (a boss retry).</param>
         public void CompleteFight(FightOutcome outcome, bool grantRolls = true)
         {
             int levelBefore = party.Level;
-            bool wasFrozen = shop != null && shop.IsFrozen;
             party.AddXp(RunRules.FIGHT_XP);
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
-            if (Mode == RunMode.Dice)
-            {
-                dice.StartRolls(grantRolls ? RunRules.DICE_ROLLS_PER_PREP : 0, party.Level);
-            }
-            else
-            {
-                shop.Refresh(party.Level);
-            }
+            dice.StartRolls(grantRolls ? RunRules.DICE_ROLLS_PER_PREP : 0, party.Level);
 
             NotifyChanged();
             RaiseIfLeveledUp(levelBefore);
@@ -459,14 +332,7 @@ namespace Autobattler.Run
                 OnRankedUp?.Invoke(slot, rank);
             }
 
-            if (Mode == RunMode.Dice)
-            {
-                RaiseIfThrown();
-            }
-            else if (!wasFrozen)
-            {
-                OnShopRefreshed?.Invoke();
-            }
+            RaiseIfThrown();
         }
 
         public void AddGold(int amount)
@@ -505,7 +371,7 @@ namespace Autobattler.Run
             return TeamBuilder.Build(roster, definitionOf);
         }
 
-        /// <summary>Everything that has to be saved so that <see cref="Restore"/> gives back the same state, shop and random numbers included.</summary>
+        /// <summary>Everything that has to be saved so that <see cref="Restore"/> gives back the same state, dice and random numbers included.</summary>
         public PrepSaveData Save()
         {
             return PrepSaveWriter.Write(this, random.State);
@@ -528,7 +394,7 @@ namespace Autobattler.Run
         {
             Slot landed = roster.Add(unit);
             NotifyChanged();
-            OnUnitBought?.Invoke(landed);
+            OnUnitJoined?.Invoke(landed);
         }
 
         private List<(Slot Slot, int Rank)> GiveBoardXp(FightOutcome outcome)

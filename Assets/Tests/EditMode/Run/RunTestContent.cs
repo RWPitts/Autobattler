@@ -13,7 +13,7 @@ namespace Autobattler.Run.Tests
             for (int i = 0; i < RunRules.CLASS_COUNT; i++)
             {
                 var unitClass = (UnitClass)i;
-                for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
+                for (int price = 1; price <= RunRules.TIERS; price++)
                 {
                     entries.Add(new CatalogEntry(unitClass + price.ToString(), price, unitClass));
                 }

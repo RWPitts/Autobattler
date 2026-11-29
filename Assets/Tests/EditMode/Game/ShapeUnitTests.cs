@@ -41,12 +41,12 @@ namespace Autobattler.Tests
         [TestCase("sharpshooter", UnitClass.Ranger, 3)]
         [TestCase("hexer", UnitClass.Warlock, 2)]
         [TestCase("plaguebringer", UnitClass.Warlock, 3)]
-        public void EachUnitHasItsClassAndPrice(string name, UnitClass unitClass, int cost)
+        public void EachUnitHasItsClassAndTier(string name, UnitClass unitClass, int tier)
         {
             UnitAsset entry = catalog.Get("unit." + name + ".name");
 
             Assert.That(entry.UnitClass, Is.EqualTo(unitClass));
-            Assert.That(entry.Cost, Is.EqualTo(cost));
+            Assert.That(entry.Tier, Is.EqualTo(tier));
             Assert.That(table.Get("unit." + name + ".name", "en"), Is.Not.StartWith("#"), "the unit has a name in Text.csv");
         }
 
@@ -113,7 +113,7 @@ namespace Autobattler.Tests
                 Assert.IsTrue(library.Contains(name), name);
             }
 
-            Assert.That(catalog.Get("unit.stormcaller.name").Cost, Is.EqualTo(2));
+            Assert.That(catalog.Get("unit.stormcaller.name").Tier, Is.EqualTo(2));
         }
 
         [Test]

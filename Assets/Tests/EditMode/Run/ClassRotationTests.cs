@@ -44,18 +44,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ARunsShopOnlySellsItsSixClasses()
+        public void ARunsDiceOnlyShowItsSixClasses()
         {
             PrepState prep = RunTestSupport.NewPrep(seed: 5);
             var rotation = new HashSet<UnitClass>(prep.Classes);
             var seen = new HashSet<UnitClass>();
 
-            for (int reroll = 0; reroll < 300; reroll++)
+            for (int rethrow = 0; rethrow < 300; rethrow++)
             {
-                prep.Reroll();
-                for (int card = 0; card < RunRules.SHOP_SIZE; card++)
+                prep.Dice.Throw(prep.Party.Level);
+                for (int die = 0; die < RunRules.DICE_COUNT; die++)
                 {
-                    UnitClass unitClass = prep.Shop.CardAt(card).Class;
+                    UnitClass unitClass = prep.Dice.CardAt(die).Class;
                     Assert.That(rotation, Does.Contain(unitClass));
                     seen.Add(unitClass);
                 }

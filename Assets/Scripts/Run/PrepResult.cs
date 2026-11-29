@@ -16,9 +16,6 @@ namespace Autobattler.Run
         NotSameUnit,
         MaxRank,
 
-        /// <summary>The action belongs to the other run mode (a shop action in a Dice run, or a dice action in a Shop run).</summary>
-        WrongMode,
-
         /// <summary>The Recruit dice have no rolls left this prep.</summary>
         NoRollsLeft,
 

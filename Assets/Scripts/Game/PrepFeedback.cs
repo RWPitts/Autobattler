@@ -28,9 +28,7 @@ namespace Autobattler
         private readonly HealEffect healEffect;
         private readonly LevelUpEffect levelUpEffect;
 
-        private List<VisualElement> outgoingCards;
         private bool isLevelUpPending;
-        private bool isShopRefreshPending;
 
         public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings)
         {
@@ -49,11 +47,10 @@ namespace Autobattler
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
             Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
 
-            loop.State.OnUnitBought += HandleUnitBought;
+            loop.State.OnUnitJoined += HandleUnitBought;
             loop.State.OnTrained += HandleTrained;
             loop.State.OnRankedUp += HandleRankedUp;
             loop.State.OnLeveledUp += HandleLeveledUp;
-            loop.State.OnShopRefreshed += HandleShopRefreshed;
         }
 
         /// <summary>The juice of a Dice run's Recruit dice.</summary>
@@ -67,11 +64,10 @@ namespace Autobattler
                 return;
             }
 
-            loop.State.OnUnitBought -= HandleUnitBought;
+            loop.State.OnUnitJoined -= HandleUnitBought;
             loop.State.OnTrained -= HandleTrained;
             loop.State.OnRankedUp -= HandleRankedUp;
             loop.State.OnLeveledUp -= HandleLeveledUp;
-            loop.State.OnShopRefreshed -= HandleShopRefreshed;
         }
 
         /// <summary>The prep screen has just appeared: play what happened while it was hidden (a level-up or a new shop after the fight).</summary>
@@ -83,19 +79,7 @@ namespace Autobattler
                 levelUpEffect.Play();
             }
 
-            if (isShopRefreshPending)
-            {
-                isShopRefreshPending = false;
-                PlayNewCards();
-            }
-
             Dice.PrepShown();
-        }
-
-        /// <summary>A card was bought.</summary>
-        public void CardBought()
-        {
-            sounds.Play(SoundCue.Coin);
         }
 
         /// <summary>A unit was sold.</summary>
@@ -103,7 +87,7 @@ namespace Autobattler
         {
             sounds.Play(SoundCue.CoinSell);
             UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
-            sellEffect.Play(views.RectOf(slot), asset.PortraitSprite, asset.IconTint(loop.PlayerColor), unit.SellPrice);
+            sellEffect.Play(views.RectOf(slot), asset.PortraitSprite, asset.IconTint(loop.PlayerColor), 0);
         }
 
         /// <summary>A Wounded unit was healed: a green flash over it, a sound (the hearts counter dips on its own as the redraw shows the new number).</summary>
@@ -128,29 +112,6 @@ namespace Autobattler
             if (loop.State.Roster.Get(from) != null)
             {
                 views.Squash(from);
-            }
-        }
-
-        /// <summary>Call just before a reroll: the cards now showing are copied so they can slide away.</summary>
-        public void RerollStarting()
-        {
-            DiscardOutgoingCards();
-            outgoingCards = shop.CopyCards(effects);
-        }
-
-        /// <summary>The reroll was refused: the copies of the cards are not needed.</summary>
-        public void RerollRefused()
-        {
-            DiscardOutgoingCards();
-        }
-
-        public void FreezeToggled()
-        {
-            sounds.Play(SoundCue.Ice);
-            shop.PopButton(shop.FreezeButton);
-            if (loop.State.Shop.IsFrozen)
-            {
-                shop.SparkleCards(effects);
             }
         }
 
@@ -220,46 +181,6 @@ namespace Autobattler
             }
 
             levelUpEffect.Play();
-        }
-
-        private void HandleShopRefreshed()
-        {
-            if (outgoingCards != null)
-            {
-                shop.SlideOut(effects, outgoingCards);
-                outgoingCards = null;
-                PlayNewCards();
-                return;
-            }
-
-            if (loop.Phase != BattlePhase.Prep)
-            {
-                isShopRefreshPending = true;
-                return;
-            }
-
-            PlayNewCards();
-        }
-
-        private void PlayNewCards()
-        {
-            sounds.Play(SoundCue.Shuffle);
-            shop.SlideIn();
-        }
-
-        private void DiscardOutgoingCards()
-        {
-            if (outgoingCards == null)
-            {
-                return;
-            }
-
-            foreach (VisualElement copy in outgoingCards)
-            {
-                effects.Discard(copy);
-            }
-
-            outgoingCards = null;
         }
     }
 }

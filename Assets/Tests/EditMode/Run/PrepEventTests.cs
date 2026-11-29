@@ -4,13 +4,12 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The events a screen listens to for what a prep action did (a landing, a training, a rank-up, a level-up, a new shop), and the no-change move check.</summary>
+    /// <summary>The events a screen listens to for what a prep action did (a landing, a training, a rank-up, a level-up), and the no-change move check.</summary>
     public class PrepEventTests
     {
         private readonly List<Slot> bought = new List<Slot>();
         private readonly List<TrainInfo> trained = new List<TrainInfo>();
         private readonly List<int> levelUps = new List<int>();
-        private int shopRefreshes;
 
         [SetUp]
         public void ClearLogs()
@@ -18,15 +17,14 @@ namespace Autobattler.Run.Tests
             bought.Clear();
             trained.Clear();
             levelUps.Clear();
-            shopRefreshes = 0;
         }
 
         [Test]
-        public void ABuyIntoAFreeSlotReportsThatSlotAndNoTraining()
+        public void ARecruitIntoAFreeSlotReportsThatSlotAndNoTraining()
         {
             PrepState prep = Listen(NewPrep());
 
-            BuyUnits(prep, UnitId(prep, 0), 2);
+            RecruitUnits(prep, UnitId(prep, 0), 2);
 
             Assert.That(bought, Is.EqualTo(new[] { Bench(0), Bench(1) }));
             Assert.That(trained, Is.Empty);
@@ -37,7 +35,7 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = Listen(NewPrep());
 
-            BuyUnits(prep, UnitId(prep, 0), 3);
+            RecruitUnits(prep, UnitId(prep, 0), 3);
 
             Assert.That(bought, Is.EqualTo(new[] { Bench(0), Bench(1), Bench(2) }));
             Assert.That(trained, Is.Empty, "copies wait on the bench until the player trains with them");
@@ -48,7 +46,7 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = NewPrep();
             string id = UnitId(prep, 0);
-            BuyUnits(prep, id, 2);
+            RecruitUnits(prep, id, 2);
             MoveOk(prep, Bench(0), Board(2, 1));
             Listen(prep);
 
@@ -69,14 +67,12 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = Listen(NewPrep(gold: 0));
 
-            prep.BuyCard(0);
-            prep.Reroll();
+            prep.Rethrow();
             prep.BuyXp();
 
             Assert.That(bought, Is.Empty);
             Assert.That(trained, Is.Empty);
             Assert.That(levelUps, Is.Empty);
-            Assert.That(shopRefreshes, Is.EqualTo(0));
         }
 
         [Test]
@@ -92,36 +88,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void CompletingAFightReportsALevelUpAndAFreshShop()
+        public void CompletingAFightReportsALevelUp()
         {
             PrepState prep = Listen(NewPrep());
 
             prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(levelUps, Is.EqualTo(new[] { 2 }));
-            Assert.That(shopRefreshes, Is.EqualTo(1));
-        }
-
-        [Test]
-        public void CompletingAFightWithAFrozenShopReportsNoFreshShop()
-        {
-            PrepState prep = Listen(NewPrep());
-            prep.ToggleFreeze();
-
-            prep.CompleteFight(FightOutcome.Win);
-
-            Assert.That(shopRefreshes, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void ARerollReportsAFreshShop()
-        {
-            PrepState prep = Listen(NewPrep());
-
-            prep.Reroll();
-            prep.Reroll();
-
-            Assert.That(shopRefreshes, Is.EqualTo(2));
         }
 
         [Test]
@@ -130,7 +103,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep();
             for (int i = 0; i < 4; i++)
             {
-                Assert.That(BuyUnit(prep, UnitId(prep, i)), Is.EqualTo(PrepResult.Ok));
+                Assert.That(RecruitUnit(prep, UnitId(prep, i)), Is.EqualTo(PrepResult.Ok));
             }
 
             MoveOk(prep, Bench(0), Board(0, 0));
@@ -148,10 +121,9 @@ namespace Autobattler.Run.Tests
 
         private PrepState Listen(PrepState prep)
         {
-            prep.OnUnitBought += slot => bought.Add(slot);
+            prep.OnUnitJoined += slot => bought.Add(slot);
             prep.OnTrained += info => trained.Add(info);
             prep.OnLeveledUp += level => levelUps.Add(level);
-            prep.OnShopRefreshed += () => shopRefreshes++;
             return prep;
         }
     }

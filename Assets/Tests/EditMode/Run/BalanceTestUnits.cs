@@ -27,7 +27,7 @@ namespace Autobattler.Run.Tests
             CatalogEntry entry = Catalog().Find(id);
             bool isMelee = entry.Class == UnitClass.Paladin || entry.Class == UnitClass.Rogue || entry.Class == UnitClass.Barbarian;
             int range = isMelee ? 1 : entry.Class == UnitClass.Ranger ? 4 : 3;
-            return new UnitDefinition(id, 200 + 150 * entry.Price, 10 + 8 * entry.Price, attackRange: range, classId: (int)entry.Class);
+            return new UnitDefinition(id, 200 + 150 * entry.Tier, 10 + 8 * entry.Tier, attackRange: range, classId: (int)entry.Class);
         }
 
         /// <summary>An enemy group of the given units (id, rank) standing in the enemy half, front row first. Their ranks never rise.</summary>

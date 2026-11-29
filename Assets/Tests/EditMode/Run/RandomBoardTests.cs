@@ -16,24 +16,23 @@ namespace Autobattler.Run.Tests
         {
             foreach (int floor in FLOORS)
             {
-                BoardUnit[] first = RandomBoard.Build(CATALOG, floor, new SeededRandom(7));
-                BoardUnit[] second = RandomBoard.Build(CATALOG, floor, new SeededRandom(7));
+                BoardUnit[] first = DiceBoard.Build(CATALOG, floor, new SeededRandom(7));
+                BoardUnit[] second = DiceBoard.Build(CATALOG, floor, new SeededRandom(7));
 
                 Assert.That(Describe(second), Is.EqualTo(Describe(first)), "floor " + floor);
             }
         }
 
         [Test]
-        public void ABoardSpendsAtMostTheUnitGoldAndFitsTheBoardSize()
+        public void ABoardFitsTheBoardSize()
         {
             foreach (int floor in FLOORS)
             {
                 for (int seed = 0; seed < SEEDS; seed++)
                 {
-                    BoardUnit[] board = RandomBoard.Build(CATALOG, floor, new SeededRandom(seed));
+                    BoardUnit[] board = DiceBoard.Build(CATALOG, floor, new SeededRandom(seed));
 
-                    Assert.That(board.Sum(unit => unit.Gold), Is.LessThanOrEqualTo(BalanceEconomy.UnitGoldAtFloor(floor)), "gold, floor " + floor + ", seed " + seed);
-                    Assert.That(board.Length, Is.InRange(1, BalanceEconomy.BoardSizeAtFloor(floor)), "size, floor " + floor + ", seed " + seed);
+                    Assert.That(board.Length, Is.InRange(1, DiceEconomy.BoardSizeAtFloor(floor)), "size, floor " + floor + ", seed " + seed);
                     Assert.That(board.Select(unit => unit.Entry.Id).Distinct().Count(), Is.EqualTo(board.Length), "no unit twice");
                 }
             }
@@ -45,22 +44,9 @@ namespace Autobattler.Run.Tests
             for (int seed = 0; seed < SEEDS; seed++)
             {
                 UnitClass[] rotation = ClassRotation.Pick(new SeededRandom(seed));
-                BoardUnit[] board = RandomBoard.Build(CATALOG, 7, new SeededRandom(seed));
+                BoardUnit[] board = DiceBoard.Build(CATALOG, 7, new SeededRandom(seed));
 
                 Assert.That(board.Select(unit => unit.Entry.Class), Is.SubsetOf(rotation), "seed " + seed);
-            }
-        }
-
-        [Test]
-        public void OnTheFirstFloorOnlyOneGoldUnitsAreBought()
-        {
-            Assert.That(BalanceEconomy.PartyLevelAtFloor(1), Is.EqualTo(1));
-            Assert.That(RunRules.ShopOddsPercent(1, 1), Is.EqualTo(RunRules.PERCENT), "party level 1 only rolls 1 gold cards");
-            for (int seed = 0; seed < SEEDS; seed++)
-            {
-                BoardUnit[] board = RandomBoard.Build(CATALOG, 1, new SeededRandom(seed));
-
-                Assert.That(board.Select(unit => unit.Entry.Price), Is.All.EqualTo(1), "seed " + seed);
             }
         }
 
@@ -71,7 +57,7 @@ namespace Autobattler.Run.Tests
             {
                 for (int seed = 0; seed < SEEDS; seed++)
                 {
-                    foreach (BoardUnit unit in RandomBoard.Build(CATALOG, floor, new SeededRandom(seed)))
+                    foreach (BoardUnit unit in DiceBoard.Build(CATALOG, floor, new SeededRandom(seed)))
                     {
                         Assert.That(unit.Rank, Is.EqualTo(BoardUnit.Trained(unit.Entry, unit.Copies, BalanceEconomy.FightXpBeforeFloor(floor)).Rank));
                     }

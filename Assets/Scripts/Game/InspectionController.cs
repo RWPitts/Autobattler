@@ -93,15 +93,6 @@ namespace Autobattler
                 return pinned;
             }
 
-            if (hoveredCard >= 0 && loop.State.Shop != null)
-            {
-                CatalogEntry card = loop.State.Shop.CardAt(hoveredCard);
-                if (card != null)
-                {
-                    return InspectorSubject.ShopCard(loop.Catalog.Get(card.Id), card, loop.PlayerColor, loop.State.Roster.OwnsClassMate(card), loop.State.Party.Level);
-                }
-            }
-
             if (hoveredFace >= 0 && loop.State.Dice != null)
             {
                 CatalogEntry face = loop.State.Dice.CardAt(hoveredFace);

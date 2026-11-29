@@ -7,28 +7,17 @@ namespace Autobattler.Run.Tests
         [TestCase(1, 3, 2, 100, 0, 0)]
         [TestCase(2, 4, 4, 75, 25, 0)]
         [TestCase(3, 5, 6, 55, 35, 10)]
-        [TestCase(4, 6, 8, 40, 40, 20)]
-        [TestCase(5, 7, 10, 30, 40, 30)]
-        [TestCase(6, 8, 0, 25, 40, 35)]
+        [TestCase(4, 6, 8, 55, 35, 10)]
+        [TestCase(5, 7, 10, 55, 35, 10)]
+        [TestCase(6, 8, 0, 40, 40, 20)]
         public void RulesTableMatchesTheDesign(int level, int boardSize, int xpToNext, int odds1, int odds2, int odds3)
         {
             Assert.That(RunRules.BoardSize(level), Is.EqualTo(boardSize));
             Assert.That(RunRules.XpToNext(level), Is.EqualTo(xpToNext));
-            Assert.That(RunRules.ShopOddsPercent(level, 1), Is.EqualTo(odds1));
-            Assert.That(RunRules.ShopOddsPercent(level, 2), Is.EqualTo(odds2));
-            Assert.That(RunRules.ShopOddsPercent(level, 3), Is.EqualTo(odds3));
+            Assert.That(RunRules.DiceOddsPercent(level, 1), Is.EqualTo(odds1));
+            Assert.That(RunRules.DiceOddsPercent(level, 2), Is.EqualTo(odds2));
+            Assert.That(RunRules.DiceOddsPercent(level, 3), Is.EqualTo(odds3));
             Assert.That(odds1 + odds2 + odds3, Is.EqualTo(RunRules.PERCENT));
-        }
-
-        [TestCase(1)]
-        [TestCase(2)]
-        [TestCase(3)]
-        public void DiceOddsMatchTheShopUpToLevelThree(int level)
-        {
-            for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
-            {
-                Assert.That(RunRules.DiceOddsPercent(level, price), Is.EqualTo(RunRules.ShopOddsPercent(level, price)));
-            }
         }
 
         [Test]
@@ -37,21 +26,12 @@ namespace Autobattler.Run.Tests
             for (int level = 1; level <= RunRules.MAX_PARTY_LEVEL; level++)
             {
                 int sum = 0;
-                for (int price = 1; price <= RunRules.PRICE_TIERS; price++)
+                for (int tier = 1; tier <= RunRules.TIERS; tier++)
                 {
-                    sum += RunRules.DiceOddsPercent(level, price);
+                    sum += RunRules.DiceOddsPercent(level, tier);
                 }
 
                 Assert.That(sum, Is.EqualTo(RunRules.PERCENT), "level " + level);
-            }
-        }
-
-        [Test]
-        public void DiceRollThreeGoldUnitsNoMoreOftenThanTheShopFromLevelFour()
-        {
-            for (int level = 4; level <= RunRules.MAX_PARTY_LEVEL; level++)
-            {
-                Assert.That(RunRules.DiceOddsPercent(level, 3), Is.LessThanOrEqualTo(RunRules.ShopOddsPercent(level, 3)), "level " + level);
             }
         }
 

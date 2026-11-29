@@ -8,13 +8,13 @@ namespace Autobattler.Run.Tests
     /// <summary>The prep state's actions for units and gold that do not come from the shop: acquiring a unit, spending gold, free XP.</summary>
     public class PrepAcquireTests
     {
-        private static CatalogEntry Entry(PrepState prep, int rotationIndex, int price = 1)
+        private static CatalogEntry Entry(PrepState prep, int rotationIndex, int tier = 1)
         {
-            return new CatalogEntry(UnitId(prep, rotationIndex), price, prep.Classes[rotationIndex]);
+            return new CatalogEntry(UnitId(prep, rotationIndex), tier, prep.Classes[rotationIndex]);
         }
 
         [Test]
-        public void AFreeUnitTakesTheFirstBenchSlotAndSellsForItsPrice()
+        public void AFreeUnitTakesTheFirstBenchSlotAndReleasesForNothing()
         {
             PrepState prep = NewPrep(gold: 5);
             CatalogEntry entry = Entry(prep, 0);
@@ -26,24 +26,12 @@ namespace Autobattler.Run.Tests
             Assert.That(unit.Rank, Is.EqualTo(1));
             Assert.That(unit.Xp, Is.EqualTo(0));
             Assert.That(prep.Gold, Is.EqualTo(5));
-            prep.SellUnit(Bench(0));
-            Assert.That(prep.Gold, Is.EqualTo(6), "a free unit still sells for its price scaled by rank");
+            prep.ReleaseUnit(Bench(0));
+            Assert.That(prep.Gold, Is.EqualTo(5));
         }
 
         [Test]
-        public void AFreeCaughtUpUnitSellsForItsBasePriceOnly()
-        {
-            PrepState prep = NewPrep(gold: 5);
-            CatalogEntry entry = Entry(prep, 0, 2);
-
-            Assert.That(prep.AcquireUnit(entry, 8, 0), Is.EqualTo(PrepResult.Ok));
-            prep.SellUnit(Bench(0));
-
-            Assert.That(prep.Gold, Is.EqualTo(7), "a free rank 8 unit of price 2 sells for 2, not 2 x 11 / 4 = 5");
-        }
-
-        [Test]
-        public void APaidUnitCostsItsPriceAndSellsForLessAtItsRank()
+        public void APaidUnitCostsItsPriceAndReleasesForNothing()
         {
             PrepState prep = NewPrep(gold: 20);
             CatalogEntry entry = Entry(prep, 0, 2);
@@ -52,8 +40,8 @@ namespace Autobattler.Run.Tests
 
             Assert.That(prep.Gold, Is.EqualTo(14));
             Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3));
-            prep.SellUnit(Bench(0));
-            Assert.That(prep.Gold, Is.EqualTo(17), "a rank 3 unit of price 2 sells for 2 x 6 / 4 = 3, so buying and selling never makes gold");
+            prep.ReleaseUnit(Bench(0));
+            Assert.That(prep.Gold, Is.EqualTo(14));
         }
 
         [Test]
@@ -90,7 +78,7 @@ namespace Autobattler.Run.Tests
             int changes = 0;
             Slot? bought = null;
             prep.OnChanged += () => changes++;
-            prep.OnUnitBought += slot => bought = slot;
+            prep.OnUnitJoined += slot => bought = slot;
 
             prep.AcquireUnit(entry, 1, 0);
 

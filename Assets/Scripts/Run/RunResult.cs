@@ -28,8 +28,6 @@ namespace Autobattler.Run
         NotWounded,
         /// <summary>A unit that fell has not been brought back or let go yet, so the Fallen step can't be confirmed.</summary>
         FallenUndecided,
-        /// <summary>The action belongs to the other run mode (carving the Recruit dice in a Shop run).</summary>
-        WrongMode,
         /// <summary>The choice is not one the action allows (a class or faces a carve can't take).</summary>
         InvalidChoice,
     }

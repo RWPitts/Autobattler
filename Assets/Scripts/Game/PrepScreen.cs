@@ -252,7 +252,7 @@ namespace Autobattler
             string key = null;
             if (loop.State.Roster.BoardCount == 0)
             {
-                key = HasBenchUnit() ? "hint.place_unit" : loop.State.Mode == RunMode.Dice ? "hint.claim_face" : "hint.buy_unit";
+                key = HasBenchUnit() ? "hint.place_unit" : "hint.claim_face";
             }
 
             hintLabel.text = key == null ? string.Empty : GameText.Get(key);

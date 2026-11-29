@@ -1,19 +1,20 @@
 namespace Autobattler.Run
 {
     /// <summary>
-    /// What a typical player has in a Dice run on a floor: the gold of the run so far (every earlier floor a won fight),
-    /// <see cref="BalanceRules.DICE_XP_SPEND_PERCENT"/> of it spent on XP in whole purchases and the rest on rethrows, the
-    /// party level that XP and the fights give, and the rolls of every prep so far.
+    /// What a typical player has for recruiting on a floor: <see cref="BalanceRules.RECRUIT_SPEND_PERCENT"/> of the gold of
+    /// the run so far (every earlier floor a won fight), <see cref="BalanceRules.DICE_XP_SPEND_PERCENT"/> of that spent on
+    /// XP in whole purchases and the rest on rethrows, the party level that XP and the fights give, and the rolls of every
+    /// prep so far.
     /// </summary>
     public static class DiceEconomy
     {
-        /// <summary>The Dice starting gold plus the Dice pay of every fight before this floor, all won.</summary>
+        /// <summary>The recruiting share of the starting gold plus that of every fight before this floor, all won, each rounded to the nearest gold.</summary>
         public static int GoldBeforeFloor(int floor)
         {
-            int gold = RunRules.StartingGold(RunMode.Dice);
+            int gold = RecruitShare(RunRules.StartingGold());
             for (int earlier = 1; earlier < floor; earlier++)
             {
-                gold += RunRules.FightPay(earlier, FightOutcome.Win, false, 0, RunMode.Dice);
+                gold += RecruitShare(RunRules.FightPay(earlier, FightOutcome.Win, false, 0));
             }
 
             return gold;
@@ -31,7 +32,7 @@ namespace Autobattler.Run
         {
             int gold = GoldBeforeFloor(floor);
             int rethrowGold = gold - gold * BalanceRules.DICE_XP_SPEND_PERCENT / RunRules.PERCENT;
-            return rethrowGold / RunRules.REROLL_COST;
+            return rethrowGold / RunRules.RETHROW_COST;
         }
 
         /// <summary>The party level at this floor's prep: the XP of the fights before it plus the XP bought.</summary>
@@ -58,6 +59,11 @@ namespace Autobattler.Run
         public static int ClaimsByFloor(int floor)
         {
             return RunRules.DICE_FIRST_PREP_ROLLS + (floor - 1) * RunRules.DICE_ROLLS_PER_PREP;
+        }
+
+        private static int RecruitShare(int gold)
+        {
+            return (gold * BalanceRules.RECRUIT_SPEND_PERCENT + RunRules.PERCENT / 2) / RunRules.PERCENT;
         }
     }
 }

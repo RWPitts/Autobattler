@@ -47,9 +47,9 @@ namespace Autobattler.Tests
             Assert.That(Unit("grove_keeper").Ability.Targeting, Is.EqualTo(AbilityTargeting.Self));
             Assert.That(Unit("grove_keeper").Ability.Effects[0].Kind, Is.EqualTo(AbilityEffectKind.Summon));
 
-            Assert.That(catalog.Get("unit.raider.name").Cost, Is.EqualTo(2));
-            Assert.That(catalog.Get("unit.cutpurse.name").Cost, Is.EqualTo(1));
-            Assert.That(catalog.Get("unit.grove_keeper.name").Cost, Is.EqualTo(3));
+            Assert.That(catalog.Get("unit.raider.name").Tier, Is.EqualTo(2));
+            Assert.That(catalog.Get("unit.cutpurse.name").Tier, Is.EqualTo(1));
+            Assert.That(catalog.Get("unit.grove_keeper.name").Tier, Is.EqualTo(3));
             Assert.That((UnitClass)Unit("raider").ClassId, Is.EqualTo(UnitClass.Barbarian));
             Assert.That((UnitClass)Unit("cutpurse").ClassId, Is.EqualTo(UnitClass.Rogue));
             Assert.That((UnitClass)Unit("grove_keeper").ClassId, Is.EqualTo(UnitClass.Druid));

@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
-using System.Text.RegularExpressions;
 using NUnit.Framework;
 using UnityEngine;
 using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Saving and loading a Dice run: the mode, the carved faces, the throw and the rolls left come back without a new throw, a Shop save is unchanged and a save from version 6 still loads.</summary>
+    /// <summary>Saving and loading the Recruit dice: the carved faces, the throw and the rolls left come back without a new throw, and a save from before version 8 is refused.</summary>
     public class DiceSaveTests
     {
         private static readonly UnitCatalog Catalog = TieredCatalog();
@@ -15,7 +14,7 @@ namespace Autobattler.Run.Tests
 
         private static PrepState NewDicePrep()
         {
-            return new PrepState(Catalog, 11, RICH, RunMode.Dice);
+            return new PrepState(Catalog, 11, RICH);
         }
 
         private static string Json(PrepState prep)
@@ -62,26 +61,12 @@ namespace Autobattler.Run.Tests
 
             PrepState loaded = Restored(prep);
 
-            Assert.That(loaded.Mode, Is.EqualTo(RunMode.Dice));
-            Assert.That(loaded.Shop, Is.Null);
             Assert.That(FacesText(loaded.Dice), Is.EqualTo(FacesText(prep.Dice)));
             Assert.That(loaded.Dice.FaceClass(0), Is.EqualTo(prep.Classes[1]));
             Assert.That(ThrowText(loaded.Dice), Is.EqualTo(ThrowText(prep.Dice)));
             Assert.That(loaded.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS - 2));
-            Assert.That(loaded.Roster.Get(Bench(0)).SellPrice, Is.EqualTo(0));
+            Assert.That(loaded.Roster.Get(Bench(0)).Entry, Is.Not.Null);
             Assert.That(Json(loaded), Is.EqualTo(Json(prep)));
-        }
-
-        [Test]
-        public void AClaimedUnitIsSavedWithALimitOfZero()
-        {
-            PrepState prep = NewDicePrep();
-            prep.ClaimFace(1);
-
-            UnitSaveData saved = prep.Save().units[0];
-
-            Assert.That(saved.hasSellPriceLimit, Is.True);
-            Assert.That(saved.sellPriceLimit, Is.EqualTo(0));
         }
 
         [Test]
@@ -120,57 +105,27 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ADiceRunLoadsWithoutThrowingAgain()
         {
-            RunState run = RunState.Start(Content, 3, RunMode.Dice);
+            RunState run = RunState.Start(Content, 3);
 
             RunState loaded = RunTestPlay.LoadFromJson(Content, RunTestPlay.Json(run));
 
-            Assert.That(loaded.Prep.Mode, Is.EqualTo(RunMode.Dice));
             Assert.That(ThrowText(loaded.Prep.Dice), Is.EqualTo(ThrowText(run.Prep.Dice)));
             Assert.That(RunTestPlay.Json(loaded), Is.EqualTo(RunTestPlay.Json(run)));
         }
 
         [Test]
-        public void AShopRunComesBackUnchanged()
+        public void AVersionSevenSaveIsRefused()
         {
             RunState run = RunState.Start(Content, 3);
-            run.MoveTo(run.Choices[0]);
-
-            RunState loaded = RunTestPlay.LoadFromJson(Content, RunTestPlay.Json(run));
-
-            Assert.That(loaded.Prep.Mode, Is.EqualTo(RunMode.Shop));
-            Assert.That(loaded.Prep.Dice, Is.Null);
-            Assert.That(ShopText(loaded.Prep), Is.EqualTo(ShopText(run.Prep)));
-            Assert.That(RunTestPlay.Json(loaded), Is.EqualTo(RunTestPlay.Json(run)));
-        }
-
-        [Test]
-        public void AVersionSixSaveLoadsAsAShopRunWithItsOldSellLimits()
-        {
-            RunState run = RunState.Start(Content, 3);
-            run.MoveTo(run.Choices[0]);
             RunSaveData data = run.Save();
-            data.version = 6;
-            data.prep.units = new[]
-            {
-                new UnitSaveData { unitId = "Paladin1", rank = 1, sellPriceLimit = 2, onBench = true, benchIndex = 0 },
-                new UnitSaveData { unitId = "Paladin1", rank = 1, sellPriceLimit = 0, onBench = true, benchIndex = 1 },
-            };
-            string json = Regex.Replace(JsonUtility.ToJson(data), ",\"(mode|diceFaces|throwCards|throwFaces|rollsLeft|hasSellPriceLimit)\":(\\[[^\\]]*\\]|[^,}\\]]*)", string.Empty);
-            Assert.That(json, Does.Not.Contain("diceFaces").And.Not.Contain("hasSellPriceLimit").And.Not.Contain("\"mode\""));
+            data.version = 7;
 
-            RunState loaded = RunTestPlay.LoadFromJson(Content, json);
-
-            Assert.That(loaded.Prep.Mode, Is.EqualTo(RunMode.Shop));
-            Assert.That(loaded.Prep.Shop, Is.Not.Null);
-            Assert.That(loaded.Prep.Roster.Get(Bench(0)).HasSellPriceLimit, Is.True);
-            Assert.That(loaded.Prep.Roster.Get(Bench(0)).SellPriceLimitForSave, Is.EqualTo(2));
-            Assert.That(loaded.Prep.Roster.Get(Bench(1)).HasSellPriceLimit, Is.False);
-            Assert.That(loaded.Save().version, Is.EqualTo(RunRules.SAVE_VERSION));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(8));
+            Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
         private static IEnumerable<TestCaseData> BadDiceFields()
         {
-            yield return Bad("an unknown mode", prep => prep.mode = 2);
             yield return Bad("no faces", prep => prep.diceFaces = null);
             yield return Bad("17 faces", prep => Array.Resize(ref prep.diceFaces, DiceTray.FACE_COUNT - 1));
             yield return Bad("an unknown face class", prep => prep.diceFaces[4] = 99);
@@ -208,7 +163,7 @@ namespace Autobattler.Run.Tests
         [TestCaseSource(nameof(BadDiceFields))]
         public void ABadDiceFieldIsRefused(Action<PrepSaveData> spoil)
         {
-            RunSaveData data = RunState.Start(Content, 3, RunMode.Dice).Save();
+            RunSaveData data = RunState.Start(Content, 3).Save();
             Assert.That(() => RunState.Load(Content, data), Throws.Nothing, "the unspoiled save loads");
 
             spoil(data.prep);

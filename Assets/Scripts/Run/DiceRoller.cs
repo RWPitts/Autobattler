@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Throws one Recruit die: a face uniformly, a price tier by the party level's shop odds, then a unit uniformly from
+    /// Throws one Recruit die: a face uniformly, a tier by the party level's dice odds, then a unit uniformly from
     /// the catalog units of the face's class at that tier. A tier the class has no units in falls back to the nearest
     /// stocked tier of that class, cheaper first.
     /// </summary>
@@ -16,7 +16,7 @@ namespace Autobattler.Run
         {
             foreach (UnitClass unitClass in classes)
             {
-                var tiers = new List<CatalogEntry>[RunRules.PRICE_TIERS];
+                var tiers = new List<CatalogEntry>[RunRules.TIERS];
                 for (int tier = 0; tier < tiers.Length; tier++)
                 {
                     tiers[tier] = new List<CatalogEntry>();
@@ -29,7 +29,7 @@ namespace Autobattler.Run
             {
                 if (unitsByClass.TryGetValue(entry.Class, out List<CatalogEntry>[] tiers))
                 {
-                    tiers[entry.Price - 1].Add(entry);
+                    tiers[entry.Tier - 1].Add(entry);
                 }
             }
         }
@@ -45,7 +45,7 @@ namespace Autobattler.Run
         {
             int roll = random.NextInt(RunRules.PERCENT);
             int tier = 0;
-            while (tier < RunRules.PRICE_TIERS - 1 && roll >= RunRules.DiceOddsPercent(partyLevel, tier + 1))
+            while (tier < RunRules.TIERS - 1 && roll >= RunRules.DiceOddsPercent(partyLevel, tier + 1))
             {
                 roll -= RunRules.DiceOddsPercent(partyLevel, tier + 1);
                 tier++;

@@ -169,7 +169,7 @@ namespace Autobattler
             if (overShop)
             {
                 focus.SetDragCell(null);
-                shop.ShowSellPreview(true, loop.State.Roster.Get(source).SellPrice);
+                shop.ShowSellPreview(true);
                 bench.ShowDropTarget(null);
                 cursor.style.display = DisplayStyle.None;
                 trainPreview.style.display = DisplayStyle.None;
@@ -202,7 +202,7 @@ namespace Autobattler
         {
             if (shop.Contains(point))
             {
-                if (commands.Sell(source) == PrepResult.Ok)
+                if (commands.Release(source) == PrepResult.Ok)
                 {
                     selection.Clear();
                 }

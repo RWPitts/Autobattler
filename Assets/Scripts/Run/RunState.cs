@@ -8,7 +8,7 @@ namespace Autobattler.Run
     /// One Act run: the map and where the player stands on it, hearts, the prep state, and what each stop asks of the
     /// player. The screens read <see cref="Phase"/> to know which one to show and call the actions for it; every action
     /// returns a <see cref="RunResult"/> (nothing changes unless it is Ok). All randomness comes from the run's seed, so
-    /// the same seed and the same actions always give the same map, groups, events, offers and shops, also across a
+    /// the same seed and the same actions always give the same map, groups, events, offers and throws, also across a
     /// <see cref="Save"/> and <see cref="Load"/>.
     /// </summary>
     public sealed class RunState
@@ -39,7 +39,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Raised when the game should save the run (<see cref="Save"/>): on arriving at a stop, which for a fight is the
-        /// start of its prep with the shop already rolled, after each fight that did not end the run, and on the Fallen step
+        /// start of its prep with the dice already thrown, after each fight that did not end the run, and on the Fallen step
         /// after every choice, so quitting there resumes with the choices made. Not raised when the run ends: delete the
         /// save then.
         /// </summary>
@@ -49,7 +49,7 @@ namespace Autobattler.Run
         public int Seed { get; }
         public ActMap Map { get; }
 
-        /// <summary>The prep state: gold, shop, bench, board, party level. The screens use it directly for prep actions.</summary>
+        /// <summary>The prep state: gold, Recruit dice, bench, board, party level. The screens use it directly for prep actions.</summary>
         public PrepState Prep { get; }
 
         public RunStatus Status { get; private set; }
@@ -113,11 +113,11 @@ namespace Autobattler.Run
         /// <summary>At an event stop: the event. Null in any other phase.</summary>
         public EventDefinition CurrentEvent => Phase == RunPhase.Event ? content.Events.Find(CurrentStop.EventId) : null;
 
-        /// <summary>Starts a run: a new map from the seed, 10 hearts, the mode's starting gold and the player standing before floor 1.</summary>
-        public static RunState Start(RunContent content, int seed, RunMode mode = RunMode.Shop)
+        /// <summary>Starts a run: a new map from the seed, 10 hearts, the starting gold and the player standing before floor 1.</summary>
+        public static RunState Start(RunContent content, int seed)
         {
             ActMap map = ActMapGenerator.Generate(seed, content);
-            var prep = new PrepState(content.Units, seed, RunRules.StartingGold(mode), mode);
+            var prep = new PrepState(content.Units, seed, RunRules.StartingGold());
             return new RunState(content, seed, map, prep, new SeededRandom(RunSeeds.Rewards(seed)));
         }
 
@@ -188,7 +188,7 @@ namespace Autobattler.Run
         /// Ends the fight of the current stop with the player's result and the board slots of the units that fell. It pays
         /// <see cref="RunRules.FightGold(int, FightOutcome, bool)"/> (nothing for a loss or a draw at the boss), clears the
         /// wound of every unit that fought (it fought once), and completes the fight in the prep state (party and unit XP
-        /// and a shop refresh). The fallen are Wounded after a win or a draw; after a loss (and a draw at the boss, which
+        /// and the next prep's rolls). The fallen are Wounded after a win or a draw; after a loss (and a draw at the boss, which
         /// counts as one) they die and wait on the Fallen step, and only the survivors get unit XP now. Then: the boss won
         /// ends the run Won; after a loss that left dead units the phase is <see cref="RunPhase.Fallen"/>; after an elite
         /// win the player picks a reward; after a boss loss or draw the player preps for the boss again; after any other
@@ -212,7 +212,7 @@ namespace Autobattler.Run
             MapStop stop = CurrentStop;
             bool isBoss = stop.Type == StopType.Boss;
             bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
-            Prep.AddGold(RunRules.FightPay(stop.Id.Floor, outcome, isBoss, pickpocketGold, Prep.Mode));
+            Prep.AddGold(RunRules.FightPay(stop.Id.Floor, outcome, isBoss, pickpocketGold));
             RecordOutcome(outcome);
             HealFighters();
             List<FallenUnit> dead = ApplyFallen(fallen, isLoss);
@@ -559,7 +559,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// At a Dice run's camp: carve two different faces of the Recruit dice (0 to 17) into one of the run's classes for
+        /// At a camp: carve two different faces of the Recruit dice (0 to 17) into one of the run's classes for
         /// good. Neither face may be that class already. It shows from the next prep.
         /// </summary>
         public RunResult CampCarve(UnitClass unitClass, int faceA, int faceB)
@@ -567,11 +567,6 @@ namespace Autobattler.Run
             if (Phase != RunPhase.Camp)
             {
                 return RunResult.WrongPhase;
-            }
-
-            if (Prep.Mode != RunMode.Dice)
-            {
-                return RunResult.WrongMode;
             }
 
             if (!IsRunClass(unitClass) || !Prep.Dice.CanCarve(unitClass, faceA, faceB))
@@ -585,10 +580,10 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Whether a camp can carve faces into this class: a Dice run, one of the run's classes, and at least <see cref="RunRules.CARVE_FACES"/> faces of another class.</summary>
+        /// <summary>Whether a camp can carve faces into this class: one of the run's classes, with at least <see cref="RunRules.CARVE_FACES"/> faces of another class.</summary>
         public bool CanCarve(UnitClass unitClass)
         {
-            return Prep.Mode == RunMode.Dice && IsRunClass(unitClass) && Prep.Dice.CanTakeCarve(unitClass);
+            return IsRunClass(unitClass) && Prep.Dice.CanTakeCarve(unitClass);
         }
 
         /// <summary>The player gives the run up: it ends as a defeat, the same way losing every unit does. Does nothing once the run is over.</summary>
@@ -627,7 +622,7 @@ namespace Autobattler.Run
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;
                     int recruitRank = RunRules.RecruitRankAtPartyLevel(Prep.Party.Level);
-                    offers = offerRoller.MerchantOffers(rewardRandom, recruitRank, Prep.Mode);
+                    offers = offerRoller.MerchantOffers(rewardRandom, recruitRank);
                     break;
                 case StopType.Event:
                     Phase = RunPhase.Event;

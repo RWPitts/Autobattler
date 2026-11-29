@@ -77,13 +77,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void OneOfferedUnitIsAlwaysFromTheHighestPriceTier()
+        public void OneOfferedUnitIsAlwaysFromTheHighestTier()
         {
             for (int seed = 1; seed <= 40; seed++)
             {
                 RunState run = AtEliteReward(seed);
 
-                Assert.That(MostExpensiveOffer(run), Is.EqualTo(RunRules.PRICE_TIERS), "seed " + seed);
+                Assert.That(MostExpensiveOffer(run), Is.EqualTo(RunRules.TIERS), "seed " + seed);
             }
         }
 
@@ -209,13 +209,13 @@ namespace Autobattler.Run.Tests
             FillBench(run, Content);
 
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.BenchFull));
-            run.Prep.SellUnit(RunTestSupport.Bench(7));
+            run.Prep.ReleaseUnit(RunTestSupport.Bench(7));
 
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
         }
 
         [Test]
-        public void TheMerchantSellsCatchUpRankUnitsWithARankThreeFloorAtThreeTimesTheirPrice()
+        public void TheMerchantSellsCatchUpRankUnitsWithARankThreeFloorAtThreeGoldPerTier()
         {
             for (int seed = 1; seed <= 20; seed++)
             {
@@ -227,7 +227,7 @@ namespace Autobattler.Run.Tests
                 {
                     Assert.That(classes, Does.Contain(offer.Entry.Class));
                     Assert.That(offer.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
-                    Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Price));
+                    Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Tier));
                 }
             }
         }
@@ -303,22 +303,6 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMerchantUnitCannotBeSoldForItsPurchasePriceOrMore()
-        {
-            RunState run = AtMerchant();
-            UnitOffer offer = run.Offers[0];
-            CatalogEntry entry = offer.Entry;
-            int gold = run.Prep.Gold;
-
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
-            run.Prep.SellUnit(RunTestSupport.Bench(0));
-
-            Assert.That(run.Prep.Gold, Is.EqualTo(gold - RunRules.MerchantPrice(entry.Price) + UnitXp.SellPrice(entry.Price, offer.Rank)));
-            Assert.That(run.Prep.Gold, Is.LessThan(gold));
-        }
-
-
-        [Test]
         public void WithAFullBenchAMerchantUnitIsRefused()
         {
             RunState run = AtMerchant();
@@ -333,7 +317,7 @@ namespace Autobattler.Run.Tests
             int most = 0;
             foreach (UnitOffer offer in run.Offers)
             {
-                most = System.Math.Max(most, offer.Entry.Price);
+                most = System.Math.Max(most, offer.Entry.Tier);
             }
 
             return most;

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A way of building a board: classes in the order a player buys them (the first is the front line). A board is built
-    /// from the first catalog unit of each class, and <see cref="PurchasePath"/> lists the boards it grows through as gold
+    /// A way of building a board: classes in the order a player recruits them (the first is the front line). A board is built
+    /// from the first catalog unit of each class, and <see cref="PurchasePath"/> lists the boards it grows through as tier points
     /// is added: first one more unit at a time until the board is full, then one training copy per unit, round after round.
     /// </summary>
     public sealed class ReferenceArchetype
@@ -66,13 +66,13 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>The dearest board on the purchase path that costs at most <paramref name="gold"/>: the board a player who spent it all on this archetype has. Null when even the first board costs more.</summary>
-        public BoardUnit[] BoardWithin(UnitCatalog catalog, int boardSize, int fightXp, int gold)
+        /// <summary>The strongest board on the purchase path worth at most <paramref name="tierPoints"/>: the board a player who put them all into this archetype has. Null when even the first board is worth more.</summary>
+        public BoardUnit[] BoardWithin(UnitCatalog catalog, int boardSize, int fightXp, int tierPoints)
         {
             BoardUnit[] best = null;
             foreach (BoardUnit[] board in PurchasePath(catalog, boardSize, fightXp))
             {
-                if (new ReferenceWin(this, board).Gold > gold)
+                if (new ReferenceWin(this, board).TierPoints > tierPoints)
                 {
                     break;
                 }

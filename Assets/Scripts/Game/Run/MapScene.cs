@@ -128,11 +128,11 @@ namespace Autobattler
             mapView.Build(run);
         }
 
-        private void StartNewRun(RunMode mode)
+        private void StartNewRun()
         {
             int seed = newRunSeed != 0 ? newRunSeed : Random.Range(1, int.MaxValue);
-            Debug.Log("New " + mode + " run seed: " + seed);
-            Bind(session.StartNew(seed, mode));
+            Debug.Log("New run seed: " + seed);
+            Bind(session.StartNew(seed));
             Route();
         }
 

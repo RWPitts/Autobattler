@@ -7,9 +7,9 @@ namespace Autobattler.Run.Tests
     /// <summary>Ranks, XP and training: buying a copy of an owned unit, training a unit with it, and the XP units earn in fights.</summary>
     public class TrainingTests
     {
-        private static CatalogEntry Entry(PrepState prep, int rotationIndex = 0, int price = 1)
+        private static CatalogEntry Entry(PrepState prep, int rotationIndex = 0, int tier = 1)
         {
-            return new CatalogEntry(UnitId(prep, rotationIndex), price, prep.Classes[rotationIndex]);
+            return new CatalogEntry(UnitId(prep, rotationIndex), tier, prep.Classes[rotationIndex]);
         }
 
         /// <summary>Two units of the same kind on the bench: slot 0 (the one to train) and slot 1 (the copy).</summary>
@@ -218,9 +218,9 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ATrainedUnitSellsForMoreAndTheCopiesAreGone()
+        public void ATrainedUnitReleasesForNothingAndTheCopiesAreGone()
         {
-            PrepState prep = NewPrep(price: 3);
+            PrepState prep = NewPrep(tier: 3);
             CatalogEntry entry = Entry(prep, 0, 3);
             for (int i = 0; i < 4; i++)
             {
@@ -235,25 +235,10 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3), "12 XP");
             int gold = prep.Gold;
 
-            prep.SellUnit(Bench(0));
+            prep.ReleaseUnit(Bench(0));
 
-            Assert.That(prep.Gold, Is.EqualTo(gold + 4), "rank 3 of price 3: 3 x 6 / 4 = 4.5, rounded down");
+            Assert.That(prep.Gold, Is.EqualTo(gold));
             Assert.That(BenchCount(prep), Is.EqualTo(0));
-        }
-
-        [Test]
-        public void TrainingWithACappedCopyNeverLowersTheTargetsSellPrice()
-        {
-            PrepState prep = NewPrep(gold: 20, price: 3);
-            CatalogEntry entry = Entry(prep, 0, 3);
-            prep.AcquireUnit(entry, 1, 0);
-            prep.Roster.Get(Bench(0)).AddXp(UnitXp.ToReachRank(SimulationRules.MAX_RANK - 1));
-            prep.AcquireUnit(entry, 3, 3);
-            int sellPrice = prep.Roster.Get(Bench(0)).SellPrice;
-
-            Assert.That(prep.TrainUnit(Bench(1), Bench(0)), Is.EqualTo(PrepResult.Ok));
-
-            Assert.That(prep.Roster.Get(Bench(0)).SellPrice, Is.EqualTo(sellPrice), "rank 8 of price 3 sells for 8, more than the two capped values 3 + 3");
         }
 
         [Test]

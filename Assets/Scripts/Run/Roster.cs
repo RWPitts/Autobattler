@@ -224,7 +224,6 @@ namespace Autobattler.Run
 
             OwnedUnit trained = Get(target);
             OwnedUnit source = Get(copy);
-            trained.MergeSellPriceLimit(source);
             trained.Promote(BranchAfterTraining(source, trained));
 
             trained.AddXp(info.XpGained);

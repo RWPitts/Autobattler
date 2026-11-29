@@ -53,7 +53,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void BuildsTheTwentyFourEntriesInTheFixedOrderWithTheirPricesAndClasses()
+        public void BuildsTheTwentyFourEntriesInTheFixedOrderWithTheirTiersAndClasses()
         {
             UnitCatalog catalog = asset.BuildCatalog();
 
@@ -61,7 +61,7 @@ namespace Autobattler.Tests
             for (int i = 0; i < EXPECTED.Length; i++)
             {
                 Assert.AreEqual(EXPECTED[i].id, catalog.Entries[i].Id, "id of entry " + i);
-                Assert.AreEqual(EXPECTED[i].price, catalog.Entries[i].Price, "price of " + EXPECTED[i].id);
+                Assert.AreEqual(EXPECTED[i].price, catalog.Entries[i].Tier, "tier of " + EXPECTED[i].id);
                 Assert.AreEqual(EXPECTED[i].unitClass, catalog.Entries[i].Class, "class of " + EXPECTED[i].id);
             }
         }
@@ -134,7 +134,7 @@ namespace Autobattler.Tests
         public void TheCatalogFeedsAPrepStateWhoseBoardFights()
         {
             var state = new PrepState(asset.BuildCatalog(), 5, 50);
-            Assert.AreEqual(PrepResult.Ok, state.BuyCard(0));
+            Assert.AreEqual(PrepResult.Ok, state.ClaimFace(0));
             Assert.AreEqual(PrepResult.Ok, state.MoveUnit(Slot.Bench(0), Slot.Board(new Cell(3, 1))));
 
             TeamSetup team = state.BuildTeam(asset.DefinitionOf);

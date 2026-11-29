@@ -43,13 +43,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ARunMidPrepKeepsItsStopShopUnitsAndGold()
+        public void ARunMidPrepKeepsItsStopDiceUnitsAndGold()
         {
             RunState run = RunState.Start(Content, 5);
             run.MoveTo(run.Choices[1]);
-            run.Prep.BuyCard(0);
-            run.Prep.BuyCard(1);
-            run.Prep.ToggleFreeze();
+            run.Prep.ClaimFace(0);
+            run.Prep.ClaimFace(1);
+            run.Prep.PassRoll();
             run.Prep.MoveUnit(RunTestSupport.Bench(0), RunTestSupport.Board(3, 1));
 
             RunState loaded = Reload(run);
@@ -57,7 +57,7 @@ namespace Autobattler.Run.Tests
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
             Assert.That(loaded.Position, Is.EqualTo(run.Position));
             Assert.That(loaded.CurrentGroup.Id, Is.EqualTo(run.CurrentGroup.Id));
-            Assert.That(RunTestSupport.ShopText(loaded.Prep), Is.EqualTo(RunTestSupport.ShopText(run.Prep)));
+            Assert.That(RunTestSupport.DiceText(loaded.Prep), Is.EqualTo(RunTestSupport.DiceText(run.Prep)));
             Assert.That(loaded.Prep.Gold, Is.EqualTo(run.Prep.Gold));
             Assert.That(loaded.Prep.Roster.Get(RunTestSupport.Board(3, 1))?.Entry.Id, Is.EqualTo(run.Prep.Roster.Get(RunTestSupport.Board(3, 1))?.Entry.Id));
         }
@@ -198,23 +198,23 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ReloadingMidPrepGivesBackTheShopTheSavePointHad()
+        public void ReloadingMidPrepGivesBackTheDiceTheSavePointHad()
         {
             RunState run = RunState.Start(Content, 9);
             run.MoveTo(run.Choices[0]);
             string atPrepStart = Json(run);
-            string shopAtStart = RunTestSupport.ShopText(run.Prep);
-            run.Prep.Reroll();
-            run.Prep.Reroll();
+            string diceAtStart = RunTestSupport.DiceText(run.Prep);
+            run.Prep.Rethrow();
+            run.Prep.Rethrow();
 
             RunState loaded = LoadFromJson(Content, atPrepStart);
 
-            Assert.That(RunTestSupport.ShopText(loaded.Prep), Is.EqualTo(shopAtStart));
+            Assert.That(RunTestSupport.DiceText(loaded.Prep), Is.EqualTo(diceAtStart));
             Assert.That(loaded.Prep.Gold, Is.EqualTo(10));
         }
 
         [Test]
-        public void TheShopRollsAfterALoadAreTheOnesTheOriginalWouldHaveRolled()
+        public void TheThrowsAfterALoadAreTheOnesTheOriginalWouldHaveThrown()
         {
             RunState run = RunState.Start(Content, 9);
             run.MoveTo(run.Choices[0]);
@@ -222,9 +222,9 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 5; i++)
             {
-                run.Prep.Reroll();
-                loaded.Prep.Reroll();
-                Assert.That(RunTestSupport.ShopText(loaded.Prep), Is.EqualTo(RunTestSupport.ShopText(run.Prep)));
+                run.Prep.Rethrow();
+                loaded.Prep.Rethrow();
+                Assert.That(RunTestSupport.DiceText(loaded.Prep), Is.EqualTo(RunTestSupport.DiceText(run.Prep)));
             }
         }
 
@@ -356,7 +356,7 @@ namespace Autobattler.Run.Tests
             AssertRefused(unknownGroup);
 
             RunSaveData unknownUnit = SavedAtFirstPrep();
-            unknownUnit.prep.shopCards[0] = "NoSuchUnit";
+            unknownUnit.prep.throwCards[0] = "NoSuchUnit";
             AssertRefused(unknownUnit);
 
             RunSaveData unknownOwned = SavedAtFirstPrep();
@@ -403,9 +403,9 @@ namespace Autobattler.Run.Tests
             repeatedClass.prep.classes = new[] { 0, 0, 1, 2, 3, 4 };
             AssertRefused(repeatedClass);
 
-            RunSaveData shortShop = SavedAtFirstPrep();
-            shortShop.prep.shopCards = new[] { "Paladin1" };
-            AssertRefused(shortShop);
+            RunSaveData shortThrow = SavedAtFirstPrep();
+            shortThrow.prep.throwCards = new[] { "Paladin1" };
+            AssertRefused(shortThrow);
         }
 
         [Test]

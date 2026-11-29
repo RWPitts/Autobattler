@@ -9,9 +9,9 @@ namespace Autobattler.Run.Tests
     {
         private static readonly RunContent Content = RunTestContent.Create(RunTestPlay.QuietEvent());
 
-        private static RunState AtCamp(RunMode mode = RunMode.Dice)
+        private static RunState AtCamp()
         {
-            RunState run = RunState.Start(Content, 1, mode);
+            RunState run = RunState.Start(Content, 1);
             RunTestPlay.GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
             return run;
@@ -52,19 +52,9 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ACarveNeedsACamp()
         {
-            RunState run = RunState.Start(Content, 1, RunMode.Dice);
+            RunState run = RunState.Start(Content, 1);
 
             Assert.That(run.CampCarve(run.Prep.Classes[0], 1, 2), Is.EqualTo(RunResult.WrongPhase));
-        }
-
-        [Test]
-        public void AShopRunCannotCarve()
-        {
-            RunState run = AtCamp(RunMode.Shop);
-
-            Assert.That(run.CampCarve(run.Prep.Classes[0], 1, 2), Is.EqualTo(RunResult.WrongMode));
-            Assert.That(run.CanCarve(run.Prep.Classes[0]), Is.False);
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
         }
 
         [TestCase(1, 1)]

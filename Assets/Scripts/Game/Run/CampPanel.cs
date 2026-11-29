@@ -51,10 +51,9 @@ namespace Autobattler
         public void Show(RunState currentRun)
         {
             run = currentRun;
-            bool isDice = run.Prep.Mode == RunMode.Dice;
-            card.EnableInClassList(DICE_CARD, isDice);
-            carve.style.display = isDice ? DisplayStyle.Flex : DisplayStyle.None;
-            carve.SetEnabled(isDice && run.Prep.Classes.Any(run.CanCarve));
+            card.EnableInClassList(DICE_CARD, true);
+            carve.style.display = DisplayStyle.Flex;
+            carve.SetEnabled(run.Prep.Classes.Any(run.CanCarve));
             ShowOptions();
             panel.style.display = DisplayStyle.Flex;
         }

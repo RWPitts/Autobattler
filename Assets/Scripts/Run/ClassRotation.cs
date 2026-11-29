@@ -3,7 +3,7 @@ using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
-    /// <summary>Picks the 6 of the 8 classes a run's shop draws from.</summary>
+    /// <summary>Picks the 6 of the 8 classes a run's dice draw from.</summary>
     internal static class ClassRotation
     {
         /// <summary>Six distinct classes, in class order.</summary>

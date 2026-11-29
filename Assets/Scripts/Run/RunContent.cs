@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// What a run draws from: the units the shop sells, the enemy groups and the events. The game layer builds it from
+    /// What a run draws from: the units the dice can show, the enemy groups and the events. The game layer builds it from
     /// assets; tests build it in code. Every pool a map needs must have something in it.
     /// </summary>
     public sealed class RunContent

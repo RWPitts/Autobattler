@@ -163,11 +163,11 @@ namespace Autobattler
 
             if (boundPrep != null)
             {
-                boundPrep.OnUnitBought -= HandleUnitBought;
+                boundPrep.OnUnitJoined -= HandleUnitBought;
             }
 
             boundPrep = prep;
-            boundPrep.OnUnitBought += HandleUnitBought;
+            boundPrep.OnUnitJoined += HandleUnitBought;
         }
 
         private void HandleUnitBought(Slot slot)

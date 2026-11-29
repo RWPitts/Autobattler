@@ -72,14 +72,7 @@ namespace Autobattler
         /// </summary>
         public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false, bool canPromote = false)
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", unit.SellPrice), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded, canPromote && unit.CanPromote);
-        }
-
-        /// <summary>A shop card, as a recruit at the party level's recruit rank with its price; when the player already owns the unit, it says what training with the copy would give.</summary>
-        public static InspectorSubject ShopCard(UnitAsset asset, CatalogEntry card, Color tint, bool isOwned, int partyLevel)
-        {
-            int rank = RunRules.RecruitRankAtPartyLevel(partyLevel);
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.shop_card", card.Price), false, false, TrainHint(asset.UnitClass, isOwned, rank));
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", 0), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded, canPromote && unit.CanPromote);
         }
 
         /// <summary>A face of a Dice run's Recruit die, as a recruit at the party level's recruit rank: free to claim and worth nothing when sold; when the player already owns the unit, it says what training with the copy would give.</summary>

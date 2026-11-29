@@ -4,10 +4,10 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A board an imperfect player might field on a floor of a Dice run: a random class rotation and three uncarved
+    /// A board an imperfect player might field on a floor: a random class rotation and three uncarved
     /// dice, thrown on every prep so far at that prep's party level. Each throw claims a random useful face (a copy of a
-    /// board unit below the top rank, a new unit while the board has room, or on a full board a new unit costing more
-    /// than the cheapest board unit, which it replaces); a throw with none is rethrown once while the rethrow gold
+    /// board unit below the top rank, a new unit while the board has room, or on a full board a new unit of a higher
+    /// tier than the lowest board unit, which it replaces); a throw with none is rethrown once while the rethrow gold
     /// lasts, else passed. Every unit has the fight XP of the floors before.
     /// </summary>
     public static class DiceBoard

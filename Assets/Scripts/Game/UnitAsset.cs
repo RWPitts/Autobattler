@@ -2,11 +2,12 @@ using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Autobattler
 {
     /// <summary>
-    /// One kind of unit as data: its name, class, origin, cost, rank-1 stats, move, 2 promotion branches and body
+    /// One kind of unit as data: its name, class, origin, tier, rank-1 stats, move, 2 promotion branches and body
     /// sprite. <see cref="ToDefinition(MoveForm)"/> turns it into what the simulation fights with.
     /// </summary>
     [CreateAssetMenu(fileName = "Unit", menuName = "Autobattler/Unit")]
@@ -22,8 +23,8 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the unit's origin name in Text.csv. Leave empty for none: origins are not designed yet.")]
         private string originKey;
 
-        [SerializeField, Range(1, RunRules.PRICE_TIERS), Tooltip("Shop price in gold, and the gold a rank-1 copy sells for.")]
-        private int cost = 1;
+        [SerializeField, FormerlySerializedAs("cost"), Range(1, RunRules.TIERS), Tooltip("Unit tier (1 to 3): sets its strength and its dice odds.")]
+        private int tier = 1;
 
         [SerializeField, Tooltip("The sprite drawn for the unit. Temp_ shapes stand in until real art arrives.")]
         private Sprite bodySprite;
@@ -96,7 +97,7 @@ namespace Autobattler
         public string NameKey => nameKey;
         public UnitClass UnitClass => unitClass;
         public string OriginKey => originKey;
-        public int Cost => cost;
+        public int Tier => tier;
         public Sprite BodySprite => bodySprite;
         public GameObject CharacterPrefab => characterPrefab;
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : bodySprite;

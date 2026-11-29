@@ -5,24 +5,19 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The imperfect board check: the early game must be won most of the time even with semi-bad choices. On each measured
-    /// floor every group is fought by <see cref="BalanceRules.RANDOM_BOARDS"/> <see cref="RandomBoard"/>s (or
-    /// <see cref="DiceBoard"/>s for a Dice run, from the same seeds), each in the
+    /// floor every group is fought by the <see cref="BalanceRules.RANDOM_BOARDS"/> <see cref="DiceBoards"/> of the floor, each in the
     /// <see cref="BalanceRules.TRIALS"/> trial formations, and must be won at least its minimum share of those fights with
     /// at most its share of draws. Every group on a floor meets the same boards.
     /// </summary>
     public sealed class RandomBoardCheck
     {
-        private const uint FLOOR_MIX = 0x9E3779B1u;
-        private const uint BOARD_MIX = 0x85EBCA6Bu;
-
         private readonly BalanceFights fights;
-        private readonly RunMode mode;
-        private readonly Dictionary<int, BoardUnit[][]> boardsByFloor = new Dictionary<int, BoardUnit[][]>();
+        private readonly DiceBoards diceBoards;
 
-        public RandomBoardCheck(BalanceFights fights, RunMode mode = RunMode.Shop)
+        public RandomBoardCheck(BalanceFights fights)
         {
             this.fights = fights;
-            this.mode = mode;
+            diceBoards = new DiceBoards(fights.Catalog);
         }
 
         /// <summary>Every group of the catalog on each of its measured floors, in catalog order.</summary>
@@ -47,7 +42,7 @@ namespace Autobattler.Run
             int wins = 0;
             int draws = 0;
             int fought = 0;
-            foreach (BoardUnit[] board in BoardsOn(floor))
+            foreach (BoardUnit[] board in diceBoards.BoardsOn(floor))
             {
                 TrialTally tally = fights.Fight(board, enemy);
                 wins += tally.Wins;
@@ -57,38 +52,9 @@ namespace Autobattler.Run
 
             return new RandomBoardResult(group, floor, wins, draws, fought, BalanceTargets.MinimumWinPercent(group), BalanceTargets.MaxDrawPercent(group));
         }
-
-        /// <summary>The random boards of a floor; the same on every call.</summary>
-        public IReadOnlyList<BoardUnit[]> BoardsOn(int floor)
-        {
-            if (!boardsByFloor.TryGetValue(floor, out BoardUnit[][] boards))
-            {
-                boards = new BoardUnit[BalanceRules.RANDOM_BOARDS][];
-                for (int index = 0; index < boards.Length; index++)
-                {
-                    var random = new SeededRandom(BoardSeed(floor, index));
-                    boards[index] = mode == RunMode.Dice
-                        ? DiceBoard.Build(fights.Catalog, floor, random)
-                        : RandomBoard.Build(fights.Catalog, floor, random);
-                }
-
-                boardsByFloor[floor] = boards;
-            }
-
-            return boards;
-        }
-
-        private static int BoardSeed(int floor, int index)
-        {
-            unchecked
-            {
-                uint mixed = (uint)BalanceRules.RANDOM_BOARD_SEED ^ ((uint)floor * FLOOR_MIX) ^ ((uint)index * BOARD_MIX);
-                return (int)new SeededRandom((int)mixed).NextUInt();
-            }
-        }
     }
 
-    /// <summary>How the random boards of a floor fared against one group, against the group's targets.</summary>
+    /// <summary>How the Dice boards of a floor fared against one group, against the group's targets.</summary>
     public sealed class RandomBoardResult
     {
         public RandomBoardResult(EnemyGroup group, int floor, int wins, int draws, int fights, int minWinPercent, int maxDrawPercent)

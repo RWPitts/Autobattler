@@ -27,10 +27,10 @@ namespace Autobattler.Run.Tests
             string a = UnitId(prep, 0);
             string b = UnitId(prep, 1);
             string c = UnitId(prep, 2);
-            BuyUnits(prep, a, 2);
+            RecruitUnits(prep, a, 2);
             prep.TrainUnit(Bench(1), Bench(0));
-            BuyUnits(prep, b, 1);
-            BuyUnits(prep, c, 1);
+            RecruitUnits(prep, b, 1);
+            RecruitUnits(prep, c, 1);
             MoveOk(prep, Bench(0), Board(4, 1));
             MoveOk(prep, Bench(1), Board(2, 2));
             Dictionary<string, UnitDefinition> definitions = Definitions();
@@ -58,7 +58,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep();
             for (int i = 0; i < 3; i++)
             {
-                BuyUnits(prep, UnitId(prep, i), 1);
+                RecruitUnits(prep, UnitId(prep, i), 1);
             }
 
             MoveOk(prep, Bench(0), Board(5, 2));
@@ -77,7 +77,7 @@ namespace Autobattler.Run.Tests
         public void AnEmptyBoardGivesAnEmptyTeam()
         {
             PrepState prep = NewPrep();
-            BuyUnits(prep, UnitId(prep, 0), 1);
+            RecruitUnits(prep, UnitId(prep, 0), 1);
 
             TeamSetup team = prep.BuildTeam((id, form) => Definitions()[id]);
 
@@ -94,7 +94,7 @@ namespace Autobattler.Run.Tests
         public void TheBattleEngineAcceptsTheTeamAndTheStrongerSideWins()
         {
             PrepState prep = NewPrep();
-            BuyUnits(prep, UnitId(prep, 0), 1);
+            RecruitUnits(prep, UnitId(prep, 0), 1);
             MoveOk(prep, Bench(0), Board(3, 2));
             var strong = new UnitDefinition("strong", 500, 50);
             var weak = new UnitDefinition("weak", 10, 1);

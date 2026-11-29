@@ -214,9 +214,9 @@ namespace Autobattler
         private void ShowFace(Face face, CatalogEntry entry)
         {
             face.Button.EnableInClassList(EMPTY_CLASS, entry == null);
-            for (int tier = 1; tier <= RunRules.PRICE_TIERS; tier++)
+            for (int tier = 1; tier <= RunRules.TIERS; tier++)
             {
-                face.Button.EnableInClassList(TIER_CLASS + tier, entry != null && entry.Price == tier);
+                face.Button.EnableInClassList(TIER_CLASS + tier, entry != null && entry.Tier == tier);
             }
 
             ClassBand.Show(face.Button, entry?.Class);

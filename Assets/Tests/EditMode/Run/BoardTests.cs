@@ -10,7 +10,7 @@ namespace Autobattler.Run.Tests
         {
             for (int i = 0; i < count; i++)
             {
-                BuyUnits(prep, UnitId(prep, i), 1);
+                RecruitUnits(prep, UnitId(prep, i), 1);
             }
         }
 

@@ -5,7 +5,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A Dice run's 3 Recruit dice, the current throw (the face each die landed on and the unit it gives) and the rolls
+    /// The run's 3 Recruit dice, the current throw (the face each die landed on and the unit it gives) and the rolls
     /// left this prep. Each roll ends with one claim or a pass; while rolls are left, the dice are thrown again at once.
     /// With no rolls left the throw is empty. Faces are numbered 0 to 17 across the tray, die by die.
     /// </summary>

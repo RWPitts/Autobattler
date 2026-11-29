@@ -1,6 +1,6 @@
 namespace Autobattler.Run
 {
-    /// <summary>The party's level and XP. The level sets the board size and the shop odds.</summary>
+    /// <summary>The party's level and XP. The level sets the board size and the dice odds.</summary>
     public sealed class PartyLevel
     {
         public int Level { get; private set; } = 1;

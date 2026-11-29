@@ -1,5 +1,3 @@
-using System;
-
 namespace Autobattler.Run
 {
     /// <summary>
@@ -8,17 +6,13 @@ namespace Autobattler.Run
     /// </summary>
     public sealed class OwnedUnit
     {
-        private int? sellPriceLimit;
-
-        /// <param name="sellPriceLimit">The most the unit ever sells for, or null for no limit. A claimed die face passes 0.</param>
         /// <param name="branch">The promotion branch it already picked (a restored unit), or None.</param>
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false, int? sellPriceLimit = null, PromotionBranch branch = PromotionBranch.None)
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false, PromotionBranch branch = PromotionBranch.None)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
             IsWounded = isWounded;
-            this.sellPriceLimit = sellPriceLimit;
             Branch = branch;
         }
 
@@ -37,7 +31,7 @@ namespace Autobattler.Run
         /// <summary>A Wounded unit starts its next fight at half HP. It stays Wounded (also on the bench) until it has fought once or is healed.</summary>
         public bool IsWounded { get; private set; }
 
-        /// <summary>The promotion branch the unit picked, or None. It stays with the unit through training, selling and falling.</summary>
+        /// <summary>The promotion branch the unit picked, or None. It stays with the unit through training and falling.</summary>
         public PromotionBranch Branch { get; private set; }
 
         /// <summary>Whether the unit may pick a branch now: it has reached <see cref="RunRules.PROMOTION_RANK"/> and has none yet.</summary>
@@ -48,25 +42,6 @@ namespace Autobattler.Run
 
         /// <summary>The version of its move the unit fights with.</summary>
         public MoveForm Form => new MoveForm(Branch, IsMastered);
-
-        /// <summary>What selling the unit returns.</summary>
-        public int SellPrice => sellPriceLimit.HasValue
-            ? Math.Min(UnitXp.SellPrice(Entry.Price, Rank), sellPriceLimit.Value)
-            : UnitXp.SellPrice(Entry.Price, Rank);
-
-        internal int SellPriceLimitForSave => sellPriceLimit ?? 0;
-
-        internal bool HasSellPriceLimit => sellPriceLimit.HasValue;
-
-        internal void MergeSellPriceLimit(OwnedUnit copy)
-        {
-            if (sellPriceLimit.HasValue || copy.sellPriceLimit.HasValue)
-            {
-                int targetValue = sellPriceLimit ?? Entry.Price;
-                int copyValue = copy.sellPriceLimit ?? copy.Entry.Price;
-                sellPriceLimit = Math.Max(SellPrice, targetValue + copyValue);
-            }
-        }
 
         /// <summary>Sets the unit's branch. The caller checks the rules first (<see cref="CanPromote"/>, or training passing a copy's branch on).</summary>
         internal void Promote(PromotionBranch branch)

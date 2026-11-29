@@ -6,7 +6,7 @@ namespace Autobattler.Run
     /// <summary>
     /// The units a Dice board check has claimed so far and how many training copies each has. A face is worth claiming
     /// when it is a copy of a board unit below the top rank, a new unit while the board has room, or, on a full board,
-    /// a new unit costing more than the cheapest board unit, which it replaces (sold for 0 with its copies).
+    /// a new unit of a higher tier than the lowest board unit, which it replaces (released with its copies).
     /// </summary>
     public sealed class DiceClaims
     {
@@ -75,7 +75,7 @@ namespace Autobattler.Run
                 return BoardUnit.Trained(card, copies[index], fightXp).Rank < SimulationRules.MAX_RANK;
             }
 
-            return entries.Count < boardSize || card.Price > entries[CheapestIndex()].Price;
+            return entries.Count < boardSize || card.Tier > entries[CheapestIndex()].Tier;
         }
 
         /// <summary>The cheapest board unit; on a tie the one with the fewest copies, then the earliest claimed.</summary>
@@ -84,8 +84,8 @@ namespace Autobattler.Run
             int cheapest = 0;
             for (int i = 1; i < entries.Count; i++)
             {
-                bool isCheaper = entries[i].Price < entries[cheapest].Price
-                    || (entries[i].Price == entries[cheapest].Price && copies[i] < copies[cheapest]);
+                bool isCheaper = entries[i].Tier < entries[cheapest].Tier
+                    || (entries[i].Tier == entries[cheapest].Tier && copies[i] < copies[cheapest]);
                 if (isCheaper)
                 {
                     cheapest = i;

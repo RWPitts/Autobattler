@@ -62,7 +62,7 @@ namespace Autobattler.Run.Tests
             GroupBalance strongResult = checker.Check(strong, 1);
 
             Assert.That(weakResult.IsBeatable, Is.True);
-            Assert.That(strongResult.Win == null || strongResult.Win.Gold > weakResult.Win.Gold, Is.True);
+            Assert.That(strongResult.Win == null || strongResult.Win.TierPoints > weakResult.Win.TierPoints, Is.True);
         }
 
         [Test]
@@ -82,14 +82,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheRatioIsTheWinningBoardsGoldOverTheExpectedUnitGoldRounded()
+        public void TheRatioIsTheWinningBoardsTierPointsOverTheExpectedTierPointsRounded()
         {
             EnemyGroup group = BalanceTestUnits.Group("g", GroupKind.Normal, GroupStage.Early, ("paladin", 1));
             var win = new ReferenceWin(ReferenceArchetype.All[0], new[] { new BoardUnit(CATALOG.Find("paladin"), 1), new BoardUnit(CATALOG.Find("barbarian"), 2, 2) });
 
             var result = new GroupBalance(group, 3, 30, 4, win);
 
-            Assert.That(win.Gold, Is.EqualTo(5), "2 gold for the paladin, 1 gold and two training copies for the barbarian");
+            Assert.That(win.TierPoints, Is.EqualTo(5), "2 points for the paladin, 1 point and two training copies for the barbarian");
             Assert.That(result.RatioPercent, Is.EqualTo(17), "5 over 30 is 16.7 percent");
             Assert.That(result.IsInBand, Is.False, "below the 20 to 55 band");
             Assert.That(new GroupBalance(group, 3, 10, 4, win).IsInBand, Is.True, "50 percent");
@@ -132,9 +132,9 @@ namespace Autobattler.Run.Tests
 
             Assert.That(report, Does.Contain("== Units (rank 1) =="));
             Assert.That(report, Does.Contain("== Duels at rank 1").And.Contain("== Duels at rank 4"));
-            Assert.That(report, Does.Contain("== Equal gold").And.Contain("== Same-size, same-rank teams"));
+            Assert.That(report, Does.Contain("== Equal tier points").And.Contain("== Same-size, same-rank teams"));
             Assert.That(report, Does.Contain("Rank at the Act 1 boss"));
-            Assert.That(report, Does.Contain("== Expected gold by floor").And.Contain("== Enemy groups"));
+            Assert.That(report, Does.Contain("== Expected gold and tier points by floor").And.Contain("== Enemy groups"));
             Assert.That(report, Does.Contain("one").And.Contain("two"));
             Assert.That(BalanceReport.Build(CATALOG, BalanceTestUnits.Definition, groups), Is.EqualTo(report));
         }

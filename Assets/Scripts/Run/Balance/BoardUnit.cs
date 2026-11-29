@@ -4,8 +4,8 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// One unit of a reference board: a catalog unit at a rank, and the training copies bought for it (each costs the
-    /// unit's price again and is worth <see cref="RunRules.TRAIN_XP"/> XP).
+    /// One unit of a reference board: a catalog unit at a rank, and the training copies recruited for it (each is worth
+    /// <see cref="RunRules.TRAIN_XP"/> XP).
     /// </summary>
     public readonly struct BoardUnit
     {
@@ -29,11 +29,11 @@ namespace Autobattler.Run
         public CatalogEntry Entry { get; }
         public int Rank { get; }
 
-        /// <summary>The training copies bought for the unit on top of the unit itself.</summary>
+        /// <summary>The training copies recruited for the unit on top of the unit itself.</summary>
         public int Copies { get; }
 
-        /// <summary>The gold the unit cost: its price for the unit and again for every training copy.</summary>
-        public int Gold => Entry.Price * (1 + Copies);
+        /// <summary>What the unit stands for: its tier for the unit and again for every training copy.</summary>
+        public int TierPoints => Entry.Tier * (1 + Copies);
 
         /// <summary>A unit that has earned some XP in fights and been trained with copies: its rank follows from all of that XP.</summary>
         public static BoardUnit Trained(CatalogEntry entry, int copies, int fightXp)

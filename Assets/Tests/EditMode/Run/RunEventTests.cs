@@ -150,10 +150,10 @@ namespace Autobattler.Run.Tests
                 run.ChooseEvent(0);
                 CatalogEntry entry = run.Prep.Roster.Get(RunTestSupport.Bench(0)).Entry;
                 Assert.That(new List<UnitClass>(run.Prep.Classes), Does.Contain(entry.Class), "seed " + seed);
-                prices.Add(entry.Price);
+                prices.Add(entry.Tier);
             }
 
-            Assert.That(prices.Count, Is.EqualTo(3), "units of every price tier were given");
+            Assert.That(prices.Count, Is.EqualTo(3), "units of every tier were given");
         }
 
         [Test]
@@ -222,7 +222,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.ChooseEvent(1), Is.EqualTo(RunResult.BenchFull));
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
 
-            run.Prep.SellUnit(RunTestSupport.Bench(0));
+            run.Prep.ReleaseUnit(RunTestSupport.Bench(0));
             Assert.That(run.CheckEventChoice(1), Is.EqualTo(RunResult.Ok));
         }
 

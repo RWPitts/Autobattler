@@ -22,7 +22,9 @@ namespace Autobattler
         private readonly ShopFeedbackSettings settings;
         private readonly VisualElement row;
         private readonly Label sellLabel;
-        private readonly Card[] cards = new Card[RunRules.SHOP_SIZE];
+        private const int CARD_SLOTS = 3;
+
+        private readonly Card[] cards = new Card[CARD_SLOTS];
         private readonly Button rerollButton;
         private readonly Label rerollPrice;
         private readonly Button freezeButton;
@@ -41,7 +43,6 @@ namespace Autobattler
             {
                 int cardIndex = i;
                 cards[i] = new Card(root.Q<Button>("shop-card-" + i));
-                cards[i].Button.clicked += () => commands.Buy(cardIndex);
                 cards[i].Button.RegisterCallback<PointerEnterEvent>(evt => OnCardHovered?.Invoke(cardIndex));
                 cards[i].Button.RegisterCallback<PointerLeaveEvent>(evt => OnCardHovered?.Invoke(-1));
             }
@@ -49,13 +50,10 @@ namespace Autobattler
             rerollButton = root.Q<Button>("reroll-button");
             rerollPrice = rerollButton.Q<Label>("reroll-price");
             rerollButton.Q<Label>("reroll-title").text = GameText.Get("shop.reroll");
-            rerollPrice.text = GameText.Format("price.format", RunRules.REROLL_COST);
-            rerollButton.clicked += () => commands.Reroll();
 
             freezeButton = root.Q<Button>("freeze-button");
             freezeState = freezeButton.Q<Label>("freeze-state");
             freezeButton.Q<Label>("freeze-title").text = GameText.Get("shop.freeze");
-            freezeButton.clicked += commands.ToggleFreeze;
 
             xpButton = root.Q<Button>("xp-button");
             xpPrice = xpButton.Q<Label>("xp-price");
@@ -95,8 +93,7 @@ namespace Autobattler
         public void Refresh()
         {
             PrepState state = loop.State;
-            bool hasShop = state.Shop != null;
-            DisplayStyle shopDisplay = hasShop ? DisplayStyle.Flex : DisplayStyle.None;
+            DisplayStyle shopDisplay = DisplayStyle.None;
             foreach (Card card in cards)
             {
                 card.Button.style.display = shopDisplay;
@@ -105,20 +102,6 @@ namespace Autobattler
             rerollButton.style.display = shopDisplay;
             freezeButton.style.display = shopDisplay;
             xpButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.XP_PURCHASE_COST || state.Party.IsMax);
-            if (!hasShop)
-            {
-                return;
-            }
-
-            for (int i = 0; i < cards.Length; i++)
-            {
-                ShowCard(cards[i], state.Shop.CardAt(i), state.Gold, state.Shop.IsFrozen);
-            }
-
-            rerollButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.REROLL_COST);
-            bool frozen = state.Shop.IsFrozen;
-            freezeButton.EnableInClassList(FROZEN_CLASS, frozen);
-            freezeState.text = GameText.Get(frozen ? "toggle.on" : "toggle.off");
         }
 
         /// <summary>Copies of the cards now showing, laid over them in <paramref name="effects"/>, to slide away once the shop shows new cards.</summary>
@@ -201,25 +184,6 @@ namespace Autobattler
         public void PopButton(VisualElement button)
         {
             PanelMotion.Pulse(button, settings.ButtonPopSeconds, settings.ButtonPopScale);
-        }
-
-        private void ShowCard(Card card, CatalogEntry entry, int gold, bool isFrozen)
-        {
-            card.Button.EnableInClassList(EMPTY_CLASS, entry == null);
-            if (entry == null)
-            {
-                card.SetFrost(false);
-                return;
-            }
-
-            UnitAsset asset = loop.Catalog.Get(entry.Id);
-            UnitIcons.ShowShape(card.Icon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
-            card.Name.text = GameText.Get(entry.Id);
-            ClassBand.Show(card.Button, entry.Class);
-            card.Class.text = ClassText.NameOf(entry.Class);
-            card.Price.text = GameText.Format("price.format", entry.Price);
-            card.Price.EnableInClassList(UNAFFORDABLE_CLASS, gold < entry.Price);
-            card.SetFrost(isFrozen);
         }
 
         private readonly struct Card

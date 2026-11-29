@@ -21,28 +21,6 @@ namespace Autobattler.Run
             return classes;
         }
 
-        public static CatalogEntry[] ReadShopCards(UnitCatalog catalog, PrepSaveData data)
-        {
-            RunSaveException.Require(data.shopCards != null && data.shopCards.Length == RunRules.SHOP_SIZE, "The saved shop does not have " + RunRules.SHOP_SIZE + " cards.");
-            var cards = new CatalogEntry[RunRules.SHOP_SIZE];
-            for (int i = 0; i < cards.Length; i++)
-            {
-                if (!string.IsNullOrEmpty(data.shopCards[i]))
-                {
-                    cards[i] = catalog.Find(data.shopCards[i]);
-                    RunSaveException.Require(cards[i] != null, "The saved shop has a unit the catalog does not know: " + data.shopCards[i] + ".");
-                }
-            }
-
-            return cards;
-        }
-
-        public static RunMode ReadMode(PrepSaveData data)
-        {
-            RunSaveException.Require(data.mode == (int)RunMode.Shop || data.mode == (int)RunMode.Dice, "The saved run mode does not exist.");
-            return (RunMode)data.mode;
-        }
-
         /// <summary>The class of every tray face, each one of the run's rotation classes.</summary>
         public static UnitClass[] ReadDiceFaces(PrepSaveData data, IReadOnlyList<UnitClass> classes)
         {
@@ -117,8 +95,7 @@ namespace Autobattler.Run
             CatalogEntry entry = catalog.Find(saved.unitId);
             RunSaveException.Require(entry != null, "A saved unit is not in the catalog: " + saved.unitId + ".");
             bool numbersFit = saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK
-                && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1)
-                && saved.sellPriceLimit >= 0;
+                && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1);
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
             bool branchFits = saved.branch >= (int)PromotionBranch.None && saved.branch <= (int)PromotionBranch.Second
                 && (saved.branch == (int)PromotionBranch.None || saved.rank >= RunRules.PROMOTION_RANK);
@@ -126,18 +103,7 @@ namespace Autobattler.Run
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, ReadSellPriceLimit(saved), (PromotionBranch)saved.branch));
-        }
-
-        /// <summary>A save from before <see cref="UnitSaveData.hasSellPriceLimit"/> wrote 0 for no limit, so there a limit of 0 is none.</summary>
-        private static int? ReadSellPriceLimit(UnitSaveData saved)
-        {
-            if (saved.hasSellPriceLimit)
-            {
-                return saved.sellPriceLimit;
-            }
-
-            return saved.sellPriceLimit > 0 ? saved.sellPriceLimit : (int?)null;
+            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, (PromotionBranch)saved.branch));
         }
 
         private static bool Contains(IReadOnlyList<UnitClass> classes, UnitClass unitClass)

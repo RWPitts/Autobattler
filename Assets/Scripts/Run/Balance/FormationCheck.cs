@@ -6,29 +6,31 @@ namespace Autobattler.Run
     /// <summary>
     /// The formation check: no single formation may beat every group of a stage. For each stage (mid and late groups,
     /// early and late elites; the early groups are left out so the early game stays forgiving) and each of its two measured floors, every <see cref="ReferenceFormation"/> must
-    /// lose to at least one group of the stage when a player has the unit gold and the ranks the report expects on that
-    /// floor. A formation beats a group when the board of some reference archetype, spent up to the expected unit gold and
+    /// lose to at least one group of the stage when a player has the tier points and the ranks the report expects on that
+    /// floor. A formation beats a group when the board of some reference archetype, worth up to the expected tier points and
     /// stood in the formation, wins against it (and wins again mirrored left to right).
     /// </summary>
     public sealed class FormationCheck
     {
         private readonly BalanceFights fights;
+        private readonly DiceBoards diceBoards;
 
         public FormationCheck(BalanceFights fights)
         {
             this.fights = fights;
+            diceBoards = new DiceBoards(fights.Catalog);
         }
 
-        /// <summary>True when a reference board spent up to the expected unit gold of the floor, in this formation, beats the group as it is on that floor.</summary>
+        /// <summary>True when a reference board worth up to the expected tier points of the floor, in this formation, beats the group as it is on that floor.</summary>
         public bool Beats(ReferenceFormation formation, EnemyGroup group, int floor)
         {
             TeamSetup enemy = fights.EnemyTeam(group, floor);
             int boardSize = BalanceEconomy.BoardSizeAtFloor(floor);
             int fightXp = BalanceEconomy.FightXpBeforeFloor(floor);
-            int gold = BalanceEconomy.UnitGoldAtFloor(floor);
+            int tierPoints = diceBoards.TierPointsAtFloor(floor);
             foreach (ReferenceArchetype archetype in ReferenceArchetype.All)
             {
-                BoardUnit[] board = archetype.BoardWithin(fights.Catalog, boardSize, fightXp, gold);
+                BoardUnit[] board = archetype.BoardWithin(fights.Catalog, boardSize, fightXp, tierPoints);
                 if (board != null && fights.BeatsInFormation(board, enemy, formation))
                 {
                     return true;
@@ -57,7 +59,7 @@ namespace Autobattler.Run
                             }
                         }
 
-                        results.Add(new FormationResult(stage.Name, floor, BalanceEconomy.UnitGoldAtFloor(floor), formation, losesTo));
+                        results.Add(new FormationResult(stage.Name, floor, diceBoards.TierPointsAtFloor(floor), formation, losesTo));
                     }
                 }
             }
@@ -95,18 +97,18 @@ namespace Autobattler.Run
     /// <summary>The groups of one stage that one formation loses to on one floor. The formation passes when there is at least one.</summary>
     public sealed class FormationResult
     {
-        public FormationResult(string stage, int floor, int expectedUnitGold, ReferenceFormation formation, IReadOnlyList<string> losesTo)
+        public FormationResult(string stage, int floor, int expectedTierPoints, ReferenceFormation formation, IReadOnlyList<string> losesTo)
         {
             Stage = stage;
             Floor = floor;
-            ExpectedUnitGold = expectedUnitGold;
+            ExpectedTierPoints = expectedTierPoints;
             Formation = formation;
             LosesTo = losesTo;
         }
 
         public string Stage { get; }
         public int Floor { get; }
-        public int ExpectedUnitGold { get; }
+        public int ExpectedTierPoints { get; }
         public ReferenceFormation Formation { get; }
 
         /// <summary>The ids of the groups of the stage that no reference board in this formation beats.</summary>

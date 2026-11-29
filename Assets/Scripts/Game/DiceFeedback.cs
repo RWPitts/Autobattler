@@ -120,7 +120,7 @@ namespace Autobattler
             this.views = views;
             this.sounds = sounds;
             this.settings = settings;
-            state.OnUnitBought += HandleUnitJoined;
+            state.OnUnitJoined += HandleUnitJoined;
             state.OnFaceClaimed += HandleFaceClaimed;
             state.OnRollPassed += HandleRollPassed;
             state.OnDiceThrown += HandleDiceThrown;
@@ -128,7 +128,7 @@ namespace Autobattler
 
         public void Dispose()
         {
-            state.OnUnitBought -= HandleUnitJoined;
+            state.OnUnitJoined -= HandleUnitJoined;
             state.OnFaceClaimed -= HandleFaceClaimed;
             state.OnRollPassed -= HandleRollPassed;
             state.OnDiceThrown -= HandleDiceThrown;

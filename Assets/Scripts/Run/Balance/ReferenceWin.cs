@@ -11,12 +11,12 @@ namespace Autobattler.Run
             Board = board;
             foreach (BoardUnit unit in board)
             {
-                Gold += unit.Gold;
+                TierPoints += unit.TierPoints;
             }
         }
 
         public ReferenceArchetype Archetype { get; }
         public IReadOnlyList<BoardUnit> Board { get; }
-        public int Gold { get; }
+        public int TierPoints { get; }
     }
 }

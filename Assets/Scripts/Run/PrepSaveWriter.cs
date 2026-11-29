@@ -15,19 +15,9 @@ namespace Autobattler.Run
                 partyXp = prep.Party.Xp,
                 classes = WriteClasses(prep),
                 units = WriteUnits(prep.Roster),
-                mode = (int)prep.Mode,
             };
 
-            if (prep.Mode == RunMode.Dice)
-            {
-                WriteDice(data, prep.Dice);
-            }
-            else
-            {
-                data.shopCards = WriteShopCards(prep.Shop);
-                data.shopFrozen = prep.Shop.IsFrozen;
-            }
-
+            WriteDice(data, prep.Dice);
             return data;
         }
 
@@ -61,17 +51,6 @@ namespace Autobattler.Run
             return classes;
         }
 
-        private static string[] WriteShopCards(Shop shop)
-        {
-            var cards = new string[RunRules.SHOP_SIZE];
-            for (int i = 0; i < cards.Length; i++)
-            {
-                cards[i] = shop.CardAt(i)?.Id ?? string.Empty;
-            }
-
-            return cards;
-        }
-
         private static UnitSaveData[] WriteUnits(Roster roster)
         {
             var units = new List<UnitSaveData>();
@@ -92,8 +71,6 @@ namespace Autobattler.Run
                 rank = unit.Rank,
                 xp = unit.Xp,
                 wounded = unit.IsWounded,
-                sellPriceLimit = unit.SellPriceLimitForSave,
-                hasSellPriceLimit = unit.HasSellPriceLimit,
                 onBench = slot.IsBench,
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,

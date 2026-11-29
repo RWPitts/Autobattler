@@ -54,7 +54,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheDiceEconomyFollowsTheDiceGoldAndRolls()
+        public void TheDiceEconomyFollowsTheRecruitingShareOfTheGoldAndTheRolls()
         {
             int[] floors = Enumerable.Range(1, 6).ToArray();
 
@@ -66,23 +66,24 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheDiceCheckBuildsDiceBoardsFromTheSameSeedsAndLeavesTheShopCheckAlone()
+        public void TheFloorsBoardsAreTheSameEveryTimeAndGiveTheExpectedTierPoints()
         {
-            var fights = new BalanceFights(CATALOG, BalanceTestUnits.Definition);
-            var shop = new RandomBoardCheck(fights);
-            var dice = new RandomBoardCheck(fights, RunMode.Dice);
-            var plain = new RandomBoardCheck(fights, RunMode.Shop);
+            var first = new DiceBoards(CATALOG);
+            var second = new DiceBoards(CATALOG);
 
-            Assert.That(shop.BoardsOn(4).Select(Describe), Is.EqualTo(plain.BoardsOn(4).Select(Describe)));
-            Assert.That(dice.BoardsOn(4).Select(board => board.Length), Is.All.InRange(1, DiceEconomy.BoardSizeAtFloor(4)));
-            Assert.That(dice.BoardsOn(4).Select(Describe), Is.Not.EqualTo(shop.BoardsOn(4).Select(Describe)));
+            Assert.That(first.BoardsOn(4).Count, Is.EqualTo(BalanceRules.RANDOM_BOARDS));
+            Assert.That(first.BoardsOn(4).Select(Describe), Is.EqualTo(second.BoardsOn(4).Select(Describe)));
+            Assert.That(first.BoardsOn(4).Select(board => board.Length), Is.All.InRange(1, DiceEconomy.BoardSizeAtFloor(4)));
+            int total = first.BoardsOn(4).Sum(board => board.Sum(unit => unit.TierPoints));
+            Assert.That(first.TierPointsAtFloor(4), Is.EqualTo((total + BalanceRules.RANDOM_BOARDS / 2) / BalanceRules.RANDOM_BOARDS));
+            Assert.That(first.TierPointsAtFloor(10), Is.GreaterThan(first.TierPointsAtFloor(1)));
         }
 
         [Test]
         public void OnAFullBoardABetterNewUnitReplacesTheCheapestUnitWithTheFewestCopies()
         {
-            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Price == 1).ToArray();
-            CatalogEntry better = CATALOG.Entries.First(entry => entry.Price == 2);
+            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Tier == 1).ToArray();
+            CatalogEntry better = CATALOG.Entries.First(entry => entry.Tier == 2);
             DiceClaims claims = FullBoardOf(cheap);
 
             Assert.That(claims.UsefulFaces(new[] { better }, 3), Has.Member(better));
@@ -97,9 +98,9 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void OnAFullBoardANewUnitNoPricierThanTheCheapestIsNotUseful()
+        public void OnAFullBoardANewUnitNoHigherTierThanTheLowestIsNotUseful()
         {
-            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Price == 1).ToArray();
+            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Tier == 1).ToArray();
             DiceClaims claims = FullBoardOf(cheap);
             CatalogEntry otherCheap = new CatalogEntry("peasant", 1, UnitClass.Barbarian);
 
@@ -109,7 +110,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void OnAFullBoardACopyOfABoardUnitBelowTheTopRankIsUseful()
         {
-            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Price == 1).ToArray();
+            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Tier == 1).ToArray();
             DiceClaims claims = FullBoardOf(cheap);
 
             Assert.That(claims.UsefulFaces(new[] { cheap[2] }, 3), Is.EqualTo(new[] { cheap[2] }));

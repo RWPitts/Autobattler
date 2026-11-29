@@ -13,14 +13,6 @@ namespace Autobattler.Run.Tests
             Assert.That(BalanceEconomy.GoldBeforeFloor(floor), Is.EqualTo(gold));
         }
 
-        [TestCase(1, 7)]
-        [TestCase(2, 11)]
-        [TestCase(14, 114)]
-        public void SeventyPercentOfThatGoldIsSpentOnUnits(int floor, int unitGold)
-        {
-            Assert.That(BalanceEconomy.UnitGoldAtFloor(floor), Is.EqualTo(unitGold));
-        }
-
         [TestCase(1, 3)]
         [TestCase(2, 4)]
         [TestCase(4, 5)]

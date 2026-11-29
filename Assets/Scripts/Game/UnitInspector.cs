@@ -51,7 +51,7 @@ namespace Autobattler
             };
             sellButton.clicked += () =>
             {
-                if (selection.HasSelection && commands.Sell(selection.Slot) == PrepResult.Ok)
+                if (selection.HasSelection && commands.Release(selection.Slot) == PrepResult.Ok)
                 {
                     selection.Clear();
                 }

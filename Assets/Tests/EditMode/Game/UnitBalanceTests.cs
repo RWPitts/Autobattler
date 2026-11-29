@@ -5,7 +5,7 @@ using UnityEditor;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// The cost rule for the placeholder units, checked with the balance report's own fights: a unit's price must show in
+    /// The cost rule for the placeholder units, checked with the balance report's own fights: a unit's tier must show in
     /// its strength, and no unit may beat everyone.
     /// </summary>
     [Explicit("Balance passes wait for QA; run by name for a snapshot during feature development.")]
@@ -59,12 +59,12 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void AtEqualGoldAThreeGoldUnitAtRankOneBeatsAOneGoldUnitTrainedWithTwoCopiesInAtLeastAThirdOfTheMatchups()
+        public void AtEqualTierPointsATierThreeUnitAtRankOneBeatsATierOneUnitTrainedWithTwoCopiesInAtLeastAThirdOfTheMatchups()
         {
-            var matchups = new CostMatchups(fights).DearRankOneVsCheapTrained();
+            var matchups = new TierMatchups(fights).DearRankOneVsCheapTrained();
 
             int won = 0;
-            foreach (CostMatchup matchup in matchups)
+            foreach (TierMatchup matchup in matchups)
             {
                 won += matchup.Tally.IsWon ? 1 : 0;
             }
@@ -75,15 +75,15 @@ namespace Autobattler.Tests
 
         private void AssertTierTeamsWin(int price, int againstPrice)
         {
-            var costs = new CostMatchups(fights);
+            var costs = new TierMatchups(fights);
             foreach (int rank in COMPARED_RANKS)
             {
                 for (int size = MIN_TEAM_SIZE; size <= MAX_TEAM_SIZE; size++)
                 {
                     TrialTally? tally = costs.TierTeams(price, againstPrice, size, rank);
 
-                    Assert.IsTrue(tally.HasValue, "the catalog has no " + price + " or " + againstPrice + " gold unit");
-                    Assert.IsTrue(tally.Value.IsWon, price + " gold team lost to " + againstPrice + " gold team: " + size + " units, rank " + rank + ", " + tally.Value);
+                    Assert.IsTrue(tally.HasValue, "the catalog has no tier " + price + " or " + againstPrice + " unit");
+                    Assert.IsTrue(tally.Value.IsWon, "tier " + price + " team lost to tier " + againstPrice + " team: " + size + " units, rank " + rank + ", " + tally.Value);
                 }
             }
         }

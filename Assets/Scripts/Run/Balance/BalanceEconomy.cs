@@ -3,8 +3,8 @@ using System.Collections.Generic;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// What a typical player has to spend on units on a floor: the gold of the run so far (every earlier floor a won
-    /// fight) times <see cref="BalanceRules.UNIT_SPEND_PERCENT"/>, and the board size of a player who never buys XP.
+    /// What a typical player has on a floor: the gold of the run so far (every earlier floor a won fight), the board size
+    /// of a player who never buys XP and the ranks fights give.
     /// </summary>
     public static class BalanceEconomy
     {
@@ -20,19 +20,13 @@ namespace Autobattler.Run
             return gold;
         }
 
-        /// <summary>The share of that gold spent on units.</summary>
-        public static int UnitGoldAtFloor(int floor)
-        {
-            return GoldBeforeFloor(floor) * BalanceRules.UNIT_SPEND_PERCENT / RunRules.PERCENT;
-        }
-
         /// <summary>The board size a player has on this floor with only the XP of the fights before it.</summary>
         public static int BoardSizeAtFloor(int floor)
         {
             return RunRules.BoardSize(PartyLevelAtFloor(floor));
         }
 
-        /// <summary>The party level a player has on this floor with only the XP of the fights before it (it sets the board size and the shop odds).</summary>
+        /// <summary>The party level a player has on this floor with only the XP of the fights before it (it sets the board size and the dice odds).</summary>
         public static int PartyLevelAtFloor(int floor)
         {
             var level = new PartyLevel();

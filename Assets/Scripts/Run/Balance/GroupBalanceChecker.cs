@@ -7,18 +7,20 @@ namespace Autobattler.Run
     public sealed class GroupBalanceChecker
     {
         private readonly BalanceFights fights;
+        private readonly DiceBoards diceBoards;
 
         public GroupBalanceChecker(BalanceFights fights)
         {
             this.fights = fights;
+            diceBoards = new DiceBoards(fights.Catalog);
         }
 
-        /// <summary>Measures one group on a given floor: the group's ranks, and the gold, board size and fight XP a player has there.</summary>
+        /// <summary>Measures one group on a given floor: the group's ranks, and the tier points, board size and fight XP a player has there.</summary>
         public GroupBalance Check(EnemyGroup group, int floor)
         {
             int boardSize = BalanceEconomy.BoardSizeAtFloor(floor);
             ReferenceWin win = CheapestWin(fights.EnemyTeam(group, floor), boardSize, BalanceEconomy.FightXpBeforeFloor(floor));
-            return new GroupBalance(group, floor, BalanceEconomy.UnitGoldAtFloor(floor), boardSize, win);
+            return new GroupBalance(group, floor, diceBoards.TierPointsAtFloor(floor), boardSize, win);
         }
 
         /// <summary>The group's ratio in percent on a given floor (see <see cref="GroupBalance.RatioPercent"/>).</summary>
@@ -51,7 +53,7 @@ namespace Autobattler.Run
                 foreach (BoardUnit[] board in archetype.PurchasePath(fights.Catalog, boardSize, fightXp))
                 {
                     var candidate = new ReferenceWin(archetype, board);
-                    if (best != null && candidate.Gold >= best.Gold)
+                    if (best != null && candidate.TierPoints >= best.TierPoints)
                     {
                         break;
                     }

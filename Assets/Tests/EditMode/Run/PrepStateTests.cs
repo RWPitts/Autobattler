@@ -13,7 +13,7 @@ namespace Autobattler.Run.Tests
         [TestCase(4, 5)]
         [TestCase(5, 6)]
         [TestCase(6, 7)]
-        public void NewShopRecruitsCatchUpAfterTheOpening(int partyLevel, int expectedRank)
+        public void NewDiceRecruitsCatchUpAfterTheOpening(int partyLevel, int expectedRank)
         {
             var prep = NewPrep();
             for (int level = 1; level < partyLevel; level++)
@@ -22,7 +22,7 @@ namespace Autobattler.Run.Tests
             }
 
             Assert.That(prep.Party.Level, Is.EqualTo(partyLevel));
-            Assert.That(prep.BuyCard(0), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
             Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(expectedRank));
         }
 
@@ -66,57 +66,22 @@ namespace Autobattler.Run.Tests
             }
         }
 
-        [Test]
-        public void CaughtUpShopRecruitCannotBeSoldForMoreThanItsPriceAfterSaving()
-        {
-            var prep = new PrepState(TieredCatalog(), 19, RICH);
-            prep.AddXp(RunRules.XpToNext(1) + RunRules.XpToNext(2) + RunRules.XpToNext(3));
-            Assert.That(prep.Party.Level, Is.EqualTo(4));
-
-            int card = -1;
-            for (int attempt = 0; attempt < 100 && card < 0; attempt++)
-            {
-                for (int i = 0; i < RunRules.SHOP_SIZE; i++)
-                {
-                    if (prep.Shop.CardAt(i)?.Price == 3)
-                    {
-                        card = i;
-                        break;
-                    }
-                }
-
-                if (card < 0)
-                {
-                    Assert.That(prep.Reroll(), Is.EqualTo(PrepResult.Ok));
-                }
-            }
-
-            Assert.That(card, Is.GreaterThanOrEqualTo(0), "The level 4 shop should eventually show a 3-gold unit.");
-            int goldBeforePurchase = prep.Gold;
-            Assert.That(prep.BuyCard(card), Is.EqualTo(PrepResult.Ok));
-            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(prep.Party.Level)));
-
-            PrepState restored = PrepState.Restore(TieredCatalog(), prep.Save());
-            Assert.That(restored.SellUnit(Bench(0)), Is.EqualTo(PrepResult.Ok));
-            Assert.That(restored.Gold, Is.LessThanOrEqualTo(goldBeforePurchase));
-        }
-
-        /// <summary>Plays a fixed list of actions and writes down the state (rotation, shop, gold, level) after each.</summary>
+        /// <summary>Plays a fixed list of actions and writes down the state (rotation, dice, gold, level) after each.</summary>
         private static List<string> Play(int seed)
         {
             var prep = new PrepState(TieredCatalog(), seed, 500);
             var log = new List<string>();
             void Note()
             {
-                log.Add(string.Join("/", prep.Classes) + " | " + ShopText(prep) + " | gold " + prep.Gold + " | level " + prep.Party.Level);
+                log.Add(string.Join("/", prep.Classes) + " | " + DiceText(prep) + " | gold " + prep.Gold + " | level " + prep.Party.Level);
             }
 
             Note();
-            prep.Reroll();
+            prep.Rethrow();
             Note();
-            prep.BuyCard(0);
+            prep.ClaimFace(0);
             Note();
-            prep.ToggleFreeze();
+            prep.PassRoll();
             prep.CompleteFight(FightOutcome.Win);
             Note();
             prep.CompleteFight(FightOutcome.Win);
@@ -126,8 +91,8 @@ namespace Autobattler.Run.Tests
             Note();
             for (int i = 0; i < 6; i++)
             {
-                prep.Reroll();
-                prep.BuyCard(i % RunRules.SHOP_SIZE);
+                prep.Rethrow();
+                prep.ClaimFace(i % RunRules.DICE_COUNT);
                 prep.CompleteFight(FightOutcome.Win);
                 Note();
             }
@@ -136,7 +101,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheSameSeedAndTheSameActionsGiveTheSameShops()
+        public void TheSameSeedAndTheSameActionsGiveTheSameThrows()
         {
             Assert.That(Play(21), Is.EqualTo(Play(21)));
         }
@@ -173,13 +138,13 @@ namespace Autobattler.Run.Tests
                 Assert.That(events, Is.EqualTo(expected));
             }
 
-            Assert.That(prep.BuyCard(0), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
             Assert.That(prep.MoveUnit(Bench(0), Board(0, 0)), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
-            prep.ToggleFreeze();
+            Assert.That(prep.PassRoll(), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
-            Assert.That(prep.Reroll(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
             Assert.That(prep.BuyXp(), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
@@ -187,7 +152,7 @@ namespace Autobattler.Run.Tests
             ExpectOneChange();
             prep.AddGold(1);
             ExpectOneChange();
-            Assert.That(prep.SellUnit(Board(0, 0)), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.ReleaseUnit(Board(0, 0)), Is.EqualTo(PrepResult.Ok));
             ExpectOneChange();
         }
 
@@ -197,18 +162,17 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep(gold: 0);
             int events = 0;
             prep.OnChanged += () => events++;
-            string shop = ShopText(prep);
+            string dice = DiceText(prep);
 
-            Assert.That(prep.BuyCard(0), Is.Not.EqualTo(PrepResult.Ok));
-            Assert.That(prep.BuyCard(7), Is.EqualTo(PrepResult.InvalidCard));
-            Assert.That(prep.Reroll(), Is.EqualTo(PrepResult.NotEnoughGold));
+            Assert.That(prep.ClaimFace(7), Is.EqualTo(PrepResult.InvalidCard));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.NotEnoughGold));
             Assert.That(prep.BuyXp(), Is.EqualTo(PrepResult.NotEnoughGold));
-            Assert.That(prep.SellUnit(Bench(0)), Is.EqualTo(PrepResult.EmptySlot));
+            Assert.That(prep.ReleaseUnit(Bench(0)), Is.EqualTo(PrepResult.EmptySlot));
             Assert.That(prep.MoveUnit(Bench(0), Board(0, 0)), Is.EqualTo(PrepResult.EmptySlot));
 
             Assert.That(prep.Version, Is.EqualTo(0));
             Assert.That(events, Is.EqualTo(0));
-            Assert.That(ShopText(prep), Is.EqualTo(shop));
+            Assert.That(DiceText(prep), Is.EqualTo(dice));
         }
     }
 }
