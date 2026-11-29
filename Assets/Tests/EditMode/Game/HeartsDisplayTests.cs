@@ -35,7 +35,7 @@ namespace Autobattler.Tests
         public void StartingAFightWoundedLeavesTheDisplayAndTheSimulationAgreeing()
         {
             var definition = new UnitDefinition("Test", 301, 1);
-            var placement = new UnitPlacement(definition, 2, new Cell(0, 0), null, true);
+            var placement = new UnitPlacement(definition, 2, new Cell(0, 0), true);
             int maxHp = SimulationRules.ScaleByRank(definition.MaxHp, 2);
 
             var display = new UnitDisplayState(maxHp, 0, placement.IsWounded);

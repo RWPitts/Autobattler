@@ -844,7 +844,7 @@ Assets/
 
 ## 6. Build order
 
-Steps 1 to 4e are built.
+Steps 1 to 5.1 are built.
 
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
    abilities, damage, the event list; tests that the same fight always plays out the same.

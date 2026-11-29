@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebad415723c6fb946bdc3a89ceec9276, type: 3}
+  m_Name: GearCatalog
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.GearCatalogAsset
+  entries:
+  - nameKey: gear.iron_sword.name
+    stat: 0
+    amount: 15
+    masterworkAmount: 25
+  - nameKey: gear.swift_bow.name
+    stat: 1
+    amount: 15
+    masterworkAmount: 25
+  - nameKey: gear.whetstone.name
+    stat: 2
+    amount: 1
+    masterworkAmount: 2
+  - nameKey: gear.stout_belt.name
+    stat: 3
+    amount: 15
+    masterworkAmount: 25
+  - nameKey: gear.iron_mail.name
+    stat: 4
+    amount: 20
+    masterworkAmount: 35
+  - nameKey: gear.warding_cloak.name
+    stat: 5
+    amount: 20
+    masterworkAmount: 35
+  - nameKey: gear.runestone.name
+    stat: 6
+    amount: 15
+    masterworkAmount: 25
+  - nameKey: gear.mana_vial.name
+    stat: 7
+    amount: 30
+    masterworkAmount: 50
+  - nameKey: gear.leech_charm.name
+    stat: 8
+    amount: 15
+    masterworkAmount: 25

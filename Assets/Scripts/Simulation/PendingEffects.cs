@@ -7,7 +7,8 @@ namespace Autobattler.Simulation
     /// The damage, healing, shields, statuses and poisons queued during a tick. Nothing lands while units are still deciding;
     /// <see cref="ApplyAll"/> then lands all damage (the tick's poison pulses included), then all healing, then all shields,
     /// then all statuses and poisons. Landing damage is where the passives act: a Guard takes its share, a shield takes its
-    /// part, a Death Ward may keep the unit up, Thorns hit back and a raging attacker heals.
+    /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals and gear with lifesteal heals the
+    /// unit that dealt the damage.
     /// </summary>
     internal sealed class PendingEffects
     {
@@ -138,6 +139,8 @@ namespace Autobattler.Simulation
                 ReturnThorns(entry);
                 HealRagingAttacker(entry);
             }
+
+            HealLifestealSource(entry);
         }
 
         /// <summary>Hurts one unit: its shield takes what it can, then HP; a ready Death Ward turns a fatal blow into 1 HP and a heal.</summary>
@@ -260,6 +263,20 @@ namespace Autobattler.Simulation
             if (entry.SourceWasRaging && healed > 0)
             {
                 AddHeal(entry.Source, entry.Source, healed);
+            }
+        }
+
+        /// <summary>
+        /// A living unit with lifesteal heals for its share of any damage it dealt: attacks, moves, Thorns, a Warden's
+        /// returned damage and poison pulses. The heal lands with the tick's other healing.
+        /// </summary>
+        private void HealLifestealSource(DamageEntry entry)
+        {
+            BattleUnit source = entry.Source;
+            int healed = entry.Amount * source.LifestealPercent / 100;
+            if (source.IsAlive && healed > 0)
+            {
+                AddHeal(source, source, healed);
             }
         }
 

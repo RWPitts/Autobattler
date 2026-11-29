@@ -125,7 +125,7 @@ namespace Autobattler.Tests
 
         private static UnitPlacement Wounded(int column, int row)
         {
-            return new UnitPlacement(Turret(100), 1, new Cell(column, row), null, true);
+            return new UnitPlacement(Turret(100), 1, new Cell(column, row), true);
         }
 
         /// <summary>The units the first cast of unit 0 reached with events of this type, which it is the source of.</summary>

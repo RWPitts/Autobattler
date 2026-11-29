@@ -14,15 +14,21 @@ namespace Autobattler.Simulation
             Definition = placement.Definition;
             Rank = placement.Rank;
             Cell = placement.Cell;
-            Ability = placement.AbilityOverride ?? Definition.Ability;
+            Ability = Definition.Ability;
+            gear = new GearBonuses(placement.Gear);
 
-            MaxHp = ScaleByRank(Definition.MaxHp);
-            AttackDamage = ScaleByRank(Definition.AttackDamage);
+            MaxHp = gear.RaiseByPercent(ScaleByRank(Definition.MaxHp), GearStat.MaxHp);
+            AttackDamage = gear.RaiseByPercent(ScaleByRank(Definition.AttackDamage), GearStat.AttackDamage);
             Hp = placement.IsWounded ? SimulationRules.WoundedStartHp(MaxHp) : MaxHp;
             IsAlive = true;
 
-            AttackCooldown = Definition.AttackInterval / 2;
+            BaseAttackInterval = Math.Max(1, (int)((long)Definition.AttackInterval * 100 / (100 + gear.Get(GearStat.AttackSpeed))));
+            CritEvery = GearedCritEvery(Definition.CritEvery, gear.Get(GearStat.CritSooner));
+            AttackCooldown = BaseAttackInterval / 2;
+            GainMana(gear.Get(GearStat.StartingMana));
         }
+
+        private readonly GearBonuses gear;
 
         public int Id { get; }
         public Team Team { get; }
@@ -33,8 +39,21 @@ namespace Autobattler.Simulation
         public UnitDefinition Definition { get; }
         public int Rank { get; }
         public AbilityDefinition Ability { get; }
+
+        /// <summary>Max HP and attack damage at this unit's rank, raised by its gear.</summary>
         public int MaxHp { get; }
+
         public int AttackDamage { get; }
+
+        /// <summary>Ticks between basic attacks when not enraged: the definition's, sped up by its gear.</summary>
+        public int BaseAttackInterval { get; }
+
+        /// <summary>Every how many basic attacks it crits (0 = never), after its gear.</summary>
+        public int CritEvery { get; }
+
+        /// <summary>The percent of the damage it deals that heals it back.</summary>
+        public int LifestealPercent => gear.Get(GearStat.Lifesteal);
+
         public StatusEffects Status { get; } = new StatusEffects();
 
         public Cell Cell { get; set; }
@@ -115,11 +134,11 @@ namespace Autobattler.Simulation
         /// <summary>Below half HP, a unit with the Rage passive attacks twice as fast and heals from its basic attacks.</summary>
         public bool IsEnraged => Definition.Passive == UnitPassive.Rage && IsAlive && Hp > 0 && Hp * 2 < MaxHp;
 
-        /// <summary>Ticks between basic attacks right now: the definition's, halved while enraged.</summary>
-        public int AttackInterval => IsEnraged ? Math.Max(1, Definition.AttackInterval / SimulationRules.RAGE_SPEED_FACTOR) : Definition.AttackInterval;
+        /// <summary>Ticks between basic attacks right now: the geared base, halved while enraged.</summary>
+        public int AttackInterval => IsEnraged ? Math.Max(1, BaseAttackInterval / SimulationRules.RAGE_SPEED_FACTOR) : BaseAttackInterval;
 
-        /// <summary>The passive's number at this unit's rank (Thorns damage, Death Ward healing).</summary>
-        public int PassiveAmount => ScaleByRank(Definition.PassiveAmount);
+        /// <summary>The passive's number at this unit's rank and move power (Thorns damage, Death Ward healing).</summary>
+        public int PassiveAmount => MoveAmount(Definition.PassiveAmount);
 
         /// <summary>A cell the unit lost a contest for; its next path planning treats it as blocked.</summary>
         public Cell? BlockedCell { get; set; }
@@ -132,6 +151,12 @@ namespace Autobattler.Simulation
             return SimulationRules.ScaleByRank(rankOneAmount, Rank);
         }
 
+        /// <summary>A move's or passive's rank 1 amount at this unit's rank, raised by its gear's move power, rounding down.</summary>
+        public int MoveAmount(int rankOneAmount)
+        {
+            return gear.RaiseByPercent(ScaleByRank(rankOneAmount), GearStat.MovePower);
+        }
+
         public void GainMana(int amount)
         {
             if (Ability == null || Definition.MaxMana <= 0)
@@ -142,16 +167,36 @@ namespace Autobattler.Simulation
             Mana = Math.Min(Definition.MaxMana, Mana + amount);
         }
 
-        /// <summary>The armor the unit fights with at <paramref name="tick"/>: halved while it is hexed.</summary>
+        /// <summary>The armor the unit fights with at <paramref name="tick"/>: its own plus its gear's, halved while it is hexed.</summary>
         public int ArmorAt(int tick)
         {
-            return Status.IsHexed(tick) ? Definition.Armor / SimulationRules.HEX_RESIST_DIVISOR : Definition.Armor;
+            return HexedAt(tick, Definition.Armor + gear.Get(GearStat.Armor));
         }
 
-        /// <summary>The magic resist the unit fights with at <paramref name="tick"/>: halved while it is hexed.</summary>
+        /// <summary>The magic resist the unit fights with at <paramref name="tick"/>: its own plus its gear's, halved while it is hexed.</summary>
         public int MagicResistAt(int tick)
         {
-            return Status.IsHexed(tick) ? Definition.MagicResist / SimulationRules.HEX_RESIST_DIVISOR : Definition.MagicResist;
+            return HexedAt(tick, Definition.MagicResist + gear.Get(GearStat.MagicResist));
+        }
+
+        private int HexedAt(int tick, int resist)
+        {
+            return Status.IsHexed(tick) ? resist / SimulationRules.HEX_RESIST_DIVISOR : resist;
+        }
+
+        /// <summary>
+        /// Without a Whetstone, the definition's crit interval. With one, that many attacks sooner (a unit that never crits
+        /// counts from <see cref="SimulationRules.NEVER_CRIT_BASE"/>), but never below <see cref="SimulationRules.MIN_CRIT_EVERY"/>.
+        /// </summary>
+        private static int GearedCritEvery(int critEvery, int critSooner)
+        {
+            if (critSooner == 0)
+            {
+                return critEvery;
+            }
+
+            int baseEvery = critEvery == 0 ? SimulationRules.NEVER_CRIT_BASE : critEvery;
+            return Math.Max(SimulationRules.MIN_CRIT_EVERY, baseEvery - critSooner);
         }
 
         /// <summary>Poisoned from the tick it was applied until the tick of its last pulse; it receives half healing meanwhile.</summary>

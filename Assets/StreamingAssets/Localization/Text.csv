@@ -403,3 +403,12 @@ promotion.ui.preview_masters,Masters!
 prep.error.not_promotable,This unit can't be promoted yet
 prep.error.already_promoted,This unit has already picked its path
 prep.error.no_such_branch,That path doesn't exist
+gear.iron_sword.name,Iron Sword
+gear.swift_bow.name,Swift Bow
+gear.whetstone.name,Whetstone
+gear.stout_belt.name,Stout Belt
+gear.iron_mail.name,Iron Mail
+gear.warding_cloak.name,Warding Cloak
+gear.runestone.name,Runestone
+gear.mana_vial.name,Mana Vial
+gear.leech_charm.name,Leech Charm

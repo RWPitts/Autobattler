@@ -1,0 +1,66 @@
+using System;
+using System.Collections.Generic;
+using Autobattler.Simulation;
+using UnityEngine;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The normal gear pieces, one stat each, with their normal and Masterwork amounts. A piece is looked up by its id,
+    /// which is its name text key.
+    /// </summary>
+    [CreateAssetMenu(fileName = "GearCatalog", menuName = "Autobattler/Gear Catalog")]
+    public sealed class GearCatalogAsset : ScriptableObject
+    {
+        /// <summary>One normal gear piece and how much its stat rises, normal and Masterwork.</summary>
+        [Serializable]
+        public sealed class Entry
+        {
+            [SerializeField, Tooltip("The text key of the piece's name in Text.csv; also the piece's id.")]
+            private string nameKey;
+
+            [SerializeField, Tooltip("The stat the piece raises. Percent: AttackDamage, AttackSpeed, MaxHp, MovePower, Lifesteal. Flat: Armor, MagicResist, StartingMana (of a 100 mana bar). CritSooner: attacks sooner.")]
+            private GearStat stat;
+
+            [SerializeField, Min(0), Tooltip("How much the normal piece raises its stat (percent or flat, see Stat).")]
+            private int amount;
+
+            [SerializeField, Min(0), Tooltip("How much the Masterwork piece raises its stat (percent or flat, see Stat); higher than the normal amount.")]
+            private int masterworkAmount;
+
+            public string NameKey => nameKey;
+            public GearStat Stat => stat;
+            public int Amount => amount;
+            public int MasterworkAmount => masterworkAmount;
+        }
+
+        [SerializeField, Tooltip("Every normal gear piece, one stat each.")]
+        private List<Entry> entries = new List<Entry>();
+
+        public IReadOnlyList<Entry> Entries => entries;
+
+        /// <summary>The entry with this id.</summary>
+        /// <exception cref="KeyNotFoundException">No entry has this id.</exception>
+        public Entry Get(string id)
+        {
+            foreach (Entry entry in entries)
+            {
+                if (entry.NameKey == id)
+                {
+                    return entry;
+                }
+            }
+
+            throw new KeyNotFoundException("The gear catalog " + name + " has no piece with the id " + id + ".");
+        }
+
+        /// <summary>The fight's version of the piece with this id: a Normal or a Masterwork piece with its one buff.</summary>
+        /// <exception cref="KeyNotFoundException">No entry has this id.</exception>
+        public GearPiece ToPiece(string id, bool masterwork)
+        {
+            Entry entry = Get(id);
+            int amount = masterwork ? entry.MasterworkAmount : entry.Amount;
+            return new GearPiece(id, masterwork ? GearKind.Masterwork : GearKind.Normal, new GearBuff(entry.Stat, amount));
+        }
+    }
+}

@@ -11,11 +11,6 @@ namespace Autobattler.Simulation.Tests
             return new AbilityDefinition("Smash", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Physical, damage));
         }
 
-        private static AbilityDefinition StunShot(int ticks)
-        {
-            return new AbilityDefinition("Stun Shot", AbilityTargeting.CurrentTarget, AbilityEffect.Stun(ticks));
-        }
-
         private static AbilityDefinition BacklineLeap()
         {
             return new AbilityDefinition("Backline Leap", AbilityTargeting.EnemyBackline,
@@ -147,28 +142,6 @@ namespace Autobattler.Simulation.Tests
             Assert.That(EventsOf(result, BattleEventType.Cast, 0), Is.Empty, "the corner target is boxed in");
             Assert.That(EventsOf(result, BattleEventType.Attacked, 0).Any(e => e.Tick >= 30), Is.True, "it keeps attacking normally");
             Assert.That(result.Units[0].Mana, Is.EqualTo(10), "an unspent cast keeps its mana");
-        }
-
-        [Test]
-        public void AbilityOverrideReplacesTheDefinitionsAbility()
-        {
-            var unit = TestUnits.Melee(maxMana: 10, ability: StunShot(10));
-            var teamA = TeamOf(Place(unit, 3, 2, abilityOverride: StunShot(77)));
-
-            BattleResult result = Fight(teamA, TeamOf(Place(TestUnits.Melee(), 3, 3)));
-
-            Assert.That(EventsOf(result, BattleEventType.StatusApplied, 1).First().Amount, Is.EqualTo(77));
-        }
-
-        [Test]
-        public void AbilityOverrideGivesAnAbilityToAUnitWithoutOne()
-        {
-            var unit = TestUnits.Melee(maxMana: 10);
-            var teamA = TeamOf(Place(unit, 3, 2, abilityOverride: StunShot(10)));
-
-            BattleResult result = Fight(teamA, TeamOf(Place(TestUnits.Melee(), 3, 3)));
-
-            Assert.That(EventsOf(result, BattleEventType.Cast, 0), Is.Not.Empty);
         }
     }
 }

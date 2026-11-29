@@ -19,7 +19,7 @@ namespace Autobattler.Run
             foreach (Slot slot in FightOrder(roster))
             {
                 OwnedUnit unit = roster.Get(slot);
-                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell, null, unit.IsWounded));
+                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell, unit.IsWounded));
             }
 
             return new TeamSetup(placements);

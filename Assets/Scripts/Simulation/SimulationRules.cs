@@ -66,6 +66,15 @@ namespace Autobattler.Simulation
         public const int DEFAULT_CRIT_EVERY = 4;
         public const int DEFAULT_MAX_MANA = 100;
 
+        /// <summary>A unit fights with at most this many gear pieces.</summary>
+        public const int MAX_GEAR_PIECES = 3;
+
+        /// <summary>A unit that never crits counts as critting every this many attacks once a Whetstone makes it crit sooner.</summary>
+        public const int NEVER_CRIT_BASE = 6;
+
+        /// <summary>Gear never makes a unit crit more often than every this many attacks.</summary>
+        public const int MIN_CRIT_EVERY = 2;
+
         /// <summary>The HP and attack damage multiplier of a rank (1 to 9), in thousandths: 1000 plus 250 for every rank above the first.</summary>
         public static int RankMultiplierPermille(int rank)
         {

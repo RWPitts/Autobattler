@@ -22,7 +22,7 @@ namespace Autobattler.Simulation.Tests
             var turret = TestUnits.Turret(maxHp: 100000);
             var enemy = TestUnits.Turret(attackDamage: 7);
             TeamSetup well = TeamOf(Place(turret, 3, 2));
-            TeamSetup wounded = TeamOf(new UnitPlacement(turret, 1, new Cell(3, 2), null, true));
+            TeamSetup wounded = TeamOf(new UnitPlacement(turret, 1, new Cell(3, 2), true));
             TeamSetup them = TeamOf(Place(enemy, 3, 3));
 
             UnitFinalState healthy = Fight(well, them).Units[0];
@@ -41,7 +41,7 @@ namespace Autobattler.Simulation.Tests
             TeamSetup them = TeamOf(Place(enemy, 3, 3));
 
             BattleResult healthy = Fight(TeamOf(Place(tank, 3, 2)), them);
-            BattleResult hurt = Fight(TeamOf(new UnitPlacement(tank, 1, new Cell(3, 2), null, true)), them);
+            BattleResult hurt = Fight(TeamOf(new UnitPlacement(tank, 1, new Cell(3, 2), true)), them);
 
             Assert.That(hurt.EndTick, Is.LessThan(healthy.EndTick));
         }

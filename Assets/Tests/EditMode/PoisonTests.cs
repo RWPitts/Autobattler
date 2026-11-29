@@ -144,7 +144,7 @@ namespace Autobattler.Simulation.Tests
         public void APoisonedUnitReceivesHalfHealing()
         {
             // A Wounded statue (500 of 1000 HP) is healed 200 on ticks 30, 70 and so on. The poison starts at the end of tick 30, so only the first heal is whole.
-            var wounded = new UnitPlacement(Statue(maxHp: 1000), 1, new Cell(3, 3), null, true);
+            var wounded = new UnitPlacement(Statue(maxHp: 1000), 1, new Cell(3, 3), true);
             TeamSetup teamA = TeamOf(Place(Caster(Blight(PER_PULSE)), 3, 0));
             TeamSetup teamB = TeamOf(wounded, Place(Mender(heal: 200), 6, 5));
 
@@ -174,7 +174,7 @@ namespace Autobattler.Simulation.Tests
         public void ARagingUnitHealsHalfAsMuchFromItsAttacksWhilePoisoned()
         {
             // The Berserker starts Wounded at 50 of 100 HP and rages below half, healing 25% of its 20 damage (5). While poisoned it heals 2.
-            var berserker = new UnitPlacement(Berserker(), 1, new Cell(3, 2), null, true);
+            var berserker = new UnitPlacement(Berserker(), 1, new Cell(3, 2), true);
             TeamSetup teamA = TeamOf(berserker);
             TeamSetup teamB = TeamOf(Place(Caster(Blight(5)), 3, 3));
 

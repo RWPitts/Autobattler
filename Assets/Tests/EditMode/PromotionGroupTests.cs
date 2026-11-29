@@ -17,7 +17,7 @@ namespace Autobattler.Simulation.Tests
 
         private static UnitPlacement Wounded(int column, int row)
         {
-            return new UnitPlacement(TestUnits.Turret(100), 1, new Cell(column, row), null, true);
+            return new UnitPlacement(TestUnits.Turret(100), 1, new Cell(column, row), true);
         }
 
         private static int[] ReachedAtFirstCast(BattleResult result, BattleEventType type, int casterId = 0)

@@ -93,14 +93,14 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Heal:
                         foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
-                            effects.AddHeal(caster, ally, caster.ScaleByRank(effect.Amount));
+                            effects.AddHeal(caster, ally, caster.MoveAmount(effect.Amount));
                         }
 
                         break;
                     case AbilityEffectKind.Shield:
                         foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
-                            effects.AddShield(caster, ally, caster.ScaleByRank(effect.Amount));
+                            effects.AddShield(caster, ally, caster.MoveAmount(effect.Amount));
                         }
 
                         break;
@@ -122,7 +122,7 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Poison:
                         foreach (BattleUnit enemy in EnemiesHit(caster, target, effect))
                         {
-                            effects.AddPoison(caster, enemy, caster.ScaleByRank(effect.Amount));
+                            effects.AddPoison(caster, enemy, caster.MoveAmount(effect.Amount));
                         }
 
                         break;
@@ -262,7 +262,7 @@ namespace Autobattler.Simulation
 
         private void DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
-            int damage = caster.ScaleByRank(effect.Amount);
+            int damage = caster.MoveAmount(effect.Amount);
             foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
                 effects.AddDamage(caster, unit, damage, effect.DamageType, false);

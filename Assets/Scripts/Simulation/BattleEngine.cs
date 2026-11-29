@@ -111,7 +111,7 @@ namespace Autobattler.Simulation
         {
             UnitDefinition definition = attacker.Definition;
             attacker.BasicAttackCount++;
-            bool isCrit = definition.CritEvery > 0 && attacker.BasicAttackCount % definition.CritEvery == 0;
+            bool isCrit = attacker.CritEvery > 0 && attacker.BasicAttackCount % attacker.CritEvery == 0;
 
             bool isBackstab = definition.Passive == UnitPassive.Backstab && target.Target != null && target.Target != attacker;
             bool isExecute = PassiveRules.IsDeadeyeExecute(attacker, target);
