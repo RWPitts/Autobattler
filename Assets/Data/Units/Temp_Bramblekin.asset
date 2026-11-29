@@ -34,6 +34,54 @@ MonoBehaviour:
   abilityNameKey: 
   abilityTargeting: 0
   abilityEffects: []
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 22
+      passiveAmount: 14
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 23
+      passiveAmount: 14
+    hintKey: promotion.hint.bunched
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 24
+      passiveAmount: 14
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 25
+      passiveAmount: 14
+    hintKey: promotion.hint.tight_group
   effects:
     attackEffect: 
     attackImpact: impact_wind

@@ -1,5 +1,6 @@
 using System;
 using System.Globalization;
+using System.Text;
 using Autobattler.Simulation;
 
 namespace Autobattler
@@ -78,37 +79,29 @@ namespace Autobattler
         /// <summary>The key of a passive's name or line (<c>passive.guard.name</c>), or null for no passive.</summary>
         private static string PassiveKey(UnitPassive passive, string part)
         {
-            switch (passive)
+            return passive == UnitPassive.None ? null : "passive." + SnakeName(passive) + "." + part;
+        }
+
+        /// <summary>The passive's enum name in snake case (<c>DeathWard</c> is <c>death_ward</c>); Rime Burst's key keeps its full spelling.</summary>
+        private static string SnakeName(UnitPassive passive)
+        {
+            if (passive == UnitPassive.RimBurst)
             {
-                case UnitPassive.Backstab:
-                    return "passive.backstab." + part;
-                case UnitPassive.Guard:
-                    return "passive.guard." + part;
-                case UnitPassive.DeathWard:
-                    return "passive.death_ward." + part;
-                case UnitPassive.Thorns:
-                    return "passive.thorns." + part;
-                case UnitPassive.Rage:
-                    return "passive.rage." + part;
-                case UnitPassive.Deadeye:
-                    return "passive.deadeye." + part;
-                case UnitPassive.RimBurst:
-                    return "passive.rime_burst." + part;
-                case UnitPassive.Flank:
-                    return "passive.flank." + part;
-                case UnitPassive.Pickpocket:
-                    return "passive.pickpocket." + part;
-                case UnitPassive.Sentinel:
-                    return "passive.sentinel." + part;
-                case UnitPassive.Warden:
-                    return "passive.warden." + part;
-                case UnitPassive.Bulwark:
-                    return "passive.bulwark." + part;
-                case UnitPassive.Rampart:
-                    return "passive.rampart." + part;
-                default:
-                    return null;
+                return "rime_burst";
             }
+
+            var builder = new StringBuilder();
+            foreach (char letter in passive.ToString())
+            {
+                if (char.IsUpper(letter) && builder.Length > 0)
+                {
+                    builder.Append('_');
+                }
+
+                builder.Append(char.ToLowerInvariant(letter));
+            }
+
+            return builder.ToString();
         }
 
         private static string Describe(AbilityEffect effect, AbilityTargeting targeting, int rank, Func<string, string> text)

@@ -42,6 +42,102 @@ namespace Autobattler.Simulation
         Bulwark,
 
         /// <summary>Bulwark, and also guards the 2 cells diagonally behind it.</summary>
-        Rampart
+        Rampart,
+
+        /// <summary>Backstab, and a backstab halves the target's healing for a while.</summary>
+        GuttingStrike,
+
+        /// <summary>Gutting Strike, and the healing cut also reaches every enemy next to the target.</summary>
+        FesteringWound,
+
+        /// <summary>Backstab, and at the start of the fight it charges down the nearest edge lane like a Flank.</summary>
+        ShadowFlank,
+
+        /// <summary>Shadow Flank, and its first backstab each fight also stuns the target.</summary>
+        AmbushStrike,
+
+        /// <summary>Rage, and while raging its attacks ignore half the target's armor.</summary>
+        BloodFrenzy,
+
+        /// <summary>Blood Frenzy, and once a fight a blow that would kill it while raging leaves it at 1 HP.</summary>
+        UndyingRage,
+
+        /// <summary>Rage, and when its own rage starts every ally next to it rages too, for as long as it does.</summary>
+        WarCry,
+
+        /// <summary>War Cry, and it also rages for a while when an ally next to it falls.</summary>
+        BloodBond,
+
+        /// <summary>Thorns that hit every attacker: ranged attacks and moves included.</summary>
+        BrambleHide,
+
+        /// <summary>Bramble Hide, and the first enemy that hits it each fight is rooted.</summary>
+        Entwine,
+
+        /// <summary>Thorns, and every ally next to it has its Thorns too.</summary>
+        Thicket,
+
+        /// <summary>Thicket, and so does every ally in its row.</summary>
+        BriarWall,
+
+        /// <summary>Pickpocket, and its first hit each fight empties the target's mana.</summary>
+        Snatch,
+
+        /// <summary>Snatch, and every 3rd hit empties the target's mana too.</summary>
+        LightFingers,
+
+        /// <summary>Pickpocket, and it also steals gold when an ally next to it lands a killing blow.</summary>
+        GangUp,
+
+        /// <summary>Gang Up, and allies in its row count too.</summary>
+        DenOfThieves,
+
+        /// <summary>Rime Burst that fires for each new enemy that comes next to it, not once a fight.</summary>
+        Permafrost,
+
+        /// <summary>Permafrost, and an enemy it froze takes double damage from the next hit it takes while frozen.</summary>
+        Shatter,
+
+        /// <summary>Rime Burst that freezes every enemy next to it or to any ally in its row.</summary>
+        GlacialWall,
+
+        /// <summary>Glacial Wall, and the enemies it froze stay rooted for a while after the freeze ends.</summary>
+        Hoarfrost,
+
+        /// <summary>Death Ward kept for the first ally in its team's back row that would fall.</summary>
+        GuardianSpirit,
+
+        /// <summary>Guardian Spirit, and the saved ally is also shielded for the ward's amount.</summary>
+        Sanctify,
+
+        /// <summary>Death Ward, and every ally next to it is also warded once a fight.</summary>
+        MartyrsGrace,
+
+        /// <summary>Martyr's Grace, and when one of its wards saves an ally, every enemy next to that ally is stunned.</summary>
+        RetributionWard,
+
+        /// <summary>Flank, and after the charge it goes for the enemy healer, else the back line.</summary>
+        RaidTheCamp,
+
+        /// <summary>Raid the Camp, and the unit it goes for is stunned when it first reaches it.</summary>
+        Sack,
+
+        /// <summary>Flank that charges down its own lane instead of the nearest edge lane.</summary>
+        Spearhead,
+
+        /// <summary>Spearhead, and every enemy it passes on the charge is stunned.</summary>
+        Trample,
+
+        /// <summary>Deadeye that shoots enemies in its team's back row first, then the lowest-HP enemy in range.</summary>
+        Overwatch,
+
+        /// <summary>Overwatch, and its hits on an enemy in its team's back row also root it.</summary>
+        Suppress,
+
+        /// <summary>Deadeye that shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range.</summary>
+        Spotter,
+
+        /// <summary>Spotter, and each shot also hits the enemy behind its target in that lane.</summary>
+        PiercingShot
     }
 }

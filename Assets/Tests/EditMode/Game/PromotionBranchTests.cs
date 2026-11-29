@@ -433,18 +433,11 @@ namespace Autobattler.Tests
             Assert.That(GuardedByTheTreant(SECOND_MASTERED), Is.EqualTo(new[] { 0, 1 }), "Elder Oak: everyone behind it");
         }
 
-        // The passive units get their branches in hand-off 5.4 Part B; take each off this list as it is built.
-        private static readonly string[] PASSIVE_UNITS_WAITING_FOR_PART_B =
-        {
-            "unit.backstabber.name", "unit.berserker.name", "unit.bramblekin.name", "unit.cutpurse.name",
-            "unit.frostcaller.name", "unit.high_priest.name", "unit.raider.name", "unit.sharpshooter.name"
-        };
-
         [Test]
         public void EveryCatalogUnitHasItsOwnMoveOnBothBranches()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH);
-            foreach (UnitAsset asset in catalog.Units.Where(u => !PASSIVE_UNITS_WAITING_FOR_PART_B.Contains(u.NameKey)))
+            foreach (UnitAsset asset in catalog.Units)
             {
                 Assert.That(asset.FirstPromotion.Move.IsEmpty, Is.False, asset.name + ": the first branch keeps the base move");
                 Assert.That(asset.SecondPromotion.Move.IsEmpty, Is.False, asset.name + ": the second branch keeps the base move");
@@ -458,7 +451,8 @@ namespace Autobattler.Tests
             string Text(string key) => table.Get(key, "en");
 
             foreach (string unit in new[] { "Shieldbearer", "Stormcaller", "Nightblade", "Crusader", "Templar", "Acolyte", "Priest", "Rootcaller", "GroveKeeper",
-                         "Cultist", "Hexer", "Longbow", "Marauder", "Plaguebringer", "Pyromancer", "Trapper" })
+                         "Cultist", "Hexer", "Longbow", "Marauder", "Plaguebringer", "Pyromancer", "Trapper",
+                         "Backstabber", "Berserker", "Bramblekin", "Cutpurse", "Frostcaller", "HighPriest", "Raider", "Sharpshooter" })
             {
                 UnitAsset asset = Load(unit);
                 foreach (UnitPromotion promotion in new[] { asset.FirstPromotion, asset.SecondPromotion })
@@ -470,10 +464,7 @@ namespace Autobattler.Tests
                 foreach (MoveForm form in FORMS)
                 {
                     UnitDefinition definition = asset.ToDefinition(form);
-                    if (definition.Ability != null)
-                    {
-                        Assert.That(Text(definition.Ability.Name), Does.Not.StartWith("#"), unit + " " + form + " name");
-                    }
+                    Assert.That(Text(AbilitySummary.MoveNameKey(definition)), Does.Not.StartWith("#"), unit + " " + form + " name");
 
                     string line = AbilitySummary.Build(definition, 1, Text);
                     Assert.That(line, Does.Not.Contain("#"), unit + " " + form + " line: " + line);

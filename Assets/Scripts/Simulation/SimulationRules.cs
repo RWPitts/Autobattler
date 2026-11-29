@@ -56,6 +56,23 @@ namespace Autobattler.Simulation
         /// <summary>The gold a Cutpurse steals with each killing blow.</summary>
         public const int PICKPOCKET_GOLD = 1;
 
+        /// <summary>
+        /// The promotion branches of the passive units (GDD Promotions table). Every duration is in ticks: a Gutting Strike's healing
+        /// cut (3 s), an Ambush Strike's, Retribution Ward's, Sack's and Trample's stun (1 s), Entwine's root (1.5 s), Suppress's root
+        /// (1 s), Hoarfrost's root after the freeze (2 s) and Blood Bond's rage (4 s). A Blood Frenzy divides the target's armor by
+        /// BLOOD_FRENZY_ARMOR_DIVISOR (half), a Shatter multiplies the next hit by SHATTER_MULTIPLIER, and a Light Fingers empties the
+        /// target's mana every LIGHT_FINGERS_EVERY hits.
+        /// </summary>
+        public const int HEALING_CUT_TICKS = 60;
+        public const int PASSIVE_STUN_TICKS = 20;
+        public const int ENTWINE_ROOT_TICKS = 30;
+        public const int SUPPRESS_ROOT_TICKS = 20;
+        public const int HOARFROST_ROOT_TICKS = 40;
+        public const int BLOOD_BOND_RAGE_TICKS = 80;
+        public const int BLOOD_FRENZY_ARMOR_DIVISOR = 2;
+        public const int SHATTER_MULTIPLIER = 2;
+        public const int LIGHT_FINGERS_EVERY = 3;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

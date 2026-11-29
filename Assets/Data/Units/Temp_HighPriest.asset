@@ -34,6 +34,54 @@ MonoBehaviour:
   abilityNameKey: 
   abilityTargeting: 0
   abilityEffects: []
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 34
+      passiveAmount: 200
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 35
+      passiveAmount: 200
+    hintKey: promotion.hint.dives
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 36
+      passiveAmount: 200
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 37
+      passiveAmount: 200
+    hintKey: promotion.hint.tight_group
   effects:
     attackEffect: orb_light
     attackImpact: impact_light

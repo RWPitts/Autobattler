@@ -42,8 +42,10 @@ namespace Autobattler.Simulation
     /// <item>ShieldApplied: UnitId gets a shield of Amount from OtherUnitId.</item>
     /// <item>ShieldEnded: the shield fades from UnitId with Amount of it unspent (a shield used up by hits ends with no event).</item>
     /// <item>Guarded: UnitId, a Guard, takes Amount of the hit aimed at OtherUnitId. The two Damaged events of the split come first.</item>
-    /// <item>Saved: UnitId would have fallen and lives at 1 HP, healed by Amount (HP restored) from OtherUnitId's Death Ward.</item>
-    /// <item>RageStarted, RageEnded: UnitId drops below half HP, or climbs back to it.</item>
+    /// <item>Saved: UnitId would have fallen and lives at 1 HP, healed by Amount (HP restored) from OtherUnitId's Death Ward
+    /// (OtherUnitId is UnitId itself for an Undying Rage, which heals nothing).</item>
+    /// <item>RageStarted, RageEnded: UnitId starts or stops raging: it drops below half HP or climbs back, a War Cry next to it
+    /// starts or stops, or a Blood Bond's timed rage starts or runs out.</item>
     /// <item>PoisonApplied: UnitId is poisoned by OtherUnitId for Amount ticks (a poison already on it is replaced). Each pulse is a
     /// Damaged event with IsPoison, from the poisoner; PoisonEnded: the poison wears off UnitId (a unit that dies ends it with no event).</item>
     /// <item>Summoned: UnitId is a new unit (a treant) that OtherUnitId grew on the cell To, with Amount max HP. Its id comes after every
@@ -51,7 +53,7 @@ namespace Autobattler.Simulation
     /// <item>ChargeStarted: UnitId (a Raider) starts its charge from From toward To, the cell it means to stop on, taking Amount ticks per
     /// step. Each step of it is a Moved event with Amount set to those ticks.</item>
     /// <item>ChargeEnded: UnitId's charge is over, on the cell To (it arrived, or something stood in its way).</item>
-    /// <item>Pickpocketed: UnitId (a Cutpurse) lands the killing blow on OtherUnitId and steals Amount gold. It is told for either team;
+    /// <item>Pickpocketed: UnitId (a Cutpurse) lands the killing blow on OtherUnitId, or a Gang Up's ally does, and steals Amount gold. It is told for either team;
     /// only a player's Cutpurse pays the player.</item>
     /// <item>Died: UnitId dies.</item>
     /// <item>FightEnded: Winner.</item>
@@ -59,7 +61,7 @@ namespace Autobattler.Simulation
     /// unit the effect acts on besides the wearer (the drained or hexed target, the ally given mana), NO_UNIT for an effect on the wearer alone.
     /// Its effect follows: a ManaChanged at once, a shield or hex queued for the next tick.</item>
     /// <item>ManaChanged: UnitId's mana is now Amount, set by gear (a Mana Vial's starting mana at tick 0, or an ability piece's gain,
-    /// drain or fill). Mana from attacking, being hit and casting is not told; the display repeats those rules.</item>
+    /// drain or fill) or emptied by a Snatch. Mana from attacking, being hit and casting is not told; the display repeats those rules.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.

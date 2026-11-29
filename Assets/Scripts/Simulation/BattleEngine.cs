@@ -90,10 +90,11 @@ namespace Autobattler.Simulation
                 TakeStep(state.Units[i], intents[i]);
             }
 
+            FlankCharge.CheckSteps(state, pending, intents);
             pending.ApplyAll();
-            PassiveRules.TriggerRimBursts(state);
+            RimeBursts.Trigger(state);
             CastTriggers.Check(state);
-            PassiveRules.AnnounceRage(state);
+            RageRules.Announce(state);
             ResolveDeaths();
             GearTriggers.Check(state, pending, firstEventOfTick);
         }
@@ -116,7 +117,7 @@ namespace Autobattler.Simulation
             attacker.BasicAttackCount++;
             bool isCrit = attacker.CritEvery > 0 && attacker.BasicAttackCount % attacker.CritEvery == 0;
 
-            bool isBackstab = definition.Passive == UnitPassive.Backstab && target.Target != null && target.Target != attacker;
+            bool isBackstab = AttackPassives.IsBackstab(attacker, target);
             bool isExecute = PassiveRules.IsDeadeyeExecute(attacker, target);
             int baseDamage = attacker.AttackDamage;
             if (isBackstab)
@@ -129,7 +130,9 @@ namespace Autobattler.Simulation
             }
 
             state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
-            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true, isExecute: isExecute);
+            pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true, isExecute: isExecute,
+                halvesArmor: AttackPassives.HalvesArmor(attacker));
+            AttackPassives.Apply(state, pending, attacker, target, isBackstab, isCrit);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
             attacker.AttackCooldown = attacker.AttackInterval;
         }
@@ -177,6 +180,7 @@ namespace Autobattler.Simulation
                     state.Grid.Remove(unit);
                     state.Emit(BattleEvent.Died(state.Tick, unit.Id));
                     CastTriggers.CheckFallen(state, unit);
+                    RageRules.CheckFallen(state, unit);
                 }
             }
         }
@@ -198,6 +202,11 @@ namespace Autobattler.Simulation
                 if (unit.MoveCooldown > 0)
                 {
                     unit.MoveCooldown--;
+                }
+
+                if (unit.TimedRageTicks > 0)
+                {
+                    unit.TimedRageTicks--;
                 }
 
                 if (unit.Shield > 0 && unit.ShieldFadesTick == state.Tick)

@@ -84,8 +84,25 @@ namespace Autobattler.Simulation
         /// <summary>The unit that gave the shield last; null while it has never had one. A shield's rider (see <see cref="AbilityRider"/>) is its giver's.</summary>
         public BattleUnit ShieldGiver { get; private set; }
 
-        /// <summary>True once this unit's once-a-fight passive (Death Ward, Rime Burst) has been spent; a unit without one never sets it.</summary>
+        /// <summary>
+        /// True once this unit's once-a-fight passive has been spent (Death Ward, Rime Burst, Undying Rage, Entwine, Ambush
+        /// Strike, Sack); a unit without one never sets it.
+        /// </summary>
         public bool PassiveSpent { get; set; }
+
+        /// <summary>The units its passive has already acted on once: Permafrost's enemies next to it, Trample's trampled enemies, Martyr's Grace's saved allies.</summary>
+        public HashSet<int> PassiveSeen { get; } = new HashSet<int>();
+
+        /// <summary>The hits it has landed, for a Snatch or Light Fingers.</summary>
+        public int PassiveHitCount { get; set; }
+
+        /// <summary>The enemy a Raid the Camp went for when its charge ended, for Sack's stun; null otherwise.</summary>
+        public BattleUnit RaidTarget { get; set; }
+
+        /// <summary>The last tick a Shatter's next hit on this frozen unit deals double damage; -1 when none is waiting.</summary>
+        public int ShatterLastTick { get; set; } = -1;
+
+        private int healingCutLastTick = -1;
 
         /// <summary>The enemies that have stood next to it, for its ability's trigger (see <see cref="CastTriggers"/>).</summary>
         public HashSet<int> AdjacentEnemiesSeen { get; } = new HashSet<int>();
@@ -138,8 +155,20 @@ namespace Autobattler.Simulation
         /// <summary>The rage state last announced in the event list, so a change is reported once.</summary>
         public bool RageAnnounced { get; set; }
 
-        /// <summary>Below half HP, a unit with the Rage passive attacks twice as fast and heals from its basic attacks.</summary>
-        public bool IsEnraged => Definition.Passive == UnitPassive.Rage && IsAlive && Hp > 0 && Hp * 2 < MaxHp;
+        /// <summary>Its own rage as last seen, so a War Cry is called once each time it starts.</summary>
+        public bool OwnRageSeen { get; set; }
+
+        /// <summary>The War Cry that made it rage: it rages for as long as that unit's own rage lasts. Null when none did.</summary>
+        public BattleUnit RageGiver { get; set; }
+
+        /// <summary>Ticks of rage left from a Blood Bond, counted down at the end of each tick.</summary>
+        public int TimedRageTicks { get; set; }
+
+        /// <summary>A Rage unit's own rage: below half HP, or while a Blood Bond's timed rage lasts.</summary>
+        public bool HasOwnRage => PassiveFamily.Rages(Definition.Passive) && IsAlive && Hp > 0 && (Hp * 2 < MaxHp || TimedRageTicks > 0);
+
+        /// <summary>A raging unit attacks twice as fast and heals from its basic attacks: its own rage, or a War Cry's while its giver rages.</summary>
+        public bool IsEnraged => HasOwnRage || (IsAlive && Hp > 0 && RageGiver != null && RageGiver.HasOwnRage);
 
         /// <summary>Ticks between basic attacks right now: the geared base, halved while enraged.</summary>
         public int AttackInterval => IsEnraged ? Math.Max(1, BaseAttackInterval / SimulationRules.RAGE_SPEED_FACTOR) : BaseAttackInterval;
@@ -210,6 +239,18 @@ namespace Autobattler.Simulation
 
             int baseEvery = critEvery == 0 ? SimulationRules.NEVER_CRIT_BASE : critEvery;
             return Math.Max(SimulationRules.MIN_CRIT_EVERY, baseEvery - critSooner);
+        }
+
+        /// <summary>Halves the healing it receives from <paramref name="tick"/> for <paramref name="ticks"/> more ticks; a cut already there is never shortened.</summary>
+        public void CutHealing(int tick, int ticks)
+        {
+            healingCutLastTick = Math.Max(healingCutLastTick, tick + ticks);
+        }
+
+        /// <summary>True while it receives half healing: poisoned, or under a Gutting Strike's healing cut.</summary>
+        public bool IsHealingCut(int tick)
+        {
+            return IsPoisoned(tick) || tick <= healingCutLastTick;
         }
 
         /// <summary>Poisoned from the tick it was applied until the tick of its last pulse; it receives half healing meanwhile.</summary>

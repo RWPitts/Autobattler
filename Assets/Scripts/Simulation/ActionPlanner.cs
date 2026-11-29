@@ -38,7 +38,7 @@ namespace Autobattler.Simulation
                 return cast;
             }
 
-            if (BattleGrid.Distance(unit.Cell, target.Cell) <= unit.Definition.AttackRange)
+            if (Targeting.CanShoot(unit, target))
             {
                 return unit.AttackCooldown == 0 ? UnitIntent.Attack(target) : default;
             }
@@ -54,12 +54,7 @@ namespace Autobattler.Simulation
         {
             if (!FlankCharge.TryGetStep(state.Grid, unit, blockedCell, out Cell step))
             {
-                unit.EndCharge();
-                if (unit.ChargeAnnounced)
-                {
-                    state.Emit(BattleEvent.ChargeEnded(state.Tick, unit.Id, unit.Cell));
-                }
-
+                FlankCharge.End(state, unit);
                 return default;
             }
 

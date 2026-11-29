@@ -7,8 +7,8 @@ namespace Autobattler.Simulation
     /// The damage, healing, shields, statuses and poisons queued during a tick. Nothing lands while units are still deciding;
     /// <see cref="ApplyAll"/> then lands all damage (the tick's poison pulses included), then all healing, then all shields,
     /// then all statuses and poisons. Landing damage is where the passives act: a Guard takes its share, a shield takes its
-    /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals and gear with lifesteal heals the
-    /// unit that dealt the damage.
+    /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
+    /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage.
     /// </summary>
     internal sealed class PendingEffects
     {
@@ -26,10 +26,11 @@ namespace Autobattler.Simulation
             this.state = state;
         }
 
-        /// <summary>Queues damage; crit, counter multiplier and mitigation are worked out here.</summary>
-        public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false, bool isExecute = false)
+        /// <summary>Queues damage; crit, counter multiplier and mitigation are worked out here. A Blood Frenzy's hit halves the victim's armor first.</summary>
+        public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false,
+            bool isExecute = false, bool halvesArmor = false)
         {
-            int amount = MitigatedDamage(victim, baseDamage, type, isCrit);
+            int amount = MitigatedDamage(victim, baseDamage, type, isCrit, halvesArmor);
             damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false));
         }
 
@@ -79,9 +80,15 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Crit and the victim's armor or magic resist (halved while it is hexed) turn a base damage into what lands.</summary>
-        private int MitigatedDamage(BattleUnit victim, int baseDamage, DamageType type, bool isCrit)
+        private int MitigatedDamage(BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool halvesArmor = false)
         {
-            return DamageCalculator.Calculate(baseDamage, type, isCrit, victim.ArmorAt(state.Tick), victim.MagicResistAt(state.Tick));
+            int armor = victim.ArmorAt(state.Tick);
+            if (halvesArmor)
+            {
+                armor /= SimulationRules.BLOOD_FRENZY_ARMOR_DIVISOR;
+            }
+
+            return DamageCalculator.Calculate(baseDamage, type, isCrit, armor, victim.MagicResistAt(state.Tick));
         }
 
         /// <summary>
@@ -116,9 +123,10 @@ namespace Autobattler.Simulation
         private void Land(DamageEntry entry)
         {
             BattleUnit victim = entry.Victim;
-            int amount = entry.Amount;
+            bool isHit = !entry.IsThorns && !entry.IsPoison;
+            int amount = isHit ? HitPassives.Shatter(state, victim, entry.Amount) : entry.Amount;
 
-            BattleUnit guard = entry.IsThorns || entry.IsPoison ? null : PassiveRules.FindGuard(state, victim);
+            BattleUnit guard = isHit ? PassiveRules.FindGuard(state, victim) : null;
             int guardShare = guard != null ? amount / SimulationRules.GUARD_SHARE_DIVISOR : 0;
             if (guardShare > 0)
             {
@@ -134,25 +142,29 @@ namespace Autobattler.Simulation
                 ReturnGuardedDamage(entry, guard, guardShare);
             }
 
-            if (entry.IsBasicAttack)
+            if (isHit)
             {
                 ReturnThorns(entry);
+                HitPassives.AfterHit(state, this, entry.Source, victim);
+            }
+
+            if (entry.IsBasicAttack)
+            {
                 HealRagingAttacker(entry);
             }
 
             HealLifestealSource(entry);
         }
 
-        /// <summary>Hurts one unit: its shield takes what it can, then HP; a ready Death Ward turns a fatal blow into 1 HP and a heal.</summary>
+        /// <summary>Hurts one unit: its shield takes what it can, then HP; a ready Death Ward (or Undying Rage) turns a fatal blow into 1 HP and a heal.</summary>
         private void Hurt(DamageEntry entry, BattleUnit target, int amount)
         {
             int absorbed = target.AbsorbWithShield(amount);
             int lostHp = amount - absorbed;
 
-            BattleUnit ward = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0 ? PassiveRules.FindReadyDeathWard(state, target) : null;
+            BattleUnit ward = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0 ? DeathWards.TrySpend(state, target) : null;
             if (ward != null)
             {
-                ward.PassiveSpent = true;
                 lostHp = target.Hp - 1;
             }
 
@@ -171,6 +183,7 @@ namespace Autobattler.Simulation
                 int healed = Math.Min(HealingReceived(target, ward.PassiveAmount), target.MaxHp - target.Hp);
                 target.Hp += healed;
                 state.Emit(BattleEvent.Saved(state.Tick, target.Id, ward.Id, healed));
+                DeathWards.ApplyRiders(state, this, ward, target);
             }
 
             if (wasUp && target.Hp <= 0)
@@ -196,12 +209,28 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>A Cutpurse that lands the killing blow of a basic attack or a cast steals gold. Thorns and poison are not blows it lands.</summary>
+        /// <summary>
+        /// A Cutpurse that lands the killing blow of a basic attack or a cast steals gold, and so does each Gang Up next to the
+        /// ally that landed it. Thorns and poison are not blows anyone lands.
+        /// </summary>
         private void StealOnKill(DamageEntry entry, BattleUnit victim)
         {
-            if (entry.Source.Definition.Passive == UnitPassive.Pickpocket && !entry.IsThorns && !entry.IsPoison)
+            if (entry.IsThorns || entry.IsPoison)
+            {
+                return;
+            }
+
+            if (PassiveFamily.Pickpockets(entry.Source.Definition.Passive))
             {
                 state.Emit(BattleEvent.Pickpocketed(state.Tick, entry.Source.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
+            }
+
+            foreach (BattleUnit thief in state.Units)
+            {
+                if (HitPassives.GangsUpWith(thief, entry.Source))
+                {
+                    state.Emit(BattleEvent.Pickpocketed(state.Tick, thief.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
+                }
             }
         }
 
@@ -242,12 +271,20 @@ namespace Autobattler.Simulation
             swaps.Clear();
         }
 
-        /// <summary>A melee attacker whose basic attack hit a Thorns unit takes the thorns damage: a fixed amount, which nothing mitigates.</summary>
+        /// <summary>
+        /// A melee attacker whose basic attack hit a unit with Thorns (its own, or a Thicket's next to it) takes the thorns damage: a
+        /// fixed amount, which nothing mitigates. A Bramble Hide's Thorns hit every attacker, ranged attacks and moves included.
+        /// </summary>
         private void ReturnThorns(DamageEntry entry)
         {
-            BattleUnit thorns = entry.Victim;
-            bool isMelee = entry.Source.Definition.AttackRange == 1;
-            if (isMelee && thorns.IsAlive && thorns.Definition.Passive == UnitPassive.Thorns && thorns.PassiveAmount > 0)
+            BattleUnit thorns = HitPassives.FindThorns(state, entry.Victim);
+            if (thorns == null || thorns.PassiveAmount <= 0)
+            {
+                return;
+            }
+
+            bool isMeleeAttack = entry.IsBasicAttack && entry.Source.Definition.AttackRange == 1;
+            if (isMeleeAttack || PassiveFamily.ThornsHitEveryAttacker(thorns.Definition.Passive))
             {
                 damages.Add(new DamageEntry(thorns, entry.Source, thorns.PassiveAmount, false, DamageType.Physical, false, false, true, false, false, false));
             }
@@ -310,10 +347,10 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>Healing a unit receives: halved while it is poisoned. Shields are not healing and are never halved.</summary>
+        /// <summary>Healing a unit receives: halved while it is poisoned or under a healing cut. Shields are not healing and are never halved.</summary>
         private int HealingReceived(BattleUnit target, int amount)
         {
-            return target.IsPoisoned(state.Tick) ? amount / SimulationRules.POISON_HEALING_DIVISOR : amount;
+            return target.IsHealingCut(state.Tick) ? amount / SimulationRules.POISON_HEALING_DIVISOR : amount;
         }
 
         private void ApplyShields()

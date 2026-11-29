@@ -10,13 +10,13 @@ namespace Autobattler.Simulation
     {
         /// <summary>
         /// Keeps the current target while it lives; otherwise takes the nearest enemy. A Deadeye instead takes the weakest
-        /// enemy in range whenever there is one.
+        /// enemy it can shoot whenever there is one (see <see cref="FindDeadeyeTarget"/>).
         /// </summary>
         public static BattleUnit EnsureTarget(BattleState state, BattleUnit unit)
         {
-            if (unit.Definition.Passive == UnitPassive.Deadeye)
+            if (PassiveFamily.HasDeadeye(unit.Definition.Passive))
             {
-                BattleUnit weakest = FindWeakestInRange(state, unit);
+                BattleUnit weakest = FindDeadeyeTarget(state, unit);
                 if (weakest != null)
                 {
                     unit.Target = weakest;
@@ -58,17 +58,96 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
+        /// A Deadeye's target. Overwatch: the weakest enemy in range standing in its team's back row. Spotter: the weakest enemy in
+        /// its own lane, at any range. Then, and for a plain Deadeye, the weakest enemy in range. Null when there is none.
+        /// </summary>
+        private static BattleUnit FindDeadeyeTarget(BattleState state, BattleUnit unit)
+        {
+            UnitPassive passive = unit.Definition.Passive;
+            BattleUnit first = null;
+            if (PassiveFamily.WatchesBackRow(passive))
+            {
+                first = FindWeakest(state, unit, WeakestAmong.InRangeInBackRow);
+            }
+            else if (PassiveFamily.SpotsOwnLane(passive))
+            {
+                first = FindWeakest(state, unit, WeakestAmong.OwnLane);
+            }
+
+            return first ?? FindWeakestInRange(state, unit);
+        }
+
+        /// <summary>True when the unit's basic attack reaches the target: within its attack range, or anywhere in its own lane for a Spotter.</summary>
+        public static bool CanShoot(BattleUnit unit, BattleUnit target)
+        {
+            return IsInRange(unit, target) || (PassiveFamily.SpotsOwnLane(unit.Definition.Passive) && target.Cell.Column == unit.Cell.Column);
+        }
+
+        /// <summary>The nearest living enemy of the shooter standing behind the target in the target's lane, seen from the shooter; null when there is none.</summary>
+        public static BattleUnit FindBehindInLane(BattleState state, BattleUnit shooter, BattleUnit target)
+        {
+            int targetRank = BattleGrid.ForwardRank(shooter.Team, target.Cell);
+            BattleUnit best = null;
+            foreach (BattleUnit candidate in state.Units)
+            {
+                if (!candidate.IsAlive || candidate.Team == shooter.Team || candidate.Cell.Column != target.Cell.Column
+                    || BattleGrid.ForwardRank(shooter.Team, candidate.Cell) <= targetRank)
+                {
+                    continue;
+                }
+
+                if (best == null || BattleGrid.ForwardRank(shooter.Team, candidate.Cell) < BattleGrid.ForwardRank(shooter.Team, best.Cell))
+                {
+                    best = candidate;
+                }
+            }
+
+            return best;
+        }
+
+        /// <summary>
         /// The enemy within the unit's attack range with the fewest HP (the number, not the fraction); ties go to the
         /// front-most row, then the lowest column. Null when no enemy is in range.
         /// </summary>
         public static BattleUnit FindWeakestInRange(BattleState state, BattleUnit unit)
         {
+            return FindWeakest(state, unit, WeakestAmong.InRange);
+        }
+
+        private static bool IsInRange(BattleUnit unit, BattleUnit candidate)
+        {
+            return BattleGrid.Distance(unit.Cell, candidate.Cell) <= unit.Definition.AttackRange;
+        }
+
+        /// <summary>Which enemies a weakest-enemy search looks at (an enum, not a delegate, so the per-tick search allocates nothing).</summary>
+        private enum WeakestAmong
+        {
+            InRange,
+            InRangeInBackRow,
+            OwnLane
+        }
+
+        private static bool Accepts(BattleUnit unit, BattleUnit candidate, WeakestAmong among)
+        {
+            switch (among)
+            {
+                case WeakestAmong.InRangeInBackRow:
+                    return IsInRange(unit, candidate) && BackRowWatch.IsInBackRow(unit.Team, candidate.Cell);
+                case WeakestAmong.OwnLane:
+                    return candidate.Cell.Column == unit.Cell.Column;
+                default:
+                    return IsInRange(unit, candidate);
+            }
+        }
+
+        /// <summary>The living enemy among those searched with the fewest HP; ties go to the front-most row, then the lowest column.</summary>
+        private static BattleUnit FindWeakest(BattleState state, BattleUnit unit, WeakestAmong among)
+        {
             BattleUnit best = null;
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team
-                    || BattleGrid.Distance(unit.Cell, candidate.Cell) > unit.Definition.AttackRange)
+                if (!candidate.IsAlive || candidate.Team == unit.Team || !Accepts(unit, candidate, among))
                 {
                     continue;
                 }

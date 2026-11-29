@@ -315,6 +315,70 @@ passive.bulwark.name,Bulwark
 passive.bulwark.line,Takes half the damage aimed at every ally behind it in its lane.
 passive.rampart.name,Rampart
 passive.rampart.line,Takes half the damage aimed at every ally behind it in its lane and in the 2 cells diagonally behind it.
+passive.gutting_strike.name,Gutting Strike
+passive.gutting_strike.line,"Deals double damage to a target that is attacking someone else, and a backstab halves the target's healing for 3 s."
+passive.festering_wound.name,Festering Wound
+passive.festering_wound.line,"Deals double damage to a target that is attacking someone else, and a backstab halves the healing of the target and every enemy next to it for 3 s."
+passive.shadow_flank.name,Shadow Flank
+passive.shadow_flank.line,"At the start of the fight it charges down the nearest edge lane, and deals double damage to a target that is attacking someone else."
+passive.ambush_strike.name,Ambush Strike
+passive.ambush_strike.line,"Charges down the nearest edge lane at the start of the fight and deals double damage to a target that is attacking someone else; its first backstab also stuns for 1 s."
+passive.blood_frenzy.name,Blood Frenzy
+passive.blood_frenzy.line,"Below half HP, attacks twice as fast, heals 25% of its damage and ignores half the target's armor."
+passive.undying_rage.name,Undying Rage
+passive.undying_rage.line,"Below half HP, attacks twice as fast, heals 25% of its damage and ignores half the target's armor. Once a fight, a blow that would kill it while raging leaves it at 1 HP."
+passive.war_cry.name,War Cry
+passive.war_cry.line,"Below half HP, attacks twice as fast and heals 25% of its damage. When it starts raging, every ally next to it rages too."
+passive.blood_bond.name,Blood Bond
+passive.blood_bond.line,"Below half HP, or for 4 s after an ally next to it falls, attacks twice as fast and heals 25% of its damage. When it starts raging, every ally next to it rages too."
+passive.bramble_hide.name,Bramble Hide
+passive.bramble_hide.line,"Every attacker takes {0} damage every time it hits it, ranged attacks and moves included."
+passive.entwine.name,Entwine
+passive.entwine.line,"Every attacker takes {0} damage every time it hits it, ranged attacks and moves included. The first enemy to hit it is rooted for 1.5 s."
+passive.thicket.name,Thicket
+passive.thicket.line,Melee attackers take {0} damage every time they hit it or an ally next to it.
+passive.briar_wall.name,Briar Wall
+passive.briar_wall.line,"Melee attackers take {0} damage every time they hit it, an ally next to it or an ally in its row."
+passive.snatch.name,Snatch
+passive.snatch.line,"Steals 1 gold with every killing blow it lands, and its first hit empties the target's mana. Only your own Cutpurses pay you."
+passive.light_fingers.name,Light Fingers
+passive.light_fingers.line,"Steals 1 gold with every killing blow it lands; its first hit and every 3rd hit empty the target's mana. Only your own Cutpurses pay you."
+passive.gang_up.name,Gang Up
+passive.gang_up.line,Steals 1 gold with every killing blow it or an ally next to it lands. Only your own Cutpurses pay you.
+passive.den_of_thieves.name,Den of Thieves
+passive.den_of_thieves.line,"Steals 1 gold with every killing blow it, an ally next to it or an ally in its row lands. Only your own Cutpurses pay you."
+passive.permafrost.name,Permafrost
+passive.permafrost.line,"Each time a new enemy reaches it, freezes every adjacent enemy for 1.5 s."
+passive.shatter.name,Shatter
+passive.shatter.line,"Each time a new enemy reaches it, freezes every adjacent enemy for 1.5 s. The next hit on an enemy it froze deals double damage."
+passive.glacial_wall.name,Glacial Wall
+passive.glacial_wall.line,"Once a fight, when an enemy first reaches it, freezes every enemy next to it or to an ally in its row for 1.5 s."
+passive.hoarfrost.name,Hoarfrost
+passive.hoarfrost.line,"Once a fight, when an enemy first reaches it, freezes every enemy next to it or to an ally in its row for 1.5 s, then roots them for 2 s."
+passive.guardian_spirit.name,Guardian Spirit
+passive.guardian_spirit.line,"Once a fight, the first ally in your back row that would fall lives at 1 HP and is healed for {0}."
+passive.sanctify.name,Sanctify
+passive.sanctify.line,"Once a fight, the first ally in your back row that would fall lives at 1 HP, is healed for {0} and gets a {0} shield."
+passive.martyrs_grace.name,Martyr's Grace
+passive.martyrs_grace.line,"Once a fight, the first ally that would fall lives at 1 HP and is healed for {0}. Each ally next to it is also saved this way once."
+passive.retribution_ward.name,Retribution Ward
+passive.retribution_ward.line,"Once a fight, the first ally that would fall lives at 1 HP and is healed for {0}; each ally next to it is also saved once. A save stuns every enemy next to the saved ally for 1 s."
+passive.raid_the_camp.name,Raid the Camp
+passive.raid_the_camp.line,"At the start of the fight it charges down the nearest edge lane, then goes for the enemy healer, else the back line."
+passive.sack.name,Sack
+passive.sack.line,"At the start of the fight it charges down the nearest edge lane, then goes for the enemy healer, else the back line, and stuns it for 1 s on reaching it."
+passive.spearhead.name,Spearhead
+passive.spearhead.line,At the start of the fight it charges down its own lane and stops before the first enemy there.
+passive.trample.name,Trample
+passive.trample.line,"At the start of the fight it charges down its own lane, stunning every enemy it passes for 1 s."
+passive.overwatch.name,Overwatch
+passive.overwatch.line,"Shoots enemies in your back row first, then the lowest-HP enemy in range; double damage below 30% HP."
+passive.suppress.name,Suppress
+passive.suppress.line,"Shoots enemies in your back row first and roots them for 1 s, then the lowest-HP enemy in range; double damage below 30% HP."
+passive.spotter.name,Spotter
+passive.spotter.line,"Shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range; double damage below 30% HP."
+passive.piercing_shot.name,Piercing Shot
+passive.piercing_shot.line,"Shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range, and hits the enemy behind it too; double damage below 30% HP."
 ability.lightning_rod.name,Lightning Rod
 ability.line.lightning_rod,"{0} magic damage to every enemy in the target's lane, and it casts at once the first time an enemy comes next to it"
 ability.overcharge.name,Overcharge

@@ -94,10 +94,14 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>True when the event is the wearer's passive acting: the move of a unit without an ability to cast.</summary>
+        /// <summary>
+        /// True when the event is the wearer's passive acting: the move of a unit without an ability to cast. A promotion branch
+        /// acts as its base passive does (a Shadow Flank's backstab, not its charge).
+        /// </summary>
         private static bool PassiveActed(BattleUnit wearer, BattleEvent e)
         {
-            switch (wearer.Definition.Passive)
+            UnitPassive passive = wearer.Definition.Passive;
+            switch (passive)
             {
                 case UnitPassive.Guard:
                 case UnitPassive.Sentinel:
@@ -105,25 +109,44 @@ namespace Autobattler.Simulation
                 case UnitPassive.Bulwark:
                 case UnitPassive.Rampart:
                     return e.Type == BattleEventType.Guarded && e.UnitId == wearer.Id;
-                case UnitPassive.Thorns:
-                    return e.Type == BattleEventType.Damaged && e.IsThorns && e.OtherUnitId == wearer.Id;
-                case UnitPassive.DeathWard:
-                    return e.Type == BattleEventType.Saved && e.OtherUnitId == wearer.Id;
-                case UnitPassive.Rage:
-                    return e.Type == BattleEventType.RageStarted && e.UnitId == wearer.Id;
-                case UnitPassive.Backstab:
-                    return e.Type == BattleEventType.Damaged && e.IsBackstab && e.OtherUnitId == wearer.Id;
-                case UnitPassive.Deadeye:
-                    return e.Type == BattleEventType.Damaged && e.IsExecute && e.OtherUnitId == wearer.Id;
-                case UnitPassive.RimBurst:
-                    return e.Type == BattleEventType.StatusApplied && e.Status == StatusKind.Freeze && e.OtherUnitId == wearer.Id;
-                case UnitPassive.Flank:
-                    return e.Type == BattleEventType.ChargeEnded && e.UnitId == wearer.Id;
-                case UnitPassive.Pickpocket:
-                    return e.Type == BattleEventType.Pickpocketed && e.UnitId == wearer.Id;
-                default:
-                    return false;
             }
+
+            if (PassiveFamily.HasThorns(passive))
+            {
+                return e.Type == BattleEventType.Damaged && e.IsThorns && e.OtherUnitId == wearer.Id;
+            }
+
+            if (PassiveFamily.Wards(passive))
+            {
+                return e.Type == BattleEventType.Saved && e.OtherUnitId == wearer.Id;
+            }
+
+            if (PassiveFamily.Rages(passive))
+            {
+                return e.Type == BattleEventType.RageStarted && e.UnitId == wearer.Id;
+            }
+
+            if (PassiveFamily.Backstabs(passive))
+            {
+                return e.Type == BattleEventType.Damaged && e.IsBackstab && e.OtherUnitId == wearer.Id;
+            }
+
+            if (PassiveFamily.HasDeadeye(passive))
+            {
+                return e.Type == BattleEventType.Damaged && e.IsExecute && e.OtherUnitId == wearer.Id;
+            }
+
+            if (PassiveFamily.Bursts(passive))
+            {
+                return e.Type == BattleEventType.StatusApplied && e.Status == StatusKind.Freeze && e.OtherUnitId == wearer.Id;
+            }
+
+            if (PassiveFamily.Charges(passive))
+            {
+                return e.Type == BattleEventType.ChargeEnded && e.UnitId == wearer.Id;
+            }
+
+            return PassiveFamily.Pickpockets(passive) && e.Type == BattleEventType.Pickpocketed && e.UnitId == wearer.Id;
         }
 
         private static bool IsAdjacentAlly(BattleUnit wearer, BattleUnit fallen)
