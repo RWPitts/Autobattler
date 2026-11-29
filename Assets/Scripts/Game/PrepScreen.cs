@@ -6,7 +6,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The prep half of the battle screen (Prep.uxml): shows it during prep and hides it for the fight, and wires its
-    /// parts together: the top bar, the shop, the bench, the inspector, the drag controls, the toast and the feedback
+    /// parts together: the top bar, the prep row, the bench, the inspector, the drag controls, the toast and the feedback
     /// (juice). It redraws them all whenever the prep state, the phase or the selection changes.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
@@ -99,7 +99,7 @@ namespace Autobattler
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, popup.Open), shop, diceTray);
+            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, popup.Open), diceTray);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen);
             hover = new BoardHover(root, loop, board, focus);

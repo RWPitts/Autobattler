@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace Autobattler
 {
@@ -30,11 +31,11 @@ namespace Autobattler
         [SerializeField, Tooltip("Units arriving on the bench or board, and the highlight under a dragged unit.")]
         private PlacementSettings placement = new PlacementSettings();
 
-        [SerializeField, Tooltip("The shop row: sliding cards on a reroll and the frozen look.")]
+        [SerializeField, Tooltip("The prep row: how its buttons swell when pressed.")]
         private ShopFeedbackSettings shop = new ShopFeedbackSettings();
 
-        [SerializeField, Tooltip("A sold unit turning into coins.")]
-        private SellFeedbackSettings sell = new SellFeedbackSettings();
+        [SerializeField, FormerlySerializedAs("sell"), Tooltip("A released unit leaving.")]
+        private ReleaseFeedbackSettings release = new ReleaseFeedbackSettings();
 
         [SerializeField, Tooltip("Training a unit with a copy, and the rank-up it can cause.")]
         private TrainFeedbackSettings train = new TrainFeedbackSettings();
@@ -51,14 +52,14 @@ namespace Autobattler
         [SerializeField, Tooltip("Healing a Wounded unit.")]
         private HealFeedbackSettings heal = new HealFeedbackSettings();
 
-        [SerializeField, Tooltip("The Recruit dice of a Dice run: throws, claims, passes and rethrows.")]
+        [SerializeField, Tooltip("The Recruit dice: throws, claims, passes and rethrows.")]
         private DiceFeedbackSettings dice = new DiceFeedbackSettings();
 
         public GoldCounterSettings Gold => gold;
         public XpBarSettings Xp => xp;
         public PlacementSettings Placement => placement;
         public ShopFeedbackSettings Shop => shop;
-        public SellFeedbackSettings Sell => sell;
+        public ReleaseFeedbackSettings Release => release;
         public TrainFeedbackSettings Train => train;
         public LevelUpSettings LevelUp => levelUp;
         public FailureFeedbackSettings Failure => failure;

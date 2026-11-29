@@ -55,13 +55,10 @@ units.label,Units {0}/{1}
 price.format,{0}g
 toggle.on,ON
 toggle.off,OFF
-shop.reroll,Reroll
-shop.freeze,Freeze
 shop.xp,Party XP
-shop.sell_preview,Sell for {0}g
+shop.release,Release
 board.enemy,Enemy team
 board.yours,Your team
-hint.buy_unit,Buy a unit from the shop
 hint.place_unit,Drag a unit from the bench onto the board
 prep.error.not_enough_gold,Not enough gold
 prep.error.bench_full,Bench full
@@ -77,8 +74,8 @@ inspector.stat.armor,Armor
 inspector.stat.magic_resist,Magic resist
 inspector.rank,Rank {0}
 inspector.attack_value,{0} {1}
-inspector.refund,Sells for {0}g
-inspector.sell,Sell
+inspector.release,Drag to the dice tray to release
+inspector.release_button,Release
 damage.physical,physical
 damage.magic,magic
 ability.summary.none,No ability
@@ -93,7 +90,6 @@ ability.effect.root,root for {0:0.#} s
 ability.effect.shield,shield the most-hurt ally for {0}
 ability.effect.shield_area,shield itself and every ally next to it for {0}
 inspector.enemy,Enemy unit
-inspector.shop_card,In the shop for {0}g
 prep.level_up,Level up!
 inspector.yours,Your unit
 inspector.train_hint,You own a {1}: trains it for +{0} XP
@@ -302,12 +298,6 @@ ability.web.name,Web
 ability.wisp_blast.name,Wisp Blast
 ability.shock.name,Shock
 ability.stone_ward.name,Stone Ward
-start.mode_title,Choose how you recruit
-start.mode_shop,Shop
-start.mode_shop_desc,Buy units with gold; reroll and freeze the shop.
-start.mode_dice,Dice
-start.mode_dice_desc,Claim free units from 3 dice; gold buys rethrows.
-start.mode_back,Back
 dice.rethrow,Rethrow
 dice.pass,Pass
 dice.rolls_left,{0} rolls left
@@ -315,8 +305,7 @@ dice.rolls_left_one,1 roll left
 dice.rolls_used,No rolls left
 dice.no_rolls_retry,No rolls when you retry the boss
 hint.claim_face,Claim a unit from the dice
-prep.wrong_mode,Not in this kind of run
-inspector.dice_face,Free to claim; sells for nothing
+inspector.dice_face,Free to claim
 ability.effect.swap,swap cells with the target
 passive.sentinel.name,Sentinel
 passive.sentinel.line,Takes half the damage aimed at any ally in its back row.

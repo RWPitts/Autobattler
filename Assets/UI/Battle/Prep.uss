@@ -288,7 +288,7 @@
     border-radius: 10px;
 }
 
-/* Shop row */
+/* Prep row: the Recruit dice, Buy XP, and the Release cover while a unit is dragged over it */
 
 .shop-row {
     position: absolute;
@@ -300,7 +300,7 @@
     align-items: center;
 }
 
-/* A trading card: cream face, ink frame, a band in the unit's class colour across the top. */
+/* A unit card (the merchant's and an elite reward's offers): cream face, ink frame, a band in the unit's class colour across the top. */
 .shop-card {
     width: 232px;
     height: 164px;
@@ -334,13 +334,6 @@
     border-color: rgba(26, 20, 38, 0.6);
     border-bottom-width: 7px;
     translate: 0 0;
-}
-
-/* The shop is frozen: the cards turn icy (pale blue face, frost-blue frame) until the next round. */
-.shop-card--frozen,
-.shop-card--frozen:hover {
-    background-color: rgb(214, 238, 252);
-    border-color: rgb(70, 150, 215);
 }
 
 .shop-card--empty > * {
@@ -478,18 +471,6 @@
     -unity-font-definition: var(--font-title);
 }
 
-.freeze-button--on {
-    background-color: rgb(120, 200, 245);
-}
-
-.freeze-button--on:hover {
-    background-color: rgb(160, 220, 250);
-}
-
-.freeze-button--on:active {
-    background-color: rgb(80, 170, 225);
-}
-
 .shop-button.unaffordable {
     opacity: 0.6;
 }
@@ -500,7 +481,7 @@
     color: rgb(190, 40, 40);
 }
 
-.sell-label {
+.release-label {
     position: absolute;
     left: 0;
     top: 0;
@@ -518,7 +499,7 @@
     -unity-text-align: middle-center;
 }
 
-.shop-row--sell .sell-label {
+.shop-row--release .release-label {
     display: flex;
 }
 
@@ -866,7 +847,7 @@
     background-image: url("../../Art/Temp/Temp_Wound.png");
 }
 
-.sell-button {
+.release-button {
     height: 60px;
     margin: 12px 0 0 0;
     padding: 0;
@@ -882,12 +863,12 @@
     transition-duration: 0.12s, 0.08s, 0.08s;
 }
 
-.sell-button:hover {
+.release-button:hover {
     background-color: rgb(204, 80, 80);
     translate: 0 -2px;
 }
 
-.sell-button:active {
+.release-button:active {
     background-color: rgb(140, 48, 48);
     translate: 0 2px;
     border-bottom-width: 3px;

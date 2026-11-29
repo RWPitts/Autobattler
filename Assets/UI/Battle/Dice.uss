@@ -1,13 +1,13 @@
-/* The Recruit dice of a Dice run, in the shop row in place of the cards, Reroll and Freeze: 3 dice (a cream face
-   with a frame tinted by the unit's price tier), the pips of the rolls left, Rethrow and Pass. Buy XP stays after
-   them. Width: 3 x 178 + 164 + 2 x 182 + XP 182 = 1244 of the row's 1290 px. */
+/* The Recruit dice, in the prep row: 3 dice (a cream face with a frame tinted by the unit's tier), the pips of the
+   rolls left, Rethrow and Pass. Buy XP comes after them. Width: 3 x 178 + 164 + 2 x 182 + XP 182 = 1244 of the
+   row's 1290 px. */
 
 .dice-tray {
     flex-direction: row;
     align-items: center;
 }
 
-/* A die: the shop card's cream face and ink frame, square. */
+/* A die: a unit card's cream face and ink frame, square. */
 .die {
     width: 164px;
     height: 164px;
@@ -51,7 +51,7 @@
     -unity-text-align: middle-center;
 }
 
-/* The die's frame and corner dots, tinted by the unit's price tier. */
+/* The die's frame and corner dots, tinted by the unit's tier. */
 .die-frame {
     position: absolute;
     left: 4px;

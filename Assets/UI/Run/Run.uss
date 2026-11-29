@@ -103,72 +103,8 @@
     -unity-text-align: middle-center;
 }
 
-/* The New Run mode picker: two cards (Shop, Dice) with one line each, under a title, and Back. */
-
 .start-menu {
     align-items: center;
-}
-
-.start-modes {
-    display: none;
-    align-items: center;
-}
-
-.start-mode-title {
-    margin-bottom: 28px;
-    font-size: 48px;
-    color: var(--cream);
-    -unity-font-definition: var(--font-title);
-}
-
-.start-mode-cards {
-    flex-direction: row;
-    margin-bottom: 28px;
-}
-
-.start-mode-card {
-    width: 420px;
-    height: 200px;
-    margin: 0 18px;
-    padding: 20px 26px;
-    align-items: flex-start;
-    justify-content: center;
-    background-color: var(--cream);
-    border-width: 3px;
-    border-bottom-width: 7px;
-    border-color: var(--ink);
-    border-top-width: 14px;
-    border-top-color: var(--gold);
-    border-radius: 16px;
-    transition-property: background-color, translate, border-bottom-width;
-    transition-duration: 0.12s, 0.08s, 0.08s;
-}
-
-.start-mode-card--dice {
-    border-top-color: var(--merchant);
-}
-
-.start-mode-card:hover {
-    background-color: rgb(255, 248, 232);
-    translate: 0 -3px;
-}
-
-.start-mode-card:active {
-    translate: 0 2px;
-    border-bottom-width: 3px;
-}
-
-.start-mode-name {
-    font-size: 52px;
-    color: var(--ink);
-    -unity-font-definition: var(--font-title);
-}
-
-.start-mode-desc {
-    margin-top: 8px;
-    font-size: 26px;
-    color: var(--text-ink-2);
-    white-space: normal;
 }
 
 /* Top bar of the map and the stop panels (A2: chips from the top-left corner, the stops-to-boss chip with a boss icon) */
@@ -877,12 +813,8 @@
 
 /* Camp */
 
+/* Three options, Rest, Train and Carve: 3 x 392 + 80. */
 .camp-card {
-    width: 900px;
-}
-
-/* A Dice run's camp has a third option, Carve: 3 x 392 + 80. */
-.camp-card--dice {
     width: 1260px;
 }
 

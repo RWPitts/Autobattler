@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// Decides which unit the inspector shows. During prep: the shop card or Recruit die under the pointer, else the
+    /// Decides which unit the inspector shows. During prep: the Recruit die under the pointer, else the
     /// board unit under the pointer (the player's or the enemy's), else a unit the player clicked, else the selected
     /// unit of their own.
     /// During a fight and its result: the unit the player clicked. Everything but the player's own selected unit is
@@ -18,7 +18,6 @@ namespace Autobattler
         private readonly UnitSelection selection;
         private readonly BoardFocus focus;
         private readonly UnitInspector inspector;
-        private int hoveredCard = -1;
         private int hoveredFace = -1;
         private InspectorSubject? pinned;
 
@@ -28,21 +27,13 @@ namespace Autobattler
         /// <summary>What the inspector shows right now, or null when it is hidden.</summary>
         public InspectorSubject? Shown { get; private set; }
 
-        public InspectionController(BattleFlow loop, UnitSelection selection, BoardFocus focus, UnitInspector inspector, ShopView shop, DiceTrayView dice)
+        public InspectionController(BattleFlow loop, UnitSelection selection, BoardFocus focus, UnitInspector inspector, DiceTrayView dice)
         {
             this.loop = loop;
             this.selection = selection;
             this.focus = focus;
             this.inspector = inspector;
-            shop.OnCardHovered += SetHoveredCard;
             dice.OnFaceHovered += SetHoveredFace;
-        }
-
-        /// <summary>The pointer is over a shop card (its index) or has left them all (-1).</summary>
-        public void SetHoveredCard(int cardIndex)
-        {
-            hoveredCard = cardIndex;
-            Refresh();
         }
 
         /// <summary>The pointer is over a Recruit die (its index) or has left them all (-1).</summary>
@@ -73,7 +64,6 @@ namespace Autobattler
         /// <summary>The phase changed: nothing carries over from one phase to the next.</summary>
         public void Reset()
         {
-            hoveredCard = -1;
             hoveredFace = -1;
             pinned = null;
             Refresh();
@@ -119,7 +109,7 @@ namespace Autobattler
             return selection.HasSelection ? Owned(selection.Slot) : null;
         }
 
-        /// <summary>The unit standing on a board cell, the player's or the enemy's, or null when the cell is empty. The player's is only sellable when it is also the selected one.</summary>
+        /// <summary>The unit standing on a board cell, the player's or the enemy's, or null when the cell is empty. The player's can only be released when it is also the selected one.</summary>
         private InspectorSubject? UnitAt(Cell cell)
         {
             if (cell.Row < SimulationRules.ROWS_PER_TEAM)

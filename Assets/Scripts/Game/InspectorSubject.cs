@@ -6,13 +6,13 @@ namespace Autobattler
 {
     /// <summary>
     /// What the inspector describes: a unit at a rank, with its shape and colour, one line of note under the stats, an
-    /// optional hint line, the XP bar of a unit the player owns, and whether the player may sell it from there. Owned
-    /// units, shop cards, enemy units and the units of a fight all come through here, so the panel does not care where
-    /// a unit came from.
+    /// optional hint line, the XP bar of a unit the player owns, and whether the player may release it from there. Owned
+    /// units, Recruit dice faces, offers, enemy units and the units of a fight all come through here, so the panel does
+    /// not care where a unit came from.
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canSell, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool isWounded = false, bool canHeal = false, bool canPromote = false)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool isWounded = false, bool canHeal = false, bool canPromote = false)
         {
             Definition = definition;
             Rank = rank;
@@ -20,7 +20,7 @@ namespace Autobattler
             Tint = tint;
             Note = note;
             IsEnemy = isEnemy;
-            CanSell = canSell;
+            CanRelease = canRelease;
             Hint = hint;
             Xp = xp;
             XpToNext = xpToNext;
@@ -35,14 +35,14 @@ namespace Autobattler
         public Sprite Sprite { get; }
         public Color Tint { get; }
 
-        /// <summary>The line under the stats: what it sells for, what it costs, or whose unit it is. May be empty.</summary>
+        /// <summary>The line under the stats: how to release it, what it costs, or whose unit it is. May be empty.</summary>
         public string Note { get; }
 
         /// <summary>Whether the note is about an enemy (shown in a warning colour).</summary>
         public bool IsEnemy { get; }
 
-        /// <summary>Whether the panel offers a Sell button.</summary>
-        public bool CanSell { get; }
+        /// <summary>Whether the panel offers a Release button.</summary>
+        public bool CanRelease { get; }
 
         /// <summary>Whether the unit is Wounded: the panel says it starts the next fight at half HP.</summary>
         public bool IsWounded { get; }
@@ -66,16 +66,16 @@ namespace Autobattler
         public int XpToNext { get; }
 
         /// <summary>
-        /// One of the player's units on the bench or board: it shows its refund and XP, says when it is Wounded, can be sold when
-        /// <paramref name="canSell"/> (it is the selected one) and healed when it is also Wounded and <paramref name="canHeal"/> (the selected unit of a run's prep),
+        /// One of the player's units on the bench or board: it shows how to release it and its XP, says when it is Wounded, can be
+        /// released when <paramref name="canRelease"/> (it is the selected one) and healed when it is also Wounded and <paramref name="canHeal"/> (the selected unit of a run's prep),
         /// and promoted when it may pick its branch and <paramref name="canPromote"/> (the selected unit during prep).
         /// </summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canSell, bool canHeal = false, bool canPromote = false)
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canHeal = false, bool canPromote = false)
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Format("inspector.refund", 0), false, canSell, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded, canPromote && unit.CanPromote);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.release"), false, canRelease, null, unit.Xp, unit.XpToNext, true, unit.IsWounded, canHeal && unit.IsWounded, canPromote && unit.CanPromote);
         }
 
-        /// <summary>A face of a Dice run's Recruit die, as a recruit at the party level's recruit rank: free to claim and worth nothing when sold; when the player already owns the unit, it says what training with the copy would give.</summary>
+        /// <summary>A face of a Recruit die, as a recruit at the party level's recruit rank: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>
         public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int partyLevel)
         {
             int rank = RunRules.RecruitRankAtPartyLevel(partyLevel);

@@ -5,13 +5,10 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The panel of a camp: Rest (restore hearts) or Train (gain XP), and in a Dice run Carve (faces of the Recruit dice into one class).</summary>
+    /// <summary>The panel of a camp: Rest (restore hearts), Train (gain XP) or Carve (faces of the Recruit dice into one class).</summary>
     public sealed class CampPanel
     {
-        private const string DICE_CARD = "camp-card--dice";
-
         private readonly VisualElement panel;
-        private readonly VisualElement card;
         private readonly Label text;
         private readonly VisualElement options;
         private readonly Button rest;
@@ -26,7 +23,6 @@ namespace Autobattler
         public CampPanel(VisualElement root, StopFeedback feedback, Action<float> hold)
         {
             panel = root.Q("camp-panel");
-            card = panel.Q(className: "camp-card");
             text = panel.Q<Label>("camp-text");
             options = panel.Q(className: "camp-options");
             this.feedback = feedback;
@@ -51,8 +47,6 @@ namespace Autobattler
         public void Show(RunState currentRun)
         {
             run = currentRun;
-            card.EnableInClassList(DICE_CARD, true);
-            carve.style.display = DisplayStyle.Flex;
             carve.SetEnabled(run.Prep.Classes.Any(run.CanCarve));
             ShowOptions();
             panel.style.display = DisplayStyle.Flex;

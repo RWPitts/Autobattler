@@ -9,8 +9,8 @@ namespace Autobattler
     /// <summary>
     /// The juice of the prep screen: every prep action answers with a few kinds of feedback (motion, sound, a number
     /// that ticks, particles) so the player sees and hears what happened. It only shows the state: it listens to the
-    /// <see cref="PrepState"/> events for what the rules decided (a landing, a training, a rank-up, a level-up, a new shop) and is
-    /// told by <see cref="PrepCommands"/> about the actions the rules cannot describe (a sale, a move, a refusal).
+    /// <see cref="PrepState"/> events for what the rules decided (a landing, a training, a rank-up, a level-up, a new throw) and is
+    /// told by <see cref="PrepCommands"/> about the actions the rules cannot describe (a release, a move, a refusal).
     /// </summary>
     public sealed class PrepFeedback : IDisposable
     {
@@ -24,7 +24,7 @@ namespace Autobattler
         private readonly SoundPlayer sounds;
         private readonly PrepFeedbackSettings settings;
         private readonly TrainEffect trainEffect;
-        private readonly SellEffect sellEffect;
+        private readonly ReleaseEffect releaseEffect;
         private readonly HealEffect healEffect;
         private readonly LevelUpEffect levelUpEffect;
 
@@ -42,18 +42,18 @@ namespace Autobattler
             this.sounds = sounds;
             this.settings = settings;
             trainEffect = new TrainEffect(effects, views, sounds, shake, root, settings.Train);
-            sellEffect = new SellEffect(effects, topBar.Gold, settings.Sell);
+            releaseEffect = new ReleaseEffect(effects, settings.Release);
             healEffect = new HealEffect(effects, settings.Heal);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
             Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
 
-            loop.State.OnUnitJoined += HandleUnitBought;
+            loop.State.OnUnitJoined += HandleUnitJoined;
             loop.State.OnTrained += HandleTrained;
             loop.State.OnRankedUp += HandleRankedUp;
             loop.State.OnLeveledUp += HandleLeveledUp;
         }
 
-        /// <summary>The juice of a Dice run's Recruit dice.</summary>
+        /// <summary>The juice of the Recruit dice.</summary>
         public DiceFeedback Dice { get; }
 
         public void Dispose()
@@ -64,13 +64,13 @@ namespace Autobattler
                 return;
             }
 
-            loop.State.OnUnitJoined -= HandleUnitBought;
+            loop.State.OnUnitJoined -= HandleUnitJoined;
             loop.State.OnTrained -= HandleTrained;
             loop.State.OnRankedUp -= HandleRankedUp;
             loop.State.OnLeveledUp -= HandleLeveledUp;
         }
 
-        /// <summary>The prep screen has just appeared: play what happened while it was hidden (a level-up or a new shop after the fight).</summary>
+        /// <summary>The prep screen has just appeared: play what happened while it was hidden (a level-up or a new throw after the fight).</summary>
         public void PrepShown()
         {
             if (isLevelUpPending)
@@ -82,12 +82,12 @@ namespace Autobattler
             Dice.PrepShown();
         }
 
-        /// <summary>A unit was sold.</summary>
-        public void Sold(Slot slot, OwnedUnit unit)
+        /// <summary>A unit was released: it shrinks away where it stood.</summary>
+        public void Released(Slot slot, OwnedUnit unit)
         {
             sounds.Play(SoundCue.CoinSell);
             UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
-            sellEffect.Play(views.RectOf(slot), asset.PortraitSprite, asset.IconTint(loop.PlayerColor), 0);
+            releaseEffect.Play(views.RectOf(slot), asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
         }
 
         /// <summary>A Wounded unit was healed: a green flash over it, a sound (the hearts counter dips on its own as the redraw shows the new number).</summary>
@@ -152,7 +152,7 @@ namespace Autobattler
             }
         }
 
-        private void HandleUnitBought(Slot slot)
+        private void HandleUnitJoined(Slot slot)
         {
             views.Pop(slot);
         }

@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The carve view of a Dice run's camp: pick one of the run's classes and <see cref="RunRules.CARVE_FACES"/> faces of
+    /// The carve view of a camp: pick one of the run's classes and <see cref="RunRules.CARVE_FACES"/> faces of
     /// the Recruit dice that aren't that class, then carve them into it. Picks toggle until Confirm; Back drops them.
     /// </summary>
     public sealed class CarvePicker

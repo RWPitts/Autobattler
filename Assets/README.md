@@ -30,7 +30,7 @@ asset rules are in `CLAUDE.md`. Keep this map current when adding folders or sce
 | `Audio/GameMixer.mixer` | The audio mixer: `Master` with `SFX` under it, with the volumes exposed as `MasterVolume` and `SfxVolume`. `SoundPlayer` plays through SFX; a Music group can be added under Master later. |
 | `Shaders/` | `SpriteFlash`: an unlit 2D sprite shader (and its material) with a Flash Amount property that tints a sprite toward white; the unit bodies use it. |
 | `Prefabs/Battle/` | `UnitView`: the unit prefab the battle scene spawns (body, cast glow, root ring, and the rank badge and bars along the top of the unit's cell). |
-| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, shop row, bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme `BattleTheme.tss`, which imports `UI/Shared/Theme.uss` after Unity's default theme. Both documents share the panel settings; the result screen's document sorts above the prep one. The prep top bar has a hearts chip (a heart icon and the number) and the result card a run row (gold gained, hearts, a note on the units Wounded or fallen) that only show in a run. `Battle.uxml` also holds the Fallen screen (`fallen-overlay`), and `Prep.uxml` the Wounded mark of each bench slot and the card's Wounded line and Heal button. |
+| `UI/Battle/` | The battle screen's UI Toolkit files: `Battle.uxml` (speed buttons, floating-number layer, result banner, recap panel and its Replay and Continue buttons) with `Battle.uss`, `Prep.uxml` (the prep screen: top bar, prep row (the Recruit dice, Buy XP, the release cover), bench, effects layer, level-up text, toast, drag ghost; the inspector and a see-through fight catcher sit beside it, not inside, so the inspector can show during a fight and a click on the empty board still reaches it) with `Prep.uss`, the panel settings and its theme `BattleTheme.tss`, which imports `UI/Shared/Theme.uss` after Unity's default theme. Both documents share the panel settings; the result screen's document sorts above the prep one. The prep top bar has a hearts chip (a heart icon and the number) and the result card a run row (gold gained, hearts, a note on the units Wounded or fallen) that only show in a run. `Battle.uxml` also holds the Fallen screen (`fallen-overlay`), and `Prep.uxml` the Wounded mark of each bench slot and the card's Wounded line and Heal button. |
 | `UI/Shared/` | The pause menu and the options, used by both scenes: `Menus.uxml` (the document: a dimmed backdrop, the pause card, the options card and a confirm card) built from the templates `PauseMenu.uxml` and `OptionsMenu.uxml`, with `Menus.uss` (the shared look: cards, buttons, toggles) and one small USS for each template. `Theme.uss` holds the game's look for every screen: the Storybook Shards palette variables (see `Docs/ArtDirection.md`; ink, cream, gold, night-blue panels, the map stop colours and the `--class-*` class band colours), the font variables (`--font-title`, `--font-body`, `--font-strong`) and the default font. Both scenes hold it in a `MenuUI` object that sorts above the scene's own UI. |
 | `StreamingAssets/Localization/` | `Text.csv`: every player-facing string, read through `GameText.Get(key)`. |
 | `Scenes/` | `Map` (first in Build Settings): the start screen, the map, the stop panels and the end screens; `Battle`: prep and fights share it, and it plays the practice loop when opened without a run; `SampleScene`, the template's starting scene. `Map` and `Battle` each hold a `MenuUI` object (the pause menu and options). |
@@ -184,12 +184,12 @@ the middle.
 | File (`Scripts/Game/`) | Job |
 | --- | --- |
 | `BattleFlow.cs`, `BattlePhase.cs`, `PracticeBattleMode.cs` | The phase (Prep, Fight, Result) and the fight; the practice loop owns the `PrepState` and the round, and on Continue pays the round's gold, completes the fight and moves on. The practice tuning (seed, starting gold, gold per round) is on the `BattleFlow` component. |
-| `UnitCatalogAsset.cs` | The shop's units in a fixed order: builds the `UnitCatalog` and looks a unit up by catalog id (its name text key). `DefinitionOf` is what `BuildTeam` takes. |
+| `UnitCatalogAsset.cs` | The dice's units in a fixed order: builds the `UnitCatalog` and looks a unit up by catalog id (its name text key). `DefinitionOf` is what `BuildTeam` takes. |
 | `PracticeEnemies.cs`, `EnemyTeam.cs` | The enemy team of each round (`TeamForRound`; the last team repeats). |
 | `PrepScreen.cs` | Wires the prep UI together, shows it during prep and redraws all of it when the state, the phase or the selection changes. |
-| `TopBarView.cs`, `ShopView.cs`, `BenchView.cs`, `UnitInspector.cs` | The top bar (round, gold, level with its XP bar, units placed, FIGHT), the shop row (cards you can hover, Reroll, Freeze, Buy XP, the sell cover), the 8 bench slots, and the inspector panel (it shows whatever the inspection controller hands it, with the ability line). |
-| `DiceTrayView.cs`, `DiceFeedback.cs`, `UI/Battle/Dice.uss` | A Dice run's Recruit dice in the shop row, in place of the shop cards, Reroll and Freeze: 3 dice (click one to claim its unit for free, hover one to inspect it), pips for the rolls left, Rethrow and Pass, with the dice tumbling in, a pip going out and a nudge when Fight would waste rolls (hidden in a Shop run); the dice's juice (a claimed unit flies to the bench, a pass drops the units, a rethrow spins them away); the tray's look (die frames tinted by price tier, pips). |
-| `UnitDragger.cs`, `BoardPicker.cs`, `UnitSelection.cs` | Mouse control: press selects, dragging moves a copy of the unit's shape with the pointer, dropping moves, swaps or (on the shop row) sells; which cell or slot is under a point; the selected slot. |
+| `TopBarView.cs`, `ShopView.cs`, `BenchView.cs`, `UnitInspector.cs` | The top bar (round, gold, level with its XP bar, units placed, FIGHT), the prep row: Buy XP and the release cover (the row also holds the dice tray), the 8 bench slots, and the inspector panel (it shows whatever the inspection controller hands it, with the ability line). |
+| `DiceTrayView.cs`, `DiceFeedback.cs`, `UI/Battle/Dice.uss` | The Recruit dice in the prep row: 3 dice (click one to claim its unit for free, hover one to inspect it), pips for the rolls left, Rethrow and Pass, with the dice tumbling in, a pip going out and a nudge when Fight would waste rolls; the dice's juice (a claimed unit flies to the bench, a pass drops the units, a rethrow spins them away); the tray's look (die frames tinted by tier, pips). |
+| `UnitDragger.cs`, `BoardPicker.cs`, `UnitSelection.cs` | Mouse control: press selects, dragging moves a copy of the unit's shape with the pointer, dropping moves, swaps or (on the prep row) releases; which cell or slot is under a point; the selected slot. |
 | `PrepCommands.cs`, `PrepMessages.cs`, `Toast.cs` | The prep actions the controls call (they also tell the feedback what happened) and the short message shown for a refused one (text keys `prep.error.*`). |
 | `PrepBoardView.cs` | Draws the player's board units and the enemy preview as `UnitView`s, and redraws when the prep state changes; it also hides, pops and squashes a board unit for the feedback. |
 | `UnitIcons.cs`, `ClassText.cs` | Draws a unit's shape and rank badge on UI elements; the class names (`class.*` keys). |
@@ -197,34 +197,32 @@ the middle.
 ## Prep feedback and inspecting (the polish pass after Phase 3b)
 
 Every prep action answers with at least three kinds of feedback (motion, sound, a number that ticks, particles), and the
-inspector can show shop cards and enemy units before the player commits. Juice only shows the state: it listens to the
+inspector can show Recruit dice faces and enemy units before the player commits. Juice only shows the state: it listens to the
 `PrepState` events and is told about the rest by `PrepCommands`, and it never changes the game. Every length, strength
 and colour is a `[Tooltip]` field in `PrepFeedbackSettings`, which sits on the `PrepScreen` component in the scene. All of
-it runs on real time, in UI Toolkit (the bench, shop and top bar are UI; the effects layer in `Prep.uxml` draws the
+it runs on real time, in UI Toolkit (the bench, prep row and top bar are UI; the effects layer in `Prep.uxml` draws the
 particles, rings, flashes and ghost copies of units over them).
 
 | Action | Feedback |
 | --- | --- |
-| Buy | the unit pops into its bench slot, a coin sound, the gold number counts down and flashes red |
-| Sell | the unit shrinks away, coins fly to the gold counter (which flashes green as they land), a higher coin sound |
+| A unit joins | the unit pops into its bench slot |
+| Release | the unit shrinks away where it stood, the coin sell sound (no gold) |
 | Train | the copy flies into the unit it trains (0.3 s) and the unit pulses, a flash, a ring and particles, a chime, a rising "+4 XP" |
 | Rank up (from training) | the same, bigger, and the rank badge pops, its own sound, a small shake of the camera and the UI, a rising "Rank 2!" |
 | Rank up (from a fight) | when the fight ends, each unit that ranked up gets sparkles and the rank-up sound where it stands or fell, and a unit still standing shows the new rank on its badge, which pops |
 | Level up | the XP bar fills, flashes and starts again, "Level up!" pops, a chime, the units counter and level chip pulse. If it happens after a fight, it plays when prep appears |
-| Reroll | copies of the old cards slide out to the left while the new ones slide in from the right, staggered, a shuffle sound |
 | Move or place | the cell or slot under the dragged unit is green when the drop is allowed and red when not (also over the enemy half); the landing squashes the unit, a thud |
-| Freeze | the cards get a frosty tint and icy sparkles, an ice sound, the button swells and shows ON |
 | Buy XP | the bar fills and flashes, a sound, the gold counts down |
 | A refused action | an error buzz, a shake of the gold counter, bench, units counter or level chip (by what was refused) and the toast |
 
 | File (`Scripts/Game/`) | Job |
 | --- | --- |
 | `PrepFeedback.cs`, `PrepFeedbackSettings.cs` | Routes each action or event to its effects; the settings group every tuning value by action (each group is a small `[Serializable]` class next to the code that uses it). |
-| `TrainEffect.cs`, `SellEffect.cs`, `LevelUpEffect.cs` | The three bigger effects, each with its settings. |
+| `TrainEffect.cs`, `ReleaseEffect.cs`, `LevelUpEffect.cs` | The three bigger effects, each with its settings. |
 | `GoldCounter.cs`, `XpBar.cs` | The gold number (counts and flashes) and the XP bar (fills, flashes, plays a level-up). |
 | `PanelEffects.cs`, `PanelMotion.cs`, `PanelTween.cs`, `Easing.cs` | The toolkit: particles, flying coins, rings, flashes and ghost copies in the effects layer; pop, squash, pulse and shake of one element; a real-time tween; easing curves. |
 | `SlotViews.cs`, `PlacementSettings.cs` | A bench slot and a board cell treated alike (rectangle, hide, pop, squash, rank badge), and how arrivals and drop highlights look. |
-| `InspectorSubject.cs`, `InspectionController.cs`, `ClickInspector.cs` | What the inspector shows (an owned unit, a shop card, an enemy unit, a unit of the fight), which one wins (the shop card under the pointer, then the board unit under the pointer, yours or the enemy's, then a clicked enemy, then the selection; during a fight only the clicked unit), and the click handling for enemies and fight units. |
+| `InspectorSubject.cs`, `InspectionController.cs`, `ClickInspector.cs` | What the inspector shows (an owned unit, a Recruit dice face, an enemy unit, a unit of the fight), which one wins (the die under the pointer, then the board unit under the pointer, yours or the enemy's, then a clicked enemy, then the selection; during a fight only the clicked unit), and the click handling for enemies and fight units. |
 | `AbilitySummary.cs` | The one-line ability text ("At 60 mana: 90 magic damage to an area around the target"), built from the ability's effects with `Text.csv` templates, amounts scaled by the unit's rank. |
 | `FightUnitInfo.cs` | A unit of the fight as the inspector needs it; `BattlePlayback.TryPickUnit` finds one near a world point. |
 
@@ -239,7 +237,7 @@ chain is crit, then armor or magic resist. The counter glow and the inspector's 
 
 **Training.** Dragging a bench or board unit onto another unit of the same kind trains that unit (`UnitDragger`): while the
 pointer is over it a label shows "+N XP → Rank R" (`PrepState.CheckTrain`), and releasing calls `PrepState.TrainUnit`.
-Dropping on anything else moves or swaps as before. Hovering a shop card (or an offer) of a unit you own adds "You own this:
+Dropping on anything else moves or swaps as before. Hovering a Recruit die (or an offer) of a unit you own adds "You own this:
 train it for +4 XP" to the inspector; the card of an owned unit shows its rank and an XP bar.
 
 **First-target preview.** `FirstTargets.Of(teamA, teamB)` (simulation) gives each unit's first target using the engine's own
@@ -250,8 +248,8 @@ fight. Only first targets are shown, never the rest of the fight. Every line is 
 points (`TargetLineSpread`), so your lines (pointing up the screen) and the enemy's (down) in one column run side by side;
 lines of one direction that would lie exactly on top of each other take a further step each.
 
-**Hover on the board.** During prep, pointing at any board unit, yours or the enemy's, shows it on the card like a shop
-card does (`InspectionController`: the shop card under the pointer, then the board unit under the pointer, then a clicked
+**Hover on the board.** During prep, pointing at any board unit, yours or the enemy's, shows it on the card like a Recruit
+die does (`InspectionController`: the die under the pointer, then the board unit under the pointer, then a clicked
 unit, then the selection). Fights stay click-to-pin.
 
 | File | Job |
@@ -393,10 +391,10 @@ loads the Map, stays in prep for the boss, or opens the Fallen screen after a lo
 | `Run/MapView.cs`, `Run/MapLayout.cs`, `Run/MapLayoutSettings.cs`, `Run/MapFitter.cs`, `Run/MapRoads.cs`, `Run/MapRoad.cs`, `Run/MapRoadsLayer.cs`, `Run/RoadStroke.cs`, `Run/RoadDots.cs`, `Run/StopKinds.cs`, `Run/EnemyPreview.cs`, `Run/EnemyTeamCard.cs` | The map: one realm on a fixed 1920x1080 canvas, crossed left to right (plain maths from `MapLayoutSettings`: the start point on the left, the 13 floors as evenly spaced columns, a floor's stops spread top to bottom in order with a fixed nudge each, the boss alone on the right), shown on one screen with no scrolling (`MapFitter` scales the canvas to fit the screen and centres it). The roads are curves (`MapRoads` builds them, `MapRoadsLayer` draws them with `Painter2D`): the walked path in gold, the roads you can take now dashed, the roads ahead dotted and the ones left behind faded; the stops show visited and passed states. Also the stop kinds' names and style classes, and the boss card and the hover card with an enemy team (shape, name, class, stars). |
 | `Run/RunTopBar.cs`, `Run/StopsToBoss.cs`, `Run/HeartsView.cs` | The stops to the boss ("14 stops to the boss", also in the prep top bar, which says "Boss fight" at the boss), the hearts and the gold of the Map; the hearts counter, a heart icon with the number (also used in the prep top bar and on the result and Fallen screens). |
 | `FallenScreen.cs`, `HealEffect.cs`, `BattleNext.cs` | The Fallen screen of the Battle scene (a row per fallen unit with Bring back and Let go, the hearts left, Confirm); the green flash of a heal; where the Battle scene goes after a result. |
-| `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/CarvePicker.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp (in a Dice run also Carve: the carve view picks a class and two faces of the dice), the merchant and the elite reward (three unit cards with a rank badge, the hover inspector, your army under them), and the messages for refused actions. |
+| `Run/EventPanel.cs`, `Run/CampPanel.cs`, `Run/CarvePicker.cs`, `Run/OfferPanel.cs`, `Run/OfferCard.cs`, `Run/ArmyStrip.cs`, `Run/RunMessages.cs` | The stop panels: an event (greyed-out choices with their reason), a camp (Rest, Train or Carve: the carve view picks a class and two faces of the dice), the merchant and the elite reward (three unit cards with a rank badge, the hover inspector, your army under them), and the messages for refused actions. |
 | `Run/StopFeedback.cs`, `Run/PanelFloatText.cs` | What the stop panels play when the player acts; the rising text. |
 
-The inspector (`UnitInspector`) also has a constructor without the Sell button, and `InspectorSubject.Offer` describes a unit on
+The inspector (`UnitInspector`) also has a constructor without the Release button, and `InspectorSubject.Offer` describes a unit on
 offer (price or "A free reward", its rank, and what training with it would give when you own the unit). The Battle scene's prep screen releases everything it hooked on
 the run's prep state or on the shared panel when the scene unloads (`PrepScreen.OnDestroy`), because both outlive the scene.
 

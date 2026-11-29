@@ -6,9 +6,9 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The Recruit dice of a Dice run, in the shop row: 3 dice showing the unit each landed on (click one to claim it,
-    /// hover one to inspect it), pips for the rolls left, Rethrow and Pass. It hides itself in a Shop run. It also plays
-    /// the tray's own motions: the dice tumbling in, a pip going out, and a nudge when Fight would waste rolls.
+    /// The Recruit dice, in the prep row: 3 dice showing the unit each landed on (click one to claim it, hover one to
+    /// inspect it), pips for the rolls left, Rethrow and Pass. It also plays the tray's own motions: the dice tumbling
+    /// in, a pip going out, and a nudge when Fight would waste rolls.
     /// </summary>
     public sealed class DiceTrayView
     {
@@ -86,18 +86,13 @@ namespace Autobattler
         /// <summary>A new prep is showing: the pips count its rolls from here.</summary>
         public void StartPrep()
         {
-            pipCount = loop.State.Dice?.RollsLeft ?? 0;
+            pipCount = loop.State.Dice.RollsLeft;
         }
 
         public void Refresh()
         {
             PrepState state = loop.State;
             DiceTray dice = state.Dice;
-            tray.style.display = dice != null ? DisplayStyle.Flex : DisplayStyle.None;
-            if (dice == null)
-            {
-                return;
-            }
 
             for (int i = 0; i < faces.Length; i++)
             {
@@ -154,7 +149,7 @@ namespace Autobattler
             var copies = new VisualElement[faces.Length];
             for (int i = 0; i < faces.Length; i++)
             {
-                CatalogEntry entry = loop.State.Dice?.CardAt(i);
+                CatalogEntry entry = loop.State.Dice.CardAt(i);
                 if (entry != null)
                 {
                     UnitAsset asset = loop.Catalog.Get(entry.Id);
@@ -176,7 +171,7 @@ namespace Autobattler
 
         private void NudgeIfRollsLeft()
         {
-            if (loop.Phase == BattlePhase.Prep && loop.State.Dice != null && loop.State.Dice.RollsLeft > 0)
+            if (loop.Phase == BattlePhase.Prep && loop.State.Dice.RollsLeft > 0)
             {
                 PanelMotion.Pulse(rolls, settings.NudgeSeconds, settings.NudgeScale);
             }

@@ -34,7 +34,7 @@ namespace Autobattler
             PrepResult result = Report(state.ReleaseUnit(slot));
             if (result == PrepResult.Ok)
             {
-                feedback?.Sold(slot, unit);
+                feedback?.Released(slot, unit);
             }
 
             return result;

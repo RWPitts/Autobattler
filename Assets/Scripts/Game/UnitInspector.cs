@@ -7,7 +7,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The small panel on the right that describes a unit at its rank: stats, its ability (its move) in one line, an XP bar for a unit the player owns, and a note.
-    /// It shows whatever <see cref="InspectionController"/> hands it, and offers a Sell button only for the player's own
+    /// It shows whatever <see cref="InspectionController"/> hands it, and offers a Release button only for the player's own
     /// selected unit.
     /// </summary>
     public sealed class UnitInspector
@@ -32,7 +32,7 @@ namespace Autobattler
         private readonly Label abilityLabel;
         private readonly Label noteLabel;
         private readonly Label hintLabel;
-        private readonly Button sellButton;
+        private readonly Button releaseButton;
         private readonly Label woundedLabel;
         private readonly Button healButton;
         private readonly Button promoteButton;
@@ -49,7 +49,7 @@ namespace Autobattler
                     openPromotion(selection.Slot);
                 }
             };
-            sellButton.clicked += () =>
+            releaseButton.clicked += () =>
             {
                 if (selection.HasSelection && commands.Release(selection.Slot) == PrepResult.Ok)
                 {
@@ -65,7 +65,7 @@ namespace Autobattler
             };
         }
 
-        /// <summary>An inspector that only describes units (no Sell button), for the run screens.</summary>
+        /// <summary>An inspector that only describes units (no Release button), for the run screens.</summary>
         public UnitInspector(VisualElement documentRoot)
         {
             panel = documentRoot.Q("inspector");
@@ -93,8 +93,8 @@ namespace Autobattler
             panel.Q<Label>("inspector-armor-name").text = GameText.Get("inspector.stat.armor");
             panel.Q<Label>("inspector-magic-resist-name").text = GameText.Get("inspector.stat.magic_resist");
 
-            sellButton = panel.Q<Button>("inspector-sell");
-            sellButton.text = GameText.Get("inspector.sell");
+            releaseButton = panel.Q<Button>("inspector-release");
+            releaseButton.text = GameText.Get("inspector.release_button");
             woundedLabel = panel.Q<Label>("inspector-wounded");
             woundedLabel.text = GameText.Get("inspector.wounded");
             healButton = panel.Q<Button>("inspector-heal");
@@ -141,7 +141,7 @@ namespace Autobattler
             bool hasHint = !string.IsNullOrEmpty(unit.Hint);
             hintLabel.text = hasHint ? unit.Hint : string.Empty;
             hintLabel.style.display = hasHint ? DisplayStyle.Flex : DisplayStyle.None;
-            sellButton.style.display = unit.CanSell ? DisplayStyle.Flex : DisplayStyle.None;
+            releaseButton.style.display = unit.CanRelease ? DisplayStyle.Flex : DisplayStyle.None;
             woundedLabel.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
             healButton.style.display = unit.CanHeal ? DisplayStyle.Flex : DisplayStyle.None;
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;

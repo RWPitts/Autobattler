@@ -9,7 +9,7 @@ namespace Autobattler
     /// Mouse control of the player's units. Pressing a unit on the board or the bench selects it; dragging it moves a
     /// copy of its shape with the pointer and dropping it on a board cell or bench slot moves it there (swapping with a
     /// unit already there), dropping it on a unit of the same kind trains that unit with it (a label shows the XP and
-    /// rank the training would give before release), and dropping it on the shop row sells it. Everything is worked out from pointer positions
+    /// rank the training would give before release), and dropping it on the prep row releases it. Everything is worked out from pointer positions
     /// on the UI panel, so board cells (drawn in the world) and UI slots are treated alike.
     /// </summary>
     public sealed class UnitDragger
@@ -165,18 +165,17 @@ namespace Autobattler
             ghost.style.left = point.x - ghost.resolvedStyle.width * 0.5f;
             ghost.style.top = point.y - ghost.resolvedStyle.height * 0.5f;
 
-            bool overShop = shop.Contains(point);
-            if (overShop)
+            if (shop.Contains(point))
             {
                 focus.SetDragCell(null);
-                shop.ShowSellPreview(true);
+                shop.ShowReleasePreview(true);
                 bench.ShowDropTarget(null);
                 cursor.style.display = DisplayStyle.None;
                 trainPreview.style.display = DisplayStyle.None;
                 return;
             }
 
-            shop.ShowSellPreview(false);
+            shop.ShowReleasePreview(false);
             Slot? target = TryGetSlotAt(point, out Slot slot) ? slot : (Slot?)null;
             focus.SetDragCell(target.HasValue && !target.Value.IsBench ? target.Value.Cell : (Cell?)null);
             bool isLandingBack = target.HasValue && target.Value.Equals(source);
@@ -229,7 +228,7 @@ namespace Autobattler
             root.ReleasePointer(pointerId);
             ghost.style.display = DisplayStyle.None;
             cursor.style.display = DisplayStyle.None;
-            shop.ShowSellPreview(false);
+            shop.ShowReleasePreview(false);
             trainPreview.style.display = DisplayStyle.None;
             bench.ShowDropTarget(null);
             bench.ShowLifted(null);
