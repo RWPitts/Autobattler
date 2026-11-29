@@ -8,8 +8,9 @@ using static Autobattler.Simulation.Tests.TestSupport;
 namespace Autobattler.Simulation.Tests
 {
     /// <summary>
-    /// Ability gear: each of the 7 pieces, each trigger (a cast, a Guard guarding, Thorns hitting back, a kill, an
-    /// adjacent ally falling, first below half HP), the 2 second cooldown, and the GearFired and ManaChanged events.
+    /// Ability gear: each of the 12 pieces, each trigger (a cast, a Guard guarding, Thorns hitting back, a kill, an
+    /// adjacent ally falling, first below half HP, gaining a shield, the fight starting), the 2 second cooldown, the GearFired
+    /// and ManaChanged events, and the engine pieces the last five brought: wither, push, arc, burn and haste.
     /// </summary>
     public class GearAbilityTests
     {
@@ -24,6 +25,11 @@ namespace Autobattler.Simulation.Tests
         private static readonly GearPiece BLOODHORN = Ability("gear.bloodhorn.name", GearTrigger.LandsKill, GearEffect.GainHalfMana);
         private static readonly GearPiece LANTERN = Ability("gear.gravewardens_lantern.name", GearTrigger.AdjacentAllyFalls, GearEffect.ShieldAndManaSelf, amount: 80, mana: 30);
         private static readonly GearPiece MIRROR = Ability("gear.mirror_of_last_light.name", GearTrigger.FirstBelowHalfHp, GearEffect.FillMana);
+        private static readonly GearPiece THORN = Ability("gear.withering_thorn.name", GearTrigger.MoveFires, GearEffect.WitherTarget, ticks: 80);
+        private static readonly GearPiece GALE = Ability("gear.gale_charm.name", GearTrigger.MoveFires, GearEffect.PushTarget);
+        private static readonly GearPiece PRISM = Ability("gear.stormglass_prism.name", GearTrigger.MoveFires, GearEffect.ArcFromTarget, amount: 60);
+        private static readonly GearPiece AEGIS = Ability("gear.emberheart_aegis.name", GearTrigger.GainsShield, GearEffect.BurnAdjacentEnemies, amount: 15);
+        private static readonly GearPiece BANNER = Ability("gear.war_banner.name", GearTrigger.FightStart, GearEffect.HasteLane, ticks: 80);
 
         private static GearPiece Ability(string id, GearTrigger trigger, GearEffect effect, int amount = 0, int mana = 0, int ticks = 0)
         {
@@ -94,6 +100,11 @@ namespace Autobattler.Simulation.Tests
             }
 
             return mana;
+        }
+
+        private static List<BattleEvent> EventsAt(BattleState state, BattleEventType type, int unitId = ANY_UNIT)
+        {
+            return state.Events.Where(e => e.Type == type && (unitId == ANY_UNIT || e.UnitId == unitId)).ToList();
         }
 
         private static void AssertManaChanged(BattleEvent e, int unitId, int mana)
@@ -311,6 +322,394 @@ namespace Autobattler.Simulation.Tests
             Assert.That(gearFired.UnitId, Is.EqualTo(0));
             Assert.That(gearFired.OtherUnitId, Is.EqualTo(1));
             Assert.That(gearFired.Amount, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void WitheringThornWithersTheCastsTargetWithTheNextTicksStatuses()
+        {
+            BattleResult result = Fight(TeamOf(Place(Caster(), 3, 1, gear: Gear(THORN))), TeamOf(Place(Gatherer(), 3, 4)));
+
+            BattleEvent gearFired = EventsOf(result, BattleEventType.GearFired).First();
+            BattleEvent wither = EventsOf(result, BattleEventType.StatusApplied, 1).First();
+
+            Assert.That(gearFired.OtherUnitId, Is.EqualTo(1));
+            Assert.That(wither.Tick, Is.EqualTo(gearFired.Tick + 1));
+            Assert.That(wither.Status, Is.EqualTo(StatusKind.Wither));
+            Assert.That(wither.OtherUnitId, Is.EqualTo(0));
+            Assert.That(wither.Amount, Is.EqualTo(80));
+        }
+
+        [TestCase(false, TestName = "AWitheredUnitReceivesHalfHealing")]
+        [TestCase(true, TestName = "WitherAndPoisonTogetherHalveHealingOnlyOnce")]
+        public void WitherHalvesHealingOnce(bool alsoPoisoned)
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+            var pending = new PendingEffects(state);
+            BattleUnit unit = state.Units[0];
+            unit.Hp = 1000;
+            unit.Status.Apply(StatusKind.Wither, 0, 80);
+            if (alsoPoisoned)
+            {
+                unit.Poison.Start(state.Units[1], 1, 0);
+            }
+
+            state.Tick = 1;
+            pending.AddHeal(unit, unit, 100);
+            pending.ApplyAll();
+
+            Assert.That(EventsAt(state, BattleEventType.Healed, 0).Single().Amount, Is.EqualTo(50));
+        }
+
+        [Test]
+        public void ABurnDoesNotHalveHealing()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+            var pending = new PendingEffects(state);
+            BattleUnit unit = state.Units[0];
+            unit.Hp = 1000;
+            unit.Burn.Start(state.Units[1], 1, 0);
+
+            state.Tick = 1;
+            pending.AddHeal(unit, unit, 100);
+            pending.ApplyAll();
+
+            Assert.That(EventsAt(state, BattleEventType.Healed, 0).Single().Amount, Is.EqualTo(100));
+        }
+
+        [Test]
+        public void GaleCharmPushesTheTargetOneRowAwayFromTheWearersSide()
+        {
+            BattleResult result = Fight(TeamOf(Place(Caster(), 3, 1, gear: Gear(GALE))), TeamOf(Place(Gatherer(), 3, 4)));
+
+            BattleEvent gearFired = EventsOf(result, BattleEventType.GearFired).First();
+            BattleEvent pushed = EventsOf(result, BattleEventType.Moved, 1).First();
+
+            Assert.That(gearFired.OtherUnitId, Is.EqualTo(1));
+            Assert.That(pushed.Tick, Is.EqualTo(gearFired.Tick + 1));
+            Assert.That(pushed.From, Is.EqualTo(new Cell(3, 4)));
+            Assert.That(pushed.To, Is.EqualTo(new Cell(3, 5)));
+        }
+
+        [Test]
+        public void GaleCharmFiresEvenWhenThePushIsBlocked()
+        {
+            BattleResult result = Fight(TeamOf(Place(Caster(), 3, 1, gear: Gear(GALE))), TeamOf(Place(Gatherer(), 3, 4), Place(Gatherer(), 3, 5)));
+
+            Assert.That(EventsOf(result, BattleEventType.GearFired), Is.Not.Empty);
+            Assert.That(EventsOf(result, BattleEventType.Moved, 1), Is.Empty);
+        }
+
+        [Test]
+        public void APushIsBlockedByAnOccupiedCellOrTheEdgeOfTheBoard()
+        {
+            // Unit 1 has an ally right behind it; unit 3 stands on team B's back row.
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4), Place(Gatherer(), 3, 5), Place(Gatherer(), 5, 5)));
+            var pending = new PendingEffects(state);
+
+            pending.AddPush(state.Units[0], state.Units[1]);
+            pending.AddPush(state.Units[0], state.Units[3]);
+            pending.ApplyAll();
+
+            Assert.That(EventsAt(state, BattleEventType.Moved), Is.Empty);
+            Assert.That(state.Units[1].Cell, Is.EqualTo(new Cell(3, 4)));
+            Assert.That(state.Units[3].Cell, Is.EqualTo(new Cell(5, 5)));
+        }
+
+        [Test]
+        public void ATeamATargetIsPushedTowardItsOwnBackRow()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+            var pending = new PendingEffects(state);
+
+            pending.AddPush(state.Units[1], state.Units[0]);
+            pending.ApplyAll();
+
+            BattleEvent pushed = EventsAt(state, BattleEventType.Moved, 0).Single();
+            Assert.That(pushed.To, Is.EqualTo(new Cell(3, 0)));
+            Assert.That(state.Grid.IsFree(new Cell(3, 1)), Is.True);
+        }
+
+        [Test]
+        public void AChargingRaiderIsNotPushed()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(RosterUnits.Raider(), 0, 4)));
+            var pending = new PendingEffects(state);
+            state.Units[1].BeginCharge(0, 4, RosterUnits.CHARGE_STEP_TICKS);
+
+            pending.AddPush(state.Units[0], state.Units[1]);
+            pending.ApplyAll();
+
+            Assert.That(EventsAt(state, BattleEventType.Moved), Is.Empty);
+            Assert.That(state.Units[1].Cell, Is.EqualTo(new Cell(0, 4)));
+        }
+
+        [Test]
+        public void StormglassPrismArcsFromTheTargetToTheNearestOtherEnemy()
+        {
+            // The cast's target 1 stands at (3, 3); enemy 2 is 2 cells from it, enemy 3 is 3 cells away, out of reach.
+            TeamSetup teamB = TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 5, 4), Place(Gatherer(), 0, 5));
+            BattleResult result = Fight(TeamOf(Place(Caster(), 3, 1, gear: Gear(PRISM))), teamB);
+
+            BattleEvent gearFired = EventsOf(result, BattleEventType.GearFired).First();
+            BattleEvent arc = EventsOf(result, BattleEventType.Damaged, 2).First(e => e.OtherUnitId == 0);
+
+            Assert.That(gearFired.OtherUnitId, Is.EqualTo(2));
+            Assert.That(gearFired.From, Is.EqualTo(new Cell(3, 3)), "the jump starts at the target");
+            Assert.That(gearFired.To, Is.EqualTo(new Cell(5, 4)), "and ends at the victim");
+            Assert.That(arc.Tick, Is.EqualTo(gearFired.Tick + 1));
+            Assert.That(arc.Amount, Is.EqualTo(60));
+            Assert.That(arc.DamageType, Is.EqualTo(DamageType.Magic));
+            Assert.That(EventsOf(result, BattleEventType.Damaged, 3).Where(e => e.OtherUnitId == 0), Is.Empty);
+        }
+
+        [Test]
+        public void AnArcWithNoEnemyInRangeDoesNotFireNorStartItsCooldown()
+        {
+            // Enemy 2 stands 3 cells from the target.
+            var state = new BattleState(1, TeamOf(Place(Caster(), 3, 1, gear: Gear(PRISM))), TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 0, 5)));
+            var pending = new PendingEffects(state);
+
+            state.Emit(BattleEvent.Cast(0, 0, 1));
+            GearTriggers.Check(state, pending, 0);
+            Assert.That(EventsAt(state, BattleEventType.GearFired), Is.Empty);
+
+            state.Grid.Move(state.Units[2], new Cell(1, 4));
+            int afterFirstCast = state.Events.Count;
+            state.Emit(BattleEvent.Cast(0, 0, 1));
+            GearTriggers.Check(state, pending, afterFirstCast);
+
+            Assert.That(EventsAt(state, BattleEventType.GearFired).Single().OtherUnitId, Is.EqualTo(2), "no cooldown was started");
+        }
+
+        [Test]
+        public void ArcDamageIsAHitThatAGuardTakesItsShareOf()
+        {
+            // From the target 1, unit 2 and the Guard 3 are both 1 cell away: the arc takes the lower id, behind the Guard.
+            TeamSetup teamB = TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 4, 4), Place(Guard(), 4, 3));
+            var state = new BattleState(1, TeamOf(Place(Caster(), 3, 1, gear: Gear(PRISM))), teamB);
+            var pending = new PendingEffects(state);
+
+            state.Emit(BattleEvent.Cast(0, 0, 1));
+            GearTriggers.Check(state, pending, 0);
+            state.Tick = 1;
+            pending.ApplyAll();
+
+            BattleEvent guarded = EventsAt(state, BattleEventType.Guarded, 3).Single();
+            Assert.That(guarded.OtherUnitId, Is.EqualTo(2));
+            Assert.That(guarded.Amount, Is.EqualTo(30));
+            Assert.That(EventsAt(state, BattleEventType.Damaged, 2).Single().Amount, Is.EqualTo(30));
+            Assert.That(state.Units[2].Mana, Is.EqualTo(SimulationRules.MANA_PER_HIT), "a hit gives mana");
+        }
+
+        [Test]
+        public void EmberheartAegisBurnsEveryEnemyNextToTheWearer()
+        {
+            // Enemies 1 and 2 stand next to the wearer, enemy 3 does not. At rank 3, 15 a pulse becomes 22.
+            TeamSetup teamB = TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 4, 3), Place(Gatherer(), 0, 5));
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 2, rank: 3, gear: Gear(AEGIS))), teamB);
+            var pending = new PendingEffects(state);
+            BattleUnit wearer = state.Units[0];
+
+            pending.AddShield(wearer, wearer, 10);
+            pending.ApplyAll();
+            GearTriggers.Check(state, pending, 0);
+            state.Tick = 1;
+            pending.ApplyAll();
+            state.Tick = 1 + SimulationRules.POISON_PULSE_TICKS;
+            pending.ApplyAll();
+
+            List<BattleEvent> burns = EventsAt(state, BattleEventType.BurnApplied);
+            List<BattleEvent> pulses = EventsAt(state, BattleEventType.Damaged).Where(e => e.IsBurn).ToList();
+            Assert.That(burns.Select(e => e.UnitId), Is.EqualTo(new[] { 1, 2 }));
+            Assert.That(burns.All(e => e.Tick == 1 && e.OtherUnitId == 0 && e.Amount == SimulationRules.BURN_TICKS), Is.True);
+            Assert.That(pulses.Select(e => e.UnitId), Is.EqualTo(new[] { 1, 2 }));
+            Assert.That(pulses.All(e => e.Amount == 22 && e.OtherUnitId == 0), Is.True);
+        }
+
+        [Test]
+        public void GainsShieldFiresOnAShieldFromAnyGiverButNotOnAnAllysShield()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 2, gear: Gear(AEGIS)), Place(Gatherer(), 2, 2)), TeamOf(Place(Gatherer(), 3, 3)));
+            var pending = new PendingEffects(state);
+            BattleUnit wearer = state.Units[0];
+            BattleUnit ally = state.Units[1];
+
+            pending.AddShield(ally, ally, 10);
+            pending.ApplyAll();
+            GearTriggers.Check(state, pending, 0);
+            Assert.That(EventsAt(state, BattleEventType.GearFired), Is.Empty, "the ally's own shield");
+
+            int afterAllyShield = state.Events.Count;
+            pending.AddShield(ally, wearer, 10);
+            pending.ApplyAll();
+            GearTriggers.Check(state, pending, afterAllyShield);
+
+            BattleEvent fired = EventsAt(state, BattleEventType.GearFired).Single();
+            Assert.That(fired.UnitId, Is.EqualTo(0));
+            Assert.That(fired.OtherUnitId, Is.EqualTo(BattleEvent.NO_UNIT), "a burn acts on several units");
+        }
+
+        [Test]
+        public void EmberheartAegisWithNoEnemyNextToTheWearerDoesNotFireNorStartItsCooldown()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1, gear: Gear(AEGIS))), TeamOf(Place(Gatherer(), 3, 4)));
+            var pending = new PendingEffects(state);
+            BattleUnit wearer = state.Units[0];
+
+            pending.AddShield(wearer, wearer, 10);
+            pending.ApplyAll();
+            GearTriggers.Check(state, pending, 0);
+            Assert.That(EventsAt(state, BattleEventType.GearFired), Is.Empty);
+
+            state.Grid.Move(state.Units[1], new Cell(3, 2));
+            int afterFirstShield = state.Events.Count;
+            pending.AddShield(wearer, wearer, 10);
+            pending.ApplyAll();
+            GearTriggers.Check(state, pending, afterFirstShield);
+
+            Assert.That(EventsAt(state, BattleEventType.GearFired), Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void AWardensSigilShieldSetsOffTheEmberheartAegisTheNextTick()
+        {
+            // A slow caster, so each burn wears off before the next cast.
+            BattleResult result = Fight(TeamOf(Place(Caster(attackInterval: 100), 3, 2, gear: Gear(SIGIL, AEGIS))), TeamOf(Place(Gatherer(), 3, 3)));
+
+            int castTick = EventsOf(result, BattleEventType.Cast, 0).First().Tick;
+            List<BattleEvent> fired = EventsOf(result, BattleEventType.GearFired, 0);
+            BattleEvent shield = EventsOf(result, BattleEventType.ShieldApplied, 0).First();
+            BattleEvent burn = EventsOf(result, BattleEventType.BurnApplied, 1).First();
+            BattleEvent burnEnded = EventsOf(result, BattleEventType.BurnEnded, 1).First();
+
+            Assert.That((fired[0].Amount, fired[0].Tick), Is.EqualTo((0, castTick)), "the Sigil fires with the cast");
+            Assert.That(shield.Tick, Is.EqualTo(castTick + 1));
+            Assert.That((fired[1].Amount, fired[1].Tick), Is.EqualTo((1, castTick + 1)), "the Aegis fires with the shield");
+            Assert.That(burn.Tick, Is.EqualTo(castTick + 2));
+            Assert.That(burn.OtherUnitId, Is.EqualTo(0));
+            Assert.That(burnEnded.Tick, Is.EqualTo(burn.Tick + SimulationRules.BURN_TICKS));
+        }
+
+        [Test]
+        public void BurnAndPoisonPulseSideBySideOnOneUnit()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+            var pending = new PendingEffects(state);
+            BattleUnit source = state.Units[0];
+            BattleUnit victim = state.Units[1];
+
+            pending.AddPoison(source, victim, 10);
+            pending.AddBurn(source, victim, 20);
+            pending.ApplyAll();
+            state.Tick = SimulationRules.POISON_PULSE_TICKS;
+            pending.ApplyAll();
+
+            List<BattleEvent> pulses = EventsAt(state, BattleEventType.Damaged, 1);
+            Assert.That(EventsAt(state, BattleEventType.PoisonApplied, 1), Has.Count.EqualTo(1));
+            Assert.That(EventsAt(state, BattleEventType.BurnApplied, 1), Has.Count.EqualTo(1));
+            Assert.That(pulses.Select(e => (e.IsPoison, e.IsBurn, e.Amount)), Is.EqualTo(new[] { (true, false, 10), (false, true, 20) }));
+        }
+
+        [Test]
+        public void ANewBurnReplacesTheOldOne()
+        {
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+            var pending = new PendingEffects(state);
+            BattleUnit source = state.Units[0];
+            BattleUnit victim = state.Units[1];
+
+            pending.AddBurn(source, victim, 10);
+            pending.ApplyAll();
+            state.Tick = 10;
+            pending.AddBurn(source, victim, 30);
+            pending.ApplyAll();
+            state.Tick = 20;
+            pending.ApplyAll();
+            state.Tick = 30;
+            pending.ApplyAll();
+
+            List<BattleEvent> pulses = EventsAt(state, BattleEventType.Damaged, 1);
+            Assert.That(pulses.Select(e => (e.Tick, e.Amount)), Is.EqualTo(new[] { (30, 30) }), "the first burn's pulse at tick 20 is gone");
+            Assert.That(victim.Burn.IsActive(10 + SimulationRules.BURN_TICKS), Is.True);
+            Assert.That(victim.Burn.IsActive(11 + SimulationRules.BURN_TICKS), Is.False);
+        }
+
+        [Test]
+        public void ABurnPulseIsNotAHitButFeedsLifesteal()
+        {
+            // The burner wears a Leech Charm. Burning unit 2 has Thorns and stands behind a Guard; burning unit 3 gathers mana.
+            var leech = new GearPiece("gear.leech_charm.name", GearKind.Normal, new GearBuff(GearStat.Lifesteal, 50));
+            TeamSetup teamB = TeamOf(Place(Guard(), 3, 3), Place(Thorny(), 3, 4), Place(Gatherer(), 4, 5));
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1, gear: Gear(leech))), teamB);
+            var pending = new PendingEffects(state);
+            BattleUnit burner = state.Units[0];
+            burner.Hp = 1000;
+
+            pending.AddBurn(burner, state.Units[2], 40);
+            pending.AddBurn(burner, state.Units[3], 40);
+            pending.ApplyAll();
+            state.Tick = SimulationRules.POISON_PULSE_TICKS;
+            pending.ApplyAll();
+
+            List<BattleEvent> damaged = EventsAt(state, BattleEventType.Damaged);
+            Assert.That(damaged.Select(e => (e.UnitId, e.IsBurn, e.Amount)), Is.EqualTo(new[] { (2, true, 40), (3, true, 40) }), "no Guard share, no Thorns");
+            Assert.That(EventsAt(state, BattleEventType.Guarded), Is.Empty);
+            Assert.That(state.Units[3].Mana, Is.EqualTo(0), "a pulse gives no mana");
+            Assert.That(EventsAt(state, BattleEventType.Healed, 0).Sum(e => e.Amount), Is.EqualTo(40), "half of each pulse heals the burner");
+        }
+
+        [Test]
+        public void FightStartFiresOnceAtTickZeroAndWarBannerHastesTheWearersColumn()
+        {
+            // Ally 1 shares the wearer's column, ally 2 does not; the enemy in that column is no ally.
+            TeamSetup teamA = TeamOf(Place(Gatherer(), 3, 1, gear: Gear(BANNER)), Place(Gatherer(), 3, 0), Place(Gatherer(), 4, 1));
+            BattleResult result = Fight(teamA, TeamOf(Place(Gatherer(), 3, 4)));
+
+            BattleEvent fired = EventsOf(result, BattleEventType.GearFired).Single();
+            List<BattleEvent> hastes = EventsOf(result, BattleEventType.StatusApplied).Where(e => e.Status == StatusKind.Haste).ToList();
+
+            Assert.That((fired.Tick, fired.UnitId, fired.OtherUnitId), Is.EqualTo((0, 0, BattleEvent.NO_UNIT)));
+            Assert.That(hastes.Select(e => e.UnitId), Is.EqualTo(new[] { 0, 1 }));
+            Assert.That(hastes.All(e => e.Tick == 0 && e.Amount == 80 && e.OtherUnitId == 0), Is.True);
+        }
+
+        [Test]
+        public void HasteEndsWithAStatusEnded()
+        {
+            BattleResult result = Fight(TeamOf(Place(Gatherer(), 3, 1, gear: Gear(BANNER))), TeamOf(Place(Gatherer(), 3, 4)));
+
+            BattleEvent ended = EventsOf(result, BattleEventType.StatusEnded, 0).Single(e => e.Status == StatusKind.Haste);
+
+            Assert.That(ended.Tick, Is.EqualTo(80));
+        }
+
+        [Test]
+        public void WarBannerMakesTheWearerAttackFasterWhileTheHasteLasts()
+        {
+            BattleResult hasted = Fight(TeamOf(Place(Gatherer(), 3, 1, gear: Gear(BANNER))), TeamOf(Place(Gatherer(), 3, 4)));
+            BattleResult plain = Fight(TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+
+            int AttacksDuringHaste(BattleResult result) => EventsOf(result, BattleEventType.Attacked, 0).Count(e => e.Tick <= 80);
+
+            Assert.That(AttacksDuringHaste(hasted), Is.GreaterThan(AttacksDuringHaste(plain)));
+        }
+
+        [Test]
+        public void HasteShortensTheAttackIntervalAndRageStillHalvesIt()
+        {
+            var state = new BattleState(1, TeamOf(Place(TestUnits.Berserker(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
+            BattleUnit unit = state.Units[0];
+            unit.Status.Apply(StatusKind.Haste, 0, 80);
+
+            // 22 * 100 / 130 = 16.9.
+            Assert.That(unit.AttackIntervalAt(1), Is.EqualTo(16));
+            Assert.That(unit.AttackIntervalAt(81), Is.EqualTo(22), "after the haste");
+
+            unit.Hp = 1;
+
+            Assert.That(unit.IsEnraged, Is.True);
+            Assert.That(unit.AttackIntervalAt(1), Is.EqualTo(8));
+            Assert.That(unit.AttackIntervalAt(81), Is.EqualTo(11));
         }
 
         [Test]

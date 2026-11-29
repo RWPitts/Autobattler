@@ -173,7 +173,7 @@ namespace Autobattler
 
         public void Hit(UnitView victim, BattleEvent hit)
         {
-            if (hit.IsPoison)
+            if (hit.IsPulse)
             {
                 PoisonPulse(victim, hit);
                 return;
@@ -246,7 +246,7 @@ namespace Autobattler
             return hit.IsBackstab ? SoundCue.BackstabHit : hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit;
         }
 
-        /// <summary>One pulse of a poison: a small green number, a puff and a tick. It is not a hit, so nothing flashes or shakes.</summary>
+        /// <summary>One pulse of a poison (or, until it gets its own look, a burn): a small green number, a puff and a tick. It is not a hit, so nothing flashes or shakes.</summary>
         private void PoisonPulse(UnitView victim, BattleEvent pulse)
         {
             int lostHp = pulse.Amount - pulse.Absorbed;
@@ -431,6 +431,11 @@ namespace Autobattler
 
         public void StatusApplied(UnitView target, StatusKind kind)
         {
+            if (!HasLook(kind))
+            {
+                return;
+            }
+
             bursts.Emit(BurstKind.StatusApplied, target.Position, StatusColor(kind));
             if (kind != StatusKind.Freeze)
             {
@@ -445,6 +450,12 @@ namespace Autobattler
                     statusLoops[(target, kind)] = handle;
                 }
             }
+        }
+
+        /// <summary>Wither and haste have no look yet: they show nothing.</summary>
+        private static bool HasLook(StatusKind kind)
+        {
+            return kind != StatusKind.Wither && kind != StatusKind.Haste;
         }
 
         private Color StatusColor(StatusKind kind)

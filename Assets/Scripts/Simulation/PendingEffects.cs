@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The damage, healing, shields, statuses and poisons queued during a tick. Nothing lands while units are still deciding;
-    /// <see cref="ApplyAll"/> then lands all damage (the tick's poison pulses included), then all healing, then all shields,
-    /// then all statuses and poisons. Landing damage is where the passives act: a Guard takes its share, a shield takes its
+    /// The damage, healing, shields, statuses, poisons and burns queued during a tick. Nothing lands while units are still deciding;
+    /// <see cref="ApplyAll"/> first moves units (swaps, then pushes), then lands all damage (the tick's poison and burn pulses
+    /// included), then all healing, then all shields, then all statuses, poisons and burns. Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage.
     /// </summary>
@@ -17,9 +17,11 @@ namespace Autobattler.Simulation
         private readonly List<HealEntry> heals = new List<HealEntry>();
         private readonly List<ShieldEntry> shields = new List<ShieldEntry>();
         private readonly List<StatusEntry> statuses = new List<StatusEntry>();
-        private readonly List<PoisonEntry> poisons = new List<PoisonEntry>();
+        private readonly List<DamageOverTimeEntry> poisons = new List<DamageOverTimeEntry>();
+        private readonly List<DamageOverTimeEntry> burns = new List<DamageOverTimeEntry>();
         private readonly List<SummonEntry> summons = new List<SummonEntry>();
         private readonly List<SwapEntry> swaps = new List<SwapEntry>();
+        private readonly List<SwapEntry> pushes = new List<SwapEntry>();
 
         public PendingEffects(BattleState state)
         {
@@ -37,7 +39,13 @@ namespace Autobattler.Simulation
         /// <summary>Queues the poison on a victim; it starts when the tick's statuses land and replaces any poison already there.</summary>
         public void AddPoison(BattleUnit source, BattleUnit victim, int perPulse)
         {
-            poisons.Add(new PoisonEntry(source, victim, perPulse));
+            poisons.Add(new DamageOverTimeEntry(source, victim, perPulse));
+        }
+
+        /// <summary>Queues a burn on a victim; it starts with the tick's poisons and replaces any burn already there (a poison stays).</summary>
+        public void AddBurn(BattleUnit source, BattleUnit victim, int perPulse)
+        {
+            burns.Add(new DamageOverTimeEntry(source, victim, perPulse));
         }
 
         /// <summary>Queues a summon; the unit grows when the tick's effects land, in the cell chosen then (see SummonPlacement).</summary>
@@ -67,15 +75,23 @@ namespace Autobattler.Simulation
             swaps.Add(new SwapEntry(source, target));
         }
 
+        /// <summary>Queues a push of the target one row away from the source's side; pushes land right after swaps.</summary>
+        public void AddPush(BattleUnit source, BattleUnit target)
+        {
+            pushes.Add(new SwapEntry(source, target));
+        }
+
         public void ApplyAll()
         {
             ApplySwaps();
-            QueuePoisonPulses();
+            ApplyPushes();
+            QueuePulses();
             ApplyDamage();
             ApplyHeals();
             ApplyShields();
             ApplyStatuses();
             ApplyPoisons();
+            ApplyBurns();
             ApplySummons();
         }
 
@@ -92,22 +108,33 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Every poisoned unit whose pulse is due takes magic damage, cut by its magic resist. A pulse is not a hit: it
-        /// queues after the tick's hits and skips Guard, Thorns and mana (see <see cref="Land"/> and <see cref="Hurt"/>).
+        /// Every poisoned or burning unit whose pulse is due takes magic damage, cut by its magic resist (its poison first, then
+        /// its burn). A pulse is not a hit: it queues after the tick's hits and skips Guard, Thorns and mana (see <see cref="Land"/>
+        /// and <see cref="Hurt"/>).
         /// </summary>
-        private void QueuePoisonPulses()
+        private void QueuePulses()
         {
             foreach (BattleUnit victim in state.Units)
             {
-                if (!victim.IsAlive || victim.Hp <= 0 || !victim.IsPoisonPulseDue(state.Tick))
+                if (!victim.IsAlive || victim.Hp <= 0)
                 {
                     continue;
                 }
 
-                BattleUnit source = victim.PoisonSource;
-                int amount = MitigatedDamage(victim, victim.PoisonPerPulse, DamageType.Magic, false);
-                damages.Add(new DamageEntry(source, victim, amount, false, DamageType.Magic, false, false, false, false, false, true));
+                QueuePulse(victim, victim.Poison, false);
+                QueuePulse(victim, victim.Burn, true);
             }
+        }
+
+        private void QueuePulse(BattleUnit victim, DamageOverTime damageOverTime, bool isBurn)
+        {
+            if (!damageOverTime.IsPulseDue(state.Tick))
+            {
+                return;
+            }
+
+            int amount = MitigatedDamage(victim, damageOverTime.PerPulse, DamageType.Magic, false);
+            damages.Add(new DamageEntry(damageOverTime.Source, victim, amount, false, DamageType.Magic, false, false, false, false, false, !isBurn, isBurn));
         }
         private void ApplyDamage()
         {
@@ -123,7 +150,7 @@ namespace Autobattler.Simulation
         private void Land(DamageEntry entry)
         {
             BattleUnit victim = entry.Victim;
-            bool isHit = !entry.IsThorns && !entry.IsPoison;
+            bool isHit = !entry.IsThorns && !entry.IsPulse;
             int amount = isHit ? HitPassives.Shatter(state, victim, entry.Amount) : entry.Amount;
 
             BattleUnit guard = isHit ? PassiveRules.FindGuard(state, victim) : null;
@@ -170,13 +197,13 @@ namespace Autobattler.Simulation
 
             bool wasUp = target.Hp > 0;
             target.Hp -= lostHp;
-            if (!entry.IsPoison)
+            if (!entry.IsPulse)
             {
                 target.GainMana(SimulationRules.MANA_PER_HIT);
             }
 
             state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
-                entry.IsThorns, entry.IsExecute, entry.IsPoison));
+                entry.IsThorns, entry.IsExecute, entry.IsPoison, entry.IsBurn));
 
             if (ward != null)
             {
@@ -211,11 +238,11 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// A Cutpurse that lands the killing blow of a basic attack or a cast steals gold, and so does each Gang Up next to the
-        /// ally that landed it. Thorns and poison are not blows anyone lands.
+        /// ally that landed it. Thorns, poison and burns are not blows anyone lands.
         /// </summary>
         private void StealOnKill(DamageEntry entry, BattleUnit victim)
         {
-            if (entry.IsThorns || entry.IsPoison)
+            if (entry.IsThorns || entry.IsPulse)
             {
                 return;
             }
@@ -272,6 +299,33 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
+        /// Each pushed unit still standing moves one row away from its pusher's side (a team B unit to the row behind it, a team A
+        /// unit to the row before it), when that cell is on the board and empty. A charging Raider is not pushed. The move is
+        /// announced like a step.
+        /// </summary>
+        private void ApplyPushes()
+        {
+            foreach (SwapEntry entry in pushes)
+            {
+                BattleUnit target = entry.Target;
+                if (!target.IsAlive || target.Hp <= 0 || target.IsCharging)
+                {
+                    continue;
+                }
+
+                Cell from = target.Cell;
+                Cell to = new Cell(from.Column, from.Row + (target.Team == Team.TeamB ? 1 : -1));
+                if (BattleGrid.IsInside(to) && state.Grid.IsFree(to))
+                {
+                    state.Grid.Move(target, to);
+                    state.Emit(BattleEvent.Moved(state.Tick, target.Id, from, to));
+                }
+            }
+
+            pushes.Clear();
+        }
+
+        /// <summary>
         /// A melee attacker whose basic attack hit a unit with Thorns (its own, or a Thicket's next to it) takes the thorns damage: a
         /// fixed amount, which nothing mitigates. A Bramble Hide's Thorns hit every attacker, ranged attacks and moves included.
         /// </summary>
@@ -306,7 +360,7 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// A living unit with lifesteal heals for its share of any damage it dealt: attacks, moves, Thorns, a Warden's
-        /// returned damage and poison pulses. The heal lands with the tick's other healing.
+        /// returned damage and poison and burn pulses. The heal lands with the tick's other healing.
         /// </summary>
         private void HealLifestealSource(DamageEntry entry)
         {
@@ -347,7 +401,7 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>Healing a unit receives: halved while it is poisoned or under a healing cut. Shields are not healing and are never halved.</summary>
+        /// <summary>Healing a unit receives: halved once while it is poisoned, withered or under a healing cut. Shields are not healing and are never halved.</summary>
         private int HealingReceived(BattleUnit target, int amount)
         {
             return target.IsHealingCut(state.Tick) ? amount / SimulationRules.POISON_HEALING_DIVISOR : amount;
@@ -387,18 +441,34 @@ namespace Autobattler.Simulation
 
         private void ApplyPoisons()
         {
-            foreach (PoisonEntry entry in poisons)
+            foreach (DamageOverTimeEntry entry in poisons)
             {
                 if (entry.Target.Hp <= 0)
                 {
                     continue;
                 }
 
-                entry.Target.Poison(entry.Source, entry.PerPulse, state.Tick);
-                state.Emit(BattleEvent.PoisonApplied(state.Tick, entry.Target.Id, entry.Source.Id, SimulationRules.POISON_TICKS));
+                entry.Target.Poison.Start(entry.Source, entry.PerPulse, state.Tick);
+                state.Emit(BattleEvent.PoisonApplied(state.Tick, entry.Target.Id, entry.Source.Id, entry.Target.Poison.Duration));
             }
 
             poisons.Clear();
+        }
+
+        private void ApplyBurns()
+        {
+            foreach (DamageOverTimeEntry entry in burns)
+            {
+                if (entry.Target.Hp <= 0)
+                {
+                    continue;
+                }
+
+                entry.Target.Burn.Start(entry.Source, entry.PerPulse, state.Tick);
+                state.Emit(BattleEvent.BurnApplied(state.Tick, entry.Target.Id, entry.Source.Id, entry.Target.Burn.Duration));
+            }
+
+            burns.Clear();
         }
 
         /// <summary>Grows each queued unit in the order the summoners cast. A summoner whose side has no empty cell grows nothing.</summary>
@@ -418,7 +488,7 @@ namespace Autobattler.Simulation
         private readonly struct DamageEntry
         {
             public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
-                bool isExecute, bool isPoison)
+                bool isExecute, bool isPoison, bool isBurn = false)
             {
                 Source = source;
                 Victim = victim;
@@ -431,6 +501,7 @@ namespace Autobattler.Simulation
                 SourceWasRaging = sourceWasRaging;
                 IsExecute = isExecute;
                 IsPoison = isPoison;
+                IsBurn = isBurn;
             }
 
             public BattleUnit Source { get; }
@@ -444,6 +515,10 @@ namespace Autobattler.Simulation
             public bool SourceWasRaging { get; }
             public bool IsExecute { get; }
             public bool IsPoison { get; }
+            public bool IsBurn { get; }
+
+            /// <summary>A poison or burn pulse: not a hit.</summary>
+            public bool IsPulse => IsPoison || IsBurn;
         }
 
         private readonly struct HealEntry
@@ -474,9 +549,9 @@ namespace Autobattler.Simulation
             public int Amount { get; }
         }
 
-        private readonly struct PoisonEntry
+        private readonly struct DamageOverTimeEntry
         {
-            public PoisonEntry(BattleUnit source, BattleUnit target, int perPulse)
+            public DamageOverTimeEntry(BattleUnit source, BattleUnit target, int perPulse)
             {
                 Source = source;
                 Target = target;
@@ -500,6 +575,7 @@ namespace Autobattler.Simulation
             public UnitDefinition Unit { get; }
         }
 
+        /// <summary>A swap between the source and its target, or a push of the target by the source.</summary>
         private readonly struct SwapEntry
         {
             public SwapEntry(BattleUnit source, BattleUnit target)

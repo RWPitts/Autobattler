@@ -45,7 +45,7 @@ namespace Autobattler
                 case BattleEventType.Damaged:
                     hp -= battleEvent.Amount - battleEvent.Absorbed;
                     shield -= battleEvent.Absorbed;
-                    if (!battleEvent.IsPoison)
+                    if (!battleEvent.IsPulse)
                     {
                         GainMana(SimulationRules.MANA_PER_HIT);
                     }

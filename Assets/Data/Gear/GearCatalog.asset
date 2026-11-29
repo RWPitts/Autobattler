@@ -92,3 +92,33 @@ MonoBehaviour:
     amount: 0
     mana: 0
     ticks: 0
+  - nameKey: gear.withering_thorn.name
+    trigger: 0
+    effect: 7
+    amount: 0
+    mana: 0
+    ticks: 80
+  - nameKey: gear.gale_charm.name
+    trigger: 0
+    effect: 8
+    amount: 0
+    mana: 0
+    ticks: 0
+  - nameKey: gear.stormglass_prism.name
+    trigger: 0
+    effect: 9
+    amount: 60
+    mana: 0
+    ticks: 0
+  - nameKey: gear.emberheart_aegis.name
+    trigger: 4
+    effect: 10
+    amount: 15
+    mana: 0
+    ticks: 0
+  - nameKey: gear.war_banner.name
+    trigger: 5
+    effect: 11
+    amount: 0
+    mana: 0
+    ticks: 80

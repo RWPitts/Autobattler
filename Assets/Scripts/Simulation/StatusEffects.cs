@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The stun, root, freeze and hex on one unit. A status applied on tick t for n ticks is active on ticks t+1 to
+    /// The statuses on one unit (see <see cref="StatusKind"/>). A status applied on tick t for n ticks is active on ticks t+1 to
     /// t+n and ends at the end of tick t+n. Applying it again extends it; it never stacks.
     /// </summary>
     internal sealed class StatusEffects

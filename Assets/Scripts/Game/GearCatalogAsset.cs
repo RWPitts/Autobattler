@@ -47,13 +47,13 @@ namespace Autobattler
             [SerializeField, Tooltip("What the piece does when it fires; it never changes the wearer's move.")]
             private GearEffect effect;
 
-            [SerializeField, Min(0), Tooltip("DrainTargetMana, NearestAllyGainsMana: the mana (flat). ShieldSelf, ShieldAndManaSelf: the shield at rank 1 (scales with the wearer's rank). Unused by the other effects.")]
+            [SerializeField, Min(0), Tooltip("DrainTargetMana, NearestAllyGainsMana: the mana (flat). ShieldSelf, ShieldAndManaSelf: the shield at rank 1. ArcFromTarget: the arc's magic damage at rank 1. BurnAdjacentEnemies: the burn's magic damage per pulse at rank 1. Rank 1 amounts scale with the wearer's rank. Unused by the other effects.")]
             private int amount;
 
             [SerializeField, Min(0), Tooltip("ShieldAndManaSelf only: the mana the wearer gains (flat).")]
             private int mana;
 
-            [SerializeField, Min(0), Tooltip("HexTarget only: how many ticks the hex lasts (20 ticks a second).")]
+            [SerializeField, Min(0), Tooltip("HexTarget, WitherTarget, HasteLane: how many ticks the hex, wither or haste lasts (20 ticks a second). Unused by the other effects.")]
             private int ticks;
 
             public string NameKey => nameKey;

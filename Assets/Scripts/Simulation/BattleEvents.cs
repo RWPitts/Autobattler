@@ -24,7 +24,9 @@ namespace Autobattler.Simulation
         Died,
         FightEnded,
         GearFired,
-        ManaChanged
+        ManaChanged,
+        BurnApplied,
+        BurnEnded
     }
 
     /// <summary>
@@ -34,10 +36,11 @@ namespace Autobattler.Simulation
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
     /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
     /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker, IsExecute
-    /// the double damage of a Deadeye on a target below 30% HP, IsPoison a poison pulse (not a hit: no mana, no Guard, no Thorns).</item>
+    /// the double damage of a Deadeye on a target below 30% HP, IsPoison a poison pulse and IsBurn a burn pulse (neither is a hit: no mana, no Guard,
+    /// no Thorns).</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
-    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze or hex) for Amount ticks from OtherUnitId.</item>
+    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze, hex, wither or haste) for Amount ticks from OtherUnitId.</item>
     /// <item>StatusEnded: Status wears off UnitId.</item>
     /// <item>ShieldApplied: UnitId gets a shield of Amount from OtherUnitId.</item>
     /// <item>ShieldEnded: the shield fades from UnitId with Amount of it unspent (a shield used up by hits ends with no event).</item>
@@ -58,10 +61,14 @@ namespace Autobattler.Simulation
     /// <item>Died: UnitId dies.</item>
     /// <item>FightEnded: Winner.</item>
     /// <item>GearFired: an ability gear piece on UnitId fires. Amount is the piece's slot index in the unit's gear; OtherUnitId is the
-    /// unit the effect acts on besides the wearer (the drained or hexed target, the ally given mana), NO_UNIT for an effect on the wearer alone.
-    /// Its effect follows: a ManaChanged at once, a shield or hex queued for the next tick.</item>
+    /// unit the effect acts on besides the wearer (the drained, hexed, withered or pushed target, the ally given mana, the enemy an arc
+    /// jumps to), NO_UNIT for an effect on the wearer alone or on several units (a burn, a haste). For an arc, From is the target's cell
+    /// and To the cell of the enemy it jumps to; From and To are unused otherwise. Its effect follows: a ManaChanged at once; a shield,
+    /// status, push, arc damage or burn queued for the next tick.</item>
     /// <item>ManaChanged: UnitId's mana is now Amount, set by gear (a Mana Vial's starting mana at tick 0, or an ability piece's gain,
     /// drain or fill) or emptied by a Snatch. Mana from attacking, being hit and casting is not told; the display repeats those rules.</item>
+    /// <item>BurnApplied: UnitId is burned by OtherUnitId for Amount ticks (a burn already on it is replaced; a poison stays). Each pulse is a
+    /// Damaged event with IsBurn, from the burner; BurnEnded: the burn wears off UnitId (a unit that dies ends it with no event).</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -84,6 +91,7 @@ namespace Autobattler.Simulation
             bool isThorns = false,
             bool isExecute = false,
             bool isPoison = false,
+            bool isBurn = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -101,6 +109,7 @@ namespace Autobattler.Simulation
             IsThorns = isThorns;
             IsExecute = isExecute;
             IsPoison = isPoison;
+            IsBurn = isBurn;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -128,6 +137,12 @@ namespace Autobattler.Simulation
         /// <summary>Damaged only: one pulse of a poison. It is not a hit.</summary>
         public bool IsPoison { get; }
 
+        /// <summary>Damaged only: one pulse of a burn. It is not a hit.</summary>
+        public bool IsBurn { get; }
+
+        /// <summary>Damaged only: a poison or burn pulse, which is not a hit (no mana, no Guard, no Thorns).</summary>
+        public bool IsPulse => IsPoison || IsBurn;
+
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
         public Cell From { get; }
@@ -145,10 +160,10 @@ namespace Autobattler.Simulation
         }
 
         internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false, int absorbed = 0,
-            bool isThorns = false, bool isExecute = false, bool isPoison = false)
+            bool isThorns = false, bool isExecute = false, bool isPoison = false, bool isBurn = false)
         {
             return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab, absorbed: absorbed,
-                isThorns: isThorns, isExecute: isExecute, isPoison: isPoison);
+                isThorns: isThorns, isExecute: isExecute, isPoison: isPoison, isBurn: isBurn);
         }
 
         internal static BattleEvent Cast(int tick, int unitId, int targetId)
@@ -211,6 +226,16 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.PoisonEnded, unitId);
         }
 
+        internal static BattleEvent BurnApplied(int tick, int unitId, int sourceId, int ticks)
+        {
+            return new BattleEvent(tick, BattleEventType.BurnApplied, unitId, sourceId, ticks);
+        }
+
+        internal static BattleEvent BurnEnded(int tick, int unitId)
+        {
+            return new BattleEvent(tick, BattleEventType.BurnEnded, unitId);
+        }
+
         internal static BattleEvent Summoned(int tick, int unitId, int summonerId, Cell cell, int maxHp)
         {
             return new BattleEvent(tick, BattleEventType.Summoned, unitId, summonerId, maxHp, fromCell: cell, toCell: cell);
@@ -241,9 +266,10 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.FightEnded, winner: winner);
         }
 
-        internal static BattleEvent GearFired(int tick, int wearerId, int targetId, int slot)
+        /// <summary>A piece fired; <paramref name="fromCell"/> and <paramref name="toCell"/> are an arc's jump, default otherwise.</summary>
+        internal static BattleEvent GearFired(int tick, int wearerId, int targetId, int slot, Cell fromCell = default, Cell toCell = default)
         {
-            return new BattleEvent(tick, BattleEventType.GearFired, wearerId, targetId, slot);
+            return new BattleEvent(tick, BattleEventType.GearFired, wearerId, targetId, slot, fromCell: fromCell, toCell: toCell);
         }
 
         internal static BattleEvent ManaChanged(int tick, int unitId, int mana)

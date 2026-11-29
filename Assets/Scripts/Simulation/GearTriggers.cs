@@ -3,11 +3,32 @@ namespace Autobattler.Simulation
     /// <summary>
     /// Fires ability gear pieces. <see cref="Check"/> runs at the end of every tick, after deaths resolve: it reads the
     /// tick's events in order, the ones it adds itself included, and fires each living wearer's pieces whose trigger
-    /// matches and whose cooldown is over; then the below-half-HP pieces. A piece's target is the cast's target for a
-    /// cast, and the wearer's current target for every other trigger. <see cref="GearEffects"/> applies what it does.
+    /// matches and whose cooldown is over; then the below-half-HP pieces. <see cref="CheckFightStart"/> fires the fight-start
+    /// pieces once, before the first tick. A piece's target is the cast's target for a cast, and the wearer's current target
+    /// for every other trigger. <see cref="GearEffects"/> applies what it does.
     /// </summary>
     internal static class GearTriggers
     {
+        /// <summary>Fires every living wearer's fight-start pieces; what they queue lands with tick 0's effects.</summary>
+        public static void CheckFightStart(BattleState state, PendingEffects pending)
+        {
+            foreach (BattleUnit wearer in state.Units)
+            {
+                if (!IsUp(wearer))
+                {
+                    continue;
+                }
+
+                foreach (GearSlot slot in wearer.GearSlots)
+                {
+                    if (slot.Ability.Trigger == GearTrigger.FightStart)
+                    {
+                        Fire(state, pending, wearer, slot, wearer.Target);
+                    }
+                }
+            }
+        }
+
         public static void Check(BattleState state, PendingEffects pending, int fromEventIndex)
         {
             if (!AnyoneWearsAbilityGear(state))
@@ -57,18 +78,22 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>Fires the piece unless its effect needs a unit that isn't there; then it neither fires nor starts its cooldown.</summary>
+        /// <summary>
+        /// Fires the piece unless its effect has nothing to act on; then it neither fires nor starts its cooldown. An arc's
+        /// GearFired carries the jump from the target's cell to its victim's.
+        /// </summary>
         private static void Fire(BattleState state, PendingEffects pending, BattleUnit wearer, GearSlot slot, BattleUnit target)
         {
             GearEffect effect = slot.Ability.Effect;
-            BattleUnit other = GearEffects.FindOther(state, wearer, effect, target);
-            if (GearEffects.NeedsOther(effect) && other == null)
+            if (!GearEffects.CanFire(state, wearer, effect, target, out BattleUnit other))
             {
                 return;
             }
 
             slot.Fire(state.Tick);
-            state.Emit(BattleEvent.GearFired(state.Tick, wearer.Id, other?.Id ?? BattleEvent.NO_UNIT, slot.Index));
+            bool isArc = effect == GearEffect.ArcFromTarget;
+            state.Emit(BattleEvent.GearFired(state.Tick, wearer.Id, other?.Id ?? BattleEvent.NO_UNIT, slot.Index,
+                isArc ? target.Cell : default, isArc ? other.Cell : default));
             GearEffects.Apply(state, pending, wearer, slot.Ability, other);
         }
 
@@ -89,6 +114,8 @@ namespace Autobattler.Simulation
                     return battleEvent.Type == BattleEventType.Died && state.Units[battleEvent.UnitId].KilledBy == wearer;
                 case GearTrigger.AdjacentAllyFalls:
                     return battleEvent.Type == BattleEventType.Died && IsAdjacentAlly(wearer, state.Units[battleEvent.UnitId]);
+                case GearTrigger.GainsShield:
+                    return battleEvent.Type == BattleEventType.ShieldApplied && battleEvent.UnitId == wearer.Id;
                 default:
                     return false;
             }

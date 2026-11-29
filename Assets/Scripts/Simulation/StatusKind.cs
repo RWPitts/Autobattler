@@ -2,13 +2,17 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// A stunned or frozen unit can't move, attack or cast. A rooted unit can't move. A hexed unit has half its armor
-    /// and magic resist. Freeze is its own kind so playback can show ice instead of stars.
+    /// and magic resist. A withered unit receives half healing (once with poison: never quartered). A hasted unit attacks
+    /// faster (see <see cref="SimulationRules.HASTE_PERCENT"/>). Freeze is its own kind so playback can show ice instead of
+    /// stars. The determinism hash stores the number: add new values at the end only.
     /// </summary>
     public enum StatusKind
     {
         Stun,
         Root,
         Freeze,
-        Hex
+        Hex,
+        Wither,
+        Haste
     }
 }

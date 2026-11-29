@@ -43,7 +43,7 @@ namespace Autobattler.Simulation.Tests
             BattleUnit unit = Geared(TestUnits.Melee(attackInterval: 20), 1, Piece(GearStat.AttackSpeed, 15));
 
             Assert.That(unit.BaseAttackInterval, Is.EqualTo(17));
-            Assert.That(unit.AttackInterval, Is.EqualTo(17));
+            Assert.That(unit.AttackIntervalAt(0), Is.EqualTo(17));
             Assert.That(unit.AttackCooldown, Is.EqualTo(8));
         }
 
@@ -211,12 +211,12 @@ namespace Autobattler.Simulation.Tests
         {
             // 22 * 100 / 115 = 19.13, halved while enraged.
             BattleUnit unit = Geared(TestUnits.Berserker(), 1, Piece(GearStat.AttackSpeed, 15));
-            Assert.That(unit.AttackInterval, Is.EqualTo(19));
+            Assert.That(unit.AttackIntervalAt(0), Is.EqualTo(19));
 
             unit.Hp = 1;
 
             Assert.That(unit.IsEnraged, Is.True);
-            Assert.That(unit.AttackInterval, Is.EqualTo(9));
+            Assert.That(unit.AttackIntervalAt(0), Is.EqualTo(9));
         }
 
         [Test]

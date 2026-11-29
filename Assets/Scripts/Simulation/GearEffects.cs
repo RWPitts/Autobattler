@@ -2,8 +2,8 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// What ability gear pieces do (see <see cref="GearEffect"/>), and the mana gear gives at the start of a fight. Every
-    /// mana change is told with a ManaChanged event; shields and hexes are queued and land with the next tick's. The
-    /// wearer's move power never raises these numbers: gear is not the move.
+    /// mana change is told with a ManaChanged event; shields, statuses, pushes, arc damage and burns are queued and land with
+    /// the next tick's. The wearer's move power never raises these numbers: gear is not the move.
     /// </summary>
     internal static class GearEffects
     {
@@ -19,27 +19,34 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>True for an effect that can't fire without a living unit to act on.</summary>
-        public static bool NeedsOther(GearEffect effect)
-        {
-            return effect == GearEffect.DrainTargetMana || effect == GearEffect.HexTarget || effect == GearEffect.NearestAllyGainsMana;
-        }
-
         /// <summary>
-        /// The unit the effect acts on besides the wearer: the target if it is a living enemy (a healer's cast on an ally
-        /// gives a drain or hex nothing to act on), or the nearest living ally; null for a self effect or when there is none.
+        /// Whether the effect has something to act on, and the unit it acts on besides the wearer (<paramref name="other"/>, null
+        /// for an effect on the wearer alone or on several units). An effect on the target needs a living enemy target (a healer's
+        /// cast on an ally gives it nothing to act on); an arc also needs an enemy in range of it, a nearest-ally effect a living
+        /// ally, and a burn an enemy next to the wearer. A piece that can't fire neither fires nor starts its cooldown.
         /// </summary>
-        public static BattleUnit FindOther(BattleState state, BattleUnit wearer, GearEffect effect, BattleUnit target)
+        public static bool CanFire(BattleState state, BattleUnit wearer, GearEffect effect, BattleUnit target, out BattleUnit other)
         {
+            BattleUnit enemyTarget = GearTriggers.IsUp(target) && target.Team != wearer.Team ? target : null;
+            other = null;
             switch (effect)
             {
                 case GearEffect.DrainTargetMana:
                 case GearEffect.HexTarget:
-                    return GearTriggers.IsUp(target) && target.Team != wearer.Team ? target : null;
+                case GearEffect.WitherTarget:
+                case GearEffect.PushTarget:
+                    other = enemyTarget;
+                    return other != null;
                 case GearEffect.NearestAllyGainsMana:
-                    return NearestAlly(state, wearer);
+                    other = NearestAlly(state, wearer);
+                    return other != null;
+                case GearEffect.ArcFromTarget:
+                    other = enemyTarget != null ? ArcVictim(state, wearer, enemyTarget) : null;
+                    return other != null;
+                case GearEffect.BurnAdjacentEnemies:
+                    return HasAdjacentEnemy(state, wearer);
                 default:
-                    return null;
+                    return true;
             }
         }
 
@@ -68,6 +75,21 @@ namespace Autobattler.Simulation
                     break;
                 case GearEffect.FillMana:
                     ChangeMana(state, wearer, wearer.Definition.MaxMana);
+                    break;
+                case GearEffect.WitherTarget:
+                    pending.AddStatus(wearer, other, StatusKind.Wither, ability.Ticks);
+                    break;
+                case GearEffect.PushTarget:
+                    pending.AddPush(wearer, other);
+                    break;
+                case GearEffect.ArcFromTarget:
+                    pending.AddDamage(wearer, other, wearer.ScaleByRank(ability.Amount), DamageType.Magic, false);
+                    break;
+                case GearEffect.BurnAdjacentEnemies:
+                    BurnAdjacentEnemies(state, pending, wearer, wearer.ScaleByRank(ability.Amount));
+                    break;
+                case GearEffect.HasteLane:
+                    HasteLane(state, pending, wearer, ability.Ticks);
                     break;
             }
         }
@@ -112,6 +134,74 @@ namespace Autobattler.Simulation
             }
 
             return nearest;
+        }
+
+        /// <summary>The living enemy of the wearer nearest the target, other than the target, within ARC_RANGE of it; ties to the lowest id, null with none.</summary>
+        private static BattleUnit ArcVictim(BattleState state, BattleUnit wearer, BattleUnit target)
+        {
+            BattleUnit nearest = null;
+            int nearestDistance = SimulationRules.ARC_RANGE + 1;
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit == target || !IsLivingEnemy(wearer, unit))
+                {
+                    continue;
+                }
+
+                int distance = BattleGrid.Distance(target.Cell, unit.Cell);
+                if (distance < nearestDistance)
+                {
+                    nearest = unit;
+                    nearestDistance = distance;
+                }
+            }
+
+            return nearest;
+        }
+
+        private static bool HasAdjacentEnemy(BattleState state, BattleUnit wearer)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (IsAdjacentEnemy(wearer, unit))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private static void BurnAdjacentEnemies(BattleState state, PendingEffects pending, BattleUnit wearer, int perPulse)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (IsAdjacentEnemy(wearer, unit))
+                {
+                    pending.AddBurn(wearer, unit, perPulse);
+                }
+            }
+        }
+
+        private static void HasteLane(BattleState state, PendingEffects pending, BattleUnit wearer, int ticks)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit.Team == wearer.Team && GearTriggers.IsUp(unit) && unit.Cell.Column == wearer.Cell.Column)
+                {
+                    pending.AddStatus(wearer, unit, StatusKind.Haste, ticks);
+                }
+            }
+        }
+
+        private static bool IsAdjacentEnemy(BattleUnit wearer, BattleUnit unit)
+        {
+            return IsLivingEnemy(wearer, unit) && BattleGrid.Distance(wearer.Cell, unit.Cell) <= 1;
+        }
+
+        private static bool IsLivingEnemy(BattleUnit wearer, BattleUnit unit)
+        {
+            return unit.Team != wearer.Team && GearTriggers.IsUp(unit);
         }
     }
 }

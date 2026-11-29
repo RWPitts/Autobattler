@@ -5,14 +5,14 @@ using UnityEditor;
 
 namespace Autobattler.Tests
 {
-    /// <summary>A fight with mana gear, replayed through the display state, ends on the simulation's own HP and mana.</summary>
+    /// <summary>A fight with mana gear and a burn, replayed through the display state, ends on the simulation's own HP and mana.</summary>
     public class GearReplayTests
     {
         private const string UNIT_CATALOG_PATH = "Assets/Data/Practice/Temp_UnitCatalog.asset";
         private const string GEAR_CATALOG_PATH = "Assets/Data/Gear/GearCatalog.asset";
 
         [Test]
-        public void AFightWithAManaVialATomeAndABandReplaysToTheSimulationsFinalMana()
+        public void AFightWithManaGearAndABurnReplaysToTheSimulationsFinalHpAndMana()
         {
             var units = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(UNIT_CATALOG_PATH);
             var gear = AssetDatabase.LoadAssetAtPath<GearCatalogAsset>(GEAR_CATALOG_PATH);
@@ -23,7 +23,7 @@ namespace Autobattler.Tests
             var teamA = new TeamSetup(new[]
             {
                 new UnitPlacement(Unit("stormcaller"), 2, new Cell(3, 1), false, wearerGear),
-                new UnitPlacement(Unit("frostcaller"), 2, new Cell(3, 2), false, new[] { Piece("mana_vial") }),
+                new UnitPlacement(Unit("frostcaller"), 2, new Cell(3, 2), false, new[] { Piece("mana_vial"), Piece("wardens_sigil"), Piece("emberheart_aegis") }),
                 new UnitPlacement(Unit("sharpshooter"), 2, new Cell(2, 0)),
             });
             var teamB = new TeamSetup(new[]
@@ -53,6 +53,7 @@ namespace Autobattler.Tests
             Assert.That(result.Events.Any(e => e.Type == BattleEventType.ManaChanged && e.Tick == 0), Is.True, "the vials' starting mana is told");
             Assert.That(result.Events.Count(e => e.Type == BattleEventType.GearFired), Is.GreaterThan(1), "the tome and the band fire");
             Assert.That(result.Events.Any(e => e.Type == BattleEventType.ManaChanged && e.Tick > 0), Is.True, "gear changes mana mid-fight");
+            Assert.That(result.Events.Any(e => e.Type == BattleEventType.Damaged && e.IsBurn), Is.True, "the Emberheart Aegis burns");
             for (int i = 0; i < states.Length; i++)
             {
                 Assert.AreEqual(result.Units[i].Hp, states[i].Hp, "HP of unit " + i);

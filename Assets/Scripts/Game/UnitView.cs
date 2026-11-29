@@ -453,6 +453,9 @@ namespace Autobattler
                 case StatusKind.Hex:
                     isHexed = active;
                     break;
+                case StatusKind.Wither:
+                case StatusKind.Haste:
+                    return;
                 default:
                     isRooted = active;
                     rootRing.enabled = active && !isDying;

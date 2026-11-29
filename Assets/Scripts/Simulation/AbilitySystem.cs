@@ -80,7 +80,7 @@ namespace Autobattler.Simulation
             BattleUnit target = intent.Target;
             state.Emit(BattleEvent.Cast(state.Tick, caster.Id, target.Id));
             caster.ResetMana();
-            caster.AttackCooldown = caster.AttackInterval;
+            caster.AttackCooldown = caster.AttackIntervalAt(state.Tick);
             WatchForRecast(caster, target);
 
             foreach (AbilityEffect effect in caster.Ability.Effects)

@@ -9,7 +9,7 @@ namespace Autobattler.Simulation
     /// </summary>
     public sealed class BattleEngine
     {
-        private static readonly StatusKind[] ALL_STATUS_KINDS = { StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex };
+        private static readonly StatusKind[] ALL_STATUS_KINDS = { StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste };
 
         private readonly BattleState state;
         private readonly PendingEffects pending;
@@ -27,6 +27,7 @@ namespace Autobattler.Simulation
             FlankCharge.Arm(state);
             GearEffects.AnnounceStartingMana(state);
             CastTriggers.CheckFightStart(state);
+            GearTriggers.CheckFightStart(state, pending);
         }
 
         /// <summary>Plays a whole fight.</summary>
@@ -134,7 +135,7 @@ namespace Autobattler.Simulation
                 halvesArmor: AttackPassives.HalvesArmor(attacker));
             AttackPassives.Apply(state, pending, attacker, target, isBackstab, isCrit);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
-            attacker.AttackCooldown = attacker.AttackInterval;
+            attacker.AttackCooldown = attacker.AttackIntervalAt(state.Tick);
         }
 
         private void TakeStep(BattleUnit unit, UnitIntent intent)
@@ -222,9 +223,14 @@ namespace Autobattler.Simulation
                     }
                 }
 
-                if (unit.EndPoisonIfExpired(state.Tick))
+                if (unit.Poison.EndIfExpired(state.Tick))
                 {
                     state.Emit(BattleEvent.PoisonEnded(state.Tick, unit.Id));
+                }
+
+                if (unit.Burn.EndIfExpired(state.Tick))
+                {
+                    state.Emit(BattleEvent.BurnEnded(state.Tick, unit.Id));
                 }
             }
         }

@@ -116,15 +116,11 @@ namespace Autobattler.Simulation
         /// <summary>True while the mana a kill refilled waits to be spent, so that next cast is the recast and does not recast.</summary>
         public bool IsRecastReady { get; set; }
 
-        /// <summary>Who poisoned the unit last, and the damage of each pulse (already scaled by that unit's rank). Only meaningful while poisoned.</summary>
-        public BattleUnit PoisonSource { get; private set; }
+        /// <summary>The poison on the unit: it pulses every POISON_PULSE_TICKS for POISON_TICKS, and halves the healing it receives meanwhile.</summary>
+        public DamageOverTime Poison { get; } = new DamageOverTime(SimulationRules.POISON_TICKS, SimulationRules.POISON_PULSE_TICKS);
 
-        public int PoisonPerPulse { get; private set; }
-
-        private int poisonStartTick;
-        private int poisonLastTick = NOT_POISONED;
-
-        private const int NOT_POISONED = -1;
+        /// <summary>The burn on the unit: it pulses every POISON_PULSE_TICKS for BURN_TICKS. Unlike poison it never cuts healing.</summary>
+        public DamageOverTime Burn { get; } = new DamageOverTime(SimulationRules.BURN_TICKS, SimulationRules.POISON_PULSE_TICKS);
 
         /// <summary>True while a Raider is on its opening charge: it steps toward its stop cell instead of fighting.</summary>
         public bool IsCharging { get; private set; }
@@ -170,8 +166,14 @@ namespace Autobattler.Simulation
         /// <summary>A raging unit attacks twice as fast and heals from its basic attacks: its own rage, or a War Cry's while its giver rages.</summary>
         public bool IsEnraged => HasOwnRage || (IsAlive && Hp > 0 && RageGiver != null && RageGiver.HasOwnRage);
 
-        /// <summary>Ticks between basic attacks right now: the geared base, halved while enraged.</summary>
-        public int AttackInterval => IsEnraged ? Math.Max(1, BaseAttackInterval / SimulationRules.RAGE_SPEED_FACTOR) : BaseAttackInterval;
+        /// <summary>Ticks between basic attacks at <paramref name="tick"/>: the geared base, sped up while hasted, then halved while enraged.</summary>
+        public int AttackIntervalAt(int tick)
+        {
+            int interval = Status.IsActive(StatusKind.Haste, tick)
+                ? Math.Max(1, BaseAttackInterval * 100 / (100 + SimulationRules.HASTE_PERCENT))
+                : BaseAttackInterval;
+            return IsEnraged ? Math.Max(1, interval / SimulationRules.RAGE_SPEED_FACTOR) : interval;
+        }
 
         /// <summary>The passive's number at this unit's rank and move power (Thorns damage, Death Ward healing).</summary>
         public int PassiveAmount => MoveAmount(Definition.PassiveAmount);
@@ -247,43 +249,10 @@ namespace Autobattler.Simulation
             healingCutLastTick = Math.Max(healingCutLastTick, tick + ticks);
         }
 
-        /// <summary>True while it receives half healing: poisoned, or under a Gutting Strike's healing cut.</summary>
+        /// <summary>True while it receives half healing (halved once, however many apply): poisoned, withered, or under a Gutting Strike's healing cut.</summary>
         public bool IsHealingCut(int tick)
         {
-            return IsPoisoned(tick) || tick <= healingCutLastTick;
-        }
-
-        /// <summary>Poisoned from the tick it was applied until the tick of its last pulse; it receives half healing meanwhile.</summary>
-        public bool IsPoisoned(int tick)
-        {
-            return tick <= poisonLastTick;
-        }
-
-        /// <summary>Poisons the unit from <paramref name="tick"/>: a poison already on it is replaced (never stacked) and starts its pulses over.</summary>
-        public void Poison(BattleUnit source, int perPulse, int tick)
-        {
-            PoisonSource = source;
-            PoisonPerPulse = perPulse;
-            poisonStartTick = tick;
-            poisonLastTick = tick + SimulationRules.POISON_TICKS;
-        }
-
-        /// <summary>True on the ticks a poison pulses: every POISON_PULSE_TICKS after it was applied, until it ends.</summary>
-        public bool IsPoisonPulseDue(int tick)
-        {
-            return IsPoisoned(tick) && tick > poisonStartTick && (tick - poisonStartTick) % SimulationRules.POISON_PULSE_TICKS == 0;
-        }
-
-        /// <summary>Clears the poison and returns true if it wears off at the end of this tick.</summary>
-        public bool EndPoisonIfExpired(int tick)
-        {
-            if (poisonLastTick != tick)
-            {
-                return false;
-            }
-
-            poisonLastTick = NOT_POISONED;
-            return true;
+            return Poison.IsActive(tick) || Status.IsActive(StatusKind.Wither, tick) || tick <= healingCutLastTick;
         }
 
         /// <summary>Adds to the shield, made <paramref name="giver"/>'s, and gives it a fresh <see cref="SimulationRules.SHIELD_TICKS"/> to live from <paramref name="tick"/>.</summary>

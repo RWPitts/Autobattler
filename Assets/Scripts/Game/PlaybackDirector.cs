@@ -326,14 +326,14 @@ namespace Autobattler
             UnitView victim = views[battleEvent.UnitId];
             UnitView attacker = views[battleEvent.OtherUnitId];
             UnitEffects look = looks[battleEvent.OtherUnitId];
-            bool isCastHit = !battleEvent.IsThorns && !battleEvent.IsPoison && castTicks[battleEvent.OtherUnitId] == battleEvent.Tick;
+            bool isCastHit = !battleEvent.IsThorns && !battleEvent.IsPulse && castTicks[battleEvent.OtherUnitId] == battleEvent.Tick;
             AbilityDefinition castAbility = isCastHit ? result.Units[battleEvent.OtherUnitId].Definition.Ability : null;
             bool isSpreadHit = castAbility != null && SpreadArea(castAbility) != null;
             string impact = battleEvent.IsThorns ? EffectNames.THORNS
-                : battleEvent.IsPoison ? null
+                : battleEvent.IsPulse ? null
                 : isSpreadHit ? look.AbilityImpact
                 : isCastHit ? null : look.AttackImpact;
-            bool travels = !battleEvent.IsPoison && IsRanged(battleEvent.OtherUnitId);
+            bool travels = !battleEvent.IsPulse && IsRanged(battleEvent.OtherUnitId);
             float landTime = time + (travels ? projectileSeconds : 0f);
             landTime = Mathf.Max(landTime, views[battleEvent.OtherUnitId].AirborneUntil);
 
@@ -346,7 +346,7 @@ namespace Autobattler
             Schedule(landTime, () =>
             {
                 victim.ApplyToDisplay(battleEvent);
-                if (!battleEvent.IsPoison)
+                if (!battleEvent.IsPulse)
                 {
                     victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
                 }

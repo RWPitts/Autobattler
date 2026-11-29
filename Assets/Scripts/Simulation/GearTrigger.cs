@@ -13,6 +13,12 @@ namespace Autobattler.Simulation
         AdjacentAllyFalls,
 
         /// <summary>The wearer drops below half its max HP; once a fight.</summary>
-        FirstBelowHalfHp
+        FirstBelowHalfHp,
+
+        /// <summary>The wearer gets a shield, from any giver (itself included).</summary>
+        GainsShield,
+
+        /// <summary>The fight starts; once a fight, landing with tick 0's effects.</summary>
+        FightStart
     }
 }

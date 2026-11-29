@@ -7,7 +7,7 @@ using UnityEditor;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// Checks the GearCatalog asset: one stat piece per stat, stronger Masterwork amounts, the 7 ability pieces with their
+    /// Checks the GearCatalog asset: one stat piece per stat, stronger Masterwork amounts, the 12 ability pieces with their
     /// triggers and effects, and every name in Text.csv.
     /// </summary>
     public class GearCatalogAssetTests
@@ -25,6 +25,11 @@ namespace Autobattler.Tests
             { "gear.bloodhorn.name", (GearTrigger.LandsKill, GearEffect.GainHalfMana) },
             { "gear.gravewardens_lantern.name", (GearTrigger.AdjacentAllyFalls, GearEffect.ShieldAndManaSelf) },
             { "gear.mirror_of_last_light.name", (GearTrigger.FirstBelowHalfHp, GearEffect.FillMana) },
+            { "gear.withering_thorn.name", (GearTrigger.MoveFires, GearEffect.WitherTarget) },
+            { "gear.gale_charm.name", (GearTrigger.MoveFires, GearEffect.PushTarget) },
+            { "gear.stormglass_prism.name", (GearTrigger.MoveFires, GearEffect.ArcFromTarget) },
+            { "gear.emberheart_aegis.name", (GearTrigger.GainsShield, GearEffect.BurnAdjacentEnemies) },
+            { "gear.war_banner.name", (GearTrigger.FightStart, GearEffect.HasteLane) },
         };
 
         private GearCatalogAsset asset;
@@ -74,7 +79,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void HasTheSevenAbilityPiecesWithTheirTriggersAndEffects()
+        public void HasTheTwelveAbilityPiecesWithTheirTriggersAndEffects()
         {
             Assert.AreEqual(ABILITY_PIECES.Count, asset.AbilityPieces.Count);
             foreach (GearCatalogAsset.AbilityEntry entry in asset.AbilityPieces)
@@ -100,6 +105,19 @@ namespace Autobattler.Tests
                 Assert.AreEqual(80, piece.Ability.Amount);
                 Assert.AreEqual(30, piece.Ability.Mana);
             }
+        }
+
+        [TestCase("gear.withering_thorn.name", 0, 80)]
+        [TestCase("gear.gale_charm.name", 0, 0)]
+        [TestCase("gear.stormglass_prism.name", 60, 0)]
+        [TestCase("gear.emberheart_aegis.name", 15, 0)]
+        [TestCase("gear.war_banner.name", 0, 80)]
+        public void TheLastFiveAbilityPiecesCarryTheirAmountsAndTicks(string id, int amount, int ticks)
+        {
+            GearAbility ability = asset.ToPiece(id, false).Ability;
+
+            Assert.AreEqual(amount, ability.Amount, id);
+            Assert.AreEqual(ticks, ability.Ticks, id);
         }
 
         [Test]
