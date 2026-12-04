@@ -15,3 +15,5 @@ MonoBehaviour:
   units: {fileID: 11400000, guid: 7eeb8a1ec9332a30a983694d1b428f3e, type: 2}
   groups: {fileID: 11400000, guid: cc830b215aa8cfd44b60a477ad7acd36, type: 2}
   events: {fileID: 11400000, guid: 3fbb635e755b4084db3f4ed6d3617789, type: 2}
+  fightBackdrop: {fileID: 4798880096217978160, guid: 86f54c39a084ee24f87bcd2f007a9c06, type: 3}
+  bigFightBackdrop: {fileID: 4485343374057390569, guid: 77af8396344f73c419fcb7cd8a27c2e9, type: 3}

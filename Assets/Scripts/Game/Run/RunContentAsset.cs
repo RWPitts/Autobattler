@@ -16,9 +16,17 @@ namespace Autobattler
         [SerializeField, Tooltip("Every event the map can draw.")]
         private EventCatalogAsset events;
 
+        [SerializeField, Tooltip("The scenery behind the board in a normal fight. Empty leaves the camera's plain colour.")]
+        private GameObject fightBackdrop;
+
+        [SerializeField, Tooltip("The scenery behind the board in an elite or boss fight. Empty leaves the camera's plain colour.")]
+        private GameObject bigFightBackdrop;
+
         public UnitCatalogAsset Units => units;
         public EnemyGroupCatalogAsset Groups => groups;
         public EventCatalogAsset Events => events;
+        public GameObject FightBackdrop => fightBackdrop;
+        public GameObject BigFightBackdrop => bigFightBackdrop;
 
         public RunContent BuildContent()
         {
