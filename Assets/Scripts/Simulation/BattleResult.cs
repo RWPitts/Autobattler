@@ -49,7 +49,7 @@ namespace Autobattler.Simulation
 
         public BattleWinner Winner { get; }
 
-        /// <summary>The tick of the FightEnded event: the tick the last unit of a side fell, or MAX_TICKS for a timeout.</summary>
+        /// <summary>The tick of the FightEnded event: the tick the last unit of a side fell, or MAX_TICKS for a timeout (a safety cap that sudden death keeps fights from reaching).</summary>
         public int EndTick { get; }
 
         public IReadOnlyList<BattleEvent> Events { get; }

@@ -26,7 +26,8 @@ namespace Autobattler.Simulation
         GearFired,
         ManaChanged,
         BurnApplied,
-        BurnEnded
+        BurnEnded,
+        SuddenDeath
     }
 
     /// <summary>
@@ -69,6 +70,10 @@ namespace Autobattler.Simulation
     /// drain or fill) or emptied by a Snatch. Mana from attacking, being hit and casting is not told; the display repeats those rules.</item>
     /// <item>BurnApplied: UnitId is burned by OtherUnitId for Amount ticks (a burn already on it is replaced; a poison stays). Each pulse is a
     /// Damaged event with IsBurn, from the burner; BurnEnded: the burn wears off UnitId (a unit that dies ends it with no event).</item>
+    /// <item>SuddenDeath: UnitId loses Amount HP to sudden death (no source: OtherUnitId is NO_UNIT). Each pulse, once a second from
+    /// <see cref="SimulationRules.SUDDEN_DEATH_START_TICKS"/>, gives one to every living unit, in unit id order, after the tick's damage
+    /// and healing; <see cref="SimulationRules.SuddenDeathPercent"/> of the event's tick is the pulse's share of max HP. It ignores
+    /// shields (nothing is absorbed) and is not a hit.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -275,6 +280,11 @@ namespace Autobattler.Simulation
         internal static BattleEvent ManaChanged(int tick, int unitId, int mana)
         {
             return new BattleEvent(tick, BattleEventType.ManaChanged, unitId, amount: mana);
+        }
+
+        internal static BattleEvent SuddenDeath(int tick, int unitId, int hpLost)
+        {
+            return new BattleEvent(tick, BattleEventType.SuddenDeath, unitId, amount: hpLost);
         }
     }
 }

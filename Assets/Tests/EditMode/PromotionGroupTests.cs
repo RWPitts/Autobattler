@@ -15,9 +15,9 @@ namespace Autobattler.Simulation.Tests
             return new UnitDefinition("Caster", TestUnits.BIG_HP, 1, attackRange: attackRange, critEvery: 0, maxMana: 10, ability: ability);
         }
 
-        private static UnitPlacement Wounded(int column, int row)
+        private static UnitPlacement Hurt(int column, int row)
         {
-            return new UnitPlacement(TestUnits.Turret(100), 1, new Cell(column, row), true);
+            return new UnitPlacement(TestUnits.Turret(100), 1, new Cell(column, row)).StartingAtHalfHp();
         }
 
         private static int[] ReachedAtFirstCast(BattleResult result, BattleEventType type, int casterId = 0)
@@ -71,7 +71,7 @@ namespace Autobattler.Simulation.Tests
         {
             var plain = new AbilityDefinition("Blessing", AbilityTargeting.MostHurtAlly, AbilityEffect.Shield(5));
             var watchful = new AbilityDefinition("Watchful", AbilityTargeting.MostHurtBackRowAlly, AbilityEffect.Shield(5));
-            TeamSetup Allies(AbilityDefinition ability) => TeamOf(Place(Caster(ability), 6, 1), Wounded(3, 2), Wounded(0, 0));
+            TeamSetup Allies(AbilityDefinition ability) => TeamOf(Place(Caster(ability), 6, 1), Hurt(3, 2), Hurt(0, 0));
 
             Assert.That(ReachedAtFirstCast(Fight(Allies(plain), TeamOf(Place(TestUnits.Turret(), 6, 5))), BattleEventType.ShieldApplied), Is.EqualTo(new[] { 1 }));
             Assert.That(ReachedAtFirstCast(Fight(Allies(watchful), TeamOf(Place(TestUnits.Turret(), 6, 5))), BattleEventType.ShieldApplied), Is.EqualTo(new[] { 2 }));
@@ -81,8 +81,8 @@ namespace Autobattler.Simulation.Tests
         public void TheTwoAllyTargetingShieldsTheHurtBackRowAllyAndTheMostHurtAllyOnceEach()
         {
             var watchful = new AbilityDefinition("Watchful", AbilityTargeting.MostHurtBackRowAndMostHurtAlly, AbilityEffect.Shield(5));
-            BattleResult two = Fight(TeamOf(Place(Caster(watchful), 6, 1), Wounded(3, 2), Wounded(0, 0)), TeamOf(Place(TestUnits.Turret(), 6, 5)));
-            BattleResult same = Fight(TeamOf(Place(Caster(watchful), 6, 1), Place(TestUnits.Turret(), 3, 2), Wounded(0, 0)), TeamOf(Place(TestUnits.Turret(), 6, 5)));
+            BattleResult two = Fight(TeamOf(Place(Caster(watchful), 6, 1), Hurt(3, 2), Hurt(0, 0)), TeamOf(Place(TestUnits.Turret(), 6, 5)));
+            BattleResult same = Fight(TeamOf(Place(Caster(watchful), 6, 1), Place(TestUnits.Turret(), 3, 2), Hurt(0, 0)), TeamOf(Place(TestUnits.Turret(), 6, 5)));
 
             Assert.That(ReachedAtFirstCast(two, BattleEventType.ShieldApplied), Is.EquivalentTo(new[] { 1, 2 }));
             Assert.That(ReachedAtFirstCast(same, BattleEventType.ShieldApplied), Is.EqualTo(new[] { 2 }), "the same ally is shielded once");
@@ -93,7 +93,7 @@ namespace Autobattler.Simulation.Tests
         {
             var circle = new AbilityDefinition("Circle", AbilityTargeting.MostHurtAlly, AbilityEffect.Shield(5, 1));
             BattleResult result = Fight(
-                TeamOf(Place(Caster(circle), 6, 2), Wounded(3, 1), Place(TestUnits.Turret(), 3, 0), Place(TestUnits.Turret(), 0, 0)),
+                TeamOf(Place(Caster(circle), 6, 2), Hurt(3, 1), Place(TestUnits.Turret(), 3, 0), Place(TestUnits.Turret(), 0, 0)),
                 TeamOf(Place(TestUnits.Turret(), 6, 5)));
 
             Assert.That(ReachedAtFirstCast(result, BattleEventType.ShieldApplied), Is.EquivalentTo(new[] { 1, 2 }));
@@ -129,7 +129,7 @@ namespace Autobattler.Simulation.Tests
         public void HealingPastFullHpWithTheOverflowRiderBecomesAShield()
         {
             var mend = new AbilityDefinition("Mend", AbilityTargeting.MostHurtAlly, AbilityEffect.Heal(500));
-            TeamSetup Allies(AbilityDefinition ability) => TeamOf(Place(Caster(ability), 6, 0), Wounded(3, 0));
+            TeamSetup Allies(AbilityDefinition ability) => TeamOf(Place(Caster(ability), 6, 0), Hurt(3, 0));
 
             BattleResult overflow = Fight(Allies(mend.WithRider(AbilityRider.OverflowShield, 0)), TeamOf(Place(TestUnits.Turret(), 0, 5)));
             BattleResult plain = Fight(Allies(mend), TeamOf(Place(TestUnits.Turret(), 0, 5)));

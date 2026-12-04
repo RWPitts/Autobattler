@@ -7,7 +7,7 @@ using static Autobattler.Simulation.Tests.TestSupport;
 namespace Autobattler.Simulation.Tests
 {
     /// <summary>
-    /// Gear: each of the 9 normal stats, stacking, and how gear meets Wounded, Rage, Thorns and poison. Percent buffs apply
+    /// Gear: each of the 9 normal stats, stacking, and how gear meets a half-HP start, Rage, Thorns and poison. Percent buffs apply
     /// after rank scaling and round down.
     /// </summary>
     public class GearTests
@@ -19,7 +19,7 @@ namespace Autobattler.Simulation.Tests
 
         private static BattleUnit Geared(UnitDefinition definition, int rank, params GearPiece[] gear)
         {
-            return new BattleUnit(0, Team.TeamA, new UnitPlacement(definition, rank, new Cell(3, 1), false, gear));
+            return new BattleUnit(0, Team.TeamA, new UnitPlacement(definition, rank, new Cell(3, 1), gear));
         }
 
         private static AbilityDefinition Smash(int damage)
@@ -86,16 +86,6 @@ namespace Autobattler.Simulation.Tests
 
             Assert.That(unit.MaxHp, Is.EqualTo(1150));
             Assert.That(unit.Hp, Is.EqualTo(1150));
-        }
-
-        [Test]
-        public void AWoundedUnitWithAStoutBeltStartsAtHalfItsGearedMaxHp()
-        {
-            var placement = new UnitPlacement(TestUnits.Melee(maxHp: 1000), 1, new Cell(3, 1), true, new[] { Piece(GearStat.MaxHp, 15) });
-
-            var unit = new BattleUnit(0, Team.TeamA, placement);
-
-            Assert.That(unit.Hp, Is.EqualTo(575));
         }
 
         [Test]
@@ -173,9 +163,9 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void LifestealGearHealsAShareOfBasicAttackDamage()
         {
-            // A wounded attacker hits for 100 and heals 15 of it each time.
+            // An attacker at half HP hits for 100 and heals 15 of it each time.
             var attacker = TestUnits.Melee(attackDamage: 100, critEvery: 0);
-            var placement = new UnitPlacement(attacker, 1, new Cell(3, 2), true, new[] { Piece(GearStat.Lifesteal, 15) });
+            var placement = new UnitPlacement(attacker, 1, new Cell(3, 2), new[] { Piece(GearStat.Lifesteal, 15) }).StartingAtHalfHp();
 
             BattleResult result = Fight(TeamOf(placement), TeamOf(Place(Statue(), 3, 3)));
 
@@ -189,7 +179,7 @@ namespace Autobattler.Simulation.Tests
         {
             // The poisoner casts on tick 300; its 40-damage pulses on 320 to 380 each heal it 6 (15%). Its 1-damage attacks heal nothing.
             UnitDefinition poisoner = Caster(Blight(40), attackInterval: 200);
-            var placement = new UnitPlacement(poisoner, 1, new Cell(3, 0), true, new[] { Piece(GearStat.Lifesteal, 15) });
+            var placement = new UnitPlacement(poisoner, 1, new Cell(3, 0), new[] { Piece(GearStat.Lifesteal, 15) }).StartingAtHalfHp();
 
             BattleResult result = Fight(TeamOf(placement), TeamOf(Place(Statue(), 3, 3)));
 
@@ -224,7 +214,7 @@ namespace Autobattler.Simulation.Tests
         {
             GearPiece[] gear = Enumerable.Repeat(Piece(GearStat.Armor, 1), SimulationRules.MAX_GEAR_PIECES + 1).ToArray();
 
-            Assert.Throws<ArgumentOutOfRangeException>(() => new UnitPlacement(TestUnits.Melee(), 1, new Cell(3, 1), false, gear));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new UnitPlacement(TestUnits.Melee(), 1, new Cell(3, 1), gear));
         }
     }
 }

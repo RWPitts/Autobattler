@@ -9,7 +9,7 @@ namespace Autobattler.Simulation.Tests
 
         public static UnitPlacement Place(UnitDefinition definition, int column, int row, int rank = 1, IReadOnlyList<GearPiece> gear = null)
         {
-            return new UnitPlacement(definition, rank, new Cell(column, row), false, gear);
+            return new UnitPlacement(definition, rank, new Cell(column, row), gear);
         }
 
         public static TeamSetup TeamOf(params UnitPlacement[] placements)
@@ -30,7 +30,13 @@ namespace Autobattler.Simulation.Tests
         /// <summary>The setup reflected across the midline: row r becomes 5 - r, columns stay.</summary>
         public static TeamSetup Mirror(TeamSetup team)
         {
-            return new TeamSetup(team.Placements.Select(p => new UnitPlacement(p.Definition, p.Rank, MirrorCell(p.Cell), p.IsWounded, p.Gear)));
+            return new TeamSetup(team.Placements.Select(p => Mirrored(p)));
+        }
+
+        private static UnitPlacement Mirrored(UnitPlacement placement)
+        {
+            var mirrored = new UnitPlacement(placement.Definition, placement.Rank, MirrorCell(placement.Cell), placement.Gear);
+            return placement.StartsAtHalfHp ? mirrored.StartingAtHalfHp() : mirrored;
         }
 
         public static string Describe(BattleEvent e, int unitId, int otherUnitId, Cell from, Cell to)

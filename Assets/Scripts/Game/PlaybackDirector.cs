@@ -103,6 +103,7 @@ namespace Autobattler
                     effects.ShieldEnded(views[battleEvent.UnitId]);
                     break;
                 case BattleEventType.ManaChanged:
+                case BattleEventType.SuddenDeath:
                     views[battleEvent.UnitId].ApplyToDisplay(battleEvent);
                     break;
                 case BattleEventType.Guarded:

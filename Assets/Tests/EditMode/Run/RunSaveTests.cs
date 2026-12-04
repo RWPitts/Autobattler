@@ -68,18 +68,17 @@ namespace Autobattler.Run.Tests
             RunContent quiet = RunTestContent.Create(QuietEvent());
             RunState run = WithHearts(RunState.Start(quiet, 2), quiet, 7);
             run.MoveTo(run.Choices[0]);
+            PlaceUnit(run, BoardSlot(0));
             run.ResolveFight(FightOutcome.Loss);
-            GoTo(run, StopType.Fight);
-            run.ResolveFight(FightOutcome.Draw);
-            GoTo(run, StopType.Fight);
+            run.ResolveFight(FightOutcome.Loss);
             run.ResolveFight(FightOutcome.Win);
+            run.Prep.ReleaseUnit(BoardSlot(0));
 
             RunState loaded = LoadFromJson(quiet, Json(run));
 
-            Assert.That((run.FightsLost, run.FightsDrawn), Is.EqualTo((1, 1)));
-            Assert.That(run.FightsWon, Is.GreaterThanOrEqualTo(1));
-            Assert.That(loaded.Hearts, Is.EqualTo(7));
-            Assert.That((loaded.Hearts, loaded.FightsWon, loaded.FightsLost, loaded.FightsDrawn), Is.EqualTo((run.Hearts, run.FightsWon, run.FightsLost, run.FightsDrawn)));
+            Assert.That((run.FightsWon, run.FightsLost), Is.EqualTo((1, 2)));
+            Assert.That(loaded.Hearts, Is.EqualTo(8), "7 and the released unit's heart");
+            Assert.That((loaded.Hearts, loaded.FightsWon, loaded.FightsLost), Is.EqualTo((run.Hearts, run.FightsWon, run.FightsLost)));
             Assert.That(loaded.FloorReached, Is.EqualTo(run.FloorReached));
             Assert.That(loaded.FightSeed, Is.EqualTo(run.FightSeed));
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
@@ -145,13 +144,7 @@ namespace Autobattler.Run.Tests
                 run.Prep.Roster.Remove(slot);
             }
 
-            PlaceUnit(run, BoardSlot(0));
-            run.ResolveFight(bossResult, bossResult == FightOutcome.Loss ? new[] { BoardSlot(0) } : null);
-            if (run.Phase == RunPhase.Fallen)
-            {
-                run.LetGo(0);
-                run.ConfirmFallen();
-            }
+            run.ResolveFight(bossResult);
 
             RunState loaded = Reload(run);
 

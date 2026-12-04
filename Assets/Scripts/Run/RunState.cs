@@ -21,8 +21,8 @@ namespace Autobattler.Run
         private StopId? position;
         private List<StopId> path = new List<StopId>();
 
-        /// <summary>Whether a Fallen step has ended in this run: only the first one, after a loss or a boss draw, brings units back healthy.</summary>
-        private bool hadFallenStep;
+        /// <summary>On the Fallen step: whether the fight was won, so confirming goes on like a win (else the stop is fought again).</summary>
+        private bool fallenAfterWin;
 
         private RunState(RunContent content, int seed, ActMap map, PrepState prep, SeededRandom rewardRandom)
         {
@@ -32,6 +32,7 @@ namespace Autobattler.Run
             Map = map;
             Prep = prep;
             offerRoller = new OfferRoller(content.Units, prep.Classes);
+            prep.OnUnitReleased += RefundHearts;
         }
 
         /// <summary>Raised after every successful action; <see cref="Version"/> goes up with it.</summary>
@@ -55,7 +56,7 @@ namespace Autobattler.Run
         public RunStatus Status { get; private set; }
         public RunPhase Phase { get; private set; }
 
-        /// <summary>The hearts left: they heal Wounded units and bring back units that died. There is no cap, and running out never ends the run.</summary>
+        /// <summary>The hearts left: every unit that falls in a fight costs its <see cref="RunRules.HeartCost"/>, and releasing a unit gives it back. There is no cap, and running out never ends the run by itself.</summary>
         public int Hearts { get; private set; } = RunRules.STARTING_HEARTS;
 
         /// <summary>The stop the player is on, or null before the first move.</summary>
@@ -71,7 +72,6 @@ namespace Autobattler.Run
 
         public int FightsWon { get; private set; }
         public int FightsLost { get; private set; }
-        public int FightsDrawn { get; private set; }
 
         /// <summary>While choosing a stop: the stops the player can move to (every stop of floor 1 at the start, else the linked stops).</summary>
         public IReadOnlyList<StopId> Choices
@@ -101,8 +101,8 @@ namespace Autobattler.Run
         /// <summary>During prep and the Fallen step: the enemy group of the fight. Null in any other phase.</summary>
         public EnemyGroup CurrentGroup => Phase == RunPhase.Prep || Phase == RunPhase.Fallen ? content.Groups.Find(CurrentStop.GroupId) : null;
 
-        /// <summary>The seed to simulate the next fight with; it differs for every fight of the run, boss retries and draws included.</summary>
-        public int FightSeed => RunSeeds.Fight(Seed, FightsWon + FightsLost + FightsDrawn);
+        /// <summary>The seed to simulate the next fight with; it differs for every fight of the run, retries included.</summary>
+        public int FightSeed => RunSeeds.Fight(Seed, FightsWon + FightsLost);
 
         /// <summary>At an elite reward or the merchant: the units on offer. A slot the player has taken is null.</summary>
         public IReadOnlyList<UnitOffer> Offers => offers;
@@ -113,7 +113,7 @@ namespace Autobattler.Run
         /// <summary>At an event stop: the event. Null in any other phase.</summary>
         public EventDefinition CurrentEvent => Phase == RunPhase.Event ? content.Events.Find(CurrentStop.EventId) : null;
 
-        /// <summary>Starts a run: a new map from the seed, 10 hearts, the starting gold and the player standing before floor 1.</summary>
+        /// <summary>Starts a run: a new map from the seed, <see cref="RunRules.STARTING_HEARTS"/> hearts, the starting gold and the player standing before floor 1.</summary>
         public static RunState Start(RunContent content, int seed)
         {
             ActMap map = ActMapGenerator.Generate(seed, content);
@@ -157,8 +157,7 @@ namespace Autobattler.Run
                 floorReached = FloorReached,
                 fightsWon = FightsWon,
                 fightsLost = FightsLost,
-                fightsDrawn = FightsDrawn,
-                hadFallenStep = hadFallenStep,
+                fallenAfterWin = fallenAfterWin,
                 offers = RunSaveCodec.WriteOffers(offers),
                 fallen = RunSaveCodec.WriteFallen(fallen),
             };
@@ -185,17 +184,17 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Ends the fight of the current stop with the player's result and the board slots of the units that fell. It pays
-        /// <see cref="RunRules.FightGold(int, FightOutcome, bool)"/> (nothing for a loss or a draw at the boss), clears the
-        /// wound of every unit that fought (it fought once), and completes the fight in the prep state (party and unit XP
-        /// and the next prep's rolls). The fallen are Wounded after a win or a draw; after a loss (and a draw at the boss, which
-        /// counts as one) they die and wait on the Fallen step, and only the survivors get unit XP now. Then: the boss won
-        /// ends the run Won; after a loss that left dead units the phase is <see cref="RunPhase.Fallen"/>; after an elite
-        /// win the player picks a reward; after a boss loss or draw the player preps for the boss again; after any other
-        /// fight the player is back on the map.
+        /// Ends the fight of the current stop with the player's result and the board slots of the units that fell. A win pays
+        /// <see cref="RunRules.FightPay"/> and completes the fight in the prep state (party and unit XP, the fallen included,
+        /// and the next prep's rolls). A loss is a try that gives nothing (<see cref="PrepState.CompleteLostTry"/>) and must be
+        /// fought again. Then every unit that fell costs its <see cref="RunRules.HeartCost"/>: when the hearts cover them all
+        /// they are paid and every unit stays, healthy; otherwise the fallen leave the board and the phase is
+        /// <see cref="RunPhase.Fallen"/>, where the player chooses whom to bring back. Without a Fallen step the run goes on at
+        /// once: a beaten boss wins the run, a loss preps for the same stop again, an elite win offers its reward, and any
+        /// other win returns to the map.
         /// </summary>
-        /// <param name="fallen">The board slots of the player's units that fell, each once. Null for none.</param>
-        /// <param name="pickpocketGold">The gold the player's Cutpurses stole (<see cref="FightPickpocket.GoldOf"/>); it is paid with the income, and not at all after an unbeaten boss.</param>
+        /// <param name="fallen">The board slots of the player's units that fell, each once (summons are not among them). Null for none.</param>
+        /// <param name="pickpocketGold">The gold the player's Cutpurses stole (<see cref="FightPickpocket.GoldOf"/>); it is paid with a win's income.</param>
         public RunResult ResolveFight(FightOutcome outcome, IReadOnlyCollection<Slot> fallen = null, int pickpocketGold = 0)
         {
             if (Phase != RunPhase.Prep)
@@ -209,37 +208,37 @@ namespace Autobattler.Run
                 return check;
             }
 
-            MapStop stop = CurrentStop;
-            bool isBoss = stop.Type == StopType.Boss;
-            bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
-            Prep.AddGold(RunRules.FightPay(stop.Id.Floor, outcome, isBoss, pickpocketGold));
-            RecordOutcome(outcome);
-            HealFighters();
-            List<FallenUnit> dead = ApplyFallen(fallen, isLoss);
-            Prep.CompleteFight(outcome, grantRolls: !(isBoss && outcome != FightOutcome.Win));
-
-            if (isBoss && outcome == FightOutcome.Win)
+            bool isWin = outcome == FightOutcome.Win;
+            if (isWin)
             {
-                Finish(RunStatus.Won);
-                return RunResult.Ok;
-            }
-
-            if (dead.Count > 0)
-            {
-                this.fallen = dead;
-                Phase = RunPhase.Fallen;
+                FightsWon++;
+                Prep.AddGold(RunRules.FightPay(CurrentStop.Id.Floor, outcome, pickpocketGold));
+                Prep.CompleteFight(outcome);
             }
             else
             {
-                AfterFight(stop, outcome);
+                FightsLost++;
+                Prep.CompleteLostTry();
             }
 
+            if (PayForFallen(fallen))
+            {
+                ContinueAfterFight(isWin);
+                return RunResult.Ok;
+            }
+
+            fallenAfterWin = isWin;
+            Phase = RunPhase.Fallen;
             Changed();
             OnSavePoint?.Invoke();
             return RunResult.Ok;
         }
 
-        /// <summary>Whether the Fallen step can be confirmed: Ok, or why not (<see cref="RunResult.FallenUndecided"/> while a unit has no choice yet).</summary>
+        /// <summary>
+        /// Whether the Fallen step can be confirmed: Ok, or why not (<see cref="RunResult.FallenUndecided"/> while a unit has no
+        /// choice yet, <see cref="RunResult.MustBringBack"/> while a unit chosen to be let go could still be paid for with the
+        /// hearts left).
+        /// </summary>
         public RunResult CheckConfirmFallen()
         {
             if (Phase != RunPhase.Fallen)
@@ -252,6 +251,14 @@ namespace Autobattler.Run
                 if (unit.Choice == FallenChoice.Undecided)
                 {
                     return RunResult.FallenUndecided;
+                }
+            }
+
+            foreach (FallenUnit unit in fallen)
+            {
+                if (unit.Choice == FallenChoice.LetGo && unit.Cost <= Hearts)
+                {
+                    return RunResult.MustBringBack;
                 }
             }
 
@@ -276,10 +283,9 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Chooses to bring a fallen unit back: it costs <see cref="FallenUnit.Cost"/> hearts now and it returns healthy after
-        /// the run's first loss, or Wounded after later losses.
-        /// A unit already chosen to come back stays as it is; one chosen to be let go can still be
-        /// brought back until the step is confirmed.
+        /// Chooses to bring a fallen unit back: it costs <see cref="FallenUnit.Cost"/> hearts now and it returns healthy when the
+        /// step is confirmed. A unit already chosen to come back stays as it is; one chosen to be let go can still be brought
+        /// back until the step is confirmed.
         /// </summary>
         public RunResult BringBack(int index)
         {
@@ -331,9 +337,10 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Ends the Fallen step once every unit has a choice. Units brought back after the first loss return healthy;
-        /// later revivals return Wounded. All keep the XP of the fight. Units let go are gone. With no unit left on the board or bench the run is
-        /// lost. Otherwise the player preps for the boss again (after a boss loss) or is back on the map.
+        /// Ends the Fallen step once <see cref="CheckConfirmFallen"/> allows it: units brought back return healthy to the slots
+        /// they fell from, and units let go are gone for good. Then the run goes on as after the fight: with no unit left on
+        /// the board or bench after a loss it is lost; otherwise a beaten boss wins it, a loss preps for the same stop again,
+        /// an elite win offers its reward and any other win returns to the map.
         /// </summary>
         public RunResult ConfirmFallen()
         {
@@ -343,75 +350,19 @@ namespace Autobattler.Run
                 return check;
             }
 
-            bool isFirstLoss = !hadFallenStep;
-            hadFallenStep = true;
             foreach (FallenUnit unit in fallen)
             {
                 if (unit.Choice == FallenChoice.BringBack)
                 {
-                    if (isFirstLoss)
-                    {
-                        unit.Unit.Heal();
-                    }
-                    else
-                    {
-                        unit.Unit.Wound();
-                    }
-
-                    unit.Unit.AddXp(RunRules.FIGHT_UNIT_XP);
                     Prep.Roster.Place(unit.Slot, unit.Unit);
                 }
             }
 
+            bool isWin = fallenAfterWin;
             fallen = new List<FallenUnit>();
+            fallenAfterWin = false;
             Prep.NotifyUnitsChanged();
-            if (Prep.Roster.IsEmpty)
-            {
-                Finish(RunStatus.Lost);
-                return RunResult.Ok;
-            }
-
-            Phase = CurrentStop.Type == StopType.Boss ? RunPhase.Prep : RunPhase.ChooseStop;
-            Changed();
-            OnSavePoint?.Invoke();
-            return RunResult.Ok;
-        }
-
-        /// <summary>Whether the unit in a slot can be healed now: Ok, or why not. Changes nothing.</summary>
-        public RunResult CheckHeal(Slot slot)
-        {
-            if (Phase != RunPhase.Prep)
-            {
-                return RunResult.WrongPhase;
-            }
-
-            OwnedUnit unit = Prep.Roster.Get(slot);
-            if (unit == null)
-            {
-                return RunResult.EmptySlot;
-            }
-
-            if (!unit.IsWounded)
-            {
-                return RunResult.NotWounded;
-            }
-
-            return Hearts < RunRules.HEAL_COST ? RunResult.NotEnoughHearts : RunResult.Ok;
-        }
-
-        /// <summary>During prep: heals a Wounded unit (on the bench or the board) for <see cref="RunRules.HEAL_COST"/> heart.</summary>
-        public RunResult HealUnit(Slot slot)
-        {
-            RunResult check = CheckHeal(slot);
-            if (check != RunResult.Ok)
-            {
-                return check;
-            }
-
-            Hearts -= RunRules.HEAL_COST;
-            Prep.Roster.Get(slot).Heal();
-            Prep.NotifyUnitsChanged();
-            Changed();
+            ContinueAfterFight(isWin);
             return RunResult.Ok;
         }
 
@@ -604,8 +555,7 @@ namespace Autobattler.Run
             FloorReached = data.floorReached;
             FightsWon = data.fightsWon;
             FightsLost = data.fightsLost;
-            FightsDrawn = data.fightsDrawn;
-            hadFallenStep = data.hadFallenStep;
+            fallenAfterWin = data.fallenAfterWin;
             position = data.positionFloor == 0 ? (StopId?)null : new StopId(data.positionFloor, data.positionIndex);
             path = RunSaveCodec.ReadPath(Map, data);
             offers = RunSaveCodec.ReadOffers(content, data);
@@ -639,57 +589,39 @@ namespace Autobattler.Run
             OnSavePoint?.Invoke();
         }
 
-        private void RecordOutcome(FightOutcome outcome)
+        /// <summary>
+        /// Pays the hearts for the units that fell and returns true, or, when the hearts can't cover them all, takes every one
+        /// of them off the board to wait on the Fallen step and returns false. A unit costs what its rank is worth after the
+        /// fight's XP.
+        /// </summary>
+        private bool PayForFallen(IReadOnlyCollection<Slot> slots)
         {
-            switch (outcome)
+            if (slots == null || slots.Count == 0)
             {
-                case FightOutcome.Win:
-                    FightsWon++;
-                    break;
-                case FightOutcome.Loss:
-                    FightsLost++;
-                    break;
-                default:
-                    FightsDrawn++;
-                    break;
-            }
-        }
-
-        /// <summary>Every unit on the board fought, so a wound it had is gone (a unit that falls again is Wounded again right after).</summary>
-        private void HealFighters()
-        {
-            foreach ((Slot slot, OwnedUnit unit) in Prep.Roster.Occupied())
-            {
-                if (!slot.IsBench)
-                {
-                    unit.Heal();
-                }
-            }
-        }
-
-        /// <summary>Wounds the fallen after a win or a draw; after a loss takes them off the board and returns them for the Fallen step.</summary>
-        private List<FallenUnit> ApplyFallen(IReadOnlyCollection<Slot> slots, bool isLoss)
-        {
-            var dead = new List<FallenUnit>();
-            if (slots == null)
-            {
-                return dead;
+                return true;
             }
 
+            int cost = 0;
             foreach (Slot slot in slots)
             {
-                OwnedUnit unit = Prep.Roster.Get(slot);
-                if (!isLoss)
-                {
-                    unit.Wound();
-                    continue;
-                }
-
-                Prep.Roster.Remove(slot);
-                dead.Add(new FallenUnit(slot, unit));
+                cost += RunRules.HeartCost(Prep.Roster.Get(slot).Rank);
             }
 
-            return dead;
+            if (cost <= Hearts)
+            {
+                Hearts -= cost;
+                return true;
+            }
+
+            fallen = new List<FallenUnit>();
+            foreach (Slot slot in slots)
+            {
+                fallen.Add(new FallenUnit(slot, Prep.Roster.Get(slot)));
+                Prep.Roster.Remove(slot);
+            }
+
+            Prep.NotifyUnitsChanged();
+            return false;
         }
 
         /// <summary>Slots of fallen units must be board slots with a unit, each named once.</summary>
@@ -719,18 +651,45 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Where the run goes after a fight that left nobody to bring back or let go.</summary>
-        private void AfterFight(MapStop stop, FightOutcome outcome)
+        /// <summary>Where the run goes once the fallen are settled: a beaten boss wins the run, a loss that left no unit loses it, any other loss preps for the same stop again, an elite win offers its reward and any other win returns to the map.</summary>
+        private void ContinueAfterFight(bool isWin)
         {
-            if (stop.Type == StopType.Elite && outcome == FightOutcome.Win)
+            MapStop stop = CurrentStop;
+            if (isWin && stop.Type == StopType.Boss)
+            {
+                Finish(RunStatus.Won);
+                return;
+            }
+
+            if (!isWin && Prep.Roster.IsEmpty)
+            {
+                Finish(RunStatus.Lost);
+                return;
+            }
+
+            if (!isWin)
+            {
+                Phase = RunPhase.Prep;
+            }
+            else if (stop.Type == StopType.Elite)
             {
                 offers = offerRoller.EliteOffers(rewardRandom, RunRules.RecruitRankAtPartyLevel(Prep.Party.Level));
                 Phase = RunPhase.EliteReward;
             }
-            else if (stop.Type != StopType.Boss)
+            else
             {
                 Phase = RunPhase.ChooseStop;
             }
+
+            Changed();
+            OnSavePoint?.Invoke();
+        }
+
+        /// <summary>A released unit gives back its worth in hearts (<see cref="RunRules.HeartCost"/>).</summary>
+        private void RefundHearts(OwnedUnit released)
+        {
+            Hearts += RunRules.HeartCost(released.Rank);
+            Changed();
         }
 
         private void GiveRandomUnit(int rank)
@@ -780,6 +739,7 @@ namespace Autobattler.Run
             Phase = RunPhase.Over;
             offers = Array.Empty<UnitOffer>();
             fallen = new List<FallenUnit>();
+            fallenAfterWin = false;
             Changed();
         }
 

@@ -43,9 +43,9 @@ namespace Autobattler.Simulation.Tests
             return new UnitDefinition("Mender", BIG_HP, 1, attackRange: 6, critEvery: 0, maxMana: 10, ability: mend);
         }
 
-        private static UnitPlacement Wounded(UnitDefinition definition, int column, int row)
+        private static UnitPlacement Hurt(UnitDefinition definition, int column, int row)
         {
-            return new UnitPlacement(definition, 1, new Cell(column, row), true);
+            return new UnitPlacement(definition, 1, new Cell(column, row)).StartingAtHalfHp();
         }
 
         private static int[] StatusedBy(BattleResult result, int sourceId, StatusKind kind)
@@ -65,7 +65,7 @@ namespace Autobattler.Simulation.Tests
         private static BattleResult BackstabFight(UnitPassive passive, int lane = 3, bool woundedNeighbour = false)
         {
             UnitPlacement[] enemies = woundedNeighbour
-                ? new[] { Place(TestUnits.Turret(), lane, 3), Place(Mender(), 6, 5), Wounded(TestUnits.Turret(), lane + 1, 3) }
+                ? new[] { Place(TestUnits.Turret(), lane, 3), Place(Mender(), 6, 5), Hurt(TestUnits.Turret(), lane + 1, 3) }
                 : new[] { Place(TestUnits.Turret(), lane, 3), Place(Mender(), 6, 5) };
             return Fight(TeamOf(Place(Holder(passive, 50, 2), lane, 1), Place(TestUnits.Turret(), lane, 2)), TeamOf(enemies));
         }
@@ -107,7 +107,7 @@ namespace Autobattler.Simulation.Tests
             Assert.That(EventsOf(ambush, BattleEventType.StatusApplied, 2).Count(e => e.OtherUnitId == 0 && e.Status == StatusKind.Stun), Is.EqualTo(1));
         }
 
-        // ---- Berserker (1001 HP, so a wounded start is below half and it rages from the start) ----
+        // ---- Berserker (1001 HP, so a half-HP start is below half and it rages from the start) ----
 
         private static UnitDefinition Berserker(UnitPassive passive, int attackDamage = 1)
         {
@@ -119,7 +119,7 @@ namespace Autobattler.Simulation.Tests
         {
             int FirstHit(UnitPassive passive)
             {
-                BattleResult result = Fight(TeamOf(Wounded(Berserker(passive, 100), 3, 2)), TeamOf(Place(TestUnits.Turret(armor: 100), 3, 5)));
+                BattleResult result = Fight(TeamOf(Hurt(Berserker(passive, 100), 3, 2)), TeamOf(Place(TestUnits.Turret(armor: 100), 3, 5)));
                 return EventsOf(result, BattleEventType.Damaged, 1).First(e => e.OtherUnitId == 0).Amount;
             }
 
@@ -132,7 +132,7 @@ namespace Autobattler.Simulation.Tests
             int Saves(UnitPassive passive)
             {
                 var brute = new UnitDefinition("Brute", BIG_HP, 5000, attackRange: 6, critEvery: 0);
-                BattleResult result = Fight(TeamOf(Wounded(Berserker(passive), 3, 2)), TeamOf(Place(brute, 3, 5)));
+                BattleResult result = Fight(TeamOf(Hurt(Berserker(passive), 3, 2)), TeamOf(Place(brute, 3, 5)));
                 return EventsOf(result, BattleEventType.Saved, 0).Count(e => e.OtherUnitId == 0);
             }
 
@@ -145,7 +145,7 @@ namespace Autobattler.Simulation.Tests
         {
             bool AllyRaged(UnitPassive passive)
             {
-                BattleResult result = Fight(TeamOf(Wounded(Berserker(passive), 3, 1), Place(TestUnits.Turret(), 4, 1)), TeamOf(Place(TestUnits.Turret(), 3, 5)));
+                BattleResult result = Fight(TeamOf(Hurt(Berserker(passive), 3, 1), Place(TestUnits.Turret(), 4, 1)), TeamOf(Place(TestUnits.Turret(), 3, 5)));
                 return EventsOf(result, BattleEventType.RageStarted, 1).Any();
             }
 
@@ -159,10 +159,12 @@ namespace Autobattler.Simulation.Tests
             // The frail ally (unit 1) next to it falls to the enemy turret; the Blood Bond itself never drops below half.
             BattleResult Run(UnitPassive passive) => Fight(TeamOf(Place(Holder(passive), 1, 1), Place(TestUnits.Turret(1), 0, 2)), TeamOf(Place(TestUnits.Turret(), 0, 3)));
 
-            Assert.That(EventsOf(Run(UnitPassive.WarCry), BattleEventType.RageStarted, 0), Is.Empty);
+            // Sudden death later takes every unit below half HP, so only the rages before it count.
+            int suddenDeath = SimulationRules.SUDDEN_DEATH_START_TICKS;
+            Assert.That(EventsOf(Run(UnitPassive.WarCry), BattleEventType.RageStarted, 0).Where(e => e.Tick < suddenDeath), Is.Empty);
             BattleResult bond = Run(UnitPassive.BloodBond);
-            int started = EventsOf(bond, BattleEventType.RageStarted, 0).Single().Tick;
-            int ended = EventsOf(bond, BattleEventType.RageEnded, 0).Single().Tick;
+            int started = EventsOf(bond, BattleEventType.RageStarted, 0).Single(e => e.Tick < suddenDeath).Tick;
+            int ended = EventsOf(bond, BattleEventType.RageEnded, 0).First(e => e.Tick > started).Tick;
             Assert.That(ended - started, Is.EqualTo(SimulationRules.BLOOD_BOND_RAGE_TICKS).Within(2));
         }
 

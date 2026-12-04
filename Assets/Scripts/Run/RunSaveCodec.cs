@@ -164,7 +164,7 @@ namespace Autobattler.Run
             RunSaveException.Require(Enum.IsDefined(typeof(RunPhase), data.phase) && Enum.IsDefined(typeof(RunStatus), data.status), "The save has an unknown phase or status.");
             RunSaveException.Require((data.status == RunStatus.InProgress) == (data.phase != RunPhase.Over), "The saved status and phase disagree.");
             RunSaveException.Require(data.hearts >= 0, "The saved hearts are negative.");
-            RunSaveException.Require(data.fightsWon >= 0 && data.fightsLost >= 0 && data.fightsDrawn >= 0, "A saved fight count is negative.");
+            RunSaveException.Require(data.fightsWon >= 0 && data.fightsLost >= 0, "A saved fight count is negative.");
             RunSaveException.Require(data.floorReached >= 0 && data.floorReached <= RunRules.BOSS_FLOOR, "The saved floor does not exist.");
 
             if (data.positionFloor == 0)

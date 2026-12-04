@@ -4,24 +4,16 @@ using NUnit.Framework;
 
 namespace Autobattler.Tests
 {
-    /// <summary>What the screens show of hearts and wounds: a Wounded unit's bar starts at half, and a refusal for lack of hearts has its text.</summary>
+    /// <summary>What the screens show of HP and hearts: every unit's bar starts full, sudden death lowers it as the simulation does, and a refusal for lack of hearts has its text.</summary>
     public class HeartsDisplayTests
     {
         [Test]
-        public void AWoundedUnitsBarStartsAtHalfAndAnotherUnitsAtFull()
+        public void EveryUnitsBarStartsFull()
         {
-            var healthy = new UnitDisplayState(1000, 0);
-            var wounded = new UnitDisplayState(1000, 0, true);
+            var display = new UnitDisplayState(1000, 0);
 
-            Assert.AreEqual(1000, healthy.Hp);
-            Assert.AreEqual(500, wounded.Hp);
-            Assert.AreEqual(0.5f, wounded.HpFraction(), 0.0001f);
-        }
-
-        [Test]
-        public void AWoundedUnitOfOneHpStillShowsOne()
-        {
-            Assert.AreEqual(1, new UnitDisplayState(1, 0, true).Hp);
+            Assert.AreEqual(1000, display.Hp);
+            Assert.AreEqual(1f, display.HpFraction(), 0.0001f);
         }
 
         [Test]
@@ -32,15 +24,32 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void StartingAFightWoundedLeavesTheDisplayAndTheSimulationAgreeing()
+        public void AFightEndedBySuddenDeathReplaysToTheSimulationsFinalHp()
         {
-            var definition = new UnitDefinition("Test", 301, 1);
-            var placement = new UnitPlacement(definition, 2, new Cell(0, 0), true);
-            int maxHp = SimulationRules.ScaleByRank(definition.MaxHp, 2);
+            var wall = new UnitDefinition("Wall", 2000, 1);
+            var teamA = new TeamSetup(new[] { new UnitPlacement(wall, 1, new Cell(3, 2)) });
+            var teamB = new TeamSetup(new[] { new UnitPlacement(wall, 2, new Cell(3, 3)) });
 
-            var display = new UnitDisplayState(maxHp, 0, placement.IsWounded);
+            BattleResult result = BattleEngine.Simulate(3, teamA, teamB);
+            var states = new UnitDisplayState[result.Units.Count];
+            for (int i = 0; i < states.Length; i++)
+            {
+                states[i] = new UnitDisplayState(result.Units[i].MaxHp, 0);
+            }
 
-            Assert.AreEqual(SimulationRules.WoundedStartHp(maxHp), display.Hp);
+            foreach (BattleEvent battleEvent in result.Events)
+            {
+                if (battleEvent.UnitId != BattleEvent.NO_UNIT)
+                {
+                    states[battleEvent.UnitId].Apply(battleEvent);
+                }
+            }
+
+            Assert.That(result.EndTick, Is.GreaterThan(SimulationRules.SUDDEN_DEATH_START_TICKS), "sudden death ends the fight");
+            for (int i = 0; i < states.Length; i++)
+            {
+                Assert.AreEqual(result.Units[i].Hp, states[i].Hp, "HP of unit " + i);
+            }
         }
     }
 }

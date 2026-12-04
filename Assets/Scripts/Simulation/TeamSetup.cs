@@ -8,9 +8,13 @@ namespace Autobattler.Simulation
     {
         private static readonly GearPiece[] NO_GEAR = new GearPiece[0];
 
-        /// <param name="isWounded">A Wounded unit starts the fight at half its max HP (<see cref="SimulationRules.WoundedStartHp"/>).</param>
         /// <param name="gear">The gear the unit fights with, at most <see cref="SimulationRules.MAX_GEAR_PIECES"/> pieces; null for none.</param>
-        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, bool isWounded = false, IReadOnlyList<GearPiece> gear = null)
+        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear = null)
+            : this(definition, rank, cell, gear, false)
+        {
+        }
+
+        private UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear, bool startsAtHalfHp)
         {
             if (definition == null)
             {
@@ -30,15 +34,23 @@ namespace Autobattler.Simulation
             Definition = definition;
             Rank = rank;
             Cell = cell;
-            IsWounded = isWounded;
             Gear = gear ?? NO_GEAR;
+            StartsAtHalfHp = startsAtHalfHp;
         }
 
         public UnitDefinition Definition { get; }
         public int Rank { get; }
         public Cell Cell { get; }
-        public bool IsWounded { get; }
         public IReadOnlyList<GearPiece> Gear { get; }
+
+        /// <summary>Tests only: the unit starts the fight at half its max HP (rounded down, at least 1). The game always places units at full HP.</summary>
+        internal bool StartsAtHalfHp { get; }
+
+        /// <summary>Tests only: the same placement starting at half HP, so heals and below-half rules have something to act on from the first tick.</summary>
+        internal UnitPlacement StartingAtHalfHp()
+        {
+            return new UnitPlacement(Definition, Rank, Cell, Gear, true);
+        }
     }
 
     /// <summary>

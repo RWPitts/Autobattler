@@ -31,7 +31,7 @@ namespace Autobattler.Run.Tests
             return RunState.Load(content, JsonUtility.FromJson<RunSaveData>(json));
         }
 
-        /// <summary>Does the least that gets a run back to the map: a win at a fight, nothing taken, the first choice open at an event, XP at a camp.</summary>
+        /// <summary>Does the least that gets a run back to the map: a win at a fight, every unit the hearts allow brought back, nothing taken, the first choice open at an event, XP at a camp.</summary>
         public static void ReturnToMap(RunState run)
         {
             for (int guard = 0; guard < 10 && run.Phase != RunPhase.ChooseStop; guard++)
@@ -44,7 +44,7 @@ namespace Autobattler.Run.Tests
                     case RunPhase.Fallen:
                         for (int i = 0; i < run.Fallen.Count; i++)
                         {
-                            Assert.That(run.LetGo(i), Is.EqualTo(RunResult.Ok));
+                            Assert.That(run.CheckBringBack(i) == RunResult.Ok ? run.BringBack(i) : run.LetGo(i), Is.EqualTo(RunResult.Ok));
                         }
 
                         Assert.That(run.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
@@ -176,13 +176,13 @@ namespace Autobattler.Run.Tests
 
         /// <summary>
         /// Plays up to this many actions of a fixed script: always the first stop to move to, buy the first affordable
-        /// card and place bench units on the board in prep, win, lose or draw fights in a repeating order (the salt picks
+        /// card and place bench units on the board in prep, win or lose fights in a repeating order (the salt picks
         /// where in it), take the first offer, buy every offer the gold allows, take the first open event choice, and
         /// alternate the two camp choices. It stops when the run ends.
         /// </summary>
         public static int PlayActions(RunState run, int actions, int salt = 0)
         {
-            FightOutcome[] pattern = { FightOutcome.Win, FightOutcome.Win, FightOutcome.Draw, FightOutcome.Win, FightOutcome.Loss, FightOutcome.Win };
+            FightOutcome[] pattern = { FightOutcome.Win, FightOutcome.Win, FightOutcome.Loss, FightOutcome.Win, FightOutcome.Loss, FightOutcome.Win };
             int played = 0;
             int camps = 0;
             while (played < actions && run.Status == RunStatus.InProgress)

@@ -13,7 +13,7 @@ namespace Autobattler
         private readonly int runSeed;
         private readonly int goldPerRound;
         private int round = 1;
-        private FightOutcome lastOutcome = FightOutcome.Draw;
+        private FightOutcome lastOutcome = FightOutcome.Loss;
 
         public PracticeBattleMode(UnitCatalogAsset catalog, PracticeEnemies enemies, int runSeed, int startingGold, int goldPerRound)
         {

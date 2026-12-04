@@ -33,8 +33,6 @@ namespace Autobattler
         private readonly Label noteLabel;
         private readonly Label hintLabel;
         private readonly Button releaseButton;
-        private readonly Label woundedLabel;
-        private readonly Button healButton;
         private readonly Button promoteButton;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
@@ -54,13 +52,6 @@ namespace Autobattler
                 if (selection.HasSelection && commands.Release(selection.Slot) == PrepResult.Ok)
                 {
                     selection.Clear();
-                }
-            };
-            healButton.clicked += () =>
-            {
-                if (selection.HasSelection)
-                {
-                    commands.Heal(selection.Slot);
                 }
             };
         }
@@ -95,10 +86,6 @@ namespace Autobattler
 
             releaseButton = panel.Q<Button>("inspector-release");
             releaseButton.text = GameText.Get("inspector.release_button");
-            woundedLabel = panel.Q<Label>("inspector-wounded");
-            woundedLabel.text = GameText.Get("inspector.wounded");
-            healButton = panel.Q<Button>("inspector-heal");
-            healButton.text = GameText.Format("inspector.heal", RunRules.HEAL_COST);
             promoteButton = panel.Q<Button>("inspector-promote");
             promoteButton.text = GameText.Get("promotion.ui.promote");
         }
@@ -142,8 +129,6 @@ namespace Autobattler
             hintLabel.text = hasHint ? unit.Hint : string.Empty;
             hintLabel.style.display = hasHint ? DisplayStyle.Flex : DisplayStyle.None;
             releaseButton.style.display = unit.CanRelease ? DisplayStyle.Flex : DisplayStyle.None;
-            woundedLabel.style.display = unit.IsWounded ? DisplayStyle.Flex : DisplayStyle.None;
-            healButton.style.display = unit.CanHeal ? DisplayStyle.Flex : DisplayStyle.None;
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;
         }
 

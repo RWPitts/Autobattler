@@ -96,13 +96,14 @@ namespace Autobattler.Tests
         {
             RunState run = session.StartNew(SEED);
             run.MoveTo(run.Choices[0]);
+            run = ContinuedWithOneHeart();
             run.Prep.ClaimFace(0);
             run.Prep.ClaimFace(1);
             var first = Slot.Board(new Autobattler.Simulation.Cell(0, 0));
             var second = Slot.Board(new Autobattler.Simulation.Cell(1, 0));
             run.Prep.MoveUnit(Slot.Bench(0), first);
             run.Prep.MoveUnit(Slot.Bench(1), second);
-            run.ResolveFight(FightOutcome.Loss, new[] { first });
+            run.ResolveFight(FightOutcome.Loss, new[] { first, second });
             run.BringBack(0);
             Assert.AreEqual(RunPhase.Fallen, run.Phase);
             string saved = SavedJson();
@@ -112,10 +113,20 @@ namespace Autobattler.Tests
             Assert.IsTrue(later.TryContinue(out string problem), problem);
 
             Assert.AreEqual(RunPhase.Fallen, later.Active.Phase);
-            Assert.AreEqual(1, later.Active.Fallen.Count);
+            Assert.AreEqual(2, later.Active.Fallen.Count);
             Assert.AreEqual(FallenChoice.BringBack, later.Active.Fallen[0].Choice);
             Assert.AreEqual(run.Hearts, later.Active.Hearts);
             Assert.AreEqual(saved, JsonUtility.ToJson(later.Active.Save()));
+        }
+
+        /// <summary>Rewrites the save with a single heart and continues it, so two units falling is more than the hearts can pay for.</summary>
+        private RunState ContinuedWithOneHeart()
+        {
+            Assert.IsTrue(store.TryRead(out RunSaveData data, out string problem), problem);
+            data.hearts = 1;
+            store.Write(data);
+            Assert.IsTrue(session.TryContinue(out problem), problem);
+            return session.Active;
         }
 
         [Test]

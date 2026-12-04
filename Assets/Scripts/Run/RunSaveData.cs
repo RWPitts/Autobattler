@@ -36,10 +36,9 @@ namespace Autobattler.Run
         public int floorReached;
         public int fightsWon;
         public int fightsLost;
-        public int fightsDrawn;
 
-        /// <summary>Whether a Fallen step has ended in this run (a boss draw has one too, so the fight counts can't tell).</summary>
-        public bool hadFallenStep;
+        /// <summary>On the Fallen step: whether the fight was won, so confirming goes on like a win (else it is a retry of the stop). Older saves lack it: their Fallen steps all followed a loss.</summary>
+        public bool fallenAfterWin;
 
         /// <summary>The units on offer at an elite reward or the merchant (empty otherwise).</summary>
         public OfferSaveData[] offers;

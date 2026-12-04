@@ -60,7 +60,7 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = NewDicePrep();
 
-            prep.CompleteFight(FightOutcome.Loss, grantRolls: false);
+            prep.CompleteLostTry();
 
             Assert.That(prep.Dice.RollsLeft, Is.EqualTo(0));
             Assert.That(prep.Dice.CardAt(0), Is.Null);
@@ -202,7 +202,7 @@ namespace Autobattler.Run.Tests
         public void WithNoRollsLeftEveryDiceActionIsRefused()
         {
             PrepState prep = NewDicePrep();
-            prep.CompleteFight(FightOutcome.Win, grantRolls: false);
+            prep.CompleteLostTry();
             int gold = prep.Gold;
 
             Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.NoRollsLeft));
@@ -223,8 +223,7 @@ namespace Autobattler.Run.Tests
         {
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
-                bool isBoss = floor == RunRules.BOSS_FLOOR;
-                Assert.That(RunRules.FightPay(floor, FightOutcome.Win, isBoss, 0), Is.EqualTo(RunRules.FightGold(floor, FightOutcome.Win, isBoss)), "floor " + floor);
+                Assert.That(RunRules.FightPay(floor, FightOutcome.Win, 0), Is.EqualTo(RunRules.FightGold(floor, FightOutcome.Win)), "floor " + floor);
             }
 
             RunState run = NewDiceRun();

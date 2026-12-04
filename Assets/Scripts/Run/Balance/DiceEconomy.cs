@@ -14,7 +14,7 @@ namespace Autobattler.Run
             int gold = RecruitShare(RunRules.StartingGold());
             for (int earlier = 1; earlier < floor; earlier++)
             {
-                gold += RecruitShare(RunRules.FightPay(earlier, FightOutcome.Win, false, 0));
+                gold += RecruitShare(RunRules.FightPay(earlier, FightOutcome.Win, 0));
             }
 
             return gold;

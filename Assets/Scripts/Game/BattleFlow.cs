@@ -52,7 +52,7 @@ namespace Autobattler
         /// <summary>The hearts of the run (only while <see cref="IsRun"/>).</summary>
         public int Hearts => mode.Hearts.GetValueOrDefault();
 
-        /// <summary>The run being played, or null in the practice loop. Heals and the Fallen step go through it.</summary>
+        /// <summary>The run being played, or null in the practice loop. The Fallen step goes through it.</summary>
         public RunState Run => mode.Run;
 
         /// <summary>"Round 3" or "Floor 5": where the top bar says the player is.</summary>
@@ -170,12 +170,12 @@ namespace Autobattler
             foreach (UnitPlacement placement in teamA.Placements)
             {
                 UnitAsset unit = Catalog.Get(placement.Definition.Name);
-                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, placement.IsWounded, unit.Effects, unit.SummonedUnit, unit.Character, false, unit.PortraitSprite));
+                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, unit.Effects, unit.SummonedUnit, unit.Character, false, unit.PortraitSprite));
             }
 
             foreach (PlacementEntry placement in enemy.Placements)
             {
-                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, false, placement.Unit.Effects, placement.Unit.SummonedUnit, placement.Unit.Character, true, placement.Unit.PortraitSprite));
+                starts.Add(new UnitStart(placement.Unit.BodySprite, placement.Cell, placement.Unit.Effects, placement.Unit.SummonedUnit, placement.Unit.Character, true, placement.Unit.PortraitSprite));
             }
 
             return starts;

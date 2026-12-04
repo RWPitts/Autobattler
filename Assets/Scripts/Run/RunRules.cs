@@ -24,7 +24,7 @@ namespace Autobattler.Run
 
         // Unit ranks: XP to the next rank is RANK_XP_BASE + RANK_XP_STEP x (rank - 1). A unit gets FIGHT_UNIT_XP for every
         // fight it is on the board for, and WIN_UNIT_XP more when the fight is won. Training with a copy gives TRAIN_XP
-        // (plus everything the copy stood for). Releasing a unit gives nothing back.
+        // (plus everything the copy stood for). Releasing a unit gives no XP or gold back (a run gives its hearts back).
         public const int RANK_XP_BASE = 4;
         public const int RANK_XP_STEP = 3;
         public const int FIGHT_UNIT_XP = 2;
@@ -64,11 +64,10 @@ namespace Autobattler.Run
 
         public const int MAX_PARTY_LEVEL = 6;
 
-        // The Act run: hearts, gold and income. Hearts heal Wounded units and bring back units that died; there is no cap and
-        // running out of them never ends the run.
+        // The Act run: hearts, gold and income. Hearts pay for every unit that falls in a fight, won or lost; there is no cap
+        // and running out of them never ends the run by itself.
         public const int STARTING_GOLD = 10;
-        public const int STARTING_HEARTS = 10;
-        public const int HEAL_COST = 1;
+        public const int STARTING_HEARTS = 30;
         public const int FIGHT_INCOME_BASE = 4;
         public const int FIGHT_INCOME_CAP = 12;
         public const int WIN_BONUS_GOLD = 2;
@@ -119,11 +118,12 @@ namespace Autobattler.Run
         public const int MERCHANT_PRICE_MULTIPLIER = 3;
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
-        public const int CAMP_HEARTS = 3;
+        public const int CAMP_HEARTS = 10;
         public const int CAMP_XP = 4;
 
-        // Bringing back a unit that died costs hearts by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9.
-        public const int BRING_BACK_RANKS_PER_COST = 3;
+        // A unit's worth in hearts, by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9. A unit that falls costs it,
+        // and releasing a unit gives it back.
+        public const int HEART_COST_RANKS_PER_HEART = 3;
 
         // Recruit dice: the only way prep recruits units, claimed for free.
 
@@ -183,40 +183,28 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// The gold a fight on this floor pays, whatever the result: 4 plus the floor number, at most 12, and 2 more for
-        /// a win. A draw and a loss pay the same.
+        /// The gold a fight on this floor pays: for a win, 4 plus the floor number (at most 12) and 2 more. A loss is only a
+        /// try that must be fought again, so it pays nothing.
         /// </summary>
         public static int FightGold(int floor, FightOutcome outcome)
         {
             int income = Math.Min(FIGHT_INCOME_BASE + floor, FIGHT_INCOME_CAP);
-            return outcome == FightOutcome.Win ? income + WIN_BONUS_GOLD : income;
+            return outcome == FightOutcome.Win ? income + WIN_BONUS_GOLD : 0;
+        }
+
+        /// <summary>The gold the player's Cutpurses stole in a fight pays like the fight's income does: after a win only.</summary>
+        public static int PickpocketPay(int stolen, FightOutcome outcome)
+        {
+            return outcome == FightOutcome.Win ? stolen : 0;
         }
 
         /// <summary>
-        /// The gold a fight of the run pays. Like <see cref="FightGold(int, FightOutcome)"/>, except that the Act boss pays
-        /// nothing for a loss or a draw, so it can't be retried for income forever.
+        /// Everything a fight of the run pays: its income (<see cref="FightGold"/>) plus what the Cutpurses stole
+        /// (<see cref="PickpocketPay"/>). Nothing for a loss.
         /// </summary>
-        public static int FightGold(int floor, FightOutcome outcome, bool isBoss)
+        public static int FightPay(int floor, FightOutcome outcome, int stolen)
         {
-            return isBoss && outcome != FightOutcome.Win ? 0 : FightGold(floor, outcome);
-        }
-
-        /// <summary>
-        /// The gold the player's Cutpurses stole in a fight pays like the fight's income does: after a win, a loss or a draw, but not
-        /// at the Act boss unless the boss was beaten.
-        /// </summary>
-        public static int PickpocketPay(int stolen, FightOutcome outcome, bool isBoss)
-        {
-            return isBoss && outcome != FightOutcome.Win ? 0 : stolen;
-        }
-
-        /// <summary>
-        /// Everything a fight of the run pays: its income (<see cref="FightGold(int, FightOutcome, bool)"/>) plus what the
-        /// Cutpurses stole (<see cref="PickpocketPay"/>).
-        /// </summary>
-        public static int FightPay(int floor, FightOutcome outcome, bool isBoss, int stolen)
-        {
-            return FightGold(floor, outcome, isBoss) + PickpocketPay(stolen, outcome, isBoss);
+            return FightGold(floor, outcome) + PickpocketPay(stolen, outcome);
         }
 
         /// <summary>The gold a run starts with.</summary>
@@ -225,10 +213,10 @@ namespace Autobattler.Run
             return STARTING_GOLD;
         }
 
-        /// <summary>The hearts it costs to bring back a unit of this rank (1 to 9) that died in a loss.</summary>
-        public static int BringBackCost(int rank)
+        /// <summary>A unit's worth in hearts by its rank (1 to 9): what it costs when it falls, and what releasing it gives back.</summary>
+        public static int HeartCost(int rank)
         {
-            return 1 + (rank - 1) / BRING_BACK_RANKS_PER_COST;
+            return 1 + (rank - 1) / HEART_COST_RANKS_PER_HEART;
         }
 
         /// <summary>The enemy stage the normal fights of a floor draw their groups from.</summary>

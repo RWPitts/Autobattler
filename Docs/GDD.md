@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.7)
+# Game Design Document: Shattered Realms (v4.8)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -251,6 +251,15 @@ play-testing, where most fights ended in a loss or a draw)
     prep and reviving stays on the Fallen screen. A unit list on the right of prep and the map shows the board's units
     with their rank, a Healthy or Wounded mark and their gear.
 
+**v4.8** (decided 2026-12-04: hearts and retries)
+
+86. **Every fall costs hearts, and a lost fight is retried** (replaces items 49 and 50, item 42's boss draw rule and the
+    Wounded parts of items 80 and 85): each of the player's units that falls, in a win or a loss, costs hearts by rank,
+    paid at once while the hearts cover it. When they fall short, the Fallen screen is where the player chooses whom to
+    bring back. A loss sends the party back to prep at the same stop and gives nothing. Wounded and healing are gone.
+    The run starts with 30 hearts, a camp gives 10, and releasing a unit gives back its heart cost.
+87. **No draws:** a fight nobody wins counts as a loss. Sudden death from 30 seconds ends fights that would stall.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -261,12 +270,17 @@ play-testing, where most fights ended in a loss or a draw)
 - **Full build depth:** recruit D&D-style classes, raise each unit's rank by fighting and training, raise the party
   level to field more units, and equip gear in 1–3 slots per unit that boosts stats or adds triggered effects (see
   "Gear").
-- **Hearts:** the run starts with 10 hearts. Hearts heal Wounded units and bring back units that died (see "Wounds,
-  deaths and hearts"). Running out of hearts doesn't end the run; it means every death is final.
-- **The run ends** when a fight leaves the player with no living units on the board or the bench. Bench units don't
+- **Fights** end with a win or a loss, never a draw. From 30 seconds in, sudden death takes a growing share of every
+  unit's HP each second, so no fight stalls (see "Hearts and retries").
+- **Hearts:** the run starts with 30 hearts. Every unit of the player's that falls, in a win or a loss, costs hearts by
+  its rank (see "Hearts and retries"). When the hearts fall short, the player chooses whom to bring back and lets the
+  rest go. Running out of hearts doesn't end the run.
+- **A lost fight is retried:** the party goes back to prep at the same stop. A lost try gives nothing.
+- **The run ends** when a lost fight leaves the player with no units on the board or the bench. Bench units don't
   fight, so a reserve on the bench is real insurance: the backup team always gets its chance.
-- **Online battles** never cost hearts and never wound or kill units.
-- **Economy:** the run starts with 10 gold. After every fight: 4 + floor number gold (capped at 12), plus 2 for a win.
+- **Online battles** never cost hearts and never kill units.
+- **Economy:** the run starts with 10 gold. After every won fight: 4 + floor number gold (capped at 12), plus 2. A lost
+  try pays nothing.
   The floor number is run-wide: floors count across the Acts (Act 2's floor 1 is run floor 15), so Acts 2 and 3 pay
   the cap.
   Non-fight stops give no gold. Gold buys gear, party XP, rerolls, rethrows and the blacksmith's combines; units are
@@ -274,7 +288,7 @@ play-testing, where most fights ended in a loss or a draw)
 
 **Recruiting by dice.** Units are recruited only by the 3 Recruit dice; events may still give a unit. Each face of a
 die is a class: the die rolls a tier at the dice odds for the party level (section 4.1) and shows a unit of that class
-at that tier. Claiming it is free, at the party level's recruit rank. The first prep has 7 rolls, every later prep 3. A
+at that tier. Claiming it is free, at the party level's recruit rank. The first prep has 7 rolls, every later prep 3, and the prep after a lost try none. A
 roll is one claim or one Pass, and the dice are thrown again after each while rolls are left; Rethrow pays 2 gold for a
 new throw of the same roll, so it keeps the rolls. A camp can Carve: 2 faces of the dice, neither one already that
 class, become one of the run's classes for good. Claims at rank 4 or higher arrive unpromoted, with the badge, like any
@@ -322,7 +336,7 @@ join the dice by themselves. Every unit releases for 0 gold, since claims are fr
 - **Moves pull against each other,** so the best formation changes with the enemy: Guard wants a stacked lane and
   Lightning Bolt punishes one; Sanctuary wants a tight group and Fireball and Cleave punish one; Volley punishes a wide
   wall, the Raider an exposed edge, and divers the back line. Every enemy threat has units that create it and units
-  that answer it (dives: Guard, Rime Burst and Thorns; Armored and Warded: Hex; Sustains: Blight; wounded veterans
+  that answer it (dives: Guard, Rime Burst and Thorns; Armored and Warded: Hex; Sustains: Blight; hurt units
   hunted by the Sharpshooter: Death Ward).
 - **The class is the shared identity** (traits, the class strip). Units of a class may share one drawing; the card
   carries the difference. No variants that only change stats.
@@ -353,9 +367,9 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 
 - Every owned unit has a **rank (1–9)** and its own XP, separate from the party XP that raises the party level. The rank
   shows as a number badge on the unit and on its card, with an XP bar on the card.
-- **Party progress:** the party needs 2, 4, 6, 8, then 10 XP for each level from 1 to 6. Each fight grants 2 party XP,
-  so a player reaches level 6 after 15 fights without buying XP; buying XP or taking it at an event or camp speeds that up.
-- **Fighting:** each fight a unit is on the board for gives it 2 XP, +1 on a win.
+- **Party progress:** the party needs 2, 4, 6, 8, then 10 XP for each level from 1 to 6. Each won fight grants 2 party
+  XP, so a player reaches level 6 after 15 wins without buying XP; buying XP or taking it at an event or camp speeds that up.
+- **Fighting:** each won fight a unit is on the board for gives it 3 XP; a lost try gives none.
 - **Training:** every unit you claim or get from an event goes on the bench as its own unit. Dragging it onto another
   unit of the same class (any kind) trains that unit: it gains 4 XP plus all the XP the copy has (the XP behind its
   rank and what it earned in fights; a rank 3 copy trains for 15 XP), and the copy is used up. The trained unit keeps
@@ -390,7 +404,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
 - **Recruits** (dice claims and event units) start at rank 2 through party level 2, then join one rank above the
   party. This gives a run headroom to replace fallen units without losing its rank progress. Event rewards keep their
   authored rank when it is higher than the catch-up rank. Existing units keep their earned XP and rank.
-- **Releasing** a unit frees its spot and returns no gold: every recruit is free. Its gear returns to the Armory.
+- **Releasing** a unit frees its spot and returns no gold, since every recruit is free, but gives back its heart cost
+  (1–3 hearts by rank, see "Hearts and retries"). Its gear returns to the Armory.
 
 **Promotions table.** Each unit's 2 branches: the rank-4 move, the rank-7 mastery and the hint tag. Amounts are the
 base move's until the QA pass.
@@ -508,19 +523,24 @@ All numbers are placeholders until the QA pass (item 72).
   | Barbarian | more damage per adjacent enemy | they also take less damage |
   | Rogue | the first hit on each new target crits | after a kill, it can't be targeted briefly |
 
-### Wounds, deaths and hearts
+### Hearts and retries
 
-- **Win or draw:** units that fell are **Wounded**. A Wounded unit starts its next fight at half HP, then recovers.
-  Healing it before that fight costs 1 heart, in prep or on the map.
-- **Loss:** units that fell **die**. A Fallen screen lists them with their ranks; for each one the player pays hearts to
-  bring it back (healthy after the first loss, Wounded after later losses) or lets it go. Cost by rank: 1 heart
-  (ranks 1–3), 2 (ranks 4–6), 3 (ranks 7–9).
-- **The Act boss:** a draw counts as a loss. A loss or draw at the boss pays no gold, and the fight is retried after
-  another prep, so the boss can't be retried for income forever.
-- **Getting hearts back:** camps (+3 hearts) and events. Gear on a unit that dies returns to the Armory; its slots
-  stay with it if it is brought back.
-- **No reward for losing:** losing never pays better than winning. A loss pays the floor income without the win bonus,
-  and costs units.
+- **Every fall costs hearts:** each of the player's units that falls in a fight, won or lost, costs hearts by its rank:
+  1 heart (ranks 1–3), 2 (ranks 4–6), 3 (ranks 7–9). Summons cost nothing. When the hearts cover every unit that fell,
+  they are paid at once and every unit stays, at full HP for the next fight.
+- **Hearts short:** the Fallen screen lists the units that fell with their ranks and costs, and the player chooses whom
+  to bring back. The rest are let go for good. The screen can't be confirmed while the hearts left could still pay for
+  a unit being let go, so hearts are never left unspent. A unit let go returns its gear to the Armory.
+- **A loss is a retry:** the party goes back to prep at the same stop and fights it again, at every kind of stop, the
+  Act boss included. A lost try gives nothing: no gold, no party or unit XP, no dice rolls and no free gear-shop
+  refresh. So no stop can be farmed by losing.
+- **The run ends** when a loss leaves no units on the board or the bench.
+- **No draws:** a fight nobody wins counts as a loss.
+- **Sudden death:** from 30 seconds, once a second, every living unit on both sides loses 2% of its max HP, then 4%,
+  6% and so on (at least 1 HP). It skips armor, magic resist and shields, and nothing reacts to it as a hit. A
+  60-second cap stays as a safety net.
+- **Getting hearts back:** camps (+10 hearts), events, and releasing a unit (its heart cost).
+- **Later Acts (not built):** once Acts 2 and 3 exist, beating an Act boss refills the hearts to full.
 
 ### The Act map
 
@@ -540,24 +560,23 @@ All numbers are placeholders until the QA pass (item 72).
   "floor" (the top bar shows the stops left to the boss). Floors stay the rules' unit: gold, elite pools and enemy ranks
   still follow them.
 - **Managing the party on the map:** between stops the player can change gear (equip, unequip and move pieces between
-  units, the bench and the Armory), heal Wounded units with hearts, and train and release units, without waiting for
-  the next prep. The map shows the unit list (section 4.1), the bench and the Armory for this. Promotions still wait
-  for prep, where the next enemy is shown, and reviving stays on the Fallen screen right after a loss.
+  units, the bench and the Armory), and train and release units, without waiting for the next prep. The map shows the
+  unit list (section 4.1), the bench and the Armory for this. Promotions still wait for prep, where the next enemy is
+  shown, and bringing units back stays on the Fallen screen right after a fight.
 - **Stop types:**
   - **Fight:** a normal campaign fight, with prep first.
   - **Elite:** a harder fight; a win offers a pick of 1 of 3 higher-end pieces (Masterwork or ability pieces, see
     "Gear"), the main source of higher-end gear.
   - **Merchant:** sells higher-end pieces for gold.
   - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
-  - **Camp:** a safe stop: restore 3 hearts, take +4 party XP, Carve 2 dice faces into one class, or Forge a new slot
+  - **Camp:** a safe stop: restore 10 hearts, take +4 party XP, Carve 2 dice faces into one class, or Forge a new slot
     onto one unit (up to 3).
   - **Blacksmith:** combine two normal pieces for gold, or sacrifice any 2 pieces for a random normal piece, free (see
     "Gear").
-  - **Act boss:** ends each Act. It must be beaten: a draw counts as a loss, a loss pays no gold, and the fight is
-    retried after another prep.
-- **Results:** a win earns the +2 gold bonus and the units that fell are Wounded; a draw earns no bonus and the fallen
-  are Wounded; in a loss the fallen die unless the player brings them back with hearts. At the Act boss a draw counts
-  as a loss, though it is still recorded as a draw.
+  - **Act boss:** ends each Act. It must be beaten: like every fight, a loss sends the party back to prep for another
+    try.
+- **Results:** a win pays the floor income plus the +2 bonus and the run moves on; a loss returns to prep at the same
+  stop and pays nothing. In both, every unit that fell costs hearts (see "Hearts and retries").
 - **Enemy preview:** hovering a fight or elite on the map shows its enemy team (classes and ranks) and its threat. The
   boss is always shown. Path choice can plan around threats.
 - **Enemies:** each Act has a pool of hand-made enemy groups by stage (early, mid, late), drawn at random per stop;
@@ -608,7 +627,7 @@ All numbers are placeholders until the QA pass (item 72).
 
 - **First run:** systems appear one at a time. Units, the dice and training come first; the gear shop after the first
   fights; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
-  opens the popup by itself); hearts and the Fallen screen at the first loss; higher-end gear at the first elite; Forge
+  opens the popup by itself); hearts at the first unit that falls, and the Fallen screen the first time the hearts fall short; higher-end gear at the first elite; Forge
   at the first camp; the blacksmith on the first visit; then traits and threats.
 - **Later runs:** everything is shown from floor 1.
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
@@ -715,8 +734,8 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   the opening second.
 - **Blacksmith:** the Templar holds the Aegis and an Iron Mail, and the shop offers a second Iron Mail. At a blacksmith
   two floors later the player combines the two Iron Mails into one piece with both buffs, so both slots keep working.
-- **On the map:** after the floor 8 fight the Templar is Wounded. On the map the player heals it for 1 heart and moves
-  a spare Leech Charm onto the Berserker before picking the path to the next elite.
+- **On the map:** after the floor 8 fight the player releases a spare bench unit for a heart back and moves a spare
+  Leech Charm onto the Berserker before picking the path to the next elite.
 
 ## 4. UI and screen designs
 
@@ -724,17 +743,17 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 
 ```
 +-----------------------------------------------------------------------------+
-| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Hearts: 10] [Party Lv.3: 4/5]       |
+| TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Hearts: 30] [Party Lv.3: 4/5]       |
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
 |          [Speed: 1x | 2x | 4x]                                    [FIGHT]   |
 +------------------+---------------------------------------+------------------+
 | LEFT: TRAITS     | CENTER: 7x6 GRID (LANE 0 AT THE TOP)  | RIGHT: UNIT LIST |
 | Paladin    2/3   |    YOUR TEAM       |    ENEMY TEAM    | (board units)    |
 | Radiant    2/4   | Back  Mid  Front   |  Front  Mid Back | R3 Templar       |
-| Frostborn  1/2   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |  Healthy [*][*]  |
+| Frostborn  1/2   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |  [*][*]          |
 |                  | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] | R2 Priest        |
-| Hover a trait:   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |  Wounded [Heal]  |
-| who counts and   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |          [*]     |
+| Hover a trait:   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |  [*]             |
+| who counts and   | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |                  |
 | what each        | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] |                  |
 | breakpoint does  | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] | Hover a row: the |
 |                  | [  ]  [  ]  [  ]   |  [  ]  [  ] [  ] | unit card shows  |
@@ -750,7 +769,7 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **One screen:** prep and combat share this screen. During prep, the enemy half shows the team you'll fight next.
   On FIGHT, units fight where they were placed; afterwards they return to their prep spots.
 - **Party level** sets the board size (Party Lv.3: 4/5 means 4 units placed out of 5) and the dice odds. The XP
-  button gives 4 XP for 4 gold, and every fight gives 2 XP.
+  button gives 4 XP for 4 gold, and every won fight gives 2 XP.
 
   | Party level | Board size | XP to next level | Dice odds: tier 1 / 2 / 3 |
   |---|---|---|---|
@@ -766,13 +785,13 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   Only the first target is shown, never the rest of the fight, so placement stays a decision rather than trial and
   error.
 - **Gear shop:** 4 normal pieces, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
-  refreshes for free after each fight unless frozen; rerolling clears the freeze. A piece costs its price and sells
+  refreshes for free after each won fight unless frozen; rerolling clears the freeze. A piece costs its price and sells
   for part of it.
 - **Dice:** the 3 Recruit dice with Rethrow (2g) and Pass (see "Recruiting by dice"). The bench holds 8 units; the
   Armory holds unequipped gear.
-- **Unit list:** on the right of prep and the map, one row per board unit: its rank, a Healthy or Wounded mark (a
-  Wounded row has a Heal (1 heart) button) and its 1–3 gear slots. Hovering a row shows the unit card over the list.
-  Rows take dropped gear and training copies, so on the map the list is where gear, healing and training happen.
+- **Unit list:** on the right of prep and the map, one row per board unit: its rank and its 1–3 gear slots. Hovering
+  a row shows the unit card over the list. Rows take dropped gear and training copies, so on the map the list is where
+  gear and training happen.
 - **Traits panel:** each active trait with its count and next breakpoint; hovering one shows which units count and
   what each breakpoint does. A breakpoint this run's class rotation can't reach is greyed.
 
@@ -817,11 +836,11 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Animation states:** IDLE, WALK, ATTACK, CAST, HIT, DIE, with smooth tweening, a white hit-flash and a brief
   hit-stop on heavy hits.
 - **Facing:** units are drawn facing right; the enemy side shows them mirrored.
-- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar, a rank number badge, and a Wounded mark
-  on a unit that starts the fight wounded.
+- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and a rank number badge.
 - **Unit card:** rank, an XP bar, its class and origin, the unit's move in one line, and a line per gear piece
   (greyed when the piece does nothing on that unit).
-- **Fallen screen:** after a loss, lists the units that fell with their ranks and the hearts each costs to bring back.
+- **Fallen screen:** after a fight whose fallen units cost more hearts than are left, lists them with their ranks and
+  the hearts each costs. Here the player chooses whom to bring back; the rest are let go.
 - **Gear pips:** 1–3 tiny slot pips, filled when a piece sits in the slot, show in prep, on the map and on hover only,
   so fights stay readable.
 - **Fight recap:** after each fight, show each unit's damage dealt and taken and when each unit died, so a loss can be
@@ -842,7 +861,7 @@ Assets/
   Scripts/
     Simulation/              # plain C#, no UnityEngine (own asmdef)
       SeededRandom.cs        # mulberry32
-      BattleEngine.cs        # fixed-timestep (20 ticks/s) combat loop, targeting, movement, abilities, events
+      BattleEngine.cs        # fixed-timestep (20 ticks/s) combat loop, targeting, movement, abilities, sudden death, events
       DamageCalculator.cs    # armor / magic resist mitigation, deterministic crits
       AbilitySystem.cs       # base abilities, promotion forms and gear effects
       PowerCalculator.cs     # UnitPower and TeamTPV (AI rivals and friend warning only)
@@ -850,7 +869,7 @@ Assets/
       Matchmaker.cs          # progress-based queue matching + friend imbalance check
     Run/                     # plain C#, no UnityEngine (own asmdef): recruit dice, the gear shop, gold, party level,
                              # ranks and training, gear slots and the Armory, bench and board, the dungeon map and the
-                             # blacksmith, hearts, wounds and deaths
+                             # blacksmith, hearts and retries
     Data/                    # ScriptableObject definitions: classes, origins, units, items, traits, enemy groups
     Game/                    # map, prep and battle playback components, VFX
     UI/                      # unit inspector, online battle modal, imbalance warning

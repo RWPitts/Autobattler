@@ -13,7 +13,15 @@ namespace Autobattler.Simulation
         public const int ROWS_PER_TEAM = 3;
 
         public const int TICKS_PER_SECOND = 20;
-        public const int MAX_TICKS = 800;
+
+        /// <summary>A safety cap (60 seconds): sudden death ends every fight well before it, so a fight that reaches it is a draw.</summary>
+        public const int MAX_TICKS = 1200;
+
+        /// <summary>Sudden death starts on this tick (30 seconds): from then on every living unit loses part of its max HP each second.</summary>
+        public const int SUDDEN_DEATH_START_TICKS = 600;
+
+        /// <summary>Sudden death takes this percent of max HP on its first pulse, and this much more on each later pulse (2, 4, 6 ...).</summary>
+        public const int SUDDEN_DEATH_STEP_PERCENT = 2;
 
         public const int PERMILLE = 1000;
         public const int ARMOR_SCALE = 100;
@@ -116,10 +124,25 @@ namespace Autobattler.Simulation
             return (int)((long)rankOneAmount * RankMultiplierPermille(rank) / PERMILLE);
         }
 
-        /// <summary>The HP a Wounded unit starts its fight with: half its max HP, rounded down, at least 1.</summary>
-        public static int WoundedStartHp(int maxHp)
+        /// <summary>
+        /// The percent of max HP sudden death takes on this tick: 0 before <see cref="SUDDEN_DEATH_START_TICKS"/> and on the
+        /// ticks between its pulses, which come once a second; <see cref="SUDDEN_DEATH_STEP_PERCENT"/> more on each pulse.
+        /// </summary>
+        public static int SuddenDeathPercent(int tick)
         {
-            return Math.Max(1, maxHp / 2);
+            int sinceStart = tick - SUDDEN_DEATH_START_TICKS;
+            if (sinceStart < 0 || sinceStart % TICKS_PER_SECOND != 0)
+            {
+                return 0;
+            }
+
+            return SUDDEN_DEATH_STEP_PERCENT * (sinceStart / TICKS_PER_SECOND + 1);
+        }
+
+        /// <summary>The HP a sudden death pulse takes from a unit: the pulse's percent of its max HP, rounded down, at least 1.</summary>
+        public static int SuddenDeathDamage(int maxHp, int percent)
+        {
+            return Math.Max(1, (int)((long)maxHp * percent / 100));
         }
     }
 }

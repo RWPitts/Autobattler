@@ -8,8 +8,8 @@ namespace Autobattler
     /// <summary>
     /// A run's fight, elite or boss stop: the prep is the run's own <see cref="PrepState"/> and the enemy is the stop's
     /// group. The fight's result goes to <see cref="RunState.ResolveFight"/> the moment the fight ends; Continue then
-    /// goes to the Fallen step (a loss that killed units), stays here (a boss that was not beaten) or goes to the map,
-    /// which shows whatever comes next.
+    /// goes to the Fallen step (the hearts could not pay for every unit that fell), stays here (a loss: the stop is fought
+    /// again) or goes to the map, which shows whatever comes next.
     /// </summary>
     internal sealed class RunBattleMode : IBattleMode
     {
@@ -74,14 +74,10 @@ namespace Autobattler
         {
             int goldBefore = run.Prep.Gold;
             FightOutcome outcome = FightOutcomes.Of(result);
-            bool isBoss = run.CurrentStop.Type == StopType.Boss;
             List<Slot> fallen = FightFallen.SlotsOf(run.Prep.Roster, result);
-            List<int> fallenIds = FallenUnitIds(result);
             int stolen = FightPickpocket.GoldOf(result);
             run.ResolveFight(outcome, fallen, stolen);
-            bool isLoss = outcome == FightOutcome.Loss || (isBoss && outcome == FightOutcome.Draw);
-            return new RunFightSummary(run.Prep.Gold - goldBefore, run.Hearts, isLoss ? new List<int>() : fallenIds, isLoss ? fallenIds.Count : 0, isBoss && outcome != FightOutcome.Win,
-                RunRules.PickpocketPay(stolen, outcome, isBoss));
+            return new RunFightSummary(run.Prep.Gold - goldBefore, run.Hearts, fallen.Count, RunRules.PickpocketPay(stolen, outcome));
         }
 
         public BattleNext Continue()
@@ -98,21 +94,6 @@ namespace Autobattler
 
             SceneManager.LoadScene(SceneNames.MAP);
             return BattleNext.Map;
-        }
-
-        /// <summary>The unit ids (in the fight) of the player's units that fell. A treant is not one of them.</summary>
-        private static List<int> FallenUnitIds(BattleResult result)
-        {
-            var ids = new List<int>();
-            foreach (UnitFinalState unit in result.Units)
-            {
-                if (unit.Team == Team.TeamA && !unit.IsAlive && !unit.IsSummoned)
-                {
-                    ids.Add(unit.Id);
-                }
-            }
-
-            return ids;
         }
     }
 }

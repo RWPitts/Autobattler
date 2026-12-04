@@ -124,9 +124,9 @@ namespace Autobattler.Tests
             Assert.That(GuardedAtFirstBlast(GuardFight(SECOND_MASTERED, 1, AbilityArea.Radius)), Is.EqualTo(new[] { 1, 3 }), "Rampart: the diagonal too");
         }
 
-        private static UnitPlacement Wounded(int column, int row)
+        private static UnitPlacement Hurt(int column, int row)
         {
-            return new UnitPlacement(Turret(100), 1, new Cell(column, row), true);
+            return new UnitPlacement(Turret(100), 1, new Cell(column, row)).StartingAtHalfHp();
         }
 
         /// <summary>The units the first cast of unit 0 reached with events of this type, which it is the source of.</summary>
@@ -301,7 +301,7 @@ namespace Autobattler.Tests
         // Acolyte at (6, 1): unit 1 is hurt in the front row, unit 2 hurt in the back row.
         private static int[] BackRowShielded(MoveForm form)
         {
-            BattleResult result = Fight(new[] { Place(Body("Acolyte", form), 6, 1), Wounded(3, 2), Wounded(0, 0) }, Place(Turret(), 6, 5));
+            BattleResult result = Fight(new[] { Place(Body("Acolyte", form), 6, 1), Hurt(3, 2), Hurt(0, 0) }, Place(Turret(), 6, 5));
             return ReachedAtFirstCast(result, BattleEventType.ShieldApplied);
         }
 
@@ -326,8 +326,8 @@ namespace Autobattler.Tests
         // Unit 0 at (6, 2): unit 1 at (3, 1) is the most hurt; unit 2 next to it at (3, 0), unit 3 far off.
         private static int[] ReachedAroundTheHurt(string unit, MoveForm form, BattleEventType type, bool secondWounded)
         {
-            UnitPlacement second = secondWounded ? Wounded(3, 0) : Place(Turret(), 3, 0);
-            BattleResult result = Fight(new[] { Place(Body(unit, form), 6, 2), Wounded(3, 1), second, Place(Turret(), 0, 0) }, Place(Turret(), 6, 5));
+            UnitPlacement second = secondWounded ? Hurt(3, 0) : Place(Turret(), 3, 0);
+            BattleResult result = Fight(new[] { Place(Body(unit, form), 6, 2), Hurt(3, 1), second, Place(Turret(), 0, 0) }, Place(Turret(), 6, 5));
             return ReachedAtFirstCast(result, type);
         }
 
@@ -352,7 +352,7 @@ namespace Autobattler.Tests
         // Priest at (3, 0), at full HP: units 1 and 2 are hurt in its lane, unit 3 hurt elsewhere.
         private static BattleResult LifelineFight(MoveForm form)
         {
-            return Fight(new[] { Place(Body("Priest", form), 3, 0), Wounded(3, 1), Wounded(3, 2), Wounded(0, 0) }, Place(Turret(), 6, 5));
+            return Fight(new[] { Place(Body("Priest", form), 3, 0), Hurt(3, 1), Hurt(3, 2), Hurt(0, 0) }, Place(Turret(), 6, 5));
         }
 
         [Test]

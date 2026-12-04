@@ -168,7 +168,6 @@ namespace Autobattler
         private UnitDisplayState state;
         private int maxHp;
         private int maxMana;
-        private bool isWounded;
         private Color teamColor;
         private Vector3 startPosition;
         private Vector3 bodyRestScale;
@@ -226,10 +225,8 @@ namespace Autobattler
         public float HitLandsAt { get; private set; } = float.NegativeInfinity;
 
         /// <param name="maxMana">The mana needed to cast, or 0 for a unit with no ability (no mana bar).</param>
-        /// <param name="isWounded">A Wounded unit shows its mark and starts at half HP.</param>
-        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, bool isWounded = false, CharacterLook character = default, bool facesLeft = false, Sprite portraitSprite = null)
+        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, CharacterLook character = default, bool facesLeft = false, Sprite portraitSprite = null)
         {
-            this.isWounded = isWounded;
             teamColor = color;
             this.maxHp = maxHp;
             this.maxMana = maxMana;
@@ -291,7 +288,7 @@ namespace Autobattler
             bodyRestScale = visualRoot.localScale;
             bodyRestPosition = visualRoot.localPosition;
             shownFlash = -1f;
-            bars.Initialize(rank, maxHp, maxMana, isWounded);
+            bars.Initialize(rank, maxHp, maxMana);
             ResetToStart();
         }
 
@@ -311,7 +308,7 @@ namespace Autobattler
         /// <summary>Puts the unit back on its starting cell with full HP, no mana, no status and no running animation, ready to replay the fight.</summary>
         public void ResetToStart()
         {
-            state = new UnitDisplayState(maxHp, maxMana, isWounded);
+            state = new UnitDisplayState(maxHp, maxMana);
             isStunned = false;
             isFrozen = false;
             isHexed = false;

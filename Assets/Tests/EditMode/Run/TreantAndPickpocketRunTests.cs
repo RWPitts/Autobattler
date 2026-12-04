@@ -53,12 +53,12 @@ namespace Autobattler.Run.Tests
         }
 
         [TestCase(FightOutcome.Win, 7 + 3)]
-        [TestCase(FightOutcome.Draw, 5 + 3)]
-        [TestCase(FightOutcome.Loss, 5 + 3)]
-        public void StolenGoldIsPaidWithTheIncomeAfterAWinADrawOrALoss(FightOutcome outcome, int paid)
+        [TestCase(FightOutcome.Loss, 0)]
+        public void StolenGoldIsPaidWithTheIncomeAfterAWinOnly(FightOutcome outcome, int paid)
         {
             RunState run = NewRun();
             run.MoveTo(run.Choices[0]);
+            PlaceUnit(run, BoardSlot(0));
             int before = run.Prep.Gold;
 
             Assert.That(run.ResolveFight(outcome, null, 3), Is.EqualTo(RunResult.Ok));
@@ -67,18 +67,16 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheBossPaysNoStolenGoldForALossOrADrawButPaysItForAWin()
+        public void TheBossPaysNoStolenGoldForALossButPaysItForAWin()
         {
-            foreach (FightOutcome outcome in new[] { FightOutcome.Loss, FightOutcome.Draw })
-            {
-                RunState run = NewRun();
-                GoToBoss(run);
-                int before = run.Prep.Gold;
+            RunState run = NewRun();
+            GoToBoss(run);
+            PlaceUnit(run, BoardSlot(0));
+            int before = run.Prep.Gold;
 
-                run.ResolveFight(outcome, null, 4);
+            run.ResolveFight(FightOutcome.Loss, null, 4);
 
-                Assert.That(run.Prep.Gold, Is.EqualTo(before), outcome + " at the boss pays nothing, stolen gold included");
-            }
+            Assert.That(run.Prep.Gold, Is.EqualTo(before), "a loss at the boss pays nothing, stolen gold included");
 
             RunState won = NewRun();
             GoToBoss(won);
@@ -86,19 +84,15 @@ namespace Autobattler.Run.Tests
 
             won.ResolveFight(FightOutcome.Win, null, 4);
 
-            Assert.That(won.Prep.Gold, Is.EqualTo(goldBefore + RunRules.FightGold(RunRules.BOSS_FLOOR, FightOutcome.Win, true) + 4));
+            Assert.That(won.Prep.Gold, Is.EqualTo(goldBefore + RunRules.FightGold(RunRules.BOSS_FLOOR, FightOutcome.Win) + 4));
         }
 
-        [TestCase(0, FightOutcome.Win, false, 0)]
-        [TestCase(5, FightOutcome.Win, false, 5)]
-        [TestCase(5, FightOutcome.Loss, false, 5)]
-        [TestCase(5, FightOutcome.Draw, false, 5)]
-        [TestCase(5, FightOutcome.Win, true, 5)]
-        [TestCase(5, FightOutcome.Loss, true, 0)]
-        [TestCase(5, FightOutcome.Draw, true, 0)]
-        public void ThePickpocketPayFollowsTheBossNoGoldRule(int stolen, FightOutcome outcome, bool isBoss, int expected)
+        [TestCase(0, FightOutcome.Win, 0)]
+        [TestCase(5, FightOutcome.Win, 5)]
+        [TestCase(5, FightOutcome.Loss, 0)]
+        public void ThePickpocketPayFollowsTheNoGoldForALossRule(int stolen, FightOutcome outcome, int expected)
         {
-            Assert.That(RunRules.PickpocketPay(stolen, outcome, isBoss), Is.EqualTo(expected));
+            Assert.That(RunRules.PickpocketPay(stolen, outcome), Is.EqualTo(expected));
         }
 
         [Test]
@@ -108,7 +102,8 @@ namespace Autobattler.Run.Tests
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(3, 0), 1, "Keeper");
             var treant = new UnitDefinition("Treant", 40, 1, critEvery: 0);
-            var keeper = new UnitDefinition("Keeper", 100000, 1, attackRange: 6, critEvery: 0, maxMana: 10, ability: new AbilityDefinition("Summon", AbilityTargeting.Self, AbilityEffect.Summon(treant)));
+            // The Keeper hits hard enough that the Shooter falls to sudden death before it does.
+            var keeper = new UnitDefinition("Keeper", 100000, 2000, attackRange: 6, critEvery: 0, maxMana: 10, ability: new AbilityDefinition("Summon", AbilityTargeting.Self, AbilityEffect.Summon(treant)));
             TeamSetup teamA = run.Prep.BuildTeam((id, form) => keeper);
             var teamB = new TeamSetup(new[] { new UnitPlacement(new UnitDefinition("Shooter", 100000, 30, attackRange: 6, critEvery: 0, passive: UnitPassive.Deadeye), 1, new Cell(3, 5)) });
 

@@ -70,7 +70,6 @@ namespace Autobattler.Run
                 unitId = unit.Entry.Id,
                 rank = unit.Rank,
                 xp = unit.Xp,
-                wounded = unit.IsWounded,
                 onBench = slot.IsBench,
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,

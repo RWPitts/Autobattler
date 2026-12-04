@@ -174,7 +174,19 @@ namespace Autobattler.Run.Tests
 
             Assert.That(FightOutcomes.Of(BattleEngine.Simulate(1, Alone(strong, 2), Alone(weak, 3))), Is.EqualTo(FightOutcome.Win));
             Assert.That(FightOutcomes.Of(BattleEngine.Simulate(1, Alone(weak, 2), Alone(strong, 3))), Is.EqualTo(FightOutcome.Loss));
-            Assert.That(FightOutcomes.Of(BattleEngine.Simulate(1, nobody, nobody)), Is.EqualTo(FightOutcome.Draw));
+            Assert.That(FightOutcomes.Of(BattleEngine.Simulate(1, nobody, nobody)), Is.EqualTo(FightOutcome.Loss), "a draw is a loss");
+        }
+
+        [Test]
+        public void TwoSidesFallingToSuddenDeathOnTheSameTickIsALoss()
+        {
+            UnitDefinition wall = new UnitDefinition("Wall", 1000, 1, armor: 1000, attackRange: 6);
+
+            BattleResult result = BattleEngine.Simulate(1, Alone(wall, 2), Alone(wall, 3));
+
+            Assert.That(result.Winner, Is.EqualTo(BattleWinner.Draw));
+            Assert.That(result.EndTick, Is.GreaterThan(SimulationRules.SUDDEN_DEATH_START_TICKS));
+            Assert.That(FightOutcomes.Of(result), Is.EqualTo(FightOutcome.Loss));
         }
 
         private static TeamSetup Alone(UnitDefinition unit, int row)

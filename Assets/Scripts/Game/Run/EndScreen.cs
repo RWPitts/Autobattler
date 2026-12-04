@@ -106,7 +106,6 @@ namespace Autobattler
             AddStat(GameText.Format("end.stops_travelled", run.FloorReached, RunRules.BOSS_FLOOR));
             AddStat(GameText.Format("end.fights_won", run.FightsWon));
             AddStat(GameText.Format("end.fights_lost", run.FightsLost));
-            AddStat(GameText.Format("end.fights_drawn", run.FightsDrawn));
             screen.style.display = DisplayStyle.Flex;
 
             sounds.Play(isWin ? SoundCue.RunVictory : SoundCue.RunDefeat);

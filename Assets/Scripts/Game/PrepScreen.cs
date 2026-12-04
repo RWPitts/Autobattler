@@ -87,7 +87,7 @@ namespace Autobattler
             threatLine = new ThreatLine(root);
 
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
-            var commands = new PrepCommands(loop.State, loop.Run, toast);
+            var commands = new PrepCommands(loop.State, toast);
             selection = new UnitSelection();
             board = new BoardPicker(root, worldCamera);
             focus = new BoardFocus();

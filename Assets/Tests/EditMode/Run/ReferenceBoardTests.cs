@@ -100,14 +100,14 @@ namespace Autobattler.Run.Tests
         public void ATallyWinsWithAMajorityOfTheTrials()
         {
             var tally = new TrialTally();
-            tally = tally.Add(FightOutcome.Win).Add(FightOutcome.Draw).Add(FightOutcome.Win);
+            tally = tally.Add(FightOutcome.Win).Add(FightOutcome.Loss).Add(FightOutcome.Win);
             Assert.That(tally.IsWon, Is.False);
 
             tally = tally.Add(FightOutcome.Win);
 
             Assert.That(tally.IsWon, Is.True);
-            Assert.That((tally.Wins, tally.Draws, tally.Losses), Is.EqualTo((3, 1, 0)));
-            Assert.That(tally.ToString(), Is.EqualTo("3-0-1"));
+            Assert.That((tally.Wins, tally.Draws, tally.Losses), Is.EqualTo((3, 0, 1)));
+            Assert.That(tally.ToString(), Is.EqualTo("3-1"));
         }
     }
 }

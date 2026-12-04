@@ -7,12 +7,11 @@ namespace Autobattler.Run
     public sealed class OwnedUnit
     {
         /// <param name="branch">The promotion branch it already picked (a restored unit), or None.</param>
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, bool isWounded = false, PromotionBranch branch = PromotionBranch.None)
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, PromotionBranch branch = PromotionBranch.None)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
-            IsWounded = isWounded;
             Branch = branch;
         }
 
@@ -27,9 +26,6 @@ namespace Autobattler.Run
 
         /// <summary>All the XP the unit stands for, which a copy hands over when it trains another unit.</summary>
         public int TotalXp => UnitXp.Total(Rank, Xp);
-
-        /// <summary>A Wounded unit starts its next fight at half HP. It stays Wounded (also on the bench) until it has fought once or is healed.</summary>
-        public bool IsWounded { get; private set; }
 
         /// <summary>The promotion branch the unit picked, or None. It stays with the unit through training and falling.</summary>
         public PromotionBranch Branch { get; private set; }
@@ -47,16 +43,6 @@ namespace Autobattler.Run
         internal void Promote(PromotionBranch branch)
         {
             Branch = branch;
-        }
-
-        internal void Wound()
-        {
-            IsWounded = true;
-        }
-
-        internal void Heal()
-        {
-            IsWounded = false;
         }
 
         /// <summary>Gives XP, ranking the unit up as often as it earns; returns how many ranks it gained.</summary>

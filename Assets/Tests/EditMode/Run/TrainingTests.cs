@@ -263,7 +263,7 @@ namespace Autobattler.Run.Tests
 
             prep.CompleteFight(FightOutcome.Loss);
             Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(2));
-            prep.CompleteFight(FightOutcome.Draw);
+            prep.CompleteFight(FightOutcome.Loss);
             Assert.That(prep.Roster.Get(Board(3, 0)).Rank, Is.EqualTo(2), "4 XP in all reaches rank 2");
             Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(0));
             prep.CompleteFight(FightOutcome.Win);
@@ -293,11 +293,11 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep();
             prep.AcquireUnit(Entry(prep), 1, 0);
             MoveOk(prep, Bench(0), Board(3, 0));
-            prep.CompleteFight(FightOutcome.Draw);
+            prep.CompleteFight(FightOutcome.Loss);
             var reports = new System.Collections.Generic.List<(Slot, int)>();
             prep.OnRankedUp += (slot, rank) => reports.Add((slot, rank));
 
-            prep.CompleteFight(FightOutcome.Draw);
+            prep.CompleteFight(FightOutcome.Loss);
 
             Assert.That(reports, Is.EqualTo(new[] { (Board(3, 0), 2) }));
         }

@@ -138,16 +138,14 @@ namespace Autobattler.Run.Tests
         [Test]
         public void OnlyAnEliteWinEarnsAReward()
         {
-            foreach (FightOutcome outcome in new[] { FightOutcome.Draw, FightOutcome.Loss })
-            {
-                RunState run = RunState.Start(Content, 1);
-                GoTo(run, StopType.Elite);
+            RunState run = RunState.Start(Content, 1);
+            GoTo(run, StopType.Elite);
+            PlaceUnit(run, BoardSlot(0));
 
-                run.ResolveFight(outcome);
+            run.ResolveFight(FightOutcome.Loss);
 
-                Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop), outcome.ToString());
-                Assert.That(run.Offers, Is.Empty);
-            }
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep), "a loss is fought again");
+            Assert.That(run.Offers, Is.Empty);
         }
 
         [Test]

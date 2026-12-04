@@ -4,7 +4,7 @@ using static Autobattler.Run.Tests.RunTestPlay;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Hearts, wounds and a pending Fallen step survive a save, so quitting on the Fallen screen resumes there.</summary>
+    /// <summary>Hearts and a pending Fallen step survive a save, so quitting on the Fallen screen resumes there; saves from before hearts and retries still load.</summary>
     public class RunFallenSaveTests
     {
         private static readonly RunContent Content = RunTestContent.Create(QuietEvent());
@@ -16,13 +16,20 @@ namespace Autobattler.Run.Tests
 
         private static RunState OnTheFallenStep()
         {
-            RunState run = WithHearts(RunState.Start(Content, 1), Content, 6);
+            return OnTheFallenStep(FightOutcome.Loss);
+        }
+
+        /// <summary>A rank 5 and a rank 2 unit fell (3 hearts) with 2 hearts left, so the player must choose.</summary>
+        private static RunState OnTheFallenStep(FightOutcome outcome)
+        {
+            RunState run = WithHearts(RunState.Start(Content, 1), Content, 2);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0), 5);
             PlaceUnit(run, BoardSlot(1), 2);
             PlaceUnit(run, BoardSlot(2), 1);
-            PlaceUnit(run, Slot.Bench(4), 3).Wound();
-            run.ResolveFight(FightOutcome.Loss, new[] { BoardSlot(0), BoardSlot(1) });
+            PlaceUnit(run, Slot.Bench(4), 3);
+            run.ResolveFight(outcome, new[] { BoardSlot(0), BoardSlot(1) });
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.Fallen));
             return run;
         }
 
@@ -32,21 +39,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void HeartsAndWoundsOnTheBoardAndTheBenchComeBack()
+        public void TheHeartsLeftAfterAPaidFightComeBack()
         {
             RunState run = WithHearts(RunState.Start(Content, 1), Content, 7);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0));
             PlaceUnit(run, BoardSlot(1));
-            PlaceUnit(run, Slot.Bench(2)).Wound();
             run.ResolveFight(FightOutcome.Win, new[] { BoardSlot(1) });
 
             RunState loaded = Reload(run);
 
-            Assert.That(loaded.Hearts, Is.EqualTo(7));
-            Assert.That(loaded.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.False);
-            Assert.That(loaded.Prep.Roster.Get(BoardSlot(1)).IsWounded, Is.True);
-            Assert.That(loaded.Prep.Roster.Get(Slot.Bench(2)).IsWounded, Is.True);
+            Assert.That(loaded.Hearts, Is.EqualTo(6));
+            Assert.That(loaded.Prep.Roster.Get(BoardSlot(1)), Is.Not.Null);
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
         }
 
@@ -65,7 +69,6 @@ namespace Autobattler.Run.Tests
             Assert.That(loaded.Fallen[0].Choice, Is.EqualTo(FallenChoice.BringBack));
             Assert.That(loaded.Fallen[1].Choice, Is.EqualTo(FallenChoice.Undecided));
             Assert.That(loaded.Hearts, Is.EqualTo(run.Hearts), "hearts already paid stay paid");
-            Assert.That(loaded.Prep.Roster.Get(Slot.Bench(4)).IsWounded, Is.True);
             Assert.That(loaded.CurrentGroup, Is.Not.Null);
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
         }
@@ -83,9 +86,40 @@ namespace Autobattler.Run.Tests
                 Assert.That(state.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
             }
 
-            Assert.That(loaded.Phase, Is.EqualTo(RunPhase.ChooseStop));
-            Assert.That(loaded.Prep.Roster.Get(BoardSlot(0)).IsWounded, Is.False);
+            Assert.That(loaded.Phase, Is.EqualTo(RunPhase.Prep), "the lost stop is fought again");
             Assert.That(Json(loaded), Is.EqualTo(Json(run)));
+        }
+
+        [Test]
+        public void AFallenStepAfterAWinStillGoesOnLikeAWinAfterALoad()
+        {
+            RunState loaded = Reload(OnTheFallenStep(FightOutcome.Win));
+
+            loaded.BringBack(0);
+            loaded.LetGo(1);
+
+            Assert.That(loaded.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
+            Assert.That(loaded.Phase, Is.EqualTo(RunPhase.ChooseStop));
+        }
+
+        [Test]
+        public void AnOldSaveWithWoundsDrawsAndAPastFallenStepStillLoadsAndPlaysOn()
+        {
+            RunState run = OnTheFallenStep();
+            string json = Json(run)
+                .Replace("\"xp\":", "\"wounded\":true,\"xp\":")
+                .Replace("\"fightsLost\":", "\"fightsDrawn\":3,\"hadFallenStep\":true,\"fightsLost\":")
+                .Replace(",\"fallenAfterWin\":false", string.Empty);
+            Assert.That(json, Does.Contain("\"wounded\":true").And.Contain("\"fightsDrawn\":3").And.Not.Contain("fallenAfterWin"));
+
+            RunState loaded = LoadFromJson(Content, json);
+
+            Assert.That(Json(loaded), Is.EqualTo(Json(run)), "the old fields are ignored");
+            Assert.That(Json(loaded), Does.Not.Contain("wounded").And.Not.Contain("fightsDrawn").And.Not.Contain("hadFallenStep"));
+            loaded.BringBack(0);
+            loaded.LetGo(1);
+            Assert.That(loaded.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
+            Assert.That(loaded.Phase, Is.EqualTo(RunPhase.Prep), "an old Fallen step always followed a loss");
         }
 
         [Test]

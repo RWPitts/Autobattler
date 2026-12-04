@@ -132,14 +132,14 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void ATeamWithALivingTreantHasNotLost()
         {
-            // The Keeper dies at tick 30, the tick it casts; its treant (which cannot be hurt) keeps the team in the fight to the time limit.
+            // The Keeper dies at tick 30, the tick it casts; its treant (which the hitter can't hurt) keeps the team in the fight until sudden death.
             UnitDefinition keeper = Keeper(Treant(maxHp: TestUnits.BIG_HP), maxHp: 50);
             BattleResult result = Fight(TeamOf(Place(keeper, 3, 0)), TeamOf(Place(Hitter(30), 3, 5)));
 
             Assert.That(EventsOf(result, BattleEventType.Died, KEEPER).Count, Is.EqualTo(1));
             Assert.That(Summons(result).Count, Is.EqualTo(1));
-            Assert.That(result.Winner, Is.EqualTo(BattleWinner.Draw));
-            Assert.That(result.EndTick, Is.EqualTo(SimulationRules.MAX_TICKS));
+            Assert.That(result.Winner, Is.Not.EqualTo(BattleWinner.TeamB));
+            Assert.That(result.EndTick, Is.GreaterThan(SimulationRules.SUDDEN_DEATH_START_TICKS));
         }
 
         [Test]

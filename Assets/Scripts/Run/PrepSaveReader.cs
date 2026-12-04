@@ -103,7 +103,7 @@ namespace Autobattler.Run
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, saved.wounded, (PromotionBranch)saved.branch));
+            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch));
         }
 
         private static bool Contains(IReadOnlyList<UnitClass> classes, UnitClass unitClass)

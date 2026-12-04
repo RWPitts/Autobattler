@@ -96,9 +96,10 @@ namespace Autobattler.Simulation.Tests
 
             BattleResult result = Fight(TeamOf(Place(healer, 3, 0)), TeamOf(Place(enemy, 3, 5)));
 
-            Assert.That(EventsOf(result, BattleEventType.Cast, 0), Is.Empty);
-            Assert.That(EventsOf(result, BattleEventType.Attacked, 0).Count, Is.GreaterThan(10));
-            Assert.That(result.Units[0].Mana, Is.EqualTo(10));
+            // Sudden death hurts everyone in the end, so only the time before it counts.
+            int suddenDeath = SimulationRules.SUDDEN_DEATH_START_TICKS;
+            Assert.That(EventsOf(result, BattleEventType.Cast, 0).Where(e => e.Tick < suddenDeath), Is.Empty);
+            Assert.That(EventsOf(result, BattleEventType.Attacked, 0).Count(e => e.Tick < suddenDeath), Is.GreaterThan(10));
         }
 
         [Test]

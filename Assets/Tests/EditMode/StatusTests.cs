@@ -27,8 +27,10 @@ namespace Autobattler.Simulation.Tests
             Assert.That(attackTicks.Contains(490), Is.True);
             Assert.That(attackTicks.Contains(601), Is.True, "acts again on the tick after the stun ends");
 
-            // 35 attacks (+10 each) and 40 hits from the other attacker (+5 each), the 5 taken while stunned included.
-            Assert.That(result.Units[2].Mana, Is.EqualTo(35 * 10 + 40 * 5));
+            // +10 for each attack and +5 for each hit taken, the 5 hits taken while stunned included.
+            var hitTicks = EventsOf(result, BattleEventType.Damaged, 2).Select(e => e.Tick).ToList();
+            Assert.That(hitTicks.Count(t => t > 500 && t <= 600), Is.EqualTo(5), "hits taken while stunned");
+            Assert.That(result.Units[2].Mana, Is.EqualTo(attackTicks.Count * 10 + hitTicks.Count * 5));
         }
 
         [Test]

@@ -70,10 +70,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ABossRetryPrepComesBackWithNoRollsAndNoThrow()
+        public void ARetryPrepComesBackWithNoRollsAndNoThrow()
         {
             PrepState prep = NewDicePrep();
-            prep.CompleteFight(FightOutcome.Loss, grantRolls: false);
+            prep.CompleteLostTry();
 
             PrepState loaded = Restored(prep);
 

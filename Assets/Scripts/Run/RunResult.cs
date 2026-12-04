@@ -24,10 +24,10 @@ namespace Autobattler.Run
         NotEnoughHearts,
         /// <summary>There is no unit in that slot.</summary>
         EmptySlot,
-        /// <summary>The unit in that slot is not Wounded, so there is nothing to heal.</summary>
-        NotWounded,
         /// <summary>A unit that fell has not been brought back or let go yet, so the Fallen step can't be confirmed.</summary>
         FallenUndecided,
+        /// <summary>A unit chosen to be let go could still be brought back with the hearts left, so the Fallen step can't be confirmed.</summary>
+        MustBringBack,
         /// <summary>The choice is not one the action allows (a class or faces a carve can't take).</summary>
         InvalidChoice,
     }

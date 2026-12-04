@@ -50,7 +50,7 @@ namespace Autobattler
 
         private static UnitPlacement At(UnitPlacement placement, Cell cell)
         {
-            return new UnitPlacement(placement.Definition, placement.Rank, cell, placement.IsWounded, placement.Gear);
+            return new UnitPlacement(placement.Definition, placement.Rank, cell, placement.Gear);
         }
     }
 }

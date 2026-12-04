@@ -46,6 +46,9 @@ namespace Autobattler.Run
         /// <summary>Raised after <see cref="OnChanged"/> when a claimed or received unit (<see cref="ClaimFace"/>, <see cref="AcquireUnit"/>) took a bench slot.</summary>
         public event Action<Slot> OnUnitJoined;
 
+        /// <summary>Raised after <see cref="OnChanged"/> when a unit was released (<see cref="ReleaseUnit"/>), with the unit as it was; a run gives hearts back for it.</summary>
+        public event Action<OwnedUnit> OnUnitReleased;
+
         /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>), so a screen can show what happened.</summary>
         public event Action<TrainInfo> OnTrained;
 
@@ -178,7 +181,7 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
-        /// <summary>Releases the unit in a slot: it leaves the party and gives nothing back.</summary>
+        /// <summary>Releases the unit in a slot: it leaves the party and gives no gold back (<see cref="OnUnitReleased"/> lets a run refund hearts).</summary>
         public PrepResult ReleaseUnit(Slot slot)
         {
             PrepResult check = Roster.Validate(slot);
@@ -195,6 +198,7 @@ namespace Autobattler.Run
 
             roster.Remove(slot);
             NotifyChanged();
+            OnUnitReleased?.Invoke(unit);
             return PrepResult.Ok;
         }
 
@@ -317,13 +321,12 @@ namespace Autobattler.Run
         /// <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their first throw. Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
         /// different amounts.
         /// </summary>
-        /// <param name="grantRolls">False gives no rolls for the next prep (a boss retry).</param>
-        public void CompleteFight(FightOutcome outcome, bool grantRolls = true)
+        public void CompleteFight(FightOutcome outcome)
         {
             int levelBefore = party.Level;
             party.AddXp(RunRules.FIGHT_XP);
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
-            dice.StartRolls(grantRolls ? RunRules.DICE_ROLLS_PER_PREP : 0, party.Level);
+            dice.StartRolls(RunRules.DICE_ROLLS_PER_PREP, party.Level);
 
             NotifyChanged();
             RaiseIfLeveledUp(levelBefore);
@@ -333,6 +336,13 @@ namespace Autobattler.Run
             }
 
             RaiseIfThrown();
+        }
+
+        /// <summary>Call after a run's lost try instead of <see cref="CompleteFight"/>: it gives nothing, no XP and no rolls, so the retry's prep has no dice to throw.</summary>
+        public void CompleteLostTry()
+        {
+            dice.StartRolls(0, party.Level);
+            NotifyChanged();
         }
 
         public void AddGold(int amount)

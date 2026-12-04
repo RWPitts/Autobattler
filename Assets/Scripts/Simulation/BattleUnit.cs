@@ -20,7 +20,7 @@ namespace Autobattler.Simulation
 
             MaxHp = gear.RaiseByPercent(ScaleByRank(Definition.MaxHp), GearStat.MaxHp);
             AttackDamage = gear.RaiseByPercent(ScaleByRank(Definition.AttackDamage), GearStat.AttackDamage);
-            Hp = placement.IsWounded ? SimulationRules.WoundedStartHp(MaxHp) : MaxHp;
+            Hp = placement.StartsAtHalfHp ? Math.Max(1, MaxHp / 2) : MaxHp;
             IsAlive = true;
 
             BaseAttackInterval = Math.Max(1, (int)((long)Definition.AttackInterval * 100 / (100 + gear.Get(GearStat.AttackSpeed))));

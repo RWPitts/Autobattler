@@ -235,7 +235,7 @@ namespace Autobattler
 
                 Color color = unit.Team == Team.TeamA ? teamAColor : teamBColor;
                 int maxMana = unit.Definition.Ability != null ? unit.Definition.MaxMana : 0;
-                view.Initialize(start.Sprite, color, unit.Rank, unit.MaxHp, maxMana, start.IsWounded, start.Character, start.FacesLeft, start.PortraitSprite);
+                view.Initialize(start.Sprite, color, unit.Rank, unit.MaxHp, maxMana, start.Character, start.FacesLeft, start.PortraitSprite);
                 view.FollowPlaybackClock();
                 if (unit.IsSummoned)
                 {
@@ -262,7 +262,7 @@ namespace Autobattler
                 }
             }
 
-            return new UnitStart(asset != null ? asset.BodySprite : null, cell, false, asset != null ? asset.Effects : default, null, asset != null ? asset.Character : default, summoner.FacesLeft, asset != null ? asset.PortraitSprite : null);
+            return new UnitStart(asset != null ? asset.BodySprite : null, cell, asset != null ? asset.Effects : default, null, asset != null ? asset.Character : default, summoner.FacesLeft, asset != null ? asset.PortraitSprite : null);
         }
 
         private void AdvanceViews()

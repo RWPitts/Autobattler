@@ -5,7 +5,8 @@ namespace Autobattler.Simulation
     /// <summary>
     /// The fight loop. A fight is a pure function of (seed, team A, team B). Each tick every unit decides from
     /// the same snapshot, then casts and attacks queue their effects, steps are taken, all damage and healing
-    /// land, and only then do deaths resolve; last, the tick's events fire ability gear.
+    /// land, sudden death takes its share (from 30 seconds), and only then do deaths resolve; last, the tick's events fire
+    /// ability gear.
     /// </summary>
     public sealed class BattleEngine
     {
@@ -93,6 +94,7 @@ namespace Autobattler.Simulation
 
             FlankCharge.CheckSteps(state, pending, intents);
             pending.ApplyAll();
+            SuddenDeath.Pulse(state);
             RimeBursts.Trigger(state);
             CastTriggers.Check(state);
             RageRules.Announce(state);
@@ -235,7 +237,7 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>The winner once a side has no living units (a draw if both fell this tick); null while both fight on.</summary>
+        /// <summary>The winner once a side has no living units (a draw if both fell this tick, which the run counts as a loss); null while both fight on.</summary>
         private BattleWinner? FindWinner()
         {
             bool teamAAlive = state.HasLivingUnits(Team.TeamA);

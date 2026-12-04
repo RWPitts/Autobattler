@@ -34,9 +34,9 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void ItComparesHpNotTheFractionOfMaxHp()
         {
-            // A Wounded 400 HP statue is at 200 HP (half) and a full 150 HP statue is at 150 HP (all of it): the 150 is the fewest.
+            // A 400 HP statue started at half is at 200 HP (half) and a full 150 HP statue is at 150 HP (all of it): the 150 is the fewest.
             TeamSetup teamA = TeamOf(Place(Sniper(damage: 1), 3, 0));
-            var wounded = new UnitPlacement(Statue(maxHp: 400), 1, new Cell(3, 3), true);
+            var wounded = new UnitPlacement(Statue(maxHp: 400), 1, new Cell(3, 3)).StartingAtHalfHp();
             TeamSetup teamB = TeamOf(wounded, Place(Statue(maxHp: 150), 3, 5));
 
             BattleResult result = Fight(teamA, teamB);
@@ -84,9 +84,9 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void ADeadeyeDealsDoubleDamageBelowThirtyPercentOfMaxHp()
         {
-            // A 1000 HP statue Wounded to 500 takes 100 a hit: 500, 400, 300 (exactly 30%: not below), then 200 is below: a double hit of 200.
+            // A 1000 HP statue started at half, 500, takes 100 a hit: 500, 400, 300 (exactly 30%: not below), then 200 is below: a double hit of 200.
             TeamSetup teamA = TeamOf(Place(Sniper(damage: 100), 3, 0));
-            TeamSetup teamB = TeamOf(new UnitPlacement(Statue(maxHp: 1000), 1, new Cell(3, 3), true));
+            TeamSetup teamB = TeamOf(new UnitPlacement(Statue(maxHp: 1000), 1, new Cell(3, 3)).StartingAtHalfHp());
 
             BattleResult result = Fight(teamA, teamB);
 
@@ -100,7 +100,7 @@ namespace Autobattler.Simulation.Tests
         public void TheDoubleDamageIsCutByArmorLikeAnyOther()
         {
             TeamSetup teamA = TeamOf(Place(Sniper(damage: 100), 3, 0));
-            TeamSetup teamB = TeamOf(new UnitPlacement(Statue(maxHp: 1000, armor: 100), 1, new Cell(3, 3), true));
+            TeamSetup teamB = TeamOf(new UnitPlacement(Statue(maxHp: 1000, armor: 100), 1, new Cell(3, 3)).StartingAtHalfHp());
 
             BattleResult result = Fight(teamA, teamB);
 
@@ -113,7 +113,7 @@ namespace Autobattler.Simulation.Tests
         public void AnOrdinaryShooterDealsNoDoubleDamage()
         {
             var shooter = new UnitDefinition("Shooter", TestUnits.BIG_HP, 100, attackRange: 6, critEvery: 0);
-            TeamSetup teamB = TeamOf(new UnitPlacement(Statue(maxHp: 1000), 1, new Cell(3, 3), true));
+            TeamSetup teamB = TeamOf(new UnitPlacement(Statue(maxHp: 1000), 1, new Cell(3, 3)).StartingAtHalfHp());
 
             BattleResult result = Fight(TeamOf(Place(shooter, 3, 0)), teamB);
 

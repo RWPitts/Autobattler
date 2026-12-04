@@ -51,20 +51,19 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void FightsThatNobodyWinsEndInADrawAtTheTimeLimit()
+        public void FightsThatNobodyCanWinEndBySuddenDeathBeforeTheSafetyCap()
         {
             var wall = TestUnits.Melee(attackDamage: 1, armor: 1000);
 
             BattleResult result = Fight(TeamOf(Place(wall, 3, 2)), TeamOf(Place(wall, 3, 3)));
 
-            Assert.That(result.Winner, Is.EqualTo(BattleWinner.Draw));
-            Assert.That(result.EndTick, Is.EqualTo(SimulationRules.MAX_TICKS));
-            Assert.That(SimulationRules.MAX_TICKS, Is.EqualTo(800));
-            Assert.That(result.Units.All(u => u.IsAlive), Is.True);
+            Assert.That(SimulationRules.MAX_TICKS, Is.EqualTo(1200));
+            Assert.That(result.Winner, Is.EqualTo(BattleWinner.Draw), "both walls fall on the same pulse");
+            Assert.That(result.EndTick, Is.GreaterThan(SimulationRules.SUDDEN_DEATH_START_TICKS).And.LessThan(SimulationRules.MAX_TICKS));
             BattleEvent last = result.Events[result.Events.Count - 1];
             Assert.That(last.Type, Is.EqualTo(BattleEventType.FightEnded));
-            Assert.That(last.Tick, Is.EqualTo(SimulationRules.MAX_TICKS));
-            Assert.That(result.Events.Max(e => e.Tick), Is.EqualTo(SimulationRules.MAX_TICKS));
+            Assert.That(last.Tick, Is.EqualTo(result.EndTick));
+            Assert.That(result.Events.Max(e => e.Tick), Is.EqualTo(result.EndTick));
         }
 
         [Test]

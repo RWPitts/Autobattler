@@ -22,8 +22,8 @@ namespace Autobattler.Tests
             var wearerGear = new[] { Piece("mana_vial"), Piece("hexbound_tome"), Piece("kinship_band") };
             var teamA = new TeamSetup(new[]
             {
-                new UnitPlacement(Unit("stormcaller"), 2, new Cell(3, 1), false, wearerGear),
-                new UnitPlacement(Unit("frostcaller"), 2, new Cell(3, 2), false, new[] { Piece("mana_vial"), Piece("wardens_sigil"), Piece("emberheart_aegis") }),
+                new UnitPlacement(Unit("stormcaller"), 2, new Cell(3, 1), wearerGear),
+                new UnitPlacement(Unit("frostcaller"), 2, new Cell(3, 2), new[] { Piece("mana_vial"), Piece("wardens_sigil"), Piece("emberheart_aegis") }),
                 new UnitPlacement(Unit("sharpshooter"), 2, new Cell(2, 0)),
             });
             var teamB = new TeamSetup(new[]

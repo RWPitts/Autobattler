@@ -180,7 +180,7 @@ namespace Autobattler
             SpawnOwnUnits();
             foreach (PlacementEntry placement in loop.Enemy.Placements)
             {
-                Spawn(placement.Unit, placement.Rank, placement.Cell, loop.EnemyColor, false, true);
+                Spawn(placement.Unit, placement.Rank, placement.Cell, loop.EnemyColor, true);
             }
 
             hoveredCell = null;
@@ -197,19 +197,19 @@ namespace Autobattler
                     OwnedUnit unit = loop.State.Roster.Get(Slot.Board(cell));
                     if (unit != null)
                     {
-                        ownViews[cell] = Spawn(loop.Catalog.Get(unit.Entry.Id), unit.Rank, cell, loop.PlayerColor, unit.IsWounded);
+                        ownViews[cell] = Spawn(loop.Catalog.Get(unit.Entry.Id), unit.Rank, cell, loop.PlayerColor);
                     }
                 }
             }
         }
 
-        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool isWounded = false, bool facesLeft = false)
+        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool facesLeft = false)
         {
             UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(cell), Quaternion.identity, unitsRoot);
             view.name = unit.NameKey + " " + cell.Column + "," + cell.Row;
             UnitDefinition definition = unit.ToDefinition();
             int maxMana = definition.Ability != null ? definition.MaxMana : 0;
-            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, isWounded, unit.Character, facesLeft, unit.PortraitSprite);
+            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, unit.Character, facesLeft, unit.PortraitSprite);
             view.Advance(0f);
             unitViews[cell] = view;
             return view;
