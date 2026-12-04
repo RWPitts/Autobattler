@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.8)
+# Game Design Document: Shattered Realms (v4.9)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -260,6 +260,23 @@ play-testing, where most fights ended in a loss or a draw)
     The run starts with 30 hearts, a camp gives 10, and releasing a unit gives back its heart cost.
 87. **No draws:** a fight nobody wins counts as a loss. Sudden death from 30 seconds ends fights that would stall.
 
+**v4.9** (decided 2026-12-04: dice that pay)
+
+88. **Hold:** each die has a lock under it. Rethrow (still 2 gold) throws only the unlocked dice; a locked die keeps
+    its face, tier and unit. At least one die stays unlocked, locking is free, and the locks clear on every new throw
+    (a claim, a Pass or a Carve).
+89. **Pairs and triples:** matching class faces in a throw pay out. A **pair:** claiming either matching die gives its
+    unit 1 rank above the recruit rank. A **triple** (the jackpot): the three dice show their class one tier higher
+    (tier 3 stays 3), the claim is 1 rank higher, and it doesn't use up the roll. On the starting dice a throw is a
+    pair 41.7% of the time, a triple 2.8% and all different 55.6%. Carving 2 faces into one class raises its chance to
+    match, and with a pair locked each Rethrow has a 1 in 6 chance of a triple, so gold goes to gear or to chasing
+    jackpots. Combos add power on top of free claims; QA watches this (item 72).
+90. **The throw is a show:** the dice land one after another; the last die tumbles longer when it can complete a combo
+    (a triple after a pair, or a match for a locked die); a combo lights and links the matching dice with a "Pair!" or
+    "Triple!" callout and a rising chime, and a triple flips its units to the higher tier with a burst, a hit-stop and a
+    small shake. A click settles the dice at once. "All different pays gold" was considered and left out: it would pay
+    on most throws and partly refund rethrows.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -290,10 +307,13 @@ play-testing, where most fights ended in a loss or a draw)
 die is a class: the die rolls a tier at the dice odds for the party level (section 4.1) and shows a unit of that class
 at that tier. Claiming it is free, at the party level's recruit rank. The first prep has 7 rolls, every later prep 3, and the prep after a lost try none. A
 roll is one claim or one Pass, and the dice are thrown again after each while rolls are left; Rethrow pays 2 gold for a
-new throw of the same roll, so it keeps the rolls. A camp can Carve: 2 faces of the dice, neither one already that
-class, become one of the run's classes for good. Claims at rank 4 or higher arrive unpromoted, with the badge, like any
-recruit (free copies reach mastery sooner; QA watches this). Faces are classes, so the new class-mates of later Acts
-join the dice by themselves. Every unit releases for 0 gold, since claims are free.
+new throw of the same roll, so it keeps the rolls, and throws only the dice that aren't locked (Hold: a lock under each
+die, free, at least one die unlocked, cleared on every new throw). Matching faces pay out: claiming a die of a **pair**
+gives its unit 1 rank above the recruit rank; a **triple** shows all three units one tier higher (tier 3 stays 3), and
+its claim is 1 rank higher and doesn't use up the roll. A camp can Carve: 2 faces of the dice, neither one already that
+class, become one of the run's classes for good, which also raises that class's chance to match. Claims at rank 4 or
+higher arrive unpromoted, with the badge, like any recruit (free copies reach mastery sooner; QA watches this). Faces
+are classes, so the new class-mates of later Acts join the dice by themselves. Every unit releases for 0 gold, since claims are free.
 
 ### Units and roster
 
@@ -620,12 +640,14 @@ All numbers are placeholders until the QA pass (item 72).
 
 - The run saves automatically at every stop and after every fight. The start screen offers New Run and Continue.
 - Quitting mid-prep resumes at the start of that prep with the same shop and dice, so reloading can't re-roll them.
+  Dice locks aren't saved: the throw comes back unlocked.
 - The save records the Act (a save without one is in Act 1). Each Act's map comes from the run's seed and the Act.
 - The save records each unit's slots and gear, and the Armory.
 
 ### Teaching and unlocks
 
-- **First run:** systems appear one at a time. Units, the dice and training come first; the gear shop after the first
+- **First run:** systems appear one at a time. Units, the dice (with their locks) and training come first; each
+  dice combo explains itself with a one-line tip the first time it lands; the gear shop after the first
   fights; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
   opens the popup by itself); hearts at the first unit that falls, and the Fallen screen the first time the hearts fall short; higher-end gear at the first elite; Forge
   at the first camp; the blacksmith on the first visit; then traits and threats.
@@ -762,7 +784,7 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 | BENCH (8 slots)                    | ARMORY (unequipped gear)               |
 +------------------------------------+----------------------------------------+
 | DICE: [3 dice] [Rethrow 2g] [Pass] | SHOP: [4 gear cards] [Reroll 2g]       |
-|                                    |       [Freeze] [XP 4g]                 |
+|       [lock][lock][lock]           |       [Freeze] [XP 4g]                 |
 +------------------------------------+----------------------------------------+
 ```
 
@@ -787,8 +809,15 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Gear shop:** 4 normal pieces, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
   refreshes for free after each won fight unless frozen; rerolling clears the freeze. A piece costs its price and sells
   for part of it.
-- **Dice:** the 3 Recruit dice with Rethrow (2g) and Pass (see "Recruiting by dice"). The bench holds 8 units; the
-  Armory holds unequipped gear.
+- **Dice:** the 3 Recruit dice, a lock under each, with Rethrow (2g) and Pass (see "Recruiting by dice"). The bench
+  holds 8 units; the Armory holds unequipped gear.
+- **The throw (item 90):** the dice land one after another (about 0.15s apart), and the last one tumbles about 0.35s
+  longer when it can complete a combo. A combo makes the matching dice glow, links them with a line, and shows a
+  "Pair!" or "Triple!" callout with a chime (one note for a pair, two rising notes for a triple). A triple flips the
+  units to their higher tier with a burst, an 0.08s hit-stop and a small shake, and a claimed combo unit shows
+  "+1 rank" as it flies to the bench. A click during the tumble settles every die; a throw takes about 0.7s at most
+  plus the teaser. New sounds: the lock click, the pair chime and the triple jingle (`Temp_` until real ones). All
+  timings sit on `DiceFeedbackSettings`.
 - **Unit list:** on the right of prep and the map, one row per board unit: its rank and its 1–3 gear slots. Hovering
   a row shows the unit card over the list. Rows take dropped gear and training copies, so on the map the list is where
   gear and training happen.
@@ -942,6 +971,13 @@ Steps 1 to 5.1 are built.
      card's class and origin. Files: `Game/ClassBand.cs`, `ClassText.cs`, `UnitInspector.cs`, the Battle scene.
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
     each.
+5c. **Dice that pay** (v4.9, items 88–90), in 2 hand-offs on Sonnet 5.5 high, each started with its own yes:
+   - **5c.1 Rules:** Hold, pairs and triples (a triple's tier is set after all three faces are rolled, so seeded dice
+     tests may change), the locks in the tray and the one-line combo tips in `Text.csv`. Files: `Run/DiceTray.cs`,
+     `DiceRoller.cs`, `RunRules.cs`, `PrepState.cs`, `Game/DiceTrayView.cs`. Tests: locks, Rethrow with locks, pair
+     and triple claims, a triple keeping the roll.
+   - **5c.2 Feel:** the throw of item 90 on `Game/DiceFeedback.cs` and its settings, with the three new sounds. Then a
+     play-check with the user.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
    possible Act 1 bosses, each with a twist. Enemies are monsters, so the groups draw on the two monster packs (about
    34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
