@@ -4,14 +4,27 @@
     <ui:Style src="Run.uss" />
     <ui:VisualElement name="run-root" class="run-root">
         <ui:VisualElement name="start-screen" class="screen start-screen">
-            <ui:Label name="start-title" class="start-title" picking-mode="Ignore" />
-            <ui:Label name="start-subtitle" class="start-subtitle" picking-mode="Ignore" />
-            <ui:VisualElement name="start-menu" class="start-menu">
-                <ui:Button name="start-new" class="menu-button" />
-                <ui:Button name="start-continue" class="menu-button menu-button--continue" />
-                <ui:Button name="start-options" class="menu-button menu-button--quiet" />
-                <ui:Button name="start-quit" class="menu-button menu-button--quiet" />
-                <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
+            <ui:VisualElement class="start-vignette" picking-mode="Ignore" />
+            <ui:VisualElement class="start-content">
+                <ui:VisualElement class="start-copy">
+                    <ui:Label name="start-title" class="start-title" picking-mode="Ignore" />
+                    <ui:Label name="start-subtitle" class="start-subtitle" picking-mode="Ignore" />
+                    <ui:VisualElement name="start-menu" class="start-menu">
+                        <ui:Button name="start-new" class="menu-button menu-button--primary" />
+                        <ui:Button name="start-continue" class="menu-button menu-button--continue" />
+                        <ui:VisualElement class="start-secondary-actions">
+                            <ui:Button name="start-options" class="menu-button menu-button--quiet" />
+                            <ui:Button name="start-quit" class="menu-button menu-button--quiet" />
+                        </ui:VisualElement>
+                        <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="start-stage" picking-mode="Ignore">
+                    <ui:VisualElement class="start-shard" picking-mode="Ignore" />
+                    <ui:VisualElement class="start-hero start-hero--templar" picking-mode="Ignore" />
+                    <ui:VisualElement class="start-hero start-hero--pyromancer" picking-mode="Ignore" />
+                    <ui:VisualElement class="start-hero start-hero--nightblade" picking-mode="Ignore" />
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="map-screen" class="screen map-screen">

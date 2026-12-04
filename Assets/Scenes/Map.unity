@@ -1171,6 +1171,9 @@ MonoBehaviour:
     arrivalBurstSeconds: 0.6
     arrivalColor: {r: 1, g: 0.827, b: 0.431, a: 1}
     arrivalRingSize: 130
+    previewGap: 30
+    previewMargin: 16
+    previewArrowInset: 34
     enemyColor: {r: 1, g: 0.35, b: 0.35, a: 1}
     playerColor: {r: 0.3, g: 0.55, b: 1, a: 1}
   mapLayout:
@@ -1221,6 +1224,8 @@ MonoBehaviour:
     refusedShakePixels: 8
     floatSeconds: 0.9
     floatPixels: 70
+    chipColor: {r: 0.6, g: 0.53, b: 0.45, a: 1}
+    carveStaggerSeconds: 0.15
   endFeedback:
     bannerPopSeconds: 0.7
     bannerOvershoot: 1.5

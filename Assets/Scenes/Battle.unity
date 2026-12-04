@@ -2007,24 +2007,10 @@ MonoBehaviour:
       deniedColor: {r: 1, g: 0.38, b: 0.38, a: 1}
       highlightFillAlpha: 0.25
     shop:
-      slideSeconds: 0.2
-      staggerSeconds: 0.05
-      slideDistance: 90
-      frostSparkle: {r: 0.8, g: 0.95, b: 1, a: 1}
-      frostSparkleCount: 6
-      frostSparkleSpeed: 260
-      frostSparkleSize: 12
-      frostSparkleSeconds: 0.35
       buttonPopScale: 1.12
       buttonPopSeconds: 0.2
-    sell:
+    release:
       dissolveSeconds: 0.2
-      maxCoins: 5
-      coinSize: 18
-      coinColor: {r: 0.949, g: 0.702, b: 0.239, a: 1}
-      flySeconds: 0.35
-      staggerSeconds: 0.04
-      arcPixels: 70
     train:
       pullSeconds: 0.3
       flashSeconds: 0.25
@@ -2079,6 +2065,27 @@ MonoBehaviour:
       floatPixels: 50
       spentTextColor: {r: 1, g: 0.4, b: 0.45, a: 1}
       gainedTextColor: {r: 1, g: 0.88, b: 0.5, a: 1}
+    dice:
+      tumbleSeconds: 0.22
+      tumbleStaggerSeconds: 0.05
+      tumbleOvershoot: 1.15
+      tumbleDegrees: 120
+      inputDelaySeconds: 0.15
+      dustColor: {r: 0.96, g: 0.92, b: 0.82, a: 0.8}
+      dustCount: 5
+      dustSpeed: 180
+      dustSize: 10
+      dustSeconds: 0.3
+      claimFlySeconds: 0.25
+      claimFlashColor: {r: 1, g: 1, b: 1, a: 0.8}
+      claimFlashSeconds: 0.18
+      dropSeconds: 0.22
+      dropPixels: 50
+      spinSeconds: 0.18
+      pipPulseSeconds: 0.25
+      pipPulseScale: 1.6
+      nudgeSeconds: 0.3
+      nudgeScale: 1.2
   previewSettings:
     targetLines:
       lineWidth: 5
@@ -2089,6 +2096,7 @@ MonoBehaviour:
       endGap: 0.3
       sideOffset: 14
       stackSpread: 18
+  badgePulseSeconds: 0.6
 --- !u!114 &741395118
 MonoBehaviour:
   m_ObjectHideFlags: 0

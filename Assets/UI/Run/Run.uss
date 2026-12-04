@@ -22,30 +22,77 @@
 /* Start screen */
 
 .start-screen {
+    background-image: url("../../Art/Title/Temp_TitleScreenBackdrop.png");
+    -unity-background-scale-mode: stretch-to-fill;
+    overflow: hidden;
+}
+
+.start-vignette {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(17, 15, 36, 0.22);
+}
+
+.start-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
+    justify-content: space-between;
+    padding: 62px 64px 58px 112px;
+}
+
+.start-copy {
+    width: 780px;
+    flex-shrink: 0;
+    align-items: center;
+    padding: 40px 48px 44px 48px;
+    background-color: rgba(30, 33, 64, 0.95);
+    border-width: 4px;
+    border-bottom-width: 13px;
+    border-color: var(--ink);
+    border-bottom-color: var(--gold-dark);
+    border-radius: 24px;
+}
+
+.start-stage {
+    position: relative;
+    flex-grow: 1;
+    height: 850px;
+    margin-left: 24px;
 }
 
 .start-title {
-    font-size: 110px;
+    width: 100%;
+    font-size: 94px;
     color: var(--gold);
     -unity-font-definition: var(--font-title);
-    -unity-text-outline-width: 2px;
+    -unity-text-outline-width: 5px;
     -unity-text-outline-color: var(--ink);
+    -unity-text-align: middle-center;
 }
 
 .start-subtitle {
-    margin-bottom: 70px;
-    font-size: 44px;
-    color: var(--text-light-2);
+    margin-top: 2px;
+    margin-bottom: 30px;
+    font-size: 36px;
+    color: var(--gold);
+    -unity-font-definition: var(--font-strong);
+    -unity-text-align: middle-center;
 }
 
 .menu-button {
-    width: 440px;
-    height: 88px;
-    margin: 10px 0;
+    width: 500px;
+    height: 78px;
+    margin: 7px 0;
     padding: 0;
-    font-size: 42px;
+    font-size: 36px;
     color: var(--ink);
     background-color: var(--gold);
     border-width: 3px;
@@ -55,6 +102,11 @@
     -unity-font-definition: var(--font-title);
     transition-property: background-color, translate, border-bottom-width;
     transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.menu-button--primary {
+    height: 88px;
+    font-size: 42px;
 }
 
 .menu-button:hover {
@@ -92,6 +144,64 @@
 
 .menu-button--quiet:active {
     background-color: var(--button-press);
+}
+
+.start-secondary-actions {
+    width: 500px;
+    flex-direction: row;
+    justify-content: space-between;
+}
+
+.start-secondary-actions .menu-button {
+    width: 242px;
+    height: 64px;
+    font-size: 30px;
+}
+
+.start-hero {
+    position: absolute;
+    bottom: 175px;
+    width: 310px;
+    height: 360px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.start-hero--templar {
+    left: 0;
+    bottom: 135px;
+    width: 320px;
+    height: 390px;
+    background-image: url("../../CharacterPrefabs/Templar_Thumbnail.png");
+}
+
+.start-hero--pyromancer {
+    left: 31%;
+    bottom: 220px;
+    width: 320px;
+    height: 390px;
+    background-image: url("../../CharacterPrefabs/Pyromancer_Thumbnail.png");
+}
+
+.start-hero--nightblade {
+    left: 63%;
+    bottom: 150px;
+    width: 315px;
+    height: 390px;
+    background-image: url("../../CharacterPrefabs/Nightblade_Thumbnail.png");
+}
+
+.start-shard {
+    position: absolute;
+    left: 2%;
+    right: 0;
+    bottom: 86px;
+    height: 175px;
+    background-color: rgba(42, 39, 73, 0.94);
+    border-width: 5px;
+    border-bottom-width: 14px;
+    border-color: var(--ink);
+    border-top-color: var(--gold-dark);
+    border-radius: 86px 62px 18px 18px;
 }
 
 .start-message {
