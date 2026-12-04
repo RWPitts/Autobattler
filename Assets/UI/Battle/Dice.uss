@@ -1,5 +1,5 @@
-/* The Recruit dice, in the prep row: 3 dice (a cream face with a frame tinted by the unit's tier), the pips of the
-   rolls left, Rethrow and Pass. Buy XP comes after them. Width: 3 x 178 + 164 + 2 x 182 + XP 182 = 1244 of the
+/* The Recruit dice, in the prep row: 3 dice (a cream face with a frame tinted by the unit's tier), each with a Hold
+   tag on its bottom edge, the pips of the rolls left, Rethrow and Pass. Buy XP comes after them. Width: 3 x 178 + 164 + 2 x 182 + XP 182 = 1244 of the
    row's 1290 px. */
 
 .dice-tray {
@@ -7,11 +7,17 @@
     align-items: center;
 }
 
+/* A die and its Hold tag. */
+.die-slot {
+    margin: 0 14px 0 0;
+    align-items: center;
+}
+
 /* A die: a unit card's cream face and ink frame, square. */
 .die {
     width: 164px;
     height: 164px;
-    margin: 0 14px 0 0;
+    margin: 0;
     padding: 0 10px 6px 10px;
     align-items: center;
     justify-content: flex-start;
@@ -84,6 +90,52 @@
 
 .die--empty > * {
     display: none;
+}
+
+/* A die of a pair or a triple: a plain gold border for now (the show comes with the dice feedback). */
+.die--pair {
+    border-color: var(--gold);
+}
+
+.die--triple {
+    border-color: var(--gold-hi);
+    background-color: rgb(255, 236, 190);
+}
+
+/* Hold: a small tag over the die's bottom edge; gold while held, dimmed when the die can't be held now. */
+.die-lock {
+    position: absolute;
+    bottom: -14px;
+    width: 96px;
+    height: 30px;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    background-color: var(--button);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+}
+
+.die-lock:hover {
+    background-color: var(--button-hover);
+}
+
+.die-lock--held,
+.die-lock--held:hover {
+    color: var(--ink);
+    background-color: var(--gold);
+}
+
+.die-lock--off {
+    opacity: 0.45;
+}
+
+.die-lock--hidden {
+    visibility: hidden;
 }
 
 /* The rolls left: a pip for each roll of this prep, the used ones dimmed, and a line under them. */

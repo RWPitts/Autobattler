@@ -305,6 +305,11 @@ dice.rolls_left,{0} rolls left
 dice.rolls_left_one,1 roll left
 dice.rolls_used,No rolls left
 dice.no_rolls_retry,No rolls when you retry the boss
+dice.hold,Hold
+dice.tip.pair,Pair! Claim either matching die for +1 rank
+dice.tip.triple,"Triple! One tier higher, +1 rank, and the claim keeps your roll"
+dice.error.cannot_hold,That die can't be held now
+dice.error.last_free_die,Leave one die free to throw
 hint.claim_face,Claim a unit from the dice
 inspector.dice_face,Free to claim
 ability.effect.swap,swap cells with the target

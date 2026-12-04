@@ -27,5 +27,11 @@ namespace Autobattler.Run
 
         /// <summary>The branch is not one of the 2 a unit can pick.</summary>
         NoSuchBranch,
+
+        /// <summary>The die can't be held: there are no rolls left, it shows no unit, or the throw is a triple.</summary>
+        CannotLock,
+
+        /// <summary>Holding the die would hold all 3; one must stay free to be thrown.</summary>
+        LastUnlockedDie,
     }
 }

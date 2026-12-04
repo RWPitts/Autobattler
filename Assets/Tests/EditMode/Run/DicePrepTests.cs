@@ -265,7 +265,8 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 200; i++)
             {
-                (int face, CatalogEntry unit) = roller.Throw(die, RunRules.MAX_PARTY_LEVEL, random);
+                int face = roller.RollFace(random);
+                CatalogEntry unit = roller.RollUnit(die.FaceAt(face), RunRules.MAX_PARTY_LEVEL, random);
                 Assert.That(unit.Class, Is.EqualTo(die.FaceAt(face)));
             }
         }
@@ -285,21 +286,10 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 50; i++)
             {
-                Assert.That(roller.Throw(Die(onlyPricey), 1, random).Unit.Id, Is.EqualTo("Pricey"));
-                Assert.That(roller.Throw(Die(onlyCheap), RunRules.MAX_PARTY_LEVEL, random).Unit.Id, Is.EqualTo("Cheap"));
-                Assert.That(roller.Throw(Die((UnitClass)2), RunRules.MAX_PARTY_LEVEL, random).Unit, Is.Null);
+                Assert.That(roller.RollUnit(onlyPricey, 1, random).Id, Is.EqualTo("Pricey"));
+                Assert.That(roller.RollUnit(onlyCheap, RunRules.MAX_PARTY_LEVEL, random).Id, Is.EqualTo("Cheap"));
+                Assert.That(roller.RollUnit((UnitClass)2, RunRules.MAX_PARTY_LEVEL, random), Is.Null);
             }
-        }
-
-        private static RecruitDie Die(UnitClass unitClass)
-        {
-            var faces = new UnitClass[RunRules.DIE_FACES];
-            for (int face = 0; face < faces.Length; face++)
-            {
-                faces[face] = unitClass;
-            }
-
-            return new RecruitDie(faces);
         }
     }
 }

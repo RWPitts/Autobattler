@@ -53,7 +53,7 @@ namespace Autobattler.Run
             var cards = new CatalogEntry[dice.Length];
             for (int die = 0; die < dice.Length; die++)
             {
-                cards[die] = roller.Throw(dice[die], partyLevel, random).Unit;
+                cards[die] = roller.RollUnit(dice[die].FaceAt(roller.RollFace(random)), partyLevel, random);
             }
 
             return cards;

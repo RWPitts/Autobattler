@@ -192,6 +192,7 @@ namespace Autobattler
                 return;
             }
 
+            ReleaseHeldCopies();
             ReleaseOutgoing(Spin);
             PlayThrow();
         }
@@ -288,6 +289,24 @@ namespace Autobattler
             }
 
             outgoing = null;
+        }
+
+        /// <summary>A die still held after the throw kept its unit, so its copy goes without leaving.</summary>
+        private void ReleaseHeldCopies()
+        {
+            if (outgoing == null)
+            {
+                return;
+            }
+
+            for (int die = 0; die < outgoing.Length; die++)
+            {
+                if (outgoing[die] != null && state.Dice.IsLocked(die))
+                {
+                    effects.Release(outgoing[die]);
+                    outgoing[die] = null;
+                }
+            }
         }
 
         private void DiscardOutgoing()

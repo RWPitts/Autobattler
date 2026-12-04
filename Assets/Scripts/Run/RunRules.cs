@@ -142,6 +142,12 @@ namespace Autobattler.Run
         /// <summary>The gold a new throw of the same roll costs.</summary>
         public const int RETHROW_COST = 2;
 
+        /// <summary>The ranks above the recruit rank a die of a pair or a triple claims at.</summary>
+        public const int DICE_COMBO_RANK_BONUS = 1;
+
+        /// <summary>The tiers above its own that every die of a triple shows (never past the top tier).</summary>
+        public const int DICE_TRIPLE_TIER_BONUS = 1;
+
         /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
         public const int CARVE_FACES = 2;
 

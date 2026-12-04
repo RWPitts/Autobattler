@@ -7,14 +7,20 @@ namespace Autobattler
 {
     /// <summary>
     /// The Recruit dice, in the prep row: 3 dice showing the unit each landed on (click one to claim it, hover one to
-    /// inspect it), pips for the rolls left, Rethrow and Pass. It also plays the tray's own motions: the dice tumbling
-    /// in, a pip going out, and a nudge when Fight would waste rolls.
+    /// inspect it), a Hold toggle under each die, pips for the rolls left, Rethrow and Pass. Dice of a pair or a triple
+    /// are marked. It also plays the tray's own motions: the dice tumbling in, a pip going out, and a nudge when Fight
+    /// would waste rolls.
     /// </summary>
     public sealed class DiceTrayView
     {
         private const string EMPTY_CLASS = "die--empty";
         private const string TIER_CLASS = "die--tier-";
         private const string OFF_CLASS = "unaffordable";
+        private const string PAIR_CLASS = "die--pair";
+        private const string TRIPLE_CLASS = "die--triple";
+        private const string LOCK_HELD_CLASS = "die-lock--held";
+        private const string LOCK_OFF_CLASS = "die-lock--off";
+        private const string LOCK_HIDDEN_CLASS = "die-lock--hidden";
         private const string PIP_CLASS = "die-pip";
         private const string USED_PIP_CLASS = "die-pip--used";
         private const int MAX_PIPS = RunRules.DICE_FIRST_PREP_ROLLS > RunRules.DICE_ROLLS_PER_PREP ? RunRules.DICE_FIRST_PREP_ROLLS : RunRules.DICE_ROLLS_PER_PREP;
@@ -23,6 +29,7 @@ namespace Autobattler
         private readonly DiceFeedbackSettings settings;
         private readonly VisualElement tray;
         private readonly Face[] faces = new Face[RunRules.DICE_COUNT];
+        private readonly Button[] lockButtons = new Button[RunRules.DICE_COUNT];
         private readonly IVisualElementScheduledItem[] tumbles = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
         private readonly VisualElement rolls;
         private readonly Label rollsLabel;
@@ -45,6 +52,9 @@ namespace Autobattler
                 faces[i].Button.clicked += () => WhenInputOpen(() => commands.Claim(die));
                 faces[i].Button.RegisterCallback<PointerEnterEvent>(evt => OnFaceHovered?.Invoke(die));
                 faces[i].Button.RegisterCallback<PointerLeaveEvent>(evt => OnFaceHovered?.Invoke(-1));
+                lockButtons[i] = tray.Q<Button>("die-lock-" + i);
+                lockButtons[i].text = GameText.Get("dice.hold");
+                lockButtons[i].clicked += () => WhenInputOpen(() => commands.ToggleLock(die));
             }
 
             rolls = tray.Q("dice-rolls");
@@ -97,6 +107,8 @@ namespace Autobattler
             for (int i = 0; i < faces.Length; i++)
             {
                 ShowFace(faces[i], dice.CardAt(i));
+                ShowCombo(faces[i].Button, dice.ComboAt(i));
+                ShowLock(lockButtons[i], dice, i);
             }
 
             pipCount = Math.Max(pipCount, dice.RollsLeft);
@@ -112,7 +124,7 @@ namespace Autobattler
             passButton.EnableInClassList(OFF_CLASS, !hasRolls);
         }
 
-        /// <summary>The dice that show a unit tumble in one after another, and the tray ignores clicks for a moment so a double click can't claim twice.</summary>
+        /// <summary>The dice that show a new unit (not the held ones) tumble in one after another, and the tray ignores clicks for a moment so a double click can't claim twice.</summary>
         public void TumbleIn()
         {
             inputOpensAt = Time.realtimeSinceStartup + settings.InputDelaySeconds;
@@ -120,7 +132,7 @@ namespace Autobattler
             {
                 tumbles[i]?.Pause();
                 Button die = faces[i].Button;
-                if (die.ClassListContains(EMPTY_CLASS))
+                if (die.ClassListContains(EMPTY_CLASS) || loop.State.Dice.IsLocked(i))
                 {
                     continue;
                 }
@@ -204,6 +216,21 @@ namespace Autobattler
         private bool IsBossRetry()
         {
             return pipCount == 0 && loop.Run?.CurrentStop?.Type == StopType.Boss;
+        }
+
+        private static void ShowCombo(Button die, DiceCombo combo)
+        {
+            die.EnableInClassList(PAIR_CLASS, combo == DiceCombo.Pair);
+            die.EnableInClassList(TRIPLE_CLASS, combo == DiceCombo.Triple);
+        }
+
+        /// <summary>The Hold toggle shows only under a die with a unit; it is dimmed when the die can't be held now (a click still says why).</summary>
+        private static void ShowLock(Button lockButton, DiceTray dice, int die)
+        {
+            bool isLocked = dice.IsLocked(die);
+            lockButton.EnableInClassList(LOCK_HIDDEN_CLASS, dice.CardAt(die) == null);
+            lockButton.EnableInClassList(LOCK_HELD_CLASS, isLocked);
+            lockButton.EnableInClassList(LOCK_OFF_CLASS, !isLocked && !dice.CanLock(die));
         }
 
         private void ShowFace(Face face, CatalogEntry entry)

@@ -88,7 +88,7 @@ namespace Autobattler
                 CatalogEntry face = loop.State.Dice.CardAt(hoveredFace);
                 if (face != null)
                 {
-                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.Party.Level);
+                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.ClaimRankAt(hoveredFace));
                 }
             }
 

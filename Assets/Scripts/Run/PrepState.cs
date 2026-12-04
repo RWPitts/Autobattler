@@ -61,7 +61,7 @@ namespace Autobattler.Run
         /// <summary>Raised after <see cref="OnChanged"/> with the new level whenever the party level goes up.</summary>
         public event Action<int> OnLeveledUp;
 
-        /// <summary>Raised after <see cref="OnChanged"/> when the Recruit dice show a new throw: a rethrow, the next roll after a claim or a pass, or a new prep's first throw.</summary>
+        /// <summary>Raised after <see cref="OnChanged"/> when the Recruit dice show a new throw: a rethrow, the next roll after a claim or a pass, the free throw after a triple's claim, or a new prep's first throw.</summary>
         public event Action OnDiceThrown;
 
         /// <summary>Raised after <see cref="OnUnitJoined"/> with the die (0 to 2) whose face was claimed.</summary>
@@ -86,8 +86,19 @@ namespace Autobattler.Run
         public Roster Roster => roster;
 
         /// <summary>
-        /// Claims the unit a die (0 to 2) shows in the current throw, for free, into the first free bench slot. It joins at
-        /// the recruit rank. It uses up a roll, and the dice are thrown again at once while rolls are left.
+        /// The rank a die (0 to 2) of the current throw claims at: the recruit rank, plus
+        /// <see cref="RunRules.DICE_COMBO_RANK_BONUS"/> for a die of a pair or a triple (never past the top rank).
+        /// </summary>
+        public int ClaimRankAt(int die)
+        {
+            int bonus = dice.ComboAt(die) == DiceCombo.None ? 0 : RunRules.DICE_COMBO_RANK_BONUS;
+            return Math.Min(RunRules.RecruitRankAtPartyLevel(party.Level) + bonus, SimulationRules.MAX_RANK);
+        }
+
+        /// <summary>
+        /// Claims the unit a die (0 to 2) shows in the current throw, for free, into the first free bench slot, at
+        /// <see cref="ClaimRankAt"/>. It uses up a roll, and the dice are thrown again at once while rolls are left. A
+        /// triple's claim keeps the roll: all 3 dice are thrown again for free.
         /// </summary>
         public PrepResult ClaimFace(int die)
         {
@@ -112,14 +123,45 @@ namespace Autobattler.Run
                 return PrepResult.BenchFull;
             }
 
-            dice.UseRoll(party.Level);
-            TakeIn(new OwnedUnit(card, RunRules.RecruitRankAtPartyLevel(party.Level)));
+            int rank = ClaimRankAt(die);
+            if (dice.IsTriple)
+            {
+                dice.ThrowAll(party.Level);
+            }
+            else
+            {
+                dice.UseRoll(party.Level);
+            }
+
+            TakeIn(new OwnedUnit(card, rank));
             OnFaceClaimed?.Invoke(die);
             RaiseIfThrown();
             return PrepResult.Ok;
         }
 
-        /// <summary>Pays <see cref="RunRules.RETHROW_COST"/> gold for a new throw of the same roll; the rolls left stay the same.</summary>
+        /// <summary>Holds a die (0 to 2) for the next rethrow, or lets go of a held one. Holding is free; see <see cref="DiceTray.LockCheck"/> for when it is refused.</summary>
+        public PrepResult ToggleLock(int die)
+        {
+            if (die < 0 || die >= RunRules.DICE_COUNT)
+            {
+                return PrepResult.InvalidCard;
+            }
+
+            if (!dice.IsLocked(die))
+            {
+                PrepResult check = dice.LockCheck(die);
+                if (check != PrepResult.Ok)
+                {
+                    return check;
+                }
+            }
+
+            dice.ToggleLock(die);
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Pays <see cref="RunRules.RETHROW_COST"/> gold for a new throw of the same roll: the held dice keep their faces and units, the rest are thrown again. The rolls left stay the same.</summary>
         public PrepResult Rethrow()
         {
             if (dice.RollsLeft == 0)

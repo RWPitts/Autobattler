@@ -71,10 +71,26 @@ namespace Autobattler
             return result;
         }
 
+        /// <summary>Raised after a claim of a die that was part of a pair or a triple, with that combo.</summary>
+        public event Action<DiceCombo> OnComboClaimed;
+
         /// <summary>Claims the unit a Recruit die shows, for free; the claim effect plays from the state's event.</summary>
         public PrepResult Claim(int die)
         {
-            return DiceAction(() => state.ClaimFace(die));
+            DiceCombo combo = die >= 0 && die < RunRules.DICE_COUNT ? state.Dice.ComboAt(die) : DiceCombo.None;
+            PrepResult result = DiceAction(() => state.ClaimFace(die));
+            if (result == PrepResult.Ok && combo != DiceCombo.None)
+            {
+                OnComboClaimed?.Invoke(combo);
+            }
+
+            return result;
+        }
+
+        /// <summary>Holds a Recruit die for the next rethrow, or lets go of it. It throws nothing, so the dice's throw effects stay out of it.</summary>
+        public PrepResult ToggleLock(int die)
+        {
+            return Report(state.ToggleLock(die));
         }
 
         /// <summary>Spends a roll to throw the dice again for free.</summary>

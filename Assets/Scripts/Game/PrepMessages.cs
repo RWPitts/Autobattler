@@ -39,6 +39,10 @@ namespace Autobattler
                     return "prep.error.already_promoted";
                 case PrepResult.NoSuchBranch:
                     return "prep.error.no_such_branch";
+                case PrepResult.CannotLock:
+                    return "dice.error.cannot_hold";
+                case PrepResult.LastUnlockedDie:
+                    return "dice.error.last_free_die";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(result), result, "Unknown prep result.");
             }

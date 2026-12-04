@@ -4,9 +4,9 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Throws one Recruit die: a face uniformly, a tier by the party level's dice odds, then a unit uniformly from
-    /// the catalog units of the face's class at that tier. A tier the class has no units in falls back to the nearest
-    /// stocked tier of that class, cheaper first.
+    /// Rolls for the Recruit dice: a face uniformly, then a tier by the party level's dice odds and a unit uniformly
+    /// from the catalog units of the face's class at that tier. A tier the class has no units in falls back to the
+    /// nearest stocked tier of that class, cheaper first.
     /// </summary>
     internal sealed class DiceRoller
     {
@@ -34,14 +34,14 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>The face (0 to 5) the die lands on and the unit it gives; the unit is null when the face's class has no units.</summary>
-        public (int Face, CatalogEntry Unit) Throw(RecruitDie die, int partyLevel, SeededRandom random)
+        /// <summary>The face (0 to 5) a die lands on.</summary>
+        public int RollFace(SeededRandom random)
         {
-            int face = random.NextInt(RunRules.DIE_FACES);
-            return (face, Roll(die.FaceAt(face), partyLevel, random));
+            return random.NextInt(RunRules.DIE_FACES);
         }
 
-        private CatalogEntry Roll(UnitClass unitClass, int partyLevel, SeededRandom random)
+        /// <summary>A unit of a class at a tier rolled by the party level's dice odds; null when the class has no units.</summary>
+        public CatalogEntry RollUnit(UnitClass unitClass, int partyLevel, SeededRandom random)
         {
             int roll = random.NextInt(RunRules.PERCENT);
             int tier = 0;
@@ -51,12 +51,18 @@ namespace Autobattler.Run
                 tier++;
             }
 
+            return DrawAtTier(unitClass, tier + 1, random);
+        }
+
+        /// <summary>A unit of a class at a tier (1 to 3), or at the nearest stocked tier; null when the class has no units.</summary>
+        public CatalogEntry DrawAtTier(UnitClass unitClass, int tier, SeededRandom random)
+        {
             if (!unitsByClass.TryGetValue(unitClass, out List<CatalogEntry>[] tiers))
             {
                 return null;
             }
 
-            List<CatalogEntry> units = NearestStockedTier(tiers, tier);
+            List<CatalogEntry> units = NearestStockedTier(tiers, tier - 1);
             return units == null ? null : units[random.NextInt(units.Count)];
         }
 

@@ -73,6 +73,7 @@ namespace Autobattler
         private PromotionPopup popup;
         private PromotionBadges badges;
         private PromotionTeaching teaching;
+        private DiceComboTips comboTips;
 
         private void Start()
         {
@@ -94,6 +95,8 @@ namespace Autobattler
             popup = new PromotionPopup(documentRoot, loop, commands);
             badges = new PromotionBadges(root, loop, board, badgePulseSeconds);
             teaching = new PromotionTeaching(new PlayerPrefsStorage());
+            comboTips = new DiceComboTips(new PlayerPrefsStorage());
+            commands.OnComboClaimed += HandleComboClaimed;
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
@@ -174,6 +177,13 @@ namespace Autobattler
             popup.Close();
         }
 
+        /// <summary>A combo was claimed after the screen redrew for the claim, so its tip is taken down here.</summary>
+        private void HandleComboClaimed(DiceCombo combo)
+        {
+            comboTips.MarkClaimed(combo);
+            RefreshHint();
+        }
+
         private void HandlePhaseChanged()
         {
             bool isPrep = loop.Phase == BattlePhase.Prep;
@@ -246,11 +256,11 @@ namespace Autobattler
             selectionMarker.style.height = rect.height;
         }
 
-        /// <summary>Tells a new player what to do next while the board is empty.</summary>
+        /// <summary>Explains a pair or a triple on the dice until the player has claimed one, else tells a new player what to do next while the board is empty.</summary>
         private void RefreshHint()
         {
-            string key = null;
-            if (loop.State.Roster.BoardCount == 0)
+            string key = comboTips.TipKey(loop.State.Dice);
+            if (key == null && loop.State.Roster.BoardCount == 0)
             {
                 key = HasBenchUnit() ? "hint.place_unit" : "hint.claim_face";
             }
