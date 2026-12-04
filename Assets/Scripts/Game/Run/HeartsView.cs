@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The lengths, strengths and colours of the hearts feedback: the counter dipping when hearts are spent and swelling when they come back.</summary>
+    /// <summary>The lengths, strengths and colours of the hearts feedback: the counter dipping and shaking when hearts are spent and swelling when they come back, with the change floating up beside it.</summary>
     [Serializable]
     public sealed class HeartsFeedbackSettings
     {
@@ -29,6 +29,12 @@ namespace Autobattler
 
         [SerializeField, Tooltip("The colour of the shards.")]
         private Color shardColor = new Color(0.95f, 0.3f, 0.35f, 1f);
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the counter shakes when hearts are spent.")]
+        private float shakeSeconds = 0.3f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, the counter shakes sideways when hearts are spent.")]
+        private float shakePixels = 7f;
 
         [Header("Hearts come back")]
         [SerializeField, Min(0.05f), Tooltip("Real seconds the counter takes to swell and settle when hearts are gained.")]
@@ -55,6 +61,19 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("Pixels across the ring grows to.")]
         private float ringSize = 110f;
 
+        [Header("The change floating up")]
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the \"+N\" or \"-N\" over the counter takes to rise and fade.")]
+        private float floatSeconds = 0.9f;
+
+        [SerializeField, Min(0f), Tooltip("Pixels the \"+N\" or \"-N\" rises.")]
+        private float floatPixels = 50f;
+
+        [SerializeField, Tooltip("Colour of the \"-N\" when hearts are spent.")]
+        private Color spentTextColor = new Color(1f, 0.4f, 0.45f, 1f);
+
+        [SerializeField, Tooltip("Colour of the \"+N\" when hearts are gained.")]
+        private Color gainedTextColor = new Color(1f, 0.88f, 0.5f, 1f);
+
         public float DipSeconds => dipSeconds;
         public float DipScale => dipScale;
         public int ShardCount => shardCount;
@@ -62,6 +81,8 @@ namespace Autobattler
         public float ShardSize => shardSize;
         public float ShardSeconds => shardSeconds;
         public Color ShardColor => shardColor;
+        public float ShakeSeconds => shakeSeconds;
+        public float ShakePixels => shakePixels;
         public float SwellSeconds => swellSeconds;
         public float SwellScale => swellScale;
         public int SparkleCount => sparkleCount;
@@ -70,12 +91,17 @@ namespace Autobattler
         public float SparkleSeconds => sparkleSeconds;
         public Color SparkleColor => sparkleColor;
         public float RingSize => ringSize;
+        public float FloatSeconds => floatSeconds;
+        public float FloatPixels => floatPixels;
+        public Color SpentTextColor => spentTextColor;
+        public Color GainedTextColor => gainedTextColor;
     }
 
     /// <summary>
     /// A heart icon with the number of hearts beside it, in a chip. <see cref="Show"/> sets the number at once;
-    /// <see cref="Update"/> plays the change: spent hearts dip the counter and throw a few shards, hearts that come back make it
-    /// swell and sparkle. A view made without effects only ever sets the number.
+    /// <see cref="Update"/> plays the change: spent hearts dip and shake the counter and throw a few shards, hearts that come back
+    /// make it swell and sparkle, and either way the change ("-2", "+1") floats up over it. A view made without effects only
+    /// ever sets the number.
     /// </summary>
     public sealed class HeartsView
     {
@@ -85,12 +111,14 @@ namespace Autobattler
         private const float RING_SECONDS = 0.5f;
         private const float RING_THICKNESS = 4f;
         private const float EFFECT_UNIT_ICONS = 2f;
+        private const string FLOAT_CLASS = "hearts-float";
 
         private readonly VisualElement row;
         private readonly VisualElement icon;
         private readonly Label count;
         private readonly HeartsFeedbackSettings settings;
         private readonly PanelEffects effects;
+        private readonly PanelFloatText floatText;
         private int shown = -1;
 
         /// <summary>A counter that only ever shows a number of hearts (no effects).</summary>
@@ -105,6 +133,11 @@ namespace Autobattler
         {
             this.settings = settings;
             this.effects = effects;
+            if (effects != null)
+            {
+                floatText = new PanelFloatText(effects, settings.FloatSeconds, settings.FloatPixels, FLOAT_CLASS);
+            }
+
             row = new VisualElement { pickingMode = PickingMode.Ignore };
             row.AddToClassList(ROW_CLASS);
             icon = new VisualElement { pickingMode = PickingMode.Ignore };
@@ -135,31 +168,40 @@ namespace Autobattler
                 return;
             }
 
-            bool isSpent = hearts < shown;
+            int change = hearts - shown;
             Show(hearts);
-            if (isSpent)
+            if (change < 0)
             {
-                PlaySpent();
+                PlaySpent(-change);
             }
             else
             {
-                PlayGained();
+                PlayGained(change);
             }
         }
 
-        private void PlaySpent()
+        private void PlaySpent(int spent)
         {
             PanelMotion.Pulse(row, settings.DipSeconds, settings.DipScale);
+            PanelMotion.Shake(row, settings.ShakeSeconds, settings.ShakePixels);
             effects.Burst(icon.worldBound.center, settings.ShardColor, settings.ShardCount, settings.ShardSpeed, settings.ShardSize, settings.ShardSeconds);
+            floatText.Show(FloatPoint(), GameText.Format("hearts.spent", spent), settings.SpentTextColor);
         }
 
-        private void PlayGained()
+        private void PlayGained(int gained)
         {
             PanelMotion.Pulse(row, settings.SwellSeconds, settings.SwellScale);
+            floatText.Show(FloatPoint(), GameText.Format("hearts.gained", gained), settings.GainedTextColor);
             Vector2 center = icon.worldBound.center;
             effects.Burst(center, settings.SparkleColor, settings.SparkleCount, settings.SparkleSpeed, settings.SparkleSize, settings.SparkleSeconds);
             effects.Ring(center, icon.worldBound.width, settings.RingSize, settings.SparkleColor, RING_SECONDS, RING_THICKNESS);
             effects.Play(EffectNames.HEARTS, center, icon.worldBound.width * EFFECT_UNIT_ICONS);
+        }
+
+        /// <summary>Where the change starts to float up: over the middle of the counter.</summary>
+        private Vector2 FloatPoint()
+        {
+            return row.worldBound.center;
         }
     }
 }

@@ -23,11 +23,14 @@ namespace Autobattler
         /// <summary>One pulse of a poison: a small green number.</summary>
         Poison,
 
-        /// <summary>The double damage of a Deadeye on a wounded target, shown big in its own colour.</summary>
+        /// <summary>The double damage of a Deadeye on a hurt target, shown big in its own colour.</summary>
         Execute,
 
         /// <summary>The gold a player's Cutpurse earns with a killing blow.</summary>
-        Gold
+        Gold,
+
+        /// <summary>The HP a pulse of sudden death takes, in its own colour.</summary>
+        SuddenDeath
     }
 
     /// <summary>One number that keeps ticking up: the total of the quick hits merged into it.</summary>

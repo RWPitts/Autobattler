@@ -25,6 +25,7 @@ namespace Autobattler
         private readonly int[] castTicks;
         private readonly int[] rimeBurstTicks;
         private int nextEvent;
+        private int suddenDeathTick = -1;
 
         public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, IReadOnlyList<UnitEffects> looks, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds)
         {
@@ -103,8 +104,10 @@ namespace Autobattler
                     effects.ShieldEnded(views[battleEvent.UnitId]);
                     break;
                 case BattleEventType.ManaChanged:
-                case BattleEventType.SuddenDeath:
                     views[battleEvent.UnitId].ApplyToDisplay(battleEvent);
+                    break;
+                case BattleEventType.SuddenDeath:
+                    HandleSuddenDeath(battleEvent);
                     break;
                 case BattleEventType.Guarded:
                     HandleGuarded(battleEvent, time);
@@ -392,6 +395,20 @@ namespace Autobattler
                 unit.PulseCast(showTime);
                 effects.Saved(unit, battleEvent.Amount);
             });
+        }
+
+        /// <summary>One unit's share of a sudden-death pulse; the first event of each pulse also starts the pulse's screen-wide look.</summary>
+        private void HandleSuddenDeath(BattleEvent battleEvent)
+        {
+            if (battleEvent.Tick != suddenDeathTick)
+            {
+                effects.SuddenDeathPulse(suddenDeathTick < 0);
+                suddenDeathTick = battleEvent.Tick;
+            }
+
+            UnitView view = views[battleEvent.UnitId];
+            view.ApplyToDisplay(battleEvent);
+            effects.SuddenDeathHit(view, battleEvent.Amount);
         }
 
         private void HandleHealed(BattleEvent battleEvent)

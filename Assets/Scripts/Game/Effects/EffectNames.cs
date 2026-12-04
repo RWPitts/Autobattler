@@ -18,10 +18,10 @@ namespace Autobattler
         /// <summary>A unit is trained.</summary>
         public const string TRAIN = "train";
 
-        /// <summary>A unit is healed, in a fight or a Wounded unit on the prep screen.</summary>
+        /// <summary>A unit is healed in a fight.</summary>
         public const string HEAL = "heal";
 
-        /// <summary>The hearts that float up when a Wounded unit is healed.</summary>
+        /// <summary>The hearts that float up where a heal ability lands (a unit's ability impact).</summary>
         public const string HEART_BUFF = "heart_buff";
 
         /// <summary>Hearts are gained or a fallen unit is brought back.</summary>

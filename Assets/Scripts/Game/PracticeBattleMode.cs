@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler
 {
     /// <summary>
-    /// The practice loop: round after round against a fixed list of enemy teams, with a flat gold payment and no hearts, wounds or deaths,
+    /// The practice loop: round after round against a fixed list of enemy teams, with a flat gold payment and no hearts or deaths,
     /// no map and no end. What the Battle scene plays when it is opened without a run, which keeps it useful for testing.
     /// </summary>
     internal sealed class PracticeBattleMode : IBattleMode

@@ -49,6 +49,12 @@ namespace Autobattler
         /// <summary>True while a run is being played (the top bar then shows hearts); false for the practice loop.</summary>
         public bool IsRun => mode.Hearts.HasValue;
 
+        /// <summary>The hearts releasing this unit gives back: its worth in a run, none in the practice loop.</summary>
+        public int ReleaseRefund(OwnedUnit unit)
+        {
+            return IsRun ? RunRules.HeartCost(unit.Rank) : 0;
+        }
+
         /// <summary>The hearts of the run (only while <see cref="IsRun"/>).</summary>
         public int Hearts => mode.Hearts.GetValueOrDefault();
 

@@ -53,6 +53,7 @@ MonoBehaviour:
   glow: {fileID: 8490381937902684583}
   bars: {fileID: 7967246290876728441}
   enemyBodySpriteScale: 0.9
+  attackAnimationSeconds: 0.45
   lungeDistance: 0.2
   lungeSeconds: 0.2
   windUpSquash: 0.18
@@ -65,6 +66,7 @@ MonoBehaviour:
   glowEndSize: 1.8
   flashSeconds: 0.15
   flashStrength: 1
+  backstabFlashColor: {r: 1, g: 0.25, b: 0.45, a: 1}
   knockbackDistance: 0.08
   knockbackSeconds: 0.1
   leapSeconds: 0.4
@@ -72,8 +74,19 @@ MonoBehaviour:
   fadeSeconds: 0.4
   collapseWidth: 1.3
   collapseHeight: 0.15
+  dashStretch: 0.3
+  growSeconds: 0.5
+  growOvershoot: 1.15
   stunColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   stunTintAmount: 0.75
+  freezeColor: {r: 0.4, g: 0.85, b: 1, a: 1}
+  freezeTintAmount: 0.8
+  hexColor: {r: 0.7, g: 0.3, b: 1, a: 1}
+  hexTintAmount: 0.5
+  poisonColor: {r: 0.4, g: 0.9, b: 0.2, a: 1}
+  poisonTintAmount: 0.45
+  rageColor: {r: 1, g: 0.25, b: 0.2, a: 1}
+  rageTintAmount: 0.45
 --- !u!1 &1141913556778603115
 GameObject:
   m_ObjectHideFlags: 0
@@ -478,7 +491,6 @@ Transform:
   - {fileID: 1925524058006442787}
   - {fileID: 8223204029052168927}
   - {fileID: 2018831701765314955}
-  - {fileID: 5967964773473114686}
   m_Father: {fileID: 712320437076380012}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7967246290876728441
@@ -510,7 +522,6 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d8eab18e5317408e9b7d0d8811b95dfe, type: 3}
   - {fileID: 21300000, guid: 7a8683808cf14367947e51fc6528bea1, type: 3}
   - {fileID: 21300000, guid: 8af5ac01f33841b4a00912b9ba3901f9, type: 3}
-  woundMark: {fileID: 8775976653883814527}
   barWidth: 0.86
   hpBarHeight: 0.1
   manaBarHeight: 0.06
@@ -519,8 +530,7 @@ MonoBehaviour:
   tickWidth: 0.02
   rankSize: 0.17
   digitFill: 0.7
-  woundSize: 0.22
-  woundOffsetX: 0.28
+  shieldColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   hpPerTick: 250
 --- !u!1 &7011323099520177783
 GameObject:
@@ -1066,98 +1076,6 @@ SpriteRenderer:
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
   m_Color: {r: 1, g: 0.84, b: 0.25, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_SpriteSortPoint: 0
-  m_BlendShapeWeights: []
---- !u!1 &8989452302342131915
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5967964773473114686}
-  - component: {fileID: 8775976653883814527}
-  m_Layer: 0
-  m_Name: WoundMark
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &5967964773473114686
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8989452302342131915}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 2691401899816592674}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &8775976653883814527
-SpriteRenderer:
-  serializedVersion: 3
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8989452302342131915}
-  m_Enabled: 1
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 203
-  m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 46ba3ae0acc149fa89747435be3054af, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

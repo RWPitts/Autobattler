@@ -85,7 +85,6 @@ namespace Autobattler
             panel.Q<Label>("inspector-magic-resist-name").text = GameText.Get("inspector.stat.magic_resist");
 
             releaseButton = panel.Q<Button>("inspector-release");
-            releaseButton.text = GameText.Get("inspector.release_button");
             promoteButton = panel.Q<Button>("inspector-promote");
             promoteButton.text = GameText.Get("promotion.ui.promote");
         }
@@ -129,6 +128,7 @@ namespace Autobattler
             hintLabel.text = hasHint ? unit.Hint : string.Empty;
             hintLabel.style.display = hasHint ? DisplayStyle.Flex : DisplayStyle.None;
             releaseButton.style.display = unit.CanRelease ? DisplayStyle.Flex : DisplayStyle.None;
+            releaseButton.text = ReleaseText.Of(unit.ReleaseRefund);
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;
         }
 

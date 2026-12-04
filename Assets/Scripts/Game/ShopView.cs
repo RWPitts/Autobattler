@@ -16,6 +16,7 @@ namespace Autobattler
         private readonly BattleFlow loop;
         private readonly ShopFeedbackSettings settings;
         private readonly VisualElement row;
+        private readonly Label releaseLabel;
         private readonly Button xpButton;
 
         public ShopView(VisualElement root, BattleFlow loop, PrepCommands commands, ShopFeedbackSettings settings)
@@ -23,7 +24,7 @@ namespace Autobattler
             this.loop = loop;
             this.settings = settings;
             row = root.Q("shop-row");
-            root.Q<Label>("release-label").text = GameText.Get("shop.release");
+            releaseLabel = root.Q<Label>("release-label");
 
             xpButton = root.Q<Button>("xp-button");
             xpButton.Q<Label>("xp-title").text = GameText.Get("shop.xp");
@@ -39,10 +40,14 @@ namespace Autobattler
             return row.worldBound.Contains(panelPoint);
         }
 
-        /// <summary>Shows or hides the "Release" cover over the row while a unit is dragged over it.</summary>
-        public void ShowReleasePreview(bool show)
+        /// <summary>Shows or hides the "Release" cover over the row while a unit is dragged over it; it names the hearts the release gives back.</summary>
+        public void ShowReleasePreview(bool show, int refund = 0)
         {
             row.EnableInClassList(RELEASE_CLASS, show);
+            if (show)
+            {
+                releaseLabel.text = ReleaseText.Of(refund);
+            }
         }
 
         public void Refresh()

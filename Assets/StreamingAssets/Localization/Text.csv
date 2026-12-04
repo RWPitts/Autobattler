@@ -23,7 +23,6 @@ ability.sanctuary.name,Sanctuary
 ability.blessing.name,Blessing
 result.victory,Victory
 result.defeat,Defeat
-result.draw,Draw
 replay.button,Replay
 recap.team_a,Your team
 recap.team_b,Enemy team
@@ -56,7 +55,6 @@ price.format,{0}g
 toggle.on,ON
 toggle.off,OFF
 shop.xp,Party XP
-shop.release,Release
 board.enemy,Enemy team
 board.yours,Your team
 hint.place_unit,Drag a unit from the bench onto the board
@@ -161,7 +159,6 @@ end.defeat_sub,Every unit has fallen.
 end.stops_travelled,Stops travelled: {0} of {1}
 end.fights_won,Fights won: {0}
 end.fights_lost,Fights lost: {0}
-end.fights_drawn,Fights drawn: {0}
 end.back,Back to start
 result.gold_gained,+{0} gold
 event.temp_blood_altar.title,Blood Altar
@@ -204,20 +201,24 @@ options.step_up,>
 options.back,Back
 start.options,Options
 start.quit,Quit
-unit.wounded,Wounded
-inspector.wounded,Wounded: starts the next fight at half HP
-inspector.heal,Heal ({0} heart)
-result.wounded_note,Wounded: {0}
 result.fallen_note,Fallen: {0}
-result.boss_no_gold,The boss pays no gold until it falls
+result.hearts_paid,Hearts spent: {0}
+result.retry_note,The party regroups to try again.
+result.retry,Retry
+release.hearts,Release (+{0} hearts)
+release.hearts_one,Release (+1 heart)
+hearts.gained,+{0}
+hearts.spent,−{0}
+battle.sudden_death,Sudden death!
 fallen.title,Fallen
-fallen.text,"Hearts bring a unit back Wounded. A unit you let go is gone for good."
+fallen.text,"Not enough hearts for everyone. Choose who comes back; the rest are gone for good."
 fallen.bring_back,Bring back ({0} hearts)
 fallen.bring_back_one,Bring back (1 heart)
 fallen.coming_back,Coming back
 fallen.let_go,Let go
 fallen.hearts_left,Hearts left
 fallen.hint_undecided,Choose for every unit to go on.
+fallen.hint_must_bring_back,You can still afford to bring back a unit you let go.
 fallen.confirm,Confirm
 unit.backstabber.name,Backstabber
 unit.shieldbearer.name,Shieldbearer

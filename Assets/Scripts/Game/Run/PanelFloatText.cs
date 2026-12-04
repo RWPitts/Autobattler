@@ -6,23 +6,26 @@ namespace Autobattler
     /// <summary>A short text that rises from a point and fades ("+4 XP"), drawn in the effects layer on real time.</summary>
     public sealed class PanelFloatText
     {
-        private const string STYLE_CLASS = "float-text";
+        private const string DEFAULT_STYLE_CLASS = "float-text";
 
         private readonly PanelEffects effects;
         private readonly float riseSeconds;
         private readonly float risePixels;
+        private readonly string styleClass;
 
-        public PanelFloatText(PanelEffects effects, float riseSeconds, float risePixels)
+        /// <param name="styleClass">The USS class of the text (the default one is in Prep.uss).</param>
+        public PanelFloatText(PanelEffects effects, float riseSeconds, float risePixels, string styleClass = DEFAULT_STYLE_CLASS)
         {
             this.effects = effects;
             this.riseSeconds = riseSeconds;
             this.risePixels = risePixels;
+            this.styleClass = styleClass;
         }
 
         public void Show(Vector2 center, string text, Color color)
         {
             var label = new Label(text) { pickingMode = PickingMode.Ignore };
-            label.AddToClassList(STYLE_CLASS);
+            label.AddToClassList(styleClass);
             label.style.color = color;
             label.style.left = center.x;
             label.style.top = center.y;

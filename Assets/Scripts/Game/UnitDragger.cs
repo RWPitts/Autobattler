@@ -168,7 +168,7 @@ namespace Autobattler
             if (shop.Contains(point))
             {
                 focus.SetDragCell(null);
-                shop.ShowReleasePreview(true);
+                shop.ShowReleasePreview(true, loop.ReleaseRefund(loop.State.Roster.Get(source)));
                 bench.ShowDropTarget(null);
                 cursor.style.display = DisplayStyle.None;
                 trainPreview.style.display = DisplayStyle.None;

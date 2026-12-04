@@ -197,8 +197,8 @@ namespace Autobattler.Run
             }
 
             roster.Remove(slot);
-            NotifyChanged();
             OnUnitReleased?.Invoke(unit);
+            NotifyChanged();
             return PrepResult.Ok;
         }
 
@@ -394,7 +394,7 @@ namespace Autobattler.Run
             return new PrepState(catalog, data);
         }
 
-        /// <summary>Raises <see cref="OnChanged"/> after the run changed a unit directly (a heal, a wound or a unit coming back), so the screens redraw.</summary>
+        /// <summary>Raises <see cref="OnChanged"/> after the run changed a unit directly (a unit coming back), so the screens redraw.</summary>
         internal void NotifyUnitsChanged()
         {
             NotifyChanged();

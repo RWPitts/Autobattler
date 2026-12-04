@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 
 namespace Autobattler
@@ -73,11 +74,13 @@ namespace Autobattler
         public RunFightSummary? FightEnded(BattleResult result)
         {
             int goldBefore = run.Prep.Gold;
+            int heartsBefore = run.Hearts;
             FightOutcome outcome = FightOutcomes.Of(result);
             List<Slot> fallen = FightFallen.SlotsOf(run.Prep.Roster, result);
             int stolen = FightPickpocket.GoldOf(result);
             run.ResolveFight(outcome, fallen, stolen);
-            return new RunFightSummary(run.Prep.Gold - goldBefore, run.Hearts, fallen.Count, RunRules.PickpocketPay(stolen, outcome));
+            int heartsPaid = Mathf.Max(0, heartsBefore - run.Hearts);
+            return new RunFightSummary(outcome == FightOutcome.Win, run.Prep.Gold - goldBefore, run.Hearts, heartsPaid, fallen.Count, RunRules.PickpocketPay(stolen, outcome));
         }
 
         public BattleNext Continue()

@@ -87,6 +87,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of the number of a Deadeye's double damage on a wounded target.")]
         private Color executeColor = new Color(1f, 0.5f, 0.1f, 1f);
 
+        [SerializeField, Tooltip("Colour of the number of a sudden-death pulse.")]
+        private Color suddenDeathColor = new Color(0.85f, 0.25f, 1f, 1f);
+
         [SerializeField, Tooltip("Colour of the gold number a player's Cutpurse earns with a killing blow.")]
         private Color goldColor = new Color(1f, 0.82f, 0.2f, 1f);
 
@@ -149,6 +152,12 @@ namespace Autobattler
         public void ShowGold(UnitView unit, int amount)
         {
             Show(unit, NumberKind.Gold, amount, false);
+        }
+
+        /// <summary>The HP a pulse of sudden death took.</summary>
+        public void ShowSuddenDeath(UnitView unit, int amount)
+        {
+            Show(unit, NumberKind.SuddenDeath, amount, false);
         }
 
         public void Clear()
@@ -287,6 +296,11 @@ namespace Autobattler
             if (kind == NumberKind.Gold)
             {
                 return goldColor;
+            }
+
+            if (kind == NumberKind.SuddenDeath)
+            {
+                return suddenDeathColor;
             }
 
             return isCrit ? critColor : normalColor;

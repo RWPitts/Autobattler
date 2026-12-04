@@ -49,9 +49,6 @@ namespace Autobattler
         [SerializeField, Tooltip("The hearts counter of the top bar (a run only).")]
         private HeartsFeedbackSettings hearts = new HeartsFeedbackSettings();
 
-        [SerializeField, Tooltip("Healing a Wounded unit.")]
-        private HealFeedbackSettings heal = new HealFeedbackSettings();
-
         [SerializeField, Tooltip("The Recruit dice: throws, claims, passes and rethrows.")]
         private DiceFeedbackSettings dice = new DiceFeedbackSettings();
 
@@ -64,7 +61,6 @@ namespace Autobattler
         public LevelUpSettings LevelUp => levelUp;
         public FailureFeedbackSettings Failure => failure;
         public HeartsFeedbackSettings Hearts => hearts;
-        public HealFeedbackSettings Heal => heal;
         public DiceFeedbackSettings Dice => dice;
     }
 }

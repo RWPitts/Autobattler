@@ -132,7 +132,7 @@ namespace Autobattler
         {
             OwnedUnit owned = loop.State.Roster.Get(slot);
             bool isSelected = selection.HasSelection && selection.Slot.Equals(slot);
-            return owned == null ? (InspectorSubject?)null : InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor, isSelected, isSelected && loop.Phase == BattlePhase.Prep);
+            return owned == null ? (InspectorSubject?)null : InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor, isSelected, isSelected && loop.Phase == BattlePhase.Prep, loop.ReleaseRefund(owned));
         }
     }
 }

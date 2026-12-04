@@ -113,6 +113,16 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a lightning bolt or a volley is cast, in world units.")]
         private float spreadCastShakeStrength = 0.03f;
 
+        [Header("Sudden death")]
+        [SerializeField, Tooltip("The banner and the creeping edge tint of sudden death.")]
+        private SuddenDeathView suddenDeath;
+
+        [SerializeField, Tooltip("Burst colour of a sudden-death pulse on a unit.")]
+        private Color suddenDeathColor = new Color(0.85f, 0.25f, 1f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake at each sudden-death pulse, in world units; the first pulse shakes twice as hard.")]
+        private float suddenDeathShakeStrength = 0.025f;
+
         [Header("Raider, treant and Pickpocket")]
         [SerializeField, Tooltip("Burst colour of the dust a Raider kicks up when its charge starts and where it lands.")]
         private Color dustColor = new Color(0.85f, 0.75f, 0.6f, 1f);
@@ -263,6 +273,21 @@ namespace Autobattler
             bursts.Emit(BurstKind.StatusApplied, victim.Position, poisonColor);
             player.PlayNow(EffectNames.POISON_PULSE, victim.Position);
             sounds.Play(SoundCue.PoisonPulse);
+        }
+
+        /// <summary>A pulse of sudden death begins: the banner (the first time), the deepening edge tint, a low tick and a shake. Once per pulse, before its units' <see cref="SuddenDeathHit"/>.</summary>
+        public void SuddenDeathPulse(bool isFirst)
+        {
+            suddenDeath.Pulse();
+            sounds.Play(SoundCue.SuddenDeathTick);
+            shake.Shake(isFirst ? suddenDeathShakeStrength * 2f : suddenDeathShakeStrength);
+        }
+
+        /// <summary>A sudden-death pulse took HP from a unit: a number in the sudden-death colour and a small burst. It is not a hit, so nothing flashes.</summary>
+        public void SuddenDeathHit(UnitView unit, int amount)
+        {
+            numbers.ShowSuddenDeath(unit, amount);
+            bursts.Emit(BurstKind.StatusApplied, unit.Position, suddenDeathColor);
         }
 
         public void Cast()
@@ -523,6 +548,7 @@ namespace Autobattler
             player.Clear();
             statusLoops.Clear();
             rageLoops.Clear();
+            suddenDeath.Clear();
         }
     }
 }

@@ -1,7 +1,9 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <ui:Style src="Battle.uss" />
     <ui:Style src="../Run/Hearts.uss" />
+    <ui:VisualElement name="sudden-death-vignette" class="sudden-death-vignette" picking-mode="Ignore" />
     <ui:VisualElement name="float-layer" class="float-layer" picking-mode="Ignore" />
+    <ui:Label name="sudden-death-banner" class="sudden-death-banner" picking-mode="Ignore" />
     <ui:VisualElement name="speed-panel" class="speed-panel">
         <ui:Button name="speed-1x" class="speed-button" />
         <ui:Button name="speed-2x" class="speed-button" />
@@ -10,10 +12,12 @@
     <ui:VisualElement name="result-overlay" class="result-overlay" picking-mode="Ignore">
         <ui:VisualElement name="result-card" class="result-card">
             <ui:Label name="result-banner" class="result-banner" />
+            <ui:Label name="result-subtitle" class="result-subtitle" />
             <ui:VisualElement name="run-row" class="run-row">
                 <ui:Label name="run-gold" class="run-gold" />
                 <ui:Label name="run-pickpocket" class="run-pickpocket" />
                 <ui:VisualElement name="run-hearts" class="hearts-row run-hearts" />
+                <ui:Label name="run-hearts-paid" class="run-hearts-paid" />
                 <ui:Label name="run-note" class="run-note" />
             </ui:VisualElement>
             <ui:VisualElement name="recap-rows" class="recap-rows" />

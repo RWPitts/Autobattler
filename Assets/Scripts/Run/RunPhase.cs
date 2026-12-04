@@ -20,8 +20,8 @@ namespace Autobattler.Run
         Over,
 
         /// <summary>
-        /// After a loss (or a draw at the boss) that left units dead: the player brings each one back for hearts or lets it
-        /// go, then confirms. It sits at the stop of the fight; see <see cref="RunState.Fallen"/>.
+        /// After a fight whose fallen units cost more hearts than are left: the player brings each one back for hearts or
+        /// lets it go, then confirms. It sits at the stop of the fight; see <see cref="RunState.Fallen"/>.
         /// </summary>
         Fallen,
     }

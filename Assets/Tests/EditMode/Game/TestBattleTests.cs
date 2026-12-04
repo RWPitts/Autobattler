@@ -140,7 +140,7 @@ namespace Autobattler.Tests
             GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
             string[] keys =
             {
-                "result.victory", "result.defeat", "result.draw", "replay.button", "recap.team_a", "recap.team_b",
+                "result.victory", "result.defeat", "battle.sudden_death", "replay.button", "recap.team_a", "recap.team_b",
                 "recap.column.unit", "recap.column.damage_dealt", "recap.column.damage_taken", "recap.column.healing_done",
                 "recap.column.died_at", "recap.survived", "recap.seconds_format"
             };

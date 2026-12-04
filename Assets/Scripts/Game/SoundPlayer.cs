@@ -41,14 +41,12 @@ namespace Autobattler
         MenuClose,
         MenuClick,
 
-        // Hearts, wounds and the Fallen screen.
+        // Hearts and the Fallen screen.
         BringBack,
         LetGo,
-        UnitHealed,
-        UnitWounded,
 
-        // A backstabber's double-damage hit.
-        BackstabHit,
+        // A backstabber's double-damage hit. 27 and 28 were the retired heal and wound sounds: the cues after them keep their saved numbers.
+        BackstabHit = 29,
 
         // Protection: shields, Guard, Death Ward, Thorns and Rage.
         ShieldOn,
@@ -70,7 +68,10 @@ namespace Autobattler
 
         // Raider and treant: the charge's whoosh and a treant growing. The landing reuses Thud and a Cutpurse's gold reuses Coin.
         ChargeDash,
-        TreantGrow
+        TreantGrow,
+
+        // A pulse of sudden death: a low tick.
+        SuddenDeathTick
     }
 
     /// <summary>

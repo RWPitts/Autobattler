@@ -25,7 +25,6 @@ namespace Autobattler
         private readonly PrepFeedbackSettings settings;
         private readonly TrainEffect trainEffect;
         private readonly ReleaseEffect releaseEffect;
-        private readonly HealEffect healEffect;
         private readonly LevelUpEffect levelUpEffect;
 
         private bool isLevelUpPending;
@@ -43,7 +42,6 @@ namespace Autobattler
             this.settings = settings;
             trainEffect = new TrainEffect(effects, views, sounds, shake, root, settings.Train);
             releaseEffect = new ReleaseEffect(effects, settings.Release);
-            healEffect = new HealEffect(effects, settings.Heal);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
             Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
 
@@ -82,26 +80,17 @@ namespace Autobattler
             Dice.PrepShown();
         }
 
-        /// <summary>A unit was released: it shrinks away where it stood.</summary>
+        /// <summary>A unit was released: it shrinks away where it stood. In a run its hearts come back with a chime (the hearts counter swells on its own as the redraw shows the new number).</summary>
         public void Released(Slot slot, OwnedUnit unit)
         {
             sounds.Play(SoundCue.CoinSell);
+            if (loop.IsRun)
+            {
+                sounds.Play(SoundCue.HeartGained);
+            }
+
             UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
             releaseEffect.Play(views.RectOf(slot), asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
-        }
-
-        /// <summary>A Wounded unit was healed: a green flash over it, a sound (the hearts counter dips on its own as the redraw shows the new number).</summary>
-        public void Healed(Slot slot)
-        {
-            sounds.Play(SoundCue.UnitHealed);
-            healEffect.Play(views.RectOf(slot));
-        }
-
-        /// <summary>A heal was refused for lack of hearts: the buzz and a shake of the hearts counter.</summary>
-        public void HealRefused()
-        {
-            sounds.Play(SoundCue.Error);
-            PanelMotion.Shake(topBar.Hearts.Element, settings.Failure.ShakeSeconds, settings.Failure.ShakePixels);
         }
 
         /// <summary>A unit moved (or swapped) from one slot to another.</summary>

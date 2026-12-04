@@ -64,11 +64,11 @@ namespace Autobattler.Tests
                 "preview.title_fight", "preview.title_elite", "preview.title_boss", "merchant.title", "merchant.buy", "merchant.leave",
                 "reward.title", "reward.take", "reward.skip", "reward.free", "army.title",
                 "camp.title", "camp.text", "camp.rest", "camp.rest_desc", "camp.train", "camp.train_desc", "camp.xp_gained",
-                "end.victory", "end.defeat", "end.stops_travelled", "end.fights_won", "end.fights_lost", "end.fights_drawn", "end.back",
-                "result.gold_gained", "result.wounded_note", "result.fallen_note", "result.boss_no_gold",
-                "unit.wounded", "inspector.wounded", "inspector.heal", "prep.error.not_enough_hearts",
+                "end.victory", "end.defeat", "end.stops_travelled", "end.fights_won", "end.fights_lost", "end.back",
+                "result.gold_gained", "result.fallen_note", "result.hearts_paid", "result.retry", "result.retry_note",
+                "prep.error.not_enough_hearts", "release.hearts", "release.hearts_one", "hearts.gained", "hearts.spent",
                 "fallen.title", "fallen.text", "fallen.bring_back", "fallen.bring_back_one", "fallen.coming_back", "fallen.let_go",
-                "fallen.hearts_left", "fallen.hint_undecided", "fallen.confirm",
+                "fallen.hearts_left", "fallen.hint_undecided", "fallen.hint_must_bring_back", "fallen.confirm",
             })
             {
                 Assert.IsFalse(GameText.Get(key).StartsWith("#"), key);

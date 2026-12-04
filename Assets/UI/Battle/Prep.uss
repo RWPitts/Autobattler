@@ -623,43 +623,6 @@
     color: rgb(196, 56, 56);
 }
 
-.inspector-wounded {
-    display: none;
-    margin-top: 6px;
-    font-size: 24px;
-    color: rgb(196, 56, 72);
-    -unity-font-definition: var(--font-strong);
-    white-space: normal;
-}
-
-.heal-button {
-    display: none;
-    height: 60px;
-    margin: 12px 0 0 0;
-    padding: 0;
-    font-size: 28px;
-    color: var(--cream);
-    background-color: rgb(46, 150, 90);
-    border-width: 3px;
-    border-bottom-width: 7px;
-    border-color: var(--ink);
-    border-radius: 12px;
-    -unity-font-definition: var(--font-title);
-    transition-property: background-color, translate, border-bottom-width;
-    transition-duration: 0.12s, 0.08s, 0.08s;
-}
-
-.heal-button:hover {
-    background-color: rgb(60, 180, 110);
-    translate: 0 -2px;
-}
-
-.heal-button:active {
-    background-color: rgb(36, 120, 72);
-    translate: 0 2px;
-    border-bottom-width: 3px;
-}
-
 /* Promotion: the gold Promote button in the inspector, the star badge of a unit that may pick its path, and the choice popup */
 
 .promote-button {
@@ -833,18 +796,6 @@
 .promotion-later:active {
     background-color: var(--button-press);
     border-bottom-width: 3px;
-}
-
-/* The mark of a Wounded unit on its bench slot, top right */
-
-.slot-wound {
-    display: none;
-    position: absolute;
-    right: 4px;
-    top: 4px;
-    width: 30px;
-    height: 30px;
-    background-image: url("../../Art/Temp/Temp_Wound.png");
 }
 
 .release-button {

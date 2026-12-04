@@ -1498,6 +1498,7 @@ GameObject:
   - component: {fileID: 532299831}
   - component: {fileID: 532299830}
   - component: {fileID: 532299832}
+  - component: {fileID: 532299833}
   m_Layer: 0
   m_Name: BattleUI
   m_TagString: Untagged
@@ -1580,12 +1581,31 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.ResultScreen
   playback: {fileID: 1911225616}
   bannerDelaySeconds: 0.5
-  woundRevealSeconds: 0.5
-  woundPopSeconds: 0.4
-  woundPopOvershoot: 1.8
-  woundFlashSeconds: 0.35
-  woundFlashColor: {r: 1, g: 0.45, b: 0.5, a: 0.6}
   sounds: {fileID: 1970219295}
+  effectLibrary: {fileID: 11400000, guid: 5e0b675d24440004393ba48eea096f97, type: 2}
+  heartsDropDelaySeconds: 0.7
+  hearts:
+    dipSeconds: 0.4
+    dipScale: 0.7
+    shardCount: 8
+    shardSpeed: 170
+    shardSize: 7
+    shardSeconds: 0.5
+    shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+    shakeSeconds: 0.3
+    shakePixels: 7
+    swellSeconds: 0.45
+    swellScale: 1.5
+    sparkleCount: 14
+    sparkleSpeed: 200
+    sparkleSize: 8
+    sparkleSeconds: 0.7
+    sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
+    ringSize: 110
+    floatSeconds: 0.9
+    floatPixels: 50
+    spentTextColor: {r: 1, g: 0.4, b: 0.45, a: 1}
+    gainedTextColor: {r: 1, g: 0.88, b: 0.5, a: 1}
 --- !u!114 &532299831
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1620,6 +1640,7 @@ MonoBehaviour:
   poisonFontSize: 24
   poisonColor: {r: 0.45, g: 0.95, b: 0.25, a: 1}
   executeColor: {r: 1, g: 0.5, b: 0.1, a: 1}
+  suddenDeathColor: {r: 0.85, g: 0.25, b: 1, a: 1}
   goldColor: {r: 1, g: 0.82, b: 0.2, a: 1}
 --- !u!114 &532299832
 MonoBehaviour:
@@ -1657,6 +1678,8 @@ MonoBehaviour:
     shardSize: 7
     shardSeconds: 0.5
     shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+    shakeSeconds: 0.3
+    shakePixels: 7
     swellSeconds: 0.45
     swellScale: 1.5
     sparkleCount: 14
@@ -1665,6 +1688,33 @@ MonoBehaviour:
     sparkleSeconds: 0.7
     sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
     ringSize: 110
+    floatSeconds: 0.9
+    floatPixels: 50
+    spentTextColor: {r: 1, g: 0.4, b: 0.45, a: 1}
+    gainedTextColor: {r: 1, g: 0.88, b: 0.5, a: 1}
+--- !u!114 &532299833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 532299826}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 561d175d2abcdf946a3a89dd13aaae33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.SuddenDeathView
+  playback: {fileID: 1911225616}
+  slamSeconds: 0.22
+  slamScale: 2.6
+  holdSeconds: 0.9
+  fadeSeconds: 0.45
+  tintColor: {r: 0.75, g: 0.05, b: 0.1, a: 1}
+  firstPulseOpacity: 0.3
+  opacityPerPulse: 0.05
+  maxOpacity: 0.8
+  flareOpacity: 0.25
+  flareSeconds: 0.4
 --- !u!1 &562571027
 GameObject:
   m_ObjectHideFlags: 0
@@ -2015,6 +2065,8 @@ MonoBehaviour:
       shardSize: 7
       shardSeconds: 0.5
       shardColor: {r: 0.95, g: 0.3, b: 0.35, a: 1}
+      shakeSeconds: 0.3
+      shakePixels: 7
       swellSeconds: 0.45
       swellScale: 1.5
       sparkleCount: 14
@@ -2023,13 +2075,10 @@ MonoBehaviour:
       sparkleSeconds: 0.7
       sparkleColor: {r: 1, g: 0.9, b: 0.55, a: 1}
       ringSize: 110
-    heal:
-      flashSeconds: 0.45
-      flashColor: {r: 0.3, g: 1, b: 0.5, a: 0.6}
-      sparkleCount: 12
-      sparkleSpeed: 180
-      sparkleSize: 8
-      sparkleSeconds: 0.6
+      floatSeconds: 0.9
+      floatPixels: 50
+      spentTextColor: {r: 1, g: 0.4, b: 0.45, a: 1}
+      gainedTextColor: {r: 1, g: 0.88, b: 0.5, a: 1}
   previewSettings:
     targetLines:
       lineWidth: 5
@@ -8242,12 +8291,6 @@ MonoBehaviour:
   - cue: 26
     clip: {fileID: 8300000, guid: d86c4b29c58447e3856dbb0fa03a6dcb, type: 3}
     volume: 0.7
-  - cue: 27
-    clip: {fileID: 8300000, guid: 8854aed567eb4c09995c0f7f807eb970, type: 3}
-    volume: 0.8
-  - cue: 28
-    clip: {fileID: 8300000, guid: e99adfa8448a4ac8ab5c2c8e4335cbf6, type: 3}
-    volume: 0.8
   - cue: 29
     clip: {fileID: 8300000, guid: e341601601e447ec9b9173bddb1447cf, type: 3}
     volume: 0.85
@@ -8299,6 +8342,9 @@ MonoBehaviour:
   - cue: 45
     clip: {fileID: 8300000, guid: b6231c1a27b44202aa11d8a2af23b1df, type: 3}
     volume: 0.5
+  - cue: 46
+    clip: {fileID: 8300000, guid: 2a5a0248c2350494d99f14782b282b27, type: 3}
+    volume: 0.7
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16
@@ -8566,6 +8612,9 @@ MonoBehaviour:
   executeShakeStrength: 0.06
   rimeBurstShakeStrength: 0.05
   spreadCastShakeStrength: 0.03
+  suddenDeath: {fileID: 532299833}
+  suddenDeathColor: {r: 0.85, g: 0.25, b: 1, a: 1}
+  suddenDeathShakeStrength: 0.025
   dustColor: {r: 0.85, g: 0.75, b: 0.6, a: 1}
   chargeEndShakeStrength: 0.06
   treantColor: {r: 0.4, g: 0.85, b: 0.3, a: 1}

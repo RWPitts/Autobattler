@@ -129,9 +129,7 @@
             <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
             <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
             <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
-            <ui:Label name="inspector-wounded" class="inspector-wounded" picking-mode="Ignore" />
             <ui:Button name="inspector-promote" class="promote-button" />
-            <ui:Button name="inspector-heal" class="heal-button" />
             <ui:Button name="inspector-release" class="release-button" />
         </ui:VisualElement>
         <ui:VisualElement name="confirm-overlay" class="overlay overlay--confirm">

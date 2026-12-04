@@ -10,8 +10,10 @@ namespace Autobattler
 {
     /// <summary>
     /// What the screen shows after a fight: a Victory or Defeat banner (team A is the player; both sides down is a defeat), a recap table
-    /// of every unit's totals, and the Replay and Continue buttons. The layout is in Battle.uxml and the texts come from GameText;
-    /// the recap numbers come from <see cref="FightRecap"/>, and only the seconds are worked out here.
+    /// of every unit's totals, and the Replay and Continue buttons. In a run it also shows the gold, the hearts (the counter drops by the
+    /// hearts paid for the fallen a moment after the card appears), and after a loss a line that the party tries again, with Retry in
+    /// place of Continue. The layout is in Battle.uxml and the texts come from GameText; the recap numbers come from
+    /// <see cref="FightRecap"/>, and only the seconds are worked out here.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class ResultScreen : MonoBehaviour
@@ -30,8 +32,25 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between the end of the fight and the banner appearing.")]
         private float bannerDelaySeconds = 0.5f;
 
+        [Header("Run hearts")]
+        [SerializeField, Tooltip("Plays the sound of the hearts paid for the fallen.")]
+        private SoundPlayer sounds;
+
+        [SerializeField, Tooltip("The effect library the hearts counter's flipbook effects come from.")]
+        private EffectLibrary effectLibrary;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds after the card appears before the hearts counter drops by the hearts paid for the fallen.")]
+        private float heartsDropDelaySeconds = 0.7f;
+
+        [SerializeField, Tooltip("The hearts counter of the card: how it drops when the fallen are paid for.")]
+        private HeartsFeedbackSettings hearts = new HeartsFeedbackSettings();
+
         private VisualElement overlay;
         private Label banner;
+        private Label subtitle;
+        private Button continueButton;
+        private Label runHeartsPaid;
+        private IVisualElementScheduledItem pendingHeartsDrop;
         private VisualElement recapRows;
         private VisualElement runRow;
         private Label runGold;
@@ -61,19 +80,20 @@ namespace Autobattler
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
             overlay = root.Q("result-overlay");
             banner = root.Q<Label>("result-banner");
+            subtitle = root.Q<Label>("result-subtitle");
             recapRows = root.Q("recap-rows");
             runRow = root.Q("run-row");
             runGold = root.Q<Label>("run-gold");
             runPickpocket = root.Q<Label>("run-pickpocket");
             runNote = root.Q<Label>("run-note");
-            heartsView = new HeartsView(root.Q("run-hearts"));
+            runHeartsPaid = root.Q<Label>("run-hearts-paid");
+            heartsView = new HeartsView(root.Q("run-hearts"), hearts, new PanelEffects(root.Q("result-effects"), effectLibrary));
 
             Button replayButton = root.Q<Button>("replay-button");
             replayButton.text = GameText.Get("replay.button");
             replayButton.clicked += playback.Replay;
 
-            Button continueButton = root.Q<Button>("continue-button");
-            continueButton.text = GameText.Get("continue.button");
+            continueButton = root.Q<Button>("continue-button");
             continueButton.clicked += Continue;
 
             Hide();
@@ -99,6 +119,7 @@ namespace Autobattler
         private void Show(BattleResult result)
         {
             ShowBanner(result.Winner);
+            ShowRetry(runSummary.HasValue && !runSummary.Value.IsWin);
             BuildRecap(FightRecap.Build(result));
             ShowRunSummary();
             overlay.style.display = DisplayStyle.Flex;
@@ -108,11 +129,12 @@ namespace Autobattler
         private void Hide()
         {
             pendingShow?.Pause();
+            pendingHeartsDrop?.Pause();
             overlay.RemoveFromClassList(VISIBLE_CLASS);
             overlay.style.display = DisplayStyle.None;
         }
 
-        /// <summary>The run row of the card: the gold gained, the hearts, and a note about the units that fell.</summary>
+        /// <summary>The run row of the card: the gold gained, the hearts (dropping by those paid for the fallen), and a note about the units that fell.</summary>
         private void ShowRunSummary()
         {
             runRow.style.display = runSummary.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
@@ -125,9 +147,36 @@ namespace Autobattler
             runGold.text = GameText.Format("result.gold_gained", summary.GoldGained);
             runPickpocket.text = GameText.Format("result.pickpocket", summary.PickpocketGold);
             runPickpocket.style.display = summary.PickpocketGold > 0 ? DisplayStyle.Flex : DisplayStyle.None;
-            heartsView.Show(summary.Hearts);
+            ShowHeartsPaid(summary);
             runNote.text = NoteOf(summary);
             runNote.style.display = string.IsNullOrEmpty(runNote.text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        /// <summary>The counter starts at the hearts before the fight and drops by those paid a moment later, with "Hearts spent" beside it.</summary>
+        private void ShowHeartsPaid(RunFightSummary summary)
+        {
+            bool isPaid = summary.HeartsPaid > 0;
+            runHeartsPaid.text = isPaid ? GameText.Format("result.hearts_paid", summary.HeartsPaid) : string.Empty;
+            runHeartsPaid.style.display = isPaid ? DisplayStyle.Flex : DisplayStyle.None;
+            heartsView.Show(summary.Hearts + summary.HeartsPaid);
+            if (!isPaid)
+            {
+                return;
+            }
+
+            pendingHeartsDrop = overlay.schedule.Execute(() =>
+            {
+                heartsView.Update(summary.Hearts);
+                sounds.Play(SoundCue.HeartSpent);
+            }).StartingIn((long)(heartsDropDelaySeconds * 1000f));
+        }
+
+        /// <summary>After a run's loss the card says the party tries again and Continue reads Retry; otherwise the usual Continue.</summary>
+        private void ShowRetry(bool isRetry)
+        {
+            subtitle.text = isRetry ? GameText.Get("result.retry_note") : string.Empty;
+            subtitle.style.display = isRetry ? DisplayStyle.Flex : DisplayStyle.None;
+            continueButton.text = GameText.Get(isRetry ? "result.retry" : "continue.button");
         }
 
         private static string NoteOf(RunFightSummary summary)

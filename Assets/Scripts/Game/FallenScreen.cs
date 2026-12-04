@@ -63,8 +63,8 @@ namespace Autobattler
     }
 
     /// <summary>
-    /// The Fallen screen, shown in the Battle scene after the result of a loss that killed units (and when a run saved there
-    /// resumes): each fallen unit with its icon, name and rank, a Bring back button that says its cost in hearts, and a Let go
+    /// The Fallen screen, shown in the Battle scene after a result whose fallen cost more hearts than are left (and when a run
+    /// saved there resumes): each fallen unit with its icon, name and rank, a Bring back button that says its cost in hearts, and a Let go
     /// button, then the hearts left and Confirm. Every choice is a call to the <see cref="RunState"/>; this only shows the
     /// answer, with a sound, a motion and particles for each.
     /// </summary>
@@ -218,9 +218,23 @@ namespace Autobattler
                 row.Icon.style.unityBackgroundImageTintColor = isGone ? feedback.LetGoColor : row.Tint;
             }
 
-            bool canConfirm = run.CheckConfirmFallen() == RunResult.Ok;
-            confirm.SetEnabled(canConfirm);
-            hint.text = canConfirm ? string.Empty : GameText.Get("fallen.hint_undecided");
+            RunResult check = run.CheckConfirmFallen();
+            confirm.SetEnabled(check == RunResult.Ok);
+            hint.text = HintOf(check);
+        }
+
+        /// <summary>Why Confirm is off: a unit still has no choice, or a unit let go could still be paid for. Empty when it is on.</summary>
+        private static string HintOf(RunResult check)
+        {
+            switch (check)
+            {
+                case RunResult.Ok:
+                    return string.Empty;
+                case RunResult.MustBringBack:
+                    return GameText.Get("fallen.hint_must_bring_back");
+                default:
+                    return GameText.Get("fallen.hint_undecided");
+            }
         }
 
         private static string BringBackText(int cost)
