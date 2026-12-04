@@ -1,6 +1,5 @@
 using System;
 using Autobattler.Run;
-using Autobattler.Simulation;
 using UnityEngine.UIElements;
 
 namespace Autobattler
@@ -66,7 +65,7 @@ namespace Autobattler
             price.text = offer.Price > 0 ? GameText.Format("price.format", offer.Price) : GameText.Get("reward.free");
             price.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
             name.text = GameText.Get(offer.Entry.Id);
-            tag.text = GameText.Get(offer.Entry.Kind == GearKind.Masterwork ? "gear.tag.masterwork" : "gear.tag.ability");
+            tag.text = GearText.Tag(offer.Entry.Kind);
             action.text = actionText;
         }
 

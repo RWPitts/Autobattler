@@ -12,8 +12,9 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null)
         {
+            GearSlot = gearSlot;
             ReleaseRefund = releaseRefund;
             Definition = definition;
             Rank = rank;
@@ -61,14 +62,18 @@ namespace Autobattler
         /// <summary>The XP the next rank needs; 0 at the maximum rank.</summary>
         public int XpToNext { get; }
 
+        /// <summary>Where the player's unit stands, when the card shows its gear (during prep); null for any other unit.</summary>
+        public Slot? GearSlot { get; }
+
         /// <summary>
         /// One of the player's units on the bench or board: it shows how to release it and its XP, can be released when
         /// <paramref name="canRelease"/> (it is the selected one), and promoted when it may pick its branch and
         /// <paramref name="canPromote"/> (the selected unit during prep). Releasing it gives back <paramref name="releaseRefund"/> hearts.
+        /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given.
         /// </summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0)
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null)
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.release"), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.release"), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot);
         }
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>

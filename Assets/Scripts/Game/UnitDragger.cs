@@ -26,10 +26,9 @@ namespace Autobattler
         private readonly ShopView shop;
         private readonly PrepBoardView boardView;
         private readonly BoardFocus focus;
-        private readonly PlacementSettings settings;
         private readonly VisualElement ghost;
         private readonly VisualElement ghostIcon;
-        private readonly VisualElement cursor;
+        private readonly DropCursor cursor;
         private readonly Label trainPreview;
 
         private bool isPressed;
@@ -40,7 +39,6 @@ namespace Autobattler
 
         public UnitDragger(VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, BoardFocus focus, PlacementSettings settings)
         {
-            this.settings = settings;
             this.focus = focus;
             this.root = root;
             this.loop = loop;
@@ -52,7 +50,7 @@ namespace Autobattler
             this.boardView = boardView;
             ghost = root.Q("drag-ghost");
             ghostIcon = ghost.Q("drag-ghost-icon");
-            cursor = root.Q("board-cursor");
+            cursor = new DropCursor(root, board, settings);
             trainPreview = root.Q<Label>("train-preview");
 
             root.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
@@ -170,7 +168,7 @@ namespace Autobattler
                 focus.SetDragCell(null);
                 shop.ShowReleasePreview(true, loop.ReleaseRefund(loop.State.Roster.Get(source)));
                 bench.ShowDropTarget(null);
-                cursor.style.display = DisplayStyle.None;
+                cursor.Hide();
                 trainPreview.style.display = DisplayStyle.None;
                 return;
             }
@@ -185,15 +183,15 @@ namespace Autobattler
 
             if (target.HasValue && !target.Value.IsBench && !isLandingBack)
             {
-                PlaceCursor(target.Value.Cell, isAllowed);
+                cursor.Show(target.Value.Cell, isAllowed);
             }
             else if (!target.HasValue && board.TryGetEnemyCell(point, out Cell enemyCell))
             {
-                PlaceCursor(enemyCell, false);
+                cursor.Show(enemyCell, false);
             }
             else
             {
-                cursor.style.display = DisplayStyle.None;
+                cursor.Hide();
             }
         }
 
@@ -227,7 +225,7 @@ namespace Autobattler
             focus.EndDrag();
             root.ReleasePointer(pointerId);
             ghost.style.display = DisplayStyle.None;
-            cursor.style.display = DisplayStyle.None;
+            cursor.Hide();
             shop.ShowReleasePreview(false);
             trainPreview.style.display = DisplayStyle.None;
             bench.ShowDropTarget(null);
@@ -268,18 +266,6 @@ namespace Autobattler
 
             slot = default;
             return false;
-        }
-
-        private void PlaceCursor(Cell cell, bool isAllowed)
-        {
-            cursor.style.borderTopColor = cursor.style.borderBottomColor = cursor.style.borderLeftColor = cursor.style.borderRightColor = settings.HighlightColor(isAllowed);
-            cursor.style.backgroundColor = settings.HighlightFill(isAllowed);
-            Rect rect = board.PanelRectOf(cell);
-            cursor.style.left = rect.x;
-            cursor.style.top = rect.y;
-            cursor.style.width = rect.width;
-            cursor.style.height = rect.height;
-            cursor.style.display = DisplayStyle.Flex;
         }
     }
 }

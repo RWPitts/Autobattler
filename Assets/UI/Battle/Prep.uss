@@ -1,5 +1,6 @@
 /* The prep half of the battle screen. Laid out for 1920x1080: the board (drawn in the world) fills the middle,
-   the top bar sits above it, the bench and the shop row below it, the inspector on its right. Storybook Shards
+   the top bar sits above it, the bench and the Armory below it, then the prep row (dice | gear shop, XP), the
+   inspector on its right. Storybook Shards
    (Docs/ArtDirection.md): dark ink-framed chips on top, cream unit cards with a class band below, gold buttons. */
 
 .prep-root {
@@ -211,7 +212,7 @@
 
 .bench {
     position: absolute;
-    left: 528px;
+    left: 196px;
     top: 768px;
     width: 864px;
     height: 108px;
@@ -288,13 +289,14 @@
     border-radius: 10px;
 }
 
-/* Prep row: the Recruit dice, Buy XP, and the Release cover while a unit is dragged over it */
+/* Prep row: the Recruit dice, the gear shop, Buy XP, and the Release (or Sell) cover while a unit (or a piece of gear)
+   is dragged over it. Width: dice 994 + gear shop 8 + 4 x 152 + 124 + XP 148 = 1882 of the row's 1888 px. */
 
 .shop-row {
     position: absolute;
-    left: 315px;
+    left: 16px;
     top: 888px;
-    width: 1290px;
+    width: 1888px;
     height: 168px;
     flex-direction: row;
     align-items: center;
@@ -475,6 +477,26 @@
     opacity: 0.6;
 }
 
+.shop-row .shop-button {
+    width: 136px;
+}
+
+/* Reroll and Freeze: two half-height buttons stacked beside the gear cards. */
+.shop-row .shop-button--small {
+    width: 116px;
+    height: 78px;
+    margin: 4px 0;
+}
+
+.shop-button--small .shop-button-title {
+    font-size: 22px;
+}
+
+.shop-button--small .shop-button-sub {
+    margin-top: 0;
+    font-size: 20px;
+}
+
 /* Can't-afford red, darkened to read on the cream card and the gold button */
 .unaffordable.card-price,
 .unaffordable .shop-button-sub {
@@ -501,6 +523,10 @@
 
 .shop-row--release .release-label {
     display: flex;
+}
+
+.shop-row--sell .release-label {
+    background-color: rgba(201, 138, 42, 0.92);
 }
 
 /* Inspector: a cream reading card */
@@ -995,4 +1021,322 @@
    Last in this sheet so it wins over the button rules above; the theme sheet loses to screen sheets. */
 .focus-visible Button:focus {
     border-color: var(--focus-ring);
+}
+
+/* Gear (step 5.6 A, plain look): a piece's picture in a frame tinted by its kind, the gear shop's cards, the Armory
+   strip beside the bench, the slot pips of bench units, the unit card's gear row and lines, the gear card shown on
+   hover, the dragged piece and the "No effect" warning. */
+
+.gear-picture {
+    flex-direction: row;
+    padding: 3px;
+    background-color: var(--cream);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+}
+
+.gear-picture__image {
+    flex-grow: 1;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.gear-kind--masterwork {
+    border-width: 3px;
+    border-color: var(--gold);
+    background-color: rgb(255, 238, 196);
+}
+
+.gear-kind--ability {
+    border-width: 3px;
+    border-color: rgb(150, 90, 220);
+    background-color: rgb(236, 224, 250);
+}
+
+.gear-kind--combined {
+    border-width: 3px;
+    border-color: rgb(40, 160, 150);
+    background-color: rgb(214, 244, 238);
+}
+
+.gear-shop {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.gear-card {
+    width: 144px;
+    height: 164px;
+    margin: 0 8px 0 0;
+    padding: 4px 6px 4px 6px;
+    align-items: stretch;
+    justify-content: flex-start;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 14px;
+}
+
+.gear-card:hover {
+    background-color: rgb(255, 248, 232);
+}
+
+.gear-card:active {
+    border-bottom-width: 3px;
+}
+
+.gear-card--empty,
+.gear-card--empty:hover,
+.gear-card--empty:active {
+    background-color: rgba(42, 39, 73, 0.6);
+    border-color: rgba(26, 20, 38, 0.6);
+    border-bottom-width: 7px;
+}
+
+.gear-card--empty > * {
+    display: none;
+}
+
+.gear-shop--frozen .gear-card {
+    background-color: rgb(206, 230, 250);
+    border-color: rgb(52, 108, 176);
+}
+
+.gear-shop--frozen .gear-freeze-button {
+    background-color: rgb(128, 190, 240);
+}
+
+.gear-card__top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 56px;
+}
+
+.gear-card__picture {
+    width: 54px;
+    height: 54px;
+}
+
+.gear-card__price {
+    font-size: 30px;
+    color: var(--gold-ink);
+    -unity-font-definition: var(--font-title);
+}
+
+.unaffordable.gear-card__price {
+    color: rgb(190, 40, 40);
+}
+
+.gear-card__name {
+    margin-top: 2px;
+    font-size: 18px;
+    color: var(--ink);
+    white-space: normal;
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-left;
+}
+
+.gear-card__lines .gear-line {
+    font-size: 15px;
+}
+
+.gear-shop-buttons {
+    margin-right: 8px;
+    justify-content: center;
+}
+
+.armory {
+    position: absolute;
+    left: 1072px;
+    top: 768px;
+    width: 428px;
+    height: 108px;
+    padding: 2px 4px;
+    background-color: rgba(42, 39, 73, 0.75);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.armory--drop {
+    border-color: rgb(120, 225, 150);
+    background-color: rgba(70, 130, 90, 0.85);
+}
+
+.armory-title {
+    position: absolute;
+    left: 10px;
+    top: -30px;
+    padding: 0 10px;
+    font-size: 20px;
+    color: var(--cream);
+    background-color: var(--panel-deep);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    -unity-font-definition: var(--font-title);
+}
+
+.armory-list {
+    flex-grow: 1;
+}
+
+.armory-list .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.armory-empty {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    font-size: 20px;
+    color: rgba(255, 241, 214, 0.55);
+    -unity-text-align: middle-center;
+}
+
+.gear-chip {
+    width: 44px;
+    height: 44px;
+    margin: 3px;
+}
+
+.gear-pips {
+    position: absolute;
+    top: 16px;
+    right: 6px;
+}
+
+.gear-pip {
+    width: 12px;
+    height: 12px;
+    margin-bottom: 3px;
+    background-color: rgba(42, 39, 73, 0.85);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 6px;
+}
+
+.gear-pip.gear-kind--normal {
+    background-color: rgb(196, 202, 214);
+}
+
+.gear-pip.gear-kind--masterwork {
+    border-width: 2px;
+    border-color: var(--ink);
+    background-color: var(--gold);
+}
+
+.gear-pip.gear-kind--ability {
+    border-width: 2px;
+    border-color: var(--ink);
+    background-color: rgb(170, 110, 240);
+}
+
+.gear-pip.gear-kind--combined {
+    border-width: 2px;
+    border-color: var(--ink);
+    background-color: rgb(60, 200, 186);
+}
+
+/* The unit card's gear slots sit at the right end of its rank row. */
+.inspector-gear {
+    flex-grow: 1;
+    flex-direction: row;
+    justify-content: flex-end;
+}
+
+.gear-slot {
+    width: 42px;
+    height: 42px;
+    margin-left: 5px;
+}
+
+.gear-slot--empty {
+    border-width: 2px;
+    border-color: rgba(26, 20, 38, 0.45);
+    border-radius: 8px;
+    background-color: rgba(42, 39, 73, 0.12);
+}
+
+.inspector-gear-lines {
+    margin-top: 8px;
+}
+
+.gear-line {
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    color: var(--ink);
+    white-space: normal;
+}
+
+.gear-line--no-effect {
+    color: rgba(26, 20, 38, 0.4);
+}
+
+.gear-line__reason {
+    margin: 0 0 0 8px;
+    padding: 0;
+    font-size: 15px;
+    color: rgba(26, 20, 38, 0.55);
+    -unity-font-style: italic;
+    white-space: normal;
+}
+
+.gear-tooltip {
+    position: absolute;
+    width: 300px;
+    padding: 8px 12px 10px 12px;
+    display: none;
+    translate: -50% -100%;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 6px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.gear-tooltip__name {
+    font-size: 24px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+}
+
+.gear-tooltip__tag {
+    font-size: 16px;
+    color: var(--text-ink-2);
+}
+
+.gear-tooltip__price {
+    margin-top: 6px;
+    font-size: 16px;
+    color: var(--gold-ink);
+}
+
+.gear-ghost {
+    position: absolute;
+    width: 56px;
+    height: 56px;
+    display: none;
+    opacity: 0.9;
+}
+
+.gear-warning {
+    position: absolute;
+    display: none;
+    translate: -50% -100%;
+    padding: 2px 10px;
+    font-size: 20px;
+    color: var(--cream);
+    white-space: nowrap;
+    background-color: rgba(176, 44, 44, 0.92);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
 }

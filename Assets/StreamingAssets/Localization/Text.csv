@@ -619,3 +619,33 @@ gear.combined.whetstone.whetstone.name,Deathmark Hone
 gear.tag.masterwork,Masterwork
 gear.tag.ability,Ability piece
 gear.tag.combined,Combined
+gear.stat.attack_damage,+{0}% attack damage
+gear.stat.attack_speed,+{0}% attack speed
+gear.stat.crit_sooner,Crits come sooner (-{0} attacks)
+gear.stat.max_hp,+{0}% max HP
+gear.stat.armor,+{0} armor
+gear.stat.magic_resist,+{0} magic resist
+gear.stat.move_power,+{0}% move power
+gear.stat.starting_mana,+{0} starting mana
+gear.stat.lifesteal,Heals for {0}% of the damage it deals
+gear.hexbound_tome.desc,"When its move fires, its target loses {0} mana"
+gear.wardens_sigil.desc,"When its move fires, it gains a {0} shield"
+gear.kinship_band.desc,"When its move fires, the nearest ally gains {0} mana"
+gear.sundering_spike.desc,"When its move fires, its target is Hexed for {2}s (half armor and magic resist)"
+gear.bloodhorn.desc,"When it lands a kill, it gains half its mana"
+gear.gravewardens_lantern.desc,"When an ally next to it falls, it gains a {0} shield and {1} mana"
+gear.mirror_of_last_light.desc,"The first time it drops below half HP, its mana fills"
+gear.withering_thorn.desc,"When its move fires, its target gets half healing for {2}s"
+gear.gale_charm.desc,"When its move fires, its target is pushed 1 cell back"
+gear.stormglass_prism.desc,"When its move fires, lightning arcs from its target to another enemy for {0} magic damage"
+gear.emberheart_aegis.desc,"When it gains a shield, enemies next to it Burn for {0} a pulse"
+gear.war_banner.desc,"At the start of the fight, allies in its lane attack faster for {2}s"
+gear.no_effect.passive,No effect: passive move
+gear.no_effect.no_amount,No effect: move has no amount
+gear.sell,Sell +{0}g
+gear.sell_price,Sells for {0}g
+armory.title,Armory
+armory.empty,No spare gear
+shop.reroll,Reroll
+shop.freeze,Freeze
+shop.unfreeze,Unfreeze

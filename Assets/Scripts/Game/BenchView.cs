@@ -131,7 +131,13 @@ namespace Autobattler
                 {
                     UnitIcons.ClearShape(elements.Icon);
                     UnitIcons.ShowRank(elements.Rank, 0);
+                    GearPips.Clear(elements.Pips);
                     continue;
+                }
+
+                if (loop.State.HasGear)
+                {
+                    GearPips.Show(elements.Pips, unit, loop.State.Gear);
                 }
 
                 UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
@@ -147,11 +153,13 @@ namespace Autobattler
                 Root = root;
                 Icon = root.Q("slot-icon");
                 Rank = root.Q("slot-rank");
+                Pips = root.Q("slot-pips");
             }
 
             public VisualElement Root { get; }
             public VisualElement Icon { get; }
             public VisualElement Rank { get; }
+            public VisualElement Pips { get; }
         }
     }
 }

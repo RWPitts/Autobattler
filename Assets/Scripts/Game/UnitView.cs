@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -363,6 +364,12 @@ namespace Autobattler
         public void PopRank(float seconds, float overshoot)
         {
             bars.PopRank(seconds, overshoot);
+        }
+
+        /// <summary>Shows the unit's gear slots as pips beside the rank badge (prep only): a filled pip per worn piece, in its kind's colour.</summary>
+        public void ShowGearPips(int slots, IReadOnlyList<GearKind> worn)
+        {
+            bars.ShowGearPips(slots, worn);
         }
 
         public void SetBarsHovered(bool isHovered)

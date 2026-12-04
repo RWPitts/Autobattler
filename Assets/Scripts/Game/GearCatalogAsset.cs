@@ -22,6 +22,9 @@ namespace Autobattler
             [SerializeField, Tooltip("The stat the piece raises. Percent: AttackDamage, AttackSpeed, MaxHp, MovePower, Lifesteal. Flat: Armor, MagicResist, StartingMana (of a 100 mana bar). CritSooner: attacks sooner.")]
             private GearStat stat;
 
+            [SerializeField, Tooltip("The piece's picture on gear cards, chips and slots (a Masterwork piece shares it, framed in gold).")]
+            private Sprite picture;
+
             [SerializeField, Min(0), Tooltip("How much the normal piece raises its stat (percent or flat, see Stat).")]
             private int amount;
 
@@ -32,6 +35,7 @@ namespace Autobattler
             public GearStat Stat => stat;
             public int Amount => amount;
             public int MasterworkAmount => masterworkAmount;
+            public Sprite Picture => picture;
         }
 
         /// <summary>One ability piece: when it fires and what it does.</summary>
@@ -40,6 +44,9 @@ namespace Autobattler
         {
             [SerializeField, Tooltip("The text key of the piece's name in Text.csv; also the piece's id.")]
             private string nameKey;
+
+            [SerializeField, Tooltip("The piece's picture on gear cards, chips and slots.")]
+            private Sprite picture;
 
             [SerializeField, Tooltip("When the piece fires. After firing it waits 2 seconds before it can fire again.")]
             private GearTrigger trigger;
@@ -62,6 +69,7 @@ namespace Autobattler
             public int Amount => amount;
             public int Mana => mana;
             public int Ticks => ticks;
+            public Sprite Picture => picture;
         }
 
         [SerializeField, Tooltip("Every stat piece, one stat each.")]
@@ -86,6 +94,28 @@ namespace Autobattler
             }
 
             throw new KeyNotFoundException("The gear catalog " + name + " has no piece with the id " + id + ".");
+        }
+
+        /// <summary>The picture of the stat or ability piece with this id, or null when no piece has it.</summary>
+        public Sprite PictureOf(string id)
+        {
+            foreach (AbilityEntry ability in abilityPieces)
+            {
+                if (ability.NameKey == id)
+                {
+                    return ability.Picture;
+                }
+            }
+
+            foreach (Entry entry in entries)
+            {
+                if (entry.NameKey == id)
+                {
+                    return entry.Picture;
+                }
+            }
+
+            return null;
         }
 
         /// <summary>

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using Autobattler.Simulation;
 using UnityEngine;
 
 namespace Autobattler
@@ -72,7 +73,27 @@ namespace Autobattler
         [SerializeField, Min(1), Tooltip("An HP tick mark is drawn every this many HP, so a bigger unit shows more segments.")]
         private int hpPerTick = 250;
 
+        [Header("Gear pips (prep only)")]
+        [SerializeField, Min(0.01f), Tooltip("Diameter of a gear slot pip in world units; the pips sit in a row to the right of the rank badge.")]
+        private float pipSize = 0.09f;
+
+        [SerializeField, Tooltip("Colour of a free gear slot.")]
+        private Color emptyPipColor = new Color(0.16f, 0.15f, 0.27f, 0.9f);
+
+        [SerializeField, Tooltip("Colour of a slot holding a normal piece.")]
+        private Color normalPipColor = new Color(0.96f, 0.92f, 0.82f, 1f);
+
+        [SerializeField, Tooltip("Colour of a slot holding a Masterwork piece.")]
+        private Color masterworkPipColor = new Color(1f, 0.78f, 0.22f, 1f);
+
+        [SerializeField, Tooltip("Colour of a slot holding an ability piece.")]
+        private Color abilityPipColor = new Color(0.72f, 0.45f, 0.98f, 1f);
+
+        [SerializeField, Tooltip("Colour of a slot holding a combined piece.")]
+        private Color combinedPipColor = new Color(0.27f, 0.82f, 0.76f, 1f);
+
         private readonly List<SpriteRenderer> ticks = new List<SpriteRenderer>();
+        private readonly List<SpriteRenderer> pips = new List<SpriteRenderer>();
         private SpriteRenderer[] barRenderers = System.Array.Empty<SpriteRenderer>();
         private int[] sortingOffsets = System.Array.Empty<int>();
         private SpriteRenderer shieldFill;
@@ -164,6 +185,53 @@ namespace Autobattler
             // The digit is a child of the badge, so its scale is relative to the badge's.
             rankDigit.transform.localScale = new Vector3(digitFill, digitFill, 1f);
             ShowRank(rank);
+        }
+
+        /// <summary>Shows one pip per gear slot to the right of the rank badge: filled in its kind's colour for each worn piece, dark for each free slot.</summary>
+        public void ShowGearPips(int slots, IReadOnlyList<GearKind> worn)
+        {
+            bool isAdded = false;
+            while (pips.Count < slots)
+            {
+                var pip = new GameObject("GearPip").AddComponent<SpriteRenderer>();
+                pip.transform.SetParent(transform, false);
+                pip.sprite = rankBack.sprite;
+                pip.sortingLayerID = rankBack.sortingLayerID;
+                pip.sortingOrder = rankBack.sortingOrder;
+                pips.Add(pip);
+                isAdded = true;
+            }
+
+            float y = rankBack.transform.localPosition.y;
+            float startX = rankSize / 2f + gap + pipSize / 2f;
+            for (int i = 0; i < pips.Count; i++)
+            {
+                pips[i].gameObject.SetActive(i < slots);
+                pips[i].transform.localPosition = new Vector3(startX + i * (pipSize + gap), y, 0f);
+                pips[i].transform.localScale = new Vector3(pipSize, pipSize, 1f);
+                pips[i].color = i < worn.Count ? PipColor(worn[i]) : emptyPipColor;
+            }
+
+            if (isAdded)
+            {
+                CacheRenderers();
+                SetHovered(false);
+            }
+        }
+
+        private Color PipColor(GearKind kind)
+        {
+            switch (kind)
+            {
+                case GearKind.Masterwork:
+                    return masterworkPipColor;
+                case GearKind.Ability:
+                    return abilityPipColor;
+                case GearKind.Combined:
+                    return combinedPipColor;
+                default:
+                    return normalPipColor;
+            }
         }
 
         /// <summary>Draws a rank's digit on the badge.</summary>

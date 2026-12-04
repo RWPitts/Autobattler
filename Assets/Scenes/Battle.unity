@@ -1986,6 +1986,7 @@ MonoBehaviour:
   effectLibrary: {fileID: 11400000, guid: 5e0b675d24440004393ba48eea096f97, type: 2}
   shake: {fileID: 2106355200}
   menus: {fileID: 1107807239}
+  gearArt: {fileID: 11400000, guid: b526a98c4fa8b204c82281192acecd21, type: 2}
   toastSeconds: 1.6
   feedbackSettings:
     gold:

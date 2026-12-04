@@ -1,0 +1,71 @@
+using System.Collections.Generic;
+using Autobattler.Run;
+using UnityEngine;
+using UnityEngine.UIElements;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The Armory beside the bench: one chip per piece of gear no unit wears, wrapping and scrolling when there are many
+    /// (it has no size limit). Hovering a chip shows the gear card; each chip carries its <see cref="GearLocation"/> so
+    /// <see cref="GearDragger"/> can drag it, and the strip is where a dragged worn piece is taken off.
+    /// </summary>
+    public sealed class ArmoryStrip
+    {
+        private const string CHIP_CLASS = "gear-chip";
+        private const string DROP_CLASS = "armory--drop";
+
+        private readonly BattleFlow loop;
+        private readonly GearPictures pictures;
+        private readonly GearTooltip tooltip;
+        private readonly VisualElement panel;
+        private readonly ScrollView list;
+        private readonly Label emptyLabel;
+
+        public ArmoryStrip(VisualElement root, BattleFlow loop, GearPictures pictures, GearTooltip tooltip)
+        {
+            this.loop = loop;
+            this.pictures = pictures;
+            this.tooltip = tooltip;
+            panel = root.Q("armory");
+            list = panel.Q<ScrollView>("armory-list");
+            emptyLabel = panel.Q<Label>("armory-empty");
+            panel.Q<Label>("armory-title").text = GameText.Get("armory.title");
+            emptyLabel.text = GameText.Get("armory.empty");
+        }
+
+        /// <summary>Whether a panel point is over the strip, where a dragged worn piece goes back to the Armory.</summary>
+        public bool Contains(Vector2 panelPoint)
+        {
+            return panel.resolvedStyle.display == DisplayStyle.Flex && panel.worldBound.Contains(panelPoint);
+        }
+
+        /// <summary>Marks the strip as where a dragged piece would land, or not.</summary>
+        public void ShowDropTarget(bool show)
+        {
+            panel.EnableInClassList(DROP_CLASS, show);
+        }
+
+        public void Refresh()
+        {
+            panel.style.display = loop.State.HasGear ? DisplayStyle.Flex : DisplayStyle.None;
+            tooltip.Hide();
+            list.Clear();
+            IReadOnlyList<OwnedGear> pieces = loop.State.Armory.Pieces;
+            emptyLabel.style.display = pieces.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
+            for (int i = 0; i < pieces.Count; i++)
+            {
+                list.Add(Chip(pieces[i], i));
+            }
+        }
+
+        private VisualElement Chip(OwnedGear piece, int index)
+        {
+            var chip = new VisualElement { userData = GearLocation.InArmory(index) };
+            chip.AddToClassList(CHIP_CLASS);
+            pictures.Show(chip, piece);
+            tooltip.Attach(chip, piece);
+            return chip;
+        }
+    }
+}

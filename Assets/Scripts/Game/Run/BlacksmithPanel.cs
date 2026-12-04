@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using Autobattler.Run;
-using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -102,7 +101,7 @@ namespace Autobattler
 
             GearCatalogEntry entry = run.Prep.Gear.Find(piece);
             button.Add(PieceLabel("carve-class-name", entry != null ? GameText.Get(entry.Id) : piece.Id));
-            button.Add(PieceLabel("blacksmith-piece-tag", entry != null ? TagOf(entry.Kind) : string.Empty));
+            button.Add(PieceLabel("blacksmith-piece-tag", entry != null ? GearText.Tag(entry.Kind) : string.Empty));
             button.Add(PieceLabel("blacksmith-piece-place", PlaceOf(location)));
             if (pick >= 0)
             {
@@ -121,21 +120,6 @@ namespace Autobattler
 
             OwnedUnit wearer = run.Prep.Roster.Get(location.Unit);
             return GameText.Format("blacksmith.worn_by", GameText.Get(catalog.Get(wearer.Entry.Id).NameKey));
-        }
-
-        private static string TagOf(GearKind kind)
-        {
-            switch (kind)
-            {
-                case GearKind.Masterwork:
-                    return GameText.Get("gear.tag.masterwork");
-                case GearKind.Ability:
-                    return GameText.Get("gear.tag.ability");
-                case GearKind.Combined:
-                    return GameText.Get("gear.tag.combined");
-                default:
-                    return string.Empty;
-            }
         }
 
         private static Label PieceLabel(string styleClass, string text)

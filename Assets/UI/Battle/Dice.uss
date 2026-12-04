@@ -1,6 +1,5 @@
 /* The Recruit dice, in the prep row: 3 dice (a cream face with a frame tinted by the unit's tier), each with a Hold
-   tag on its bottom edge, the pips of the rolls left, Rethrow and Pass. Buy XP comes after them. Width: 3 x 178 + 164 + 2 x 182 + XP 182 = 1244 of the
-   row's 1290 px. */
+   tag on its bottom edge, the pips of the rolls left, Rethrow and Pass. The gear shop and Buy XP come after them (Prep.uss). Width: 3 x 178 + 164 + 2 x 148 = 994 px. */
 
 .dice-tray {
     flex-direction: row;

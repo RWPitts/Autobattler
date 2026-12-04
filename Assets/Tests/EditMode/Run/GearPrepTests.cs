@@ -168,6 +168,36 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void SellingAWornPieceTakesItOffAndPaysItsSellPriceInOneChange()
+        {
+            PrepState prep = NewGearPrep(gold: 10);
+            OwnedUnit unit = Place(prep, Bench(0));
+            prep.AddGear(MasterBlade);
+            prep.EquipGear(0, Bench(0));
+            int changes = 0;
+            prep.OnChanged += () => changes++;
+
+            Assert.That(prep.CheckSellWornGear(Bench(0), 0), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.SellWornGear(Bench(0), 0), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(prep.Gold, Is.EqualTo(10 + RunRules.GearSellPrice(RunRules.MASTERWORK_GEAR_PRICE)));
+            Assert.That(unit.Gear, Is.Empty);
+            Assert.That(prep.Armory.Pieces, Is.Empty);
+            Assert.That(changes, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void SellingAWornPieceIsRefusedWithoutThatPieceOrUnit()
+        {
+            PrepState prep = NewGearPrep(gold: 5);
+            Place(prep, Bench(0));
+
+            Assert.That(prep.SellWornGear(Bench(0), 0), Is.EqualTo(PrepResult.InvalidGear));
+            Assert.That(prep.SellWornGear(Bench(1), 0), Is.EqualTo(PrepResult.EmptySlot));
+            Assert.That(prep.Gold, Is.EqualTo(5));
+        }
+
+        [Test]
         public void SellingIsRefusedWithoutThatPiece()
         {
             PrepState prep = NewGearPrep(gold: 5);

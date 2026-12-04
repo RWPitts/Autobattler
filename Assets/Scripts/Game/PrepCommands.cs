@@ -71,6 +71,46 @@ namespace Autobattler
             return result;
         }
 
+        /// <summary>Puts the Armory piece at <paramref name="armoryIndex"/> on the unit in <paramref name="unit"/>.</summary>
+        public PrepResult EquipGear(int armoryIndex, Slot unit)
+        {
+            return Report(state.EquipGear(armoryIndex, unit));
+        }
+
+        /// <summary>Takes a worn piece off its unit into the Armory.</summary>
+        public PrepResult UnequipGear(Slot unit, int gearIndex)
+        {
+            return Report(state.UnequipGear(unit, gearIndex));
+        }
+
+        /// <summary>Moves a worn piece straight onto another unit.</summary>
+        public PrepResult MoveGear(Slot from, int gearIndex, Slot to)
+        {
+            return Report(state.MoveGear(from, gearIndex, to));
+        }
+
+        /// <summary>Sells a piece from the Armory, or takes a worn piece off and sells it in one go.</summary>
+        public PrepResult SellGear(GearLocation piece)
+        {
+            return Report(piece.IsWorn ? state.SellWornGear(piece.Unit, piece.Index) : state.SellGear(piece.Index));
+        }
+
+        /// <summary>Buys the gear shop's card at <paramref name="card"/> into the Armory.</summary>
+        public PrepResult BuyGear(int card)
+        {
+            return Report(state.BuyGear(card));
+        }
+
+        public PrepResult RerollGearShop()
+        {
+            return Report(state.RerollGearShop());
+        }
+
+        public PrepResult ToggleGearShopFreeze()
+        {
+            return Report(state.ToggleGearShopFreeze());
+        }
+
         /// <summary>Raised after a claim of a die that was part of a pair or a triple, with that combo.</summary>
         public event Action<DiceCombo> OnComboClaimed;
 

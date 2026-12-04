@@ -102,6 +102,9 @@ namespace Autobattler.Run
         /// <summary>Every piece of gear the run can hand out, with its price and its fight version.</summary>
         public GearCatalog Gear => gearCatalog;
 
+        /// <summary>Whether this run has any gear at all (the practice loop has none, so the prep screen hides its gear).</summary>
+        public bool HasGear => gearCatalog.Entries.Count > 0;
+
         /// <summary>The normal pieces for sale this prep.</summary>
         public GearShop GearShop => gearShop;
 
@@ -426,6 +429,25 @@ namespace Autobattler.Run
         public PrepResult CheckSellGear(int armoryIndex)
         {
             return GearRules.CheckSell(armory, armoryIndex);
+        }
+
+        /// <summary>Takes the piece at <paramref name="gearIndex"/> off the unit in <paramref name="unit"/> and sells it at once, for the same price as from the Armory.</summary>
+        public PrepResult SellWornGear(Slot unit, int gearIndex)
+        {
+            PrepResult result = CheckSellWornGear(unit, gearIndex);
+            if (result == PrepResult.Ok)
+            {
+                Gold += gearCatalog.Find(roster.Get(unit).TakeOff(gearIndex)).SellPrice;
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="SellWornGear"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckSellWornGear(Slot unit, int gearIndex)
+        {
+            return GearRules.CheckUnequip(roster, unit, gearIndex);
         }
 
         /// <summary>Buys the gear shop's card at <paramref name="index"/> for its price: the piece goes to the Armory and the card is left empty.</summary>

@@ -6,8 +6,8 @@ namespace Autobattler
 {
     /// <summary>
     /// The prep half of the battle screen (Prep.uxml): shows it during prep and hides it for the fight, and wires its
-    /// parts together: the top bar, the prep row, the bench, the inspector, the drag controls, the toast and the feedback
-    /// (juice). It redraws them all whenever the prep state, the phase or the selection changes.
+    /// parts together: the top bar, the prep row (dice, gear shop, Buy XP), the bench and the Armory, the inspector, the
+    /// drag controls (units and gear), the toast and the feedback (juice). It redraws them all whenever the prep state, the phase or the selection changes.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class PrepScreen : MonoBehaviour
@@ -37,6 +37,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The pause menu and options: while one is open, clicks on the board are ignored.")]
         private GameMenus menus;
 
+        [SerializeField, Tooltip("The gear catalog whose pictures the gear shop, the Armory and the unit card draw.")]
+        private GearCatalogAsset gearArt;
+
         [Header("Tuning")]
         [SerializeField, Min(0.1f), Tooltip("Real seconds a message about a refused action stays on screen.")]
         private float toastSeconds = 1.6f;
@@ -59,6 +62,10 @@ namespace Autobattler
         private UnitSelection selection;
         private TopBarView topBar;
         private ShopView shop;
+        private GearShopView gearShop;
+        private ArmoryStrip armory;
+        private GearTooltip gearTooltip;
+        private GearDragger gearDragger;
         private DiceTrayView diceTray;
         private BenchView bench;
         private InspectionController inspection;
@@ -99,11 +106,17 @@ namespace Autobattler
             commands.OnComboClaimed += HandleComboClaimed;
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
+            var gearPictures = new GearPictures(gearArt, state.Gear);
+            gearTooltip = new GearTooltip(documentRoot, state.Gear);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
+            gearShop = new GearShopView(root, loop, commands, gearPictures);
             diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);
             bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            inspection = new InspectionController(loop, selection, focus, new UnitInspector(documentRoot, selection, commands, popup.Open), diceTray);
+            armory = new ArmoryStrip(root, loop, gearPictures, gearTooltip);
+            var inspector = new UnitInspector(documentRoot, selection, commands, popup.Open, new InspectorGear(documentRoot, loop, gearPictures, gearTooltip));
+            inspection = new InspectionController(loop, selection, focus, inspector, diceTray);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
+            gearDragger = new GearDragger(documentRoot, root, loop, selection, commands, board, bench, shop, armory, gearPictures, gearTooltip, feedbackSettings.Placement);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
@@ -190,6 +203,7 @@ namespace Autobattler
             if (!isPrep)
             {
                 popup.Close();
+                gearTooltip.Hide();
             }
 
             root.style.display = isPrep ? DisplayStyle.Flex : DisplayStyle.None;
@@ -209,8 +223,10 @@ namespace Autobattler
         {
             topBar.Refresh();
             shop.Refresh();
+            gearShop.Refresh();
             diceTray.Refresh();
             bench.Refresh();
+            armory.Refresh();
             inspection.Refresh();
             RefreshSelectionMarker();
             RefreshHint();

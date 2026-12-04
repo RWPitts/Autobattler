@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The small panel on the right that describes a unit at its rank: stats, its ability (its move) in one line, an XP bar for a unit the player owns, and a note.
+    /// The small panel on the right that describes a unit at its rank: stats, its ability (its move) in one line, an XP bar for a unit the player owns, its gear during prep, and a note.
     /// It shows whatever <see cref="InspectionController"/> hands it, and offers a Release button only for the player's own
     /// selected unit.
     /// </summary>
@@ -34,12 +34,15 @@ namespace Autobattler
         private readonly Label hintLabel;
         private readonly Button releaseButton;
         private readonly Button promoteButton;
+        private readonly InspectorGear gear;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
         /// <param name="openPromotion">Opens the promotion choice for a unit, from the Promote button.</param>
-        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, Action<Slot> openPromotion)
+        /// <param name="gear">Shows the gear of the player's own unit.</param>
+        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, Action<Slot> openPromotion, InspectorGear gear)
             : this(documentRoot)
         {
+            this.gear = gear;
             promoteButton.clicked += () =>
             {
                 if (selection.HasSelection)
@@ -122,6 +125,7 @@ namespace Autobattler
             abilityNameLabel.style.display = hasMove ? DisplayStyle.Flex : DisplayStyle.None;
             abilityLabel.text = AbilitySummary.Build(definition, rank, GameText.Get);
 
+            gear?.Show(unit);
             noteLabel.text = unit.Note;
             noteLabel.EnableInClassList(ENEMY_NOTE_CLASS, unit.IsEnemy);
             bool hasHint = !string.IsNullOrEmpty(unit.Hint);

@@ -15,108 +15,129 @@ MonoBehaviour:
   entries:
   - nameKey: gear.iron_sword.name
     stat: 0
+    picture: {fileID: 21300000, guid: ab361e1efb7244138a77a8f2b4355cce, type: 3}
     amount: 15
     masterworkAmount: 25
   - nameKey: gear.swift_bow.name
     stat: 1
+    picture: {fileID: 21300000, guid: 4af9652d2b02452f81a847ffaa315e92, type: 3}
     amount: 15
     masterworkAmount: 25
   - nameKey: gear.whetstone.name
     stat: 2
+    picture: {fileID: 21300000, guid: ae1280d2c2f245219eb1829d34dd39c2, type: 3}
     amount: 1
     masterworkAmount: 2
   - nameKey: gear.stout_belt.name
     stat: 3
+    picture: {fileID: 21300000, guid: 4f8770892ed049918bf574eb3ef971ec, type: 3}
     amount: 15
     masterworkAmount: 25
   - nameKey: gear.iron_mail.name
     stat: 4
+    picture: {fileID: 21300000, guid: b5b32463cf59466eaaf98241431242f8, type: 3}
     amount: 20
     masterworkAmount: 35
   - nameKey: gear.warding_cloak.name
     stat: 5
+    picture: {fileID: 21300000, guid: 8adb7921a55c4decb2cb31e3620d6d61, type: 3}
     amount: 20
     masterworkAmount: 35
   - nameKey: gear.runestone.name
     stat: 6
+    picture: {fileID: 21300000, guid: bb049f1440f54d55b55447ebc14c2f35, type: 3}
     amount: 15
     masterworkAmount: 25
   - nameKey: gear.mana_vial.name
     stat: 7
+    picture: {fileID: 21300000, guid: 94d92af6d66c434e8421a051b313308e, type: 3}
     amount: 30
     masterworkAmount: 50
   - nameKey: gear.leech_charm.name
     stat: 8
+    picture: {fileID: 21300000, guid: 6f848a9b5fd94218b4d2234ceea72de8, type: 3}
     amount: 15
     masterworkAmount: 25
   abilityPieces:
   - nameKey: gear.hexbound_tome.name
+    picture: {fileID: 21300000, guid: 35bc8e27f47d49b49a3a18ec9ec615e7, type: 3}
     trigger: 0
     effect: 0
     amount: 30
     mana: 0
     ticks: 0
   - nameKey: gear.wardens_sigil.name
+    picture: {fileID: 21300000, guid: b11e3ab7f3ad4f888b85cd92fa9bc82f, type: 3}
     trigger: 0
     effect: 1
     amount: 80
     mana: 0
     ticks: 0
   - nameKey: gear.kinship_band.name
+    picture: {fileID: 21300000, guid: 55e08b77f1e24a179cdf62b637af9862, type: 3}
     trigger: 0
     effect: 2
     amount: 20
     mana: 0
     ticks: 0
   - nameKey: gear.sundering_spike.name
+    picture: {fileID: 21300000, guid: 2ce2f11df92f4c50ad4dd491d5ea5ff1, type: 3}
     trigger: 0
     effect: 3
     amount: 0
     mana: 0
     ticks: 80
   - nameKey: gear.bloodhorn.name
+    picture: {fileID: 21300000, guid: 992ecf712e044b20acbf493e514908a9, type: 3}
     trigger: 1
     effect: 4
     amount: 0
     mana: 0
     ticks: 0
   - nameKey: gear.gravewardens_lantern.name
+    picture: {fileID: 21300000, guid: f74e61f686614fa28479fb3661d30159, type: 3}
     trigger: 2
     effect: 5
     amount: 80
     mana: 30
     ticks: 0
   - nameKey: gear.mirror_of_last_light.name
+    picture: {fileID: 21300000, guid: c68c38bfe14f460a84fea14135ac70ac, type: 3}
     trigger: 3
     effect: 6
     amount: 0
     mana: 0
     ticks: 0
   - nameKey: gear.withering_thorn.name
+    picture: {fileID: 21300000, guid: 4af1b7f0c79e431da745419e5eb080e3, type: 3}
     trigger: 0
     effect: 7
     amount: 0
     mana: 0
     ticks: 80
   - nameKey: gear.gale_charm.name
+    picture: {fileID: 21300000, guid: a8c74771330447b283e60b8fcf5b94de, type: 3}
     trigger: 0
     effect: 8
     amount: 0
     mana: 0
     ticks: 0
   - nameKey: gear.stormglass_prism.name
+    picture: {fileID: 21300000, guid: 711efc724c874b9e8e9877e4619b7a20, type: 3}
     trigger: 0
     effect: 9
     amount: 60
     mana: 0
     ticks: 0
   - nameKey: gear.emberheart_aegis.name
+    picture: {fileID: 21300000, guid: 6c9a877b362a459991b166029680deeb, type: 3}
     trigger: 4
     effect: 10
     amount: 15
     mana: 0
     ticks: 0
   - nameKey: gear.war_banner.name
+    picture: {fileID: 21300000, guid: 05cd49f9f1d74886aa4deeb817a99af1, type: 3}
     trigger: 5
     effect: 11
     amount: 0

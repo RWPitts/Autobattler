@@ -198,6 +198,10 @@ namespace Autobattler
                     if (unit != null)
                     {
                         ownViews[cell] = Spawn(loop.Catalog.Get(unit.Entry.Id), unit.Rank, cell, loop.PlayerColor);
+                        if (loop.State.HasGear)
+                        {
+                            ownViews[cell].ShowGearPips(unit.Slots, GearPips.WornKinds(unit, loop.State.Gear));
+                        }
                     }
                 }
             }
