@@ -1,5 +1,6 @@
 using System;
 using Autobattler.Run;
+using UnityEngine;
 
 namespace Autobattler
 {
@@ -71,44 +72,92 @@ namespace Autobattler
             return result;
         }
 
-        /// <summary>Puts the Armory piece at <paramref name="armoryIndex"/> on the unit in <paramref name="unit"/>.</summary>
-        public PrepResult EquipGear(int armoryIndex, Slot unit)
+        /// <summary>Puts the Armory piece at <paramref name="armoryIndex"/> on the unit in <paramref name="unit"/>; <paramref name="dropPoint"/> is where its picture was dropped on the panel.</summary>
+        public PrepResult EquipGear(int armoryIndex, Slot unit, Vector2 dropPoint)
         {
-            return Report(state.EquipGear(armoryIndex, unit));
+            OwnedGear? piece = PieceAt(GearLocation.InArmory(armoryIndex));
+            PrepResult result = Report(state.EquipGear(armoryIndex, unit));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.Equipped(dropPoint, unit, piece.Value);
+            }
+
+            return result;
         }
 
         /// <summary>Takes a worn piece off its unit into the Armory.</summary>
-        public PrepResult UnequipGear(Slot unit, int gearIndex)
+        public PrepResult UnequipGear(Slot unit, int gearIndex, Vector2 dropPoint)
         {
-            return Report(state.UnequipGear(unit, gearIndex));
+            OwnedGear? piece = PieceAt(GearLocation.Worn(unit, gearIndex));
+            PrepResult result = Report(state.UnequipGear(unit, gearIndex));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.Unequipped(dropPoint, piece.Value);
+            }
+
+            return result;
         }
 
         /// <summary>Moves a worn piece straight onto another unit.</summary>
-        public PrepResult MoveGear(Slot from, int gearIndex, Slot to)
+        public PrepResult MoveGear(Slot from, int gearIndex, Slot to, Vector2 dropPoint)
         {
-            return Report(state.MoveGear(from, gearIndex, to));
+            OwnedGear? piece = PieceAt(GearLocation.Worn(from, gearIndex));
+            PrepResult result = Report(state.MoveGear(from, gearIndex, to));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.Equipped(dropPoint, to, piece.Value);
+            }
+
+            return result;
         }
 
         /// <summary>Sells a piece from the Armory, or takes a worn piece off and sells it in one go.</summary>
-        public PrepResult SellGear(GearLocation piece)
+        public PrepResult SellGear(GearLocation location, Vector2 dropPoint)
         {
-            return Report(piece.IsWorn ? state.SellWornGear(piece.Unit, piece.Index) : state.SellGear(piece.Index));
+            OwnedGear? piece = PieceAt(location);
+            int goldBefore = state.Gold;
+            PrepResult result = Report(location.IsWorn ? state.SellWornGear(location.Unit, location.Index) : state.SellGear(location.Index));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.Sold(dropPoint, piece.Value, state.Gold - goldBefore);
+            }
+
+            return result;
         }
 
         /// <summary>Buys the gear shop's card at <paramref name="card"/> into the Armory.</summary>
         public PrepResult BuyGear(int card)
         {
-            return Report(state.BuyGear(card));
+            OwnedGear? piece = card >= 0 && card < state.GearShop.Size ? state.GearShop.CardAt(card) : null;
+            PrepResult result = Report(state.BuyGear(card));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.Bought(card, piece.Value);
+            }
+
+            return result;
         }
 
         public PrepResult RerollGearShop()
         {
-            return Report(state.RerollGearShop());
+            PrepResult result = Report(state.RerollGearShop());
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.Rerolled();
+            }
+
+            return result;
         }
 
         public PrepResult ToggleGearShopFreeze()
         {
-            return Report(state.ToggleGearShopFreeze());
+            PrepResult result = Report(state.ToggleGearShopFreeze());
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Gear.FreezeToggled(state.GearShop.IsFrozen);
+            }
+
+            return result;
         }
 
         /// <summary>Raised after a claim of a die that was part of a pair or a triple, with that combo.</summary>
@@ -167,6 +216,18 @@ namespace Autobattler
             }
 
             return result;
+        }
+
+        /// <summary>The piece at a location before an action moves it, or null when the location holds none (the action is then refused).</summary>
+        private OwnedGear? PieceAt(GearLocation location)
+        {
+            if (location.IsWorn)
+            {
+                OwnedUnit unit = state.Roster.Get(location.Unit);
+                return unit != null && location.Index >= 0 && location.Index < unit.Gear.Count ? unit.Gear[location.Index] : (OwnedGear?)null;
+            }
+
+            return location.Index >= 0 && location.Index < state.Armory.Pieces.Count ? state.Armory.Pieces[location.Index] : (OwnedGear?)null;
         }
 
         private PrepResult Report(PrepResult result)

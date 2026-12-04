@@ -73,7 +73,7 @@ inspector.stat.armor,Armor
 inspector.stat.magic_resist,Magic resist
 inspector.rank,Rank {0}
 inspector.attack_value,{0} {1}
-inspector.release,Drag to the dice tray to release
+inspector.release,Drag onto the dice and shop row to release
 inspector.release_button,Release
 damage.physical,physical
 damage.magic,magic
@@ -643,6 +643,7 @@ gear.war_banner.desc,"At the start of the fight, allies in its lane attack faste
 gear.no_effect.passive,No effect: passive move
 gear.no_effect.no_amount,No effect: move has no amount
 gear.sell,Sell +{0}g
+gear.sold,+{0}g
 gear.sell_price,Sells for {0}g
 armory.title,Armory
 armory.empty,No spare gear

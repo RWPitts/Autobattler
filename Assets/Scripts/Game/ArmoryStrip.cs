@@ -46,6 +46,25 @@ namespace Autobattler
             panel.EnableInClassList(DROP_CLASS, show);
         }
 
+        /// <summary>The chip of the Armory piece at <paramref name="index"/>, or null when there is none.</summary>
+        public VisualElement ChipAt(int index)
+        {
+            VisualElement chips = list.contentContainer;
+            return index >= 0 && index < chips.childCount ? chips[index] : null;
+        }
+
+        /// <summary>The middle of the chip at <paramref name="index"/> on the panel, or of the strip while that chip is not laid out yet.</summary>
+        public Vector2 ChipCenter(int index)
+        {
+            Rect bound = ChipAt(index)?.worldBound ?? panel.worldBound;
+            if (float.IsNaN(bound.width) || bound.width <= 0f)
+            {
+                bound = panel.worldBound;
+            }
+
+            return bound.center;
+        }
+
         public void Refresh()
         {
             panel.style.display = loop.State.HasGear ? DisplayStyle.Flex : DisplayStyle.None;

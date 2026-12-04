@@ -37,14 +37,27 @@ namespace Autobattler
                 });
         }
 
-        /// <summary>Swells to <paramref name="scale"/> times its size and back.</summary>
-        public static void Pulse(VisualElement element, float seconds, float scale)
+        /// <summary>Swells to <paramref name="scale"/> times its size and back, after <paramref name="delaySeconds"/>.</summary>
+        public static void Pulse(VisualElement element, float seconds, float scale, float delaySeconds = 0f)
         {
             PanelTween.Run(
                 element,
                 seconds,
                 progress => element.style.scale = new Scale(Vector3.one * Mathf.Lerp(1f, scale, Mathf.Sin(progress * Mathf.PI))),
-                () => element.style.scale = StyleKeyword.Null);
+                () => element.style.scale = StyleKeyword.Null,
+                delaySeconds);
+        }
+
+        /// <summary>Turns over like a card: folded edge-on (no width) until <paramref name="delaySeconds"/> have passed, then opens to full width.</summary>
+        public static void Flip(VisualElement element, float seconds, float delaySeconds = 0f)
+        {
+            element.style.scale = new Scale(new Vector3(0f, 1f, 1f));
+            PanelTween.Run(
+                element,
+                seconds,
+                progress => element.style.scale = new Scale(new Vector3(Easing.OutCubic(progress), 1f, 1f)),
+                () => element.style.scale = StyleKeyword.Null,
+                delaySeconds);
         }
 
         /// <summary>Wobbles sideways by up to <paramref name="pixels"/>, dying away: "no".</summary>

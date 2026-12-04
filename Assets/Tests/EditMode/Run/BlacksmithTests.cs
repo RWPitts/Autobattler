@@ -255,6 +255,29 @@ namespace Autobattler.Run.Tests
             Assert.That(run.GearAt(Worn(2, 0)), Is.Null);
         }
 
+        [Test]
+        public void TheCombinedPieceIsAtTheFirstLocationOnceTheSecondIsTakenAway()
+        {
+            RunState run = AtBlacksmith();
+            AddGear(run, Blade, Charm, Mail);
+
+            Assert.That(run.Combine(Armory(2), Armory(0)), Is.EqualTo(RunResult.Ok));
+
+            GearLocation made = Armory(2).AfterRemoving(Armory(0));
+            Assert.That(made, Is.EqualTo(Armory(1)));
+            Assert.That(run.GearAt(made), Is.EqualTo(BladeAndMail));
+        }
+
+        [Test]
+        public void ALocationMovesUpOnlyWhenAnEarlierPieceOfTheSameListIsTakenAway()
+        {
+            Assert.That(Armory(0).AfterRemoving(Armory(2)), Is.EqualTo(Armory(0)), "a later piece");
+            Assert.That(Worn(0, 1).AfterRemoving(Worn(0, 0)), Is.EqualTo(Worn(0, 0)), "an earlier piece of the same unit");
+            Assert.That(Worn(0, 1).AfterRemoving(Worn(1, 0)), Is.EqualTo(Worn(0, 1)), "another unit's piece");
+            Assert.That(Worn(0, 1).AfterRemoving(Armory(0)), Is.EqualTo(Worn(0, 1)), "an Armory piece");
+            Assert.That(Armory(1).AfterRemoving(Worn(0, 0)), Is.EqualTo(Armory(1)), "a worn piece");
+        }
+
         // Sacrifice
 
         [Test]

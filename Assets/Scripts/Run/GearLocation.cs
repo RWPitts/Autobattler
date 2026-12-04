@@ -31,6 +31,17 @@ namespace Autobattler.Run
             return new GearLocation(true, unit, gearIndex);
         }
 
+        /// <summary>
+        /// Where the piece here is once the piece at <paramref name="removed"/> is taken away: one place earlier when
+        /// that piece sat before it in the same list (the Armory, or the same unit's gear), else unchanged. The
+        /// blacksmith's new piece is at <c>first.AfterRemoving(second)</c>.
+        /// </summary>
+        public GearLocation AfterRemoving(GearLocation removed)
+        {
+            bool isSameList = IsWorn == removed.IsWorn && (!IsWorn || Unit.Equals(removed.Unit));
+            return isSameList && removed.Index < Index ? new GearLocation(IsWorn, Unit, Index - 1) : this;
+        }
+
         public bool Equals(GearLocation other)
         {
             return IsWorn == other.IsWorn && Index == other.Index && (!IsWorn || Unit.Equals(other.Unit));

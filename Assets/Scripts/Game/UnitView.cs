@@ -366,6 +366,12 @@ namespace Autobattler
             bars.PopRank(seconds, overshoot);
         }
 
+        /// <summary>The gear pip at <paramref name="index"/> pops (the prep screen's equip feedback), on real time.</summary>
+        public void PopGearPip(int index, float seconds, float overshoot)
+        {
+            bars.PopGearPip(index, seconds, overshoot);
+        }
+
         /// <summary>Shows the unit's gear slots as pips beside the rank badge (prep only): a filled pip per worn piece, in its kind's colour.</summary>
         public void ShowGearPips(int slots, IReadOnlyList<GearKind> worn)
         {

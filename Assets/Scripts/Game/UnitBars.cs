@@ -74,8 +74,8 @@ namespace Autobattler
         private int hpPerTick = 250;
 
         [Header("Gear pips (prep only)")]
-        [SerializeField, Min(0.01f), Tooltip("Diameter of a gear slot pip in world units; the pips sit in a row to the right of the rank badge.")]
-        private float pipSize = 0.09f;
+        [SerializeField, Min(0.01f), Tooltip("Diameter of a gear slot pip in world units, big enough to read at the normal zoom; the pips sit in a row to the right of the rank badge.")]
+        private float pipSize = 0.14f;
 
         [SerializeField, Tooltip("Colour of a free gear slot.")]
         private Color emptyPipColor = new Color(0.16f, 0.15f, 0.27f, 0.9f);
@@ -161,17 +161,26 @@ namespace Autobattler
         /// <summary>Pops the rank badge: it grows from nothing past its size and settles. Runs on real time.</summary>
         public void PopRank(float seconds, float overshoot)
         {
-            StartCoroutine(PopRankRoutine(seconds, overshoot));
+            StartCoroutine(PopRoutine(rankBack.transform, rankSize, seconds, overshoot));
         }
 
-        private IEnumerator PopRankRoutine(float seconds, float overshoot)
+        /// <summary>Pops the gear pip at <paramref name="index"/> the same way. Runs on real time.</summary>
+        public void PopGearPip(int index, float seconds, float overshoot)
+        {
+            if (index >= 0 && index < pips.Count && isActiveAndEnabled)
+            {
+                StartCoroutine(PopRoutine(pips[index].transform, pipSize, seconds, overshoot));
+            }
+        }
+
+        private static IEnumerator PopRoutine(Transform target, float size, float seconds, float overshoot)
         {
             float start = Time.unscaledTime;
             float progress = 0f;
-            while (progress < 1f)
+            while (progress < 1f && target != null)
             {
                 progress = Mathf.Clamp01((Time.unscaledTime - start) / Mathf.Max(seconds, 0.0001f));
-                rankBack.transform.localScale = new Vector3(rankSize, rankSize, 1f) * Easing.Pop(progress, overshoot);
+                target.localScale = new Vector3(size, size, 1f) * Easing.Pop(progress, overshoot);
                 yield return null;
             }
         }

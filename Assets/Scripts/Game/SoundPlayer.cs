@@ -76,7 +76,12 @@ namespace Autobattler
         // Dice that pay: a Hold tag's click, a pair's chime and a triple's jingle.
         LockClick,
         PairChime,
-        TripleJingle
+        TripleJingle,
+
+        // Gear: a clink when a piece goes on a unit, a softer one when it comes off, and the blacksmith's anvil.
+        GearEquip,
+        GearUnequip,
+        Anvil
     }
 
     /// <summary>

@@ -29,7 +29,7 @@ namespace Autobattler
 
         private bool isLevelUpPending;
 
-        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings)
+        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings, GearFeedback gear)
         {
             this.loop = loop;
             this.effects = effects;
@@ -44,6 +44,7 @@ namespace Autobattler
             releaseEffect = new ReleaseEffect(effects, settings.Release);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
             Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
+            Gear = gear;
 
             loop.State.OnUnitJoined += HandleUnitJoined;
             loop.State.OnTrained += HandleTrained;
@@ -53,6 +54,9 @@ namespace Autobattler
 
         /// <summary>The juice of the Recruit dice.</summary>
         public DiceFeedback Dice { get; }
+
+        /// <summary>The juice of gear: buying, equipping, selling, and the gear shop's buttons.</summary>
+        public GearFeedback Gear { get; }
 
         public void Dispose()
         {

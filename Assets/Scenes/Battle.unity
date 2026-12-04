@@ -2106,6 +2106,22 @@ MonoBehaviour:
       tripleShakePixels: 6
       lockPopSeconds: 0.15
       lockPopOvershoot: 1.2
+    gear:
+      flightSeconds: 0.3
+      flightArcPixels: 40
+      pictureSize: 44
+      popSeconds: 0.3
+      popOvershoot: 1.6
+      sellShrinkSeconds: 0.25
+      sellFloatSeconds: 0.9
+      sellFloatPixels: 90
+      goldColor: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+      buyFlashColor: {r: 1, g: 0.97, b: 0.88, a: 0.9}
+      buyFlashSeconds: 0.3
+      snapBackSeconds: 0.18
+      cardFlipSeconds: 0.18
+      cardStaggerSeconds: 0.07
+      freezePulseScale: 1.05
   previewSettings:
     targetLines:
       lineWidth: 5
@@ -8381,6 +8397,15 @@ MonoBehaviour:
     volume: 0.6
   - cue: 49
     clip: {fileID: 8300000, guid: 8f224ad883e0a70458648303edbb8821, type: 3}
+    volume: 0.7
+  - cue: 50
+    clip: {fileID: 8300000, guid: dd89c0e089b431e49a6e7edfde08ac0b, type: 3}
+    volume: 0.6
+  - cue: 51
+    clip: {fileID: 8300000, guid: c5da41d96eb74864e8f18b731b273c39, type: 3}
+    volume: 0.45
+  - cue: 52
+    clip: {fileID: 8300000, guid: e52efce4794634f459a6902755607025, type: 3}
     volume: 0.7
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05

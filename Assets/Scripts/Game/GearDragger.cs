@@ -9,7 +9,8 @@ namespace Autobattler
     /// Mouse control of gear during prep. Any element carrying a <see cref="GearLocation"/> as its user data (an Armory
     /// chip, a filled slot on the unit card) can be dragged: dropping it on a unit on the board or bench puts it on that
     /// unit, on the Armory strip takes it off, and on the prep row sells it (a worn piece is taken off and sold in one
-    /// drop). Over a unit the target is marked green or red, with a warning when the piece would do nothing on it.
+    /// drop). Over a unit the target is marked green or red, with a warning when the piece would do nothing on it. A drop
+    /// that is refused or lands on nothing snaps the picture back to where it came from.
     /// </summary>
     public sealed class GearDragger
     {
@@ -29,16 +30,19 @@ namespace Autobattler
         private readonly DropCursor cursor;
         private readonly VisualElement ghost;
         private readonly Label warning;
+        private readonly GearFeedbackSettings feedbackSettings;
 
         private bool isPressed;
         private bool isDragging;
         private int pointerId;
         private GearLocation source;
+        private VisualElement sourceElement;
         private Vector2 pressPosition;
+        private IVisualElementScheduledItem snapBack;
 
         /// <param name="documentRoot">The root of the prep document: pieces are dragged from the prep screen and from the unit card beside it.</param>
         /// <param name="root">The prep screen, which holds the board cursor.</param>
-        public GearDragger(VisualElement documentRoot, VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, ArmoryStrip armory, GearPictures pictures, GearTooltip tooltip, PlacementSettings settings)
+        public GearDragger(VisualElement documentRoot, VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, ArmoryStrip armory, GearPictures pictures, GearTooltip tooltip, PlacementSettings settings, GearFeedbackSettings feedbackSettings)
         {
             this.documentRoot = documentRoot;
             this.loop = loop;
@@ -50,6 +54,7 @@ namespace Autobattler
             this.armory = armory;
             this.pictures = pictures;
             this.tooltip = tooltip;
+            this.feedbackSettings = feedbackSettings;
             cursor = new DropCursor(root, board, settings);
             ghost = documentRoot.Q("gear-ghost");
             warning = documentRoot.Q<Label>("gear-warning");
@@ -62,7 +67,7 @@ namespace Autobattler
 
         private void OnPointerDown(PointerDownEvent evt)
         {
-            if (loop.Phase != BattlePhase.Prep || evt.button != 0 || !TryGetLocation(evt.target as VisualElement, out GearLocation location))
+            if (loop.Phase != BattlePhase.Prep || evt.button != 0 || !TryGetLocation(evt.target as VisualElement, out GearLocation location, out VisualElement carrier))
             {
                 return;
             }
@@ -70,6 +75,7 @@ namespace Autobattler
             isPressed = true;
             pointerId = evt.pointerId;
             source = location;
+            sourceElement = carrier;
             pressPosition = evt.position;
         }
 
@@ -103,8 +109,8 @@ namespace Autobattler
 
             if (isDragging)
             {
-                Drop(evt.position);
-                EndDrag();
+                bool isLanded = Drop(evt.position);
+                EndDrag(isLanded);
             }
 
             isPressed = false;
@@ -114,7 +120,7 @@ namespace Autobattler
         {
             if (isDragging)
             {
-                EndDrag();
+                EndDrag(false);
             }
 
             isPressed = false;
@@ -124,6 +130,7 @@ namespace Autobattler
         {
             isDragging = true;
             tooltip.Hide();
+            snapBack?.Pause();
             documentRoot.CapturePointer(pointerId);
             pictures.Show(ghost, PieceAt(source));
             ghost.style.display = DisplayStyle.Flex;
@@ -168,42 +175,80 @@ namespace Autobattler
             ShowWarning(target, rect);
         }
 
-        private void Drop(Vector2 point)
+        /// <summary>Acts on a drop at a panel point. True when the piece landed somewhere new (the feedback then takes its picture on).</summary>
+        private bool Drop(Vector2 point)
         {
             if (shop.Contains(point))
             {
-                commands.SellGear(source);
-                return;
+                return commands.SellGear(source, point) == PrepResult.Ok;
             }
 
             if (armory.Contains(point))
             {
-                if (source.IsWorn)
-                {
-                    commands.UnequipGear(source.Unit, source.Index);
-                }
-
-                return;
+                return source.IsWorn && commands.UnequipGear(source.Unit, source.Index, point) == PrepResult.Ok;
             }
 
             if (!TryGetUnitAt(point, out Slot target) || IsWearer(target))
             {
-                return;
+                return false;
             }
 
-            PrepResult result = source.IsWorn ? commands.MoveGear(source.Unit, source.Index, target) : commands.EquipGear(source.Index, target);
-            if (result == PrepResult.Ok)
+            PrepResult result = source.IsWorn ? commands.MoveGear(source.Unit, source.Index, target, point) : commands.EquipGear(source.Index, target, point);
+            if (result != PrepResult.Ok)
             {
-                selection.Select(target);
+                return false;
             }
+
+            selection.Select(target);
+            return true;
         }
 
-        private void EndDrag()
+        private void EndDrag(bool isLanded)
         {
             isDragging = false;
             documentRoot.ReleasePointer(pointerId);
-            ghost.style.display = DisplayStyle.None;
             ClearMarks();
+            if (isLanded)
+            {
+                HideGhost();
+            }
+            else
+            {
+                SnapBack();
+            }
+        }
+
+        /// <summary>The dragged picture glides back to the chip or slot it was picked up from, then hides.</summary>
+        private void SnapBack()
+        {
+            Rect home = sourceElement != null && sourceElement.panel != null ? sourceElement.worldBound : new Rect(float.NaN, float.NaN, 0f, 0f);
+            if (float.IsNaN(home.x))
+            {
+                HideGhost();
+                return;
+            }
+
+            Vector2 size = new Vector2(ghost.resolvedStyle.width, ghost.resolvedStyle.height);
+            Vector2 start = new Vector2(ghost.resolvedStyle.left, ghost.resolvedStyle.top);
+            Vector2 end = home.center - size * 0.5f;
+            snapBack = PanelTween.Run(
+                ghost,
+                feedbackSettings.SnapBackSeconds,
+                progress =>
+                {
+                    Vector2 at = Vector2.Lerp(start, end, Easing.OutCubic(progress));
+                    ghost.style.left = at.x;
+                    ghost.style.top = at.y;
+                },
+                HideGhost);
+        }
+
+        private void HideGhost()
+        {
+            if (!isDragging)
+            {
+                ghost.style.display = DisplayStyle.None;
+            }
         }
 
         private void ClearMarks()
@@ -265,18 +310,20 @@ namespace Autobattler
         }
 
         /// <summary>The gear location carried by an element or the nearest of its parents.</summary>
-        private static bool TryGetLocation(VisualElement element, out GearLocation location)
+        private static bool TryGetLocation(VisualElement element, out GearLocation location, out VisualElement carrier)
         {
             for (VisualElement current = element; current != null; current = current.parent)
             {
                 if (current.userData is GearLocation found)
                 {
                     location = found;
+                    carrier = current;
                     return true;
                 }
             }
 
             location = default;
+            carrier = null;
             return false;
         }
     }

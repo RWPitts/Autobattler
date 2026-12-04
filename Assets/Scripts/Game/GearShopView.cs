@@ -11,6 +11,7 @@ namespace Autobattler
     public sealed class GearShopView
     {
         private const string EMPTY_CLASS = "gear-card--empty";
+        private const string CARD_UNAFFORDABLE_CLASS = "gear-card--unaffordable";
         private const string UNAFFORDABLE_CLASS = "unaffordable";
         private const string FROZEN_CLASS = "gear-shop--frozen";
 
@@ -45,6 +46,22 @@ namespace Autobattler
             freezeButton.clicked += () => commands.ToggleGearShopFreeze();
         }
 
+        public int CardCount => cards.Length;
+        public VisualElement RerollButton => rerollButton;
+        public VisualElement FreezeButton => freezeButton;
+
+        /// <summary>The card at <paramref name="index"/>, for the feedback.</summary>
+        public VisualElement CardAt(int index)
+        {
+            return cards[index].Button;
+        }
+
+        /// <summary>The picture holder of the card at <paramref name="index"/>, where a bought piece starts its flight.</summary>
+        public VisualElement PictureAt(int index)
+        {
+            return cards[index].Picture;
+        }
+
         public void Refresh()
         {
             PrepState state = loop.State;
@@ -68,6 +85,7 @@ namespace Autobattler
         {
             GearCatalogEntry entry = piece.HasValue ? loop.State.Gear.Find(piece.Value) : null;
             card.Button.EnableInClassList(EMPTY_CLASS, entry == null);
+            card.Button.EnableInClassList(CARD_UNAFFORDABLE_CLASS, entry != null && gold < entry.Price);
             if (entry == null)
             {
                 pictures.Clear(card.Picture);

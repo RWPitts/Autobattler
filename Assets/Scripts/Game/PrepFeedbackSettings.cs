@@ -18,6 +18,72 @@ namespace Autobattler
         public float ShakePixels => shakePixels;
     }
 
+    /// <summary>How gear answers on the prep screen: pictures flying to their new place, pops, the sale's gold and the gear shop's cards.</summary>
+    [Serializable]
+    public sealed class GearFeedbackSettings
+    {
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a piece's picture takes to fly to its new place (a bought piece to the Armory, an equipped one to its unit).")]
+        private float flightSeconds = 0.3f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, a flying picture bows sideways from a straight line at the middle of its flight.")]
+        private float flightArcPixels = 40f;
+
+        [SerializeField, Min(8f), Tooltip("Pixels across of a flying picture (the Armory chip's size).")]
+        private float pictureSize = 44f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds an Armory chip or gear pip takes to pop in when a piece lands on it.")]
+        private float popSeconds = 0.3f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger than its size a landing chip or pip swells before it settles.")]
+        private float popOvershoot = 1.6f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a sold piece's picture takes to shrink away where it was dropped.")]
+        private float sellShrinkSeconds = 0.25f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the sale's gold (\"+2g\") rises and fades.")]
+        private float sellFloatSeconds = 0.9f;
+
+        [SerializeField, Min(0f), Tooltip("Pixels the sale's gold rises.")]
+        private float sellFloatPixels = 90f;
+
+        [SerializeField, Tooltip("The colour of the sale's gold number.")]
+        private Color goldColor = new Color(0.949f, 0.702f, 0.239f, 1f);
+
+        [SerializeField, Tooltip("The flash over a gear shop card as it is bought and goes empty.")]
+        private Color buyFlashColor = new Color(1f, 0.97f, 0.88f, 0.9f);
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the flash over a bought card takes to fade.")]
+        private float buyFlashSeconds = 0.3f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a dragged picture takes to snap back where it came from when the drop is refused or lands nowhere.")]
+        private float snapBackSeconds = 0.18f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds one gear shop card takes to flip open after a Reroll.")]
+        private float cardFlipSeconds = 0.18f;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds between one card's flip and the next one's after a Reroll.")]
+        private float cardStaggerSeconds = 0.07f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger the gear shop's cards swell when Freeze is pressed.")]
+        private float freezePulseScale = 1.05f;
+
+        public float FlightSeconds => flightSeconds;
+        public float FlightArcPixels => flightArcPixels;
+        public float PictureSize => pictureSize;
+        public float PopSeconds => popSeconds;
+        public float PopOvershoot => popOvershoot;
+        public float SellShrinkSeconds => sellShrinkSeconds;
+        public float SellFloatSeconds => sellFloatSeconds;
+        public float SellFloatPixels => sellFloatPixels;
+        public Color GoldColor => goldColor;
+        public Color BuyFlashColor => buyFlashColor;
+        public float BuyFlashSeconds => buyFlashSeconds;
+        public float SnapBackSeconds => snapBackSeconds;
+        public float CardFlipSeconds => cardFlipSeconds;
+        public float CardStaggerSeconds => cardStaggerSeconds;
+        public float FreezePulseScale => freezePulseScale;
+    }
+
     /// <summary>Every tuning value of the prep screen's feedback (juice), grouped by what it is for. It sits on the <see cref="PrepScreen"/> component.</summary>
     [Serializable]
     public sealed class PrepFeedbackSettings
@@ -52,6 +118,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The Recruit dice: throws, claims, passes and rethrows.")]
         private DiceFeedbackSettings dice = new DiceFeedbackSettings();
 
+        [SerializeField, Tooltip("Gear: buying, equipping, taking off, selling, and the gear shop's Reroll and Freeze.")]
+        private GearFeedbackSettings gear = new GearFeedbackSettings();
+
         public GoldCounterSettings Gold => gold;
         public XpBarSettings Xp => xp;
         public PlacementSettings Placement => placement;
@@ -62,5 +131,6 @@ namespace Autobattler
         public FailureFeedbackSettings Failure => failure;
         public HeartsFeedbackSettings Hearts => hearts;
         public DiceFeedbackSettings Dice => dice;
+        public GearFeedbackSettings Gear => gear;
     }
 }

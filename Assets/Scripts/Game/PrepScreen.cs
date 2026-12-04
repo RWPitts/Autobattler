@@ -116,14 +116,15 @@ namespace Autobattler
             var inspector = new UnitInspector(documentRoot, selection, commands, popup.Open, new InspectorGear(documentRoot, loop, gearPictures, gearTooltip));
             inspection = new InspectionController(loop, selection, focus, inspector, diceTray);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
-            gearDragger = new GearDragger(documentRoot, root, loop, selection, commands, board, bench, shop, armory, gearPictures, gearTooltip, feedbackSettings.Placement);
+            gearDragger = new GearDragger(documentRoot, root, loop, selection, commands, board, bench, shop, armory, gearPictures, gearTooltip, feedbackSettings.Placement, feedbackSettings.Gear);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
             targetsToggle = new TargetsToggle(root, focus);
 
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
-            feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings);
+            var gearFeedback = new GearFeedback(loop, effects, gearPictures, gearShop, shop, armory, slotViews, sounds, feedbackSettings.Gear);
+            feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings, gearFeedback);
             commands.AttachFeedback(feedback);
 
             state.OnChanged += HandleStateChanged;

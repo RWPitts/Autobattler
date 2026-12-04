@@ -13,11 +13,15 @@ namespace Autobattler
     /// </summary>
     public sealed class BlacksmithPanel
     {
+        /// <summary>What the feedback is told after Combine or Sacrifice: copies of the two picks and where they were, and the new piece's button and name.</summary>
+        private delegate void ForgeFeedback(VisualElement firstCopy, Rect firstArea, VisualElement secondCopy, Rect secondArea, VisualElement made, string madeName);
+
         private const int PICK_COUNT = 2;
         private const string PIECE_CLASS = "blacksmith-piece";
         private const string FIRST_PICK_CLASS = "blacksmith-piece--first";
         private const string SECOND_PICK_CLASS = "blacksmith-piece--second";
         private const string REFUSED_CLASS = "blacksmith-action--refused";
+        private const string NAME_CLASS = "carve-class-name";
 
         private readonly VisualElement panel;
         private readonly VisualElement pieceArea;
@@ -100,7 +104,7 @@ namespace Autobattler
             button.EnableInClassList(SECOND_PICK_CLASS, pick == 1);
 
             GearCatalogEntry entry = run.Prep.Gear.Find(piece);
-            button.Add(PieceLabel("carve-class-name", entry != null ? GameText.Get(entry.Id) : piece.Id));
+            button.Add(PieceLabel(NAME_CLASS, entry != null ? GameText.Get(entry.Id) : piece.Id));
             button.Add(PieceLabel("blacksmith-piece-tag", entry != null ? GearText.Tag(entry.Kind) : string.Empty));
             button.Add(PieceLabel("blacksmith-piece-place", PlaceOf(location)));
             if (pick >= 0)
@@ -158,16 +162,16 @@ namespace Autobattler
 
         private void Combine()
         {
-            Act(run.Combine, combine);
+            Act(run.Combine, combine, feedback.GearCombined);
         }
 
         private void Sacrifice()
         {
-            Act(run.Sacrifice, sacrifice);
+            Act(run.Sacrifice, sacrifice, feedback.GearSacrificed);
         }
 
         /// <summary>Combines or sacrifices the two picks (cleared first, so the run's change redraws the panel without them); a refusal keeps them and says why.</summary>
-        private void Act(Func<GearLocation, GearLocation, RunResult> action, Button pressed)
+        private void Act(Func<GearLocation, GearLocation, RunResult> action, Button pressed, ForgeFeedback answer)
         {
             if (run == null)
             {
@@ -183,6 +187,10 @@ namespace Autobattler
 
             GearLocation first = picks[0];
             GearLocation second = picks[1];
+            Rect firstArea = ButtonOf(first)?.worldBound ?? Rect.zero;
+            Rect secondArea = ButtonOf(second)?.worldBound ?? Rect.zero;
+            VisualElement firstCopy = CopyOf(first);
+            VisualElement secondCopy = CopyOf(second);
             picks.Clear();
             RunResult result = action(first, second);
             if (result != RunResult.Ok)
@@ -191,7 +199,28 @@ namespace Autobattler
                 picks.Add(second);
                 toast.Show(RunMessages.For(result));
                 feedback.Refused(pressed);
+                return;
             }
+
+            VisualElement made = ButtonOf(first.AfterRemoving(second));
+            answer(firstCopy, firstArea, secondCopy, secondArea, made, made?.Q<Label>(className: NAME_CLASS)?.text ?? string.Empty);
+        }
+
+        /// <summary>The button of the piece at a location, as the panel shows it now (null when there is none).</summary>
+        private VisualElement ButtonOf(GearLocation location)
+        {
+            int index = run.GearLocations().IndexOf(location);
+            return index >= 0 && index < pieceArea.childCount ? pieceArea[index] : null;
+        }
+
+        /// <summary>A still copy of a piece's button (its look and name, nothing to press), for the feedback to move.</summary>
+        private VisualElement CopyOf(GearLocation location)
+        {
+            var copy = new VisualElement();
+            copy.AddToClassList("carve-class");
+            copy.AddToClassList(PIECE_CLASS);
+            copy.Add(PieceLabel(NAME_CLASS, ButtonOf(location)?.Q<Label>(className: NAME_CLASS)?.text ?? string.Empty));
+            return copy;
         }
 
         private void Leave()

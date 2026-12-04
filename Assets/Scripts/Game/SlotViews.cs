@@ -67,6 +67,19 @@ namespace Autobattler
             }
         }
 
+        /// <summary>The gear pip at <paramref name="index"/> of the unit in a slot pops.</summary>
+        public void PopGearPip(Slot slot, int index, float seconds, float overshoot)
+        {
+            if (slot.IsBench)
+            {
+                bench.PopGearPip(slot, index, seconds, overshoot);
+            }
+            else
+            {
+                boardView.PopGearPip(slot.Cell, index, seconds, overshoot);
+            }
+        }
+
         /// <summary>The unit's rank badge pops.</summary>
         public void PopRank(Slot slot, float seconds, float overshoot)
         {

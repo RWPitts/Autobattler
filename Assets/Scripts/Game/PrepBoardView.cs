@@ -97,6 +97,15 @@ namespace Autobattler
             }
         }
 
+        /// <summary>The gear pip at <paramref name="index"/> of the unit on a cell pops.</summary>
+        public void PopGearPip(Cell cell, int index, float seconds, float overshoot)
+        {
+            if (ownViews.TryGetValue(cell, out UnitView view))
+            {
+                view.PopGearPip(index, seconds, overshoot);
+            }
+        }
+
         private static IEnumerator AnimateScale(Transform target, float seconds, float delaySeconds, bool anchorBottom, Func<float, Vector2> scaleAt)
         {
             Vector3 restPosition = target.position;

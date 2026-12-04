@@ -110,6 +110,16 @@ namespace Autobattler
             }
         }
 
+        /// <summary>The gear pip at <paramref name="index"/> of a slot pops.</summary>
+        public void PopGearPip(Slot slot, int index, float popSeconds, float overshoot)
+        {
+            VisualElement pips = slots[slot.BenchIndex].Pips;
+            if (index >= 0 && index < pips.childCount)
+            {
+                PanelMotion.Pop(pips[index], popSeconds, overshoot);
+            }
+        }
+
         /// <summary>The unit in a slot squashes as if it had just landed.</summary>
         public void Squash(Slot slot)
         {

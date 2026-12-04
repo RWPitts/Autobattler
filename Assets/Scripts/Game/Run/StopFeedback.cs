@@ -60,6 +60,18 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between the first and the second carved face popping.")]
         private float carveStaggerSeconds = 0.15f;
 
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the two picked pieces take to slide together at the blacksmith's Combine.")]
+        private float forgeSlideSeconds = 0.3f;
+
+        [SerializeField, Tooltip("The sparks where two pieces are combined, and the new piece's name rising.")]
+        private Color sparkColor = new Color(1f, 0.72f, 0.3f, 1f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the two sacrificed pieces take to shrink and fade.")]
+        private float sacrificeFadeSeconds = 0.3f;
+
+        [SerializeField, Min(0), Tooltip("Particles thrown out of each sacrificed piece (Combine uses Burst Count).")]
+        private int sacrificeBurstCount = 7;
+
         public float HoldSeconds => holdSeconds;
         public int BurstCount => burstCount;
         public float BurstSpeed => burstSpeed;
@@ -77,6 +89,10 @@ namespace Autobattler
         public float FloatPixels => floatPixels;
         public Color ChipColor => chipColor;
         public float CarveStaggerSeconds => carveStaggerSeconds;
+        public float ForgeSlideSeconds => forgeSlideSeconds;
+        public Color SparkColor => sparkColor;
+        public float SacrificeFadeSeconds => sacrificeFadeSeconds;
+        public int SacrificeBurstCount => sacrificeBurstCount;
     }
 
     /// <summary>
@@ -179,6 +195,85 @@ namespace Autobattler
             sounds.Play(SoundCue.RankUp);
             Vector2 between = (firstFace.worldBound.center + secondFace.worldBound.center) * 0.5f;
             floatText.Show(between, GameText.Format("camp.carved", carved.Length, ClassText.NameOf(unitClass)), settings.ChipColor);
+        }
+
+        /// <summary>
+        /// Two pieces were combined at the blacksmith: copies of the two picks slide together from where they were, and
+        /// where they meet sparks fly with an anvil clang, the new piece pops in and its name rises.
+        /// </summary>
+        public void GearCombined(VisualElement firstCopy, Rect firstArea, VisualElement secondCopy, Rect secondArea, VisualElement made, string madeName)
+        {
+            Vector2 meet = (firstArea.center + secondArea.center) * 0.5f;
+            Slide(firstCopy, firstArea, meet, () =>
+            {
+                sounds.Play(SoundCue.Anvil);
+                effects.Burst(meet, settings.SparkColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
+                floatText.Show(meet, madeName, settings.SparkColor);
+            });
+            Slide(secondCopy, secondArea, meet, null);
+            if (made != null)
+            {
+                PanelMotion.Pop(made, settings.PopSeconds, settings.PopOvershoot, settings.ForgeSlideSeconds);
+            }
+        }
+
+        /// <summary>Two pieces were sacrificed at the blacksmith: copies of the two picks shrink and fade where they were with a few sparks and a thud, and the new piece pops in.</summary>
+        public void GearSacrificed(VisualElement firstCopy, Rect firstArea, VisualElement secondCopy, Rect secondArea, VisualElement made, string madeName)
+        {
+            sounds.Play(SoundCue.Thud);
+            Fade(firstCopy, firstArea);
+            Fade(secondCopy, secondArea);
+            if (made != null)
+            {
+                PanelMotion.Pop(made, settings.PopSeconds, settings.PopOvershoot, settings.SacrificeFadeSeconds * 0.5f);
+            }
+        }
+
+        /// <summary>A copy slides from its place to <paramref name="meet"/>, fading a little, then goes; <paramref name="onMeet"/> is called as it arrives.</summary>
+        private void Slide(VisualElement copy, Rect area, Vector2 meet, Action onMeet)
+        {
+            Place(copy, area);
+            Vector2 travel = meet - area.center;
+            PanelTween.Run(
+                copy,
+                settings.ForgeSlideSeconds,
+                progress =>
+                {
+                    float eased = Easing.InQuad(progress);
+                    copy.style.translate = new Translate(travel.x * eased, travel.y * eased);
+                    copy.style.opacity = 1f - 0.5f * eased;
+                },
+                () =>
+                {
+                    effects.Discard(copy);
+                    onMeet?.Invoke();
+                });
+        }
+
+        private void Fade(VisualElement copy, Rect area)
+        {
+            Place(copy, area);
+            effects.Burst(area.center, settings.ChipColor, settings.SacrificeBurstCount, settings.BurstSpeed * 0.6f, settings.BurstSize, settings.BurstSeconds);
+            PanelTween.Run(
+                copy,
+                settings.SacrificeFadeSeconds,
+                progress =>
+                {
+                    copy.style.scale = new Scale(Vector3.one * (1f - 0.6f * progress));
+                    copy.style.opacity = 1f - progress;
+                },
+                () => effects.Discard(copy));
+        }
+
+        /// <summary>Lays a copy of a piece over the place it was on the panel, in the effects layer.</summary>
+        private void Place(VisualElement copy, Rect area)
+        {
+            effects.Adopt(copy);
+            copy.style.left = area.x;
+            copy.style.top = area.y;
+            copy.style.width = area.width;
+            copy.style.height = area.height;
+            copy.style.marginLeft = copy.style.marginRight = copy.style.marginTop = copy.style.marginBottom = 0f;
         }
 
         /// <summary>A refused action: the error buzz and a wobble of what was pressed (the screen shows the reason).</summary>

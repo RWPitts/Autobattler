@@ -1066,6 +1066,8 @@
 }
 
 .gear-card {
+    transition-property: translate, background-color;
+    transition-duration: 0.08s;
     width: 144px;
     height: 164px;
     margin: 0 8px 0 0;
@@ -1080,7 +1082,14 @@
 }
 
 .gear-card:hover {
+    translate: 0 -5px;
     background-color: rgb(255, 248, 232);
+}
+
+/* A card the player cannot afford doesn't lift or brighten on hover. */
+.gear-card--unaffordable:hover {
+    translate: 0 0;
+    background-color: var(--cream);
 }
 
 .gear-card:active {
@@ -1090,6 +1099,7 @@
 .gear-card--empty,
 .gear-card--empty:hover,
 .gear-card--empty:active {
+    translate: 0 0;
     background-color: rgba(42, 39, 73, 0.6);
     border-color: rgba(26, 20, 38, 0.6);
     border-bottom-width: 7px;
@@ -1204,6 +1214,13 @@
     width: 44px;
     height: 44px;
     margin: 3px;
+    transition-property: translate;
+    transition-duration: 0.08s;
+}
+
+.gear-chip:hover {
+    translate: 0 -4px;
+    scale: 1.1 1.1;
 }
 
 .gear-pips {
