@@ -1,6 +1,7 @@
 using System;
 using Autobattler.Run;
 using Autobattler.Simulation;
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Autobattler
@@ -13,6 +14,7 @@ namespace Autobattler
     public sealed class UnitInspector
     {
         private const string ENEMY_NOTE_CLASS = "inspector-note--enemy";
+        private const float ROW_GAP = 6f;
 
         private readonly VisualElement panel;
         private readonly VisualElement icon;
@@ -34,6 +36,7 @@ namespace Autobattler
         private readonly Label hintLabel;
         private readonly Button releaseButton;
         private readonly Button promoteButton;
+        private readonly VisualElement gearRow;
         private readonly InspectorGear gear;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
@@ -90,6 +93,47 @@ namespace Autobattler
             releaseButton = panel.Q<Button>("inspector-release");
             promoteButton = panel.Q<Button>("inspector-promote");
             promoteButton.text = GameText.Get("promotion.ui.promote");
+            gearRow = panel.Q("inspector-gear");
+        }
+
+        /// <summary>
+        /// Places the card over the unit list just under a hovered row (just over it in the lower half of the screen) and
+        /// lets the pointer pass through it, so the rows under the card still answer the pointer; null puts the card back
+        /// in its own place, where it can be clicked.
+        /// </summary>
+        public void PlaceBesideRow(Rect? row)
+        {
+            PickingMode picking = row.HasValue ? PickingMode.Ignore : PickingMode.Position;
+            panel.pickingMode = picking;
+            releaseButton.pickingMode = picking;
+            promoteButton.pickingMode = picking;
+            if (gearRow != null)
+            {
+                gearRow.pickingMode = picking;
+                foreach (VisualElement slot in gearRow.Children())
+                {
+                    slot.pickingMode = picking;
+                }
+            }
+
+            if (!row.HasValue)
+            {
+                panel.style.top = StyleKeyword.Null;
+                panel.style.bottom = StyleKeyword.Null;
+                return;
+            }
+
+            float screenHeight = panel.parent.layout.height;
+            if (row.Value.center.y < screenHeight * 0.5f)
+            {
+                panel.style.top = row.Value.yMax + ROW_GAP;
+                panel.style.bottom = StyleKeyword.Null;
+            }
+            else
+            {
+                panel.style.top = StyleKeyword.Auto;
+                panel.style.bottom = screenHeight - row.Value.yMin + ROW_GAP;
+            }
         }
 
         /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>

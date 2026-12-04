@@ -529,6 +529,126 @@
     background-color: rgba(201, 138, 42, 0.92);
 }
 
+/* Unit list: on the right, under the speed buttons, one bench-like cream row per board unit (portrait, rank, name,
+   gear slots). The unit card draws over it, and fades while something is dragged over the list. */
+
+.unit-list {
+    position: absolute;
+    right: 32px;
+    top: 112px;
+    width: 372px;
+}
+
+.unit-list__title {
+    align-self: flex-start;
+    margin-bottom: 6px;
+    padding: 0 10px;
+    font-size: 20px;
+    color: var(--cream);
+    background-color: var(--panel-deep);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
+    -unity-font-definition: var(--font-title);
+}
+
+.unit-list__empty {
+    padding: 12px;
+    font-size: 20px;
+    white-space: normal;
+    color: rgba(255, 241, 214, 0.55);
+    background-color: rgba(42, 39, 73, 0.75);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+    -unity-text-align: middle-center;
+}
+
+.unit-row {
+    flex-direction: row;
+    align-items: center;
+    height: 64px;
+    margin-bottom: 6px;
+    padding: 0 8px 0 4px;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 6px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.unit-row:hover {
+    background-color: rgb(255, 248, 230);
+}
+
+.unit-row--selected {
+    border-color: var(--gold);
+}
+
+.unit-row__portrait {
+    width: 54px;
+    height: 54px;
+}
+
+.unit-row__icon {
+    width: 46px;
+    height: 46px;
+    margin-left: 4px;
+}
+
+.unit-row__portrait .rank-holder {
+    left: auto;
+    right: -10px;
+    bottom: -2px;
+}
+
+.unit-row__portrait .rank-badge {
+    min-width: 24px;
+    height: 24px;
+    padding: 0 4px;
+    font-size: 16px;
+    border-bottom-width: 3px;
+    border-radius: 8px;
+}
+
+.unit-row__portrait .promotion-badge {
+    left: -4px;
+    top: -4px;
+    width: 22px;
+    height: 22px;
+}
+
+.unit-row__name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-left: 14px;
+    font-size: 20px;
+    color: var(--ink);
+    overflow: hidden;
+    -unity-font-definition: var(--font-title);
+}
+
+.unit-row__gear {
+    flex-direction: row;
+}
+
+.unit-row__box {
+    width: 40px;
+    height: 40px;
+    margin-left: 4px;
+}
+
+.unit-row__box--empty {
+    border-width: 2px;
+    border-color: rgba(26, 20, 38, 0.45);
+    border-radius: 8px;
+    background-color: rgba(42, 39, 73, 0.12);
+}
+
+.inspector--see-through {
+    opacity: 0.15;
+}
+
 /* Inspector: a cream reading card */
 
 .inspector {

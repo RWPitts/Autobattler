@@ -9,8 +9,11 @@ namespace Autobattler
     /// Mouse control of the player's units. Pressing a unit on the board or the bench selects it; dragging it moves a
     /// copy of its shape with the pointer and dropping it on a board cell or bench slot moves it there (swapping with a
     /// unit already there), dropping it on a unit of the same kind trains that unit with it (a label shows the XP and
-    /// rank the training would give before release), and dropping it on the prep row releases it. Everything is worked out from pointer positions
-    /// on the UI panel, so board cells (drawn in the world) and UI slots are treated alike.
+    /// rank the training would give before release), and dropping it on the prep row releases it. A unit list row stands
+    /// for its board unit: dropping a copy on it trains that unit (and clears the selection, so the card leaves the list in
+    /// view), and dropping anything else there does nothing.
+    /// Everything is worked out from pointer positions on the UI panel, so board cells (drawn in the world) and UI slots
+    /// are treated alike.
     /// </summary>
     public sealed class UnitDragger
     {
@@ -23,6 +26,7 @@ namespace Autobattler
         private readonly PrepCommands commands;
         private readonly BoardPicker board;
         private readonly BenchView bench;
+        private readonly UnitListView list;
         private readonly ShopView shop;
         private readonly PrepBoardView boardView;
         private readonly BoardFocus focus;
@@ -37,7 +41,7 @@ namespace Autobattler
         private Slot source;
         private Vector2 pressPosition;
 
-        public UnitDragger(VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, PrepBoardView boardView, BoardFocus focus, PlacementSettings settings)
+        public UnitDragger(VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, UnitListView list, ShopView shop, PrepBoardView boardView, BoardFocus focus, PlacementSettings settings)
         {
             this.focus = focus;
             this.root = root;
@@ -46,6 +50,7 @@ namespace Autobattler
             this.commands = commands;
             this.board = board;
             this.bench = bench;
+            this.list = list;
             this.shop = shop;
             this.boardView = boardView;
             ghost = root.Q("drag-ghost");
@@ -162,6 +167,8 @@ namespace Autobattler
         {
             ghost.style.left = point.x - ghost.resolvedStyle.width * 0.5f;
             ghost.style.top = point.y - ghost.resolvedStyle.height * 0.5f;
+            list.FollowDrag(point);
+            list.ShowDropTarget(null);
 
             if (shop.Contains(point))
             {
@@ -174,12 +181,18 @@ namespace Autobattler
             }
 
             shop.ShowReleasePreview(false);
+            if (list.TryGetRow(point, out Slot row))
+            {
+                ShowRowTarget(row);
+                return;
+            }
+
             Slot? target = TryGetSlotAt(point, out Slot slot) ? slot : (Slot?)null;
             focus.SetDragCell(target.HasValue && !target.Value.IsBench ? target.Value.Cell : (Cell?)null);
             bool isLandingBack = target.HasValue && target.Value.Equals(source);
             bool isAllowed = target.HasValue && (isLandingBack || loop.State.CheckMove(source, target.Value) == PrepResult.Ok);
             bench.ShowDropTarget(isLandingBack ? null : target, isAllowed);
-            ShowTrainPreview(target);
+            ShowTrainPreview(target, target.HasValue ? SlotRect(target.Value) : default);
 
             if (target.HasValue && !target.Value.IsBench && !isLandingBack)
             {
@@ -200,6 +213,16 @@ namespace Autobattler
             if (shop.Contains(point))
             {
                 if (commands.Release(source) == PrepResult.Ok)
+                {
+                    selection.Clear();
+                }
+
+                return;
+            }
+
+            if (list.TryGetRow(point, out Slot row))
+            {
+                if (!row.Equals(source) && loop.State.CheckTrain(source, row, out _) == PrepResult.Ok && commands.Train(source, row) == PrepResult.Ok)
                 {
                     selection.Clear();
                 }
@@ -230,11 +253,29 @@ namespace Autobattler
             trainPreview.style.display = DisplayStyle.None;
             bench.ShowDropTarget(null);
             bench.ShowLifted(null);
+            list.ShowDropTarget(null);
+            list.FollowDrag(null);
             boardView.ShowAllUnits();
         }
 
-        /// <summary>Shows "+N XP → Rank R" (and "Promotes!" or "Masters!" under it when it does) over the unit the dragged one would train when dropped on it, and hides the label for any other target.</summary>
-        private void ShowTrainPreview(Slot? target)
+        /// <summary>Over a unit list row only training happens: the row is marked green when the dragged unit would train it, red when not, and the training label shows over it.</summary>
+        private void ShowRowTarget(Slot row)
+        {
+            focus.SetDragCell(null);
+            bench.ShowDropTarget(null);
+            cursor.Hide();
+            if (row.Equals(source))
+            {
+                trainPreview.style.display = DisplayStyle.None;
+                return;
+            }
+
+            list.ShowDropTarget(row, loop.State.CheckTrain(source, row, out _) == PrepResult.Ok);
+            ShowTrainPreview(row, list.RectOf(row));
+        }
+
+        /// <summary>Shows "+N XP → Rank R" (and "Promotes!" or "Masters!" under it when it does) over the unit (at <paramref name="rect"/>) the dragged one would train when dropped on it, and hides the label for any other target.</summary>
+        private void ShowTrainPreview(Slot? target, Rect rect)
         {
             if (!target.HasValue || loop.State.CheckTrain(source, target.Value, out TrainInfo preview) != PrepResult.Ok)
             {
@@ -245,10 +286,14 @@ namespace Autobattler
             string noteKey = PromotionCards.TrainNoteKey(preview);
             trainPreview.text = GameText.Format("train.preview", preview.XpGained, preview.RankAfter)
                 + (noteKey == null ? string.Empty : "\n" + GameText.Get(noteKey));
-            Rect rect = target.Value.IsBench ? bench.RectOf(target.Value) : board.PanelRectOf(target.Value.Cell);
             trainPreview.style.left = rect.center.x;
             trainPreview.style.top = rect.y - TRAIN_LABEL_GAP;
             trainPreview.style.display = DisplayStyle.Flex;
+        }
+
+        private Rect SlotRect(Slot slot)
+        {
+            return slot.IsBench ? bench.RectOf(slot) : board.PanelRectOf(slot.Cell);
         }
 
         private bool TryGetSlotAt(Vector2 point, out Slot slot)

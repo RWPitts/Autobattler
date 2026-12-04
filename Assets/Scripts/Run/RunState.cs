@@ -184,6 +184,23 @@ namespace Autobattler.Run
         }
 
         /// <summary>
+        /// Saves a change to the party made on the map: called after the player equips, moves or takes off gear, trains or
+        /// releases a unit through <see cref="Prep"/> while picking the next stop, so the change is saved
+        /// (<see cref="OnSavePoint"/>). Refused anywhere but on the map.
+        /// </summary>
+        public RunResult CommitPartyChanges()
+        {
+            if (Phase != RunPhase.ChooseStop)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
+        /// <summary>
         /// Ends the fight of the current stop with the player's result and the board slots of the units that fell. A win pays
         /// <see cref="RunRules.FightPay"/> and completes the fight in the prep state (party and unit XP, the fallen included,
         /// and the next prep's rolls). A loss is a try that gives nothing (<see cref="PrepState.CompleteLostTry"/>) and must be

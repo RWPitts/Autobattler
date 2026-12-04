@@ -15,15 +15,15 @@ namespace Autobattler
         private const string SLOT_CLASS = "gear-slot";
         private const string EMPTY_SLOT_CLASS = "gear-slot--empty";
 
-        private readonly BattleFlow loop;
+        private readonly PartyContext party;
         private readonly GearPictures pictures;
         private readonly GearTooltip tooltip;
         private readonly VisualElement row;
         private readonly VisualElement lines;
 
-        public InspectorGear(VisualElement documentRoot, BattleFlow loop, GearPictures pictures, GearTooltip tooltip)
+        public InspectorGear(VisualElement documentRoot, PartyContext party, GearPictures pictures, GearTooltip tooltip)
         {
-            this.loop = loop;
+            this.party = party;
             this.pictures = pictures;
             this.tooltip = tooltip;
             row = documentRoot.Q("inspector-gear");
@@ -35,7 +35,7 @@ namespace Autobattler
             tooltip.Hide();
             row.Clear();
             lines.Clear();
-            OwnedUnit unit = subject.GearSlot.HasValue && loop.State.HasGear ? loop.State.Roster.Get(subject.GearSlot.Value) : null;
+            OwnedUnit unit = subject.GearSlot.HasValue && party.State.HasGear ? party.State.Roster.Get(subject.GearSlot.Value) : null;
             DisplayStyle display = unit != null ? DisplayStyle.Flex : DisplayStyle.None;
             row.style.display = display;
             lines.style.display = display;
@@ -52,7 +52,7 @@ namespace Autobattler
             var allLines = new List<GearLine>();
             foreach (OwnedGear piece in unit.Gear)
             {
-                GearCatalogEntry entry = loop.State.Gear.Find(piece);
+                GearCatalogEntry entry = party.State.Gear.Find(piece);
                 if (entry != null)
                 {
                     allLines.AddRange(GearText.Lines(entry.Piece, subject.Definition));

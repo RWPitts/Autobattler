@@ -13,7 +13,8 @@ namespace Autobattler
     public sealed class PromotionBadges
     {
         private const string BADGE_CLASS = "promotion-badge";
-        private const string PULSE_CLASS = "promotion-badge--pulse";
+        /// <summary>The swollen half of the star's pulse; the unit list pulses its stars with it too.</summary>
+        public const string PULSE_CLASS = "promotion-badge--pulse";
         private const float BADGE_INSET = 4f;
 
         private readonly BattleFlow loop;

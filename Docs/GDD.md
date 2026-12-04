@@ -1021,7 +1021,7 @@ Steps 1 to 5.3 and 5c are built.
      (greyed when useless), gear shop cards, and 3-channel juice (sight, sound, motion) for buying, equipping and
      combining. Files: `Game/ShopView.cs`, `SlotViews.cs`, `UnitInspector.cs`, `UnitDragger.cs`, `PrepScreen.cs`,
      `PrepFeedback.cs`, the Battle scene.
-   - **5.7 Unit list and the map:** the right-side unit list on prep and the map; on the map, gear, healing, training
+   - **5.7 Unit list and the map:** the right-side unit list on prep and the map; on the map, gear, training
      and releasing with the bench and Armory strips. Files: `Game/Run/MapScene.cs`, `MapView.cs`, `ArmyStrip.cs`,
      `HeartsView.cs`, `PrepScreen.cs`, the Map and Battle scenes. Tests: Run tests for the map-side actions.
    - **5.8 Traits engine:** origins on the 24 units, counting each unit once, and the 14 effects with new engine pieces

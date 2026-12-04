@@ -14,15 +14,15 @@ namespace Autobattler
         private const string LIFTED_CLASS = "bench-slot--lifted";
         private const string EMPTY_CLASS = "bench-slot--empty";
 
-        private readonly BattleFlow loop;
+        private readonly PartyContext party;
         private readonly UnitSelection selection;
         private readonly PlacementSettings settings;
         private readonly VisualElement bench;
         private readonly SlotElements[] slots = new SlotElements[RunRules.BENCH_SLOTS];
 
-        public BenchView(VisualElement root, BattleFlow loop, UnitSelection selection, PlacementSettings settings)
+        public BenchView(VisualElement root, PartyContext party, UnitSelection selection, PlacementSettings settings)
         {
-            this.loop = loop;
+            this.party = party;
             this.selection = selection;
             this.settings = settings;
             bench = root.Q("bench");
@@ -131,7 +131,7 @@ namespace Autobattler
             for (int i = 0; i < slots.Length; i++)
             {
                 Slot slot = Slot.Bench(i);
-                OwnedUnit unit = loop.State.Roster.Get(slot);
+                OwnedUnit unit = party.State.Roster.Get(slot);
                 SlotElements elements = slots[i];
                 elements.Root.EnableInClassList(SELECTED_CLASS, selection.IsSelected(slot));
                 elements.Root.EnableInClassList(EMPTY_CLASS, unit == null);
@@ -145,13 +145,13 @@ namespace Autobattler
                     continue;
                 }
 
-                if (loop.State.HasGear)
+                if (party.State.HasGear)
                 {
-                    GearPips.Show(elements.Pips, unit, loop.State.Gear);
+                    GearPips.Show(elements.Pips, unit, party.State.Gear);
                 }
 
-                UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
-                UnitIcons.ShowShape(elements.Icon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
+                UnitAsset asset = party.Catalog.Get(unit.Entry.Id);
+                UnitIcons.ShowShape(elements.Icon, asset.PortraitSprite, asset.IconTint(party.PlayerColor));
                 UnitIcons.ShowRank(elements.Rank, unit.Rank);
             }
         }

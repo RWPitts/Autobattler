@@ -6,8 +6,8 @@ namespace Autobattler
 {
     /// <summary>
     /// The prep half of the battle screen (Prep.uxml): shows it during prep and hides it for the fight, and wires its
-    /// parts together: the top bar, the prep row (dice, gear shop, Buy XP), the bench and the Armory, the inspector, the
-    /// drag controls (units and gear), the toast and the feedback (juice). It redraws them all whenever the prep state, the phase or the selection changes.
+    /// parts together: the top bar, the prep row (dice, gear shop, Buy XP), the bench and the Armory, the unit list, the
+    /// inspector, the drag controls (units and gear), the toast and the feedback (juice). It redraws them all whenever the prep state, the phase or the selection changes.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class PrepScreen : MonoBehaviour
@@ -68,6 +68,7 @@ namespace Autobattler
         private GearDragger gearDragger;
         private DiceTrayView diceTray;
         private BenchView bench;
+        private UnitListView unitList;
         private InspectionController inspection;
         private UnitDragger dragger;
         private ClickInspector clickInspector;
@@ -106,24 +107,28 @@ namespace Autobattler
             commands.OnComboClaimed += HandleComboClaimed;
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
+            var party = new PartyContext(() => loop.State, loop.Catalog, loop.PlayerColor, () => loop.Phase == BattlePhase.Prep);
             var gearPictures = new GearPictures(gearArt, state.Gear);
             gearTooltip = new GearTooltip(documentRoot, state.Gear);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             gearShop = new GearShopView(root, loop, commands, gearPictures);
             diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);
-            bench = new BenchView(root, loop, selection, feedbackSettings.Placement);
-            armory = new ArmoryStrip(root, loop, gearPictures, gearTooltip);
-            var inspector = new UnitInspector(documentRoot, selection, commands, popup.Open, new InspectorGear(documentRoot, loop, gearPictures, gearTooltip));
+            bench = new BenchView(root, party, selection, feedbackSettings.Placement);
+            armory = new ArmoryStrip(root, party, gearPictures, gearTooltip);
+            unitList = new UnitListView(root, documentRoot.Q("inspector"), party, selection, gearPictures, gearTooltip, feedbackSettings.Placement, badgePulseSeconds);
+            var inspector = new UnitInspector(documentRoot, selection, commands, popup.Open, new InspectorGear(documentRoot, party, gearPictures, gearTooltip));
             inspection = new InspectionController(loop, selection, focus, inspector, diceTray);
-            dragger = new UnitDragger(root, loop, selection, commands, board, bench, shop, boardView, focus, feedbackSettings.Placement);
-            gearDragger = new GearDragger(documentRoot, root, loop, selection, commands, board, bench, shop, armory, gearPictures, gearTooltip, feedbackSettings.Placement, feedbackSettings.Gear);
+            unitList.OnRowHovered += slot => inspection.SetHoveredRow(slot, slot.HasValue ? unitList.RectOf(slot.Value) : default);
+            dragger = new UnitDragger(root, loop, selection, commands, board, bench, unitList, shop, boardView, focus, feedbackSettings.Placement);
+            var unitTargets = new PrepUnitTargets(party, unitList, bench, board, new DropCursor(root, board, feedbackSettings.Placement));
+            gearDragger = new GearDragger(documentRoot, party, selection, commands, unitTargets, shop, armory, gearPictures, gearTooltip, feedbackSettings.Gear);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen);
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
             targetsToggle = new TargetsToggle(root, focus);
 
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
-            var gearFeedback = new GearFeedback(loop, effects, gearPictures, gearShop, shop, armory, slotViews, sounds, feedbackSettings.Gear);
+            var gearFeedback = new GearFeedback(loop, effects, gearPictures, gearShop, shop, armory, slotViews, unitList, sounds, feedbackSettings.Gear);
             feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings, gearFeedback);
             commands.AttachFeedback(feedback);
 
@@ -228,6 +233,7 @@ namespace Autobattler
             diceTray.Refresh();
             bench.Refresh();
             armory.Refresh();
+            unitList.Refresh();
             inspection.Refresh();
             RefreshSelectionMarker();
             RefreshHint();

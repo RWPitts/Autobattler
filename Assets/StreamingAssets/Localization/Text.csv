@@ -647,6 +647,8 @@ gear.sold,+{0}g
 gear.sell_price,Sells for {0}g
 armory.title,Armory
 armory.empty,No spare gear
+unitlist.title,On the board
+unitlist.empty,No units on the board yet
 shop.reroll,Reroll
 shop.freeze,Freeze
 shop.unfreeze,Unfreeze

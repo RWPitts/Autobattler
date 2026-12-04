@@ -19,10 +19,11 @@ namespace Autobattler
         private readonly ShopView shop;
         private readonly ArmoryStrip armory;
         private readonly SlotViews views;
+        private readonly UnitListView list;
         private readonly SoundPlayer sounds;
         private readonly GearFeedbackSettings settings;
 
-        public GearFeedback(BattleFlow loop, PanelEffects effects, GearPictures pictures, GearShopView gearShop, ShopView shop, ArmoryStrip armory, SlotViews views, SoundPlayer sounds, GearFeedbackSettings settings)
+        public GearFeedback(BattleFlow loop, PanelEffects effects, GearPictures pictures, GearShopView gearShop, ShopView shop, ArmoryStrip armory, SlotViews views, UnitListView list, SoundPlayer sounds, GearFeedbackSettings settings)
         {
             this.loop = loop;
             this.effects = effects;
@@ -30,6 +31,7 @@ namespace Autobattler
             this.shop = shop;
             this.armory = armory;
             this.views = views;
+            this.list = list;
             this.sounds = sounds;
             this.settings = settings;
             flight = new GearFlight(effects, pictures, settings);
@@ -44,14 +46,19 @@ namespace Autobattler
             FlyToArmory(piece, gearShop.PictureAt(card).worldBound.center, null);
         }
 
-        /// <summary>A piece went onto a unit (from the Armory or from another unit): it flies from where it was dropped to the unit, which squashes as its new pip pops, with a clink.</summary>
+        /// <summary>
+        /// A piece went onto a unit (from the Armory or from another unit): it flies from where it was dropped to the unit,
+        /// or to its unit list row when it was dropped on the list, and the unit squashes as its new pip (and the row's
+        /// gear box) pops, with a clink.
+        /// </summary>
         public void Equipped(Vector2 from, Slot unit, OwnedGear piece)
         {
             int pip = loop.State.Roster.Get(unit).Gear.Count - 1;
+            bool isToRow = list.Contains(from);
             flight.Fly(
                 piece,
                 from,
-                () => views.RectOf(unit).center,
+                () => (isToRow ? list.RectOf(unit) : views.RectOf(unit)).center,
                 () =>
                 {
                     sounds.Play(SoundCue.GearEquip);
@@ -59,6 +66,7 @@ namespace Autobattler
                     {
                         views.Squash(unit);
                         views.PopGearPip(unit, pip, settings.PopSeconds, settings.PopOvershoot);
+                        list.PopGearBox(unit, pip, settings.PopSeconds, settings.PopOvershoot);
                     }
                 });
         }

@@ -15,16 +15,16 @@ namespace Autobattler
         private const string CHIP_CLASS = "gear-chip";
         private const string DROP_CLASS = "armory--drop";
 
-        private readonly BattleFlow loop;
+        private readonly PartyContext party;
         private readonly GearPictures pictures;
         private readonly GearTooltip tooltip;
         private readonly VisualElement panel;
         private readonly ScrollView list;
         private readonly Label emptyLabel;
 
-        public ArmoryStrip(VisualElement root, BattleFlow loop, GearPictures pictures, GearTooltip tooltip)
+        public ArmoryStrip(VisualElement root, PartyContext party, GearPictures pictures, GearTooltip tooltip)
         {
-            this.loop = loop;
+            this.party = party;
             this.pictures = pictures;
             this.tooltip = tooltip;
             panel = root.Q("armory");
@@ -67,10 +67,10 @@ namespace Autobattler
 
         public void Refresh()
         {
-            panel.style.display = loop.State.HasGear ? DisplayStyle.Flex : DisplayStyle.None;
+            panel.style.display = party.State.HasGear ? DisplayStyle.Flex : DisplayStyle.None;
             tooltip.Hide();
             list.Clear();
-            IReadOnlyList<OwnedGear> pieces = loop.State.Armory.Pieces;
+            IReadOnlyList<OwnedGear> pieces = party.State.Armory.Pieces;
             emptyLabel.style.display = pieces.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             for (int i = 0; i < pieces.Count; i++)
             {

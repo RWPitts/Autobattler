@@ -1,15 +1,15 @@
 using Autobattler.Run;
-using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Autobattler
 {
     /// <summary>
-    /// Mouse control of gear during prep. Any element carrying a <see cref="GearLocation"/> as its user data (an Armory
-    /// chip, a filled slot on the unit card) can be dragged: dropping it on a unit on the board or bench puts it on that
-    /// unit, on the Armory strip takes it off, and on the prep row sells it (a worn piece is taken off and sold in one
-    /// drop). Over a unit the target is marked green or red, with a warning when the piece would do nothing on it. A drop
+    /// Mouse control of gear while the player may act on the party (<see cref="PartyContext.CanAct"/>). Any element
+    /// carrying a <see cref="GearLocation"/> as its user data (an Armory chip, a filled slot on the unit card or a unit
+    /// list row) can be dragged: dropping it on one of the player's units (<see cref="IUnitTargets"/>) puts it on that
+    /// unit, on the Armory strip takes it off, and on the sell area, where there is one (the prep row), sells it (a worn
+    /// piece is taken off and sold in one drop). Over a unit the target is marked green or red, with a warning when the piece would do nothing on it. A drop
     /// that is refused or lands on nothing snaps the picture back to where it came from.
     /// </summary>
     public sealed class GearDragger
@@ -18,16 +18,14 @@ namespace Autobattler
         private const float WARNING_GAP = 8f;
 
         private readonly VisualElement documentRoot;
-        private readonly BattleFlow loop;
+        private readonly PartyContext party;
         private readonly UnitSelection selection;
         private readonly PrepCommands commands;
-        private readonly BoardPicker board;
-        private readonly BenchView bench;
-        private readonly ShopView shop;
+        private readonly IUnitTargets targets;
+        private readonly ShopView sellArea;
         private readonly ArmoryStrip armory;
         private readonly GearPictures pictures;
         private readonly GearTooltip tooltip;
-        private readonly DropCursor cursor;
         private readonly VisualElement ghost;
         private readonly Label warning;
         private readonly GearFeedbackSettings feedbackSettings;
@@ -40,22 +38,21 @@ namespace Autobattler
         private Vector2 pressPosition;
         private IVisualElementScheduledItem snapBack;
 
-        /// <param name="documentRoot">The root of the prep document: pieces are dragged from the prep screen and from the unit card beside it.</param>
-        /// <param name="root">The prep screen, which holds the board cursor.</param>
-        public GearDragger(VisualElement documentRoot, VisualElement root, BattleFlow loop, UnitSelection selection, PrepCommands commands, BoardPicker board, BenchView bench, ShopView shop, ArmoryStrip armory, GearPictures pictures, GearTooltip tooltip, PlacementSettings settings, GearFeedbackSettings feedbackSettings)
+        /// <param name="documentRoot">The root of the screen's document: pieces are dragged from anywhere on it (the screen, the unit card, the unit list).</param>
+        /// <param name="targets">The player's units a piece can be dropped on.</param>
+        /// <param name="sellArea">Where a dropped piece is sold, or null where gear can't be sold (the map).</param>
+        public GearDragger(VisualElement documentRoot, PartyContext party, UnitSelection selection, PrepCommands commands, IUnitTargets targets, ShopView sellArea, ArmoryStrip armory, GearPictures pictures, GearTooltip tooltip, GearFeedbackSettings feedbackSettings)
         {
             this.documentRoot = documentRoot;
-            this.loop = loop;
+            this.party = party;
             this.selection = selection;
             this.commands = commands;
-            this.board = board;
-            this.bench = bench;
-            this.shop = shop;
+            this.targets = targets;
+            this.sellArea = sellArea;
             this.armory = armory;
             this.pictures = pictures;
             this.tooltip = tooltip;
             this.feedbackSettings = feedbackSettings;
-            cursor = new DropCursor(root, board, settings);
             ghost = documentRoot.Q("gear-ghost");
             warning = documentRoot.Q<Label>("gear-warning");
 
@@ -67,7 +64,7 @@ namespace Autobattler
 
         private void OnPointerDown(PointerDownEvent evt)
         {
-            if (loop.Phase != BattlePhase.Prep || evt.button != 0 || !TryGetLocation(evt.target as VisualElement, out GearLocation location, out VisualElement carrier))
+            if (!party.CanAct || evt.button != 0 || !TryGetLocation(evt.target as VisualElement, out GearLocation location, out VisualElement carrier))
             {
                 return;
             }
@@ -141,10 +138,11 @@ namespace Autobattler
             ghost.style.left = point.x - ghost.resolvedStyle.width * 0.5f;
             ghost.style.top = point.y - ghost.resolvedStyle.height * 0.5f;
             ClearMarks();
+            targets.FollowDrag(point);
 
-            if (shop.Contains(point))
+            if (IsOverSellArea(point))
             {
-                shop.ShowSellPreview(true, loop.State.Gear.Find(PieceAt(source)).SellPrice);
+                sellArea.ShowSellPreview(true, party.State.Gear.Find(PieceAt(source)).SellPrice);
                 return;
             }
 
@@ -154,31 +152,19 @@ namespace Autobattler
                 return;
             }
 
-            if (!TryGetUnitAt(point, out Slot target) || IsWearer(target))
+            if (!targets.TryGetUnitAt(point, out Slot target, out Rect rect) || IsWearer(target))
             {
                 return;
             }
 
-            bool isAllowed = Check(target) == PrepResult.Ok;
-            Rect rect;
-            if (target.IsBench)
-            {
-                bench.ShowDropTarget(target, isAllowed);
-                rect = bench.RectOf(target);
-            }
-            else
-            {
-                cursor.Show(target.Cell, isAllowed);
-                rect = board.PanelRectOf(target.Cell);
-            }
-
+            targets.ShowDropTarget(point, Check(target) == PrepResult.Ok);
             ShowWarning(target, rect);
         }
 
         /// <summary>Acts on a drop at a panel point. True when the piece landed somewhere new (the feedback then takes its picture on).</summary>
         private bool Drop(Vector2 point)
         {
-            if (shop.Contains(point))
+            if (IsOverSellArea(point))
             {
                 return commands.SellGear(source, point) == PrepResult.Ok;
             }
@@ -188,7 +174,7 @@ namespace Autobattler
                 return source.IsWorn && commands.UnequipGear(source.Unit, source.Index, point) == PrepResult.Ok;
             }
 
-            if (!TryGetUnitAt(point, out Slot target) || IsWearer(target))
+            if (!targets.TryGetUnitAt(point, out Slot target, out _) || IsWearer(target))
             {
                 return false;
             }
@@ -199,7 +185,15 @@ namespace Autobattler
                 return false;
             }
 
-            selection.Select(target);
+            if (targets.IsOverList(point))
+            {
+                selection.Clear();
+            }
+            else
+            {
+                selection.Select(target);
+            }
+
             return true;
         }
 
@@ -208,6 +202,7 @@ namespace Autobattler
             isDragging = false;
             documentRoot.ReleasePointer(pointerId);
             ClearMarks();
+            targets.FollowDrag(null);
             if (isLanded)
             {
                 HideGhost();
@@ -253,19 +248,18 @@ namespace Autobattler
 
         private void ClearMarks()
         {
-            shop.ShowSellPreview(false);
+            sellArea?.ShowSellPreview(false);
             armory.ShowDropTarget(false);
-            bench.ShowDropTarget(null);
-            cursor.Hide();
+            targets.ClearDropTargets();
             warning.style.display = DisplayStyle.None;
         }
 
         /// <summary>Shows "No effect: ..." over the target unit when the dragged piece would do nothing on it.</summary>
         private void ShowWarning(Slot target, Rect rect)
         {
-            OwnedUnit unit = loop.State.Roster.Get(target);
-            GearCatalogEntry entry = loop.State.Gear.Find(PieceAt(source));
-            GearNoEffect reason = GearUse.NoEffectReason(entry.Piece, loop.Catalog.DefinitionOf(unit.Entry.Id, unit.Form));
+            OwnedUnit unit = party.State.Roster.Get(target);
+            GearCatalogEntry entry = party.State.Gear.Find(PieceAt(source));
+            GearNoEffect reason = GearUse.NoEffectReason(entry.Piece, party.Catalog.DefinitionOf(unit.Entry.Id, unit.Form));
             if (reason == GearNoEffect.None)
             {
                 return;
@@ -279,7 +273,7 @@ namespace Autobattler
 
         private PrepResult Check(Slot target)
         {
-            return source.IsWorn ? loop.State.CheckMoveGear(source.Unit, source.Index, target) : loop.State.CheckEquipGear(source.Index, target);
+            return source.IsWorn ? party.State.CheckMoveGear(source.Unit, source.Index, target) : party.State.CheckEquipGear(source.Index, target);
         }
 
         /// <summary>Whether <paramref name="slot"/> is the unit already wearing the dragged piece: dropping it back there does nothing.</summary>
@@ -290,23 +284,12 @@ namespace Autobattler
 
         private OwnedGear PieceAt(GearLocation location)
         {
-            return location.IsWorn ? loop.State.Roster.Get(location.Unit).Gear[location.Index] : loop.State.Armory.Pieces[location.Index];
+            return location.IsWorn ? party.State.Roster.Get(location.Unit).Gear[location.Index] : party.State.Armory.Pieces[location.Index];
         }
 
-        /// <summary>Finds the player's unit under a panel point, on the bench or the board.</summary>
-        private bool TryGetUnitAt(Vector2 point, out Slot slot)
+        private bool IsOverSellArea(Vector2 point)
         {
-            if (!bench.TryGetSlot(point, out slot))
-            {
-                if (!board.TryGetOwnCell(point, out Cell cell))
-                {
-                    return false;
-                }
-
-                slot = Slot.Board(cell);
-            }
-
-            return loop.State.Roster.Get(slot) != null;
+            return sellArea != null && sellArea.Contains(point);
         }
 
         /// <summary>The gear location carried by an element or the nearest of its parents.</summary>

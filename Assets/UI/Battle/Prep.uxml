@@ -14,6 +14,11 @@
         </ui:VisualElement>
         <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
         <ui:Button name="targets-button" class="targets-button" />
+        <ui:VisualElement name="unit-list" class="unit-list">
+            <ui:Label name="unit-list-title" class="unit-list__title" picking-mode="Ignore" />
+            <ui:VisualElement name="unit-list-rows" class="unit-list__rows" picking-mode="Ignore" />
+            <ui:Label name="unit-list-empty" class="unit-list__empty" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />
             <ui:VisualElement name="hearts-chip" class="chip chip--hearts" />
