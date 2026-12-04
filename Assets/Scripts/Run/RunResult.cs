@@ -30,5 +30,11 @@ namespace Autobattler.Run
         MustBringBack,
         /// <summary>The choice is not one the action allows (a class or faces a carve can't take).</summary>
         InvalidChoice,
+        /// <summary>There is no piece of gear at that place (in the Armory or on a unit).</summary>
+        InvalidGear,
+        /// <summary>The blacksmith needs two different pieces, not the same piece twice.</summary>
+        SameGear,
+        /// <summary>Only normal pieces can be combined: not Masterwork, combined or ability pieces.</summary>
+        CannotCombine,
     }
 }

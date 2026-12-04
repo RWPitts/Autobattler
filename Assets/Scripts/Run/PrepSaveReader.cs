@@ -91,7 +91,7 @@ namespace Autobattler.Run
         /// <summary>The pieces in the Armory, refusing any the gear catalog doesn't have.</summary>
         public static void ReadArmory(Armory armory, GearCatalog gear, PrepSaveData data)
         {
-            armory.AddAll(ReadGear(gear, data.armoryIds, data.armoryMasterwork, "Armory"));
+            armory.AddAll(ReadGear(gear, data.armoryIds, data.armoryMasterwork, data.armorySecondIds, "Armory"));
         }
 
         /// <summary>The gear shop's cards and freeze, refusing a card that is not a normal piece of the gear catalog.</summary>
@@ -132,7 +132,7 @@ namespace Autobattler.Run
             var unit = new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch);
             RunSaveException.Require(saved.slots >= RunRules.START_SLOTS && saved.slots <= RunRules.MAX_SLOTS, "A saved unit has an impossible number of gear slots.");
             unit.KeepMoreSlots(saved.slots);
-            List<OwnedGear> worn = ReadGear(gear, saved.gearIds, saved.gearMasterwork, "unit's gear");
+            List<OwnedGear> worn = ReadGear(gear, saved.gearIds, saved.gearMasterwork, saved.gearSecondIds, "unit's gear");
             RunSaveException.Require(worn.Count <= saved.slots, "A saved unit wears more gear than it has slots.");
             foreach (OwnedGear piece in worn)
             {
@@ -142,19 +142,40 @@ namespace Autobattler.Run
             return (slot, unit);
         }
 
-        /// <summary>Saved pieces as parallel arrays of ids and Masterwork flags, each one the gear catalog has.</summary>
-        private static List<OwnedGear> ReadGear(GearCatalog gear, string[] ids, bool[] masterwork, string where)
+        /// <summary>
+        /// Saved pieces as parallel arrays of ids, Masterwork flags and second ids (empty unless combined), each one the gear
+        /// catalog has (a combined piece is never Masterwork, and its two ids must make one of the catalog's combined pieces).
+        /// </summary>
+        private static List<OwnedGear> ReadGear(GearCatalog gear, string[] ids, bool[] masterwork, string[] secondIds, string where)
         {
-            RunSaveException.Require(ids != null && masterwork != null && ids.Length == masterwork.Length, "The saved " + where + " is missing or broken.");
+            bool whole = ids != null && masterwork != null && secondIds != null && ids.Length == masterwork.Length && ids.Length == secondIds.Length;
+            RunSaveException.Require(whole, "The saved " + where + " is missing or broken.");
             var pieces = new List<OwnedGear>(ids.Length);
             for (int i = 0; i < ids.Length; i++)
             {
-                bool known = !string.IsNullOrEmpty(ids[i]) && gear.Find(new OwnedGear(ids[i], masterwork[i])) != null;
-                RunSaveException.Require(known, "The saved " + where + " has a piece the gear catalog does not know: " + ids[i] + ".");
-                pieces.Add(new OwnedGear(ids[i], masterwork[i]));
+                OwnedGear? piece = ReadPiece(ids[i], masterwork[i], secondIds[i]);
+                bool known = piece.HasValue && gear.Find(piece.Value) != null;
+                RunSaveException.Require(known, "The saved " + where + " has a piece the gear catalog does not know: " + ids[i] + " " + secondIds[i] + ".");
+                pieces.Add(piece.Value);
             }
 
             return pieces;
+        }
+
+        /// <summary>The piece a saved id, Masterwork flag and second id stand for, or null when they can't be one.</summary>
+        private static OwnedGear? ReadPiece(string id, bool masterwork, string secondId)
+        {
+            if (string.IsNullOrEmpty(id))
+            {
+                return null;
+            }
+
+            if (string.IsNullOrEmpty(secondId))
+            {
+                return new OwnedGear(id, masterwork);
+            }
+
+            return masterwork ? (OwnedGear?)null : OwnedGear.Combined(id, secondId);
         }
 
         private static bool Contains(IReadOnlyList<UnitClass> classes, UnitClass unitClass)

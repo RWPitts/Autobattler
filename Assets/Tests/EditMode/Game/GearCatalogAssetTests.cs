@@ -15,6 +15,7 @@ namespace Autobattler.Tests
         private const string CATALOG_PATH = "Assets/Data/Gear/GearCatalog.asset";
         private const string TEXT_PATH = "Assets/StreamingAssets/Localization/Text.csv";
         private const int NORMAL_PIECE_COUNT = 9;
+        private const int RECIPE_COUNT = NORMAL_PIECE_COUNT * (NORMAL_PIECE_COUNT + 1) / 2;
 
         private static readonly Dictionary<string, (GearTrigger Trigger, GearEffect Effect)> ABILITY_PIECES = new Dictionary<string, (GearTrigger, GearEffect)>
         {
@@ -132,6 +133,39 @@ namespace Autobattler.Tests
             foreach (GearCatalogAsset.AbilityEntry entry in asset.AbilityPieces)
             {
                 Assert.IsFalse(table.Get(entry.NameKey, "en").StartsWith("#"), "No text for " + entry.NameKey);
+            }
+        }
+
+        [Test]
+        public void EveryOneOfTheFortyFiveRecipesIsACombinedPieceWithBothBuffsAndItsOwnName()
+        {
+            GameTextTable table = GameTextTable.Parse(File.ReadAllText(TEXT_PATH));
+            var normal = new Dictionary<string, GearCatalogAsset.Entry>();
+            var pieces = new List<GearPiece>();
+            foreach (GearCatalogAsset.Entry entry in asset.Entries)
+            {
+                normal.Add(entry.NameKey, entry);
+                pieces.Add(asset.ToPiece(entry.NameKey, false));
+            }
+
+            var catalog = new Run.GearCatalog(pieces);
+            var names = new HashSet<string>();
+            Assert.AreEqual(RECIPE_COUNT, catalog.CombinedEntries.Count);
+            foreach (Run.GearCatalogEntry recipe in catalog.CombinedEntries)
+            {
+                GearCatalogAsset.Entry first = normal[recipe.Owned.Id];
+                GearCatalogAsset.Entry second = normal[recipe.Owned.SecondId];
+                Assert.AreEqual(GearKind.Combined, recipe.Kind, recipe.Id);
+                Assert.AreEqual(2, recipe.Piece.Buffs.Count, recipe.Id);
+                Assert.AreEqual(first.Stat, recipe.Piece.Buffs[0].Stat, recipe.Id);
+                Assert.AreEqual(first.Amount, recipe.Piece.Buffs[0].Amount, recipe.Id);
+                Assert.AreEqual(second.Stat, recipe.Piece.Buffs[1].Stat, recipe.Id);
+                Assert.AreEqual(second.Amount, recipe.Piece.Buffs[1].Amount, recipe.Id);
+                Assert.AreSame(recipe, catalog.Find(Run.OwnedGear.Combined(recipe.Owned.SecondId, recipe.Owned.Id)), recipe.Id);
+
+                string name = table.Get(recipe.Id, "en");
+                Assert.IsFalse(name.StartsWith("#"), "No text for " + recipe.Id);
+                Assert.IsTrue(names.Add(name), recipe.Id + " repeats the name " + name);
             }
         }
     }

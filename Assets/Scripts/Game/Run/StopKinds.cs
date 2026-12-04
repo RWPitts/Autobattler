@@ -48,6 +48,8 @@ namespace Autobattler
                     return "camp";
                 case StopType.Boss:
                     return "boss";
+                case StopType.Blacksmith:
+                    return "blacksmith";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(type), type, "Unknown stop type.");
             }

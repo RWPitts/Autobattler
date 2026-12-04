@@ -463,6 +463,12 @@
     background-image: url("../../Art/Map/Stop_Merchant.png");
 }
 
+/* Stand-in until the blacksmith's own icon and panel (hand-off 5.5 B): the merchant's picture. */
+.stop--blacksmith .stop-place,
+.stop--blacksmith .legend-icon {
+    background-image: url("../../Art/Map/Stop_Merchant.png");
+}
+
 .stop--camp .stop-place,
 .stop--camp .legend-icon {
     background-image: url("../../Art/Map/Stop_Camp.png");

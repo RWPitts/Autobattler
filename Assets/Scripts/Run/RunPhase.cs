@@ -24,5 +24,8 @@ namespace Autobattler.Run
         /// lets it go, then confirms. It sits at the stop of the fight; see <see cref="RunState.Fallen"/>.
         /// </summary>
         Fallen,
+
+        /// <summary>At a blacksmith stop: combining and sacrificing gear (see <see cref="RunState.Combine"/>), until the player leaves.</summary>
+        Blacksmith,
     }
 }

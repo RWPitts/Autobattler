@@ -55,6 +55,9 @@ namespace Autobattler.Run.Tests
                     case RunPhase.Merchant:
                         Assert.That(run.LeaveMerchant(), Is.EqualTo(RunResult.Ok));
                         break;
+                    case RunPhase.Blacksmith:
+                        Assert.That(run.LeaveBlacksmith(), Is.EqualTo(RunResult.Ok));
+                        break;
                     case RunPhase.Event:
                         ChooseFirstOpenEventChoice(run);
                         break;
@@ -210,6 +213,10 @@ namespace Autobattler.Run.Tests
                         }
 
                         run.LeaveMerchant();
+                        break;
+                    case RunPhase.Blacksmith:
+                        run.Combine(GearLocation.InArmory(0), GearLocation.InArmory(1));
+                        run.LeaveBlacksmith();
                         break;
                     case RunPhase.Event:
                         ChooseFirstOpenEventChoice(run);

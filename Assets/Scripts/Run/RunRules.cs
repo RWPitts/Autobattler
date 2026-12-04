@@ -94,6 +94,12 @@ namespace Autobattler.Run
         public const int MAX_RISKIEST_PATH_ELITES = 4;
         public const int ELITE_RAISE_TRIES = 100;
 
+        // Blacksmiths: 1 or 2 per map, on stops of floors 4 to 12 left free by the elites.
+        public const int BLACKSMITH_FIRST_FLOOR = 4;
+        public const int BLACKSMITH_LAST_FLOOR = 12;
+        public const int MIN_BLACKSMITHS = 1;
+        public const int MAX_BLACKSMITHS = 2;
+
         // The other stops: a merchant can only appear from floor 5, and every floor-4 stop must reach one by floor 10.
         public const int MERCHANT_REACH_FLOOR = 4;
         public const int MERCHANT_FIRST_FLOOR = 5;
@@ -173,14 +179,17 @@ namespace Autobattler.Run
         /// <summary>The share of its price a piece sold from the Armory gives back (rounded down).</summary>
         public const int GEAR_SELL_PERCENT = 50;
 
+        /// <summary>The gold the blacksmith asks to combine two normal pieces into one (sacrificing is free).</summary>
+        public const int COMBINE_COST = 3;
+
         /// <summary>The gear slots a unit starts with.</summary>
         public const int START_SLOTS = 1;
 
         /// <summary>The most gear slots a unit can have (a camp's Forge adds one at a time).</summary>
         public const int MAX_SLOTS = 3;
 
-        public const int SAVE_VERSION = 10;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 10;
+        public const int SAVE_VERSION = 11;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 11;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
@@ -247,7 +256,10 @@ namespace Autobattler.Run
             return STARTING_GOLD;
         }
 
-        /// <summary>What a piece of gear of this kind costs. Combined pieces are made, never bought, so they have no price.</summary>
+        /// <summary>
+        /// What a piece of gear of this kind costs. Combined pieces are made, never bought, so they have no price of their own
+        /// (<see cref="CombinedGearPrice"/>).
+        /// </summary>
         public static int GearPrice(GearKind kind)
         {
             switch (kind)
@@ -261,6 +273,12 @@ namespace Autobattler.Run
                 default:
                     throw new ArgumentOutOfRangeException(nameof(kind), kind, "This kind of gear has no price.");
             }
+        }
+
+        /// <summary>What a combined piece is worth: the prices of its two pieces together. It is never on sale; selling it gives back <see cref="GearSellPrice"/> of this.</summary>
+        public static int CombinedGearPrice(int firstPrice, int secondPrice)
+        {
+            return firstPrice + secondPrice;
         }
 
         /// <summary>What selling a piece with this price from the Armory gives back: <see cref="GEAR_SELL_PERCENT"/> of it, rounded down.</summary>

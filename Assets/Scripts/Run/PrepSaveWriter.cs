@@ -17,7 +17,7 @@ namespace Autobattler.Run
                 units = WriteUnits(prep.Roster),
             };
 
-            (data.armoryIds, data.armoryMasterwork) = WriteGear(prep.Armory.Pieces);
+            (data.armoryIds, data.armoryMasterwork, data.armorySecondIds) = WriteGear(prep.Armory.Pieces);
             WriteGearShop(data, prep.GearShop);
             WriteDice(data, prep.Dice);
             return data;
@@ -78,7 +78,7 @@ namespace Autobattler.Run
         /// <summary>One unit with the slot it stands in (or fell from).</summary>
         public static UnitSaveData WriteUnit(Slot slot, OwnedUnit unit)
         {
-            (string[] gearIds, bool[] gearMasterwork) = WriteGear(unit.Gear);
+            (string[] gearIds, bool[] gearMasterwork, string[] gearSecondIds) = WriteGear(unit.Gear);
             return new UnitSaveData
             {
                 unitId = unit.Entry.Id,
@@ -92,20 +92,23 @@ namespace Autobattler.Run
                 slots = unit.Slots,
                 gearIds = gearIds,
                 gearMasterwork = gearMasterwork,
+                gearSecondIds = gearSecondIds,
             };
         }
 
-        private static (string[] Ids, bool[] Masterwork) WriteGear(IReadOnlyList<OwnedGear> pieces)
+        private static (string[] Ids, bool[] Masterwork, string[] SecondIds) WriteGear(IReadOnlyList<OwnedGear> pieces)
         {
             var ids = new string[pieces.Count];
             var masterwork = new bool[pieces.Count];
+            var secondIds = new string[pieces.Count];
             for (int i = 0; i < ids.Length; i++)
             {
                 ids[i] = pieces[i].Id;
                 masterwork[i] = pieces[i].Masterwork;
+                secondIds[i] = pieces[i].SecondId ?? string.Empty;
             }
 
-            return (ids, masterwork);
+            return (ids, masterwork, secondIds);
         }
     }
 }

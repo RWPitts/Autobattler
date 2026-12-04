@@ -38,6 +38,9 @@ namespace Autobattler.Run
         /// <summary>For each piece of <see cref="armoryIds"/>, whether it is the Masterwork version.</summary>
         public bool[] armoryMasterwork;
 
+        /// <summary>For each piece of <see cref="armoryIds"/>, the second id of a combined piece, or an empty string for any other piece.</summary>
+        public string[] armorySecondIds;
+
         /// <summary>The id of the normal piece on each gear shop card, or an empty string for a card already bought.</summary>
         public string[] shopIds;
 
@@ -71,5 +74,8 @@ namespace Autobattler.Run
 
         /// <summary>For each piece of <see cref="gearIds"/>, whether it is the Masterwork version.</summary>
         public bool[] gearMasterwork;
+
+        /// <summary>For each piece of <see cref="gearIds"/>, the second id of a combined piece, or an empty string for any other piece.</summary>
+        public string[] gearSecondIds;
     }
 }

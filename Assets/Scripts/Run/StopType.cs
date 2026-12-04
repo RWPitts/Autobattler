@@ -9,5 +9,8 @@ namespace Autobattler.Run
         Event,
         Camp,
         Boss,
+
+        /// <summary>The blacksmith: combines and sacrifices gear, as often as the player likes (floors 4 to 12, 1 or 2 per map).</summary>
+        Blacksmith,
     }
 }

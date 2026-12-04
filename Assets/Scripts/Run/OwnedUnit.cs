@@ -96,6 +96,12 @@ namespace Autobattler.Run
             return piece;
         }
 
+        /// <summary>Puts another piece in the place of the piece at an index of <see cref="Gear"/>.</summary>
+        internal void ReplaceAt(int index, OwnedGear piece)
+        {
+            gear[index] = piece;
+        }
+
         /// <summary>Takes off every piece the unit wears and returns them.</summary>
         internal List<OwnedGear> TakeOffAll()
         {

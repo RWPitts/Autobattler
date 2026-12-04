@@ -121,6 +121,10 @@ stop.boss,Boss
 stop.hint.event,Something strange awaits. You pick how to deal with it.
 stop.hint.merchant,Buy rank 3 units with your gold.
 stop.hint.camp,"Rest to restore hearts, or train for XP."
+stop.blacksmith,Blacksmith
+stop.hint.blacksmith,"Combine two pieces of gear into one, or melt two down for a new one."
+blacksmith.error.same_piece,Pick two different pieces
+blacksmith.error.cannot_combine,Only normal pieces can be combined
 preview.title_fight,Fight
 preview.title_elite,Elite team
 preview.title_boss,The boss waits here
@@ -556,5 +560,50 @@ gear.gale_charm.name,Gale Charm
 gear.stormglass_prism.name,Stormglass Prism
 gear.emberheart_aegis.name,Emberheart Aegis
 gear.war_banner.name,War Banner
+gear.combined.iron_mail.iron_mail.name,Bulwark Plate
+gear.combined.iron_mail.iron_sword.name,Champion's Harness
+gear.combined.iron_mail.leech_charm.name,Vampire's Cuirass
+gear.combined.iron_mail.mana_vial.name,Battlemage's Mail
+gear.combined.iron_mail.runestone.name,Glyphforged Mail
+gear.combined.iron_mail.stout_belt.name,Ironhide Harness
+gear.combined.iron_mail.swift_bow.name,Skirmisher's Brigandine
+gear.combined.iron_mail.warding_cloak.name,Twofold Aegis
+gear.combined.iron_mail.whetstone.name,Razorscale Mail
+gear.combined.iron_sword.iron_sword.name,Greatsword
+gear.combined.iron_sword.leech_charm.name,Bloodletter
+gear.combined.iron_sword.mana_vial.name,Spellblade
+gear.combined.iron_sword.runestone.name,Runeblade
+gear.combined.iron_sword.stout_belt.name,Titan's Cleaver
+gear.combined.iron_sword.swift_bow.name,Quickstrike Saber
+gear.combined.iron_sword.warding_cloak.name,Witchhunter's Blade
+gear.combined.iron_sword.whetstone.name,Razor's Edge
+gear.combined.leech_charm.leech_charm.name,Crimson Chalice
+gear.combined.leech_charm.mana_vial.name,Sanguine Phial
+gear.combined.leech_charm.runestone.name,Blood Rune
+gear.combined.leech_charm.stout_belt.name,Glutton's Girdle
+gear.combined.leech_charm.swift_bow.name,Vampiric Longbow
+gear.combined.leech_charm.warding_cloak.name,Shroud of the Undying
+gear.combined.leech_charm.whetstone.name,Hemorrhage Fang
+gear.combined.mana_vial.mana_vial.name,Overflowing Font
+gear.combined.mana_vial.runestone.name,Archmage's Focus
+gear.combined.mana_vial.stout_belt.name,Alchemist's Bandolier
+gear.combined.mana_vial.swift_bow.name,Surgewind Bow
+gear.combined.mana_vial.warding_cloak.name,Starweave Mantle
+gear.combined.mana_vial.whetstone.name,Sparkflint
+gear.combined.runestone.runestone.name,Elder Monolith
+gear.combined.runestone.stout_belt.name,Titanrune Girdle
+gear.combined.runestone.swift_bow.name,Glyphstring Bow
+gear.combined.runestone.warding_cloak.name,Spellward Robe
+gear.combined.runestone.whetstone.name,Rune of Ruin
+gear.combined.stout_belt.stout_belt.name,Troll-Hide Belt
+gear.combined.stout_belt.swift_bow.name,Ranger's Harness
+gear.combined.stout_belt.warding_cloak.name,Hearthward Cloak
+gear.combined.stout_belt.whetstone.name,Brawler's Belt
+gear.combined.swift_bow.swift_bow.name,Hurricane Bow
+gear.combined.swift_bow.warding_cloak.name,Windrunner Cloak
+gear.combined.swift_bow.whetstone.name,Hawkeye Bow
+gear.combined.warding_cloak.warding_cloak.name,Nullweave Cloak
+gear.combined.warding_cloak.whetstone.name,Duelist's Cape
+gear.combined.whetstone.whetstone.name,Deathmark Hone
 gear.tag.masterwork,Masterwork
 gear.tag.ability,Ability piece

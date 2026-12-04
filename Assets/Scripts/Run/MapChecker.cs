@@ -6,14 +6,39 @@ namespace Autobattler.Run
     /// <summary>
     /// The map rules that a drawn map can still break: the safest path from floor 1 to the boss meets exactly 1 elite and
     /// the riskiest 3 or 4, every stop of floor 4 can reach a merchant in floors 5 to 10, and fights are 40 to 60 percent
-    /// of the stops before the boss. (Floor sizes, links, fight-only floors, the camp floor and the elites staying off
+    /// of the stops before the boss, and there are 1 or 2 blacksmiths, all on floors 4 to 12. (Floor sizes, links, fight-only floors, the camp floor and the elites staying off
     /// whole floors hold by construction; the tests check them too.)
     /// </summary>
     internal static class MapChecker
     {
         public static bool IsValid(ActMap map)
         {
-            return ElitesOnPathsInRange(map) && EveryFloorFourStopReachesMerchant(map) && FightShareInRange(map);
+            return ElitesOnPathsInRange(map) && EveryFloorFourStopReachesMerchant(map) && FightShareInRange(map) && BlacksmithsInRange(map);
+        }
+
+        /// <summary>Whether the map has <see cref="RunRules.MIN_BLACKSMITHS"/> to <see cref="RunRules.MAX_BLACKSMITHS"/> blacksmiths, none outside floors 4 to 12.</summary>
+        public static bool BlacksmithsInRange(ActMap map)
+        {
+            int blacksmiths = 0;
+            for (int floor = 1; floor <= map.FloorCount; floor++)
+            {
+                foreach (MapStop stop in map.Floor(floor))
+                {
+                    if (stop.Type != StopType.Blacksmith)
+                    {
+                        continue;
+                    }
+
+                    if (floor < RunRules.BLACKSMITH_FIRST_FLOOR || floor > RunRules.BLACKSMITH_LAST_FLOOR)
+                    {
+                        return false;
+                    }
+
+                    blacksmiths++;
+                }
+            }
+
+            return blacksmiths >= RunRules.MIN_BLACKSMITHS && blacksmiths <= RunRules.MAX_BLACKSMITHS;
         }
 
         /// <summary>Whether the fewest elites over all paths from floor 1 to the boss is exactly 1 and the most is 3 or 4 (a pass over the floors, not a walk of every path).</summary>

@@ -136,12 +136,14 @@ namespace Autobattler.Run.Tests
             RunSaveData data = run.Save();
             data.prep.armoryIds = new[] { "gear.test.unknown" };
             data.prep.armoryMasterwork = new[] { false };
+            data.prep.armorySecondIds = new[] { string.Empty };
 
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
 
             data = run.Save();
             data.prep.units[0].gearIds = new[] { RunTestContent.CHARM };
             data.prep.units[0].gearMasterwork = new[] { true };
+            data.prep.units[0].gearSecondIds = new[] { string.Empty };
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
@@ -153,6 +155,7 @@ namespace Autobattler.Run.Tests
             RunSaveData data = run.Save();
             data.prep.units[0].gearIds = new[] { RunTestContent.BLADE, RunTestContent.CHARM };
             data.prep.units[0].gearMasterwork = new[] { false, false };
+            data.prep.units[0].gearSecondIds = new[] { string.Empty, string.Empty };
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
 
             foreach (int slots in new[] { 0, RunRules.MAX_SLOTS + 1 })
@@ -165,6 +168,7 @@ namespace Autobattler.Run.Tests
             data = run.Save();
             data.prep.armoryIds = new[] { RunTestContent.BLADE };
             data.prep.armoryMasterwork = new bool[0];
+            data.prep.armorySecondIds = new[] { string.Empty };
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data), "the arrays must match");
         }
     }

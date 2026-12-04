@@ -310,6 +310,9 @@ namespace Autobattler.Tests
                     case RunPhase.Merchant:
                         run.LeaveMerchant();
                         break;
+                    case RunPhase.Blacksmith:
+                        run.LeaveBlacksmith();
+                        break;
                     case RunPhase.Camp:
                         run.CampTrain();
                         break;

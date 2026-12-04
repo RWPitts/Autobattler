@@ -15,6 +15,10 @@ namespace Autobattler
                     return GameText.Get("prep.error.bench_full");
                 case RunResult.NotEnoughHearts:
                     return GameText.Get("prep.error.not_enough_hearts");
+                case RunResult.SameGear:
+                    return GameText.Get("blacksmith.error.same_piece");
+                case RunResult.CannotCombine:
+                    return GameText.Get("blacksmith.error.cannot_combine");
                 default:
                     return GameText.Get("prep.error.invalid");
             }

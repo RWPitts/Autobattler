@@ -192,6 +192,8 @@ namespace Autobattler.Run
                     return stop == StopType.Event;
                 case RunPhase.Camp:
                     return stop == StopType.Camp;
+                case RunPhase.Blacksmith:
+                    return stop == StopType.Blacksmith;
                 default:
                     return true;
             }

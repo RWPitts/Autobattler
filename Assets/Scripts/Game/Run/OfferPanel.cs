@@ -132,6 +132,10 @@ namespace Autobattler
             {
                 run.SkipReward();
             }
+            else if (run.Phase == RunPhase.Blacksmith)
+            {
+                run.LeaveBlacksmith();
+            }
             else
             {
                 run.LeaveMerchant();

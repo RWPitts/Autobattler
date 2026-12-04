@@ -4,8 +4,8 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// Decides what every stop is. Floors 1 to 3 are fights, floor 13 is camps and floor 14 the boss. Elites go on single
-    /// stops of floors 4 to 12 (see <see cref="ElitePlacer"/>). Every other stop is a fight, event, merchant (from floor 5)
-    /// or camp by weight.
+    /// stops of floors 4 to 12 (see <see cref="ElitePlacer"/>), then 1 or 2 blacksmiths on other stops of those floors (see
+    /// <see cref="BlacksmithPlacer"/>). Every other stop is a fight, event, merchant (from floor 5) or camp by weight.
     /// </summary>
     internal static class StopTypePlanner
     {
@@ -19,6 +19,7 @@ namespace Autobattler.Run
             }
 
             ElitePlacer.Place(map, random);
+            BlacksmithPlacer.Place(map, random);
             for (int floor = RunRules.FIGHT_ONLY_FLOORS + 1; floor < RunRules.CAMP_FLOOR; floor++)
             {
                 foreach (StopDraft stop in map.Floor(floor))

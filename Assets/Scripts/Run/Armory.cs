@@ -24,6 +24,12 @@ namespace Autobattler.Run
             pieces.AddRange(added);
         }
 
+        /// <summary>Puts another piece in the place of the piece at an index.</summary>
+        internal void ReplaceAt(int index, OwnedGear piece)
+        {
+            pieces[index] = piece;
+        }
+
         /// <summary>Takes the piece at an index out of the Armory and returns it.</summary>
         internal OwnedGear TakeAt(int index)
         {

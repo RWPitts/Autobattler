@@ -295,7 +295,7 @@ namespace Autobattler
             var title = new Label(GameText.Get("map.legend")) { pickingMode = PickingMode.Ignore };
             title.AddToClassList("legend-tag");
             legend.Add(title);
-            foreach (StopType type in new[] { StopType.Fight, StopType.Elite, StopType.Event, StopType.Merchant, StopType.Camp, StopType.Boss })
+            foreach (StopType type in new[] { StopType.Fight, StopType.Elite, StopType.Event, StopType.Merchant, StopType.Blacksmith, StopType.Camp, StopType.Boss })
             {
                 var row = new VisualElement { pickingMode = PickingMode.Ignore };
                 row.AddToClassList("legend-item");

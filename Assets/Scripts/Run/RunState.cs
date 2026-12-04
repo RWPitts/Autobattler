@@ -424,6 +424,61 @@ namespace Autobattler.Run
             return LeaveWhen(RunPhase.Merchant);
         }
 
+        /// <summary>
+        /// At a blacksmith: combines the pieces at two locations (two normal pieces) into one piece with both buffs, for
+        /// <see cref="RunRules.COMBINE_COST"/> gold. The new piece takes the first piece's place; the second piece goes.
+        /// </summary>
+        public RunResult Combine(GearLocation first, GearLocation second)
+        {
+            RunResult result = CheckCombine(first, second);
+            if (result != RunResult.Ok)
+            {
+                return result;
+            }
+
+            OwnedGear made = BlacksmithRules.CombinationOf(Prep, first, second);
+            Prep.SpendGold(RunRules.COMBINE_COST);
+            BlacksmithRules.Replace(Prep, first, second, made);
+            Changed();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="Combine"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public RunResult CheckCombine(GearLocation first, GearLocation second)
+        {
+            return Phase != RunPhase.Blacksmith ? RunResult.WrongPhase : BlacksmithRules.CheckCombine(Prep, first, second);
+        }
+
+        /// <summary>
+        /// At a blacksmith: gives up the pieces at two locations (any kinds) for one random normal piece, free. The new piece
+        /// takes the first piece's place; the second piece goes.
+        /// </summary>
+        public RunResult Sacrifice(GearLocation first, GearLocation second)
+        {
+            RunResult result = CheckSacrifice(first, second);
+            if (result != RunResult.Ok)
+            {
+                return result;
+            }
+
+            OwnedGear made = offerRoller.RandomNormalGear(rewardRandom).Value;
+            BlacksmithRules.Replace(Prep, first, second, made);
+            Changed();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="Sacrifice"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public RunResult CheckSacrifice(GearLocation first, GearLocation second)
+        {
+            return Phase != RunPhase.Blacksmith ? RunResult.WrongPhase : BlacksmithRules.CheckSacrifice(Prep, first, second);
+        }
+
+        /// <summary>Leaves the blacksmith and returns to the map.</summary>
+        public RunResult LeaveBlacksmith()
+        {
+            return LeaveWhen(RunPhase.Blacksmith);
+        }
+
         /// <summary>Whether an event choice can be taken: Ok, or why not (it costs hearts or gold the player lacks, or gives a unit with a full bench).</summary>
         public RunResult CheckEventChoice(int choiceIndex)
         {
@@ -632,6 +687,9 @@ namespace Autobattler.Run
                     break;
                 case StopType.Camp:
                     Phase = RunPhase.Camp;
+                    break;
+                case StopType.Blacksmith:
+                    Phase = RunPhase.Blacksmith;
                     break;
                 default:
                     Phase = RunPhase.Prep;
