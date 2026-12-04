@@ -32,7 +32,10 @@ namespace Autobattler
                 case PrepResult.InvalidCell:
                 case PrepResult.InvalidBenchSlot:
                 case PrepResult.InvalidCard:
+                case PrepResult.InvalidGear:
                     return "prep.error.invalid";
+                case PrepResult.NoFreeGearSlot:
+                    return "prep.error.no_gear_slot";
                 case PrepResult.NotPromotable:
                     return "prep.error.not_promotable";
                 case PrepResult.AlreadyPromoted:

@@ -25,7 +25,21 @@ namespace Autobattler.Run.Tests
         /// <summary>A run's content with the given events (the four default ones when none are given).</summary>
         public static RunContent Create(params EventDefinition[] events)
         {
-            return new RunContent(TieredUnits(), Groups(), new EventCatalog(events.Length > 0 ? events : DefaultEvents()));
+            return new RunContent(TieredUnits(), Groups(), new EventCatalog(events.Length > 0 ? events : DefaultEvents()), Gear());
+        }
+
+        public const string BLADE = "gear.test.blade";
+        public const string CHARM = "gear.test.charm";
+
+        /// <summary>One stat piece (<see cref="BLADE"/>) in its normal and Masterwork versions and one ability piece (<see cref="CHARM"/>).</summary>
+        public static GearCatalog Gear()
+        {
+            return new GearCatalog(new[]
+            {
+                new GearPiece(BLADE, GearKind.Normal, new GearBuff(GearStat.AttackDamage, 10)),
+                new GearPiece(BLADE, GearKind.Masterwork, new GearBuff(GearStat.AttackDamage, 20)),
+                new GearPiece(CHARM, new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 50)),
+            });
         }
 
         /// <summary>Three normal groups for each stage, two elite groups for each of the early and late pools, and one boss group.</summary>

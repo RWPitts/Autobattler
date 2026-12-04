@@ -65,6 +65,7 @@ prep.error.max_level,Already at the highest level
 prep.error.max_rank,This unit is already at the highest rank
 prep.error.cannot_train,Only units of the same class can train each other
 prep.error.invalid,That can't be done
+prep.error.no_gear_slot,This unit has no free gear slot
 inspector.stat.hp,HP
 inspector.stat.attack,Attack
 inspector.stat.range,Range
@@ -152,6 +153,10 @@ camp.carve_pick_faces,Choose {0} faces to carve
 camp.carve_confirm,Carve them
 camp.carve_back,Back
 camp.carved,+{0} {1}
+camp.forge,Forge
+camp.forge_desc,Add a gear slot to one unit (up to {0})
+camp.forge_pick,Choose a unit to get a gear slot
+camp.forge_slots,Gear slots {0}/{1}
 end.victory,Act 1 cleared
 end.victory_sub,The boss has fallen.
 end.defeat,Defeat

@@ -77,19 +77,25 @@ namespace Autobattler.Run
             party.Restore(data.partyLevel, data.partyXp);
         }
 
-        public static void ReadUnits(Roster roster, UnitCatalog catalog, PrepSaveData data)
+        public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, PrepSaveData data)
         {
             RunSaveException.Require(data.units != null, "The save has no units.");
             foreach (UnitSaveData saved in data.units)
             {
-                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, saved);
+                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, gear, saved);
                 RunSaveException.Require(roster.Get(slot) == null, "Two saved units share a slot.");
                 roster.Place(slot, unit);
             }
         }
 
-        /// <summary>One saved unit with its slot, refusing a unit the catalog or the rules could not have produced.</summary>
-        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, UnitSaveData saved)
+        /// <summary>The pieces in the Armory, refusing any the gear catalog doesn't have.</summary>
+        public static void ReadArmory(Armory armory, GearCatalog gear, PrepSaveData data)
+        {
+            armory.AddAll(ReadGear(gear, data.armoryIds, data.armoryMasterwork, "Armory"));
+        }
+
+        /// <summary>One saved unit with its slot and gear, refusing a unit the catalogs or the rules could not have produced.</summary>
+        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, GearCatalog gear, UnitSaveData saved)
         {
             RunSaveException.Require(saved != null, "A saved unit is missing.");
             CatalogEntry entry = catalog.Find(saved.unitId);
@@ -103,7 +109,32 @@ namespace Autobattler.Run
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            return (slot, new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch));
+            var unit = new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch);
+            RunSaveException.Require(saved.slots >= RunRules.START_SLOTS && saved.slots <= RunRules.MAX_SLOTS, "A saved unit has an impossible number of gear slots.");
+            unit.KeepMoreSlots(saved.slots);
+            List<OwnedGear> worn = ReadGear(gear, saved.gearIds, saved.gearMasterwork, "unit's gear");
+            RunSaveException.Require(worn.Count <= saved.slots, "A saved unit wears more gear than it has slots.");
+            foreach (OwnedGear piece in worn)
+            {
+                unit.Wear(piece);
+            }
+
+            return (slot, unit);
+        }
+
+        /// <summary>Saved pieces as parallel arrays of ids and Masterwork flags, each one the gear catalog has.</summary>
+        private static List<OwnedGear> ReadGear(GearCatalog gear, string[] ids, bool[] masterwork, string where)
+        {
+            RunSaveException.Require(ids != null && masterwork != null && ids.Length == masterwork.Length, "The saved " + where + " is missing or broken.");
+            var pieces = new List<OwnedGear>(ids.Length);
+            for (int i = 0; i < ids.Length; i++)
+            {
+                bool known = !string.IsNullOrEmpty(ids[i]) && gear.Find(new OwnedGear(ids[i], masterwork[i])) != null;
+                RunSaveException.Require(known, "The saved " + where + " has a piece the gear catalog does not know: " + ids[i] + ".");
+                pieces.Add(new OwnedGear(ids[i], masterwork[i]));
+            }
+
+            return pieces;
         }
 
         private static bool Contains(IReadOnlyList<UnitClass> classes, UnitClass unitClass)

@@ -151,8 +151,26 @@ namespace Autobattler.Run
         /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
         public const int CARVE_FACES = 2;
 
-        public const int SAVE_VERSION = 8;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 8;
+        /// <summary>The gold a normal stat piece of gear costs.</summary>
+        public const int NORMAL_GEAR_PRICE = 3;
+
+        /// <summary>The gold a Masterwork stat piece of gear costs.</summary>
+        public const int MASTERWORK_GEAR_PRICE = 6;
+
+        /// <summary>The gold an ability piece of gear costs.</summary>
+        public const int ABILITY_GEAR_PRICE = 8;
+
+        /// <summary>The share of its price a piece sold from the Armory gives back (rounded down).</summary>
+        public const int GEAR_SELL_PERCENT = 50;
+
+        /// <summary>The gear slots a unit starts with.</summary>
+        public const int START_SLOTS = 1;
+
+        /// <summary>The most gear slots a unit can have (a camp's Forge adds one at a time).</summary>
+        public const int MAX_SLOTS = 3;
+
+        public const int SAVE_VERSION = 9;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 9;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
@@ -217,6 +235,28 @@ namespace Autobattler.Run
         public static int StartingGold()
         {
             return STARTING_GOLD;
+        }
+
+        /// <summary>What a piece of gear of this kind costs. Combined pieces are made, never bought, so they have no price.</summary>
+        public static int GearPrice(GearKind kind)
+        {
+            switch (kind)
+            {
+                case GearKind.Normal:
+                    return NORMAL_GEAR_PRICE;
+                case GearKind.Masterwork:
+                    return MASTERWORK_GEAR_PRICE;
+                case GearKind.Ability:
+                    return ABILITY_GEAR_PRICE;
+                default:
+                    throw new ArgumentOutOfRangeException(nameof(kind), kind, "This kind of gear has no price.");
+            }
+        }
+
+        /// <summary>What selling a piece with this price from the Armory gives back: <see cref="GEAR_SELL_PERCENT"/> of it, rounded down.</summary>
+        public static int GearSellPrice(int price)
+        {
+            return price * GEAR_SELL_PERCENT / PERCENT;
         }
 
         /// <summary>A unit's worth in hearts by its rank (1 to 9): what it costs when it falls, and what releasing it gives back.</summary>

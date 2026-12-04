@@ -269,7 +269,7 @@ namespace Autobattler
                     eventPanel.Show(run);
                     break;
                 case RunPhase.Camp:
-                    campPanel.Show(run);
+                    campPanel.Show(run, content.Units);
                     break;
                 default:
                     offerPanel.Show(run, content.Units);

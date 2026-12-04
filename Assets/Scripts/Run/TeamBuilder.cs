@@ -7,22 +7,40 @@ namespace Autobattler.Run
     /// <summary>Turns the units on the board into the player's team (team A) for a fight.</summary>
     internal static class TeamBuilder
     {
-        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A promoted unit fights with its branch move.</summary>
-        public static TeamSetup Build(Roster roster, Func<string, MoveForm, UnitDefinition> definitionOf)
+        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A promoted unit fights with its branch move, and every unit with the gear it wears.</summary>
+        /// <param name="gear">Turns the pieces the units wear into the fight's pieces.</param>
+        public static TeamSetup Build(Roster roster, Func<string, MoveForm, UnitDefinition> definitionOf, GearCatalog gear)
         {
             if (definitionOf == null)
             {
                 throw new ArgumentNullException(nameof(definitionOf));
             }
 
+            if (gear == null)
+            {
+                throw new ArgumentNullException(nameof(gear));
+            }
+
             var placements = new List<UnitPlacement>();
             foreach (Slot slot in FightOrder(roster))
             {
                 OwnedUnit unit = roster.Get(slot);
-                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell));
+                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell, PiecesOf(unit, gear)));
             }
 
             return new TeamSetup(placements);
+        }
+
+        private static GearPiece[] PiecesOf(OwnedUnit unit, GearCatalog gear)
+        {
+            var pieces = new GearPiece[unit.Gear.Count];
+            for (int i = 0; i < pieces.Length; i++)
+            {
+                GearCatalogEntry entry = gear.Find(unit.Gear[i]);
+                pieces[i] = entry?.Piece ?? throw new InvalidOperationException("The gear catalog has no piece " + unit.Gear[i] + ".");
+            }
+
+            return pieces;
         }
 
         /// <summary>The board slots of the units that fight, in the order of their placements, which is the order of their unit ids in the fight.</summary>

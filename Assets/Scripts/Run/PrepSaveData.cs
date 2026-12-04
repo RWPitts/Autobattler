@@ -4,7 +4,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The whole prep state as plain data for a save file: gold, party level and XP, the run's classes, the Recruit
-    /// dice, every unit owned and where it stands, and the random generator. The
+    /// dice, every unit owned and where it stands, the Armory and the random generator. The
     /// fields are public because the game layer serializes them with Unity's JSON tools, which read fields.
     /// </summary>
     [Serializable]
@@ -31,9 +31,15 @@ namespace Autobattler.Run
 
         /// <summary>The rolls left this prep.</summary>
         public int rollsLeft;
+
+        /// <summary>The id of every piece in the Armory, in order.</summary>
+        public string[] armoryIds;
+
+        /// <summary>For each piece of <see cref="armoryIds"/>, whether it is the Masterwork version.</summary>
+        public bool[] armoryMasterwork;
     }
 
-    /// <summary>One unit the player owns, as plain data: what it is, its rank, its XP toward the next rank and its slot.</summary>
+    /// <summary>One unit the player owns, as plain data: what it is, its rank, its XP toward the next rank, its slot, its gear slots and the gear it wears.</summary>
     [Serializable]
     public sealed class UnitSaveData
     {
@@ -50,5 +56,14 @@ namespace Autobattler.Run
 
         /// <summary>The unit's <see cref="PromotionBranch"/> as a number: 0 none, 1 first, 2 second.</summary>
         public int branch;
+
+        /// <summary>How many gear slots the unit has.</summary>
+        public int slots;
+
+        /// <summary>The id of every piece the unit wears, in order.</summary>
+        public string[] gearIds;
+
+        /// <summary>For each piece of <see cref="gearIds"/>, whether it is the Masterwork version.</summary>
+        public bool[] gearMasterwork;
     }
 }

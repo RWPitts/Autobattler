@@ -3,13 +3,14 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// What a run draws from: the units the dice can show, the enemy groups and the events. The game layer builds it from
+    /// What a run draws from: the units the dice can show, the enemy groups, the events and the gear. The game layer builds it from
     /// assets; tests build it in code. Every pool a map needs must have something in it.
     /// </summary>
     public sealed class RunContent
     {
-        public RunContent(UnitCatalog units, EnemyGroupCatalog groups, EventCatalog events)
+        public RunContent(UnitCatalog units, EnemyGroupCatalog groups, EventCatalog events, GearCatalog gear)
         {
+            Gear = gear ?? throw new ArgumentNullException(nameof(gear));
             Units = units ?? throw new ArgumentNullException(nameof(units));
             Groups = groups ?? throw new ArgumentNullException(nameof(groups));
             Events = events ?? throw new ArgumentNullException(nameof(events));
@@ -28,6 +29,9 @@ namespace Autobattler.Run
         public UnitCatalog Units { get; }
         public EnemyGroupCatalog Groups { get; }
         public EventCatalog Events { get; }
+
+        /// <summary>Every piece of gear the run can hand out.</summary>
+        public GearCatalog Gear { get; }
 
         private static void Require(bool condition, string what)
         {

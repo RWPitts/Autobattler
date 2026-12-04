@@ -1,9 +1,11 @@
+using System.Collections.Generic;
 using Autobattler.Run;
+using Autobattler.Simulation;
 using UnityEngine;
 
 namespace Autobattler
 {
-    /// <summary>What an Act run draws from, as assets: the units, the enemy groups and the events. <see cref="BuildContent"/> makes the run rules' plain <see cref="RunContent"/>.</summary>
+    /// <summary>What an Act run draws from, as assets: the units, the enemy groups, the events and the gear. <see cref="BuildContent"/> makes the run rules' plain <see cref="RunContent"/>.</summary>
     [CreateAssetMenu(fileName = "RunContent", menuName = "Autobattler/Run/Run Content")]
     public sealed class RunContentAsset : ScriptableObject
     {
@@ -16,6 +18,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Every event the map can draw.")]
         private EventCatalogAsset events;
 
+        [SerializeField, Tooltip("Every piece of gear the run can hand out: each stat piece in its normal and Masterwork versions, and each ability piece.")]
+        private GearCatalogAsset gear;
+
         [SerializeField, Tooltip("The scenery behind the board in a normal fight. Empty leaves the camera's plain colour.")]
         private GameObject fightBackdrop;
 
@@ -25,12 +30,30 @@ namespace Autobattler
         public UnitCatalogAsset Units => units;
         public EnemyGroupCatalogAsset Groups => groups;
         public EventCatalogAsset Events => events;
+        public GearCatalogAsset Gear => gear;
         public GameObject FightBackdrop => fightBackdrop;
         public GameObject BigFightBackdrop => bigFightBackdrop;
 
         public RunContent BuildContent()
         {
-            return new RunContent(units.BuildCatalog(), groups.BuildCatalog(), events.BuildCatalog());
+            return new RunContent(units.BuildCatalog(), groups.BuildCatalog(), events.BuildCatalog(), BuildGear());
+        }
+
+        private GearCatalog BuildGear()
+        {
+            var pieces = new List<GearPiece>();
+            foreach (GearCatalogAsset.Entry entry in gear.Entries)
+            {
+                pieces.Add(gear.ToPiece(entry.NameKey, false));
+                pieces.Add(gear.ToPiece(entry.NameKey, true));
+            }
+
+            foreach (GearCatalogAsset.AbilityEntry ability in gear.AbilityPieces)
+            {
+                pieces.Add(gear.ToPiece(ability.NameKey, false));
+            }
+
+            return new GearCatalog(pieces);
         }
     }
 }

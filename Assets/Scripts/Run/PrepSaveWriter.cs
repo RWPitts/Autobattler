@@ -17,6 +17,7 @@ namespace Autobattler.Run
                 units = WriteUnits(prep.Roster),
             };
 
+            (data.armoryIds, data.armoryMasterwork) = WriteGear(prep.Armory.Pieces);
             WriteDice(data, prep.Dice);
             return data;
         }
@@ -65,6 +66,7 @@ namespace Autobattler.Run
         /// <summary>One unit with the slot it stands in (or fell from).</summary>
         public static UnitSaveData WriteUnit(Slot slot, OwnedUnit unit)
         {
+            (string[] gearIds, bool[] gearMasterwork) = WriteGear(unit.Gear);
             return new UnitSaveData
             {
                 unitId = unit.Entry.Id,
@@ -75,7 +77,23 @@ namespace Autobattler.Run
                 column = slot.IsBench ? 0 : slot.Cell.Column,
                 row = slot.IsBench ? 0 : slot.Cell.Row,
                 branch = (int)unit.Branch,
+                slots = unit.Slots,
+                gearIds = gearIds,
+                gearMasterwork = gearMasterwork,
             };
+        }
+
+        private static (string[] Ids, bool[] Masterwork) WriteGear(IReadOnlyList<OwnedGear> pieces)
+        {
+            var ids = new string[pieces.Count];
+            var masterwork = new bool[pieces.Count];
+            for (int i = 0; i < ids.Length; i++)
+            {
+                ids[i] = pieces[i].Id;
+                masterwork[i] = pieces[i].Masterwork;
+            }
+
+            return (ids, masterwork);
         }
     }
 }

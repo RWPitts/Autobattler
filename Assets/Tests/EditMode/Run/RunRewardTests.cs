@@ -97,7 +97,7 @@ namespace Autobattler.Run.Tests
                 entries.Add(new CatalogEntry("Mid" + i, 2, (UnitClass)i));
             }
 
-            var content = new RunContent(new UnitCatalog(entries), RunTestContent.Groups(), new EventCatalog(RunTestContent.DefaultEvents()));
+            var content = new RunContent(new UnitCatalog(entries), RunTestContent.Groups(), new EventCatalog(RunTestContent.DefaultEvents()), RunTestContent.Gear());
 
             for (int seed = 1; seed <= 20; seed++)
             {

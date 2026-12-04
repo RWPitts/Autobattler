@@ -6,7 +6,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The player's prep screen state: gold, party level, the Recruit dice, bench and board (every unit with its own
-    /// rank and XP). Every change goes through its methods, which return a
+    /// rank, XP and gear) and the Armory of unworn gear. Every change goes through its methods, which return a
     /// <see cref="PrepResult"/> (nothing changes unless it is Ok). All randomness comes from one seeded generator, so the
     /// same seed and the same actions always give the same throws.
     /// </summary>
@@ -16,10 +16,14 @@ namespace Autobattler.Run
         private readonly DiceTray dice;
         private readonly Roster roster = new Roster();
         private readonly PartyLevel party = new PartyLevel();
+        private readonly Armory armory = new Armory();
+        private readonly GearCatalog gearCatalog;
 
         /// <param name="seed">Seeds the class rotation and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
-        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0)
+        /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
+        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0, GearCatalog gear = null)
         {
+            gearCatalog = gear ?? GearCatalog.Empty;
             random = new SeededRandom(seed);
             Classes = ClassRotation.Pick(random);
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes));
@@ -27,8 +31,9 @@ namespace Autobattler.Run
             Gold = startingGold;
         }
 
-        private PrepState(UnitCatalog catalog, PrepSaveData data)
+        private PrepState(UnitCatalog catalog, GearCatalog gear, PrepSaveData data)
         {
+            gearCatalog = gear;
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
@@ -36,7 +41,8 @@ namespace Autobattler.Run
             PrepSaveReader.ReadThrow(dice, catalog, data);
 
             PrepSaveReader.ReadParty(party, data);
-            PrepSaveReader.ReadUnits(roster, catalog, data);
+            PrepSaveReader.ReadUnits(roster, catalog, gear, data);
+            PrepSaveReader.ReadArmory(armory, gear, data);
             Gold = data.gold;
         }
 
@@ -84,6 +90,12 @@ namespace Autobattler.Run
         public DiceTray Dice => dice;
 
         public Roster Roster => roster;
+
+        /// <summary>The pieces of gear the player owns that no unit wears.</summary>
+        public Armory Armory => armory;
+
+        /// <summary>Every piece of gear the run can hand out, with its price and its fight version.</summary>
+        public GearCatalog Gear => gearCatalog;
 
         /// <summary>
         /// The rank a die (0 to 2) of the current throw claims at: the recruit rank, plus
@@ -239,6 +251,7 @@ namespace Autobattler.Run
             }
 
             roster.Remove(slot);
+            StoreGearOf(unit);
             OnUnitReleased?.Invoke(unit);
             NotifyChanged();
             return PrepResult.Ok;
@@ -268,9 +281,11 @@ namespace Autobattler.Run
         /// </summary>
         public PrepResult TrainUnit(Slot copy, Slot target)
         {
+            OwnedUnit source = Roster.Validate(copy) == PrepResult.Ok ? roster.Get(copy) : null;
             PrepResult result = roster.Train(copy, target, out TrainInfo info);
             if (result == PrepResult.Ok)
             {
+                StoreGearOf(source);
                 NotifyChanged();
                 OnTrained?.Invoke(info);
             }
@@ -327,6 +342,101 @@ namespace Autobattler.Run
             }
 
             return unit.CanPromote ? PrepResult.Ok : PrepResult.NotPromotable;
+        }
+
+        /// <summary>Puts the Armory piece at <paramref name="armoryIndex"/> on a free gear slot of the unit in <paramref name="unit"/>. Free.</summary>
+        public PrepResult EquipGear(int armoryIndex, Slot unit)
+        {
+            PrepResult result = CheckEquipGear(armoryIndex, unit);
+            if (result == PrepResult.Ok)
+            {
+                roster.Get(unit).Wear(armory.TakeAt(armoryIndex));
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="EquipGear"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckEquipGear(int armoryIndex, Slot unit)
+        {
+            return GearRules.CheckEquip(roster, armory, armoryIndex, unit);
+        }
+
+        /// <summary>Takes the piece at <paramref name="gearIndex"/> off the unit in <paramref name="unit"/> and puts it in the Armory. Free.</summary>
+        public PrepResult UnequipGear(Slot unit, int gearIndex)
+        {
+            PrepResult result = CheckUnequipGear(unit, gearIndex);
+            if (result == PrepResult.Ok)
+            {
+                armory.Add(roster.Get(unit).TakeOff(gearIndex));
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="UnequipGear"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckUnequipGear(Slot unit, int gearIndex)
+        {
+            return GearRules.CheckUnequip(roster, unit, gearIndex);
+        }
+
+        /// <summary>Moves the piece at <paramref name="gearIndex"/> of the unit in <paramref name="from"/> straight onto a free gear slot of the unit in <paramref name="to"/>. Free.</summary>
+        public PrepResult MoveGear(Slot from, int gearIndex, Slot to)
+        {
+            PrepResult result = CheckMoveGear(from, gearIndex, to);
+            if (result == PrepResult.Ok)
+            {
+                roster.Get(to).Wear(roster.Get(from).TakeOff(gearIndex));
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="MoveGear"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckMoveGear(Slot from, int gearIndex, Slot to)
+        {
+            return GearRules.CheckMove(roster, from, gearIndex, to);
+        }
+
+        /// <summary>Sells the Armory piece at <paramref name="armoryIndex"/> for its sell price (<see cref="GearCatalogEntry.SellPrice"/>).</summary>
+        public PrepResult SellGear(int armoryIndex)
+        {
+            PrepResult result = CheckSellGear(armoryIndex);
+            if (result == PrepResult.Ok)
+            {
+                Gold += gearCatalog.Find(armory.TakeAt(armoryIndex)).SellPrice;
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="SellGear"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckSellGear(int armoryIndex)
+        {
+            return GearRules.CheckSell(armory, armoryIndex);
+        }
+
+        /// <summary>Gives the player a piece of gear (bought, a reward, an event): it goes to the Armory.</summary>
+        /// <exception cref="ArgumentException">The run's gear catalog doesn't have the piece.</exception>
+        internal void AddGear(OwnedGear piece)
+        {
+            if (gearCatalog.Find(piece) == null)
+            {
+                throw new ArgumentException("The gear catalog has no piece " + piece + ".", nameof(piece));
+            }
+
+            armory.Add(piece);
+            NotifyChanged();
+        }
+
+        /// <summary>Puts every piece a unit leaving the party wore in the Armory (no change is raised).</summary>
+        internal void StoreGearOf(OwnedUnit unit)
+        {
+            armory.AddAll(unit.TakeOffAll());
         }
 
         /// <summary>Pays 4 gold for 4 XP. Refused (and free) at the maximum party level.</summary>
@@ -416,11 +526,11 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
-        /// <summary>The board as team A for a fight, each unit keeping its rank, cell and promoted move.</summary>
+        /// <summary>The board as team A for a fight, each unit keeping its rank, cell, promoted move and gear.</summary>
         /// <param name="definitionOf">Turns a catalog id and the unit's move form into the unit's stats and move (the game layer supplies it).</param>
         public TeamSetup BuildTeam(Func<string, MoveForm, UnitDefinition> definitionOf)
         {
-            return TeamBuilder.Build(roster, definitionOf);
+            return TeamBuilder.Build(roster, definitionOf, gearCatalog);
         }
 
         /// <summary>Everything that has to be saved so that <see cref="Restore"/> gives back the same state, dice and random numbers included.</summary>
@@ -430,10 +540,11 @@ namespace Autobattler.Run
         }
 
         /// <summary>Rebuilds a prep state from <see cref="Save"/>, refusing data that does not fit the catalog or the rules (<see cref="RunSaveException"/>).</summary>
-        public static PrepState Restore(UnitCatalog catalog, PrepSaveData data)
+        /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
+        public static PrepState Restore(UnitCatalog catalog, PrepSaveData data, GearCatalog gear = null)
         {
             RunSaveException.Require(data != null, "The save has no prep state.");
-            return new PrepState(catalog, data);
+            return new PrepState(catalog, gear ?? GearCatalog.Empty, data);
         }
 
         /// <summary>Raises <see cref="OnChanged"/> after the run changed a unit directly (a unit coming back), so the screens redraw.</summary>

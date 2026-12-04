@@ -5,7 +5,7 @@ using NUnit.Framework;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The plain-data definitions the game layer fills from assets (enemy groups, events), the content a run needs, and how a fight's result becomes the run's outcome.</summary>
+    /// <summary>The plain-data definitions the game layer fills from assets (enemy groups, events, RunTestContent.Gear()), the content a run needs, and how a fight's result becomes the run's outcome.</summary>
     public class RunContentTests
     {
         private static EnemyPlacement Placement(string id = "Paladin1", int rank = 1, int column = 3, int row = 4, int riseEvery = 0, int riseStep = 1)
@@ -116,15 +116,15 @@ namespace Autobattler.Run.Tests
             var withoutEarlyElites = all.FindAll(g => g.Kind != GroupKind.Elite || g.Stage != GroupStage.Early);
             var withoutLateElites = all.FindAll(g => g.Kind != GroupKind.Elite || g.Stage != GroupStage.Late);
 
-            Assert.DoesNotThrow(() => new RunContent(units, new EnemyGroupCatalog(all), events));
-            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutBoss), events));
-            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutEarlyElites), events));
-            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutLateElites), events));
-            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(all), new EventCatalog(new EventDefinition[0])));
+            Assert.DoesNotThrow(() => new RunContent(units, new EnemyGroupCatalog(all), events, RunTestContent.Gear()));
+            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutBoss), events, RunTestContent.Gear()));
+            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutEarlyElites), events, RunTestContent.Gear()));
+            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutLateElites), events, RunTestContent.Gear()));
+            Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(all), new EventCatalog(new EventDefinition[0]), RunTestContent.Gear()));
             foreach (GroupStage stage in Enum.GetValues(typeof(GroupStage)))
             {
                 var withoutStage = all.FindAll(g => g.Kind != GroupKind.Normal || g.Stage != stage);
-                Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutStage), events), stage.ToString());
+                Assert.Throws<ArgumentException>(() => new RunContent(units, new EnemyGroupCatalog(withoutStage), events, RunTestContent.Gear()), stage.ToString());
             }
         }
 

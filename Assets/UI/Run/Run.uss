@@ -923,9 +923,9 @@
 
 /* Camp */
 
-/* Three options, Rest, Train and Carve: 3 x 392 + 80. */
+/* Four options, Rest, Train, Carve and Forge: 4 x 312 + 92. */
 .camp-card {
-    width: 1260px;
+    width: 1340px;
 }
 
 .camp-options {
@@ -934,7 +934,7 @@
 }
 
 .camp-option {
-    width: 360px;
+    width: 280px;
     height: 170px;
     margin: 0 16px;
     padding: 12px;
@@ -976,6 +976,22 @@
     color: var(--text-light-2);
     white-space: normal;
     -unity-text-align: middle-center;
+}
+
+/* The forge view of a camp: one button per unit that can take another gear slot, and Back. Plain until the real look. */
+.forge-units {
+    flex-wrap: wrap;
+}
+
+.forge-unit {
+    height: 84px;
+    margin-bottom: 12px;
+    padding-top: 6px;
+}
+
+.forge-unit-slots {
+    font-size: 20px;
+    color: var(--text-light-2);
 }
 
 /* The carve view of a Dice camp: the run's 6 classes, the 18 faces of the Recruit dice (3 dice of 3 x 2 faces), Back and Confirm. */

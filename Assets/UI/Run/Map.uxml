@@ -63,6 +63,10 @@
                         <ui:Label name="camp-carve-title" class="camp-option-title" picking-mode="Ignore" />
                         <ui:Label name="camp-carve-desc" class="camp-option-desc" picking-mode="Ignore" />
                     </ui:Button>
+                    <ui:Button name="camp-forge" class="camp-option">
+                        <ui:Label name="camp-forge-title" class="camp-option-title" picking-mode="Ignore" />
+                        <ui:Label name="camp-forge-desc" class="camp-option-desc" picking-mode="Ignore" />
+                    </ui:Button>
                 </ui:VisualElement>
                 <ui:VisualElement name="camp-carve-view" class="carve-view">
                     <ui:Label name="carve-class-label" class="carve-label" picking-mode="Ignore" />
@@ -72,6 +76,13 @@
                     <ui:VisualElement class="confirm-buttons">
                         <ui:Button name="carve-back" class="panel-button panel-button--quiet" />
                         <ui:Button name="carve-confirm" class="panel-button carve-confirm" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="camp-forge-view" class="carve-view">
+                    <ui:Label name="forge-label" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="forge-units" class="carve-classes forge-units" />
+                    <ui:VisualElement class="confirm-buttons">
+                        <ui:Button name="forge-back" class="panel-button panel-button--quiet" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>

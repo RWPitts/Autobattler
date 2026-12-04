@@ -62,7 +62,7 @@ namespace Autobattler.Run
             foreach (FallenSaveData saved in data.fallen)
             {
                 RunSaveException.Require(saved != null, "A saved fallen unit is missing.");
-                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, saved.unit);
+                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, content.Gear, saved.unit);
                 RunSaveException.Require(!slot.IsBench, "A saved fallen unit does not come from the board.");
                 RunSaveException.Require(Enum.IsDefined(typeof(FallenChoice), saved.choice), "A saved fallen unit has an unknown choice.");
                 RunSaveException.Require(roster.Get(slot) == null, "A saved fallen unit's slot is taken.");

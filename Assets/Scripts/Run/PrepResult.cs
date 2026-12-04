@@ -33,5 +33,11 @@ namespace Autobattler.Run
 
         /// <summary>Holding the die would hold all 3; one must stay free to be thrown.</summary>
         LastUnlockedDie,
+
+        /// <summary>The unit wears as many pieces as it has gear slots.</summary>
+        NoFreeGearSlot,
+
+        /// <summary>There is no such piece (in the Armory or on the unit), or a piece can't move onto the unit already wearing it.</summary>
+        InvalidGear,
     }
 }

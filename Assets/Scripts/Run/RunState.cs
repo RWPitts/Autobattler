@@ -117,7 +117,7 @@ namespace Autobattler.Run
         public static RunState Start(RunContent content, int seed)
         {
             ActMap map = ActMapGenerator.Generate(seed, content);
-            var prep = new PrepState(content.Units, seed, RunRules.StartingGold());
+            var prep = new PrepState(content.Units, seed, RunRules.StartingGold(), content.Gear);
             return new RunState(content, seed, map, prep, new SeededRandom(RunSeeds.Rewards(seed)));
         }
 
@@ -132,7 +132,7 @@ namespace Autobattler.Run
             RunSaveException.Require(versionFits, "The save has version " + data.version + ", not " + RunRules.MIN_SUPPORTED_SAVE_VERSION + " to " + RunRules.SAVE_VERSION + ".");
             ActMap map = ActMap.FromSave(data.map);
             RunSaveCodec.CheckContent(map, content);
-            PrepState prep = PrepState.Restore(content.Units, data.prep);
+            PrepState prep = PrepState.Restore(content.Units, data.prep, content.Gear);
             var run = new RunState(content, data.seed, map, prep, SeededRandom.FromState(data.rewardRandomState));
             run.ReadProgress(data);
             return run;
@@ -338,7 +338,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Ends the Fallen step once <see cref="CheckConfirmFallen"/> allows it: units brought back return healthy to the slots
-        /// they fell from, and units let go are gone for good. Then the run goes on as after the fight: with no unit left on
+        /// they fell from, and units let go are gone for good (their gear goes to the Armory). Then the run goes on as after the fight: with no unit left on
         /// the board or bench after a loss it is lost; otherwise a beaten boss wins it, a loss preps for the same stop again,
         /// an elite win offers its reward and any other win returns to the map.
         /// </summary>
@@ -355,6 +355,10 @@ namespace Autobattler.Run
                 if (unit.Choice == FallenChoice.BringBack)
                 {
                     Prep.Roster.Place(unit.Slot, unit.Unit);
+                }
+                else
+                {
+                    Prep.StoreGearOf(unit.Unit);
                 }
             }
 
@@ -529,6 +533,51 @@ namespace Autobattler.Run
             Prep.NotifyUnitsChanged();
             Leave();
             return RunResult.Ok;
+        }
+
+        /// <summary>At a camp: give one unit of the party another gear slot, up to <see cref="RunRules.MAX_SLOTS"/>.</summary>
+        public RunResult CampForge(Slot unit)
+        {
+            if (Phase != RunPhase.Camp)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (Roster.Validate(unit) != PrepResult.Ok)
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            OwnedUnit owned = Prep.Roster.Get(unit);
+            if (owned == null)
+            {
+                return RunResult.EmptySlot;
+            }
+
+            if (!owned.CanTakeSlot)
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            owned.AddSlot();
+            Prep.NotifyUnitsChanged();
+            Leave();
+            return RunResult.Ok;
+        }
+
+        /// <summary>The slots of the party's units a camp's Forge can give another gear slot, bench first, then the board.</summary>
+        public List<Slot> ForgeChoices()
+        {
+            var choices = new List<Slot>();
+            foreach ((Slot slot, OwnedUnit unit) in Prep.Roster.Occupied())
+            {
+                if (unit.CanTakeSlot)
+                {
+                    choices.Add(slot);
+                }
+            }
+
+            return choices;
         }
 
         /// <summary>Whether a camp can carve faces into this class: one of the run's classes, with at least <see cref="RunRules.CARVE_FACES"/> faces of another class.</summary>

@@ -1,11 +1,16 @@
+using System;
+using System.Collections.Generic;
+
 namespace Autobattler.Run
 {
     /// <summary>
-    /// A unit the player owns (on the bench or the board): one individual with its own rank and XP. Fighting and
-    /// training change them; the roster holds the unit in a slot and moves it between slots.
+    /// A unit the player owns (on the bench or the board): one individual with its own rank and XP, gear slots and the
+    /// gear it wears. Fighting and training change them; the roster holds the unit in a slot and moves it between slots.
     /// </summary>
     public sealed class OwnedUnit
     {
+        private readonly List<OwnedGear> gear = new List<OwnedGear>(RunRules.MAX_SLOTS);
+
         /// <param name="branch">The promotion branch it already picked (a restored unit), or None.</param>
         internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, PromotionBranch branch = PromotionBranch.None)
         {
@@ -38,6 +43,66 @@ namespace Autobattler.Run
 
         /// <summary>The version of its move the unit fights with.</summary>
         public MoveForm Form => new MoveForm(Branch, IsMastered);
+
+        /// <summary>How many pieces of gear the unit can wear: <see cref="RunRules.START_SLOTS"/> at first, up to <see cref="RunRules.MAX_SLOTS"/>.</summary>
+        public int Slots { get; private set; } = RunRules.START_SLOTS;
+
+        /// <summary>The pieces the unit wears, at most <see cref="Slots"/>.</summary>
+        public IReadOnlyList<OwnedGear> Gear => gear;
+
+        public bool HasFreeSlot => gear.Count < Slots;
+
+        /// <summary>Whether a camp's Forge can give the unit another slot.</summary>
+        public bool CanTakeSlot => Slots < RunRules.MAX_SLOTS;
+
+        /// <summary>Gives the unit one more gear slot (<see cref="CanTakeSlot"/> must hold).</summary>
+        internal void AddSlot()
+        {
+            if (!CanTakeSlot)
+            {
+                throw new InvalidOperationException("The unit already has the most gear slots.");
+            }
+
+            Slots++;
+        }
+
+        /// <summary>Sets the slot count (a restored unit), or keeps the higher of its own and <paramref name="slots"/> (training).</summary>
+        internal void KeepMoreSlots(int slots)
+        {
+            if (slots < RunRules.START_SLOTS || slots > RunRules.MAX_SLOTS)
+            {
+                throw new ArgumentOutOfRangeException(nameof(slots));
+            }
+
+            Slots = Math.Max(Slots, slots);
+        }
+
+        /// <summary>Puts a piece on a free slot (<see cref="HasFreeSlot"/> must hold).</summary>
+        internal void Wear(OwnedGear piece)
+        {
+            if (!HasFreeSlot)
+            {
+                throw new InvalidOperationException("The unit has no free gear slot.");
+            }
+
+            gear.Add(piece);
+        }
+
+        /// <summary>Takes off the piece at an index of <see cref="Gear"/> and returns it.</summary>
+        internal OwnedGear TakeOff(int index)
+        {
+            OwnedGear piece = gear[index];
+            gear.RemoveAt(index);
+            return piece;
+        }
+
+        /// <summary>Takes off every piece the unit wears and returns them.</summary>
+        internal List<OwnedGear> TakeOffAll()
+        {
+            var pieces = new List<OwnedGear>(gear);
+            gear.Clear();
+            return pieces;
+        }
 
         /// <summary>Sets the unit's branch. The caller checks the rules first (<see cref="CanPromote"/>, or training passing a copy's branch on).</summary>
         internal void Promote(PromotionBranch branch)
