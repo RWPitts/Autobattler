@@ -18,7 +18,7 @@ MonoBehaviour:
   tier: 2
   bodySprite: {fileID: 21300000, guid: 6010a347277cc2b48ae81b668e014640, type: 3}
   characterPrefab: {fileID: 3602174452634579872, guid: 1c1ec2d64dbdc254ba208b02f48f39b4, type: 3}
-  characterScale: 0.5
+  characterScale: 0.45
   characterFacesLeft: 1
   portraitSprite: {fileID: 21300000, guid: 6010a347277cc2b48ae81b668e014640, type: 3}
   maxHp: 440
