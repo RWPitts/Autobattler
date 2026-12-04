@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.9)
+# Game Design Document: Shattered Realms (v4.10)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -277,6 +277,33 @@ play-testing, where most fights ended in a loss or a draw)
     small shake. A click settles the dice at once. "All different pays gold" was considered and left out: it would pay
     on most throws and partly refund rethrows.
 
+**v4.10** (decided 2026-12-04: dice beyond units)
+
+91. **Special faces:** a special face takes the place of one of the 18 class faces. **Gilded [class]** shows its class
+    one tier higher (tier 3 stays 3). **Wild** matches any class for pairs and triples and shows a unit of the class it
+    matches (alone, a random run class). **Gold** pays 4 gold when claimed. **Gear** gives 1 random normal piece to the
+    Armory. **Echo** shows a copy of a random unit the player owns. Claiming any face uses up the roll, so Gold and Gear
+    compete with a unit. Special faces of one kind pair too: an Echo pair is +1 rank like any unit, a Gold pair pays
+    +2 gold, a Gear pair offers a pick of 1 of 2 pieces; any triple keeps the roll. A die holds at most 2 Gold or Gear
+    faces, so recruiting can't be cut off.
+92. **Where faces come from:** an elite win's pick of 1 of 3 has a random special face as one of its cards; the
+    merchant sells 2 random special faces at 6 gold each; the blacksmith can **Gild** a class face for 5 gold; events
+    may give a face with a trade-off (e.g. 3 hearts for a Wild face); leaders may start with one. A new face is placed
+    at once: the player picks the face it replaces in the Carve picker. Carve itself is unchanged.
+93. **Dice boons** join the boon pool (item 38): **Loaded Dice** (the first Rethrow each prep is free), **Lucky Pairs**
+    (a pair also pays 2 gold), **Steady Hand** (a locked die rises one tier each Rethrow it sits through, up to 3),
+    **Extra Roll** (each prep after the first has 4 rolls), **Gilded Path** (2 class faces of the player's choice become
+    Gilded) and **Fortune** (Gold faces pay 7). A free Rethrow is a boon, not a base rule.
+94. **Battle dice:** 2 Battle dice are thrown at the start of every prep; each face is a bonus for the next fight only,
+    shown before placement, so fights stay deterministic. They have locks and a 2-gold Rethrow like the Recruit dice,
+    and a Battle pair doubles its bonus. After a lost try they keep their result (a rethrow still costs gold), so a loss
+    never buys a free reroll. Enemies have no Battle dice, and online battles don't use them.
+95. **Battle faces:** both dice start with **Swift** (+15% attack speed), **Fury** (+15% damage), **Bulwark** (the
+    front column starts with a shield of 15% max HP), **Focus** (units start with 30% mana), **Leech** (10% lifesteal)
+    and **Calm** (blank, so locks and rethrows matter). **Banner [class]** faces make that class count one higher
+    toward its class trait for the fight. Battle faces come from the same places as item 92: an elite pick, the
+    merchant or an event may offer a Battle face instead of a Recruit face.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -295,7 +322,7 @@ play-testing, where most fights ended in a loss or a draw)
 - **A lost fight is retried:** the party goes back to prep at the same stop. A lost try gives nothing.
 - **The run ends** when a lost fight leaves the player with no units on the board or the bench. Bench units don't
   fight, so a reserve on the bench is real insurance: the backup team always gets its chance.
-- **Online battles** never cost hearts and never kill units.
+- **Online battles** never cost hearts, never kill units and don't use Battle dice.
 - **Economy:** the run starts with 10 gold. After every won fight: 4 + floor number gold (capped at 12), plus 2. A lost
   try pays nothing.
   The floor number is run-wide: floors count across the Acts (Act 2's floor 1 is run floor 15), so Acts 2 and 3 pay
@@ -313,7 +340,32 @@ gives its unit 1 rank above the recruit rank; a **triple** shows all three units
 its claim is 1 rank higher and doesn't use up the roll. A camp can Carve: 2 faces of the dice, neither one already that
 class, become one of the run's classes for good, which also raises that class's chance to match. Claims at rank 4 or
 higher arrive unpromoted, with the badge, like any recruit (free copies reach mastery sooner; QA watches this). Faces
-are classes, so the new class-mates of later Acts join the dice by themselves. Every unit releases for 0 gold, since claims are free.
+are classes, so the new class-mates of later Acts join the dice by themselves. Every unit releases for 0 gold, since
+claims are free.
+
+**Special faces.** A special face takes the place of a class face; the player picks which one when it's earned, in the
+Carve picker.
+
+| Face | When it lands | When claimed |
+|---|---|---|
+| Gilded [class] | Shows its class one tier higher (tier 3 stays 3) | The unit |
+| Wild | Matches any class for pairs and triples; shows a unit of the class it matches, alone a random run class | The unit |
+| Gold | A coin pile | 4 gold |
+| Gear | A crate | 1 random normal piece to the Armory |
+| Echo | A copy of a random unit the player owns | That copy, to train or field |
+
+Claiming any face uses up the roll. Special faces of one kind pair too: an Echo pair is +1 rank, a Gold pair pays
++2 gold and a Gear pair offers a pick of 1 of 2 pieces; any triple keeps the roll. A die holds at most 2 Gold or Gear
+faces. Faces come from elite picks (one card of the three), the merchant (2 at 6 gold each), the blacksmith's Gild
+(5 gold), events and leaders.
+
+**Battle dice.** 2 Battle dice are thrown at the start of every prep. Each face is a bonus for the next fight only,
+shown before placement, so fights stay deterministic. They have locks and a 2-gold Rethrow like the Recruit dice, and a
+Battle pair doubles its bonus. After a lost try they keep their result. Both start with Swift (+15% attack speed),
+Fury (+15% damage), Bulwark (the front column starts with a shield of 15% max HP), Focus (units start with 30% mana),
+Leech (10% lifesteal) and Calm (blank). **Banner [class]** faces, earned like special faces, make that class count one
+higher toward its class trait for the fight. Enemies have no Battle dice, and online battles don't use them. All
+numbers are first numbers on a settings asset.
 
 ### Units and roster
 
@@ -471,9 +523,9 @@ All numbers are placeholders until the QA pass (item 72).
   piece sells for part of its price. Gear returns to the Armory when its unit dies, is released or is trained away.
   The Armory has no size limit in v1.
 - **Where gear comes from:** the shop shows 4 normal pieces each prep (section 4.1); an elite win offers a pick of 1 of
-  3 higher-end pieces; the merchant sells higher-end pieces; events may give a piece. Higher-end pieces are
-  **Masterwork** copies of the normal pieces (gold frame, bigger numbers) or **ability pieces**, which come only from
-  elites and the merchant.
+  3 higher-end pieces; the merchant sells higher-end pieces; events may give a piece; a Gear face on the Recruit dice
+  gives a random normal piece. Higher-end pieces are **Masterwork** copies of the normal pieces (gold frame, bigger
+  numbers) or **ability pieces**, which come only from elites and the merchant.
 - **Normal pieces (9):** general buffs, following TFT's 9 components with lifesteal in place of the emblem piece.
 
   | Piece | Buff |
@@ -585,14 +637,14 @@ All numbers are placeholders until the QA pass (item 72).
   shown, and bringing units back stays on the Fallen screen right after a fight.
 - **Stop types:**
   - **Fight:** a normal campaign fight, with prep first.
-  - **Elite:** a harder fight; a win offers a pick of 1 of 3 higher-end pieces (Masterwork or ability pieces, see
-    "Gear"), the main source of higher-end gear.
-  - **Merchant:** sells higher-end pieces for gold.
+  - **Elite:** a harder fight; a win offers a pick of 1 of 3: higher-end pieces (Masterwork or ability pieces, see
+    "Gear"), the main source of higher-end gear, with one card a random special or Battle face.
+  - **Merchant:** sells higher-end pieces for gold, and 2 random special or Battle faces at 6 gold each.
   - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
   - **Camp:** a safe stop: restore 10 hearts, take +4 party XP, Carve 2 dice faces into one class, or Forge a new slot
     onto one unit (up to 3).
   - **Blacksmith:** combine two normal pieces for gold, or sacrifice any 2 pieces for a random normal piece, free (see
-    "Gear").
+    "Gear"); Gild a class face of the Recruit dice for 5 gold.
   - **Act boss:** ends each Act. It must be beaten: like every fight, a loss sends the party back to prep for another
     try.
 - **Results:** a win pays the floor income plus the +2 bonus and the run moves on; a loss returns to prep at the same
@@ -648,7 +700,7 @@ All numbers are placeholders until the QA pass (item 72).
 
 - **First run:** systems appear one at a time. Units, the dice (with their locks) and training come first; each
   dice combo explains itself with a one-line tip the first time it lands; the gear shop after the first
-  fights; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
+  fights; each special face kind is explained when the first one is earned; Battle dice from floor 4; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
   opens the popup by itself); hearts at the first unit that falls, and the Fallen screen the first time the hearts fall short; higher-end gear at the first elite; Forge
   at the first camp; the blacksmith on the first visit; then traits and threats.
 - **Later runs:** everything is shown from floor 1.
@@ -666,8 +718,12 @@ comes before decisions, never inside combat.
   the models.)
 - **Boons:** three times per run (after floor 3, after the first elite win, and around floor 9), pick 1 of 3 run-wide
   boons, with one reroll per pick. Boons change how the run plays rather than only adding power; early boons that
-  just snowball a strong start are avoided (lesson from TFT's augments).
-- **Power budget:** gear and slots, boons, elite rewards and promotions are counted together when tuning enemy
+  just snowball a strong start are avoided (lesson from TFT's augments). The pool includes dice boons that change
+  the dice rules: Loaded Dice (the first Rethrow each prep is free), Lucky Pairs (a pair also pays 2 gold), Steady
+  Hand (a locked die rises one tier each Rethrow it sits through, up to 3), Extra Roll (each prep after the first has
+  4 rolls), Gilded Path (2 class faces of the player's choice become Gilded) and Fortune (Gold faces pay 7).
+- **Power budget:** gear and slots, boons, elite rewards, promotions, dice combos, special faces and Battle dice are
+  counted together when tuning enemy
   difficulty, so stacked power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
 - **Teaching:** leaders and boons are introduced by the first-run teaching (build step 7).
 - **Run omens** (one random rule per run, like Battlegrounds' Anomalies) are held back: they risk taking control away
@@ -767,7 +823,7 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 +-----------------------------------------------------------------------------+
 | TOP BAR: [Act 1 • Floor 5] [Gold: 28g] [Hearts: 30] [Party Lv.3: 4/5]       |
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
-|          [Speed: 1x | 2x | 4x]                                    [FIGHT]   |
+|          [Speed: 1x | 2x | 4x]  BATTLE: [Swift][Calm] [Rethrow 2g][FIGHT]   |
 +------------------+---------------------------------------+------------------+
 | LEFT: TRAITS     | CENTER: 7x6 GRID (LANE 0 AT THE TOP)  | RIGHT: UNIT LIST |
 | Paladin    2/3   |    YOUR TEAM       |    ENEMY TEAM    | (board units)    |
@@ -818,6 +874,10 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   "+1 rank" as it flies to the bench. A click during the tumble settles every die; a throw takes about 0.7s at most
   plus the teaser. New sounds: the lock click, the pair chime and the triple jingle (`Temp_` until real ones). All
   timings sit on `DiceFeedbackSettings`.
+- **Special faces** look different from class faces at a glance: Gilded faces have a gold frame, Wild a star, Gold a
+  coin pile, Gear a crate and Echo the owned unit's portrait in a ring.
+- **Battle dice:** 2 dice beside FIGHT, a lock under each, with their own Rethrow (2g). Hovering a die shows its
+  bonus; the units it affects show its icon, and a Banner face lights its trait in the traits panel.
 - **Unit list:** on the right of prep and the map, one row per board unit: its rank and its 1–3 gear slots. Hovering
   a row shows the unit card over the list. Rows take dropped gear and training copies, so on the map the list is where
   gear and training happen.
@@ -978,6 +1038,19 @@ Steps 1 to 5.1 are built.
      and triple claims, a triple keeping the roll.
    - **5c.2 Feel:** the throw of item 90 on `Game/DiceFeedback.cs` and its settings, with the three new sounds. Then a
      play-check with the user.
+5d. **Special faces** (v4.10, items 91–92), in 2 hand-offs, each started with its own yes:
+   - **5d.1 Rules:** the 5 face kinds, their claims and pairs, the 2-per-die limit, the sources (elite card, merchant,
+     Gild, events) and placing a face in the Carve picker; faces in the save. Files: `Run/RecruitDie.cs`,
+     `DiceTray.cs`, `DiceRoller.cs`, `PrepSaveData.cs`, `Game/Run/CarvePicker.cs`. Tests: each kind, pairs, the limit.
+   - **5d.2 Look and feel:** the face art and the claim effects (coins, crate, echo ring).
+5e. **Dice boons** (v4.10, item 93), in 1 hand-off after 5b: the 6 dice boons in the boon pool, with tests.
+5f. **Battle dice** (v4.10, items 94–95), in 2 hand-offs, each started with its own yes:
+   - **5f.1 Engine and rules:** team-wide fight bonuses in the simulation (`Simulation/TeamSetup.cs`,
+     `BattleEngine.cs`), the Battle dice with locks, Rethrow and pairs, Banner faces counting toward class traits,
+     keeping the result after a lost try, and the save. Tests: each face, a Battle pair, Banner breakpoints, online
+     battles ignoring them.
+   - **5f.2 UI and feel:** the dice beside FIGHT, the bonus icons on units and the traits panel. Then a play-check with
+     the user.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
    possible Act 1 bosses, each with a twist. Enemies are monsters, so the groups draw on the two monster packs (about
    34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
