@@ -132,7 +132,7 @@
     width: 42px;
     height: 42px;
     margin-right: 8px;
-    background-image: url("../../Art/Map/Temp_Stop_Boss.png");
+    background-image: url("../../Art/Map/Stop_Boss.png");
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -272,7 +272,7 @@
     top: -49px;
     width: 69px;
     height: 89px;
-    background-image: url("../../Art/Map/Temp_PartyToken.png");
+    background-image: url("../../Art/Map/PartyToken.png");
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -335,32 +335,32 @@
 
 .stop--fight .stop-place,
 .stop--fight .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Fight.png");
+    background-image: url("../../Art/Map/Stop_Fight.png");
 }
 
 .stop--elite .stop-place,
 .stop--elite .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Elite.png");
+    background-image: url("../../Art/Map/Stop_Elite.png");
 }
 
 .stop--event .stop-place,
 .stop--event .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Event.png");
+    background-image: url("../../Art/Map/Stop_Event.png");
 }
 
 .stop--merchant .stop-place,
 .stop--merchant .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Merchant.png");
+    background-image: url("../../Art/Map/Stop_Merchant.png");
 }
 
 .stop--camp .stop-place,
 .stop--camp .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Camp.png");
+    background-image: url("../../Art/Map/Stop_Camp.png");
 }
 
 .stop--boss .stop-place,
 .stop--boss .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Boss.png");
+    background-image: url("../../Art/Map/Stop_Boss.png");
 }
 
 /* Hint under the top bar, in two tones */
