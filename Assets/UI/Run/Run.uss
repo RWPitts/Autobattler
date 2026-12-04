@@ -315,7 +315,7 @@
     top: 10px;
     width: 26px;
     height: 26px;
-    background-image: url("../../Art/Map/Temp_StopCheck.png");
+    background-image: url("../../Art/Map/StopCheck.png");
     -unity-background-scale-mode: stretch-to-fill;
 }
 
