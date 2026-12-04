@@ -18,8 +18,20 @@ namespace Autobattler.Run
             };
 
             (data.armoryIds, data.armoryMasterwork) = WriteGear(prep.Armory.Pieces);
+            WriteGearShop(data, prep.GearShop);
             WriteDice(data, prep.Dice);
             return data;
+        }
+
+        private static void WriteGearShop(PrepSaveData data, GearShop shop)
+        {
+            data.shopIds = new string[shop.Size];
+            for (int i = 0; i < data.shopIds.Length; i++)
+            {
+                data.shopIds[i] = shop.CardAt(i)?.Id ?? string.Empty;
+            }
+
+            data.shopFrozen = shop.IsFrozen;
         }
 
         private static void WriteDice(PrepSaveData data, DiceTray dice)

@@ -114,8 +114,6 @@ namespace Autobattler.Run
 
         // Rewards, events and camps.
         public const int OFFER_SIZE = 3;
-        public const int MERCHANT_RANK = 3;
-        public const int MERCHANT_PRICE_MULTIPLIER = 3;
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
         public const int CAMP_HEARTS = 10;
@@ -160,6 +158,18 @@ namespace Autobattler.Run
         /// <summary>The gold an ability piece of gear costs.</summary>
         public const int ABILITY_GEAR_PRICE = 8;
 
+        /// <summary>The normal pieces the prep's gear shop offers at once.</summary>
+        public const int GEAR_SHOP_SIZE = 4;
+
+        /// <summary>The gold a new set of gear shop pieces costs (a reroll also clears the freeze).</summary>
+        public const int GEAR_REROLL_COST = 2;
+
+        /// <summary>The Masterwork pieces the merchant sells.</summary>
+        public const int MERCHANT_MASTERWORK_PIECES = 2;
+
+        /// <summary>The ability pieces the merchant sells.</summary>
+        public const int MERCHANT_ABILITY_PIECES = 2;
+
         /// <summary>The share of its price a piece sold from the Armory gives back (rounded down).</summary>
         public const int GEAR_SELL_PERCENT = 50;
 
@@ -169,8 +179,8 @@ namespace Autobattler.Run
         /// <summary>The most gear slots a unit can have (a camp's Forge adds one at a time).</summary>
         public const int MAX_SLOTS = 3;
 
-        public const int SAVE_VERSION = 9;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 9;
+        public const int SAVE_VERSION = 10;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 10;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 
@@ -308,12 +318,6 @@ namespace Autobattler.Run
                 default:
                     return stage == GroupStage.Early ? EARLY_LAST_FLOOR : (stage == GroupStage.Mid ? MID_LAST_FLOOR : ACT_FLOORS);
             }
-        }
-
-        /// <summary>What the merchant asks for a rank 3 unit of a tier (1 to 3): tier x <see cref="MERCHANT_PRICE_MULTIPLIER"/> gold.</summary>
-        public static int MerchantPrice(int unitTier)
-        {
-            return unitTier * MERCHANT_PRICE_MULTIPLIER;
         }
     }
 }

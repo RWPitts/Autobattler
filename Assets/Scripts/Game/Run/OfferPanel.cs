@@ -7,8 +7,8 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The panel of the merchant and of an elite reward: three units on offer as cards you can hover (the inspector shows
-    /// the unit) and press (buy, or take), your army under them, and Leave (or Skip). A refused unit shows its reason.
+    /// The panel of the merchant and of an elite reward: the gear on offer as cards you press (buy, or take; the piece goes
+    /// to the Armory), your army under them, and Leave (or Skip). A refused piece shows its reason.
     /// </summary>
     public sealed class OfferPanel
     {
@@ -18,35 +18,32 @@ namespace Autobattler
         private readonly Button leave;
         private readonly List<OfferCard> cards = new List<OfferCard>();
         private readonly ArmyStrip army;
-        private readonly UnitInspector inspector;
         private readonly Toast toast;
         private readonly StopFeedback feedback;
         private readonly Action<float> hold;
         private readonly Color tint;
         private RunState run;
         private UnitCatalogAsset catalog;
-        private PrepState boundPrep;
-        private Slot? lastSlot;
 
         /// <param name="hold">Asks the screen to wait this many seconds before it moves on from the next change, so the feedback can be seen.</param>
-        public OfferPanel(VisualElement root, UnitInspector inspector, Toast toast, StopFeedback feedback, Action<float> hold, Color tint)
+        public OfferPanel(VisualElement root, Toast toast, StopFeedback feedback, Action<float> hold, Color tint)
         {
             panel = root.Q("offer-panel");
             title = panel.Q<Label>("offer-title");
             subtitle = panel.Q<Label>("offer-subtitle");
             leave = panel.Q<Button>("offer-leave");
             army = new ArmyStrip(panel.Q("army-strip"), panel.Q<Label>("army-title"));
-            this.inspector = inspector;
             this.toast = toast;
             this.feedback = feedback;
             this.hold = hold;
             this.tint = tint;
 
             VisualElement cardRow = panel.Q("offer-cards");
-            for (int i = 0; i < RunRules.OFFER_SIZE; i++)
+            int cardCount = Math.Max(RunRules.OFFER_SIZE, RunRules.MERCHANT_MASTERWORK_PIECES + RunRules.MERCHANT_ABILITY_PIECES);
+            for (int i = 0; i < cardCount; i++)
             {
                 int index = i;
-                var card = new OfferCard(() => Choose(index), isOver => Hover(index, isOver));
+                var card = new OfferCard(() => Choose(index));
                 cards.Add(card);
                 cardRow.Add(card.Element);
             }
@@ -59,7 +56,6 @@ namespace Autobattler
         {
             run = currentRun;
             catalog = unitCatalog;
-            Watch(run.Prep);
             bool isReward = run.Phase == RunPhase.EliteReward;
             title.text = GameText.Get(isReward ? "reward.title" : "merchant.title");
             subtitle.text = GameText.Get(isReward ? "reward.subtitle" : "merchant.subtitle");
@@ -68,38 +64,29 @@ namespace Autobattler
 
             for (int i = 0; i < cards.Count; i++)
             {
-                UnitOffer offer = i < run.Offers.Count ? run.Offers[i] : null;
+                if (i >= run.Offers.Count)
+                {
+                    cards[i].Hide();
+                    continue;
+                }
+
+                GearOffer offer = run.Offers[i];
                 if (offer == null)
                 {
                     cards[i].ShowTaken();
                     continue;
                 }
 
-                bool isBlocked = !run.Prep.Roster.HasFreeBenchSlot;
-                cards[i].Show(catalog.Get(offer.Entry.Id), offer, tint, actionText, isBlocked, run.Prep.Gold < offer.Price);
+                cards[i].Show(offer, actionText, run.Prep.Gold < offer.Price);
             }
 
             army.Show(run.Prep, catalog, tint);
-            inspector.Show(null);
             panel.style.display = DisplayStyle.Flex;
         }
 
         public void Hide()
         {
             panel.style.display = DisplayStyle.None;
-            inspector.Show(null);
-        }
-
-        private void Hover(int index, bool isOver)
-        {
-            UnitOffer offer = run != null && index < run.Offers.Count ? run.Offers[index] : null;
-            if (!isOver || offer == null)
-            {
-                inspector.Show(null);
-                return;
-            }
-
-            inspector.Show(InspectorSubject.Offer(catalog.Get(offer.Entry.Id), offer, tint, run.Prep.Roster.OwnsClassMate(offer.Entry)));
         }
 
         private void Choose(int index)
@@ -117,7 +104,6 @@ namespace Autobattler
             Rect cardArea = cards[index].Element.worldBound;
             bool isPaid = run.Offers[index].Price > 0;
             bool closesPanel = run.Phase == RunPhase.EliteReward;
-            lastSlot = null;
             if (closesPanel)
             {
                 hold(feedback.HoldSeconds);
@@ -132,8 +118,7 @@ namespace Autobattler
             }
 
             cards[index].ShowTaken();
-            army.Show(run.Prep, catalog, tint);
-            feedback.UnitTaken(cardArea, isPaid, lastSlot.HasValue ? army.ElementOf(lastSlot.Value) : null);
+            feedback.OfferTaken(cardArea, isPaid);
         }
 
         private void Leave()
@@ -152,28 +137,5 @@ namespace Autobattler
                 run.LeaveMerchant();
             }
         }
-
-        /// <summary>Remembers which bench slot the last unit taken in landed in, to pop it.</summary>
-        private void Watch(PrepState prep)
-        {
-            if (boundPrep == prep)
-            {
-                return;
-            }
-
-            if (boundPrep != null)
-            {
-                boundPrep.OnUnitJoined -= HandleUnitBought;
-            }
-
-            boundPrep = prep;
-            boundPrep.OnUnitJoined += HandleUnitBought;
-        }
-
-        private void HandleUnitBought(Slot slot)
-        {
-            lastSlot = slot;
-        }
-
     }
 }

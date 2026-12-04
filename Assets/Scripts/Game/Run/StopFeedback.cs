@@ -104,17 +104,11 @@ namespace Autobattler
 
         public float HoldSeconds => settings.HoldSeconds;
 
-        /// <summary>A unit was bought (merchant) or taken (reward): particles from its card, a sound, and the unit pops into the army.</summary>
-        public void UnitTaken(Rect cardArea, bool isPaid, VisualElement armySlot)
+        /// <summary>A piece of gear was bought (merchant) or taken (reward): particles from its card and a sound.</summary>
+        public void OfferTaken(Rect cardArea, bool isPaid)
         {
             sounds.Play(isPaid ? SoundCue.Coin : SoundCue.LevelUp);
             effects.Burst(cardArea.center, isPaid ? settings.GoldColor : settings.UnitColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
-            if (armySlot == null)
-            {
-                return;
-            }
-
-            PanelMotion.Pop(armySlot, settings.PopSeconds, settings.PopOvershoot);
         }
 
         /// <summary>An event choice was taken: sounds and particles for what it did, from the button that was pressed.</summary>
@@ -148,7 +142,7 @@ namespace Autobattler
                 }
             }
 
-            if (choice.UnitRank > 0)
+            if (choice.UnitRank > 0 || choice.GearCount > 0)
             {
                 sounds.Play(SoundCue.LevelUp);
                 effects.Burst(center, settings.UnitColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);

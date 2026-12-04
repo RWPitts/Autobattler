@@ -6,7 +6,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The player's prep screen state: gold, party level, the Recruit dice, bench and board (every unit with its own
-    /// rank, XP and gear) and the Armory of unworn gear. Every change goes through its methods, which return a
+    /// rank, XP and gear), the Armory of unworn gear and the gear shop. Every change goes through its methods, which return a
     /// <see cref="PrepResult"/> (nothing changes unless it is Ok). All randomness comes from one seeded generator, so the
     /// same seed and the same actions always give the same throws.
     /// </summary>
@@ -18,6 +18,7 @@ namespace Autobattler.Run
         private readonly PartyLevel party = new PartyLevel();
         private readonly Armory armory = new Armory();
         private readonly GearCatalog gearCatalog;
+        private readonly GearShop gearShop;
 
         /// <param name="seed">Seeds the class rotation and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
         /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
@@ -28,6 +29,8 @@ namespace Autobattler.Run
             Classes = ClassRotation.Pick(random);
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes));
             dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
+            gearShop = new GearShop(gearCatalog);
+            gearShop.Reroll(random);
             Gold = startingGold;
         }
 
@@ -43,6 +46,8 @@ namespace Autobattler.Run
             PrepSaveReader.ReadParty(party, data);
             PrepSaveReader.ReadUnits(roster, catalog, gear, data);
             PrepSaveReader.ReadArmory(armory, gear, data);
+            gearShop = new GearShop(gear);
+            PrepSaveReader.ReadGearShop(gearShop, gear, data);
             Gold = data.gold;
         }
 
@@ -96,6 +101,9 @@ namespace Autobattler.Run
 
         /// <summary>Every piece of gear the run can hand out, with its price and its fight version.</summary>
         public GearCatalog Gear => gearCatalog;
+
+        /// <summary>The normal pieces for sale this prep.</summary>
+        public GearShop GearShop => gearShop;
 
         /// <summary>
         /// The rank a die (0 to 2) of the current throw claims at: the recruit rank, plus
@@ -420,7 +428,62 @@ namespace Autobattler.Run
             return GearRules.CheckSell(armory, armoryIndex);
         }
 
-        /// <summary>Gives the player a piece of gear (bought, a reward, an event): it goes to the Armory.</summary>
+        /// <summary>Buys the gear shop's card at <paramref name="index"/> for its price: the piece goes to the Armory and the card is left empty.</summary>
+        public PrepResult BuyGear(int index)
+        {
+            PrepResult result = CheckBuyGear(index);
+            if (result == PrepResult.Ok)
+            {
+                OwnedGear piece = gearShop.TakeAt(index);
+                Gold -= gearCatalog.Find(piece).Price;
+                armory.Add(piece);
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="BuyGear"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckBuyGear(int index)
+        {
+            return gearShop.CheckBuy(index, Gold, gearCatalog);
+        }
+
+        /// <summary>Pays <see cref="RunRules.GEAR_REROLL_COST"/> gold for a new set of gear shop cards; it clears the freeze.</summary>
+        public PrepResult RerollGearShop()
+        {
+            PrepResult result = CheckRerollGearShop();
+            if (result == PrepResult.Ok)
+            {
+                Gold -= RunRules.GEAR_REROLL_COST;
+                gearShop.Reroll(random);
+                NotifyChanged();
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="RerollGearShop"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckRerollGearShop()
+        {
+            return Gold < RunRules.GEAR_REROLL_COST ? PrepResult.NotEnoughGold : PrepResult.Ok;
+        }
+
+        /// <summary>Freezes the gear shop's cards through the next refresh after a win, or lifts the freeze. Always Ok.</summary>
+        public PrepResult ToggleGearShopFreeze()
+        {
+            gearShop.ToggleFreeze();
+            NotifyChanged();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="ToggleGearShopFreeze"/> would work: it always does.</summary>
+        public PrepResult CheckToggleGearShopFreeze()
+        {
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Gives the player a piece of gear (a reward, an event): it goes to the Armory.</summary>
         /// <exception cref="ArgumentException">The run's gear catalog doesn't have the piece.</exception>
         internal void AddGear(OwnedGear piece)
         {
@@ -470,7 +533,8 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win), then the next prep's
-        /// <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their first throw. Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
+        /// <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their first throw, and after a win the gear shop's free
+        /// refresh (<see cref="GearShop.RefreshAfterWin"/>). Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
         /// different amounts.
         /// </summary>
         public void CompleteFight(FightOutcome outcome)
@@ -479,6 +543,10 @@ namespace Autobattler.Run
             party.AddXp(RunRules.FIGHT_XP);
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
             dice.StartRolls(RunRules.DICE_ROLLS_PER_PREP, party.Level);
+            if (outcome == FightOutcome.Win)
+            {
+                gearShop.RefreshAfterWin(random);
+            }
 
             NotifyChanged();
             RaiseIfLeveledUp(levelBefore);
@@ -490,7 +558,7 @@ namespace Autobattler.Run
             RaiseIfThrown();
         }
 
-        /// <summary>Call after a run's lost try instead of <see cref="CompleteFight"/>: it gives nothing, no XP and no rolls, so the retry's prep has no dice to throw.</summary>
+        /// <summary>Call after a run's lost try instead of <see cref="CompleteFight"/>: it gives nothing, no XP, no rolls and no gear shop refresh, so the retry's prep has no dice to throw.</summary>
         public void CompleteLostTry()
         {
             dice.StartRolls(0, party.Level);
@@ -508,7 +576,7 @@ namespace Autobattler.Run
             NotifyChanged();
         }
 
-        /// <summary>Pays gold that is not a purchase (an event's cost). Refused, and nothing changes, when there is not enough.</summary>
+        /// <summary>Pays gold outside prep's own purchases (an event's cost, a merchant's piece). Refused, and nothing changes, when there is not enough.</summary>
         public PrepResult SpendGold(int amount)
         {
             if (amount < 0)

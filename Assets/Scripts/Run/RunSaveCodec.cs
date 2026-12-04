@@ -1,42 +1,41 @@
 using System;
 using System.Collections.Generic;
-using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
     /// <summary>The run-level parts of a save (offers, the path walked, and checks that a saved run fits the map and the content), apart from the map and the prep state, which read and write themselves.</summary>
     internal static class RunSaveCodec
     {
-        public static OfferSaveData[] WriteOffers(UnitOffer[] offers)
+        public static OfferSaveData[] WriteOffers(GearOffer[] offers)
         {
             var saved = new OfferSaveData[offers.Length];
             for (int i = 0; i < saved.Length; i++)
             {
                 saved[i] = offers[i] == null
-                    ? new OfferSaveData { unitId = string.Empty }
-                    : new OfferSaveData { unitId = offers[i].Entry.Id, rank = offers[i].Rank, price = offers[i].Price };
+                    ? new OfferSaveData { gearId = string.Empty }
+                    : new OfferSaveData { gearId = offers[i].Piece.Id, masterwork = offers[i].Piece.Masterwork, price = offers[i].Price };
             }
 
             return saved;
         }
 
-        public static UnitOffer[] ReadOffers(RunContent content, RunSaveData data)
+        public static GearOffer[] ReadOffers(RunContent content, RunSaveData data)
         {
             RunSaveException.Require(data.offers != null, "The save has no list of offers.");
-            var offers = new UnitOffer[data.offers.Length];
+            var offers = new GearOffer[data.offers.Length];
             for (int i = 0; i < offers.Length; i++)
             {
                 OfferSaveData saved = data.offers[i];
                 RunSaveException.Require(saved != null, "A saved offer is missing.");
-                if (string.IsNullOrEmpty(saved.unitId))
+                if (string.IsNullOrEmpty(saved.gearId))
                 {
                     continue;
                 }
 
-                CatalogEntry entry = content.Units.Find(saved.unitId);
-                RunSaveException.Require(entry != null, "A saved offer is not in the catalog: " + saved.unitId + ".");
-                RunSaveException.Require(saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK && saved.price >= 0, "A saved offer has impossible numbers.");
-                offers[i] = new UnitOffer(entry, saved.rank, saved.price);
+                GearCatalogEntry entry = content.Gear.Find(new OwnedGear(saved.gearId, saved.masterwork));
+                RunSaveException.Require(entry != null, "A saved offer is not in the gear catalog: " + saved.gearId + ".");
+                RunSaveException.Require(saved.price >= 0, "A saved offer has an impossible price.");
+                offers[i] = new GearOffer(entry, saved.price);
             }
 
             return offers;

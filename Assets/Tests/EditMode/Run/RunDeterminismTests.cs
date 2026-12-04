@@ -51,20 +51,20 @@ namespace Autobattler.Run.Tests
             {
                 GoTo(run, StopType.Elite);
                 run.ResolveFight(FightOutcome.Win);
-                foreach (UnitOffer offer in run.Offers)
+                foreach (GearOffer offer in run.Offers)
                 {
-                    offers.Add(offer.Entry.Id);
+                    offers.Add(offer.Piece.ToString());
                 }
 
                 run.SkipReward();
                 GoTo(run, StopType.Merchant);
-                foreach (UnitOffer offer in run.Offers)
+                foreach (GearOffer offer in run.Offers)
                 {
-                    offers.Add(offer.Entry.Id + "@" + offer.Price);
+                    offers.Add(offer.Piece + "@" + offer.Price);
                 }
             }
 
-            Assert.That(firstOffers.Count, Is.EqualTo(6));
+            Assert.That(firstOffers.Count, Is.EqualTo(RunRules.OFFER_SIZE + RunRules.MERCHANT_MASTERWORK_PIECES + RunRules.MERCHANT_ABILITY_PIECES));
             Assert.That(secondOffers, Is.EqualTo(firstOffers));
         }
 

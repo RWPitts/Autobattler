@@ -5,8 +5,6 @@ namespace Autobattler.Run.Tests
 {
     public class ReleaseTests
     {
-        private static readonly RunContent Content = RunTestContent.Create(RunTestPlay.QuietEvent());
-
         [Test]
         public void ReleasingAClaimedUnitGivesNothingAndEmptiesTheSlot()
         {
@@ -33,43 +31,6 @@ namespace Autobattler.Run.Tests
 
             Assert.That(prep.Gold, Is.EqualTo(10));
             Assert.That(prep.Roster.BoardCount, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void ReleasingAFreeEliteRecruitGivesNothing()
-        {
-            RunState run = RunState.Start(Content, 1);
-            run.Prep.AddGold(100);
-            RunTestPlay.GoTo(run, StopType.Elite);
-            run.ResolveFight(FightOutcome.Win);
-            Assert.That(run.Offers[0].Price, Is.EqualTo(0));
-            Slot joined = Slot.Bench(-1);
-            run.Prep.OnUnitJoined += slot => joined = slot;
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
-            int gold = run.Prep.Gold;
-
-            Assert.That(run.Prep.ReleaseUnit(joined), Is.EqualTo(PrepResult.Ok));
-
-            Assert.That(run.Prep.Gold, Is.EqualTo(gold));
-        }
-
-        [Test]
-        public void ReleasingABoughtMerchantUnitGivesNothing()
-        {
-            RunState run = RunState.Start(Content, 1);
-            run.Prep.AddGold(100);
-            RunTestPlay.GoTo(run, StopType.Merchant);
-            UnitOffer offer = run.Offers[0];
-            int gold = run.Prep.Gold;
-            Slot joined = Slot.Bench(-1);
-            run.Prep.OnUnitJoined += slot => joined = slot;
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
-            Assert.That(run.Prep.Gold, Is.EqualTo(gold - RunRules.MerchantPrice(offer.Entry.Tier)));
-
-            Assert.That(run.Prep.ReleaseUnit(joined), Is.EqualTo(PrepResult.Ok));
-
-            Assert.That(run.Prep.Gold, Is.EqualTo(gold - RunRules.MerchantPrice(offer.Entry.Tier)));
-            Assert.That(run.Prep.Roster.Get(joined), Is.Null);
         }
 
         [Test]

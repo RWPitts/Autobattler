@@ -84,7 +84,6 @@ namespace Autobattler
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
             var confirm = new ConfirmDialog(root, menus.Layers);
             var feedback = new StopFeedback(effects, sounds, stopFeedback);
-            var inspector = new UnitInspector(root);
 
             var heartsView = new HeartsView(root.Q("hearts-chip"), hearts, effects);
             topBar = new RunTopBar(root, gold, heartsView);
@@ -96,7 +95,7 @@ namespace Autobattler
             BuildLegend(root.Q("legend"));
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
-            offerPanel = new OfferPanel(root, inspector, toast, feedback, Hold, map.PlayerColor);
+            offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
 
             menus.Attach(this);

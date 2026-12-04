@@ -250,21 +250,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AMerchantUnitsRankXpAndPlaceSurviveTheSave()
+        public void APieceBoughtFromTheMerchantSurvivesTheSaveInTheArmory()
         {
             RunContent quiet = RunTestContent.Create(QuietEvent());
             RunState run = RunState.Start(quiet, 3);
             GoTo(run, StopType.Merchant);
             run.Prep.AddGold(100);
-            UnitOffer offer = run.Offers[0];
+            OwnedGear piece = run.Offers[0].Piece;
             run.TakeOffer(0);
-            run.Prep.MoveUnit(RunTestSupport.Bench(0), RunTestSupport.Board(2, 2));
 
-            OwnedUnit unit = LoadFromJson(quiet, Json(run)).Prep.Roster.Get(RunTestSupport.Board(2, 2));
+            RunState loaded = LoadFromJson(quiet, Json(run));
 
-            Assert.That(unit.Entry.Id, Is.EqualTo(offer.Entry.Id));
-            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
-            Assert.That(unit.Xp, Is.EqualTo(0));
+            Assert.That(loaded.Prep.Armory.Pieces, Does.Contain(piece));
         }
 
         [Test]
@@ -430,9 +427,9 @@ namespace Autobattler.Run.Tests
         private static List<string> OfferIds(RunState run)
         {
             var ids = new List<string>();
-            foreach (UnitOffer offer in run.Offers)
+            foreach (GearOffer offer in run.Offers)
             {
-                ids.Add(offer == null ? "-" : offer.Entry.Id + "@" + offer.Rank + "/" + offer.Price);
+                ids.Add(offer == null ? "-" : offer.Piece + "@" + offer.Price);
             }
 
             return ids;

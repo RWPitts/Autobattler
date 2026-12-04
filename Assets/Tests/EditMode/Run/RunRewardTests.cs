@@ -1,14 +1,14 @@
 using System.Collections.Generic;
-using System.Linq;
+using Autobattler.Simulation;
 using NUnit.Framework;
 using static Autobattler.Run.Tests.RunTestPlay;
 
 namespace Autobattler.Run.Tests
 {
-        /// <summary>What an elite win offers (a free pick of 3 units) and what the merchant sells (3 units at catch-up rank, with a rank 3 floor, for 3 times the price).</summary>
+    /// <summary>What an elite win offers (a free pick of 3 higher-end pieces of gear) and what the merchant sells (2 Masterwork and 2 ability pieces at their prices).</summary>
     public class RunRewardTests
     {
-        /// <summary>Quiet events, so no event on the way to a stop hands the player a unit or changes hearts.</summary>
+        /// <summary>Quiet events, so no event on the way to a stop hands the player anything or changes hearts.</summary>
         private static readonly RunContent Content = RunTestContent.Create(QuietEvent());
 
         /// <summary>Walks to the nearest elite, wins its fight and stands at its reward.</summary>
@@ -34,7 +34,7 @@ namespace Autobattler.Run.Tests
         private static int OfferedCount(RunState run)
         {
             int count = 0;
-            foreach (UnitOffer offer in run.Offers)
+            foreach (GearOffer offer in run.Offers)
             {
                 count += offer == null ? 0 : 1;
             }
@@ -42,81 +42,67 @@ namespace Autobattler.Run.Tests
             return count;
         }
 
+        private static int CountOfKind(RunState run, GearKind kind)
+        {
+            int count = 0;
+            foreach (GearOffer offer in run.Offers)
+            {
+                count += offer.Entry.Kind == kind ? 1 : 0;
+            }
+
+            return count;
+        }
+
         [Test]
-        public void AnEliteWinOffersThreeFreeRecruitsOfTheRunsClasses()
+        public void AnEliteWinOffersThreeDifferentFreeHigherEndPieces()
         {
             for (int seed = 1; seed <= 30; seed++)
             {
                 RunState run = AtEliteReward(seed);
-                var classes = new List<UnitClass>(run.Prep.Classes);
+                var pieces = new HashSet<OwnedGear>();
 
-                Assert.That(run.Offers.Count, Is.EqualTo(3), "seed " + seed);
-                foreach (UnitOffer offer in run.Offers)
+                Assert.That(run.Offers.Count, Is.EqualTo(RunRules.OFFER_SIZE), "seed " + seed);
+                foreach (GearOffer offer in run.Offers)
                 {
-                    Assert.That(classes, Does.Contain(offer.Entry.Class), "seed " + seed);
-                    Assert.That(offer.Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level)));
-                    Assert.That(offer.Price, Is.EqualTo(0));
-                }
-            }
-        }
-
-        [Test]
-        public void TheThreeOfferedUnitsAreDifferentUnits()
-        {
-            for (int seed = 1; seed <= 30; seed++)
-            {
-                RunState run = AtEliteReward(seed);
-                var ids = new HashSet<string>();
-                foreach (UnitOffer offer in run.Offers)
-                {
-                    ids.Add(offer.Entry.Id);
+                    Assert.That(offer.Entry.Kind, Is.Not.EqualTo(GearKind.Normal), "seed " + seed);
+                    Assert.That(offer.Price, Is.EqualTo(0), "seed " + seed);
+                    pieces.Add(offer.Piece);
                 }
 
-                Assert.That(ids.Count, Is.EqualTo(3), "seed " + seed);
+                Assert.That(pieces.Count, Is.EqualTo(RunRules.OFFER_SIZE), "seed " + seed);
+                Assert.That(CountOfKind(run, GearKind.Masterwork), Is.GreaterThanOrEqualTo(1), "seed " + seed);
+                Assert.That(CountOfKind(run, GearKind.Ability), Is.GreaterThanOrEqualTo(1), "seed " + seed);
             }
         }
 
         [Test]
-        public void OneOfferedUnitIsAlwaysFromTheHighestTier()
+        public void AnEliteOffersFewerPiecesWhenTheCatalogHasFewerHigherEndOnes()
         {
-            for (int seed = 1; seed <= 40; seed++)
+            var gear = new GearCatalog(new[]
             {
-                RunState run = AtEliteReward(seed);
+                new GearPiece(RunTestContent.BLADE, GearKind.Normal, new GearBuff(GearStat.AttackDamage, 10)),
+                new GearPiece(RunTestContent.BLADE, GearKind.Masterwork, new GearBuff(GearStat.AttackDamage, 20)),
+                new GearPiece(RunTestContent.CHARM, new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 50)),
+            });
+            var content = new RunContent(RunTestContent.TieredUnits(), RunTestContent.Groups(), new EventCatalog(new[] { QuietEvent() }), gear);
 
-                Assert.That(MostExpensiveOffer(run), Is.EqualTo(RunRules.TIERS), "seed " + seed);
-            }
+            RunState run = AtEliteReward(1, content);
+
+            Assert.That(run.Offers.Count, Is.EqualTo(2));
+            Assert.That(CountOfKind(run, GearKind.Masterwork), Is.EqualTo(1));
+            Assert.That(CountOfKind(run, GearKind.Ability), Is.EqualTo(1));
         }
 
         [Test]
-        public void TheHighestTierIsTheHighestTheRunsClassesActuallyHave()
-        {
-            var entries = new List<CatalogEntry>();
-            for (int i = 0; i < RunRules.CLASS_COUNT; i++)
-            {
-                entries.Add(new CatalogEntry("Cheap" + i, 1, (UnitClass)i));
-                entries.Add(new CatalogEntry("Mid" + i, 2, (UnitClass)i));
-            }
-
-            var content = new RunContent(new UnitCatalog(entries), RunTestContent.Groups(), new EventCatalog(RunTestContent.DefaultEvents()), RunTestContent.Gear());
-
-            for (int seed = 1; seed <= 20; seed++)
-            {
-                Assert.That(MostExpensiveOffer(AtEliteReward(seed, content)), Is.EqualTo(2), "seed " + seed);
-            }
-        }
-
-        [Test]
-        public void TakingAnEliteOfferGivesTheUnitForFreeAndEndsTheReward()
+        public void TakingAnEliteOfferPutsThePieceInTheArmoryForFreeAndEndsTheReward()
         {
             RunState run = AtEliteReward();
-            UnitOffer offer = run.Offers[1];
+            OwnedGear piece = run.Offers[1].Piece;
             int gold = run.Prep.Gold;
 
             Assert.That(run.TakeOffer(1), Is.EqualTo(RunResult.Ok));
 
-            OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
-            Assert.That(unit.Entry, Is.SameAs(offer.Entry));
-            Assert.That(unit.Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level)));
+            Assert.That(run.Prep.Armory.Pieces, Is.EqualTo(new[] { piece }));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.Offers, Is.Empty);
@@ -129,7 +115,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(run.SkipReward(), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(0));
+            Assert.That(run.Prep.Armory.Pieces, Is.Empty);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.Offers, Is.Empty);
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.WrongPhase));
@@ -172,80 +158,46 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AnOfferForAUnitTheRunOwnsIsJustAnotherUnitOnTheBench()
-        {
-            RunState run = AtEliteReward();
-            CatalogEntry entry = run.Offers[0].Entry;
-            run.Prep.AcquireUnit(entry, 1, 0);
-            run.Prep.AcquireUnit(entry, 1, 0);
-
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
-
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(3), "nothing merges");
-            Assert.That(run.Prep.Roster.Get(RunTestSupport.Bench(2)).Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level)));
-        }
-
-        [Test]
-        public void WithAFullBenchEveryOfferIsRefusedAndStaysOffered()
+        public void AFullBenchDoesNotStopTakingGear()
         {
             RunState run = AtEliteReward();
             FillBench(run, Content);
 
-            for (int i = 0; i < 3; i++)
-            {
-                Assert.That(run.TakeOffer(i), Is.EqualTo(RunResult.BenchFull));
-            }
-
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.EliteReward));
-            Assert.That(OfferedCount(run), Is.EqualTo(3));
-        }
-
-        [Test]
-        public void AFullBenchOfferCanBeTakenAfterASlotIsFreed()
-        {
-            RunState run = AtEliteReward();
-            FillBench(run, Content);
-
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.BenchFull));
-            run.Prep.ReleaseUnit(RunTestSupport.Bench(7));
-
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.Prep.Armory.Pieces.Count, Is.EqualTo(1));
         }
 
         [Test]
-        public void TheMerchantSellsCatchUpRankUnitsWithARankThreeFloorAtThreeGoldPerTier()
+        public void TheMerchantSellsTwoMasterworkAndTwoAbilityPiecesAtTheirPrices()
         {
             for (int seed = 1; seed <= 20; seed++)
             {
                 RunState run = AtMerchant(seed);
-                var classes = new List<UnitClass>(run.Prep.Classes);
 
-                Assert.That(run.Offers.Count, Is.EqualTo(3), "seed " + seed);
-                foreach (UnitOffer offer in run.Offers)
+                Assert.That(run.Offers.Count, Is.EqualTo(RunRules.MERCHANT_MASTERWORK_PIECES + RunRules.MERCHANT_ABILITY_PIECES), "seed " + seed);
+                Assert.That(CountOfKind(run, GearKind.Masterwork), Is.EqualTo(RunRules.MERCHANT_MASTERWORK_PIECES), "seed " + seed);
+                Assert.That(CountOfKind(run, GearKind.Ability), Is.EqualTo(RunRules.MERCHANT_ABILITY_PIECES), "seed " + seed);
+                foreach (GearOffer offer in run.Offers)
                 {
-                    Assert.That(classes, Does.Contain(offer.Entry.Class));
-                    Assert.That(offer.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
-                    Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Tier));
+                    Assert.That(offer.Price, Is.EqualTo(RunRules.GearPrice(offer.Entry.Kind)), "seed " + seed);
                 }
             }
         }
 
         [Test]
-        public void BuyingFromTheMerchantPaysTheOfferPriceAndTheMerchantKeepsSelling()
+        public void BuyingFromTheMerchantPaysThePricePutsThePieceInTheArmoryAndTheMerchantKeepsSelling()
         {
             RunState run = AtMerchant();
-            UnitOffer offer = run.Offers[0];
+            GearOffer offer = run.Offers[0];
             int gold = run.Prep.Gold;
 
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Gold, Is.EqualTo(gold - offer.Price));
-            OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
-            Assert.That(unit.Entry, Is.SameAs(offer.Entry));
-            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(RunRules.MERCHANT_RANK, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
+            Assert.That(run.Prep.Armory.Pieces, Is.EqualTo(new[] { offer.Piece }));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Merchant));
             Assert.That(run.Offers[0], Is.Null);
-            Assert.That(OfferedCount(run), Is.EqualTo(2));
+            Assert.That(OfferedCount(run), Is.EqualTo(run.Offers.Count - 1));
         }
 
         [Test]
@@ -264,7 +216,7 @@ namespace Autobattler.Run.Tests
         {
             RunState run = AtMerchant();
 
-            for (int i = 0; i < 3; i++)
+            for (int i = 0; i < run.Offers.Count; i++)
             {
                 Assert.That(run.TakeOffer(i), Is.EqualTo(RunResult.Ok), "offer " + i);
             }
@@ -284,7 +236,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.LeaveMerchant(), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(0));
+            Assert.That(run.Prep.Armory.Pieces, Is.Empty);
         }
 
         [Test]
@@ -296,29 +248,8 @@ namespace Autobattler.Run.Tests
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.NotEnoughGold));
 
             Assert.That(run.Offers[0], Is.Not.Null);
-            Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(0));
+            Assert.That(run.Prep.Armory.Pieces, Is.Empty);
             Assert.That(run.Prep.Gold, Is.EqualTo(0));
-        }
-
-        [Test]
-        public void WithAFullBenchAMerchantUnitIsRefused()
-        {
-            RunState run = AtMerchant();
-            FillBench(run, Content);
-
-            Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.BenchFull));
-            Assert.That(run.Offers[0], Is.Not.Null);
-        }
-
-        private static int MostExpensiveOffer(RunState run)
-        {
-            int most = 0;
-            foreach (UnitOffer offer in run.Offers)
-            {
-                most = System.Math.Max(most, offer.Entry.Tier);
-            }
-
-            return most;
         }
     }
 }

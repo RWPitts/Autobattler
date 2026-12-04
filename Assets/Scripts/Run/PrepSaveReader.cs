@@ -94,6 +94,26 @@ namespace Autobattler.Run
             armory.AddAll(ReadGear(gear, data.armoryIds, data.armoryMasterwork, "Armory"));
         }
 
+        /// <summary>The gear shop's cards and freeze, refusing a card that is not a normal piece of the gear catalog.</summary>
+        public static void ReadGearShop(GearShop shop, GearCatalog gear, PrepSaveData data)
+        {
+            RunSaveException.Require(data.shopIds != null && data.shopIds.Length == shop.Size, "The saved gear shop is missing or broken.");
+            var cards = new OwnedGear?[data.shopIds.Length];
+            for (int i = 0; i < cards.Length; i++)
+            {
+                if (string.IsNullOrEmpty(data.shopIds[i]))
+                {
+                    continue;
+                }
+
+                GearCatalogEntry entry = gear.Find(new OwnedGear(data.shopIds[i]));
+                RunSaveException.Require(entry != null && entry.Kind == GearKind.Normal, "The saved gear shop has a piece that is not a normal piece of the gear catalog: " + data.shopIds[i] + ".");
+                cards[i] = entry.Owned;
+            }
+
+            shop.Restore(cards, data.shopFrozen);
+        }
+
         /// <summary>One saved unit with its slot and gear, refusing a unit the catalogs or the rules could not have produced.</summary>
         public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, GearCatalog gear, UnitSaveData saved)
         {

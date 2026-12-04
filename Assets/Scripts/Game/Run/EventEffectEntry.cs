@@ -8,10 +8,10 @@ namespace Autobattler
     [Serializable]
     public sealed class EventEffectEntry
     {
-        [SerializeField, Tooltip("What the effect does: change gold or hearts, give XP, or give a random unit.")]
+        [SerializeField, Tooltip("What the effect does: change gold or hearts, give XP, give a random unit, or give a random normal piece of gear.")]
         private EventEffectKind kind;
 
-        [SerializeField, Tooltip("Gold or hearts (negative for a cost), the XP given, or the rank (1 to 9) of the random unit.")]
+        [SerializeField, Tooltip("Gold or hearts (negative for a cost), the XP given, or the rank (1 to 9) of the random unit. Unused for gear.")]
         private int amount;
 
         public EventEffectKind Kind => kind;
@@ -27,6 +27,8 @@ namespace Autobattler
                     return EventEffect.Hearts(amount);
                 case EventEffectKind.Xp:
                     return EventEffect.Xp(amount);
+                case EventEffectKind.RandomGear:
+                    return EventEffect.RandomGear();
                 default:
                     return EventEffect.RandomUnit(amount);
             }

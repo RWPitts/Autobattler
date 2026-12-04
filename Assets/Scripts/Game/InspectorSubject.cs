@@ -77,13 +77,6 @@ namespace Autobattler
             return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, rank));
         }
 
-        /// <summary>A unit a reward or the merchant offers, at its rank: it shows its price (or that it is free), and what training with it would give when the player owns the unit.</summary>
-        public static InspectorSubject Offer(UnitAsset asset, UnitOffer offer, Color tint, bool isOwned)
-        {
-            string note = offer.Price == 0 ? GameText.Get("inspector.offer_free") : GameText.Format("inspector.offer_cost", offer.Price);
-            return new InspectorSubject(asset.ToDefinition(), offer.Rank, asset.PortraitSprite, asset.IconTint(tint), note, false, false, TrainHint(asset.UnitClass, isOwned, offer.Rank));
-        }
-
         /// <summary>An enemy unit of the next fight, read-only.</summary>
         public static InspectorSubject Enemy(UnitAsset asset, int rank, Color tint)
         {

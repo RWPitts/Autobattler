@@ -38,6 +38,12 @@ namespace Autobattler.Run
 
         public IReadOnlyList<GearCatalogEntry> Entries => entries;
 
+        /// <summary>Every piece of one kind, in catalog order.</summary>
+        public List<GearCatalogEntry> OfKind(GearKind kind)
+        {
+            return entries.FindAll(entry => entry.Kind == kind);
+        }
+
         /// <summary>The entry of an owned piece, or null when the catalog doesn't have it.</summary>
         public GearCatalogEntry Find(OwnedGear piece)
         {

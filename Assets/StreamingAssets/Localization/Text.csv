@@ -128,17 +128,15 @@ preview.reward_elite,Win: pick 1 of 3 units
 preview.unit_stars,{0} ({1})
 prep.error.not_enough_hearts,Not enough hearts
 merchant.title,Merchant
-merchant.subtitle,Fine units at fair prices.
+merchant.subtitle,Fine gear at fair prices.
 merchant.buy,Buy
 merchant.leave,Leave
 reward.title,Elite spoils
-reward.subtitle,"Take one unit, or skip."
+reward.subtitle,"Take one piece of gear, or skip."
 reward.take,Take
 reward.skip,Skip
 reward.free,Free
 army.title,"Your army: {0}/{1} on the board, {2}/{3} on the bench"
-inspector.offer_cost,Costs {0} gold
-inspector.offer_free,A free reward
 camp.title,Camp
 camp.text,A quiet fire in the ruins. What will you do?
 camp.rest,Rest
@@ -558,3 +556,5 @@ gear.gale_charm.name,Gale Charm
 gear.stormglass_prism.name,Stormglass Prism
 gear.emberheart_aegis.name,Emberheart Aegis
 gear.war_banner.name,War Banner
+gear.tag.masterwork,Masterwork
+gear.tag.ability,Ability piece

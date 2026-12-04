@@ -16,7 +16,7 @@ namespace Autobattler.Run
         private readonly RunContent content;
         private readonly SeededRandom rewardRandom;
         private readonly OfferRoller offerRoller;
-        private UnitOffer[] offers = Array.Empty<UnitOffer>();
+        private GearOffer[] offers = Array.Empty<GearOffer>();
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
         private List<StopId> path = new List<StopId>();
@@ -31,7 +31,7 @@ namespace Autobattler.Run
             Seed = seed;
             Map = map;
             Prep = prep;
-            offerRoller = new OfferRoller(content.Units, prep.Classes);
+            offerRoller = new OfferRoller(content.Units, prep.Classes, content.Gear);
             prep.OnUnitReleased += RefundHearts;
         }
 
@@ -104,8 +104,8 @@ namespace Autobattler.Run
         /// <summary>The seed to simulate the next fight with; it differs for every fight of the run, retries included.</summary>
         public int FightSeed => RunSeeds.Fight(Seed, FightsWon + FightsLost);
 
-        /// <summary>At an elite reward or the merchant: the units on offer. A slot the player has taken is null.</summary>
-        public IReadOnlyList<UnitOffer> Offers => offers;
+        /// <summary>At an elite reward or the merchant: the gear on offer. A slot the player has taken is null.</summary>
+        public IReadOnlyList<GearOffer> Offers => offers;
 
         /// <summary>At the Fallen step: the units that died, in the order of their slots, each with the choice made so far. Empty in any other phase.</summary>
         public IReadOnlyList<FallenUnit> Fallen => fallen;
@@ -371,8 +371,8 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Takes an offered unit. At an elite reward it is free and ends the reward; at the merchant it costs the offer's
-        /// price and the player may keep buying. A unit needs a free bench slot.
+        /// Takes an offered piece of gear into the Armory. At an elite reward it is free and ends the reward; at the merchant
+        /// it costs the offer's price and the player may keep buying.
         /// </summary>
         public RunResult TakeOffer(int offerIndex)
         {
@@ -386,18 +386,19 @@ namespace Autobattler.Run
                 return RunResult.InvalidIndex;
             }
 
-            UnitOffer offer = offers[offerIndex];
+            GearOffer offer = offers[offerIndex];
             if (offer == null)
             {
                 return RunResult.AlreadyTaken;
             }
 
-            PrepResult result = Prep.AcquireUnit(offer.Entry, offer.Rank, offer.Price);
+            PrepResult result = Prep.SpendGold(offer.Price);
             if (result != PrepResult.Ok)
             {
                 return ToRunResult(result);
             }
 
+            Prep.AddGear(offer.Piece);
             offers[offerIndex] = null;
             if (Phase == RunPhase.EliteReward)
             {
@@ -451,7 +452,7 @@ namespace Autobattler.Run
             return choice.UnitRank > 0 && !Prep.Roster.HasFreeBenchSlot ? RunResult.BenchFull : RunResult.Ok;
         }
 
-        /// <summary>Takes an event choice: its gold and hearts changes, XP and random unit, then back to the map.</summary>
+        /// <summary>Takes an event choice: its gold and hearts changes, XP, random unit and random gear, then back to the map.</summary>
         public RunResult ChooseEvent(int choiceIndex)
         {
             RunResult check = CheckEventChoice(choiceIndex);
@@ -480,6 +481,10 @@ namespace Autobattler.Run
                 else if (effect.Kind == EventEffectKind.RandomUnit)
                 {
                     GiveRandomUnit(effect.Amount);
+                }
+                else if (effect.Kind == EventEffectKind.RandomGear)
+                {
+                    GiveRandomGear();
                 }
             }
 
@@ -620,8 +625,7 @@ namespace Autobattler.Run
             {
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;
-                    int recruitRank = RunRules.RecruitRankAtPartyLevel(Prep.Party.Level);
-                    offers = offerRoller.MerchantOffers(rewardRandom, recruitRank);
+                    offers = offerRoller.MerchantOffers(rewardRandom);
                     break;
                 case StopType.Event:
                     Phase = RunPhase.Event;
@@ -722,7 +726,7 @@ namespace Autobattler.Run
             }
             else if (stop.Type == StopType.Elite)
             {
-                offers = offerRoller.EliteOffers(rewardRandom, RunRules.RecruitRankAtPartyLevel(Prep.Party.Level));
+                offers = offerRoller.EliteOffers(rewardRandom);
                 Phase = RunPhase.EliteReward;
             }
             else
@@ -748,6 +752,15 @@ namespace Autobattler.Run
             {
                 int recruitRank = RunRules.RewardRecruitRank(rank, Prep.Party.Level);
                 Prep.AcquireUnit(unit, recruitRank, 0);
+            }
+        }
+
+        private void GiveRandomGear()
+        {
+            OwnedGear? piece = offerRoller.RandomNormalGear(rewardRandom);
+            if (piece.HasValue)
+            {
+                Prep.AddGear(piece.Value);
             }
         }
 
@@ -778,7 +791,7 @@ namespace Autobattler.Run
         private void Leave()
         {
             Phase = RunPhase.ChooseStop;
-            offers = Array.Empty<UnitOffer>();
+            offers = Array.Empty<GearOffer>();
             Changed();
         }
 
@@ -786,7 +799,7 @@ namespace Autobattler.Run
         {
             Status = status;
             Phase = RunPhase.Over;
-            offers = Array.Empty<UnitOffer>();
+            offers = Array.Empty<GearOffer>();
             fallen = new List<FallenUnit>();
             fallenAfterWin = false;
             Changed();

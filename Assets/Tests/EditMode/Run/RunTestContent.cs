@@ -30,15 +30,20 @@ namespace Autobattler.Run.Tests
 
         public const string BLADE = "gear.test.blade";
         public const string CHARM = "gear.test.charm";
+        public const string MAIL = "gear.test.mail";
+        public const string TOTEM = "gear.test.totem";
 
-        /// <summary>One stat piece (<see cref="BLADE"/>) in its normal and Masterwork versions and one ability piece (<see cref="CHARM"/>).</summary>
+        /// <summary>Two stat pieces (<see cref="BLADE"/>, <see cref="MAIL"/>) in their normal and Masterwork versions and two ability pieces (<see cref="CHARM"/>, <see cref="TOTEM"/>).</summary>
         public static GearCatalog Gear()
         {
             return new GearCatalog(new[]
             {
                 new GearPiece(BLADE, GearKind.Normal, new GearBuff(GearStat.AttackDamage, 10)),
                 new GearPiece(BLADE, GearKind.Masterwork, new GearBuff(GearStat.AttackDamage, 20)),
+                new GearPiece(MAIL, GearKind.Normal, new GearBuff(GearStat.MaxHp, 10)),
+                new GearPiece(MAIL, GearKind.Masterwork, new GearBuff(GearStat.MaxHp, 20)),
                 new GearPiece(CHARM, new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 50)),
+                new GearPiece(TOTEM, new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 30)),
             });
         }
 

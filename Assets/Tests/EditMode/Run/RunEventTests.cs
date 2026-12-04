@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Autobattler.Simulation;
 using NUnit.Framework;
 using static Autobattler.Run.Tests.RunTestContent;
 using static Autobattler.Run.Tests.RunTestPlay;
@@ -87,6 +88,31 @@ namespace Autobattler.Run.Tests
             Assert.That(unit, Is.Not.Null);
             Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(3, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
             Assert.That(new List<UnitClass>(run.Prep.Classes), Does.Contain(unit.Entry.Class));
+        }
+
+        [Test]
+        public void ARandomGearChoiceGivesANormalPieceToTheArmory()
+        {
+            RunState run = AtEvent(Event("smithy", Choice("take", EventEffect.RandomGear()), Choice("leave")));
+
+            Assert.That(run.ChooseEvent(0), Is.EqualTo(RunResult.Ok));
+
+            Assert.That(run.Prep.Armory.Pieces.Count, Is.EqualTo(1));
+            Assert.That(run.Prep.Gear.Find(run.Prep.Armory.Pieces[0]).Kind, Is.EqualTo(GearKind.Normal));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+        }
+
+        [Test]
+        public void AGearChoiceCountsItsPiecesAndIsNotStoppedByAFullBench()
+        {
+            EventChoice choice = Choice("take", EventEffect.RandomGear(), EventEffect.RandomGear());
+            RunState run = AtEvent(Event("smithy", choice, Choice("leave")));
+            FillBench(run, Create());
+
+            Assert.That(choice.GearCount, Is.EqualTo(2));
+            Assert.That(run.CheckEventChoice(0), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.ChooseEvent(0), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.Prep.Armory.Pieces.Count, Is.EqualTo(2));
         }
 
         [Test]

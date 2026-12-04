@@ -35,37 +35,6 @@ namespace Autobattler.Run.Tests
             Assert.That(RunRules.RewardRecruitRank(authoredRank, partyLevel), Is.EqualTo(expectedRank));
         }
 
-        [TestCase(1, 3)]
-        [TestCase(4, 4)]
-        [TestCase(8, 8)]
-        public void MerchantOffersKeepTheirRankThreeFloor(int recruitRank, int expectedRank)
-        {
-            var prep = NewPrep();
-            var roller = new OfferRoller(UniformCatalog(), prep.Classes);
-            UnitOffer[] offers = roller.MerchantOffers(new SeededRandom(17), recruitRank);
-
-            Assert.That(offers, Has.Length.EqualTo(RunRules.OFFER_SIZE));
-            foreach (UnitOffer offer in offers)
-            {
-                Assert.That(offer.Rank, Is.EqualTo(expectedRank));
-            }
-        }
-
-        [TestCase(1)]
-        [TestCase(3)]
-        public void EliteOffersUseTheCurrentCatchUpRank(int recruitRank)
-        {
-            var prep = NewPrep();
-            var roller = new OfferRoller(UniformCatalog(), prep.Classes);
-            UnitOffer[] offers = roller.EliteOffers(new SeededRandom(23), recruitRank);
-
-            Assert.That(offers, Has.Length.EqualTo(RunRules.OFFER_SIZE));
-            foreach (UnitOffer offer in offers)
-            {
-                Assert.That(offer.Rank, Is.EqualTo(recruitRank));
-            }
-        }
-
         /// <summary>Plays a fixed list of actions and writes down the state (rotation, dice, gold, level) after each.</summary>
         private static List<string> Play(int seed)
         {

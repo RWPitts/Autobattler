@@ -4,7 +4,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The whole prep state as plain data for a save file: gold, party level and XP, the run's classes, the Recruit
-    /// dice, every unit owned and where it stands, the Armory and the random generator. The
+    /// dice, every unit owned and where it stands, the Armory, the gear shop and the random generator. The
     /// fields are public because the game layer serializes them with Unity's JSON tools, which read fields.
     /// </summary>
     [Serializable]
@@ -37,6 +37,12 @@ namespace Autobattler.Run
 
         /// <summary>For each piece of <see cref="armoryIds"/>, whether it is the Masterwork version.</summary>
         public bool[] armoryMasterwork;
+
+        /// <summary>The id of the normal piece on each gear shop card, or an empty string for a card already bought.</summary>
+        public string[] shopIds;
+
+        /// <summary>Whether the gear shop's cards stay through the next refresh.</summary>
+        public bool shopFrozen;
     }
 
     /// <summary>One unit the player owns, as plain data: what it is, its rank, its XP toward the next rank, its slot, its gear slots and the gear it wears.</summary>

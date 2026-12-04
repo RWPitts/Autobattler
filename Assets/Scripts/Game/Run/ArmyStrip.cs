@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
@@ -8,7 +7,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The player's army as a strip of small slots (board units with a gold edge, then the bench), under the merchant's and
-    /// the reward's cards, so it is clear what a unit would merge with and whether there is room. It is only a picture.
+    /// the reward's cards, so it is clear who could wear the gear on offer. It is only a picture.
     /// </summary>
     public sealed class ArmyStrip
     {
@@ -17,7 +16,6 @@ namespace Autobattler
 
         private readonly VisualElement strip;
         private readonly Label title;
-        private readonly Dictionary<Slot, VisualElement> elements = new Dictionary<Slot, VisualElement>();
 
         public ArmyStrip(VisualElement strip, Label title)
         {
@@ -28,7 +26,6 @@ namespace Autobattler
         public void Show(PrepState state, UnitCatalogAsset catalog, Color tint)
         {
             strip.Clear();
-            elements.Clear();
             int benchCount = 0;
             for (int row = 0; row < SimulationRules.ROWS_PER_TEAM; row++)
             {
@@ -47,12 +44,6 @@ namespace Autobattler
             }
 
             title.text = GameText.Format("army.title", state.Roster.BoardCount, state.Party.BoardSize, benchCount, RunRules.BENCH_SLOTS);
-        }
-
-        /// <summary>The strip's element for a slot, or null when the slot is empty.</summary>
-        public VisualElement ElementOf(Slot slot)
-        {
-            return elements.TryGetValue(slot, out VisualElement element) ? element : null;
         }
 
         private bool AddSlot(Slot slot, PrepState state, UnitCatalogAsset catalog, Color tint)
@@ -79,7 +70,6 @@ namespace Autobattler
             element.Add(rank);
 
             strip.Add(element);
-            elements[slot] = element;
             return true;
         }
     }

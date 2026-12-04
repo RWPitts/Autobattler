@@ -40,7 +40,7 @@ namespace Autobattler.Run
         /// <summary>On the Fallen step: whether the fight was won, so confirming goes on like a win (else it is a retry of the stop). Older saves lack it: their Fallen steps all followed a loss.</summary>
         public bool fallenAfterWin;
 
-        /// <summary>The units on offer at an elite reward or the merchant (empty otherwise).</summary>
+        /// <summary>The gear on offer at an elite reward or the merchant (empty otherwise).</summary>
         public OfferSaveData[] offers;
         /// <summary>The units waiting on the Fallen step (empty otherwise), each with the choice made so far.</summary>
         public FallenSaveData[] fallen;
@@ -54,12 +54,12 @@ namespace Autobattler.Run
         public int choice;
     }
 
-    /// <summary>One unit on offer as plain data; an empty <see cref="unitId"/> is a slot already taken.</summary>
+    /// <summary>One piece of gear on offer as plain data; an empty <see cref="gearId"/> is a slot already taken.</summary>
     [Serializable]
     public sealed class OfferSaveData
     {
-        public string unitId;
-        public int rank;
+        public string gearId;
+        public bool masterwork;
         public int price;
     }
 }

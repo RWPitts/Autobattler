@@ -13,5 +13,8 @@ namespace Autobattler.Run
 
         /// <summary>A random unit of the run's classes, at the rank in the amount.</summary>
         RandomUnit,
+
+        /// <summary>A random normal piece of gear, into the Armory.</summary>
+        RandomGear,
     }
 }

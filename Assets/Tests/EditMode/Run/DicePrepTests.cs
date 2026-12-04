@@ -234,27 +234,6 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Prep.Gold - gold, Is.EqualTo(System.Math.Min(4 + stop.Id.Floor, 12) + 2));
         }
 
-        [TestCase(1, 3)]
-        [TestCase(2, 6)]
-        [TestCase(3, 9)]
-        public void MerchantPricesAreThreeGoldPerTier(int tier, int expected)
-        {
-            Assert.That(RunRules.MerchantPrice(tier), Is.EqualTo(expected));
-        }
-
-        [Test]
-        public void TheMerchantAsksThreeGoldPerTier()
-        {
-            RunState run = NewDiceRun();
-            RunTestPlay.GoTo(run, StopType.Merchant);
-
-            Assert.That(run.Offers, Is.Not.Empty);
-            foreach (UnitOffer offer in run.Offers)
-            {
-                Assert.That(offer.Price, Is.EqualTo(3 * offer.Entry.Tier));
-            }
-        }
-
         [Test]
         public void ADieRollsOnlyUnitsOfTheClassItLandedOn()
         {

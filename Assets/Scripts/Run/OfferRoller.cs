@@ -5,16 +5,19 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Draws the units that rewards hand out, always from the run's classes: an elite's 3 free recruits (one of
-    /// them from the highest tier the classes have), the merchant's 3 ranked units, and an event's random unit.
-    /// The 3 units of an offer differ whenever the classes have enough units.
+    /// Draws what rewards hand out. Elites and the merchant offer higher-end gear, Masterwork and ability pieces, never
+    /// plain normal ones: an elite's 3 free pieces (at least one of each) and the merchant's 2 Masterwork and 2 ability
+    /// pieces. Events give a random unit of the run's classes or a random normal piece. The pieces of an offer differ
+    /// whenever the catalog has enough.
     /// </summary>
     internal sealed class OfferRoller
     {
         private readonly List<CatalogEntry> units = new List<CatalogEntry>();
-        private readonly int topTier;
+        private readonly List<GearCatalogEntry> normal;
+        private readonly List<GearCatalogEntry> masterwork;
+        private readonly List<GearCatalogEntry> ability;
 
-        public OfferRoller(UnitCatalog catalog, IEnumerable<UnitClass> classes)
+        public OfferRoller(UnitCatalog catalog, IEnumerable<UnitClass> classes, GearCatalog gear)
         {
             var rotation = new HashSet<UnitClass>(classes);
             foreach (CatalogEntry entry in catalog.Entries)
@@ -22,46 +25,40 @@ namespace Autobattler.Run
                 if (rotation.Contains(entry.Class))
                 {
                     units.Add(entry);
-                    topTier = Math.Max(topTier, entry.Tier);
-                }
-            }
-        }
-
-        /// <summary>3 free recruits, one of the highest tier, in a random order. Empty when the classes have no units.</summary>
-        public UnitOffer[] EliteOffers(SeededRandom random, int recruitRank)
-        {
-            if (units.Count == 0)
-            {
-                return Array.Empty<UnitOffer>();
-            }
-
-            var top = new List<CatalogEntry>();
-            foreach (CatalogEntry entry in units)
-            {
-                if (entry.Tier == topTier)
-                {
-                    top.Add(entry);
                 }
             }
 
-            CatalogEntry guaranteed = top[random.NextInt(top.Count)];
-            var others = new List<CatalogEntry>(units);
-            others.Remove(guaranteed);
-            List<CatalogEntry> picks = Draw(others, RunRules.OFFER_SIZE - 1, random);
-            picks.Insert(random.NextInt(RunRules.OFFER_SIZE), guaranteed);
-            return ToOffers(picks, recruitRank, entry => 0);
+            normal = gear.OfKind(GearKind.Normal);
+            masterwork = gear.OfKind(GearKind.Masterwork);
+            ability = gear.OfKind(GearKind.Ability);
         }
 
-        /// <summary>3 units at the greater of rank 3 and the catch-up rank, each priced by <see cref="RunRules.MerchantPrice"/>. Empty when the classes have no units.</summary>
-        public UnitOffer[] MerchantOffers(SeededRandom random, int recruitRank)
+        /// <summary>
+        /// 3 different free pieces in a random order: one Masterwork, one ability piece, and one more of either (fewer
+        /// when the catalog has fewer higher-end pieces).
+        /// </summary>
+        public GearOffer[] EliteOffers(SeededRandom random)
         {
-            if (units.Count == 0)
-            {
-                return Array.Empty<UnitOffer>();
-            }
+            var picks = new List<GearCatalogEntry>();
+            picks.AddRange(RandomPicks.Draw(masterwork, 1, random));
+            picks.AddRange(RandomPicks.Draw(ability, 1, random));
 
-            List<CatalogEntry> picks = Draw(new List<CatalogEntry>(units), RunRules.OFFER_SIZE, random);
-            return ToOffers(picks, Math.Max(RunRules.MERCHANT_RANK, recruitRank), entry => RunRules.MerchantPrice(entry.Tier));
+            var rest = new List<GearCatalogEntry>(masterwork);
+            rest.AddRange(ability);
+            rest.RemoveAll(picks.Contains);
+            int missing = Math.Min(RunRules.OFFER_SIZE - picks.Count, rest.Count);
+            picks.AddRange(RandomPicks.Draw(rest, missing, random));
+
+            RandomPicks.Shuffle(picks, random);
+            return ToOffers(picks, entry => 0);
+        }
+
+        /// <summary><see cref="RunRules.MERCHANT_MASTERWORK_PIECES"/> Masterwork pieces, then <see cref="RunRules.MERCHANT_ABILITY_PIECES"/> ability pieces, each at its price.</summary>
+        public GearOffer[] MerchantOffers(SeededRandom random)
+        {
+            List<GearCatalogEntry> picks = RandomPicks.Draw(masterwork, RunRules.MERCHANT_MASTERWORK_PIECES, random);
+            picks.AddRange(RandomPicks.Draw(ability, RunRules.MERCHANT_ABILITY_PIECES, random));
+            return ToOffers(picks, entry => entry.Price);
         }
 
         /// <summary>One unit of the run's classes at any tier, or null when there are none.</summary>
@@ -70,31 +67,18 @@ namespace Autobattler.Run
             return units.Count == 0 ? null : units[random.NextInt(units.Count)];
         }
 
-        /// <summary>Takes units out of the pool at random; when the pool runs dry it is refilled with every unit of the classes.</summary>
-        private List<CatalogEntry> Draw(List<CatalogEntry> pool, int count, SeededRandom random)
+        /// <summary>One normal piece, or null when the catalog has none.</summary>
+        public OwnedGear? RandomNormalGear(SeededRandom random)
         {
-            var picks = new List<CatalogEntry>();
-            for (int i = 0; i < count; i++)
-            {
-                if (pool.Count == 0)
-                {
-                    pool.AddRange(units);
-                }
-
-                int pick = random.NextInt(pool.Count);
-                picks.Add(pool[pick]);
-                pool.RemoveAt(pick);
-            }
-
-            return picks;
+            return normal.Count == 0 ? (OwnedGear?)null : normal[random.NextInt(normal.Count)].Owned;
         }
 
-        private static UnitOffer[] ToOffers(List<CatalogEntry> picks, int rank, Func<CatalogEntry, int> priceOf)
+        private static GearOffer[] ToOffers(List<GearCatalogEntry> picks, Func<GearCatalogEntry, int> priceOf)
         {
-            var offers = new UnitOffer[picks.Count];
+            var offers = new GearOffer[picks.Count];
             for (int i = 0; i < offers.Length; i++)
             {
-                offers[i] = new UnitOffer(picks[i], rank, priceOf(picks[i]));
+                offers[i] = new GearOffer(picks[i], priceOf(picks[i]));
             }
 
             return offers;

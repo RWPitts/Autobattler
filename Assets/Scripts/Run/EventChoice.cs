@@ -34,6 +34,9 @@ namespace Autobattler.Run
 
                         UnitRank = effect.Amount;
                         break;
+                    case EventEffectKind.RandomGear:
+                        GearCount++;
+                        break;
                 }
             }
 
@@ -51,5 +54,8 @@ namespace Autobattler.Run
 
         /// <summary>The rank of the random unit the choice gives, or 0 when it gives none.</summary>
         public int UnitRank { get; }
+
+        /// <summary>How many random normal pieces of gear the choice gives.</summary>
+        public int GearCount { get; }
     }
 }

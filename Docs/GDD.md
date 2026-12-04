@@ -522,8 +522,9 @@ All numbers are placeholders until the QA pass (item 72).
 - **Moving gear:** in prep and on the map, pieces move freely between units, the bench and the Armory, at no cost. A
   piece sells for part of its price. Gear returns to the Armory when its unit dies, is released or is trained away.
   The Armory has no size limit in v1.
-- **Where gear comes from:** the shop shows 4 normal pieces each prep (section 4.1); an elite win offers a pick of 1 of
-  3 higher-end pieces; the merchant sells higher-end pieces; events may give a piece; a Gear face on the Recruit dice
+- **Where gear comes from:** the shop shows 4 normal pieces each prep (section 4.1); an elite win offers a free pick of 1 of
+  3 different higher-end pieces, at least one Masterwork and one ability piece; the merchant sells 2 Masterwork and 2
+  ability pieces at their prices; events may give a random normal piece; a Gear face on the Recruit dice
   gives a random normal piece. Higher-end pieces are **Masterwork** copies of the normal pieces (gold frame, bigger
   numbers) or **ability pieces**, which come only from elites and the merchant.
 - **Normal pieces (9):** general buffs, following TFT's 9 components with lifesteal in place of the emblem piece.
