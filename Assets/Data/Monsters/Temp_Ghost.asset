@@ -15,8 +15,12 @@ MonoBehaviour:
   nameKey: unit.ghost.name
   unitClass: 8
   originKey: 
-  cost: 3
-  bodySprite: {fileID: 21300000, guid: 9c1d283544cb489d953691fdc9ed4fa5, type: 3}
+  tier: 3
+  bodySprite: {fileID: 21300000, guid: ae0415b749d284f40b9fddd1b377469d, type: 3}
+  characterPrefab: {fileID: 6228291181215614878, guid: 0988b64ef1b99ae4cb4a06088d1ca4f4, type: 3}
+  characterScale: 0.5
+  characterFacesLeft: 1
+  portraitSprite: {fileID: 21300000, guid: ae0415b749d284f40b9fddd1b377469d, type: 3}
   maxHp: 620
   attackDamage: 38
   attackDamageType: 1
@@ -36,6 +40,56 @@ MonoBehaviour:
     damageType: 1
     amount: 40
     radius: 1
+    area: 0
+    summonedUnit: {fileID: 0}
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
   effects:
     attackEffect: orb_energy
     attackImpact: impact_energy

@@ -15,8 +15,12 @@ MonoBehaviour:
   nameKey: unit.turtle.name
   unitClass: 8
   originKey: 
-  cost: 2
-  bodySprite: {fileID: 21300000, guid: d976a229692c47ee8b13fc9c716f2e17, type: 3}
+  tier: 2
+  bodySprite: {fileID: 21300000, guid: 8b83d15f22fe689499ee7c26a4ec4244, type: 3}
+  characterPrefab: {fileID: 3252038259482949362, guid: 27d8984650c4fcd4a95e00c20b9166ad, type: 3}
+  characterScale: 0.5
+  characterFacesLeft: 1
+  portraitSprite: {fileID: 21300000, guid: 8b83d15f22fe689499ee7c26a4ec4244, type: 3}
   maxHp: 700
   attackDamage: 26
   attackDamageType: 0
@@ -32,6 +36,54 @@ MonoBehaviour:
   abilityNameKey: 
   abilityTargeting: 0
   abilityEffects: []
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
   effects:
     attackEffect: slash_paladin
     attackImpact: 

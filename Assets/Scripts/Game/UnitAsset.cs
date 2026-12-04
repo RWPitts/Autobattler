@@ -32,6 +32,12 @@ namespace Autobattler
         [SerializeField, Tooltip("The animated character prefab shown on the battle board.")]
         private GameObject characterPrefab;
 
+        [SerializeField, Min(0.1f), Tooltip("The character prefab's size on the board, as a multiple of its own scale (1 for the heroes; bigger art is shrunk to match them).")]
+        private float characterScale = 1f;
+
+        [SerializeField, Tooltip("Tick when the character prefab's art looks left (the monster pack's art does); the board then turns it so it still faces its foes.")]
+        private bool characterFacesLeft;
+
         [SerializeField, Tooltip("The still portrait used in shop cards, bench slots and other UI icons.")]
         private Sprite portraitSprite;
 
@@ -99,7 +105,7 @@ namespace Autobattler
         public string OriginKey => originKey;
         public int Tier => tier;
         public Sprite BodySprite => bodySprite;
-        public GameObject CharacterPrefab => characterPrefab;
+        public CharacterLook Character => new CharacterLook(characterPrefab, characterScale, characterFacesLeft);
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : bodySprite;
 
         /// <summary>The tint for this unit's UI icon: a character portrait shows in its own colours, a plain shape takes the team colour.</summary>

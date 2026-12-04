@@ -209,7 +209,7 @@ namespace Autobattler
             view.name = unit.NameKey + " " + cell.Column + "," + cell.Row;
             UnitDefinition definition = unit.ToDefinition();
             int maxMana = definition.Ability != null ? definition.MaxMana : 0;
-            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, isWounded, unit.CharacterPrefab, facesLeft, unit.PortraitSprite);
+            view.Initialize(unit.BodySprite, color, rank, SimulationRules.ScaleByRank(definition.MaxHp, rank), maxMana, isWounded, unit.Character, facesLeft, unit.PortraitSprite);
             view.Advance(0f);
             unitViews[cell] = view;
             return view;

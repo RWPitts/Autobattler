@@ -6,14 +6,14 @@ namespace Autobattler
     /// <summary>What the battle screen needs to put one unit on the board before its fight.</summary>
     public readonly struct UnitStart
     {
-        public UnitStart(Sprite sprite, Cell cell, bool isWounded = false, UnitEffects effects = default, UnitAsset summons = null, GameObject characterPrefab = null, bool facesLeft = false, Sprite portraitSprite = null)
+        public UnitStart(Sprite sprite, Cell cell, bool isWounded = false, UnitEffects effects = default, UnitAsset summons = null, CharacterLook character = default, bool facesLeft = false, Sprite portraitSprite = null)
         {
             Sprite = sprite;
             Cell = cell;
             IsWounded = isWounded;
             Effects = effects;
             Summons = summons;
-            CharacterPrefab = characterPrefab;
+            Character = character;
             FacesLeft = facesLeft;
             PortraitSprite = portraitSprite != null ? portraitSprite : sprite;
         }
@@ -25,7 +25,7 @@ namespace Autobattler
 
         /// <summary>The battle-only unit this unit can grow during the fight (a treant), which the screen needs a look for; null for most units.</summary>
         public UnitAsset Summons { get; }
-        public GameObject CharacterPrefab { get; }
+        public CharacterLook Character { get; }
         public bool FacesLeft { get; }
         public Sprite PortraitSprite { get; }
     }

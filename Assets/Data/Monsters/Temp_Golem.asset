@@ -14,9 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.golem.name
   unitClass: 8
-  originKey:
-  cost: 3
-  bodySprite: {fileID: 21300000, guid: f045129c47c54ef2a207c7e3454492a6, type: 3}
+  originKey: 
+  tier: 3
+  bodySprite: {fileID: 21300000, guid: 123f6300970fc3143a8b8c5964ee0fb4, type: 3}
+  characterPrefab: {fileID: 3296661359835857684, guid: 84ccd47ae94098f489358e7e865939be, type: 3}
+  characterScale: 0.5
+  characterFacesLeft: 1
+  portraitSprite: {fileID: 21300000, guid: 123f6300970fc3143a8b8c5964ee0fb4, type: 3}
   maxHp: 600
   attackDamage: 28
   attackDamageType: 0
@@ -36,9 +40,59 @@ MonoBehaviour:
     damageType: 0
     amount: 140
     radius: 0
+    area: 0
+    summonedUnit: {fileID: 0}
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
   effects:
     attackEffect: slash_paladin
     attackImpact: 
     abilityCast: aura_sanctuary
-    abilityProjectile:
-    abilityImpact:
+    abilityProjectile: 
+    abilityImpact: 

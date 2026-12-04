@@ -14,9 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.beetle.name
   unitClass: 8
-  originKey:
-  cost: 1
-  bodySprite: {fileID: 21300000, guid: 116b7a104d3247b79645def048eb9e20, type: 3}
+  originKey: 
+  tier: 1
+  bodySprite: {fileID: 21300000, guid: 95cf8e5c72f15f14aad75c836e7a43a8, type: 3}
+  characterPrefab: {fileID: 7208961884514881485, guid: 928a4574f2ddeee4f8a57ab117187c31, type: 3}
+  characterScale: 0.5
+  characterFacesLeft: 1
+  portraitSprite: {fileID: 21300000, guid: 95cf8e5c72f15f14aad75c836e7a43a8, type: 3}
   maxHp: 420
   attackDamage: 18
   attackDamageType: 0
@@ -32,9 +36,57 @@ MonoBehaviour:
   abilityNameKey: 
   abilityTargeting: 0
   abilityEffects: []
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
   effects:
     attackEffect: slash_paladin
     attackImpact: 
     abilityCast: 
-    abilityProjectile:
-    abilityImpact:
+    abilityProjectile: 
+    abilityImpact: 

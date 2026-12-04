@@ -20,6 +20,7 @@ namespace Autobattler
         private static readonly int WALK_STATE_ID = Animator.StringToHash("Walk");
         private static readonly int ATTACK_STATE_ID = Animator.StringToHash("Attack");
         private static readonly int DEAD_STATE_ID = Animator.StringToHash("Dead1");
+        private static readonly int FALLBACK_DEAD_STATE_ID = Animator.StringToHash("Dead");
 
         [Header("Parts")]
         [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size. It needs a material with a Flash Amount property.")]
@@ -27,6 +28,7 @@ namespace Autobattler
 
         private Transform visualRoot;
         private Animator characterAnimator;
+        private int deadStateId = DEAD_STATE_ID;
         private bool followsPlaybackClock;
         private int animationStateId;
         private float animationStart;
@@ -225,7 +227,7 @@ namespace Autobattler
 
         /// <param name="maxMana">The mana needed to cast, or 0 for a unit with no ability (no mana bar).</param>
         /// <param name="isWounded">A Wounded unit shows its mark and starts at half HP.</param>
-        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, bool isWounded = false, GameObject characterPrefab = null, bool facesLeft = false, Sprite portraitSprite = null)
+        public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, bool isWounded = false, CharacterLook character = default, bool facesLeft = false, Sprite portraitSprite = null)
         {
             this.isWounded = isWounded;
             teamColor = color;
@@ -234,17 +236,24 @@ namespace Autobattler
             startPosition = transform.position;
             body.sprite = sprite;
             this.portraitSprite = portraitSprite;
-            if (characterPrefab != null)
+            if (character.Prefab != null)
             {
-                GameObject character = Instantiate(characterPrefab, transform);
-                character.name = "Character";
-                visualRoot = character.transform;
-                visualRestScale = visualRoot.localScale;
+                GameObject characterObject = Instantiate(character.Prefab, transform);
+                characterObject.name = "Character";
+                visualRoot = characterObject.transform;
+                visualRestScale = visualRoot.localScale * character.Scale;
                 visualRestPosition = visualRoot.localPosition;
-                visualRoot.localScale = new Vector3(Mathf.Abs(visualRestScale.x) * (facesLeft ? -1f : 1f), visualRestScale.y, visualRestScale.z);
-                characterAnimator = character.GetComponentInChildren<Animator>();
-                characterRenderers = character.GetComponentsInChildren<SpriteRenderer>(true);
-                characterSortingGroups = character.GetComponentsInChildren<SortingGroup>(true);
+                bool isTurned = facesLeft != character.ArtFacesLeft;
+                visualRoot.localScale = new Vector3(Mathf.Abs(visualRestScale.x) * (isTurned ? -1f : 1f), visualRestScale.y, visualRestScale.z);
+                characterAnimator = characterObject.GetComponentInChildren<Animator>();
+                deadStateId = DeadStateOf(characterAnimator);
+                if (characterAnimator != null)
+                {
+                    // The board times every hit itself; the packs' clip events (some with no function) would only log errors.
+                    characterAnimator.fireEvents = false;
+                }
+                characterRenderers = characterObject.GetComponentsInChildren<SpriteRenderer>(true);
+                characterSortingGroups = characterObject.GetComponentsInChildren<SortingGroup>(true);
                 characterBaseColors = new Color[characterRenderers.Length];
                 characterSortingOffsets = new int[characterRenderers.Length];
                 int baseSortingOrder = characterRenderers.Length > 0 ? characterRenderers[0].sortingOrder : 0;
@@ -487,7 +496,7 @@ namespace Autobattler
             isDying = true;
             deathStart = startTime;
             isMoving = false;
-            PlayAnimation(DEAD_STATE_ID, startTime);
+            PlayAnimation(deadStateId, startTime);
             rootRing.enabled = false;
             glow.enabled = false;
             bars.gameObject.SetActive(false);
@@ -704,6 +713,12 @@ namespace Autobattler
             color = isRaging ? Color.Lerp(color, rageColor, rageTintAmount) : color;
             color = isFrozen ? Color.Lerp(color, freezeColor, freezeTintAmount) : color;
             return isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;
+        }
+
+        /// <summary>The hero characters die with "Dead1", the monster characters with "Dead".</summary>
+        private static int DeadStateOf(Animator animator)
+        {
+            return animator == null || animator.HasState(0, DEAD_STATE_ID) ? DEAD_STATE_ID : FALLBACK_DEAD_STATE_ID;
         }
 
         /// <summary>Starts an Animator state at playback time <paramref name="startTime"/> (on real time, right away, when not following the playback clock).</summary>

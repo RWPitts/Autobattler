@@ -15,8 +15,12 @@ MonoBehaviour:
   nameKey: unit.spider.name
   unitClass: 8
   originKey: 
-  cost: 2
-  bodySprite: {fileID: 21300000, guid: 7be1ab7533e74d9a84204ce6a5f1e143, type: 3}
+  tier: 2
+  bodySprite: {fileID: 21300000, guid: e103fc3b3b2e19c49ad004e92f3498a3, type: 3}
+  characterPrefab: {fileID: 7675985389600683801, guid: 6138e9256ea8b56478eab280f507067c, type: 3}
+  characterScale: 0.5
+  characterFacesLeft: 1
+  portraitSprite: {fileID: 21300000, guid: e103fc3b3b2e19c49ad004e92f3498a3, type: 3}
   maxHp: 440
   attackDamage: 28
   attackDamageType: 1
@@ -36,10 +40,62 @@ MonoBehaviour:
     damageType: 1
     amount: 100
     radius: 0
+    area: 0
+    summonedUnit: {fileID: 0}
   - kind: 4
     damageType: 0
     amount: 60
     radius: 0
+    area: 0
+    summonedUnit: {fileID: 0}
+  firstPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
+  secondPromotion:
+    move:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    mastered:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 0
+      passiveAmount: 0
+    hintKey: 
   effects:
     attackEffect: orb_wind
     attackImpact: impact_wind
