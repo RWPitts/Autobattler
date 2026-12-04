@@ -2067,7 +2067,9 @@ MonoBehaviour:
       gainedTextColor: {r: 1, g: 0.88, b: 0.5, a: 1}
     dice:
       tumbleSeconds: 0.22
-      tumbleStaggerSeconds: 0.05
+      tumbleStaggerSeconds: 0.15
+      teaserSeconds: 0.35
+      teaserDegrees: 300
       tumbleOvershoot: 1.15
       tumbleDegrees: 120
       inputDelaySeconds: 0.15
@@ -2086,6 +2088,23 @@ MonoBehaviour:
       pipPulseScale: 1.6
       nudgeSeconds: 0.3
       nudgeScale: 1.2
+      comboGlowColor: {r: 1, g: 0.84, b: 0.35, a: 0.55}
+      comboGlowSeconds: 0.35
+      comboPulseScale: 1.12
+      linkThickness: 4
+      linkRisePixels: 14
+      linkSeconds: 0.6
+      calloutSeconds: 0.8
+      calloutOvershoot: 1.3
+      calloutRisePixels: 30
+      tripleFlipHalfSeconds: 0.12
+      tripleBurstColor: {r: 1, g: 0.84, b: 0.35, a: 1}
+      tripleBurstCount: 12
+      hitStopSeconds: 0.08
+      tripleShakeSeconds: 0.25
+      tripleShakePixels: 6
+      lockPopSeconds: 0.15
+      lockPopOvershoot: 1.2
   previewSettings:
     targetLines:
       lineWidth: 5
@@ -8352,6 +8371,15 @@ MonoBehaviour:
     volume: 0.5
   - cue: 46
     clip: {fileID: 8300000, guid: 2a5a0248c2350494d99f14782b282b27, type: 3}
+    volume: 0.7
+  - cue: 47
+    clip: {fileID: 8300000, guid: 7ad4e15e3686f4a4bbc1f0ad557f07da, type: 3}
+    volume: 0.6
+  - cue: 48
+    clip: {fileID: 8300000, guid: d41450fbead27e248867cceba4549d42, type: 3}
+    volume: 0.6
+  - cue: 49
+    clip: {fileID: 8300000, guid: 8f224ad883e0a70458648303edbb8821, type: 3}
     volume: 0.7
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05

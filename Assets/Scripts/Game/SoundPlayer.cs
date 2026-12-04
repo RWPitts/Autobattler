@@ -71,7 +71,12 @@ namespace Autobattler
         TreantGrow,
 
         // A pulse of sudden death: a low tick.
-        SuddenDeathTick
+        SuddenDeathTick,
+
+        // Dice that pay: a Hold tag's click, a pair's chime and a triple's jingle.
+        LockClick,
+        PairChime,
+        TripleJingle
     }
 
     /// <summary>

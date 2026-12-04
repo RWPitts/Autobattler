@@ -18,6 +18,7 @@ namespace Autobattler
         private readonly UnitSelection selection;
         private readonly BoardFocus focus;
         private readonly UnitInspector inspector;
+        private readonly DiceTrayView diceTray;
         private int hoveredFace = -1;
         private InspectorSubject? pinned;
 
@@ -33,6 +34,7 @@ namespace Autobattler
             this.selection = selection;
             this.focus = focus;
             this.inspector = inspector;
+            diceTray = dice;
             dice.OnFaceHovered += SetHoveredFace;
         }
 
@@ -85,7 +87,7 @@ namespace Autobattler
 
             if (hoveredFace >= 0 && loop.State.Dice != null)
             {
-                CatalogEntry face = loop.State.Dice.CardAt(hoveredFace);
+                CatalogEntry face = diceTray.ShownCardAt(hoveredFace);
                 if (face != null)
                 {
                     return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.ClaimRankAt(hoveredFace));

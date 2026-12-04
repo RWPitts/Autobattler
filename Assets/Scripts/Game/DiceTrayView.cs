@@ -8,8 +8,10 @@ namespace Autobattler
     /// <summary>
     /// The Recruit dice, in the prep row: 3 dice showing the unit each landed on (click one to claim it, hover one to
     /// inspect it), a Hold toggle under each die, pips for the rolls left, Rethrow and Pass. Dice of a pair or a triple
-    /// are marked. It also plays the tray's own motions: the dice tumbling in, a pip going out, and a nudge when Fight
-    /// would waste rolls.
+    /// are marked. It also plays the tray's own motions: each die tumbling in, a pip going out, and a nudge when Fight
+    /// would waste rolls. While a throw is shown (<see cref="BeginShow"/> to <see cref="EndShow"/>) the dice keep the
+    /// units they showed before a triple raised them and no combo is marked, and a press on the prep screen asks for
+    /// the show to settle instead of acting on the tray.
     /// </summary>
     public sealed class DiceTrayView
     {
@@ -31,6 +33,8 @@ namespace Autobattler
         private readonly Face[] faces = new Face[RunRules.DICE_COUNT];
         private readonly Button[] lockButtons = new Button[RunRules.DICE_COUNT];
         private readonly IVisualElementScheduledItem[] tumbles = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
+        private readonly Action[] landings = new Action[RunRules.DICE_COUNT];
+        private readonly bool[] showsBase = new bool[RunRules.DICE_COUNT];
         private readonly VisualElement rolls;
         private readonly Label rollsLabel;
         private readonly VisualElement[] pips = new VisualElement[MAX_PIPS];
@@ -38,12 +42,15 @@ namespace Autobattler
         private readonly Button passButton;
         private int pipCount;
         private float inputOpensAt;
+        private bool isShowing;
+        private bool areCombosShown = true;
 
         public DiceTrayView(VisualElement root, BattleFlow loop, PrepCommands commands, DiceFeedbackSettings settings)
         {
             this.loop = loop;
             this.settings = settings;
             tray = root.Q("dice-tray");
+            root.RegisterCallback<PointerDownEvent>(HandlePressDuringShow, TrickleDown.TrickleDown);
 
             for (int i = 0; i < faces.Length; i++)
             {
@@ -82,15 +89,108 @@ namespace Autobattler
         /// <summary>Raised with the die the pointer is over, and with -1 when it leaves a die.</summary>
         public event Action<int> OnFaceHovered;
 
+        /// <summary>Raised when the player presses anywhere on the prep screen while a throw is shown: the show should land at once.</summary>
+        public event Action OnSettleRequested;
+
         public VisualElement RethrowButton => rethrowButton;
 
         /// <summary>The rolls-left pips and their line, which shake when a dice action is refused for lack of rolls.</summary>
         public VisualElement RollsElement => rolls;
 
+        /// <summary>The whole tray: dice, pips, Rethrow and Pass.</summary>
+        public VisualElement TrayElement => tray;
+
         /// <summary>Where a die is on the panel.</summary>
         public Rect DieRect(int die)
         {
             return faces[die].Button.worldBound;
+        }
+
+        /// <summary>A die (0 to 2) itself, for motions of its own.</summary>
+        public VisualElement DieElement(int die)
+        {
+            return faces[die].Button;
+        }
+
+        /// <summary>The Hold tag under a die (0 to 2).</summary>
+        public VisualElement LockButton(int die)
+        {
+            return lockButtons[die];
+        }
+
+        /// <summary>The unit a die (0 to 2) shows right now: during a triple's show, the unit before it was raised.</summary>
+        public CatalogEntry ShownCardAt(int die)
+        {
+            DiceTray dice = loop.State.Dice;
+            return showsBase[die] ? dice.BaseCardAt(die) : dice.CardAt(die);
+        }
+
+        /// <summary>A throw starts to be shown: the dice show their units before any triple raised them, no combo is marked and the tray takes no click until <see cref="EndShow"/>.</summary>
+        public void BeginShow()
+        {
+            for (int i = 0; i < faces.Length; i++)
+            {
+                StopTumble(i);
+                landings[i] = null;
+                showsBase[i] = true;
+            }
+
+            isShowing = true;
+            areCombosShown = false;
+            Refresh();
+        }
+
+        /// <summary>The show is over: the tray takes clicks again after a moment, so the click that settled it can't also claim.</summary>
+        public void EndShow()
+        {
+            isShowing = false;
+            inputOpensAt = Time.realtimeSinceStartup + settings.InputDelaySeconds;
+        }
+
+        /// <summary>A die tumbles in: it grows from nothing while turning <paramref name="degrees"/> back to upright, and <paramref name="landed"/> is called as it lands (or when <see cref="LandAll"/> lands it early).</summary>
+        public void Tumble(int die, float delaySeconds, float seconds, float degrees, Action landed)
+        {
+            StopTumble(die);
+            VisualElement element = faces[die].Button;
+            element.style.scale = new Scale(Vector3.zero);
+            landings[die] = landed;
+            tumbles[die] = PanelTween.Run(
+                element,
+                seconds,
+                progress =>
+                {
+                    element.style.scale = new Scale(Vector3.one * Easing.Pop(progress, settings.TumbleOvershoot));
+                    element.style.rotate = new Rotate(new Angle(degrees * (1f - Easing.OutCubic(progress)), AngleUnit.Degree));
+                },
+                () => Land(die),
+                delaySeconds);
+        }
+
+        /// <summary>Every die still tumbling lands at once.</summary>
+        public void LandAll()
+        {
+            for (int i = 0; i < faces.Length; i++)
+            {
+                if (landings[i] != null)
+                {
+                    StopTumble(i);
+                    Land(i);
+                }
+            }
+        }
+
+        /// <summary>The dice of a pair or a triple get their marks.</summary>
+        public void ShowCombos()
+        {
+            areCombosShown = true;
+            Refresh();
+        }
+
+        /// <summary>A die (0 to 2) shows its unit as the throw left it: one tier higher on a triple.</summary>
+        public void ShowRaised(int die)
+        {
+            showsBase[die] = false;
+            ShowFace(faces[die], ShownCardAt(die));
         }
 
         /// <summary>A new prep is showing: the pips count its rolls from here.</summary>
@@ -106,8 +206,8 @@ namespace Autobattler
 
             for (int i = 0; i < faces.Length; i++)
             {
-                ShowFace(faces[i], dice.CardAt(i));
-                ShowCombo(faces[i].Button, dice.ComboAt(i));
+                ShowFace(faces[i], ShownCardAt(i));
+                ShowCombo(faces[i].Button, areCombosShown ? dice.ComboAt(i) : DiceCombo.None);
                 ShowLock(lockButtons[i], dice, i);
             }
 
@@ -124,44 +224,13 @@ namespace Autobattler
             passButton.EnableInClassList(OFF_CLASS, !hasRolls);
         }
 
-        /// <summary>The dice that show a new unit (not the held ones) tumble in one after another, and the tray ignores clicks for a moment so a double click can't claim twice.</summary>
-        public void TumbleIn()
-        {
-            inputOpensAt = Time.realtimeSinceStartup + settings.InputDelaySeconds;
-            for (int i = 0; i < faces.Length; i++)
-            {
-                tumbles[i]?.Pause();
-                Button die = faces[i].Button;
-                if (die.ClassListContains(EMPTY_CLASS) || loop.State.Dice.IsLocked(i))
-                {
-                    continue;
-                }
-
-                die.style.scale = new Scale(Vector3.zero);
-                tumbles[i] = PanelTween.Run(
-                    die,
-                    settings.TumbleSeconds,
-                    progress =>
-                    {
-                        die.style.scale = new Scale(Vector3.one * Easing.Pop(progress, settings.TumbleOvershoot));
-                        die.style.rotate = new Rotate(new Angle(settings.TumbleDegrees * (1f - Easing.OutCubic(progress)), AngleUnit.Degree));
-                    },
-                    () =>
-                    {
-                        die.style.scale = StyleKeyword.Null;
-                        die.style.rotate = StyleKeyword.Null;
-                    },
-                    i * settings.TumbleStaggerSeconds);
-            }
-        }
-
         /// <summary>Copies of the units the dice show now, laid over their icons, to animate away once the dice change. A die with no unit gives null.</summary>
         public VisualElement[] CopyFaceIcons(PanelEffects effects)
         {
             var copies = new VisualElement[faces.Length];
             for (int i = 0; i < faces.Length; i++)
             {
-                CatalogEntry entry = loop.State.Dice.CardAt(i);
+                CatalogEntry entry = ShownCardAt(i);
                 if (entry != null)
                 {
                     UnitAsset asset = loop.Catalog.Get(entry.Id);
@@ -191,10 +260,49 @@ namespace Autobattler
 
         private void WhenInputOpen(Action action)
         {
+            if (isShowing)
+            {
+                OnSettleRequested?.Invoke();
+                return;
+            }
+
             if (Time.realtimeSinceStartup >= inputOpensAt)
             {
                 action();
             }
+        }
+
+        /// <summary>A press anywhere on prep during a show settles it; a press on the tray itself does nothing more.</summary>
+        private void HandlePressDuringShow(PointerDownEvent evt)
+        {
+            if (!isShowing)
+            {
+                return;
+            }
+
+            OnSettleRequested?.Invoke();
+            if (evt.target is VisualElement target && (target == tray || tray.Contains(target)))
+            {
+                evt.StopPropagation();
+            }
+        }
+
+        private void StopTumble(int die)
+        {
+            tumbles[die]?.Pause();
+            tumbles[die] = null;
+            faces[die].Button.style.scale = StyleKeyword.Null;
+            faces[die].Button.style.rotate = StyleKeyword.Null;
+        }
+
+        private void Land(int die)
+        {
+            Action landed = landings[die];
+            landings[die] = null;
+            tumbles[die] = null;
+            faces[die].Button.style.scale = StyleKeyword.Null;
+            faces[die].Button.style.rotate = StyleKeyword.Null;
+            landed?.Invoke();
         }
 
         private string RollsText(int rollsLeft)

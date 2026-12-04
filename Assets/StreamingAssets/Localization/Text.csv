@@ -310,6 +310,9 @@ dice.tip.pair,Pair! Claim either matching die for +1 rank
 dice.tip.triple,"Triple! One tier higher, +1 rank, and the claim keeps your roll"
 dice.error.cannot_hold,That die can't be held now
 dice.error.last_free_die,Leave one die free to throw
+dice.callout.pair,Pair!
+dice.callout.triple,Triple!
+dice.rank_bonus,+1 rank
 hint.claim_face,Claim a unit from the dice
 inspector.dice_face,Free to claim
 ability.effect.swap,swap cells with the target

@@ -87,10 +87,16 @@ namespace Autobattler
             return result;
         }
 
-        /// <summary>Holds a Recruit die for the next rethrow, or lets go of it. It throws nothing, so the dice's throw effects stay out of it.</summary>
+        /// <summary>Holds a Recruit die for the next rethrow, or lets go of it. It throws nothing, so only the Hold tag answers it.</summary>
         public PrepResult ToggleLock(int die)
         {
-            return Report(state.ToggleLock(die));
+            PrepResult result = Report(state.ToggleLock(die));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Dice.LockToggled(die);
+            }
+
+            return result;
         }
 
         /// <summary>Spends a roll to throw the dice again for free.</summary>

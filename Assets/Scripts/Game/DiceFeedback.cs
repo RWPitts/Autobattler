@@ -12,8 +12,14 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Real seconds one die takes to tumble in on a throw.")]
         private float tumbleSeconds = 0.22f;
 
-        [SerializeField, Min(0f), Tooltip("Real seconds between one die starting its tumble and the next one starting.")]
-        private float tumbleStaggerSeconds = 0.05f;
+        [SerializeField, Min(0f), Tooltip("Real seconds between one die landing and the next one landing (they land one by one, in order).")]
+        private float tumbleStaggerSeconds = 0.15f;
+
+        [SerializeField, Min(0f), Tooltip("Extra real seconds the last die tumbles when it could still make a pair or a triple: the suspense.")]
+        private float teaserSeconds = 0.35f;
+
+        [SerializeField, Tooltip("How far, in degrees, that last die turns while it keeps the player waiting.")]
+        private float teaserDegrees = 300f;
 
         [SerializeField, Min(1f), Tooltip("How far past its size a die swells as it lands (1.15 is 15 percent).")]
         private float tumbleOvershoot = 1.15f;
@@ -69,6 +75,57 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("How much bigger the rolls-left pips swell for that nudge.")]
         private float nudgeScale = 1.2f;
 
+        [SerializeField, Tooltip("Colour of the glow over the dice of a pair or a triple once they have landed.")]
+        private Color comboGlowColor = new Color(1f, 0.84f, 0.35f, 0.55f);
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds that glow takes to fade, and the dice of the combo take to swell and settle.")]
+        private float comboGlowSeconds = 0.35f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger the dice of a combo swell (1.12 is 12 percent); a triple's dice flip back with this pop.")]
+        private float comboPulseScale = 1.12f;
+
+        [SerializeField, Min(1f), Tooltip("Thickness in pixels of the gold bracket that joins the dice of a combo.")]
+        private float linkThickness = 4f;
+
+        [SerializeField, Min(0f), Tooltip("How far above the dice, in pixels, the bracket runs.")]
+        private float linkRisePixels = 14f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the bracket stays before it fades.")]
+        private float linkSeconds = 0.6f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the 'Pair!' or 'Triple!' callout lives: it pops, rises and fades.")]
+        private float calloutSeconds = 0.8f;
+
+        [SerializeField, Min(1f), Tooltip("How far past its size the callout pops in (1.3 is 30 percent).")]
+        private float calloutOvershoot = 1.3f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, the callout rises while it fades.")]
+        private float calloutRisePixels = 30f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a triple's die takes to turn edge-on (and again to turn back) as it shows the unit one tier higher.")]
+        private float tripleFlipHalfSeconds = 0.12f;
+
+        [SerializeField, Tooltip("Colour of the burst from each die of a triple as it turns to the higher tier.")]
+        private Color tripleBurstColor = new Color(1f, 0.84f, 0.35f, 1f);
+
+        [SerializeField, Min(0), Tooltip("How many sparks burst from each die of a triple.")]
+        private int tripleBurstCount = 12;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds the triple's dice hold edge-on before turning back: the hit-stop.")]
+        private float hitStopSeconds = 0.08f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the dice tray shakes on a triple.")]
+        private float tripleShakeSeconds = 0.25f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, the dice tray shakes on a triple.")]
+        private float tripleShakePixels = 6f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a Hold tag pops when it is pressed.")]
+        private float lockPopSeconds = 0.15f;
+
+        [SerializeField, Min(1f), Tooltip("How far past its size the Hold tag pops (1.2 is 20 percent).")]
+        private float lockPopOvershoot = 1.2f;
+
         public float TumbleSeconds => tumbleSeconds;
         public float TumbleStaggerSeconds => tumbleStaggerSeconds;
         public float TumbleOvershoot => tumbleOvershoot;
@@ -89,16 +146,38 @@ namespace Autobattler
         public float PipPulseScale => pipPulseScale;
         public float NudgeSeconds => nudgeSeconds;
         public float NudgeScale => nudgeScale;
+        public float TeaserSeconds => teaserSeconds;
+        public float TeaserDegrees => teaserDegrees;
+        public Color ComboGlowColor => comboGlowColor;
+        public float ComboGlowSeconds => comboGlowSeconds;
+        public float ComboPulseScale => comboPulseScale;
+        public float LinkThickness => linkThickness;
+        public float LinkRisePixels => linkRisePixels;
+        public float LinkSeconds => linkSeconds;
+        public float CalloutSeconds => calloutSeconds;
+        public float CalloutOvershoot => calloutOvershoot;
+        public float CalloutRisePixels => calloutRisePixels;
+        public float TripleFlipHalfSeconds => tripleFlipHalfSeconds;
+        public Color TripleBurstColor => tripleBurstColor;
+        public int TripleBurstCount => tripleBurstCount;
+        public float HitStopSeconds => hitStopSeconds;
+        public float TripleShakeSeconds => tripleShakeSeconds;
+        public float TripleShakePixels => tripleShakePixels;
+        public float LockPopSeconds => lockPopSeconds;
+        public float LockPopOvershoot => lockPopOvershoot;
     }
 
     /// <summary>
-    /// The juice of the Recruit dice. A throw: the dice tumble in with a shuffle and a puff of dust. A claim: the die
-    /// flashes and its unit flies to the bench, landing with a thud. A pass: the units drop away with a soft click.
-    /// A rethrow: the button pops with a coin sound and the old units spin away. A used roll's pip swells as it goes out.
-    /// Copies of the units showing are taken just before each dice action, since the state throws again at once.
+    /// The juice of the Recruit dice. A throw: a shuffle, then the <see cref="DiceThrowShow"/>. A claim: the die
+    /// flashes and its unit flies to the bench, landing with a thud; a pair's or triple's unit carries a "+1 rank" tag.
+    /// A pass: the units drop away with a soft click. A rethrow: the button pops with a coin sound and the old units
+    /// spin away. A Hold tag pops with a click. A used roll's pip swells as it goes out. Copies of the units showing
+    /// (and their combos) are taken just before each dice action, since the state throws again at once.
     /// </summary>
     public sealed class DiceFeedback : IDisposable
     {
+        private const string RANK_TAG_CLASS = "dice-rank-tag";
+
         private readonly BattleFlow loop;
         private readonly PrepState state;
         private readonly PanelEffects effects;
@@ -107,6 +186,8 @@ namespace Autobattler
         private readonly SlotViews views;
         private readonly SoundPlayer sounds;
         private readonly DiceFeedbackSettings settings;
+        private readonly DiceThrowShow show;
+        private readonly DiceCombo[] outgoingCombos = new DiceCombo[RunRules.DICE_COUNT];
         private VisualElement[] outgoing;
         private Slot? joined;
 
@@ -120,6 +201,7 @@ namespace Autobattler
             this.views = views;
             this.sounds = sounds;
             this.settings = settings;
+            show = new DiceThrowShow(state, tray, effects, sounds, settings);
             state.OnUnitJoined += HandleUnitJoined;
             state.OnFaceClaimed += HandleFaceClaimed;
             state.OnRollPassed += HandleRollPassed;
@@ -145,6 +227,10 @@ namespace Autobattler
         {
             DiscardOutgoing();
             outgoing = tray.CopyFaceIcons(effects);
+            for (int die = 0; die < outgoingCombos.Length; die++)
+            {
+                outgoingCombos[die] = state.Dice.ComboAt(die);
+            }
         }
 
         /// <summary>The dice action was refused: the copies are not needed.</summary>
@@ -157,6 +243,13 @@ namespace Autobattler
         {
             sounds.Play(SoundCue.Coin);
             shop.PopButton(tray.RethrowButton);
+        }
+
+        /// <summary>A die was held or let go of: its Hold tag pops with a click.</summary>
+        public void LockToggled(int die)
+        {
+            sounds.Play(SoundCue.LockClick);
+            PanelMotion.Pop(tray.LockButton(die), settings.LockPopSeconds, settings.LockPopOvershoot);
         }
 
         private void HandleUnitJoined(Slot slot)
@@ -172,7 +265,7 @@ namespace Autobattler
             if (ghost != null && joined.HasValue)
             {
                 outgoing[die] = null;
-                FlyToBench(ghost, joined.Value);
+                FlyToBench(ghost, joined.Value, outgoingCombos[die] != DiceCombo.None);
             }
 
             ReleaseOutgoing(Drop);
@@ -204,23 +297,25 @@ namespace Autobattler
                 return;
             }
 
-            tray.TumbleIn();
             sounds.Play(SoundCue.Shuffle);
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Rect area = tray.DieRect(die);
-                effects.Burst(new Vector2(area.center.x, area.yMax), settings.DustColor, settings.DustCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
-            }
+            show.Play();
         }
 
-        /// <summary>The claimed unit's copy flies from its die to its bench slot, which stays empty until it lands.</summary>
-        private void FlyToBench(VisualElement ghost, Slot slot)
+        /// <summary>The claimed unit's copy flies from its die to its bench slot, which stays empty until it lands; a combo's unit carries a "+1 rank" tag above it.</summary>
+        private void FlyToBench(VisualElement ghost, Slot slot, bool hasRankBonus)
         {
+            Label rankTag = hasRankBonus ? RankTag() : null;
             Rect from = new Rect(ghost.style.left.value.value, ghost.style.top.value.value, ghost.style.width.value.value, ghost.style.height.value.value);
             Rect slotRect = views.RectOf(slot);
             float size = Mathf.Min(slotRect.width, slotRect.height) * 0.7f;
             Rect to = new Rect(slotRect.center.x - size / 2f, slotRect.center.y - size / 2f, size, size);
             views.SetHeld(slot, true);
+            if (rankTag != null)
+            {
+                rankTag.style.left = from.center.x;
+                rankTag.style.top = from.yMin;
+            }
+
             PanelTween.Run(
                 ghost,
                 settings.ClaimFlySeconds,
@@ -231,14 +326,34 @@ namespace Autobattler
                     ghost.style.top = Mathf.Lerp(from.y, to.y, eased);
                     ghost.style.width = Mathf.Lerp(from.width, to.width, eased);
                     ghost.style.height = Mathf.Lerp(from.height, to.height, eased);
+                    if (rankTag != null)
+                    {
+                        rankTag.style.left = Mathf.Lerp(from.center.x, to.center.x, eased);
+                        rankTag.style.top = Mathf.Lerp(from.yMin, to.yMin, eased);
+                    }
                 },
                 () =>
                 {
+                    if (rankTag != null)
+                    {
+                        effects.Discard(rankTag);
+                    }
+
                     effects.Release(ghost);
                     views.SetHeld(slot, false);
                     views.Pop(slot);
                     sounds.Play(SoundCue.Thud);
                 });
+        }
+
+        /// <summary>The "+1 rank" tag, centred on its point (its left and top) and drawn above the flying unit.</summary>
+        private Label RankTag()
+        {
+            var rankTag = new Label(GameText.Get("dice.rank_bonus"));
+            rankTag.AddToClassList(RANK_TAG_CLASS);
+            effects.Adopt(rankTag);
+            rankTag.style.translate = new Translate(Length.Percent(-50f), Length.Percent(-100f));
+            return rankTag;
         }
 
         private void Drop(VisualElement copy)

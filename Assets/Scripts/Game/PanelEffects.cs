@@ -116,6 +116,31 @@ namespace Autobattler
             PanelTween.Run(flash, seconds, progress => flash.style.opacity = 1f - progress, () => Recycle(flash));
         }
 
+        /// <summary>
+        /// A word over <paramref name="center"/> ("Pair!") styled by <paramref name="ussClass"/>: it pops in to
+        /// <paramref name="overshoot"/> times its size, rises <paramref name="risePixels"/> and fades over
+        /// <paramref name="seconds"/>. The class should centre the label on its point (translate -50% -50%).
+        /// </summary>
+        public void Callout(Vector2 center, string text, string ussClass, float seconds, float overshoot, float risePixels)
+        {
+            const float POP_SHARE = 0.3f;
+            const float FADE_FROM = 0.6f;
+            var label = new Label(text);
+            label.AddToClassList(ussClass);
+            Adopt(label);
+            label.style.left = center.x;
+            PanelTween.Run(
+                label,
+                seconds,
+                progress =>
+                {
+                    label.style.top = center.y - risePixels * Easing.OutCubic(progress);
+                    label.style.scale = new Scale(Vector3.one * Easing.Pop(progress / POP_SHARE, overshoot));
+                    label.style.opacity = 1f - Mathf.Clamp01((progress - FADE_FROM) / (1f - FADE_FROM));
+                },
+                () => Discard(label));
+        }
+
         /// <summary>A copy of a unit's shape over <paramref name="area"/>, for the caller to move and fade. Give it back with <see cref="Release"/>.</summary>
         public VisualElement Ghost(Rect area, Sprite sprite, Color tint)
         {

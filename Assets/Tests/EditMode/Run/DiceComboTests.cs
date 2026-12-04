@@ -333,5 +333,73 @@ namespace Autobattler.Run.Tests
             Assert.That(restored.Dice.IsTriple, Is.True);
             Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)));
         }
+
+        [Test]
+        public void WithoutATripleTheBaseUnitIsTheUnitShown()
+        {
+            PrepState prep = PairPrep();
+
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
+            {
+                Assert.That(prep.Dice.BaseCardAt(die), Is.SameAs(prep.Dice.CardAt(die)));
+            }
+        }
+
+        [Test]
+        public void ATriplesBaseUnitsAreOneTierLowerOfTheSameClass()
+        {
+            PrepState prep = TriplePrep();
+
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
+            {
+                Assert.That(prep.Dice.BaseCardAt(die).Class, Is.EqualTo(prep.Dice.CardAt(die).Class));
+                Assert.That(prep.Dice.BaseCardAt(die).Tier, Is.EqualTo(prep.Dice.CardAt(die).Tier - 1));
+            }
+        }
+
+        [Test]
+        public void ATripleOfTopTierUnitsHasTopTierBaseUnits()
+        {
+            PrepState prep = TriplePrep(UniformCatalog(RunRules.TIERS));
+
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
+            {
+                Assert.That(prep.Dice.BaseCardAt(die).Tier, Is.EqualTo(RunRules.TIERS));
+            }
+        }
+
+        [Test]
+        public void ADieWithAFaceOfAHeldDiesClassCanComplete()
+        {
+            // Die 1 shows class 1 except one face of class 0, die 0's class.
+            int[] faces = DieClasses(0, 1, 2);
+            faces[RunRules.DIE_FACES + 3] = 0;
+            PrepState prep = PrepWithFaces(faces);
+            Assert.That(prep.Dice.CanComplete(1), Is.False, "dice 0 and 2 differ and none is held");
+
+            Lock(prep, 0);
+
+            Assert.That(prep.Dice.CanComplete(1), Is.True);
+        }
+
+        [Test]
+        public void ADieWithAFaceOfTheOtherDicesPairCanComplete()
+        {
+            int[] faces = DieClasses(0, 0, 1);
+            faces[2 * RunRules.DIE_FACES] = 0;
+            PrepState prep = PrepWithFaces(faces);
+
+            Assert.That(prep.Dice.CanComplete(2), Is.True);
+        }
+
+        [Test]
+        public void ADieWithoutAMatchingFaceCannotComplete()
+        {
+            PrepState prep = PairPrep();
+            Lock(prep, 2);
+
+            Assert.That(prep.Dice.CanComplete(2), Is.False, "die 2 has only class 1 faces");
+            Assert.That(prep.Dice.CanComplete(0), Is.False, "die 0 has only class 0 faces; die 2 holds class 1");
+        }
     }
 }

@@ -92,7 +92,7 @@
     display: none;
 }
 
-/* A die of a pair or a triple: a plain gold border for now (the show comes with the dice feedback). */
+/* A die of a pair or a triple: a gold border, put on once the dice have landed. */
 .die--pair {
     border-color: var(--gold);
 }
@@ -173,4 +173,44 @@
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
     white-space: normal;
+}
+
+/* The throw as a show, drawn in the effects layer: a gold bracket over the dice of a pair or a triple, the callout
+   above it, and the "+1 rank" tag that rides with a combo's claimed unit to the bench. */
+.dice-link {
+    border-top-width: 4px;
+    border-left-width: 4px;
+    border-right-width: 4px;
+    border-color: var(--gold);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+}
+
+.dice-callout,
+.dice-callout--triple {
+    font-size: 40px;
+    color: var(--gold-hi);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 2px;
+    -unity-text-outline-color: var(--ink);
+    white-space: nowrap;
+    translate: -50% -50%;
+}
+
+.dice-callout--triple {
+    font-size: 56px;
+}
+
+.dice-rank-tag {
+    font-size: 22px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+    padding: 0 8px;
+    background-color: var(--gold);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 8px;
 }

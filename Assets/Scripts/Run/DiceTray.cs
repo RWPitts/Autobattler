@@ -17,6 +17,7 @@ namespace Autobattler.Run
         private readonly SeededRandom random;
         private readonly RecruitDie[] dice = new RecruitDie[RunRules.DICE_COUNT];
         private readonly CatalogEntry[] throwCards = new CatalogEntry[RunRules.DICE_COUNT];
+        private readonly CatalogEntry[] baseCards = new CatalogEntry[RunRules.DICE_COUNT];
         private readonly int[] throwFaces = new int[RunRules.DICE_COUNT];
         private readonly bool[] locks = new bool[RunRules.DICE_COUNT];
 
@@ -57,6 +58,29 @@ namespace Autobattler.Run
         public CatalogEntry CardAt(int die)
         {
             return throwCards[die];
+        }
+
+        /// <summary>The unit a die (0 to 2) showed before a triple raised it a tier; the same as <see cref="CardAt"/> without a triple.</summary>
+        public CatalogEntry BaseCardAt(int die)
+        {
+            return baseCards[die];
+        }
+
+        /// <summary>
+        /// Whether a die (0 to 2) has a face that would make a combo with the dice as they lie: the class of a held die,
+        /// or the class both other dice showed when they match.
+        /// </summary>
+        public bool CanComplete(int die)
+        {
+            for (int face = 0; face < RunRules.DIE_FACES; face++)
+            {
+                if (Completes(die, dice[die].FaceAt(face)))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>The face (0 to 5 on its die) a die landed on in the current throw.</summary>
@@ -200,6 +224,7 @@ namespace Autobattler.Run
                 }
             }
 
+            throwCards.CopyTo(baseCards, 0);
             if (IsTriple)
             {
                 UpgradeTriple();
@@ -210,6 +235,7 @@ namespace Autobattler.Run
         internal void Restore(CatalogEntry[] cards, int[] faces, int rollsLeft)
         {
             cards.CopyTo(throwCards, 0);
+            cards.CopyTo(baseCards, 0);
             faces.CopyTo(throwFaces, 0);
             RollsLeft = rollsLeft;
             Array.Clear(locks, 0, locks.Length);
@@ -218,6 +244,26 @@ namespace Autobattler.Run
         private UnitClass ThrownClass(int die)
         {
             return dice[die].FaceAt(throwFaces[die]);
+        }
+
+        private bool Completes(int die, UnitClass unitClass)
+        {
+            int first = (die + 1) % RunRules.DICE_COUNT;
+            int second = (die + 2) % RunRules.DICE_COUNT;
+            if (throwCards[first] != null && throwCards[second] != null && ThrownClass(first) == unitClass && ThrownClass(second) == unitClass)
+            {
+                return true;
+            }
+
+            for (int other = 0; other < RunRules.DICE_COUNT; other++)
+            {
+                if (other != die && locks[other] && ThrownClass(other) == unitClass)
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         private int LockedCount()
@@ -256,6 +302,7 @@ namespace Autobattler.Run
 
             Array.Clear(locks, 0, locks.Length);
             Array.Clear(throwCards, 0, throwCards.Length);
+            Array.Clear(baseCards, 0, baseCards.Length);
             Array.Clear(throwFaces, 0, throwFaces.Length);
         }
     }
