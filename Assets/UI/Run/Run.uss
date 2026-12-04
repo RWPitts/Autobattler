@@ -169,7 +169,7 @@
 .map-canvas {
     position: absolute;
     flex-shrink: 0;
-    background-image: url("../../Art/Map/Temp_Realm_Wildwood.png");
+    background-image: url("../../Art/Map/Realm_Wildwood.png");
     -unity-background-scale-mode: stretch-to-fill;
 }
 
