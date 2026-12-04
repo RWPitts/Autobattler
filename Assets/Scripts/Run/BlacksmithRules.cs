@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Autobattler.Simulation;
 
 namespace Autobattler.Run
@@ -65,6 +66,26 @@ namespace Autobattler.Run
             }
 
             prep.NotifyUnitsChanged();
+        }
+
+        /// <summary>The location of every piece the player owns: the Armory in order, then each unit's worn gear (bench, then board).</summary>
+        public static List<GearLocation> AllLocations(PrepState prep)
+        {
+            var locations = new List<GearLocation>();
+            for (int i = 0; i < prep.Armory.Pieces.Count; i++)
+            {
+                locations.Add(GearLocation.InArmory(i));
+            }
+
+            foreach ((Slot slot, OwnedUnit unit) in prep.Roster.Occupied())
+            {
+                for (int i = 0; i < unit.Gear.Count; i++)
+                {
+                    locations.Add(GearLocation.Worn(slot, i));
+                }
+            }
+
+            return locations;
         }
 
         /// <summary>The piece at a location, or null when there is none (no such index, or no unit in the slot).</summary>

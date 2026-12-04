@@ -125,6 +125,17 @@ stop.blacksmith,Blacksmith
 stop.hint.blacksmith,"Combine two pieces of gear into one, or melt two down for a new one."
 blacksmith.error.same_piece,Pick two different pieces
 blacksmith.error.cannot_combine,Only normal pieces can be combined
+blacksmith.error.pick_two,Pick two pieces first
+blacksmith.title,Blacksmith
+blacksmith.subtitle,"Pick two pieces. Combine two normal pieces into one, or sacrifice any two for a new normal piece. The new piece takes the first pick's place."
+blacksmith.combine,Combine ({0}g)
+blacksmith.sacrifice,Sacrifice
+blacksmith.leave,Leave
+blacksmith.armory,In the Armory
+blacksmith.worn_by,Worn by {0}
+blacksmith.pick_first,1st
+blacksmith.pick_second,2nd
+blacksmith.empty,You have no gear to work on.
 preview.title_fight,Fight
 preview.title_elite,Elite team
 preview.title_boss,The boss waits here
@@ -607,3 +618,4 @@ gear.combined.warding_cloak.whetstone.name,Duelist's Cape
 gear.combined.whetstone.whetstone.name,Deathmark Hone
 gear.tag.masterwork,Masterwork
 gear.tag.ability,Ability piece
+gear.tag.combined,Combined

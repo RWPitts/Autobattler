@@ -473,6 +473,18 @@ namespace Autobattler.Run
             return Phase != RunPhase.Blacksmith ? RunResult.WrongPhase : BlacksmithRules.CheckSacrifice(Prep, first, second);
         }
 
+        /// <summary>The location of every piece the player owns, for the blacksmith: the Armory in order, then the worn gear.</summary>
+        public List<GearLocation> GearLocations()
+        {
+            return BlacksmithRules.AllLocations(Prep);
+        }
+
+        /// <summary>The piece at a location, or null when there is none.</summary>
+        public OwnedGear? GearAt(GearLocation location)
+        {
+            return BlacksmithRules.PieceAt(Prep, location);
+        }
+
         /// <summary>Leaves the blacksmith and returns to the map.</summary>
         public RunResult LeaveBlacksmith()
         {

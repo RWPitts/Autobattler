@@ -238,6 +238,23 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Prep.Armory.Pieces, Is.EqualTo(new[] { Blade, Mail }));
         }
 
+        [Test]
+        public void GearLocationsListTheArmoryThenEveryWornPieceWithItsPiece()
+        {
+            RunState run = AtBlacksmith();
+            PlaceUnit(run, Slot.Bench(1)).Wear(Mail);
+            PlaceUnit(run, Slot.Bench(3)).Wear(Charm);
+            PlaceUnit(run, Slot.Bench(2));
+            AddGear(run, Blade, MasterBlade);
+
+            List<GearLocation> locations = run.GearLocations();
+
+            Assert.That(locations, Is.EqualTo(new[] { Armory(0), Armory(1), Worn(1, 0), Worn(3, 0) }));
+            Assert.That(locations.Select(location => run.GearAt(location)), Is.EqualTo(new OwnedGear?[] { Blade, MasterBlade, Mail, Charm }));
+            Assert.That(run.GearAt(Worn(0, 0)), Is.Null);
+            Assert.That(run.GearAt(Worn(2, 0)), Is.Null);
+        }
+
         // Sacrifice
 
         [Test]

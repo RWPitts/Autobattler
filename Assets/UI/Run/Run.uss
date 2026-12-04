@@ -463,10 +463,9 @@
     background-image: url("../../Art/Map/Stop_Merchant.png");
 }
 
-/* Stand-in until the blacksmith's own icon and panel (hand-off 5.5 B): the merchant's picture. */
 .stop--blacksmith .stop-place,
 .stop--blacksmith .legend-icon {
-    background-image: url("../../Art/Map/Stop_Merchant.png");
+    background-image: url("../../Art/Map/Temp_Stop_Blacksmith.png");
 }
 
 .stop--camp .stop-place,
@@ -989,7 +988,8 @@
     flex-wrap: wrap;
 }
 
-.forge-unit {
+/* Beside .carve-class (which sets a lower height later in the file), so both classes are named. */
+.carve-class.forge-unit {
     height: 84px;
     margin-bottom: 12px;
     padding-top: 6px;
@@ -1121,7 +1121,7 @@
 /* Merchant and elite reward */
 
 .offer-panel-card {
-    width: 1000px;
+    width: 1120px;
     align-items: center;
 }
 
@@ -1162,6 +1162,95 @@
     border-radius: 10px;
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
+}
+
+/* Blacksmith: every owned piece as a button to pick (first and second pick shown apart), Combine, Sacrifice, Leave. */
+
+.blacksmith-panel-card {
+    width: 1100px;
+    align-items: center;
+}
+
+.blacksmith-pieces {
+    max-height: 330px;
+    width: 100%;
+    margin-bottom: 12px;
+}
+
+/* The top padding leaves room for a picked piece's lift and its pick badge, which the scroll view would clip. */
+.blacksmith-piece-grid {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-top: 16px;
+}
+
+.carve-class.blacksmith-piece {
+    width: 240px;
+    height: 112px;
+    margin: 0 6px 12px 6px;
+    padding: 6px 8px;
+}
+
+.blacksmith-piece .carve-class-name {
+    font-size: 22px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.blacksmith-piece-tag {
+    font-size: 17px;
+    color: var(--gold-hi);
+}
+
+.blacksmith-piece-place {
+    font-size: 17px;
+    color: var(--text-light-2);
+}
+
+.blacksmith-pick-badge {
+    position: absolute;
+    top: -12px;
+    right: -10px;
+    padding: 0 8px;
+    font-size: 18px;
+    color: var(--ink);
+    background-color: var(--gold);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 10px;
+    -unity-font-definition: var(--font-title);
+}
+
+.blacksmith-piece--first,
+.blacksmith-piece--first:hover {
+    border-color: var(--gold);
+    translate: 0 -4px;
+}
+
+.blacksmith-piece--second,
+.blacksmith-piece--second:hover {
+    border-color: var(--merchant);
+    translate: 0 -4px;
+}
+
+.blacksmith-piece--second .blacksmith-pick-badge {
+    background-color: var(--merchant);
+}
+
+.blacksmith-empty {
+    display: none;
+}
+
+.blacksmith-actions {
+    flex-direction: row;
+    justify-content: center;
+    margin-bottom: 22px;
+}
+
+/* A greyed action would be refused; pressing it still says why. */
+.panel-button.blacksmith-action--refused {
+    opacity: 0.45;
 }
 
 /* While a panel is open over the map, the cards and the hint beside the map step aside. */

@@ -97,6 +97,21 @@
                 <ui:Button name="offer-leave" class="panel-button" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="blacksmith-panel" class="overlay">
+            <ui:VisualElement class="panel-card blacksmith-panel-card">
+                <ui:Label name="blacksmith-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="blacksmith-subtitle" class="panel-text" picking-mode="Ignore" />
+                <ui:ScrollView name="blacksmith-pieces" class="blacksmith-pieces" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+                <ui:Label name="blacksmith-empty" class="panel-text blacksmith-empty" picking-mode="Ignore" />
+                <ui:VisualElement class="blacksmith-actions">
+                    <ui:Button name="blacksmith-combine" class="panel-button" />
+                    <ui:Button name="blacksmith-sacrifice" class="panel-button" />
+                </ui:VisualElement>
+                <ui:Label name="army-title" class="army-title" picking-mode="Ignore" />
+                <ui:VisualElement name="army-strip" class="army-strip" picking-mode="Ignore" />
+                <ui:Button name="blacksmith-leave" class="panel-button panel-button--quiet" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="end-screen" class="overlay overlay--end">
             <ui:VisualElement class="panel-card end-card">
                 <ui:Label name="end-banner" class="end-banner" picking-mode="Ignore" />

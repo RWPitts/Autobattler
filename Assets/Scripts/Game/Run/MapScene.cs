@@ -68,6 +68,7 @@ namespace Autobattler
         private EventPanel eventPanel;
         private CampPanel campPanel;
         private OfferPanel offerPanel;
+        private BlacksmithPanel blacksmithPanel;
         private EndScreen endScreen;
         private bool isArriving;
         private float holdUntil;
@@ -96,6 +97,7 @@ namespace Autobattler
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
             offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
+            blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
 
             menus.Attach(this);
@@ -270,6 +272,9 @@ namespace Autobattler
                 case RunPhase.Camp:
                     campPanel.Show(run, content.Units);
                     break;
+                case RunPhase.Blacksmith:
+                    blacksmithPanel.Show(run, content.Units);
+                    break;
                 default:
                     offerPanel.Show(run, content.Units);
                     break;
@@ -283,6 +288,7 @@ namespace Autobattler
             eventPanel.Hide();
             campPanel.Hide();
             offerPanel.Hide();
+            blacksmithPanel.Hide();
             topBar.SetVisible(false);
             mapScreen.style.display = DisplayStyle.None;
             hintMain.text = string.Empty;
