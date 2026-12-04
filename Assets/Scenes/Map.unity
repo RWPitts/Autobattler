@@ -1119,40 +1119,40 @@ MonoBehaviour:
   toastSeconds: 1.8
   map:
     roadDirt:
-      color: {r: 0.2, g: 0.353, b: 0.169, a: 0.36}
-      width: 17
+      color: {r: 0.2, g: 0.27, b: 0.16, a: 1}
+      width: 20
     behindRoadDirt:
-      color: {r: 0.2, g: 0.353, b: 0.169, a: 0.22}
-      width: 17
+      color: {r: 0.2, g: 0.27, b: 0.16, a: 0.45}
+      width: 18
     roadBed:
-      color: {r: 0.706, g: 0.553, b: 0.345, a: 0.85}
-      width: 10.5
+      color: {r: 0.565, g: 0.451, b: 0.357, a: 1}
+      width: 16
     behindRoadBed:
-      color: {r: 0.706, g: 0.553, b: 0.345, a: 0.5}
-      width: 10.5
+      color: {r: 0.565, g: 0.451, b: 0.357, a: 0.45}
+      width: 14
     behindDots:
-      color: {r: 1, g: 0.945, b: 0.839, a: 0.22}
-      size: 3
-      spacing: 10
+      color: {r: 0.42, g: 0.33, b: 0.25, a: 0.25}
+      size: 2.6
+      spacing: 13
     aheadDots:
-      color: {r: 1, g: 0.945, b: 0.839, a: 0.8}
-      size: 4.4
-      spacing: 11
+      color: {r: 0.42, g: 0.33, b: 0.25, a: 0.6}
+      size: 3
+      spacing: 13
     dotTrimStart: 24
     dotTrimEnd: 28
     bossTrimEnd: 60
     pathInk:
-      color: {r: 0.102, g: 0.078, b: 0.149, a: 1}
-      width: 16
+      color: {r: 0.24, g: 0.16, b: 0.1, a: 1}
+      width: 14
     pathGold:
       color: {r: 0.949, g: 0.702, b: 0.239, a: 1}
-      width: 10
+      width: 9
     pathShine:
       color: {r: 1, g: 0.89, b: 0.604, a: 0.8}
-      width: 2.6
+      width: 2.4
     openInk:
-      color: {r: 0.102, g: 0.078, b: 0.149, a: 1}
-      width: 13
+      color: {r: 0.24, g: 0.16, b: 0.1, a: 1}
+      width: 12
     openGold:
       color: {r: 1, g: 0.827, b: 0.431, a: 1}
       width: 6.5

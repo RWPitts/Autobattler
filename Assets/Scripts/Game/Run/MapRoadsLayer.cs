@@ -7,10 +7,10 @@ namespace Autobattler
     /// <summary>How a map road is drawn, from the player's point of view.</summary>
     public enum MapRoadLook
     {
-        /// <summary>Left behind and not taken: faint dots.</summary>
+        /// <summary>Left behind and not taken: a faded road with faint specks.</summary>
         Behind,
 
-        /// <summary>Still ahead: bright dots.</summary>
+        /// <summary>Still ahead: a full dirt road with worn specks.</summary>
         Ahead,
 
         /// <summary>A road the player can take now: gold dashes.</summary>
@@ -36,8 +36,8 @@ namespace Autobattler
     }
 
     /// <summary>
-    /// A see-through layer under the stops that draws the map's roads with <see cref="Painter2D"/>: a dirt edge and a tan bed
-    /// under every road, then each road's look on top (dots, dashes or the gold path), the player's path last.
+    /// A see-through layer under the stops that draws the map's roads with <see cref="Painter2D"/>: a grass edge and a dirt bed
+    /// under every road, then each road's look on top (specks, dashes or the gold path), the player's path last.
     /// </summary>
     public sealed class MapRoadsLayer : VisualElement
     {

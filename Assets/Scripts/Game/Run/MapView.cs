@@ -11,24 +11,24 @@ namespace Autobattler
     public sealed class MapSettings
     {
         [Header("Roads (every road)")]
-        [SerializeField, Tooltip("The dark edge under every road ahead of you or on your path.")]
-        private RoadStroke roadDirt = new RoadStroke(new Color(0.2f, 0.353f, 0.169f, 0.36f), 17f);
+        [SerializeField, Tooltip("The dark grass edge under every road ahead of you or on your path (the Environment pack's road edge, at the backdrop's tint).")]
+        private RoadStroke roadDirt = new RoadStroke(new Color(0.2f, 0.27f, 0.16f, 1f), 20f);
 
-        [SerializeField, Tooltip("The dark edge under a road left behind and not taken.")]
-        private RoadStroke behindRoadDirt = new RoadStroke(new Color(0.2f, 0.353f, 0.169f, 0.22f), 17f);
+        [SerializeField, Tooltip("The dark grass edge under a road left behind and not taken.")]
+        private RoadStroke behindRoadDirt = new RoadStroke(new Color(0.2f, 0.27f, 0.16f, 0.45f), 18f);
 
-        [SerializeField, Tooltip("The tan bed of every road ahead of you or on your path, over its dark edge.")]
-        private RoadStroke roadBed = new RoadStroke(new Color(0.706f, 0.553f, 0.345f, 0.85f), 10.5f);
+        [SerializeField, Tooltip("The dirt bed of every road ahead of you or on your path, over its dark edge (the Environment pack's road dirt, at the backdrop's tint).")]
+        private RoadStroke roadBed = new RoadStroke(new Color(0.565f, 0.451f, 0.357f, 1f), 16f);
 
-        [SerializeField, Tooltip("The tan bed of a road left behind and not taken.")]
-        private RoadStroke behindRoadBed = new RoadStroke(new Color(0.706f, 0.553f, 0.345f, 0.5f), 10.5f);
+        [SerializeField, Tooltip("The dirt bed of a road left behind and not taken.")]
+        private RoadStroke behindRoadBed = new RoadStroke(new Color(0.565f, 0.451f, 0.357f, 0.45f), 14f);
 
         [Header("Roads behind and ahead")]
-        [SerializeField, Tooltip("The faint dots along a road left behind and not taken.")]
-        private RoadDots behindDots = new RoadDots(new Color(1f, 0.945f, 0.839f, 0.22f), 3f, 10f);
+        [SerializeField, Tooltip("The faint worn specks along a road left behind and not taken.")]
+        private RoadDots behindDots = new RoadDots(new Color(0.42f, 0.33f, 0.25f, 0.25f), 2.6f, 13f);
 
-        [SerializeField, Tooltip("The bright dots along a road still ahead.")]
-        private RoadDots aheadDots = new RoadDots(new Color(1f, 0.945f, 0.839f, 0.8f), 4.4f, 11f);
+        [SerializeField, Tooltip("The worn specks along a road still ahead.")]
+        private RoadDots aheadDots = new RoadDots(new Color(0.42f, 0.33f, 0.25f, 0.6f), 3f, 13f);
 
         [SerializeField, Min(0f), Tooltip("Points from a road's start to its first dot, so the dots begin outside the stop.")]
         private float dotTrimStart = 24f;
@@ -41,17 +41,17 @@ namespace Autobattler
 
         [Header("Your path")]
         [SerializeField, Tooltip("The dark outline of the roads you walked.")]
-        private RoadStroke pathInk = new RoadStroke(new Color(0.102f, 0.078f, 0.149f, 1f), 16f);
+        private RoadStroke pathInk = new RoadStroke(new Color(0.24f, 0.16f, 0.1f, 1f), 14f);
 
         [SerializeField, Tooltip("The gold line of the roads you walked, over their outline.")]
-        private RoadStroke pathGold = new RoadStroke(new Color(0.949f, 0.702f, 0.239f, 1f), 10f);
+        private RoadStroke pathGold = new RoadStroke(new Color(0.949f, 0.702f, 0.239f, 1f), 9f);
 
         [SerializeField, Tooltip("The thin shine down the middle of the gold line.")]
-        private RoadStroke pathShine = new RoadStroke(new Color(1f, 0.89f, 0.604f, 0.8f), 2.6f);
+        private RoadStroke pathShine = new RoadStroke(new Color(1f, 0.89f, 0.604f, 0.8f), 2.4f);
 
         [Header("Roads you can take now")]
         [SerializeField, Tooltip("The dark outline of the dashes on a road you can take now.")]
-        private RoadStroke openInk = new RoadStroke(new Color(0.102f, 0.078f, 0.149f, 1f), 13f);
+        private RoadStroke openInk = new RoadStroke(new Color(0.24f, 0.16f, 0.1f, 1f), 12f);
 
         [SerializeField, Tooltip("The gold of the dashes on a road you can take now, over their outline.")]
         private RoadStroke openGold = new RoadStroke(new Color(1f, 0.827f, 0.431f, 1f), 6.5f);
