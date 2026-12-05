@@ -88,6 +88,24 @@ namespace Autobattler
             return false;
         }
 
+        /// <summary>The board slots of the units the list shows, in list order.</summary>
+        public IEnumerable<Slot> Slots
+        {
+            get
+            {
+                foreach (Row row in rows)
+                {
+                    yield return row.Slot;
+                }
+            }
+        }
+
+        /// <summary>Whether the unit in a board slot has a row.</summary>
+        public bool HasRow(Slot slot)
+        {
+            return RowOf(slot).HasValue;
+        }
+
         /// <summary>Where the row of a board unit is on the panel, or the whole list when the unit has no row.</summary>
         public Rect RectOf(Slot slot)
         {
@@ -127,6 +145,27 @@ namespace Autobattler
             if (row.HasValue && index >= 0 && index < row.Value.Gear.childCount)
             {
                 PanelMotion.Pop(row.Value.Gear[index], popSeconds, overshoot);
+            }
+        }
+
+        /// <summary>The portrait of a unit's row squashes as if the unit had just landed.</summary>
+        public void Squash(Slot slot, float seconds, float amount)
+        {
+            Row? row = RowOf(slot);
+            if (row.HasValue)
+            {
+                PanelMotion.Squash(row.Value.Portrait, seconds, amount);
+            }
+        }
+
+        /// <summary>The rank badge of a unit's row pops.</summary>
+        public void PopRank(Slot slot, float popSeconds, float overshoot)
+        {
+            Row? row = RowOf(slot);
+            VisualElement badge = row.HasValue ? UnitIcons.RankBadge(row.Value.Rank) : null;
+            if (badge != null)
+            {
+                PanelMotion.Pop(badge, popSeconds, overshoot);
             }
         }
 
@@ -203,7 +242,7 @@ namespace Autobattler
             });
             element.RegisterCallback<ClickEvent>(_ => selection.Select(slot));
             rowHolder.Add(element);
-            rows.Add(new Row(slot, element, gear, badge));
+            rows.Add(new Row(slot, element, portrait, rank, gear, badge));
         }
 
         private VisualElement GearBox(Slot slot, OwnedUnit unit, int index, UnitDefinition definition)
@@ -259,16 +298,20 @@ namespace Autobattler
 
         private readonly struct Row
         {
-            public Row(Slot slot, VisualElement element, VisualElement gear, VisualElement badge)
+            public Row(Slot slot, VisualElement element, VisualElement portrait, VisualElement rank, VisualElement gear, VisualElement badge)
             {
                 Slot = slot;
                 Element = element;
+                Portrait = portrait;
+                Rank = rank;
                 Gear = gear;
                 Badge = badge;
             }
 
             public Slot Slot { get; }
             public VisualElement Element { get; }
+            public VisualElement Portrait { get; }
+            public VisualElement Rank { get; }
             public VisualElement Gear { get; }
             public VisualElement Badge { get; }
         }

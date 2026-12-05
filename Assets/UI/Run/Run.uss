@@ -264,14 +264,29 @@
     background-color: var(--void);
 }
 
-/* The map fills the screen; MapFitter scales its fixed 1920x1080 canvas to fit and centres it. */
+/* The map fills the screen but for the party's views (the unit list on the right, the bench, the Armory and the legend
+   along the bottom); MapFitter scales its fixed 1920x1080 canvas to fit and centres it. */
 .map-view {
     position: absolute;
     left: 0;
     top: 0;
-    right: 0;
-    bottom: 0;
+    right: 420px;
+    bottom: 230px;
     overflow: hidden;
+}
+
+/* The party beside the map: the unit list keeps its prep place in the right column, the bench and the Armory run
+   along the bottom edge. */
+.map-screen .bench {
+    left: 25px;
+    top: auto;
+    bottom: 16px;
+}
+
+.map-screen .armory {
+    left: 901px;
+    top: auto;
+    bottom: 16px;
 }
 
 /* The canvas's width and height come from the map's layout (MapView); MapFitter scales it from its top-left corner.
@@ -545,11 +560,11 @@
     background-color: #8A44C8;
 }
 
-/* Legend: a strip in the bottom-left corner, each kind's picture and its name. */
+/* Legend: a strip under the map, over the bench, each kind's picture and its name. */
 
 .legend {
     left: 25px;
-    bottom: 16px;
+    bottom: 142px;
     flex-direction: row;
     align-items: center;
     padding: 9px 2px 5px 14px;
@@ -625,12 +640,12 @@
     white-space: normal;
 }
 
-/* Boss card: compact, in the bottom-right corner over the boss's side of the map. */
+/* Boss card: compact, in the bottom-right corner under the unit list. */
 
 .boss-card {
-    right: 30px;
-    top: 698px;
-    width: 295px;
+    right: 32px;
+    bottom: 16px;
+    width: 372px;
     padding: 20px 6px 4px 14px;
 }
 

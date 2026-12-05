@@ -104,14 +104,14 @@ namespace Autobattler
     public sealed class TrainEffect
     {
         private readonly PanelEffects effects;
-        private readonly SlotViews views;
+        private readonly IUnitViews views;
         private readonly SoundPlayer sounds;
         private readonly ScreenShake shake;
         private readonly VisualElement shakeTarget;
         private readonly TrainFeedbackSettings settings;
         private readonly PanelFloatText floatText;
 
-        public TrainEffect(PanelEffects effects, SlotViews views, SoundPlayer sounds, ScreenShake shake, VisualElement shakeTarget, TrainFeedbackSettings settings)
+        public TrainEffect(PanelEffects effects, IUnitViews views, SoundPlayer sounds, ScreenShake shake, VisualElement shakeTarget, TrainFeedbackSettings settings)
         {
             this.effects = effects;
             this.views = views;
@@ -165,7 +165,7 @@ namespace Autobattler
 
             views.PopRank(training.Target, settings.RankPopSeconds, settings.RankPopOvershoot);
             floatText.Show(target.center + new Vector2(0f, -settings.FloatRisePixels * 1.4f), GameText.Format("rank.up", training.RankAfter), settings.BurstColor);
-            shake.Shake(settings.RankUpShake);
+            shake?.Shake(settings.RankUpShake);
             PanelMotion.Shake(shakeTarget, settings.RankUpUiShakeSeconds, settings.RankUpUiShakePixels);
         }
     }

@@ -39,7 +39,8 @@ namespace Autobattler
             return new RunContent(units.BuildCatalog(), groups.BuildCatalog(), events.BuildCatalog(), BuildGear());
         }
 
-        private GearCatalog BuildGear()
+        /// <summary>The gear catalog alone, for screens that show gear before a run exists (the map's party views).</summary>
+        public GearCatalog BuildGear()
         {
             var pieces = new List<GearPiece>();
             foreach (GearCatalogAsset.Entry entry in gear.Entries)

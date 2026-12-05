@@ -1254,6 +1254,55 @@ MonoBehaviour:
     - {r: 0.55, g: 0.2, b: 0.22, a: 1}
     - {r: 0.21, g: 0.2, b: 0.37, a: 1}
     - {r: 0.102, g: 0.078, b: 0.149, a: 1}
+  party:
+    placement:
+      popSeconds: 0.25
+      popOvershoot: 1.1
+      squashSeconds: 0.18
+      squashAmount: 0.2
+      allowedColor: {r: 0.47, g: 0.88, b: 0.59, a: 1}
+      deniedColor: {r: 1, g: 0.38, b: 0.38, a: 1}
+      highlightFillAlpha: 0.25
+    gear:
+      flightSeconds: 0.3
+      flightArcPixels: 40
+      pictureSize: 44
+      popSeconds: 0.3
+      popOvershoot: 1.6
+      sellShrinkSeconds: 0.25
+      sellFloatSeconds: 0.9
+      sellFloatPixels: 90
+      goldColor: {r: 0.949, g: 0.702, b: 0.239, a: 1}
+      buyFlashColor: {r: 1, g: 0.97, b: 0.88, a: 0.9}
+      buyFlashSeconds: 0.3
+      snapBackSeconds: 0.18
+      cardFlipSeconds: 0.18
+      cardStaggerSeconds: 0.07
+      freezePulseScale: 1.05
+    train:
+      pullSeconds: 0.3
+      flashSeconds: 0.25
+      burstColor: {r: 1, g: 0.827, b: 0.431, a: 1}
+      flashAlpha: 0.8
+      ringSeconds: 0.3
+      ringStartSize: 40
+      ringEndSize: 190
+      ringThickness: 6
+      particleCount: 14
+      particleSpeed: 420
+      particleSize: 14
+      particleSeconds: 0.45
+      floatSeconds: 0.9
+      floatRisePixels: 60
+      rankPopSeconds: 0.35
+      rankPopOvershoot: 1.8
+      rankUpMultiplier: 1.6
+      rankUpShake: 0.04
+      rankUpUiShakePixels: 5
+      rankUpUiShakeSeconds: 0.2
+    release:
+      dissolveSeconds: 0.2
+    badgePulseSeconds: 0.6
 --- !u!114 &1643979798
 MonoBehaviour:
   m_ObjectHideFlags: 0

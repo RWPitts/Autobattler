@@ -1,0 +1,65 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="bench" class="bench">
+        <ui:VisualElement name="bench-slot-0" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-1" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-2" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-3" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-4" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-5" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-6" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="bench-slot-7" class="bench-slot">
+            <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
+            <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="armory" class="armory">
+        <ui:Label name="armory-title" class="armory-title" picking-mode="Ignore" />
+        <ui:ScrollView name="armory-list" class="armory-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
+        <ui:Label name="armory-empty" class="armory-empty" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -2,6 +2,11 @@
     <ui:Style src="Prep.uss" />
     <ui:Style src="Dice.uss" />
     <ui:Style src="../Run/Hearts.uss" />
+    <ui:Template name="UnitList" src="../Party/UnitList.uxml" />
+    <ui:Template name="BenchAndArmory" src="../Party/BenchAndArmory.uxml" />
+    <ui:Template name="DragGhost" src="../Party/DragGhost.uxml" />
+    <ui:Template name="UnitCard" src="../Party/UnitCard.uxml" />
+    <ui:Template name="GearDrag" src="../Party/GearDrag.uxml" />
     <ui:VisualElement name="prep-root" class="prep-root">
         <ui:VisualElement name="board-selection" class="board-marker board-marker--selection" picking-mode="Ignore" />
         <ui:VisualElement name="board-cursor" class="board-marker board-marker--cursor" picking-mode="Ignore" />
@@ -14,11 +19,7 @@
         </ui:VisualElement>
         <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
         <ui:Button name="targets-button" class="targets-button" />
-        <ui:VisualElement name="unit-list" class="unit-list">
-            <ui:Label name="unit-list-title" class="unit-list__title" picking-mode="Ignore" />
-            <ui:VisualElement name="unit-list-rows" class="unit-list__rows" picking-mode="Ignore" />
-            <ui:Label name="unit-list-empty" class="unit-list__empty" picking-mode="Ignore" />
-        </ui:VisualElement>
+        <ui:Instance template="UnitList" class="party-layer" picking-mode="Ignore" />
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />
             <ui:VisualElement name="hearts-chip" class="chip chip--hearts" />
@@ -35,69 +36,7 @@
             <ui:Label name="units-label" class="chip chip--units" />
             <ui:Button name="fight-button" class="fight-button" />
         </ui:VisualElement>
-        <ui:VisualElement name="bench" class="bench">
-            <ui:VisualElement name="bench-slot-0" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-1" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-2" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-3" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-4" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-5" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-6" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-            <ui:VisualElement name="bench-slot-7" class="bench-slot">
-                <ui:VisualElement name="slot-band" class="class-band" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-icon" class="slot-icon" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-rank" class="rank-holder" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-promote" class="promotion-badge slot-promote" picking-mode="Ignore" />
-                <ui:VisualElement name="slot-pips" class="gear-pips" picking-mode="Ignore" />
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="armory" class="armory">
-            <ui:Label name="armory-title" class="armory-title" picking-mode="Ignore" />
-            <ui:ScrollView name="armory-list" class="armory-list" mode="Vertical" horizontal-scroller-visibility="Hidden" />
-            <ui:Label name="armory-empty" class="armory-empty" picking-mode="Ignore" />
-        </ui:VisualElement>
+        <ui:Instance template="BenchAndArmory" class="party-layer" picking-mode="Ignore" />
         <ui:VisualElement name="shop-row" class="shop-row">
             <ui:VisualElement name="dice-tray" class="dice-tray">
                 <ui:VisualElement name="die-slot-0" class="die-slot">
@@ -192,56 +131,10 @@
         <ui:VisualElement name="effects-layer" class="effects-layer" picking-mode="Ignore" />
         <ui:Label name="levelup-label" class="levelup-label" picking-mode="Ignore" />
         <ui:Label name="toast" class="toast" picking-mode="Ignore" />
-        <ui:VisualElement name="drag-ghost" class="drag-ghost" picking-mode="Ignore">
-            <ui:VisualElement name="drag-ghost-icon" class="drag-ghost-icon" picking-mode="Ignore" />
-        </ui:VisualElement>
+        <ui:Instance template="DragGhost" class="party-layer" picking-mode="Ignore" />
     </ui:VisualElement>
     <ui:VisualElement name="fight-catcher" class="fight-catcher" />
-    <ui:VisualElement name="inspector" class="inspector">
-        <ui:VisualElement class="inspector-header" picking-mode="Ignore">
-            <ui:VisualElement name="inspector-icon" class="inspector-icon" picking-mode="Ignore" />
-            <ui:VisualElement class="inspector-titles" picking-mode="Ignore">
-                <ui:Label name="inspector-name" class="inspector-name" picking-mode="Ignore" />
-                <ui:Label name="inspector-class" class="inspector-class" picking-mode="Ignore" />
-                <ui:VisualElement class="inspector-rank-row" picking-mode="Ignore">
-                    <ui:VisualElement name="inspector-rank-badge" class="rank-holder rank-holder--inline" picking-mode="Ignore" />
-                    <ui:Label name="inspector-rank" class="inspector-class" picking-mode="Ignore" />
-                    <ui:VisualElement name="inspector-gear" class="inspector-gear" />
-                </ui:VisualElement>
-            </ui:VisualElement>
-        </ui:VisualElement>
-        <ui:VisualElement name="inspector-xp" class="inspector-xp" picking-mode="Ignore">
-            <ui:VisualElement name="inspector-xp-fill" class="inspector-xp-fill" picking-mode="Ignore" />
-            <ui:Label name="inspector-xp-text" class="inspector-xp-text" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement class="stat-row" picking-mode="Ignore">
-            <ui:Label name="inspector-hp-name" class="stat-name" picking-mode="Ignore" />
-            <ui:Label name="inspector-hp" class="stat-value" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement class="stat-row" picking-mode="Ignore">
-            <ui:Label name="inspector-attack-name" class="stat-name" picking-mode="Ignore" />
-            <ui:Label name="inspector-attack" class="stat-value" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement class="stat-row" picking-mode="Ignore">
-            <ui:Label name="inspector-range-name" class="stat-name" picking-mode="Ignore" />
-            <ui:Label name="inspector-range" class="stat-value" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement class="stat-row" picking-mode="Ignore">
-            <ui:Label name="inspector-armor-name" class="stat-name" picking-mode="Ignore" />
-            <ui:Label name="inspector-armor" class="stat-value" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement class="stat-row" picking-mode="Ignore">
-            <ui:Label name="inspector-magic-resist-name" class="stat-name" picking-mode="Ignore" />
-            <ui:Label name="inspector-magic-resist" class="stat-value" picking-mode="Ignore" />
-        </ui:VisualElement>
-        <ui:VisualElement name="inspector-gear-lines" class="inspector-gear-lines" picking-mode="Ignore" />
-        <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
-        <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
-        <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
-        <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
-        <ui:Button name="inspector-promote" class="promote-button" />
-        <ui:Button name="inspector-release" class="release-button" />
-    </ui:VisualElement>
+    <ui:Instance template="UnitCard" class="party-layer" picking-mode="Ignore" />
     <ui:VisualElement name="promotion-popup" class="promotion-popup">
         <ui:VisualElement class="promotion-panel">
             <ui:Label name="promotion-title" class="promotion-title" />
@@ -261,12 +154,5 @@
             <ui:Button name="promotion-later" class="promotion-later" />
         </ui:VisualElement>
     </ui:VisualElement>
-    <ui:Label name="gear-warning" class="gear-warning" picking-mode="Ignore" />
-    <ui:VisualElement name="gear-ghost" class="gear-ghost" picking-mode="Ignore" />
-    <ui:VisualElement name="gear-tooltip" class="gear-tooltip" picking-mode="Ignore">
-        <ui:Label name="gear-tooltip-name" class="gear-tooltip__name" picking-mode="Ignore" />
-        <ui:Label name="gear-tooltip-tag" class="gear-tooltip__tag" picking-mode="Ignore" />
-        <ui:VisualElement name="gear-tooltip-lines" class="gear-tooltip__lines" picking-mode="Ignore" />
-        <ui:Label name="gear-tooltip-price" class="gear-tooltip__price" picking-mode="Ignore" />
-    </ui:VisualElement>
+    <ui:Instance template="GearDrag" class="party-layer" picking-mode="Ignore" />
 </ui:UXML>

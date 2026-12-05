@@ -128,8 +128,9 @@ namespace Autobattler
             targetsToggle = new TargetsToggle(root, focus);
 
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
-            var gearFeedback = new GearFeedback(loop, effects, gearPictures, gearShop, shop, armory, slotViews, unitList, sounds, feedbackSettings.Gear);
-            feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings, gearFeedback);
+            var gearFeedback = new GearFeedback(party, effects, gearPictures, armory, slotViews, unitList, sounds, feedbackSettings.Gear);
+            var gearShopFeedback = new GearShopFeedback(gearFeedback, effects, gearShop, shop, sounds, feedbackSettings.Gear);
+            feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings, gearFeedback, gearShopFeedback);
             commands.AttachFeedback(feedback);
 
             state.OnChanged += HandleStateChanged;

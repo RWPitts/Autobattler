@@ -2,6 +2,7 @@
     "name": "Autobattler.Run.Tests",
     "rootNamespace": "Autobattler.Run.Tests",
     "references": [
+        "Autobattler.Game",
         "Autobattler.Run",
         "Autobattler.Simulation",
         "UnityEngine.TestRunner",

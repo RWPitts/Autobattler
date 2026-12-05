@@ -2,6 +2,11 @@
     <ui:Style src="../Battle/Prep.uss" />
     <ui:Style src="Hearts.uss" />
     <ui:Style src="Run.uss" />
+    <ui:Template name="UnitList" src="../Party/UnitList.uxml" />
+    <ui:Template name="BenchAndArmory" src="../Party/BenchAndArmory.uxml" />
+    <ui:Template name="DragGhost" src="../Party/DragGhost.uxml" />
+    <ui:Template name="UnitCard" src="../Party/UnitCard.uxml" />
+    <ui:Template name="GearDrag" src="../Party/GearDrag.uxml" />
     <ui:VisualElement name="run-root" class="run-root">
         <ui:VisualElement name="start-screen" class="screen start-screen">
             <ui:VisualElement class="start-vignette" picking-mode="Ignore" />
@@ -36,8 +41,14 @@
                 <ui:Label name="map-hint-main" class="map-hint-main" picking-mode="Ignore" />
                 <ui:Label name="map-hint-sub" class="map-hint-sub" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:Instance template="UnitList" class="party-layer" picking-mode="Ignore" />
+            <ui:Instance template="BenchAndArmory" class="party-layer" picking-mode="Ignore" />
             <ui:VisualElement name="boss-card" class="side-card boss-card" picking-mode="Ignore" />
             <ui:VisualElement name="preview-card" class="side-card preview-card" picking-mode="Ignore" />
+            <ui:Label name="train-preview" class="train-preview" picking-mode="Ignore" />
+            <ui:Instance template="UnitCard" class="party-layer" picking-mode="Ignore" />
+            <ui:Instance template="DragGhost" class="party-layer" picking-mode="Ignore" />
+            <ui:Instance template="GearDrag" class="party-layer" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="event-panel" class="overlay">
             <ui:VisualElement class="panel-card event-card">

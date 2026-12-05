@@ -11,6 +11,16 @@
     bottom: 0;
 }
 
+/* The holder of a shared party template (UI/Party: unit list, bench and Armory, unit card, drag ghosts): it covers
+   the screen without catching the pointer, so the template's absolutely placed parts sit where they would without it. */
+.party-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
 /* Top bar */
 
 .top-bar {

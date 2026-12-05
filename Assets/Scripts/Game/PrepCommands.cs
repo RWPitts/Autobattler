@@ -5,34 +5,57 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// The prep actions the screen's controls call. Each runs on the <see cref="PrepState"/>, shows the reason in a
-    /// toast when it is refused, and tells the <see cref="PrepFeedback"/> what happened so the screen can answer it.
+    /// The party actions the controls call, on the prep screen and on the map. Each runs on the <see cref="PrepState"/>,
+    /// shows the reason in a toast when it is refused, and tells the feedback what happened so the screen can answer it:
+    /// the party actions (release, gear on and off, a refusal) go to an <see cref="IPartyFeedback"/>, the prep-only ones
+    /// to the <see cref="PrepFeedback"/>. On the map every party change that went through is also handed to a callback,
+    /// which saves it.
     /// </summary>
     public sealed class PrepCommands
     {
-        private readonly PrepState state;
+        private readonly Func<PrepState> stateSource;
         private readonly Toast toast;
+        private readonly Action onPartyChanged;
         private PrepFeedback feedback;
+        private IPartyFeedback partyFeedback;
 
         public PrepCommands(PrepState state, Toast toast)
+            : this(() => state, toast)
         {
-            this.state = state;
-            this.toast = toast;
         }
 
-        /// <summary>Connects the feedback, which is built after the controls that call these commands.</summary>
+        /// <param name="state">The party, read on each action (the map's run can be replaced by a new one).</param>
+        /// <param name="onPartyChanged">Called after a release, a training or a gear change went through (the map saves the run); null on prep.</param>
+        public PrepCommands(Func<PrepState> state, Toast toast, Action onPartyChanged = null)
+        {
+            stateSource = state;
+            this.toast = toast;
+            this.onPartyChanged = onPartyChanged;
+        }
+
+        private PrepState State => stateSource();
+
+        /// <summary>Connects the prep screen's feedback, which is built after the controls that call these commands.</summary>
         public void AttachFeedback(PrepFeedback prepFeedback)
         {
             feedback = prepFeedback;
+            partyFeedback = prepFeedback;
+        }
+
+        /// <summary>Connects the feedback of the party actions where there is no prep screen (the map).</summary>
+        public void AttachPartyFeedback(IPartyFeedback feedbackOfParty)
+        {
+            partyFeedback = feedbackOfParty;
         }
 
         public PrepResult Release(Slot slot)
         {
-            OwnedUnit unit = state.Roster.Get(slot);
-            PrepResult result = Report(state.ReleaseUnit(slot));
+            OwnedUnit unit = State.Roster.Get(slot);
+            PrepResult result = Report(State.ReleaseUnit(slot));
             if (result == PrepResult.Ok)
             {
-                feedback?.Released(slot, unit);
+                partyFeedback?.Released(slot, unit);
+                onPartyChanged?.Invoke();
             }
 
             return result;
@@ -40,7 +63,7 @@ namespace Autobattler
 
         public PrepResult Move(Slot from, Slot to)
         {
-            PrepResult result = Report(state.MoveUnit(from, to));
+            PrepResult result = Report(State.MoveUnit(from, to));
             if (result == PrepResult.Ok)
             {
                 feedback?.Moved(from, to);
@@ -52,18 +75,18 @@ namespace Autobattler
         /// <summary>Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/>; the training effect plays from the state's event.</summary>
         public PrepResult Train(Slot copy, Slot target)
         {
-            return Report(state.TrainUnit(copy, target));
+            return PartyChange(State.TrainUnit(copy, target));
         }
 
         /// <summary>Gives the unit in <paramref name="slot"/> the promotion branch the player picked; the screen answers the state's event.</summary>
         public PrepResult Promote(Slot slot, PromotionBranch branch)
         {
-            return Report(state.PromoteUnit(slot, branch));
+            return Report(State.PromoteUnit(slot, branch));
         }
 
         public PrepResult BuyXp()
         {
-            PrepResult result = Report(state.BuyXp());
+            PrepResult result = Report(State.BuyXp());
             if (result == PrepResult.Ok)
             {
                 feedback?.XpBought();
@@ -76,10 +99,11 @@ namespace Autobattler
         public PrepResult EquipGear(int armoryIndex, Slot unit, Vector2 dropPoint)
         {
             OwnedGear? piece = PieceAt(GearLocation.InArmory(armoryIndex));
-            PrepResult result = Report(state.EquipGear(armoryIndex, unit));
+            PrepResult result = Report(State.EquipGear(armoryIndex, unit));
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.Equipped(dropPoint, unit, piece.Value);
+                partyFeedback?.Equipped(dropPoint, unit, piece.Value);
+                onPartyChanged?.Invoke();
             }
 
             return result;
@@ -89,10 +113,11 @@ namespace Autobattler
         public PrepResult UnequipGear(Slot unit, int gearIndex, Vector2 dropPoint)
         {
             OwnedGear? piece = PieceAt(GearLocation.Worn(unit, gearIndex));
-            PrepResult result = Report(state.UnequipGear(unit, gearIndex));
+            PrepResult result = Report(State.UnequipGear(unit, gearIndex));
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.Unequipped(dropPoint, piece.Value);
+                partyFeedback?.Unequipped(dropPoint, piece.Value);
+                onPartyChanged?.Invoke();
             }
 
             return result;
@@ -102,10 +127,11 @@ namespace Autobattler
         public PrepResult MoveGear(Slot from, int gearIndex, Slot to, Vector2 dropPoint)
         {
             OwnedGear? piece = PieceAt(GearLocation.Worn(from, gearIndex));
-            PrepResult result = Report(state.MoveGear(from, gearIndex, to));
+            PrepResult result = Report(State.MoveGear(from, gearIndex, to));
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.Equipped(dropPoint, to, piece.Value);
+                partyFeedback?.Equipped(dropPoint, to, piece.Value);
+                onPartyChanged?.Invoke();
             }
 
             return result;
@@ -115,11 +141,11 @@ namespace Autobattler
         public PrepResult SellGear(GearLocation location, Vector2 dropPoint)
         {
             OwnedGear? piece = PieceAt(location);
-            int goldBefore = state.Gold;
-            PrepResult result = Report(location.IsWorn ? state.SellWornGear(location.Unit, location.Index) : state.SellGear(location.Index));
+            int goldBefore = State.Gold;
+            PrepResult result = Report(location.IsWorn ? State.SellWornGear(location.Unit, location.Index) : State.SellGear(location.Index));
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.Sold(dropPoint, piece.Value, state.Gold - goldBefore);
+                feedback?.Gear.Sold(dropPoint, piece.Value, State.Gold - goldBefore);
             }
 
             return result;
@@ -128,11 +154,11 @@ namespace Autobattler
         /// <summary>Buys the gear shop's card at <paramref name="card"/> into the Armory.</summary>
         public PrepResult BuyGear(int card)
         {
-            OwnedGear? piece = card >= 0 && card < state.GearShop.Size ? state.GearShop.CardAt(card) : null;
-            PrepResult result = Report(state.BuyGear(card));
+            OwnedGear? piece = card >= 0 && card < State.GearShop.Size ? State.GearShop.CardAt(card) : null;
+            PrepResult result = Report(State.BuyGear(card));
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.Bought(card, piece.Value);
+                feedback?.GearShop.Bought(card, piece.Value);
             }
 
             return result;
@@ -140,10 +166,10 @@ namespace Autobattler
 
         public PrepResult RerollGearShop()
         {
-            PrepResult result = Report(state.RerollGearShop());
+            PrepResult result = Report(State.RerollGearShop());
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.Rerolled();
+                feedback?.GearShop.Rerolled();
             }
 
             return result;
@@ -151,10 +177,10 @@ namespace Autobattler
 
         public PrepResult ToggleGearShopFreeze()
         {
-            PrepResult result = Report(state.ToggleGearShopFreeze());
+            PrepResult result = Report(State.ToggleGearShopFreeze());
             if (result == PrepResult.Ok)
             {
-                feedback?.Gear.FreezeToggled(state.GearShop.IsFrozen);
+                feedback?.GearShop.FreezeToggled(State.GearShop.IsFrozen);
             }
 
             return result;
@@ -166,8 +192,8 @@ namespace Autobattler
         /// <summary>Claims the unit a Recruit die shows, for free; the claim effect plays from the state's event.</summary>
         public PrepResult Claim(int die)
         {
-            DiceCombo combo = die >= 0 && die < RunRules.DICE_COUNT ? state.Dice.ComboAt(die) : DiceCombo.None;
-            PrepResult result = DiceAction(() => state.ClaimFace(die));
+            DiceCombo combo = die >= 0 && die < RunRules.DICE_COUNT ? State.Dice.ComboAt(die) : DiceCombo.None;
+            PrepResult result = DiceAction(() => State.ClaimFace(die));
             if (result == PrepResult.Ok && combo != DiceCombo.None)
             {
                 OnComboClaimed?.Invoke(combo);
@@ -179,7 +205,7 @@ namespace Autobattler
         /// <summary>Holds a Recruit die for the next rethrow, or lets go of it. It throws nothing, so only the Hold tag answers it.</summary>
         public PrepResult ToggleLock(int die)
         {
-            PrepResult result = Report(state.ToggleLock(die));
+            PrepResult result = Report(State.ToggleLock(die));
             if (result == PrepResult.Ok)
             {
                 feedback?.Dice.LockToggled(die);
@@ -191,13 +217,13 @@ namespace Autobattler
         /// <summary>Spends a roll to throw the dice again for free.</summary>
         public PrepResult Pass()
         {
-            return DiceAction(state.PassRoll);
+            return DiceAction(State.PassRoll);
         }
 
         /// <summary>Spends a roll and gold to throw the dice again.</summary>
         public PrepResult Rethrow()
         {
-            PrepResult result = DiceAction(state.Rethrow);
+            PrepResult result = DiceAction(State.Rethrow);
             if (result == PrepResult.Ok)
             {
                 feedback?.Dice.Rethrown();
@@ -223,11 +249,23 @@ namespace Autobattler
         {
             if (location.IsWorn)
             {
-                OwnedUnit unit = state.Roster.Get(location.Unit);
+                OwnedUnit unit = State.Roster.Get(location.Unit);
                 return unit != null && location.Index >= 0 && location.Index < unit.Gear.Count ? unit.Gear[location.Index] : (OwnedGear?)null;
             }
 
-            return location.Index >= 0 && location.Index < state.Armory.Pieces.Count ? state.Armory.Pieces[location.Index] : (OwnedGear?)null;
+            return location.Index >= 0 && location.Index < State.Armory.Pieces.Count ? State.Armory.Pieces[location.Index] : (OwnedGear?)null;
+        }
+
+        /// <summary>Reports a party action and hands it to the change callback when it went through.</summary>
+        private PrepResult PartyChange(PrepResult result)
+        {
+            Report(result);
+            if (result == PrepResult.Ok)
+            {
+                onPartyChanged?.Invoke();
+            }
+
+            return result;
         }
 
         private PrepResult Report(PrepResult result)
@@ -236,7 +274,7 @@ namespace Autobattler
             if (key != null)
             {
                 toast.Show(GameText.Get(key));
-                feedback?.Failed(result);
+                partyFeedback?.Failed(result);
             }
 
             return result;

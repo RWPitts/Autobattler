@@ -55,6 +55,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The banner and the particles of a win or a loss.")]
         private EndFeedbackSettings endFeedback = new EndFeedbackSettings();
 
+        [SerializeField, Tooltip("The party's views on the map (unit list, bench, Armory): their drop marks and the gear, training and release effects.")]
+        private MapPartySettings party = new MapPartySettings();
+
         private RunSession session;
         private RunState run;
         private VisualElement root;
@@ -70,13 +73,15 @@ namespace Autobattler
         private OfferPanel offerPanel;
         private BlacksmithPanel blacksmithPanel;
         private EndScreen endScreen;
+        private MapPartyPanel partyPanel;
         private bool isArriving;
         private float holdUntil;
 
         private void Start()
         {
             session = RunSession.Ensure(content);
-            root = GetComponent<UIDocument>().rootVisualElement.Q("run-root");
+            VisualElement documentRoot = GetComponent<UIDocument>().rootVisualElement;
+            root = documentRoot.Q("run-root");
             mapScreen = root.Q("map-screen");
             hintMain = root.Q<Label>("map-hint-main");
             hintSub = root.Q<Label>("map-hint-sub");
@@ -90,7 +95,7 @@ namespace Autobattler
             topBar = new RunTopBar(root, gold, heartsView);
             startScreen = new StartScreen(root, confirm, StartNewRun, ContinueRun, menus.OpenOptions, menus.QuitGame);
             var placement = new PreviewPlacement(map.PreviewGap, map.PreviewMargin, map.PreviewArrowInset);
-            preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), content.Groups, map.EnemyColor, placement);
+            preview = new EnemyPreview(root.Q("boss-card"), root.Q("preview-card"), root.Q("map-view"), content.Groups, map.EnemyColor, placement);
             mapView = new MapView(root.Q("map-canvas"), map, mapLayout, preview, effects, sounds, ChooseStop);
             new MapFitter(root.Q("map-view"), root.Q("map-canvas"));
             BuildLegend(root.Q("legend"));
@@ -99,6 +104,7 @@ namespace Autobattler
             offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
             blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
+            partyPanel = new MapPartyPanel(documentRoot, mapScreen, () => run, CanChangeParty, content, map.PlayerColor, toast, effects, sounds, party);
 
             menus.Attach(this);
             Bind(session.Active);
@@ -108,6 +114,7 @@ namespace Autobattler
         private void OnDestroy()
         {
             Bind(null);
+            partyPanel?.Dispose();
         }
 
         /// <summary>Follows this run (or none): redraws on its changes, and lays its map out.</summary>
@@ -119,6 +126,7 @@ namespace Autobattler
             }
 
             run = newRun;
+            partyPanel.Bind(run);
             if (run == null)
             {
                 return;
@@ -155,6 +163,12 @@ namespace Autobattler
             session.Leave();
             Bind(null);
             Route();
+        }
+
+        /// <summary>The party can be changed while the player picks the next stop, and not during the walk to the chosen one.</summary>
+        private bool CanChangeParty()
+        {
+            return run != null && run.Phase == RunPhase.ChooseStop && !isArriving;
         }
 
         bool IGameMenuHost.CanPause => run != null && run.Phase != RunPhase.Over;
@@ -203,6 +217,7 @@ namespace Autobattler
         {
             topBar.Refresh(run);
             mapView.Refresh();
+            partyPanel.Refresh();
             RequestRoute();
         }
 
@@ -255,6 +270,7 @@ namespace Autobattler
             mapScreen.style.display = DisplayStyle.Flex;
             bool isPanelOpen = run.Phase != RunPhase.ChooseStop;
             mapScreen.EnableInClassList(PANEL_OPEN_CLASS, isPanelOpen);
+            partyPanel.SetVisible(!isPanelOpen);
             if (isPanelOpen)
             {
                 preview.Hide();
@@ -290,6 +306,7 @@ namespace Autobattler
             offerPanel.Hide();
             blacksmithPanel.Hide();
             topBar.SetVisible(false);
+            partyPanel.SetVisible(false);
             mapScreen.style.display = DisplayStyle.None;
             hintMain.text = string.Empty;
             hintSub.text = string.Empty;

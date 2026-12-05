@@ -74,6 +74,7 @@ inspector.stat.magic_resist,Magic resist
 inspector.rank,Rank {0}
 inspector.attack_value,{0} {1}
 inspector.release,Drag onto the dice and shop row to release
+inspector.release_map,Select it to release it with the button below
 inspector.release_button,Release
 damage.physical,physical
 damage.magic,magic

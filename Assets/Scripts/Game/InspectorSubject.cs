@@ -69,11 +69,12 @@ namespace Autobattler
         /// One of the player's units on the bench or board: it shows how to release it and its XP, can be released when
         /// <paramref name="canRelease"/> (it is the selected one), and promoted when it may pick its branch and
         /// <paramref name="canPromote"/> (the selected unit during prep). Releasing it gives back <paramref name="releaseRefund"/> hearts.
-        /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given.
+        /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given, and the note of
+        /// <paramref name="noteKey"/> (how to release it there).
         /// </summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null)
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release")
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.release"), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot);
         }
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>

@@ -7,7 +7,7 @@ namespace Autobattler
     /// The one place that treats a bench slot and a board cell alike for the prep effects: where a slot is on the panel,
     /// and the small motions of the unit standing in it. The bench is UI; the board's units are drawn in the world.
     /// </summary>
-    public sealed class SlotViews
+    public sealed class SlotViews : IUnitViews
     {
         private readonly BoardPicker board;
         private readonly BenchView bench;

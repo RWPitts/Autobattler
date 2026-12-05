@@ -12,7 +12,7 @@ namespace Autobattler
     /// <see cref="PrepState"/> events for what the rules decided (a landing, a training, a rank-up, a level-up, a new throw) and is
     /// told by <see cref="PrepCommands"/> about the actions the rules cannot describe (a release, a move, a refusal).
     /// </summary>
-    public sealed class PrepFeedback : IDisposable
+    public sealed class PrepFeedback : IPartyFeedback, IDisposable
     {
         private readonly BattleFlow loop;
         private readonly PanelEffects effects;
@@ -29,7 +29,7 @@ namespace Autobattler
 
         private bool isLevelUpPending;
 
-        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings, GearFeedback gear)
+        public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings, GearFeedback gear, GearShopFeedback gearShop)
         {
             this.loop = loop;
             this.effects = effects;
@@ -45,6 +45,7 @@ namespace Autobattler
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
             Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
             Gear = gear;
+            GearShop = gearShop;
 
             loop.State.OnUnitJoined += HandleUnitJoined;
             loop.State.OnTrained += HandleTrained;
@@ -55,8 +56,11 @@ namespace Autobattler
         /// <summary>The juice of the Recruit dice.</summary>
         public DiceFeedback Dice { get; }
 
-        /// <summary>The juice of gear: buying, equipping, selling, and the gear shop's buttons.</summary>
+        /// <summary>The juice of gear on the party: equipping, moving, taking off, selling.</summary>
         public GearFeedback Gear { get; }
+
+        /// <summary>The juice of the gear shop: buying, and its Reroll and Freeze buttons.</summary>
+        public GearShopFeedback GearShop { get; }
 
         public void Dispose()
         {
@@ -95,6 +99,16 @@ namespace Autobattler
 
             UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
             releaseEffect.Play(views.RectOf(slot), asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
+        }
+
+        public void Equipped(Vector2 from, Slot unit, OwnedGear piece)
+        {
+            Gear.Equipped(from, unit, piece);
+        }
+
+        public void Unequipped(Vector2 from, OwnedGear piece)
+        {
+            Gear.Unequipped(from, piece);
         }
 
         /// <summary>A unit moved (or swapped) from one slot to another.</summary>

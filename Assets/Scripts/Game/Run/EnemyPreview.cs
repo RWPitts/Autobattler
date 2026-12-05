@@ -16,16 +16,19 @@ namespace Autobattler
 
         private readonly VisualElement bossCard;
         private readonly VisualElement hoverCard;
+        private readonly VisualElement area;
         private readonly EnemyGroupCatalogAsset groups;
         private readonly Color tint;
         private readonly PreviewPlacement placement;
         private readonly VisualElement arrow;
         private Rect anchor;
 
-        public EnemyPreview(VisualElement bossCard, VisualElement hoverCard, EnemyGroupCatalogAsset groups, Color tint, PreviewPlacement placement)
+        /// <param name="area">The part of the screen the hover card stays in (the map, beside the party's views).</param>
+        public EnemyPreview(VisualElement bossCard, VisualElement hoverCard, VisualElement area, EnemyGroupCatalogAsset groups, Color tint, PreviewPlacement placement)
         {
             this.bossCard = bossCard;
             this.hoverCard = hoverCard;
+            this.area = area;
             this.groups = groups;
             this.tint = tint;
             this.placement = placement;
@@ -81,7 +84,8 @@ namespace Autobattler
         {
             VisualElement screen = hoverCard.parent;
             var cardSize = new Vector2(SizeOrZero(hoverCard.resolvedStyle.width), SizeOrZero(hoverCard.resolvedStyle.height));
-            var screenSize = new Vector2(screen.resolvedStyle.width, screen.resolvedStyle.height);
+            Rect bounds = screen.WorldToLocal(area.worldBound);
+            var screenSize = new Vector2(Mathf.Min(bounds.xMax, screen.resolvedStyle.width), Mathf.Min(bounds.yMax, screen.resolvedStyle.height));
             PreviewPlace place = placement.Place(anchor, cardSize, screenSize);
             hoverCard.style.left = place.Position.x;
             hoverCard.style.top = place.Position.y;

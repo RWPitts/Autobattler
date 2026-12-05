@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:Label name="gear-warning" class="gear-warning" picking-mode="Ignore" />
+    <ui:VisualElement name="gear-ghost" class="gear-ghost" picking-mode="Ignore" />
+    <ui:VisualElement name="gear-tooltip" class="gear-tooltip" picking-mode="Ignore">
+        <ui:Label name="gear-tooltip-name" class="gear-tooltip__name" picking-mode="Ignore" />
+        <ui:Label name="gear-tooltip-tag" class="gear-tooltip__tag" picking-mode="Ignore" />
+        <ui:VisualElement name="gear-tooltip-lines" class="gear-tooltip__lines" picking-mode="Ignore" />
+        <ui:Label name="gear-tooltip-price" class="gear-tooltip__price" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

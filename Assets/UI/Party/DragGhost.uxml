@@ -1,0 +1,5 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <ui:VisualElement name="drag-ghost" class="drag-ghost" picking-mode="Ignore">
+        <ui:VisualElement name="drag-ghost-icon" class="drag-ghost-icon" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
