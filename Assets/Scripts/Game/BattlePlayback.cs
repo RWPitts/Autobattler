@@ -19,6 +19,9 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Seconds a ranged attack's projectile flies, at 1x speed. The hit shows when it lands.")]
         private float projectileSeconds = 0.15f;
 
+        [SerializeField, Min(0f), Tooltip("Seconds, at 1x speed, a character's attack or cast animation starts before its shot leaves or its blow lands, so the clip's own release or hit comes on that moment.")]
+        private float actionLeadSeconds = 0.3f;
+
         [SerializeField, Min(0.1f), Tooltip("How close to a unit, in cells, a click must land to pick it for the inspector.")]
         private float pickRadius = 0.5f;
 
@@ -203,7 +206,7 @@ namespace Autobattler
 
         private void BeginPlayback()
         {
-            director = new PlaybackDirector(result, views, looks, projectiles, effects, projectileSeconds);
+            director = new PlaybackDirector(result, views, looks, projectiles, effects, projectileSeconds, actionLeadSeconds);
             director.OnFightEnded += () => OnFightEnded?.Invoke(result);
             clock = 0f;
             hitStopLeft = 0f;

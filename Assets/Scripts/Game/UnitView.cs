@@ -8,7 +8,9 @@ namespace Autobattler
     /// <summary>
     /// One unit on the board. It owns the unit's look and its body animations: slide, leap, lunge, wind-up squash,
     /// cast pulse and glow, hit flash and knockback, collapse and fade-out, and the status markers. All times are
-    /// playback-clock seconds, so the speed buttons scale them together and a hit-stop freezes them.
+    /// playback-clock seconds, so the speed buttons scale them together and a hit-stop freezes them. In fights a
+    /// character's Animator is posed by hand each frame from the playback clock: dying, then an attack or cast, then
+    /// walking, then idle.
     /// </summary>
     public sealed class UnitView : MonoBehaviour
     {
@@ -20,8 +22,11 @@ namespace Autobattler
         private static readonly int IDLE_STATE_ID = Animator.StringToHash("Idle");
         private static readonly int WALK_STATE_ID = Animator.StringToHash("Walk");
         private static readonly int ATTACK_STATE_ID = Animator.StringToHash("Attack");
+        private static readonly int SKILL_STATE_ID = Animator.StringToHash("Skill");
         private static readonly int DEAD_STATE_ID = Animator.StringToHash("Dead1");
         private static readonly int FALLBACK_DEAD_STATE_ID = Animator.StringToHash("Dead");
+        private const string ATTACK_HIT_EVENT = "OnAttackHit";
+        private const string SKILL_HIT_EVENT = "OnSkillHit";
 
         [Header("Parts")]
         [SerializeField, Tooltip("The unit's body sprite. Its scale in the prefab is the unit's resting size. It needs a material with a Flash Amount property.")]
@@ -31,14 +36,21 @@ namespace Autobattler
         private Animator characterAnimator;
         private int deadStateId = DEAD_STATE_ID;
         private bool followsPlaybackClock;
-        private int animationStateId;
-        private float animationStart;
+        private ClipTiming idleClip;
+        private ClipTiming walkClip;
+        private ClipTiming deadClip;
+        private ClipTiming attackClip;
+        private ClipTiming skillClip;
+        private ClipTiming actionClip;
+        private float actionStart;
+        private float actionHitTime;
+        private SpriteRenderer ownShot;
+        private Vector3 ownShotScale;
         private SpriteRenderer[] characterRenderers = System.Array.Empty<SpriteRenderer>();
         private Color[] characterBaseColors = System.Array.Empty<Color>();
         private int[] characterSortingOffsets = System.Array.Empty<int>();
         private SortingGroup[] characterSortingGroups = System.Array.Empty<SortingGroup>();
         private int[] characterSortingGroupOffsets = System.Array.Empty<int>();
-        private float attackAnimationEndsAt = float.NegativeInfinity;
         private bool isMoving;
         private Vector3 visualRestScale;
         private Vector3 visualRestPosition;
@@ -57,8 +69,11 @@ namespace Autobattler
         private float enemyBodySpriteScale = 0.9f;
 
         [Header("Attack")]
-        [SerializeField, Min(0.05f), Tooltip("Playback-clock seconds the character's attack animation plays before returning to idle.")]
-        private float attackAnimationSeconds = 0.45f;
+        [SerializeField, Min(0f), Tooltip("Playback-clock seconds a character's attack or cast animation plays on after its hit moment (the bow's release, the blow, the spell) before it returns to idle.")]
+        private float followThroughSeconds = 0.3f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Where the hit moment sits in an attack or skill clip that has no hit event (some monsters), as a share of the clip's length.")]
+        private float fallbackHitFraction = 0.55f;
 
         [SerializeField, Min(0f), Tooltip("How far a melee unit lunges toward its target, in cells.")]
         private float lungeDistance = 0.2f;
@@ -210,6 +225,15 @@ namespace Autobattler
         public Sprite BodySprite => body.sprite;
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : body.sprite;
 
+        /// <summary>The unit's own shot (a bow unit's arrow), or null when it has none and fires the plain dot.</summary>
+        public Sprite ShotSprite => ownShot != null ? ownShot.sprite : null;
+
+        /// <summary>The world scale of the unit's own shot, as it sits in the character's hand.</summary>
+        public Vector3 ShotScale => ownShotScale;
+
+        /// <summary>Where the unit's shot leaves from: its own arrow in hand, or else the unit's position.</summary>
+        public Vector3 ShotOrigin => ownShot != null ? ownShot.transform.position : transform.position;
+
         /// <summary>The tint for this unit's UI icon: a character keeps its own colours, a plain shape takes the team colour.</summary>
         public Color IconTint => visualRoot != null && visualRoot != body.transform ? Color.white : teamColor;
 
@@ -245,6 +269,8 @@ namespace Autobattler
                 visualRoot.localScale = new Vector3(Mathf.Abs(visualRestScale.x) * (isTurned ? -1f : 1f), visualRestScale.y, visualRestScale.z);
                 characterAnimator = characterObject.GetComponentInChildren<Animator>();
                 deadStateId = DeadStateOf(characterAnimator);
+                ownShot = BowArrow.Find(visualRoot);
+                ownShotScale = ownShot != null ? Abs(ownShot.transform.lossyScale) : Vector3.one;
                 if (characterAnimator != null)
                 {
                     // The board times every hit itself; the packs' clip events (some with no function) would only log errors.
@@ -279,6 +305,7 @@ namespace Autobattler
                 visualRestPosition = facesLeft ? Vector3.zero : visualRoot.localPosition;
                 visualRoot.localPosition = visualRestPosition;
                 characterAnimator = null;
+                ownShot = null;
                 characterRenderers = System.Array.Empty<SpriteRenderer>();
                 characterBaseColors = System.Array.Empty<Color>();
                 characterSortingOffsets = System.Array.Empty<int>();
@@ -300,10 +327,20 @@ namespace Autobattler
         public void FollowPlaybackClock()
         {
             followsPlaybackClock = true;
-            if (characterAnimator != null)
+            if (characterAnimator == null)
             {
-                characterAnimator.speed = 0f;
+                return;
             }
+
+            idleClip = ClipTiming.Measure(characterAnimator, IDLE_STATE_ID, null, 0f);
+            walkClip = ClipTiming.Measure(characterAnimator, WALK_STATE_ID, null, 0f);
+            deadClip = ClipTiming.Measure(characterAnimator, deadStateId, null, 0f);
+            attackClip = ClipTiming.Measure(characterAnimator, ATTACK_STATE_ID, ATTACK_HIT_EVENT, fallbackHitFraction);
+            skillClip = ClipTiming.Measure(characterAnimator, SKILL_STATE_ID, SKILL_HIT_EVENT, fallbackHitFraction);
+
+            // A disabled Animator holds whatever pose it is given: PoseAnimation sets it from the playback clock each frame.
+            characterAnimator.enabled = false;
+            PoseCharacter(0f);
         }
 
         /// <summary>Puts the unit back on its starting cell with full HP, no mana, no status and no running animation, ready to replay the fight.</summary>
@@ -331,7 +368,7 @@ namespace Autobattler
             moveFrom = moveTo = startPosition;
             moveSeconds = 0f;
             isMoving = false;
-            attackAnimationEndsAt = float.NegativeInfinity;
+            actionClip = default;
 
             gameObject.SetActive(!startsHidden);
             bars.gameObject.SetActive(true);
@@ -341,10 +378,10 @@ namespace Autobattler
             transform.position = startPosition;
             visualRoot.localScale = bodyRestScale;
             visualRoot.localPosition = bodyRestPosition;
-            PlayAnimation(IDLE_STATE_ID, 0f);
+            PlayAnimation(IDLE_STATE_ID);
             RefreshColor();
             SetFlash(0f);
-            UpdateCharacterFeedback(0f);
+            PoseCharacter(0f);
         }
 
         /// <summary>Applies an attack, damage, heal or cast to the shown HP and mana.</summary>
@@ -416,14 +453,14 @@ namespace Autobattler
         {
             StartMove(destination, startTime, seconds, 0f);
             isMoving = true;
-            PlayAnimation(WALK_STATE_ID, startTime);
+            PlayAnimation(WALK_STATE_ID);
         }
 
         public void LeapTo(Vector3 destination, float startTime)
         {
             StartMove(destination, startTime, leapSeconds, leapArcHeight);
             isMoving = true;
-            PlayAnimation(WALK_STATE_ID, startTime);
+            PlayAnimation(WALK_STATE_ID);
             AirborneUntil = startTime + leapSeconds;
         }
 
@@ -431,11 +468,22 @@ namespace Autobattler
         public void WindUp(float startTime)
         {
             windUp.Begin(startTime, windUpSeconds);
-            if (characterAnimator != null)
-            {
-                attackAnimationEndsAt = startTime + attackAnimationSeconds;
-                PlayAnimation(ATTACK_STATE_ID, startTime);
-            }
+        }
+
+        /// <summary>
+        /// A character's attack animation, from <paramref name="startTime"/>, timed so the clip's release or blow comes
+        /// at <paramref name="hitTime"/>; it plays on for the follow-through, then the unit returns to idle. A new one
+        /// restarts the clip.
+        /// </summary>
+        public void BeginAttackAnimation(float startTime, float hitTime)
+        {
+            BeginAction(attackClip, startTime, hitTime);
+        }
+
+        /// <summary>The cast's version of <see cref="BeginAttackAnimation"/>, with the Skill clip; characters without one only pulse and glow.</summary>
+        public void BeginCastAnimation(float startTime, float hitTime)
+        {
+            BeginAction(skillClip, startTime, hitTime);
         }
 
         public void Lunge(Vector3 towardPosition, float startTime)
@@ -511,7 +559,7 @@ namespace Autobattler
             isDying = true;
             deathStart = startTime;
             isMoving = false;
-            PlayAnimation(deadStateId, startTime);
+            PlayAnimation(deadStateId);
             rootRing.enabled = false;
             glow.enabled = false;
             bars.gameObject.SetActive(false);
@@ -529,23 +577,26 @@ namespace Autobattler
             if (isMoving && now >= MoveEndsAt)
             {
                 isMoving = false;
-                if (now >= attackAnimationEndsAt)
-                {
-                    PlayAnimation(IDLE_STATE_ID, now);
-                }
+                PlayAnimation(IDLE_STATE_ID);
             }
-            else if (!isMoving && !isDying && attackAnimationEndsAt > float.NegativeInfinity && now >= attackAnimationEndsAt)
-            {
-                attackAnimationEndsAt = float.NegativeInfinity;
-                PlayAnimation(IDLE_STATE_ID, now);
-            }
-            StepAnimation(now);
+            PoseCharacter(now);
             PoseBody(now);
             UpdateGlow(now);
             SetFlash(flashStrength * flash.FadeOut(now));
-            UpdateCharacterFeedback(now);
             UpdateSorting();
             UpdateFade(now);
+        }
+
+        private void BeginAction(ClipTiming clip, float startTime, float hitTime)
+        {
+            if (!followsPlaybackClock || !clip.Exists)
+            {
+                return;
+            }
+
+            actionClip = clip;
+            actionStart = startTime;
+            actionHitTime = hitTime;
         }
 
         private void StartMove(Vector3 destination, float startTime, float seconds, float arcHeight)
@@ -736,37 +787,81 @@ namespace Autobattler
             return animator == null || animator.HasState(0, DEAD_STATE_ID) ? DEAD_STATE_ID : FALLBACK_DEAD_STATE_ID;
         }
 
-        /// <summary>Starts an Animator state at playback time <paramref name="startTime"/> (on real time, right away, when not following the playback clock).</summary>
-        private void PlayAnimation(int stateId, float startTime)
+        /// <summary>Starts an Animator state on real time (the prep board); in fights <see cref="PoseAnimation"/> poses the character instead.</summary>
+        private void PlayAnimation(int stateId)
         {
-            animationStateId = stateId;
-            animationStart = startTime;
-            if (characterAnimator != null && !followsPlaybackClock)
+            if (characterAnimator != null && !followsPlaybackClock && characterAnimator.gameObject.activeInHierarchy)
             {
                 characterAnimator.Play(stateId, 0, 0f);
             }
         }
 
-        /// <summary>Holds the current Animator state at the time the playback clock has reached in it.</summary>
-        private void StepAnimation(float now)
+        /// <summary>
+        /// The character's parts go back to their own colours, take the pose for playback time <paramref name="now"/>
+        /// (which may animate a part's colour, like the arrow fading from the hand), then the status tint and the
+        /// death fade. The hit flash is in <see cref="SetFlash"/>.
+        /// </summary>
+        private void PoseCharacter(float now)
         {
-            if (characterAnimator != null && followsPlaybackClock)
+            for (int i = 0; i < characterRenderers.Length; i++)
             {
-                characterAnimator.PlayInFixedTime(animationStateId, 0, Mathf.Max(0f, now - animationStart));
+                characterRenderers[i].color = characterBaseColors[i];
             }
-        }
 
-        /// <summary>The character's parts take the status tint and the death fade (the hit flash is in <see cref="SetFlash"/>).</summary>
-        private void UpdateCharacterFeedback(float now)
-        {
+            PoseAnimation(now);
             Color tint = StatusTinted(Color.white);
             float fade = isDying ? 1f - FadeProgress(now) : 1f;
             for (int i = 0; i < characterRenderers.Length; i++)
             {
-                Color color = characterBaseColors[i] * tint;
-                color.a = characterBaseColors[i].a * fade;
+                Color posed = characterRenderers[i].color;
+                Color color = posed * tint;
+                color.a = posed.a * fade;
                 characterRenderers[i].color = color;
             }
+        }
+
+        /// <summary>
+        /// Poses a character that follows the playback clock: dying, then an attack or cast window, then walking, then
+        /// idle. Its Animator is disabled, so the pose holds until the next call.
+        /// </summary>
+        private void PoseAnimation(float now)
+        {
+            if (characterAnimator == null || !followsPlaybackClock || !characterAnimator.gameObject.activeInHierarchy)
+            {
+                return;
+            }
+
+            float actionTime = actionClip.Exists
+                ? ActionClipTime.At(now, actionStart, actionHitTime, followThroughSeconds, actionClip.HitTime, actionClip.Length)
+                : ActionClipTime.OUTSIDE;
+            if (isDying && deadClip.Exists)
+            {
+                ShowPose(deadClip, deadClip.Clamp(now - deathStart));
+            }
+            else if (actionTime >= 0f)
+            {
+                ShowPose(actionClip, actionTime);
+            }
+            else if (isMoving && walkClip.Exists)
+            {
+                ShowPose(walkClip, walkClip.Loop(now - moveStart));
+            }
+            else if (idleClip.Exists)
+            {
+                ShowPose(idleClip, idleClip.Loop(now));
+            }
+        }
+
+        /// <summary>Sets the disabled Animator to <paramref name="clipTime"/> seconds into the clip and evaluates that pose (an Update right after a Play would not advance the time).</summary>
+        private void ShowPose(ClipTiming clip, float clipTime)
+        {
+            characterAnimator.PlayInFixedTime(clip.StateId, 0, clipTime);
+            characterAnimator.Update(0f);
+        }
+
+        private static Vector3 Abs(Vector3 value)
+        {
+            return new Vector3(Mathf.Abs(value.x), Mathf.Abs(value.y), Mathf.Abs(value.z));
         }
     }
 }
