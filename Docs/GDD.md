@@ -747,7 +747,7 @@ comes before decisions, never inside combat.
   | **Captain** | The run starts with a tier 2 unit at rank 3, picked from 3 offered in the run's classes | Building around one unit from floor 1 |
   | **Banner-Bearer** | The run starts with a free Carve of 3 faces, one on each die, into a class the player picks | Committing to a class |
   | **Twinbinder** | A pair's claim is 2 ranks above the recruit rank instead of 1 | Locking dice and chasing pairs |
-  | **Quartermaster** | The gear shop shows 5 pieces, and gear sells for its full price | Swapping gear freely |
+  | **Quartermaster** | The gear shop shows 5 pieces, and normal and combined pieces sell for their full price (Masterwork and ability pieces still sell for half, so a shop Masterwork from Masterwork Stock can't be sold for profit) | Swapping gear freely |
   | **Treasurer** | After each won fight, +1 gold for every 10 gold held, up to +3 (the one exception to "no interest in v1") | Saving gold and spending late |
 
   A spare, for a later swap or unlock: **Hearthkeeper** (the run starts with 40 hearts, and each elite win restores 5).
@@ -772,7 +772,8 @@ comes before decisions, never inside combat.
   | **Old Guard** | Picks 2–3 | Units of rank 4 and up cost 1 heart less when they fall |
   | **Masterwork Stock** | Picks 2–3 | Each gear-shop piece has a 1 in 5 chance to be Masterwork, at the normal price |
 
-  All leader and boon numbers are first numbers on a settings asset, tuned in the QA pass.
+  All leader and boon numbers are first numbers in the run rules (`Run/RunRules.cs`, like every run number), tuned in
+  the QA pass.
 - **Dice boons** join the pool in step 5e: Loaded Dice (the first Rethrow each prep is free), Lucky Pairs (a pair also
   pays 2 gold), Steady Hand (a locked die rises one tier each Rethrow it sits through, up to 3), Extra Roll (each prep
   after the first has 4 rolls), Gilded Path (2 class faces of the player's choice become Gilded) and Fortune (Gold
