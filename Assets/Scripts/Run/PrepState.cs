@@ -20,6 +20,7 @@ namespace Autobattler.Run
         private readonly Armory armory = new Armory();
         private readonly GearCatalog gearCatalog;
         private readonly GearShop gearShop;
+        private OwnedGear[] gearPick = Array.Empty<OwnedGear>();
 
         /// <param name="seed">Seeds the class rotation and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
         /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
@@ -31,7 +32,7 @@ namespace Autobattler.Run
             party = new PartyLevel(bonuses);
             random = new SeededRandom(seed);
             Classes = ClassRotation.Pick(random);
-            dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes));
+            dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes), OwnedUnitTypes);
             dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
             gearShop = new GearShop(gearCatalog, bonuses);
             gearShop.Reroll(random);
@@ -47,12 +48,13 @@ namespace Autobattler.Run
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
-            dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes));
+            dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes), OwnedUnitTypes);
             PrepSaveReader.ReadThrow(dice, catalog, data);
 
             PrepSaveReader.ReadParty(party, data);
             PrepSaveReader.ReadUnits(roster, catalog, gear, bonuses, data);
             PrepSaveReader.ReadArmory(armory, gear, data);
+            gearPick = PrepSaveReader.ReadGearPick(gear, data);
             gearShop = new GearShop(gear, bonuses);
             PrepSaveReader.ReadGearShop(gearShop, data);
             Gold = data.gold;
@@ -122,6 +124,9 @@ namespace Autobattler.Run
         /// <summary>The normal pieces for sale this prep.</summary>
         public GearShop GearShop => gearShop;
 
+        /// <summary>The pieces of an open Gear pick (a claimed Gear pair or triple), one of which goes to the Armory; empty when none is open.</summary>
+        public IReadOnlyList<OwnedGear> GearPick => gearPick;
+
         /// <summary>
         /// The rank a die (0 to 2) of the current throw claims at: the recruit rank, plus
         /// <see cref="RunBonuses.PairRankBonus"/> for a die of a pair or <see cref="RunRules.DICE_COMBO_RANK_BONUS"/> for a
@@ -136,9 +141,12 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Claims the unit a die (0 to 2) shows in the current throw, for free, into the first free bench slot, at
-        /// <see cref="ClaimRankAt"/>. It uses up a roll, and the dice are thrown again at once while rolls are left. A
-        /// triple's claim keeps the roll: all 3 dice are thrown again for free.
+        /// Claims what a die (0 to 2) shows in the current throw, for free. A unit (Class, Gilded, Wild or Echo face) joins
+        /// the first free bench slot at <see cref="ClaimRankAt"/>. A Gold face pays <see cref="RunRules.GOLD_FACE_GOLD"/>
+        /// gold (<see cref="RunRules.GOLD_FACE_COMBO_GOLD"/> more in a pair or a triple). A Gear face gives a random normal
+        /// piece to the Armory, or in a pair or a triple opens a <see cref="GearPick"/> of
+        /// <see cref="RunRules.GEAR_PICK_PIECES"/>. A claim uses up a roll, and the dice are thrown again at once while
+        /// rolls are left. A triple's claim keeps the roll: all 3 dice are thrown again for free.
         /// </summary>
         public PrepResult ClaimFace(int die)
         {
@@ -152,17 +160,24 @@ namespace Autobattler.Run
                 return PrepResult.NoRollsLeft;
             }
 
-            CatalogEntry card = dice.CardAt(die);
-            if (card == null)
+            if (!dice.Shows(die))
             {
                 return PrepResult.EmptyCard;
             }
 
-            if (!roster.HasFreeBenchSlot)
+            DieFace face = dice.ThrownFace(die);
+            bool inCombo = dice.ComboAt(die) != DiceCombo.None;
+            if (face.ShowsUnit && !roster.HasFreeBenchSlot)
             {
                 return PrepResult.BenchFull;
             }
 
+            if (face.Kind == FaceKind.Gear && inCombo && gearPick.Length > 0)
+            {
+                return PrepResult.GearPickOpen;
+            }
+
+            CatalogEntry card = dice.CardAt(die);
             int rank = ClaimRankAt(die);
             if (dice.IsTriple)
             {
@@ -173,9 +188,35 @@ namespace Autobattler.Run
                 dice.UseRoll(party.Level);
             }
 
-            TakeIn(new OwnedUnit(card, rank));
+            if (face.Kind == FaceKind.Gold)
+            {
+                AddGold(RunRules.GOLD_FACE_GOLD + (inCombo ? RunRules.GOLD_FACE_COMBO_GOLD : 0));
+            }
+            else if (face.Kind == FaceKind.Gear)
+            {
+                ClaimGear(inCombo);
+            }
+            else
+            {
+                TakeIn(new OwnedUnit(card, rank));
+            }
+
             OnFaceClaimed?.Invoke(die);
             RaiseIfThrown();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Takes one piece of the open <see cref="GearPick"/> (0 to its count less 1) into the Armory and closes the pick.</summary>
+        public PrepResult ChooseGearPick(int index)
+        {
+            if (index < 0 || index >= gearPick.Length)
+            {
+                return PrepResult.InvalidGear;
+            }
+
+            armory.Add(gearPick[index]);
+            gearPick = Array.Empty<OwnedGear>();
+            NotifyChanged();
             return PrepResult.Ok;
         }
 
@@ -762,16 +803,38 @@ namespace Autobattler.Run
             OnChanged?.Invoke();
         }
 
-        /// <summary>A new tray has one face of each of the run's classes on every die.</summary>
-        private static UnitClass[] StartingFaces(IReadOnlyList<UnitClass> classes)
+        /// <summary>A new tray has one class face for each of the run's classes on every die.</summary>
+        private static DieFace[] StartingFaces(IReadOnlyList<UnitClass> classes)
         {
-            var faces = new UnitClass[DiceTray.FACE_COUNT];
+            var faces = new DieFace[DiceTray.FACE_COUNT];
             for (int face = 0; face < faces.Length; face++)
             {
-                faces[face] = classes[face % RunRules.DIE_FACES];
+                faces[face] = DieFace.Of(classes[face % RunRules.DIE_FACES]);
             }
 
             return faces;
+        }
+
+        /// <summary>The unit type of every unit owned, board and bench, for Echo faces.</summary>
+        private IReadOnlyList<CatalogEntry> OwnedUnitTypes()
+        {
+            return roster.Occupied().ConvertAll(owned => owned.Unit.Entry);
+        }
+
+        /// <summary>A claimed Gear face: one random normal piece to the Armory, or in a combo a pick of <see cref="RunRules.GEAR_PICK_PIECES"/> (none when the run has no normal pieces).</summary>
+        private void ClaimGear(bool inCombo)
+        {
+            List<GearCatalogEntry> pieces = RandomPicks.Draw(gearCatalog.OfKind(GearKind.Normal), inCombo ? RunRules.GEAR_PICK_PIECES : 1, random);
+            if (inCombo)
+            {
+                gearPick = pieces.ConvertAll(entry => entry.Owned).ToArray();
+            }
+            else if (pieces.Count > 0)
+            {
+                armory.Add(pieces[0].Owned);
+            }
+
+            NotifyChanged();
         }
 
         private void RaiseIfThrown()

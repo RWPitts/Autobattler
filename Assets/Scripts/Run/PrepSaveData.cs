@@ -20,8 +20,11 @@ namespace Autobattler.Run
 
         public UnitSaveData[] units;
 
-        /// <summary>The class of each of the 18 tray faces as a <see cref="UnitClass"/> number, die by die.</summary>
+        /// <summary>The class of each of the 18 tray faces as a <see cref="UnitClass"/> number, die by die (0 for a face of a kind without a class).</summary>
         public int[] diceFaces;
+
+        /// <summary>The <see cref="FaceKind"/> of each of the 18 tray faces as a number, die by die.</summary>
+        public int[] diceFaceKinds;
 
         /// <summary>The catalog id each of the 3 dice shows in the current throw, or an empty string for none.</summary>
         public string[] throwCards;
@@ -29,8 +32,14 @@ namespace Autobattler.Run
         /// <summary>The face (0 to 5 on its die) each of the 3 dice landed on in the current throw.</summary>
         public int[] throwFaces;
 
+        /// <summary>The class each of the 3 dice's units shows in the current throw as a <see cref="UnitClass"/> number (a Wild's taken class).</summary>
+        public int[] throwClasses;
+
         /// <summary>The rolls left this prep.</summary>
         public int rollsLeft;
+
+        /// <summary>The ids of the normal pieces of an open Gear pick, or empty when none is open.</summary>
+        public string[] gearPickIds;
 
         /// <summary>The id of every piece in the Armory, in order.</summary>
         public string[] armoryIds;

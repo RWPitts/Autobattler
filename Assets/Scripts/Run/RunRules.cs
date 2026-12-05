@@ -137,7 +137,11 @@ namespace Autobattler.Run
         public const int ELITE_EARLY_LAST_FLOOR = 8;
 
         // Rewards, events and camps.
+        /// <summary>The cards an elite reward shows: <see cref="ELITE_FACE_OFFERS"/> face cards and the rest gear.</summary>
         public const int OFFER_SIZE = 3;
+
+        /// <summary>The special face cards among an elite reward's cards (the rest are gear).</summary>
+        public const int ELITE_FACE_OFFERS = 1;
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
         public const int CAMP_HEARTS = 10;
@@ -152,7 +156,7 @@ namespace Autobattler.Run
         /// <summary>Bounty Hunter: the gold an elite win pays on top of the fight's pay.</summary>
         public const int BOUNTY_HUNTER_GOLD = 4;
 
-        /// <summary>Bounty Hunter: the pieces an elite reward offers instead of <see cref="OFFER_SIZE"/>.</summary>
+        /// <summary>Bounty Hunter: the cards an elite reward shows instead of <see cref="OFFER_SIZE"/> (one more piece of gear).</summary>
         public const int BOUNTY_HUNTER_OFFERS = 4;
 
         // Leaders: after New Run the player picks 1 of LEADER_OFFERS different leaders, with no reroll.
@@ -230,6 +234,32 @@ namespace Autobattler.Run
         /// <summary>The tiers above its own that every die of a triple shows (never past the top tier).</summary>
         public const int DICE_TRIPLE_TIER_BONUS = 1;
 
+        // Special faces take the place of class faces (see FaceKind).
+
+        /// <summary>The tiers above the rolled tier a Gilded face shows (never past the top tier); a triple adds its own bonus on top.</summary>
+        public const int GILDED_TIER_BONUS = 1;
+
+        /// <summary>The gold a claimed Gold face pays.</summary>
+        public const int GOLD_FACE_GOLD = 4;
+
+        /// <summary>The gold a Gold face of a pair or a triple pays on top of <see cref="GOLD_FACE_GOLD"/>.</summary>
+        public const int GOLD_FACE_COMBO_GOLD = 2;
+
+        /// <summary>The normal pieces a Gear face of a pair or a triple offers to pick one from (a lone Gear face gives one piece).</summary>
+        public const int GEAR_PICK_PIECES = 2;
+
+        /// <summary>The most Gold and Gear faces, counted together, one die may hold, so recruiting is never cut off.</summary>
+        public const int GOLD_GEAR_FACES_PER_DIE = 2;
+
+        /// <summary>The special face cards the merchant sells beside its gear.</summary>
+        public const int MERCHANT_FACE_OFFERS = 2;
+
+        /// <summary>The gold a special face card costs at the merchant.</summary>
+        public const int MERCHANT_FACE_PRICE = 6;
+
+        /// <summary>The gold the blacksmith asks to Gild a plain class face (turn it into a Gilded face of its class).</summary>
+        public const int GILD_COST = 5;
+
         /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
         public const int CARVE_FACES = 2;
 
@@ -281,8 +311,8 @@ namespace Autobattler.Run
         /// <summary>Wider Ranks: the units the board holds above the party level's size.</summary>
         public const int WIDER_RANKS_BOARD_BONUS = 1;
 
-        public const int SAVE_VERSION = 12;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 12;
+        public const int SAVE_VERSION = 13;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 13;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 

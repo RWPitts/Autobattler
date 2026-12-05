@@ -57,8 +57,8 @@ namespace Autobattler.Run
         /// <summary>The gold an elite win pays on top of the fight's pay.</summary>
         public int EliteBonusGold => Has(BoonKind.BountyHunter) ? RunRules.BOUNTY_HUNTER_GOLD : 0;
 
-        /// <summary>The pieces an elite reward offers.</summary>
-        public int EliteOfferCount => Has(BoonKind.BountyHunter) ? RunRules.BOUNTY_HUNTER_OFFERS : RunRules.OFFER_SIZE;
+        /// <summary>The pieces of gear an elite reward offers beside its <see cref="RunRules.ELITE_FACE_OFFERS"/> face cards.</summary>
+        public int EliteGearOfferCount => (Has(BoonKind.BountyHunter) ? RunRules.BOUNTY_HUNTER_OFFERS : RunRules.OFFER_SIZE) - RunRules.ELITE_FACE_OFFERS;
 
         /// <summary>How many different choices a camp gives.</summary>
         public int CampChoices => Has(BoonKind.LongRest) ? RunRules.LONG_REST_CAMP_CHOICES : RunRules.CAMP_CHOICES;

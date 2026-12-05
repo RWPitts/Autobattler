@@ -6,7 +6,7 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Saving and loading the Recruit dice: the carved faces, the throw and the rolls left come back without a new throw, and a save from before version 8 is refused.</summary>
+    /// <summary>Saving and loading the Recruit dice: the carved and special faces, the throw, the rolls left and an open Gear pick come back without a new throw, and a save from before version 13 is refused.</summary>
     public class DiceSaveTests
     {
         private static readonly UnitCatalog Catalog = TieredCatalog();
@@ -114,13 +114,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionElevenSaveIsRefused()
+        public void AVersionTwelveSaveIsRefused()
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 11;
+            data.version = 12;
 
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(12));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(13));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
@@ -140,6 +140,21 @@ namespace Autobattler.Run.Tests
             yield return Bad("negative rolls", prep => prep.rollsLeft = -1);
             yield return Bad("too many rolls", prep => prep.rollsLeft = RunRules.DICE_FIRST_PREP_ROLLS + 1);
             yield return Bad("a throw with no rolls left", prep => prep.rollsLeft = 0);
+            yield return Bad("no face kinds", prep => prep.diceFaceKinds = null);
+            yield return Bad("an unknown face kind", prep => prep.diceFaceKinds[4] = 99);
+            yield return Bad("three Gold faces on a die", prep => prep.diceFaceKinds[3] = prep.diceFaceKinds[4] = prep.diceFaceKinds[5] = (int)FaceKind.Gold);
+            yield return Bad("a Gold die showing a unit", prep => prep.diceFaceKinds[prep.throwFaces[0]] = (int)FaceKind.Gold);
+            yield return Bad("no thrown classes", prep => prep.throwClasses = null);
+            yield return Bad("an unknown thrown class", prep => prep.throwClasses[1] = 99);
+            yield return Bad("a Wild showing a unit of another class than it took", prep =>
+            {
+                prep.diceFaceKinds[prep.throwFaces[0]] = (int)FaceKind.Wild;
+                prep.throwClasses[0] = ClassOutsideRotation(prep);
+            });
+            yield return Bad("no Gear pick", prep => prep.gearPickIds = null);
+            yield return Bad("a Gear pick with an unknown piece", prep => prep.gearPickIds = new[] { "Nothing" });
+            yield return Bad("a Gear pick of an ability piece", prep => prep.gearPickIds = new[] { RunTestContent.CHARM });
+            yield return Bad("a Gear pick of 3", prep => prep.gearPickIds = new[] { RunTestContent.BLADE, RunTestContent.MAIL, RunTestContent.BLADE });
         }
 
         private static TestCaseData Bad(string name, Action<PrepSaveData> spoil)
@@ -158,6 +173,44 @@ namespace Autobattler.Run.Tests
             }
 
             throw new InvalidOperationException("Every class is in the rotation.");
+        }
+
+        [Test]
+        public void SpecialFacesAndAWildsClassComeBack()
+        {
+            PrepState prep = FaceTestSupport.PrepWithDice(FaceTestSupport.Face(FaceKind.Wild), FaceTestSupport.Face(FaceKind.Gold), FaceTestSupport.Face(FaceKind.Gilded, 2));
+            prep.Dice.Place(FaceKind.Echo, 5, prep.Party.Level);
+            prep.Dice.Place(FaceKind.Gear, 7, prep.Party.Level);
+
+            PrepState loaded = PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)), RunTestContent.Gear());
+
+            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
+            {
+                Assert.That(loaded.Dice.FaceOf(face), Is.EqualTo(prep.Dice.FaceOf(face)), "face " + face);
+            }
+
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
+            {
+                Assert.That(loaded.Dice.ThrownClassAt(die), Is.EqualTo(prep.Dice.ThrownClassAt(die)), "die " + die);
+                Assert.That(loaded.Dice.ComboAt(die), Is.EqualTo(prep.Dice.ComboAt(die)), "die " + die);
+            }
+
+            Assert.That(ThrowText(loaded.Dice), Is.EqualTo(ThrowText(prep.Dice)));
+            Assert.That(Json(loaded), Is.EqualTo(Json(prep)));
+        }
+
+        [Test]
+        public void AnOpenGearPickComesBack()
+        {
+            PrepState prep = FaceTestSupport.PrepWithDice(FaceTestSupport.Face(FaceKind.Gear), FaceTestSupport.Face(FaceKind.Gear), FaceTestSupport.ClassFace(0));
+            Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
+
+            PrepState loaded = PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)), RunTestContent.Gear());
+
+            Assert.That(loaded.GearPick, Is.EqualTo(prep.GearPick));
+            Assert.That(loaded.GearPick.Count, Is.EqualTo(RunRules.GEAR_PICK_PIECES));
+            Assert.That(loaded.ChooseGearPick(0), Is.EqualTo(PrepResult.Ok));
+            Assert.That(loaded.Armory.Pieces, Is.EqualTo(new[] { prep.GearPick[0] }));
         }
 
         [TestCaseSource(nameof(BadDiceFields))]

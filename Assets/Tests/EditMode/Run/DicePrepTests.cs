@@ -239,14 +239,14 @@ namespace Autobattler.Run.Tests
         {
             var classes = new[] { (UnitClass)0, (UnitClass)1, (UnitClass)2, (UnitClass)3, (UnitClass)4, (UnitClass)5 };
             var roller = new DiceRoller(TieredCatalog(), classes);
-            var die = new RecruitDie(classes);
+            var die = new RecruitDie(System.Array.ConvertAll(classes, DieFace.Of));
             var random = new SeededRandom(5);
 
             for (int i = 0; i < 200; i++)
             {
                 int face = roller.RollFace(random);
-                CatalogEntry unit = roller.RollUnit(die.FaceAt(face), RunRules.MAX_PARTY_LEVEL, random);
-                Assert.That(unit.Class, Is.EqualTo(die.FaceAt(face)));
+                CatalogEntry unit = roller.RollUnit(die.FaceAt(face).Class, RunRules.MAX_PARTY_LEVEL, random);
+                Assert.That(unit.Class, Is.EqualTo(die.FaceAt(face).Class));
             }
         }
 

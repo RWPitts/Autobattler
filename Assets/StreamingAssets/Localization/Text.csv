@@ -197,6 +197,10 @@ event.temp_scholar.title,Wandering Scholar
 event.temp_scholar.text,"A scholar offers a crash course in tactics, for a fee."
 event.temp_scholar.choice_0,Pay 5 gold: gain 6 XP
 event.temp_scholar.choice_1,Leave
+event.temp_wild_shrine.title,Wild Shrine
+event.temp_wild_shrine.text,"A shrine of shifting faces offers to carve a Wild face into your dice, for a price in blood."
+event.temp_wild_shrine.choice_0,"Spend 3 hearts: gain a Wild face"
+event.temp_wild_shrine.choice_1,Leave
 event.temp_old_chest.title,Abandoned Chest
 event.temp_old_chest.text,"A chest sits in the road, half open. You can only carry so much."
 event.temp_old_chest.choice_0,Take the coins: gain 6 gold
@@ -339,9 +343,20 @@ dice.tip.pair,Pair! Claim either matching die for +1 rank
 dice.tip.triple,"Triple! One tier higher, +1 rank, and the claim keeps your roll"
 dice.error.cannot_hold,That die can't be held now
 dice.error.last_free_die,Leave one die free to throw
+dice.error.gear_pick_open,Pick a piece from the last Gear crate first
 dice.callout.pair,Pair!
 dice.callout.triple,Triple!
 dice.rank_bonus,+1 rank
+dice.face.gilded.name,Gilded {0}
+dice.face.gilded.line,Shows its class one tier higher
+dice.face.wild.name,Wild
+dice.face.wild.line,"Matches any class for pairs and triples, and shows a unit of the class it matches"
+dice.face.gold.name,Gold
+dice.face.gold.line,"Pays {0} gold when claimed, {1} in a pair or triple"
+dice.face.gear.name,Gear
+dice.face.gear.line,"Gives a random normal piece when claimed; a pair or triple offers a pick of 1 of {0}"
+dice.face.echo.name,Echo
+dice.face.echo.line,"A copy of a random unit you own, without its rank or gear"
 hint.claim_face,Claim a unit from the dice
 inspector.dice_face,Free to claim
 ability.effect.swap,swap cells with the target

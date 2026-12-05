@@ -33,7 +33,7 @@ namespace Autobattler.Tests
         {
             Assert.AreEqual(24, content.Units.Entries.Count);
             Assert.AreEqual(14, content.Groups.Groups.Count);
-            Assert.AreEqual(4, content.Events.Events.Count);
+            Assert.AreEqual(5, content.Events.Events.Count);
         }
 
         [Test]

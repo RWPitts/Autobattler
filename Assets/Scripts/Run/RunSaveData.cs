@@ -42,6 +42,14 @@ namespace Autobattler.Run
 
         /// <summary>The gear on offer at an elite reward or the merchant (empty otherwise).</summary>
         public OfferSaveData[] offers;
+
+        /// <summary>The special face cards on offer at an elite reward or the merchant (empty otherwise).</summary>
+        public FaceOfferSaveData[] faceOffers;
+
+        /// <summary>Whether a face card is being placed: the face offer (elite reward, merchant) or event choice at <see cref="facePlacementIndex"/>.</summary>
+        public bool facePlacementOpen;
+
+        public int facePlacementIndex;
         /// <summary>The units waiting on the Fallen step (empty otherwise), each with the choice made so far.</summary>
         public FallenSaveData[] fallen;
 
@@ -81,6 +89,15 @@ namespace Autobattler.Run
     {
         public UnitSaveData unit;
         public int choice;
+    }
+
+    /// <summary>One special face card on offer as plain data: its <see cref="FaceKind"/> and price, or a card already taken.</summary>
+    [Serializable]
+    public sealed class FaceOfferSaveData
+    {
+        public bool taken;
+        public FaceKind kind;
+        public int price;
     }
 
     /// <summary>One piece of gear on offer as plain data; an empty <see cref="gearId"/> is a slot already taken.</summary>

@@ -21,6 +21,12 @@ namespace Autobattler.Run
             (data.armoryIds, data.armoryMasterwork, data.armorySecondIds) = WriteGear(prep.Armory.Pieces);
             WriteGearShop(data, prep.GearShop);
             WriteDice(data, prep.Dice);
+            data.gearPickIds = new string[prep.GearPick.Count];
+            for (int i = 0; i < data.gearPickIds.Length; i++)
+            {
+                data.gearPickIds[i] = prep.GearPick[i].Id;
+            }
+
             return data;
         }
 
@@ -40,17 +46,21 @@ namespace Autobattler.Run
         private static void WriteDice(PrepSaveData data, DiceTray dice)
         {
             data.diceFaces = new int[DiceTray.FACE_COUNT];
+            data.diceFaceKinds = new int[DiceTray.FACE_COUNT];
             for (int face = 0; face < data.diceFaces.Length; face++)
             {
                 data.diceFaces[face] = (int)dice.FaceClass(face);
+                data.diceFaceKinds[face] = (int)dice.FaceOf(face).Kind;
             }
 
             data.throwCards = new string[RunRules.DICE_COUNT];
             data.throwFaces = new int[RunRules.DICE_COUNT];
+            data.throwClasses = new int[RunRules.DICE_COUNT];
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
                 data.throwCards[die] = dice.CardAt(die)?.Id ?? string.Empty;
                 data.throwFaces[die] = dice.ThrownFaceAt(die);
+                data.throwClasses[die] = (int)dice.ThrownClassAt(die);
             }
 
             data.rollsLeft = dice.RollsLeft;

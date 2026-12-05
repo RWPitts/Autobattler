@@ -7,8 +7,8 @@ namespace Autobattler.Run
     /// <summary>
     /// Draws what rewards hand out. Elites and the merchant offer higher-end gear, Masterwork and ability pieces, never
     /// plain normal ones: an elite's 3 free pieces (at least one of each) and the merchant's 2 Masterwork and 2 ability
-    /// pieces. Events give a random unit of the run's classes or a random normal piece. The pieces of an offer differ
-    /// whenever the catalog has enough.
+    /// pieces. Both also offer special face cards. Events give a random unit of the run's classes or a random normal
+    /// piece. The pieces of an offer differ whenever the catalog has enough.
     /// </summary>
     internal sealed class OfferRoller
     {
@@ -16,6 +16,8 @@ namespace Autobattler.Run
         private readonly List<GearCatalogEntry> normal;
         private readonly List<GearCatalogEntry> masterwork;
         private readonly List<GearCatalogEntry> ability;
+
+        private static readonly FaceKind[] SPECIAL_FACES = { FaceKind.Gilded, FaceKind.Wild, FaceKind.Gold, FaceKind.Gear, FaceKind.Echo };
 
         public OfferRoller(UnitCatalog catalog, IEnumerable<UnitClass> classes, GearCatalog gear)
         {
@@ -92,6 +94,30 @@ namespace Autobattler.Run
         public CatalogEntry RandomUnit(SeededRandom random)
         {
             return units.Count == 0 ? null : units[random.NextInt(units.Count)];
+        }
+
+        /// <summary>
+        /// <paramref name="count"/> special face cards at a price, each a random kind, all kinds equally likely among those
+        /// the tray has room for (<see cref="DiceTray.HasRoomFor"/>: Gold and Gear drop out when every die is at its limit).
+        /// </summary>
+        public FaceOffer[] FaceOffers(DiceTray tray, SeededRandom random, int count, int price)
+        {
+            var kinds = new List<FaceKind>();
+            foreach (FaceKind kind in SPECIAL_FACES)
+            {
+                if (tray.HasRoomFor(kind))
+                {
+                    kinds.Add(kind);
+                }
+            }
+
+            var offers = new FaceOffer[count];
+            for (int i = 0; i < offers.Length; i++)
+            {
+                offers[i] = new FaceOffer(kinds[random.NextInt(kinds.Count)], price);
+            }
+
+            return offers;
         }
 
         /// <summary>One normal piece, or null when the catalog has none.</summary>

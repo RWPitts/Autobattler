@@ -17,6 +17,10 @@ namespace Autobattler.Run
         private readonly SeededRandom rewardRandom;
         private readonly OfferRoller offerRoller;
         private GearOffer[] offers = Array.Empty<GearOffer>();
+        private FaceOffer[] faceOffers = Array.Empty<FaceOffer>();
+
+        /// <summary>The face card being placed: a <see cref="faceOffers"/> index at an elite reward or the merchant, an event choice index at an event; null when none is.</summary>
+        private int? facePlacement;
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
         private List<StopId> path = new List<StopId>();
@@ -115,6 +119,12 @@ namespace Autobattler.Run
         /// <summary>At an elite reward or the merchant: the gear on offer. A slot the player has taken is null.</summary>
         public IReadOnlyList<GearOffer> Offers => offers;
 
+        /// <summary>The special face cards on offer at an elite reward or the merchant (empty otherwise); a card already taken is null.</summary>
+        public IReadOnlyList<FaceOffer> FaceOffers => faceOffers;
+
+        /// <summary>The kind of the face card being placed (<see cref="PlaceFace"/> or <see cref="CancelFacePlacement"/>), or null when none is.</summary>
+        public FaceKind? PlacingFace => facePlacement.HasValue ? PlacingFaceOf(facePlacement.Value) : (FaceKind?)null;
+
         /// <summary>At the Fallen step: the units that died, in the order of their slots, each with the choice made so far. Empty in any other phase.</summary>
         public IReadOnlyList<FallenUnit> Fallen => fallen;
 
@@ -193,6 +203,9 @@ namespace Autobattler.Run
                 fightsLost = FightsLost,
                 fallenAfterWin = fallenAfterWin,
                 offers = RunSaveCodec.WriteOffers(offers),
+                faceOffers = RunSaveCodec.WriteFaceOffers(faceOffers),
+                facePlacementOpen = facePlacement.HasValue,
+                facePlacementIndex = facePlacement.GetValueOrDefault(),
                 fallen = RunSaveCodec.WriteFallen(fallen),
                 hasLeader = Prep.Bonuses.Leader.HasValue,
                 leader = Prep.Bonuses.Leader.GetValueOrDefault(),
@@ -582,6 +595,11 @@ namespace Autobattler.Run
                 return RunResult.WrongPhase;
             }
 
+            if (facePlacement.HasValue)
+            {
+                return RunResult.FacePlacementOpen;
+            }
+
             if (offerIndex < 0 || offerIndex >= offers.Length)
             {
                 return RunResult.InvalidIndex;
@@ -610,6 +628,111 @@ namespace Autobattler.Run
                 Changed();
             }
 
+            return RunResult.Ok;
+        }
+
+        /// <summary>
+        /// Takes a face card from an elite reward or the merchant: the face waits to be placed (<see cref="PlacingFace"/>).
+        /// Nothing is taken or paid until <see cref="PlaceFace"/>; <see cref="CancelFacePlacement"/> goes back to the cards.
+        /// </summary>
+        public RunResult TakeFaceOffer(int offerIndex)
+        {
+            if (Phase != RunPhase.EliteReward && Phase != RunPhase.Merchant)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (facePlacement.HasValue)
+            {
+                return RunResult.FacePlacementOpen;
+            }
+
+            if (offerIndex < 0 || offerIndex >= faceOffers.Length)
+            {
+                return RunResult.InvalidIndex;
+            }
+
+            FaceOffer offer = faceOffers[offerIndex];
+            if (offer == null)
+            {
+                return RunResult.AlreadyTaken;
+            }
+
+            if (Prep.Gold < offer.Price)
+            {
+                return RunResult.NotEnoughGold;
+            }
+
+            if (!Prep.Dice.HasRoomFor(offer.Kind))
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            facePlacement = offerIndex;
+            Changed();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="PlaceFace"/> would work on a tray face (0 to 17), and the reason when it would not. Changes nothing.</summary>
+        public RunResult CheckPlaceFace(int face)
+        {
+            FaceKind? kind = PlacingFace;
+            if (!kind.HasValue)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            return Prep.Dice.CanPlace(kind.Value, face) ? RunResult.Ok : RunResult.InvalidChoice;
+        }
+
+        /// <summary>
+        /// Puts the face being placed on a tray face (0 to 17) for good (<see cref="DiceTray.CanPlace"/>), which completes
+        /// the take: an elite reward ends, the merchant charges the card's price and stays open, an event's choice applies
+        /// its other effects and the event ends.
+        /// </summary>
+        public RunResult PlaceFace(int face)
+        {
+            RunResult check = CheckPlaceFace(face);
+            if (check != RunResult.Ok)
+            {
+                return check;
+            }
+
+            int index = facePlacement.Value;
+            facePlacement = null;
+            Prep.Dice.Place(PlacingFaceOf(index), face, Prep.Party.Level);
+            Prep.NotifyUnitsChanged();
+            if (Phase == RunPhase.Event)
+            {
+                ApplyEventChoice(CurrentEvent.Choices[index]);
+                Leave();
+                return RunResult.Ok;
+            }
+
+            Prep.SpendGold(faceOffers[index].Price);
+            faceOffers[index] = null;
+            if (Phase == RunPhase.EliteReward)
+            {
+                Leave();
+            }
+            else
+            {
+                Changed();
+            }
+
+            return RunResult.Ok;
+        }
+
+        /// <summary>Backs out of the face being placed: back to the cards or the event's choices, with nothing taken or paid.</summary>
+        public RunResult CancelFacePlacement()
+        {
+            if (!facePlacement.HasValue)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            facePlacement = null;
+            Changed();
             return RunResult.Ok;
         }
 
@@ -688,19 +811,46 @@ namespace Autobattler.Run
             return BlacksmithRules.PieceAt(Prep, location);
         }
 
+        /// <summary>At a blacksmith: turns a plain Class face (0 to 17) into a Gilded face of its class for good, for <see cref="RunRules.GILD_COST"/> gold.</summary>
+        public RunResult Gild(int face)
+        {
+            RunResult result = CheckGild(face);
+            if (result != RunResult.Ok)
+            {
+                return result;
+            }
+
+            Prep.SpendGold(RunRules.GILD_COST);
+            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Party.Level);
+            Prep.NotifyUnitsChanged();
+            Changed();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="Gild"/> would work on a tray face, and the reason when it would not. Changes nothing.</summary>
+        public RunResult CheckGild(int face)
+        {
+            return Phase != RunPhase.Blacksmith ? RunResult.WrongPhase : BlacksmithRules.CheckGild(Prep, face);
+        }
+
         /// <summary>Leaves the blacksmith and returns to the map.</summary>
         public RunResult LeaveBlacksmith()
         {
             return LeaveWhen(RunPhase.Blacksmith);
         }
 
-        /// <summary>Whether an event choice can be taken: Ok, or why not (it costs hearts or gold the player lacks, or gives a unit with a full bench).</summary>
+        /// <summary>Whether an event choice can be taken: Ok, or why not (it costs hearts or gold the player lacks, gives a unit with a full bench, or gives a face the dice have no room for).</summary>
         public RunResult CheckEventChoice(int choiceIndex)
         {
             EventDefinition current = CurrentEvent;
             if (current == null)
             {
                 return RunResult.WrongPhase;
+            }
+
+            if (facePlacement.HasValue)
+            {
+                return RunResult.FacePlacementOpen;
             }
 
             if (choiceIndex < 0 || choiceIndex >= current.Choices.Count)
@@ -719,10 +869,18 @@ namespace Autobattler.Run
                 return RunResult.NotEnoughGold;
             }
 
-            return choice.UnitRank > 0 && !Prep.Roster.HasFreeBenchSlot ? RunResult.BenchFull : RunResult.Ok;
+            if (choice.UnitRank > 0 && !Prep.Roster.HasFreeBenchSlot)
+            {
+                return RunResult.BenchFull;
+            }
+
+            return choice.Face.HasValue && !Prep.Dice.HasRoomFor(choice.Face.Value) ? RunResult.InvalidChoice : RunResult.Ok;
         }
 
-        /// <summary>Takes an event choice: its gold and hearts changes, XP, random unit and random gear, then back to the map.</summary>
+        /// <summary>
+        /// Takes an event choice: its gold and hearts changes, XP, random unit and random gear, then back to the map. A choice
+        /// that gives a face first opens its placement (<see cref="PlacingFace"/>): the choice applies once the face is placed.
+        /// </summary>
         public RunResult ChooseEvent(int choiceIndex)
         {
             RunResult check = CheckEventChoice(choiceIndex);
@@ -732,6 +890,21 @@ namespace Autobattler.Run
             }
 
             EventChoice choice = CurrentEvent.Choices[choiceIndex];
+            if (choice.Face.HasValue)
+            {
+                facePlacement = choiceIndex;
+                Changed();
+                return RunResult.Ok;
+            }
+
+            ApplyEventChoice(choice);
+            Leave();
+            return RunResult.Ok;
+        }
+
+        /// <summary>An event choice's gold and hearts changes, XP, random unit and random gear (its face is placed apart).</summary>
+        private void ApplyEventChoice(EventChoice choice)
+        {
             if (choice.GoldChange > 0)
             {
                 Prep.AddGold(choice.GoldChange);
@@ -757,9 +930,6 @@ namespace Autobattler.Run
                     GiveRandomGear();
                 }
             }
-
-            Leave();
-            return RunResult.Ok;
         }
 
         /// <summary>
@@ -918,6 +1088,8 @@ namespace Autobattler.Run
             position = data.positionFloor == 0 ? (StopId?)null : new StopId(data.positionFloor, data.positionIndex);
             path = RunSaveCodec.ReadPath(Map, data);
             offers = RunSaveCodec.ReadOffers(content, data);
+            faceOffers = RunSaveCodec.ReadFaceOffers(data);
+            facePlacement = RunSaveCodec.ReadFacePlacement(data, faceOffers, CurrentEvent);
             fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster, Prep.Bonuses);
             leaderOffers = RunPicksCodec.ReadLeaderOffers(data);
             captainOffers = RunPicksCodec.ReadCaptainOffers(content, data);
@@ -937,6 +1109,7 @@ namespace Autobattler.Run
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;
                     offers = offerRoller.MerchantOffers(rewardRandom);
+                    faceOffers = offerRoller.FaceOffers(Prep.Dice, rewardRandom, RunRules.MERCHANT_FACE_OFFERS, RunRules.MERCHANT_FACE_PRICE);
                     break;
                 case StopType.Event:
                     Phase = RunPhase.Event;
@@ -1054,7 +1227,8 @@ namespace Autobattler.Run
                     Prep.AddGold(Prep.Bonuses.EliteBonusGold);
                 }
 
-                offers = offerRoller.EliteOffers(rewardRandom, Prep.Bonuses.EliteOfferCount);
+                offers = offerRoller.EliteOffers(rewardRandom, Prep.Bonuses.EliteGearOfferCount);
+                faceOffers = offerRoller.FaceOffers(Prep.Dice, rewardRandom, RunRules.ELITE_FACE_OFFERS, 0);
                 Phase = RunPhase.EliteReward;
             }
             else
@@ -1099,8 +1273,18 @@ namespace Autobattler.Run
                 return RunResult.WrongPhase;
             }
 
+            if (facePlacement.HasValue)
+            {
+                return RunResult.FacePlacementOpen;
+            }
+
             Leave();
             return RunResult.Ok;
+        }
+
+        private FaceKind PlacingFaceOf(int index)
+        {
+            return Phase == RunPhase.Event ? CurrentEvent.Choices[index].Face.Value : faceOffers[index].Kind;
         }
 
         private bool IsRunClass(UnitClass unitClass)
@@ -1148,6 +1332,8 @@ namespace Autobattler.Run
         private void ReturnToMap()
         {
             offers = Array.Empty<GearOffer>();
+            faceOffers = Array.Empty<FaceOffer>();
+            facePlacement = null;
             campChoices.Clear();
             if (BoonPicks.IsDue(Prep.Bonuses.Boons.Count, CurrentStop.Id.Floor, eliteWon))
             {
@@ -1163,6 +1349,8 @@ namespace Autobattler.Run
             Status = status;
             Phase = RunPhase.Over;
             offers = Array.Empty<GearOffer>();
+            faceOffers = Array.Empty<FaceOffer>();
+            facePlacement = null;
             fallen = new List<FallenUnit>();
             fallenAfterWin = false;
             leaderOffers = Array.Empty<LeaderKind>();

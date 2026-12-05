@@ -3,33 +3,48 @@ using System.Collections.Generic;
 
 namespace Autobattler.Run
 {
-    /// <summary>One Recruit die: six faces, each a class. A new die has one face for each of the run's classes; a carve at a camp changes faces for good.</summary>
+    /// <summary>
+    /// One Recruit die: six faces. A new die has one class face for each of the run's classes; a carve at a camp or a
+    /// special face changes faces for good.
+    /// </summary>
     public sealed class RecruitDie
     {
-        private readonly UnitClass[] faces = new UnitClass[RunRules.DIE_FACES];
+        private readonly DieFace[] faces = new DieFace[RunRules.DIE_FACES];
 
-        internal RecruitDie(IReadOnlyList<UnitClass> faceClasses)
+        internal RecruitDie(IReadOnlyList<DieFace> dieFaces)
         {
-            if (faceClasses.Count != faces.Length)
+            if (dieFaces.Count != faces.Length)
             {
-                throw new ArgumentException("A die needs " + faces.Length + " faces.", nameof(faceClasses));
+                throw new ArgumentException("A die needs " + faces.Length + " faces.", nameof(dieFaces));
             }
 
             for (int i = 0; i < faces.Length; i++)
             {
-                faces[i] = faceClasses[i];
+                faces[i] = dieFaces[i];
             }
         }
 
-        /// <summary>The class on a face (0 to 5).</summary>
-        public UnitClass FaceAt(int face)
+        /// <summary>A face (0 to 5).</summary>
+        public DieFace FaceAt(int face)
         {
             return faces[face];
         }
 
-        internal void Carve(int face, UnitClass unitClass)
+        /// <summary>How many of the die's faces are Gold or Gear (at most <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/>).</summary>
+        public int GoldOrGearCount()
         {
-            faces[face] = unitClass;
+            int count = 0;
+            foreach (DieFace face in faces)
+            {
+                count += face.IsGoldOrGear ? 1 : 0;
+            }
+
+            return count;
+        }
+
+        internal void SetFace(int face, DieFace dieFace)
+        {
+            faces[face] = dieFace;
         }
     }
 }

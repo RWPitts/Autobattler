@@ -16,5 +16,8 @@ namespace Autobattler.Run
 
         /// <summary>A random normal piece of gear, into the Armory.</summary>
         RandomGear,
+
+        /// <summary>A special face of the kind in the amount (a <see cref="FaceKind"/> number), placed on the dice at once.</summary>
+        Face,
     }
 }

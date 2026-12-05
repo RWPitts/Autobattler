@@ -252,7 +252,7 @@ namespace Autobattler.Run.Tests
             run.ConfirmFallen();
 
             Assert.That(run.Phase, Is.EqualTo(RunPhase.EliteReward));
-            Assert.That(run.Offers.Count, Is.EqualTo(RunRules.OFFER_SIZE));
+            Assert.That(run.Offers.Count, Is.EqualTo(RunRules.OFFER_SIZE - RunRules.ELITE_FACE_OFFERS));
         }
 
         [Test]

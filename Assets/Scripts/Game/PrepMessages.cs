@@ -50,6 +50,8 @@ namespace Autobattler
                     return "dice.error.cannot_hold";
                 case PrepResult.LastUnlockedDie:
                     return "dice.error.last_free_die";
+                case PrepResult.GearPickOpen:
+                    return "dice.error.gear_pick_open";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(result), result, "Unknown prep result.");
             }

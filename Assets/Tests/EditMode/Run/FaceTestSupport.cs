@@ -1,0 +1,95 @@
+using System.Collections.Generic;
+using NUnit.Framework;
+using static Autobattler.Run.Tests.RunTestSupport;
+
+namespace Autobattler.Run.Tests
+{
+    /// <summary>Preps whose dice carry special faces, for the special face tests.</summary>
+    internal static class FaceTestSupport
+    {
+        public const int SEED = 3;
+
+        /// <summary>The run classes of a prep made with <see cref="SEED"/>.</summary>
+        public static IReadOnlyList<UnitClass> Classes { get; } = new PrepState(TieredCatalog(), SEED).Classes;
+
+        /// <summary>A Class face of the seed's n-th run class (0 to 5).</summary>
+        public static DieFace ClassFace(int rotationIndex)
+        {
+            return DieFace.Of(Classes[rotationIndex]);
+        }
+
+        public static DieFace Face(FaceKind kind, int rotationIndex = 0)
+        {
+            return DieFace.Of(kind, Classes[rotationIndex]);
+        }
+
+        /// <summary>
+        /// A first prep (7 rolls, party level 1, test gear) whose dice show the given faces, die by die, thrown (free) until
+        /// they do. A die gets its face on all 6 faces, except Gold and Gear, which the limit keeps to
+        /// <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/> faces with Echo faces on the rest.
+        /// </summary>
+        public static PrepState PrepWithDice(DieFace die0, DieFace die1, DieFace die2)
+        {
+            var wanted = new[] { die0, die1, die2 };
+            var faces = new DieFace[DiceTray.FACE_COUNT];
+            for (int face = 0; face < faces.Length; face++)
+            {
+                DieFace dieFace = wanted[face / RunRules.DIE_FACES];
+                bool overLimit = dieFace.IsGoldOrGear && face % RunRules.DIE_FACES >= RunRules.GOLD_GEAR_FACES_PER_DIE;
+                faces[face] = overLimit ? DieFace.Of(FaceKind.Echo) : dieFace;
+            }
+
+            PrepState prep = PrepWithFaces(faces);
+            for (int attempt = 0; attempt < 1000 && !Landed(prep, wanted); attempt++)
+            {
+                prep.Dice.Throw(prep.Party.Level);
+            }
+
+            Assert.That(Landed(prep, wanted), Is.True, "the dice never showed the wanted faces");
+            return prep;
+        }
+
+        private static bool Landed(PrepState prep, DieFace[] wanted)
+        {
+            for (int die = 0; die < wanted.Length; die++)
+            {
+                if (!prep.Dice.ThrownFace(die).Equals(wanted[die]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>A first prep (7 rolls, party level 1, test gear) with these 18 tray faces. Freshly thrown.</summary>
+        public static PrepState PrepWithFaces(DieFace[] faces)
+        {
+            PrepSaveData data = new PrepState(TieredCatalog(), SEED, RICH, RunTestContent.Gear()).Save();
+            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
+            {
+                data.diceFaces[face] = (int)faces[face].Class;
+                data.diceFaceKinds[face] = (int)faces[face].Kind;
+            }
+
+            data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
+            data.throwFaces = new int[RunRules.DICE_COUNT];
+            data.throwClasses = new int[RunRules.DICE_COUNT];
+            PrepState prep = PrepState.Restore(TieredCatalog(), data, RunTestContent.Gear());
+            prep.Dice.Throw(prep.Party.Level);
+            return prep;
+        }
+
+        /// <summary>Puts Gold faces on 2 faces of every die, so no die has room for more Gold or Gear.</summary>
+        public static void FillGoldLimit(DiceTray dice, int partyLevel)
+        {
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
+            {
+                for (int face = 0; face < RunRules.GOLD_GEAR_FACES_PER_DIE; face++)
+                {
+                    dice.Place(FaceKind.Gold, die * RunRules.DIE_FACES + face, partyLevel);
+                }
+            }
+        }
+    }
+}

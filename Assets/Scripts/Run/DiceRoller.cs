@@ -11,10 +11,12 @@ namespace Autobattler.Run
     internal sealed class DiceRoller
     {
         private readonly Dictionary<UnitClass, List<CatalogEntry>[]> unitsByClass = new Dictionary<UnitClass, List<CatalogEntry>[]>();
+        private readonly List<UnitClass> classes;
 
         public DiceRoller(UnitCatalog catalog, IEnumerable<UnitClass> classes)
         {
-            foreach (UnitClass unitClass in classes)
+            this.classes = new List<UnitClass>(classes);
+            foreach (UnitClass unitClass in this.classes)
             {
                 var tiers = new List<CatalogEntry>[RunRules.TIERS];
                 for (int tier = 0; tier < tiers.Length; tier++)
@@ -40,8 +42,17 @@ namespace Autobattler.Run
             return random.NextInt(RunRules.DIE_FACES);
         }
 
-        /// <summary>A unit of a class at a tier rolled by the party level's dice odds; null when the class has no units.</summary>
-        public CatalogEntry RollUnit(UnitClass unitClass, int partyLevel, SeededRandom random)
+        /// <summary>One of the run's classes, each equally likely (a Wild alone, an Echo with no units owned).</summary>
+        public UnitClass RollClass(SeededRandom random)
+        {
+            return classes[random.NextInt(classes.Count)];
+        }
+
+        /// <summary>
+        /// A unit of a class at a tier rolled by the party level's dice odds, raised by <paramref name="tierBonus"/> (a
+        /// Gilded face) up to the top tier; null when the class has no units.
+        /// </summary>
+        public CatalogEntry RollUnit(UnitClass unitClass, int partyLevel, SeededRandom random, int tierBonus = 0)
         {
             int roll = random.NextInt(RunRules.PERCENT);
             int tier = 0;
@@ -51,7 +62,7 @@ namespace Autobattler.Run
                 tier++;
             }
 
-            return DrawAtTier(unitClass, tier + 1, random);
+            return DrawAtTier(unitClass, System.Math.Min(tier + 1 + tierBonus, RunRules.TIERS), random);
         }
 
         /// <summary>A unit of a class at a tier (1 to 3), or at the nearest stocked tier; null when the class has no units.</summary>

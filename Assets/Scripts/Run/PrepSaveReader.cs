@@ -21,19 +21,43 @@ namespace Autobattler.Run
             return classes;
         }
 
-        /// <summary>The class of every tray face, each one of the run's rotation classes.</summary>
-        public static UnitClass[] ReadDiceFaces(PrepSaveData data, IReadOnlyList<UnitClass> classes)
+        /// <summary>The kind and class of every tray face: a Class or Gilded face of one of the run's rotation classes, or a special face; no die over the Gold and Gear limit.</summary>
+        public static DieFace[] ReadDiceFaces(PrepSaveData data, IReadOnlyList<UnitClass> classes)
         {
-            RunSaveException.Require(data.diceFaces != null && data.diceFaces.Length == DiceTray.FACE_COUNT, "The saved dice do not have " + DiceTray.FACE_COUNT + " faces.");
-            var faces = new UnitClass[DiceTray.FACE_COUNT];
+            bool whole = data.diceFaces != null && data.diceFaces.Length == DiceTray.FACE_COUNT && data.diceFaceKinds != null && data.diceFaceKinds.Length == DiceTray.FACE_COUNT;
+            RunSaveException.Require(whole, "The saved dice do not have " + DiceTray.FACE_COUNT + " faces.");
+            var faces = new DieFace[DiceTray.FACE_COUNT];
+            var goldOrGear = new int[RunRules.DICE_COUNT];
             for (int face = 0; face < faces.Length; face++)
             {
-                faces[face] = (UnitClass)data.diceFaces[face];
-                bool inRotation = data.diceFaces[face] >= 0 && data.diceFaces[face] < RunRules.CLASS_COUNT && Contains(classes, faces[face]);
-                RunSaveException.Require(inRotation, "A saved die face is not one of the run's classes.");
+                RunSaveException.Require(System.Enum.IsDefined(typeof(FaceKind), data.diceFaceKinds[face]), "A saved die face has an unknown kind.");
+                faces[face] = DieFace.Of((FaceKind)data.diceFaceKinds[face], (UnitClass)data.diceFaces[face]);
+                bool inRotation = data.diceFaces[face] >= 0 && data.diceFaces[face] < RunRules.CLASS_COUNT && Contains(classes, faces[face].Class);
+                RunSaveException.Require(!faces[face].HasClass || inRotation, "A saved die face is not one of the run's classes.");
+                goldOrGear[face / RunRules.DIE_FACES] += faces[face].IsGoldOrGear ? 1 : 0;
+            }
+
+            foreach (int count in goldOrGear)
+            {
+                RunSaveException.Require(count <= RunRules.GOLD_GEAR_FACES_PER_DIE, "A saved die has more Gold and Gear faces than the limit.");
             }
 
             return faces;
+        }
+
+        /// <summary>The pieces of an open Gear pick, refusing any that is not a normal piece of the gear catalog.</summary>
+        public static OwnedGear[] ReadGearPick(GearCatalog gear, PrepSaveData data)
+        {
+            RunSaveException.Require(data.gearPickIds != null && data.gearPickIds.Length <= RunRules.GEAR_PICK_PIECES, "The saved Gear pick is missing or too big.");
+            var pieces = new OwnedGear[data.gearPickIds.Length];
+            for (int i = 0; i < pieces.Length; i++)
+            {
+                GearCatalogEntry entry = string.IsNullOrEmpty(data.gearPickIds[i]) ? null : gear.Find(new OwnedGear(data.gearPickIds[i]));
+                RunSaveException.Require(entry != null && entry.Kind == GearKind.Normal, "The saved Gear pick has a piece that is not a normal piece of the gear catalog.");
+                pieces[i] = entry.Owned;
+            }
+
+            return pieces;
         }
 
         /// <summary>Checks the saved throw and rolls left against the tray's faces and the catalog, then sets them on the tray without throwing.</summary>
@@ -43,11 +67,15 @@ namespace Autobattler.Run
             RunSaveException.Require(rollsFit, "The saved rolls left are impossible.");
             RunSaveException.Require(data.throwCards != null && data.throwCards.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " cards.");
             RunSaveException.Require(data.throwFaces != null && data.throwFaces.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " faces.");
+            RunSaveException.Require(data.throwClasses != null && data.throwClasses.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " classes.");
             var cards = new CatalogEntry[RunRules.DICE_COUNT];
+            var classes = new UnitClass[RunRules.DICE_COUNT];
             for (int die = 0; die < cards.Length; die++)
             {
                 int face = data.throwFaces[die];
                 RunSaveException.Require(face >= 0 && face < RunRules.DIE_FACES, "A saved die landed on a face it does not have.");
+                RunSaveException.Require(data.throwClasses[die] >= 0 && data.throwClasses[die] < RunRules.CLASS_COUNT, "A saved die shows an unknown class.");
+                classes[die] = (UnitClass)data.throwClasses[die];
                 if (string.IsNullOrEmpty(data.throwCards[die]))
                 {
                     continue;
@@ -56,10 +84,27 @@ namespace Autobattler.Run
                 RunSaveException.Require(data.rollsLeft > 0, "The saved throw shows a unit with no rolls left.");
                 cards[die] = catalog.Find(data.throwCards[die]);
                 RunSaveException.Require(cards[die] != null, "The saved throw has a unit the catalog does not know: " + data.throwCards[die] + ".");
-                RunSaveException.Require(cards[die].Class == dice.Dice[die].FaceAt(face), "A saved die shows a unit of another class than its face.");
+                RunSaveException.Require(CardFitsFace(dice.Dice[die].FaceAt(face), cards[die], classes[die]), "A saved die shows a unit its face could not show.");
             }
 
-            dice.Restore(cards, data.throwFaces, data.rollsLeft);
+            dice.Restore(cards, data.throwFaces, classes, data.rollsLeft);
+        }
+
+        /// <summary>A Class or Gilded face shows a unit of its class, a Wild a unit of the class it took, an Echo any unit, and Gold and Gear none.</summary>
+        private static bool CardFitsFace(DieFace face, CatalogEntry card, UnitClass thrownClass)
+        {
+            switch (face.Kind)
+            {
+                case FaceKind.Class:
+                case FaceKind.Gilded:
+                    return card.Class == face.Class && thrownClass == face.Class;
+                case FaceKind.Wild:
+                    return card.Class == thrownClass;
+                case FaceKind.Echo:
+                    return true;
+                default:
+                    return false;
+            }
         }
 
         public static void CheckCounters(PrepSaveData data)

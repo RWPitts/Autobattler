@@ -123,10 +123,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheSaveVersionIsNowTwelve()
+        public void TheSaveVersionIsNowThirteen()
         {
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(12));
-            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(12));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(13));
+            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(13));
         }
 
         [Test]

@@ -332,11 +332,21 @@ namespace Autobattler.Tests
                 if (run.CheckEventChoice(i) == RunResult.Ok)
                 {
                     run.ChooseEvent(i);
+                    PlaceOpenFace(run);
                     return;
                 }
             }
 
             Assert.Fail("an event had no choice to take");
+        }
+
+        /// <summary>A choice that gives a special face waits for its placement: put it on the first face that takes it.</summary>
+        private static void PlaceOpenFace(RunState run)
+        {
+            for (int face = 0; run.PlacingFace.HasValue && face < DiceTray.FACE_COUNT; face++)
+            {
+                run.PlaceFace(face);
+            }
         }
     }
 }

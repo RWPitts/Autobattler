@@ -5,7 +5,7 @@ using static Autobattler.Run.Tests.RunTestPlay;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>What an elite win offers (a free pick of 3 higher-end pieces of gear) and what the merchant sells (2 Masterwork and 2 ability pieces at their prices).</summary>
+    /// <summary>What an elite win offers (a free pick of 3 cards: 2 higher-end pieces of gear and a face card) and what the merchant sells (2 Masterwork and 2 ability pieces at their prices, beside its face cards).</summary>
     public class RunRewardTests
     {
         /// <summary>Quiet events, so no event on the way to a stop hands the player anything or changes hearts.</summary>
@@ -54,14 +54,16 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AnEliteWinOffersThreeDifferentFreeHigherEndPieces()
+        public void AnEliteWinOffersTwoDifferentFreeHigherEndPiecesBesideItsFaceCard()
         {
+            const int gearCards = RunRules.OFFER_SIZE - RunRules.ELITE_FACE_OFFERS;
             for (int seed = 1; seed <= 30; seed++)
             {
                 RunState run = AtEliteReward(seed);
                 var pieces = new HashSet<OwnedGear>();
 
-                Assert.That(run.Offers.Count, Is.EqualTo(RunRules.OFFER_SIZE), "seed " + seed);
+                Assert.That(run.Offers.Count, Is.EqualTo(gearCards), "seed " + seed);
+                Assert.That(run.FaceOffers.Count, Is.EqualTo(RunRules.ELITE_FACE_OFFERS), "seed " + seed);
                 foreach (GearOffer offer in run.Offers)
                 {
                     Assert.That(offer.Entry.Kind, Is.Not.EqualTo(GearKind.Normal), "seed " + seed);
@@ -69,7 +71,7 @@ namespace Autobattler.Run.Tests
                     pieces.Add(offer.Piece);
                 }
 
-                Assert.That(pieces.Count, Is.EqualTo(RunRules.OFFER_SIZE), "seed " + seed);
+                Assert.That(pieces.Count, Is.EqualTo(gearCards), "seed " + seed);
                 Assert.That(CountOfKind(run, GearKind.Masterwork), Is.GreaterThanOrEqualTo(1), "seed " + seed);
                 Assert.That(CountOfKind(run, GearKind.Ability), Is.GreaterThanOrEqualTo(1), "seed " + seed);
             }
@@ -82,15 +84,13 @@ namespace Autobattler.Run.Tests
             {
                 new GearPiece(RunTestContent.BLADE, GearKind.Normal, new GearBuff(GearStat.AttackDamage, 10)),
                 new GearPiece(RunTestContent.BLADE, GearKind.Masterwork, new GearBuff(GearStat.AttackDamage, 20)),
-                new GearPiece(RunTestContent.CHARM, new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 50)),
             });
             var content = new RunContent(RunTestContent.TieredUnits(), RunTestContent.Groups(), new EventCatalog(new[] { QuietEvent() }), gear);
 
             RunState run = AtEliteReward(1, content);
 
-            Assert.That(run.Offers.Count, Is.EqualTo(2));
+            Assert.That(run.Offers.Count, Is.EqualTo(1));
             Assert.That(CountOfKind(run, GearKind.Masterwork), Is.EqualTo(1));
-            Assert.That(CountOfKind(run, GearKind.Ability), Is.EqualTo(1));
         }
 
         [Test]

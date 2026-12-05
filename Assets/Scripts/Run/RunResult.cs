@@ -38,5 +38,8 @@ namespace Autobattler.Run
         CannotCombine,
         /// <summary>The boon pick's one free reroll is used up.</summary>
         RerollUsed,
+
+        /// <summary>A face card is being placed: place it on a face or cancel first.</summary>
+        FacePlacementOpen,
     }
 }

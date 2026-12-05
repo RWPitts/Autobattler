@@ -37,6 +37,14 @@ namespace Autobattler.Run
                     case EventEffectKind.RandomGear:
                         GearCount++;
                         break;
+                    case EventEffectKind.Face:
+                        if (Face.HasValue)
+                        {
+                            throw new ArgumentException("A choice gives at most one face.", nameof(effects));
+                        }
+
+                        Face = effect.FaceKind;
+                        break;
                 }
             }
 
@@ -57,5 +65,8 @@ namespace Autobattler.Run
 
         /// <summary>How many random normal pieces of gear the choice gives.</summary>
         public int GearCount { get; }
+
+        /// <summary>The special face the choice gives, placed before the choice's other effects apply; null when it gives none.</summary>
+        public FaceKind? Face { get; }
     }
 }

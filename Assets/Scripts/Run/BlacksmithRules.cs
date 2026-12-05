@@ -5,7 +5,8 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The blacksmith's work on the player's gear: whether two pieces can be combined or sacrificed, and putting the new
-    /// piece in the first piece's place while the second piece goes. The phase and the random piece are the run's part.
+    /// piece in the first piece's place while the second piece goes; and whether a die face can be gilded. The phase and the
+    /// random piece are the run's part.
     /// </summary>
     internal static class BlacksmithRules
     {
@@ -24,6 +25,17 @@ namespace Autobattler.Run
             }
 
             return prep.Gold < RunRules.COMBINE_COST ? RunResult.NotEnoughGold : RunResult.Ok;
+        }
+
+        /// <summary>Gilding: a plain Class face of the tray (0 to 17) and <see cref="RunRules.GILD_COST"/> gold.</summary>
+        public static RunResult CheckGild(PrepState prep, int face)
+        {
+            if (!prep.Dice.CanPlace(FaceKind.Gilded, face))
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            return prep.Gold < RunRules.GILD_COST ? RunResult.NotEnoughGold : RunResult.Ok;
         }
 
         /// <summary>Sacrificing: any two pieces at different locations, when the catalog has a normal piece to give back.</summary>

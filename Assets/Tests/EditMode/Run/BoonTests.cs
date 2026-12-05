@@ -84,7 +84,8 @@ namespace Autobattler.Run.Tests
             Assert.That(run.ResolveFight(FightOutcome.Win), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Phase, Is.EqualTo(RunPhase.EliteReward));
-            Assert.That(run.Offers.Count, Is.EqualTo(RunRules.BOUNTY_HUNTER_OFFERS));
+            Assert.That(run.Offers.Count, Is.EqualTo(RunRules.BOUNTY_HUNTER_OFFERS - RunRules.ELITE_FACE_OFFERS));
+            Assert.That(run.FaceOffers.Count, Is.EqualTo(RunRules.ELITE_FACE_OFFERS));
             Assert.That(run.Prep.Gold, Is.EqualTo(before + RunRules.FightPay(elite.Id.Floor, FightOutcome.Win, 0) + RunRules.BOUNTY_HUNTER_GOLD));
         }
 

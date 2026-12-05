@@ -45,5 +45,8 @@ namespace Autobattler.Run
 
         /// <summary>This prep's free branch switch (Retrain) is used up; it is free again after the next fight.</summary>
         RetrainUsed,
+
+        /// <summary>A Gear pair or triple can't be claimed while the last one's pick of pieces is still open.</summary>
+        GearPickOpen,
     }
 }

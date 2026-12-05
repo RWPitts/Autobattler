@@ -19,7 +19,7 @@ namespace Autobattler.Run
             var dice = new RecruitDie[RunRules.DICE_COUNT];
             for (int die = 0; die < dice.Length; die++)
             {
-                dice[die] = new RecruitDie(rotation);
+                dice[die] = new RecruitDie(System.Array.ConvertAll(rotation, DieFace.Of));
             }
 
             int fightXp = BalanceEconomy.FightXpBeforeFloor(floor);
@@ -53,7 +53,7 @@ namespace Autobattler.Run
             var cards = new CatalogEntry[dice.Length];
             for (int die = 0; die < dice.Length; die++)
             {
-                cards[die] = roller.RollUnit(dice[die].FaceAt(roller.RollFace(random)), partyLevel, random);
+                cards[die] = roller.RollUnit(dice[die].FaceAt(roller.RollFace(random)).Class, partyLevel, random);
             }
 
             return cards;

@@ -3,7 +3,7 @@ using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
-    /// <summary>One thing an event choice does. Build one with <see cref="Gold"/>, <see cref="Hearts"/>, <see cref="Xp"/>, <see cref="RandomUnit"/> or <see cref="RandomGear"/>.</summary>
+    /// <summary>One thing an event choice does. Build one with <see cref="Gold"/>, <see cref="Hearts"/>, <see cref="Xp"/>, <see cref="RandomUnit"/>, <see cref="RandomGear"/> or <see cref="Face"/>.</summary>
     public readonly struct EventEffect
     {
         private EventEffect(EventEffectKind kind, int amount)
@@ -14,8 +14,11 @@ namespace Autobattler.Run
 
         public EventEffectKind Kind { get; }
 
-        /// <summary>Gold or hearts (signed), XP, the rank of the unit, or 1 for a piece of gear.</summary>
+        /// <summary>Gold or hearts (signed), XP, the rank of the unit, 1 for a piece of gear, or the <see cref="FaceKind"/> number of a face.</summary>
         public int Amount { get; }
+
+        /// <summary>The kind of special face a <see cref="EventEffectKind.Face"/> effect gives.</summary>
+        public FaceKind FaceKind => (FaceKind)Amount;
 
         public static EventEffect Gold(int amount)
         {
@@ -50,6 +53,17 @@ namespace Autobattler.Run
         public static EventEffect RandomGear()
         {
             return new EventEffect(EventEffectKind.RandomGear, 1);
+        }
+
+        /// <summary>A special face to place on the dice (not a plain Class face).</summary>
+        public static EventEffect Face(FaceKind kind)
+        {
+            if (kind == FaceKind.Class || !Enum.IsDefined(typeof(FaceKind), kind))
+            {
+                throw new ArgumentOutOfRangeException(nameof(kind), "An event gives a special face, not a class face.");
+            }
+
+            return new EventEffect(EventEffectKind.Face, (int)kind);
         }
     }
 }

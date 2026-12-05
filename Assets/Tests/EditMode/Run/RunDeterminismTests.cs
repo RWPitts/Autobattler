@@ -64,7 +64,7 @@ namespace Autobattler.Run.Tests
                 }
             }
 
-            Assert.That(firstOffers.Count, Is.EqualTo(RunRules.OFFER_SIZE + RunRules.MERCHANT_MASTERWORK_PIECES + RunRules.MERCHANT_ABILITY_PIECES));
+            Assert.That(firstOffers.Count, Is.EqualTo(RunRules.OFFER_SIZE - RunRules.ELITE_FACE_OFFERS + RunRules.MERCHANT_MASTERWORK_PIECES + RunRules.MERCHANT_ABILITY_PIECES));
             Assert.That(secondOffers, Is.EqualTo(firstOffers));
         }
 
