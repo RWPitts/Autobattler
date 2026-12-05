@@ -13,13 +13,11 @@ namespace Autobattler
     public sealed class CarvePicker
     {
         private const string SELECTED_CLASS = "carve-class--selected";
-        private const string SELECTED_FACE = "carve-face--selected";
 
         private readonly VisualElement view;
         private readonly VisualElement classRow;
         private readonly Button confirm;
-        private readonly Button[] faces = new Button[DiceTray.FACE_COUNT];
-        private readonly Label[] faceNames = new Label[DiceTray.FACE_COUNT];
+        private readonly DieFaceGrid grid;
         private readonly List<Button> classButtons = new List<Button>();
         private readonly List<int> pickedFaces = new List<int>();
         private readonly ICarveRule rule;
@@ -50,7 +48,7 @@ namespace Autobattler
             }
 
             confirm.clicked += Confirm;
-            BuildDice(view.Q("carve-dice"));
+            grid = new DieFaceGrid(view.Q("carve-dice"), ToggleFace);
         }
 
         public void Show(RunState currentRun)
@@ -66,29 +64,6 @@ namespace Autobattler
         {
             ClearPicks();
             view.style.display = DisplayStyle.None;
-        }
-
-        private void BuildDice(VisualElement diceRow)
-        {
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                var dieElement = new VisualElement();
-                dieElement.AddToClassList("carve-die");
-                diceRow.Add(dieElement);
-                for (int side = 0; side < RunRules.DIE_FACES; side++)
-                {
-                    int face = die * RunRules.DIE_FACES + side;
-                    var tile = new Button(() => ToggleFace(face));
-                    tile.AddToClassList("carve-face");
-                    tile.Add(Band());
-                    var name = new Label { pickingMode = PickingMode.Ignore };
-                    name.AddToClassList("carve-face-name");
-                    tile.Add(name);
-                    dieElement.Add(tile);
-                    faces[face] = tile;
-                    faceNames[face] = name;
-                }
-            }
         }
 
         private void BuildClasses()
@@ -120,7 +95,7 @@ namespace Autobattler
         private void PickClass(UnitClass unitClass)
         {
             pickedClass = unitClass;
-            pickedFaces.RemoveAll(face => run.Prep.Dice.FaceClass(face) == unitClass);
+            pickedFaces.RemoveAll(face => !run.Prep.Dice.IsCarvable(unitClass, face));
             Refresh();
         }
 
@@ -145,21 +120,14 @@ namespace Autobattler
                 button.EnableInClassList(SELECTED_CLASS, pickedClass == unitClass);
             }
 
-            for (int face = 0; face < faces.Length; face++)
+            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
             {
-                UnitClass faceClass = run.Prep.Dice.FaceClass(face);
-                ShowFace(face, faceClass);
-                faces[face].SetEnabled(pickedClass != faceClass);
-                faces[face].EnableInClassList(SELECTED_FACE, pickedFaces.Contains(face));
+                grid.Show(face, run.Prep.Dice.FaceOf(face));
+                grid.Tile(face).SetEnabled(!pickedClass.HasValue || run.Prep.Dice.IsCarvable(pickedClass.Value, face));
+                grid.SetPicked(face, pickedFaces.Contains(face));
             }
 
             confirm.SetEnabled(CanConfirm());
-        }
-
-        private void ShowFace(int face, UnitClass faceClass)
-        {
-            ClassBand.Show(faces[face], faceClass);
-            faceNames[face].text = ClassText.NameOf(faceClass);
         }
 
         private bool CanConfirm()
@@ -186,8 +154,8 @@ namespace Autobattler
             var tiles = new List<VisualElement>(carved.Length);
             foreach (int face in carved)
             {
-                faceNames[face].text = ClassText.NameOf(unitClass);
-                tiles.Add(faces[face]);
+                grid.Show(face, DieFace.Of(unitClass));
+                tiles.Add(grid.Tile(face));
             }
 
             rule.Celebrate(feedback, tiles, unitClass);

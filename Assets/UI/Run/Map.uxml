@@ -4,6 +4,7 @@
     <ui:Style src="../Party/PanelPieces.uss" />
     <ui:Style src="RunPicks.uss" />
     <ui:Style src="Run.uss" />
+    <ui:Style src="Faces.uss" />
     <ui:Template name="UnitList" src="../Party/UnitList.uxml" />
     <ui:Template name="BenchAndArmory" src="../Party/BenchAndArmory.uxml" />
     <ui:Template name="DragGhost" src="../Party/DragGhost.uxml" />
@@ -121,10 +122,26 @@
                 <ui:VisualElement class="blacksmith-actions">
                     <ui:Button name="blacksmith-combine" class="panel-button" />
                     <ui:Button name="blacksmith-sacrifice" class="panel-button" />
+                    <ui:Button name="blacksmith-gild" class="panel-button blacksmith-gild" />
                 </ui:VisualElement>
+                <ui:Label name="blacksmith-gild-note" class="army-title blacksmith-gild-note" picking-mode="Ignore" />
                 <ui:Label name="army-title" class="army-title" picking-mode="Ignore" />
                 <ui:VisualElement name="army-strip" class="army-strip" picking-mode="Ignore" />
                 <ui:Button name="blacksmith-leave" class="panel-button panel-button--quiet" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="face-panel" class="overlay">
+            <ui:VisualElement class="panel-card face-placer-card">
+                <ui:Label name="face-placer-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="face-placer-line" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="face-placer-view" class="carve-view face-placer-view">
+                    <ui:Label name="face-placer-hint" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="face-placer-dice" class="carve-dice" />
+                    <ui:VisualElement class="confirm-buttons">
+                        <ui:Button name="face-placer-back" class="panel-button panel-button--quiet" />
+                        <ui:Button name="face-placer-confirm" class="panel-button carve-confirm" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="leader-panel" class="overlay">

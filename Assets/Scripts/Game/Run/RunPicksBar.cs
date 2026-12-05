@@ -15,12 +15,9 @@ namespace Autobattler
         private const string SLOT_CLASS = "pick-icon";
         private const string LEADER_SLOT_CLASS = "pick-icon--leader";
         private const string EMPTY_CLASS = "pick-icon--empty";
-        private const float HOVER_GAP = 8f;
 
         private readonly VisualElement bar;
-        private readonly VisualElement hover;
-        private readonly Label hoverName;
-        private readonly Label hoverLine;
+        private readonly HoverBox hover;
         private readonly VisualElement leaderSlot;
         private readonly VisualElement[] boonSlots = new VisualElement[RunRules.BOON_PICKS];
         private readonly string[] artClasses = new string[RunRules.BOON_PICKS + 1];
@@ -32,10 +29,7 @@ namespace Autobattler
         public RunPicksBar(VisualElement bar, VisualElement hover)
         {
             this.bar = bar;
-            this.hover = hover;
-            hoverName = hover.Q<Label>("picks-hover-name");
-            hoverLine = hover.Q<Label>("picks-hover-line");
-            hover.pickingMode = PickingMode.Ignore;
+            this.hover = new HoverBox(hover);
             leaderSlot = Slot(0);
             leaderSlot.AddToClassList(LEADER_SLOT_CLASS);
             for (int i = 0; i < boonSlots.Length; i++)
@@ -133,18 +127,12 @@ namespace Autobattler
                 return;
             }
 
-            hoverName.text = names[index]();
-            hoverLine.text = lines[index]();
-            Rect area = slot.worldBound;
-            Vector2 topLeft = hover.parent.WorldToLocal(new Vector2(area.xMin, area.yMax + HOVER_GAP));
-            hover.style.left = topLeft.x;
-            hover.style.top = topLeft.y;
-            hover.style.display = DisplayStyle.Flex;
+            hover.ShowBelow(names[index](), lines[index](), slot.worldBound);
         }
 
         private void HideHover()
         {
-            hover.style.display = DisplayStyle.None;
+            hover.Hide();
         }
     }
 }

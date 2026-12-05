@@ -138,6 +138,9 @@ blacksmith.subtitle,"Pick two pieces. Combine two normal pieces into one, or sac
 blacksmith.combine,Combine ({0}g)
 blacksmith.sacrifice,Sacrifice
 blacksmith.leave,Leave
+blacksmith.gild,Gild ({0}g)
+blacksmith.gild_subtitle,"Gild a plain Class face: it shows its class one tier higher, for good."
+blacksmith.error.no_class_face,No plain Class face is left to gild
 blacksmith.armory,In the Armory
 blacksmith.worn_by,Worn by {0}
 blacksmith.pick_first,1st
@@ -357,6 +360,22 @@ dice.face.gear.name,Gear
 dice.face.gear.line,"Gives a random normal piece when claimed; a pair or triple offers a pick of 1 of {0}"
 dice.face.echo.name,Echo
 dice.face.echo.line,"A copy of a random unit you own, without its rank or gear"
+dice.face.gilded.kind,Gilded
+dice.face.gold.amount,+{0}g
+face_placer.title.gilded,Gild one of your Class faces
+face_placer.title.wild,Place your Wild face
+face_placer.title.gold,Place your Gold face
+face_placer.title.gear,Place your Gear face
+face_placer.title.echo,Place your Echo face
+face_placer.gilded_path,Gilded Path: gild a Class face ({0} left)
+face_placer.gild,Gild a Class face ({0}g)
+face_placer.hint,"Pick the face to replace, then Confirm"
+face_placer.confirm,Confirm
+face_placer.back,Back
+face_placer.error.cannot_place,That face can't go there
+face_card.error.no_room,Your dice have no room for that face
+gear_pick.title,Gear crate
+gear_pick.subtitle,Pick one piece for your Armory
 hint.claim_face,Claim a unit from the dice
 inspector.dice_face,Free to claim
 ability.effect.swap,swap cells with the target

@@ -4,6 +4,7 @@
     <ui:Style src="../Run/Hearts.uss" />
     <ui:Style src="../Party/PanelPieces.uss" />
     <ui:Style src="../Run/RunPicks.uss" />
+    <ui:Style src="../Run/Faces.uss" />
     <ui:Template name="UnitList" src="../Party/UnitList.uxml" />
     <ui:Template name="BenchAndArmory" src="../Party/BenchAndArmory.uxml" />
     <ui:Template name="DragGhost" src="../Party/DragGhost.uxml" />
@@ -47,10 +48,6 @@
             <ui:Label name="units-label" class="chip chip--units" />
             <ui:Button name="fight-button" class="fight-button" />
         </ui:VisualElement>
-        <ui:VisualElement name="picks-hover" class="picks-hover" picking-mode="Ignore">
-            <ui:Label name="picks-hover-name" class="picks-hover__name" picking-mode="Ignore" />
-            <ui:Label name="picks-hover-line" class="picks-hover__line" picking-mode="Ignore" />
-        </ui:VisualElement>
         <ui:Instance template="BenchAndArmory" class="party-layer" picking-mode="Ignore" />
         <ui:VisualElement name="run-picks" class="run-picks run-picks--prep" />
         <ui:Button name="field-forge-button" class="field-forge-button">
@@ -65,6 +62,7 @@
                         <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
                         <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
                         <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                        <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
                     </ui:Button>
                     <ui:Button name="die-lock-0" class="die-lock" />
                 </ui:VisualElement>
@@ -74,6 +72,7 @@
                         <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
                         <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
                         <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                        <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
                     </ui:Button>
                     <ui:Button name="die-lock-1" class="die-lock" />
                 </ui:VisualElement>
@@ -83,6 +82,7 @@
                         <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
                         <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
                         <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                        <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
                     </ui:Button>
                     <ui:Button name="die-lock-2" class="die-lock" />
                 </ui:VisualElement>
@@ -151,6 +151,10 @@
         <ui:VisualElement name="effects-layer" class="effects-layer" picking-mode="Ignore" />
         <ui:Label name="levelup-label" class="levelup-label" picking-mode="Ignore" />
         <ui:Label name="toast" class="toast" picking-mode="Ignore" />
+        <ui:VisualElement name="picks-hover" class="picks-hover" picking-mode="Ignore">
+            <ui:Label name="picks-hover-name" class="picks-hover__name" picking-mode="Ignore" />
+            <ui:Label name="picks-hover-line" class="picks-hover__line" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Instance template="DragGhost" class="party-layer" picking-mode="Ignore" />
     </ui:VisualElement>
     <ui:VisualElement name="fight-catcher" class="fight-catcher" />
@@ -184,6 +188,13 @@
                 <ui:Button name="field-forge-combine" class="panel-button" />
                 <ui:Button name="field-forge-close" class="panel-button panel-button--quiet" />
             </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="gear-pick-popup" class="promotion-popup gear-pick-popup">
+        <ui:VisualElement class="promotion-panel gear-pick-panel">
+            <ui:Label name="gear-pick-title" class="promotion-title" picking-mode="Ignore" />
+            <ui:Label name="gear-pick-subtitle" class="promotion-subtitle" picking-mode="Ignore" />
+            <ui:VisualElement name="gear-pick-cards" class="gear-pick-cards" />
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:Instance template="GearDrag" class="party-layer" picking-mode="Ignore" />

@@ -72,6 +72,7 @@ namespace Autobattler
         private CampPanel campPanel;
         private OfferPanel offerPanel;
         private BlacksmithPanel blacksmithPanel;
+        private FacePlacer facePlacer;
         private LeaderPanel leaderPanel;
         private BoonPanel boonPanel;
         private EndScreen endScreen;
@@ -104,7 +105,8 @@ namespace Autobattler
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
             offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
-            blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor);
+            blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor, OpenGild);
+            facePlacer = new FacePlacer(root, toast, feedback);
             leaderPanel = new LeaderPanel(root, feedback, Hold, map.PlayerColor, topBar.Picks);
             boonPanel = new BoonPanel(root, feedback, Hold, topBar.Picks);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
@@ -172,7 +174,7 @@ namespace Autobattler
         /// <summary>The party can be changed while the player picks the next stop, and not during the walk to the chosen one.</summary>
         private bool CanChangeParty()
         {
-            return run != null && run.Phase == RunPhase.ChooseStop && !isArriving;
+            return run != null && run.Phase == RunPhase.ChooseStop && !run.PlacingFace.HasValue && !isArriving;
         }
 
         bool IGameMenuHost.CanPause => run != null && run.Phase != RunPhase.Over;
@@ -272,12 +274,18 @@ namespace Autobattler
 
             topBar.SetVisible(true);
             mapScreen.style.display = DisplayStyle.Flex;
-            bool isPanelOpen = run.Phase != RunPhase.ChooseStop;
+            bool isPanelOpen = run.Phase != RunPhase.ChooseStop || run.PlacingFace.HasValue;
             mapScreen.EnableInClassList(PANEL_OPEN_CLASS, isPanelOpen);
             partyPanel.SetVisible(!isPanelOpen);
             if (isPanelOpen)
             {
                 preview.Hide();
+            }
+
+            if (run.PlacingFace.HasValue)
+            {
+                facePlacer.Show(run, new RunFacePlaceRule(run));
+                return;
             }
 
             switch (run.Phase)
@@ -315,6 +323,7 @@ namespace Autobattler
             campPanel.Hide();
             offerPanel.Hide();
             blacksmithPanel.Hide();
+            facePlacer.Hide();
             leaderPanel.Hide();
             boonPanel.Hide();
             topBar.SetVisible(false);
@@ -322,6 +331,19 @@ namespace Autobattler
             mapScreen.style.display = DisplayStyle.None;
             hintMain.text = string.Empty;
             hintSub.text = string.Empty;
+        }
+
+        /// <summary>The blacksmith's Gild: the face placer takes the panel's place until a face is gilded (the run's change routes back) or Back.</summary>
+        private void OpenGild()
+        {
+            blacksmithPanel.Hide();
+            facePlacer.Show(run, new GildFaceRule(run, CloseGild));
+        }
+
+        private void CloseGild()
+        {
+            facePlacer.Hide();
+            RequestRoute();
         }
 
         /// <summary>The legend of the map: a strip with a tag, then each kind of stop's picture and its name.</summary>

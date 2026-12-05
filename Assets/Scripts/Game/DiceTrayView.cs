@@ -7,11 +7,12 @@ namespace Autobattler
 {
     /// <summary>
     /// The Recruit dice, in the prep row: 3 dice showing the unit each landed on (click one to claim it, hover one to
-    /// inspect it), a Hold toggle under each die, pips for the rolls left, Rethrow and Pass. Dice of a pair or a triple
-    /// are marked. It also plays the tray's own motions: each die tumbling in, a pip going out, and a nudge when Fight
-    /// would waste rolls. While a throw is shown (<see cref="BeginShow"/> to <see cref="EndShow"/>) the dice keep the
-    /// units they showed before a triple raised them and no combo is marked, and a press on the prep screen asks for
-    /// the show to settle instead of acting on the tray.
+    /// inspect it), or a Gold face's coin pile and gold or a Gear face's crate; a Gilded die has a gold frame and a Wild
+    /// or Echo die a small badge over its unit. A Hold toggle sits under each die, pips for the rolls left, Rethrow and
+    /// Pass. Dice of a pair or a triple are marked. It also plays the tray's own motions: each die tumbling in, a pip
+    /// going out, and a nudge when Fight would waste rolls. While a throw is shown (<see cref="BeginShow"/> to
+    /// <see cref="EndShow"/>) the dice keep the units they showed before a triple raised them and no combo is marked,
+    /// and a press on the prep screen asks for the show to settle instead of acting on the tray.
     /// </summary>
     public sealed class DiceTrayView
     {
@@ -191,7 +192,7 @@ namespace Autobattler
         public void ShowRaised(int die)
         {
             showsBase[die] = false;
-            ShowFace(faces[die], ShownCardAt(die));
+            ShowFace(die);
         }
 
         /// <summary>A new prep is showing: the pips count its rolls from here.</summary>
@@ -207,7 +208,7 @@ namespace Autobattler
 
             for (int i = 0; i < faces.Length; i++)
             {
-                ShowFace(faces[i], ShownCardAt(i));
+                ShowFace(i);
                 ShowCombo(faces[i].Button, areCombosShown ? dice.ComboAt(i) : DiceCombo.None);
                 ShowLock(lockButtons[i], dice, i);
             }
@@ -335,24 +336,39 @@ namespace Autobattler
             die.EnableInClassList(TRIPLE_CLASS, combo == DiceCombo.Triple);
         }
 
-        /// <summary>The Hold toggle shows only under a die with a unit; it is dimmed when the die can't be held now (a click still says why).</summary>
+        /// <summary>The Hold toggle shows only under a die that shows something (a unit, Gold or Gear); it is dimmed when the die can't be held now (a click still says why).</summary>
         private static void ShowLock(Button lockButton, DiceTray dice, int die)
         {
             bool isLocked = dice.IsLocked(die);
-            lockButton.EnableInClassList(LOCK_HIDDEN_CLASS, dice.CardAt(die) == null);
+            lockButton.EnableInClassList(LOCK_HIDDEN_CLASS, !dice.Shows(die));
             lockButton.EnableInClassList(LOCK_HELD_CLASS, isLocked);
             lockButton.EnableInClassList(LOCK_OFF_CLASS, !isLocked && !dice.CanLock(die));
         }
 
-        private void ShowFace(Face face, CatalogEntry entry)
+        /// <summary>Draws what a die (0 to 2) shows: its unit (with a Gilded frame or a Wild or Echo badge), a Gold or Gear face, or nothing.</summary>
+        private void ShowFace(int die)
         {
-            face.Button.EnableInClassList(EMPTY_CLASS, entry == null);
+            Face face = faces[die];
+            CatalogEntry entry = ShownCardAt(die);
+            DiceTray dice = loop.State.Dice;
+            DieFace thrown = dice.ThrownFace(die);
+            bool isGoldOrGear = dice.Shows(die) && thrown.IsGoldOrGear;
+            face.Button.EnableInClassList(EMPTY_CLASS, entry == null && !isGoldOrGear);
             for (int tier = 1; tier <= RunRules.TIERS; tier++)
             {
                 face.Button.EnableInClassList(TIER_CLASS + tier, entry != null && entry.Tier == tier);
             }
 
             ClassBand.Show(face.Button, entry?.Class);
+            face.Button.EnableInClassList(FaceLook.GILDED_CLASS, entry != null && thrown.Kind == FaceKind.Gilded);
+            FaceLook.ShowArt(face.Badge, entry != null ? thrown.Kind : (FaceKind?)null);
+            FaceLook.ShowArt(face.Icon, isGoldOrGear ? thrown.Kind : (FaceKind?)null);
+            if (isGoldOrGear)
+            {
+                ShowGoldOrGear(face, die, thrown);
+                return;
+            }
+
             if (entry == null)
             {
                 face.Name.text = string.Empty;
@@ -364,6 +380,22 @@ namespace Autobattler
             face.Name.text = GameText.Get(entry.Id);
         }
 
+        /// <summary>A Gold face shows its coin pile and the gold it pays (more in a pair or a triple), a Gear face its crate and name.</summary>
+        private void ShowGoldOrGear(Face face, int die, DieFace thrown)
+        {
+            face.Icon.style.backgroundImage = StyleKeyword.Null;
+            face.Icon.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+            if (thrown.Kind == FaceKind.Gear)
+            {
+                face.Name.text = FaceText.NameOf(thrown);
+                return;
+            }
+
+            bool inCombo = areCombosShown && loop.State.Dice.ComboAt(die) != DiceCombo.None;
+            int gold = loop.State.Bonuses.GoldFaceGold + (inCombo ? RunRules.GOLD_FACE_COMBO_GOLD : 0);
+            face.Name.text = GameText.Format("dice.face.gold.amount", gold);
+        }
+
         private readonly struct Face
         {
             public Face(Button button)
@@ -371,11 +403,15 @@ namespace Autobattler
                 Button = button;
                 Icon = button.Q("die-icon");
                 Name = button.Q<Label>("die-name");
+                Badge = button.Q("die-badge");
             }
 
             public Button Button { get; }
             public VisualElement Icon { get; }
             public Label Name { get; }
+
+            /// <summary>The small star or ring of a Wild or Echo die, over its unit.</summary>
+            public VisualElement Badge { get; }
         }
     }
 }

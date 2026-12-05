@@ -1,0 +1,177 @@
+/* Special faces of the Recruit dice: their pictures (face-art--<kind>, from FaceLook), the Gilded gold frame, and where
+   they show: the 18-face grid of a carve or the face placer, the face cards of the merchant and an elite reward, and the
+   prep dice. Used by Map.uxml and Prep.uxml. */
+
+.face-art--wild {
+    background-image: url("../../Art/UI/Faces/Temp_Face_Wild.png");
+}
+
+.face-art--gold {
+    background-image: url("../../Art/UI/Faces/Temp_Face_Gold.png");
+}
+
+.face-art--gear {
+    background-image: url("../../Art/UI/Faces/Temp_Face_Gear.png");
+}
+
+.face-art--echo {
+    background-image: url("../../Art/UI/Faces/Temp_Face_EchoRing.png");
+}
+
+/* A face tile's picture: shown only for a kind that has one. */
+.face-art {
+    display: none;
+    width: 30px;
+    height: 30px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.face-art.face-art--wild,
+.face-art.face-art--gold,
+.face-art.face-art--gear,
+.face-art.face-art--echo {
+    display: flex;
+}
+
+/* A Gilded face: a gold frame inside its tile's ink frame, on a warmer face. */
+.face-frame {
+    display: none;
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    border-width: 3px;
+    border-color: var(--gold-dark);
+    border-radius: 7px;
+}
+
+.face--gilded > .face-frame {
+    display: flex;
+}
+
+.carve-face.face--gilded {
+    background-color: rgb(255, 238, 196);
+}
+
+.face--gilded .carve-face-name {
+    font-size: 14px;
+    white-space: normal;
+}
+
+/* The face placer: a carve view of its own over the map, with the face's line and Back and Confirm. */
+.face-placer-card {
+    width: 1120px;
+    align-items: center;
+}
+
+.face-placer-view {
+    display: flex;
+}
+
+/* A face card at the merchant or an elite reward: a gold edge, the face's picture, its name and line. */
+.shop-card.face-offer-card {
+    border-color: var(--gold-dark);
+}
+
+.face-offer-card .card-top {
+    height: 70px;
+}
+
+.face-card-tile {
+    width: 64px;
+    height: 64px;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 10px;
+}
+
+.face-card-tile .face-art {
+    width: 48px;
+    height: 48px;
+}
+
+.face-card-tile.face--gilded {
+    background-color: rgb(255, 238, 196);
+}
+
+.face-card-line {
+    margin-top: 4px;
+    font-size: 17px;
+    color: var(--text-ink-2);
+    white-space: normal;
+    -unity-text-align: upper-left;
+}
+
+/* The merchant's row may hold gear and face cards together: it wraps when it must. */
+.offer-cards {
+    flex-wrap: wrap;
+}
+
+.offer-cards > .offer-card {
+    margin-bottom: 16px;
+}
+
+.blacksmith-gild-note {
+    margin-top: -12px;
+}
+
+/* Prep dice: a Gilded die gets the gold frame inside its tier frame; a Wild or Echo die a small badge over its unit. */
+.die.face--gilded {
+    background-color: rgb(255, 238, 196);
+}
+
+.die.face--gilded .die-frame {
+    border-width: 4px;
+    border-color: var(--gold-dark);
+    border-radius: 10px;
+}
+
+.die-badge {
+    display: none;
+    position: absolute;
+    top: 18px;
+    right: 12px;
+    width: 34px;
+    height: 34px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.die-badge.face-art--wild,
+.die-badge.face-art--echo {
+    display: flex;
+}
+
+/* The Gear pick in prep (a claimed Gear pair or triple): a card per piece, from the gear shop's card look, bigger. */
+.gear-pick-cards {
+    flex-direction: row;
+    justify-content: center;
+}
+
+.gear-card.gear-pick-card {
+    width: 260px;
+    height: 240px;
+    margin: 0 14px;
+    padding: 8px 12px;
+}
+
+.gear-pick-card .gear-card__picture {
+    width: 80px;
+    height: 80px;
+}
+
+.gear-pick-card .gear-card__top {
+    height: 86px;
+    justify-content: center;
+}
+
+.gear-pick-card .gear-card__name {
+    font-size: 24px;
+}
+
+.gear-pick-card .gear-card__lines .gear-line {
+    font-size: 18px;
+}

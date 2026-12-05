@@ -8,8 +8,8 @@ namespace Autobattler
     /// <summary>
     /// The panel of a blacksmith: every piece the player owns (in the Armory or worn) as a button to pick, two picks at a
     /// time (<see cref="GearPieceGrid"/>); Combine (two normal pieces, for gold) or Sacrifice (any two, free) makes a new
-    /// piece in the first pick's place. A button that would be refused is greyed, and pressing it says why. Your army is
-    /// under the pieces, then Leave.
+    /// piece in the first pick's place. Gild opens the face placer to turn a plain Class face Gilded, for gold. A button
+    /// that would be refused is greyed, and pressing it says why. Your army is under the pieces, then Leave.
     /// </summary>
     public sealed class BlacksmithPanel
     {
@@ -19,15 +19,19 @@ namespace Autobattler
         private readonly GearPieceGrid grid;
         private readonly Button combine;
         private readonly Button sacrifice;
+        private readonly Button gild;
         private readonly ArmyStrip army;
         private readonly Toast toast;
         private readonly StopFeedback feedback;
         private readonly Color tint;
+        private readonly Action openGild;
         private RunState run;
         private UnitCatalogAsset catalog;
 
-        public BlacksmithPanel(VisualElement root, Toast toast, StopFeedback feedback, Color tint)
+        /// <param name="openGild">Opens the face placer to gild a face (this panel is hidden for it).</param>
+        public BlacksmithPanel(VisualElement root, Toast toast, StopFeedback feedback, Color tint, Action openGild)
         {
+            this.openGild = openGild;
             panel = root.Q("blacksmith-panel");
             panel.Q<Label>("blacksmith-title").text = GameText.Get("blacksmith.title");
             panel.Q<Label>("blacksmith-subtitle").text = GameText.Get("blacksmith.subtitle");
@@ -38,6 +42,10 @@ namespace Autobattler
             sacrifice = panel.Q<Button>("blacksmith-sacrifice");
             sacrifice.text = GameText.Get("blacksmith.sacrifice");
             sacrifice.clicked += Sacrifice;
+            gild = panel.Q<Button>("blacksmith-gild");
+            gild.text = GameText.Format("blacksmith.gild", RunRules.GILD_COST);
+            gild.clicked += Gild;
+            panel.Q<Label>("blacksmith-gild-note").text = GameText.Get("blacksmith.gild_subtitle");
             var leave = panel.Q<Button>("blacksmith-leave");
             leave.text = GameText.Get("blacksmith.leave");
             leave.clicked += Leave;
@@ -68,6 +76,26 @@ namespace Autobattler
         {
             combine.EnableInClassList(REFUSED_CLASS, grid.Check(run.CheckCombine) != RunResult.Ok);
             sacrifice.EnableInClassList(REFUSED_CLASS, grid.Check(run.CheckSacrifice) != RunResult.Ok);
+            gild.EnableInClassList(REFUSED_CLASS, GildFaceRule.CheckAny(run) != RunResult.Ok);
+        }
+
+        /// <summary>Opens the face placer to gild a face, or says why no face can be gilded now.</summary>
+        private void Gild()
+        {
+            if (run == null)
+            {
+                return;
+            }
+
+            RunResult result = GildFaceRule.CheckAny(run);
+            if (result != RunResult.Ok)
+            {
+                toast.Show(result == RunResult.InvalidChoice ? GameText.Get("blacksmith.error.no_class_face") : RunMessages.For(result));
+                feedback.Refused(gild);
+                return;
+            }
+
+            openGild();
         }
 
         private void Combine()

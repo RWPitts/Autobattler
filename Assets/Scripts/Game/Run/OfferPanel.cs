@@ -8,7 +8,8 @@ namespace Autobattler
 {
     /// <summary>
     /// The panel of the merchant and of an elite reward: the gear on offer as cards you press (buy, or take; the piece goes
-    /// to the Armory), your army under them, and Leave (or Skip). A refused piece shows its reason.
+    /// to the Armory), then the special face cards (pressing one opens the face placer; nothing is paid until the face is
+    /// placed), your army under them, and Leave (or Skip). A refused card shows its reason.
     /// </summary>
     public sealed class OfferPanel
     {
@@ -17,6 +18,7 @@ namespace Autobattler
         private readonly Label subtitle;
         private readonly Button leave;
         private readonly List<OfferCard> cards = new List<OfferCard>();
+        private readonly List<FaceOfferCard> faceCards = new List<FaceOfferCard>();
         private readonly ArmyStrip army;
         private readonly Toast toast;
         private readonly StopFeedback feedback;
@@ -45,6 +47,15 @@ namespace Autobattler
                 int index = i;
                 var card = new OfferCard(() => Choose(index));
                 cards.Add(card);
+                cardRow.Add(card.Element);
+            }
+
+            int faceCardCount = Math.Max(RunRules.ELITE_FACE_OFFERS, RunRules.MERCHANT_FACE_OFFERS);
+            for (int i = 0; i < faceCardCount; i++)
+            {
+                int index = i;
+                var card = new FaceOfferCard(() => TakeFace(index));
+                faceCards.Add(card);
                 cardRow.Add(card.Element);
             }
 
@@ -80,6 +91,7 @@ namespace Autobattler
                 cards[i].Show(offer, actionText, run.Prep.Gold < offer.Price);
             }
 
+            ShowFaceCards(actionText);
             army.Show(run.Prep, catalog, tint);
             panel.style.display = DisplayStyle.Flex;
         }
@@ -87,6 +99,43 @@ namespace Autobattler
         public void Hide()
         {
             panel.style.display = DisplayStyle.None;
+        }
+
+        private void ShowFaceCards(string actionText)
+        {
+            for (int i = 0; i < faceCards.Count; i++)
+            {
+                if (i >= run.FaceOffers.Count)
+                {
+                    faceCards[i].Hide();
+                    continue;
+                }
+
+                FaceOffer offer = run.FaceOffers[i];
+                if (offer == null)
+                {
+                    faceCards[i].ShowTaken();
+                    continue;
+                }
+
+                faceCards[i].Show(offer, actionText, run.Prep.Gold < offer.Price, run.Prep.Bonuses);
+            }
+        }
+
+        /// <summary>Opens the placer for a face card (the run's change shows it); a refusal says why.</summary>
+        private void TakeFace(int index)
+        {
+            if (run == null || index >= run.FaceOffers.Count || run.FaceOffers[index] == null)
+            {
+                return;
+            }
+
+            RunResult result = run.TakeFaceOffer(index);
+            if (result != RunResult.Ok)
+            {
+                toast.Show(result == RunResult.InvalidChoice ? GameText.Get("face_card.error.no_room") : RunMessages.For(result));
+                feedback.Refused(faceCards[index].Element);
+            }
         }
 
         private void Choose(int index)
