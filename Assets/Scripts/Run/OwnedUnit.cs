@@ -11,6 +11,9 @@ namespace Autobattler.Run
     {
         private readonly List<OwnedGear> gear = new List<OwnedGear>(RunRules.MAX_SLOTS);
 
+        /// <summary>The run's leader and boons, which may change the promotion and mastery ranks; null for the base rules.</summary>
+        private RunBonuses bonuses;
+
         /// <param name="branch">The promotion branch it already picked (a restored unit), or None.</param>
         internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, PromotionBranch branch = PromotionBranch.None)
         {
@@ -35,11 +38,17 @@ namespace Autobattler.Run
         /// <summary>The promotion branch the unit picked, or None. It stays with the unit through training and falling.</summary>
         public PromotionBranch Branch { get; private set; }
 
-        /// <summary>Whether the unit may pick a branch now: it has reached <see cref="RunRules.PROMOTION_RANK"/> and has none yet.</summary>
-        public bool CanPromote => Rank >= RunRules.PROMOTION_RANK && Branch == PromotionBranch.None;
+        /// <summary>The rank at which the unit may pick a branch: <see cref="RunRules.PROMOTION_RANK"/>, unless the run's leader changes it.</summary>
+        public int PromotionRank => bonuses?.PromotionRank ?? RunRules.PROMOTION_RANK;
 
-        /// <summary>Whether its branch has become its mastered move: it has a branch and has reached <see cref="RunRules.MASTERY_RANK"/>.</summary>
-        public bool IsMastered => Branch != PromotionBranch.None && Rank >= RunRules.MASTERY_RANK;
+        /// <summary>The rank at which its branch becomes its mastered move: <see cref="RunRules.MASTERY_RANK"/>, unless the run's leader changes it.</summary>
+        public int MasteryRank => bonuses?.MasteryRank ?? RunRules.MASTERY_RANK;
+
+        /// <summary>Whether the unit may pick a branch now: it has reached <see cref="PromotionRank"/> and has none yet.</summary>
+        public bool CanPromote => Rank >= PromotionRank && Branch == PromotionBranch.None;
+
+        /// <summary>Whether its branch has become its mastered move: it has a branch and has reached <see cref="MasteryRank"/>.</summary>
+        public bool IsMastered => Branch != PromotionBranch.None && Rank >= MasteryRank;
 
         /// <summary>The version of its move the unit fights with.</summary>
         public MoveForm Form => new MoveForm(Branch, IsMastered);
@@ -54,6 +63,12 @@ namespace Autobattler.Run
 
         /// <summary>Whether a camp's Forge can give the unit another slot.</summary>
         public bool CanTakeSlot => Slots < RunRules.MAX_SLOTS;
+
+        /// <summary>Makes the unit follow the run's leader and boons (the roster calls it for every unit it takes).</summary>
+        internal void FollowBonuses(RunBonuses runBonuses)
+        {
+            bonuses = runBonuses;
+        }
 
         /// <summary>Gives the unit one more gear slot (<see cref="CanTakeSlot"/> must hold).</summary>
         internal void AddSlot()

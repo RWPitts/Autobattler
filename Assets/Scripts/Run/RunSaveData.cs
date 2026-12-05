@@ -44,6 +44,35 @@ namespace Autobattler.Run
         public OfferSaveData[] offers;
         /// <summary>The units waiting on the Fallen step (empty otherwise), each with the choice made so far.</summary>
         public FallenSaveData[] fallen;
+
+        /// <summary>Whether the run has picked its <see cref="leader"/>.</summary>
+        public bool hasLeader;
+
+        public LeaderKind leader;
+
+        /// <summary>The leaders on offer at the leader pick before one is chosen (empty otherwise).</summary>
+        public LeaderKind[] leaderOffers;
+
+        /// <summary>
+        /// The catalog ids of the Captain's units while the leader pick waits for one (empty otherwise). A Banner-Bearer's
+        /// pending carve needs nothing more: it is the leader pick phase with that leader.
+        /// </summary>
+        public string[] captainOffers;
+
+        /// <summary>The boons taken, in pick order; their count is the boon picks done.</summary>
+        public BoonKind[] boons;
+
+        /// <summary>The open boon pick's cards (empty outside a boon pick), so a reload shows the same cards.</summary>
+        public BoonKind[] boonOffers;
+
+        /// <summary>Whether the open boon pick's free reroll is used.</summary>
+        public bool boonRerollUsed;
+
+        /// <summary>Whether an elite has been won: the first elite win makes the second boon pick due.</summary>
+        public bool eliteWon;
+
+        /// <summary>The choices already made at the camp the player is on (Long Rest gives two; empty otherwise).</summary>
+        public CampChoice[] campChoices;
     }
 
     /// <summary>One unit that fell, as plain data: the unit with the board slot it fell from, and the choice made so far (a <see cref="FallenChoice"/> number).</summary>

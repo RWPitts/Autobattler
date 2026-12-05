@@ -232,7 +232,7 @@ namespace Autobattler.Run.Tests
         private static RunState LostEveryUnitShortOfHearts()
         {
             RunContent content = RunTestContent.Create(QuietEvent());
-            RunState run = WithHearts(RunState.Start(content, 1), content, 1);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(content, 1), content, 1);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0), 4);
             PlaceUnit(run, BoardSlot(1), 4);

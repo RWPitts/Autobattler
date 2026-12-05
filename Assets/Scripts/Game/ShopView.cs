@@ -29,7 +29,6 @@ namespace Autobattler
 
             xpButton = root.Q<Button>("xp-button");
             xpButton.Q<Label>("xp-title").text = GameText.Get("shop.xp");
-            xpButton.Q<Label>("xp-price").text = GameText.Format("price.format", RunRules.XP_PURCHASE_COST);
             xpButton.clicked += () => commands.BuyXp();
         }
 
@@ -65,7 +64,9 @@ namespace Autobattler
         public void Refresh()
         {
             PrepState state = loop.State;
-            xpButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.XP_PURCHASE_COST || state.Party.IsMax);
+            int xpCost = state.Bonuses.XpCost;
+            xpButton.Q<Label>("xp-price").text = GameText.Format("price.format", xpCost);
+            xpButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < xpCost || state.Party.IsMax);
         }
 
         /// <summary>Swells one of the row's buttons once.</summary>

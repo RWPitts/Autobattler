@@ -15,6 +15,7 @@ namespace Autobattler.Run
                 partyXp = prep.Party.Xp,
                 classes = WriteClasses(prep),
                 units = WriteUnits(prep.Roster),
+                retrainUsed = prep.RetrainUsed,
             };
 
             (data.armoryIds, data.armoryMasterwork, data.armorySecondIds) = WriteGear(prep.Armory.Pieces);
@@ -26,9 +27,11 @@ namespace Autobattler.Run
         private static void WriteGearShop(PrepSaveData data, GearShop shop)
         {
             data.shopIds = new string[shop.Size];
+            data.shopMasterwork = new bool[shop.Size];
             for (int i = 0; i < data.shopIds.Length; i++)
             {
                 data.shopIds[i] = shop.CardAt(i)?.Id ?? string.Empty;
+                data.shopMasterwork[i] = shop.CardAt(i)?.Masterwork ?? false;
             }
 
             data.shopFrozen = shop.IsFrozen;

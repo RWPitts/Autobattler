@@ -53,7 +53,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>Reads the units waiting on the Fallen step: board units with a known choice, none in a slot another unit holds, and there are some exactly when the phase is Fallen.</summary>
-        public static List<FallenUnit> ReadFallen(RunContent content, RunSaveData data, Roster roster)
+        public static List<FallenUnit> ReadFallen(RunContent content, RunSaveData data, Roster roster, RunBonuses bonuses)
         {
             RunSaveException.Require(data.fallen != null, "The save has no list of fallen units.");
             RunSaveException.Require((data.fallen.Length > 0) == (data.phase == RunPhase.Fallen), "The saved fallen units do not fit the phase.");
@@ -61,7 +61,7 @@ namespace Autobattler.Run
             foreach (FallenSaveData saved in data.fallen)
             {
                 RunSaveException.Require(saved != null, "A saved fallen unit is missing.");
-                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, content.Gear, saved.unit);
+                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, content.Gear, bonuses, saved.unit);
                 RunSaveException.Require(!slot.IsBench, "A saved fallen unit does not come from the board.");
                 RunSaveException.Require(Enum.IsDefined(typeof(FallenChoice), saved.choice), "A saved fallen unit has an unknown choice.");
                 RunSaveException.Require(roster.Get(slot) == null, "A saved fallen unit's slot is taken.");
@@ -70,7 +70,7 @@ namespace Autobattler.Run
                     RunSaveException.Require(!other.Slot.Equals(slot), "Two saved fallen units share a slot.");
                 }
 
-                fallen.Add(new FallenUnit(slot, unit, (FallenChoice)saved.choice));
+                fallen.Add(new FallenUnit(slot, unit, bonuses.HeartCost(unit.Rank), (FallenChoice)saved.choice));
             }
 
             return fallen;
@@ -168,7 +168,8 @@ namespace Autobattler.Run
 
             if (data.positionFloor == 0)
             {
-                RunSaveException.Require(data.phase == RunPhase.ChooseStop || data.phase == RunPhase.Over, "The save has no position but is not choosing a stop.");
+                bool fitsStart = data.phase == RunPhase.LeaderPick || data.phase == RunPhase.ChooseStop || data.phase == RunPhase.Over;
+                RunSaveException.Require(fitsStart, "The save has no position but is not picking a leader or choosing a stop.");
                 return;
             }
 
@@ -194,6 +195,8 @@ namespace Autobattler.Run
                     return stop == StopType.Camp;
                 case RunPhase.Blacksmith:
                     return stop == StopType.Blacksmith;
+                case RunPhase.LeaderPick:
+                    return false;
                 default:
                     return true;
             }

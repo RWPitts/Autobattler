@@ -31,7 +31,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void GearEquippedOnTheMapIsSaved()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             PlaceUnit(run, BoardSlot(1));
             run.Prep.AddGear(Blade);
@@ -47,7 +47,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void GearMovedAndTakenOffOnTheMapIsSaved()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             PlaceUnit(run, BoardSlot(0)).Wear(Blade);
             PlaceUnit(run, Slot.Bench(0)).Wear(Charm);
 
@@ -67,7 +67,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TrainingOnTheMapIsSaved()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             PlaceUnit(run, BoardSlot(1));
             PlaceUnit(run, Slot.Bench(0));
             int xpBefore = run.Prep.Roster.Get(BoardSlot(1)).TotalXp;
@@ -84,7 +84,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ReleasingOnTheMapGivesBackTheHeartCostAndIsSaved()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             PlaceUnit(run, BoardSlot(1), 3);
             int hearts = run.Hearts;
 
@@ -100,7 +100,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void CommittingIsRefusedWithAStopOpen()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
             AssertRefused(run);
@@ -109,7 +109,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void CommittingIsRefusedInPrep()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             run.MoveTo(run.Choices[0]);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
             AssertRefused(run);

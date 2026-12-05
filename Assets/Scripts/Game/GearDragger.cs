@@ -142,7 +142,7 @@ namespace Autobattler
 
             if (IsOverSellArea(point))
             {
-                sellArea.ShowSellPreview(true, party.State.Gear.Find(PieceAt(source)).SellPrice);
+                sellArea.ShowSellPreview(true, party.State.SellPriceOf(PieceAt(source)));
                 return;
             }
 

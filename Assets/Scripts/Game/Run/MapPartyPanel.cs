@@ -37,7 +37,7 @@ namespace Autobattler
             var commands = new PrepCommands(() => run().Prep, toast, () => run().CommitPartyChanges());
             GearCatalog gearCatalog = content.BuildGear();
             var pictures = new GearPictures(content.Gear, gearCatalog);
-            tooltip = new GearTooltip(documentRoot, gearCatalog);
+            tooltip = new GearTooltip(documentRoot, gearCatalog, () => run()?.Prep.Bonuses);
 
             bench = new BenchView(screen, party, selection, settings.Placement);
             armory = new ArmoryStrip(screen, party, pictures, tooltip);

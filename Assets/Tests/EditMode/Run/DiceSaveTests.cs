@@ -105,7 +105,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ADiceRunLoadsWithoutThrowingAgain()
         {
-            RunState run = RunState.Start(Content, 3);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
 
             RunState loaded = RunTestPlay.LoadFromJson(Content, RunTestPlay.Json(run));
 
@@ -114,13 +114,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionTenSaveIsRefused()
+        public void AVersionElevenSaveIsRefused()
         {
-            RunState run = RunState.Start(Content, 3);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 10;
+            data.version = 11;
 
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(11));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(12));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
@@ -163,7 +163,7 @@ namespace Autobattler.Run.Tests
         [TestCaseSource(nameof(BadDiceFields))]
         public void ABadDiceFieldIsRefused(Action<PrepSaveData> spoil)
         {
-            RunSaveData data = RunState.Start(Content, 3).Save();
+            RunSaveData data = RunTestPlay.StartWithoutLeader(Content, 3).Save();
             Assert.That(() => RunState.Load(Content, data), Throws.Nothing, "the unspoiled save loads");
 
             spoil(data.prep);

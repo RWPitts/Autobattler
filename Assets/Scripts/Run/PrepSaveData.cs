@@ -44,8 +44,14 @@ namespace Autobattler.Run
         /// <summary>The id of the normal piece on each gear shop card, or an empty string for a card already bought.</summary>
         public string[] shopIds;
 
+        /// <summary>For each card of <see cref="shopIds"/>, whether it is the piece's Masterwork version (Masterwork Stock).</summary>
+        public bool[] shopMasterwork;
+
         /// <summary>Whether the gear shop's cards stay through the next refresh.</summary>
         public bool shopFrozen;
+
+        /// <summary>Whether this prep's free branch switch (Retrain) is used up.</summary>
+        public bool retrainUsed;
     }
 
     /// <summary>One unit the player owns, as plain data: what it is, its rank, its XP toward the next rank, its slot, its gear slots and the gear it wears.</summary>

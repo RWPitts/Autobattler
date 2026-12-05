@@ -27,5 +27,14 @@ namespace Autobattler.Run
 
         /// <summary>At a blacksmith stop: combining and sacrificing gear (see <see cref="RunState.Combine"/>), until the player leaves.</summary>
         Blacksmith,
+
+        /// <summary>
+        /// At the start of a run: picking 1 of 3 leaders (<see cref="RunState.ChooseLeader"/>). The Captain's unit and the
+        /// Banner-Bearer's carve are chosen in this phase too, after the leader.
+        /// </summary>
+        LeaderPick,
+
+        /// <summary>On the map, before choosing the next stop: picking 1 of 3 boons (<see cref="RunState.ChooseBoon"/>), with one free reroll.</summary>
+        BoonPick,
     }
 }

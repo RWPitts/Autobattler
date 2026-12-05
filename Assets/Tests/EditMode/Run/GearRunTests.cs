@@ -18,7 +18,7 @@ namespace Autobattler.Run.Tests
 
         private static RunState AtCamp()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
             return run;
@@ -27,7 +27,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A rank 5 unit wearing the blade and a rank 2 unit with 2 slots wearing the charm fell (3 hearts) with 2 hearts left.</summary>
         private static RunState OnTheFallenStep()
         {
-            RunState run = WithHearts(RunState.Start(Content, 1), Content, 2);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(Content, 1), Content, 2);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0), 5).Wear(Blade);
             OwnedUnit kept = PlaceUnit(run, BoardSlot(1), 2);
@@ -100,7 +100,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TheForgeOnlyWorksAtACamp()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             OwnedUnit unit = PlaceUnit(run, Slot.Bench(0));
 
             Assert.That(run.CampForge(Slot.Bench(0)), Is.EqualTo(RunResult.WrongPhase));
@@ -110,7 +110,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void SlotsGearAndTheArmoryComeBackFromASave()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             OwnedUnit unit = PlaceUnit(run, BoardSlot(2, 1));
             unit.AddSlot();
             unit.AddSlot();
@@ -131,7 +131,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ASaveWithGearTheCatalogDoesNotKnowIsRefused()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             PlaceUnit(run, Slot.Bench(0));
             RunSaveData data = run.Save();
             data.prep.armoryIds = new[] { "gear.test.unknown" };
@@ -150,7 +150,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ASaveWithMoreGearThanSlotsOrImpossibleSlotsIsRefused()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             PlaceUnit(run, Slot.Bench(0));
             RunSaveData data = run.Save();
             data.prep.units[0].gearIds = new[] { RunTestContent.BLADE, RunTestContent.CHARM };

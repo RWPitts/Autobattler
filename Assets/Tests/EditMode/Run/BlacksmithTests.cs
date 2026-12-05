@@ -21,7 +21,7 @@ namespace Autobattler.Run.Tests
 
         private static RunState AtBlacksmith(int gold = 10)
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             GoTo(run, StopType.Blacksmith);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Blacksmith));
             run.Prep.SpendGold(run.Prep.Gold);
@@ -229,7 +229,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TheBlacksmithOnlyWorksAtABlacksmith()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             AddGear(run, Blade, Mail);
             run.Prep.AddGold(10);
 

@@ -175,6 +175,64 @@ namespace Autobattler.Run
             ThrowOrClear(partyLevel);
         }
 
+        /// <summary>
+        /// Whether one face on each die can be carved into a class (Banner-Bearer): <see cref="RunRules.BANNER_CARVE_FACES"/>
+        /// tray faces (0 to 17), the n-th on die n, none of them that class already.
+        /// </summary>
+        public bool CanCarveOnEachDie(UnitClass unitClass, IReadOnlyList<int> faces)
+        {
+            if (faces == null || faces.Count != RunRules.BANNER_CARVE_FACES)
+            {
+                return false;
+            }
+
+            for (int die = 0; die < faces.Count; die++)
+            {
+                if (!IsCarvable(unitClass, faces[die]) || faces[die] / RunRules.DIE_FACES != die)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>Whether every die still has a face of another class, so one face on each can be carved into this class.</summary>
+        public bool CanTakeCarveOnEachDie(UnitClass unitClass)
+        {
+            foreach (RecruitDie die in dice)
+            {
+                bool hasOther = false;
+                for (int face = 0; face < RunRules.DIE_FACES; face++)
+                {
+                    hasOther |= die.FaceAt(face) != unitClass;
+                }
+
+                if (!hasOther)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+
+        /// <summary>Turns one face on each die into a class for good (<see cref="CanCarveOnEachDie"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
+        internal void CarveOnEachDie(UnitClass unitClass, IReadOnlyList<int> faces, int partyLevel)
+        {
+            if (!CanCarveOnEachDie(unitClass, faces))
+            {
+                throw new ArgumentException("Those faces cannot be carved into " + unitClass + ".");
+            }
+
+            foreach (int face in faces)
+            {
+                dice[face / RunRules.DIE_FACES].Carve(face % RunRules.DIE_FACES, unitClass);
+            }
+
+            ThrowOrClear(partyLevel);
+        }
+
         /// <summary>Gives a new prep its rolls and throws the dice when there are any.</summary>
         internal void StartRolls(int rolls, int partyLevel)
         {

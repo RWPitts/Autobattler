@@ -17,7 +17,7 @@ namespace Autobattler.Run.Tests
 
         private static RunState NewDiceRun()
         {
-            return RunState.Start(Content, 1);
+            return RunTestPlay.StartWithoutLeader(Content, 1);
         }
 
         [Test]

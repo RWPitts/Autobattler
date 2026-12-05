@@ -42,6 +42,10 @@ namespace Autobattler
                     return "prep.error.already_promoted";
                 case PrepResult.NoSuchBranch:
                     return "prep.error.no_such_branch";
+                case PrepResult.NotRetrainable:
+                    return "prep.error.not_retrainable";
+                case PrepResult.RetrainUsed:
+                    return "prep.error.retrain_used";
                 case PrepResult.CannotLock:
                     return "dice.error.cannot_hold";
                 case PrepResult.LastUnlockedDie:

@@ -56,7 +56,7 @@ namespace Autobattler.Tests
         [Test]
         public void ArrivingAtAStopWritesTheSave()
         {
-            RunState run = session.StartNew(SEED);
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED));
 
             run.MoveTo(run.Choices[0]);
 
@@ -66,7 +66,7 @@ namespace Autobattler.Tests
         [Test]
         public void AFightThatDoesNotEndTheRunWritesTheSave()
         {
-            RunState run = session.StartNew(SEED);
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED));
             run.MoveTo(run.Choices[0]);
             Assert.AreEqual(RunPhase.Prep, run.Phase);
 
@@ -79,7 +79,7 @@ namespace Autobattler.Tests
         [Test]
         public void ContinueRestoresTheRunTheFileHolds()
         {
-            RunState run = session.StartNew(SEED);
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED));
             run.MoveTo(run.Choices[0]);
             run.ResolveFight(FightOutcome.Win);
             string saved = SavedJson();
@@ -94,7 +94,7 @@ namespace Autobattler.Tests
         [Test]
         public void QuittingOnTheFallenStepAndContinuingResumesThere()
         {
-            RunState run = session.StartNew(SEED);
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED));
             run.MoveTo(run.Choices[0]);
             run = ContinuedWithOneHeart();
             run.Prep.ClaimFace(0);
@@ -143,7 +143,7 @@ namespace Autobattler.Tests
         [Test]
         public void ALostRunDeletesItsSave()
         {
-            RunState run = session.StartNew(SEED);
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED));
 
             PlayOut(run, FightOutcome.Loss);
 

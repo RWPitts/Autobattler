@@ -45,7 +45,7 @@ namespace Autobattler.Tests
         [Test]
         public void ARoundTrippedSaveLoadsToTheSameRun()
         {
-            RunState run = RunState.Start(content, 777);
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(RunState.Start(content, 777));
             run.MoveTo(run.Choices[0]);
             store.Write(run.Save());
 

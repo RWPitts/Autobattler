@@ -198,7 +198,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ARunsLostTryDoesNotRefreshTheShopButAWinDoes()
         {
-            RunState run = RunState.Start(RunTestContent.Create(QuietEvent()), 1);
+            RunState run = RunTestPlay.StartWithoutLeader(RunTestContent.Create(QuietEvent()), 1);
             run.MoveTo(run.Choices[0]);
             run.Prep.AddGold(100);
             PlaceUnit(run, BoardSlot(0));

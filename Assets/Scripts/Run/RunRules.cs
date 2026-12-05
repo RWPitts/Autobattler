@@ -18,6 +18,9 @@ namespace Autobattler.Run
 
         public const int XP_PURCHASE_COST = 4;
         public const int XP_PURCHASE_AMOUNT = 4;
+
+        /// <summary>Quick Study: the gold party XP costs instead of <see cref="XP_PURCHASE_COST"/>.</summary>
+        public const int QUICK_STUDY_XP_COST = 3;
         public const int FIGHT_XP = 2;
 
         public const int BENCH_SLOTS = 8;
@@ -31,14 +34,29 @@ namespace Autobattler.Run
         public const int WIN_UNIT_XP = 1;
         public const int TRAIN_XP = 4;
 
+        /// <summary>Mentor: the XP training gives instead of <see cref="TRAIN_XP"/> (plus the copy's XP as usual).</summary>
+        public const int MENTOR_TRAIN_XP = 8;
+
+        /// <summary>Reserves Drill: the XP every bench unit gains after a won fight.</summary>
+        public const int RESERVES_DRILL_BENCH_XP = 2;
+
         /// <summary>The rank at which a unit may pick one of its 2 promotion branches, which reshapes its own move.</summary>
         public const int PROMOTION_RANK = 4;
 
         /// <summary>The rank at which a promoted unit's branch becomes its mastered move.</summary>
         public const int MASTERY_RANK = 7;
 
+        /// <summary>Drillmaster: the rank at which units may promote instead of <see cref="PROMOTION_RANK"/>.</summary>
+        public const int DRILLMASTER_PROMOTION_RANK = 3;
+
+        /// <summary>Drillmaster: the rank at which a promoted unit masters its branch instead of <see cref="MASTERY_RANK"/>.</summary>
+        public const int DRILLMASTER_MASTERY_RANK = 6;
+
         /// <summary>The minimum rank a recruit joins at.</summary>
         public const int RECRUIT_RANK = 2;
+
+        /// <summary>Veteran Recruits: the ranks every recruit (a claimed face or a reward unit) joins above its usual rank, never past the top rank.</summary>
+        public const int VETERAN_RECRUITS_RANK_BONUS = 1;
 
         /// <summary>Starts recruits at rank 2, then gives replacements one rank above the party from level 3 onward.</summary>
         public static int RecruitRankAtPartyLevel(int partyLevel)
@@ -125,9 +143,66 @@ namespace Autobattler.Run
         public const int CAMP_HEARTS = 10;
         public const int CAMP_XP = 4;
 
+        /// <summary>How many of its choices a camp gives.</summary>
+        public const int CAMP_CHOICES = 1;
+
+        /// <summary>Long Rest: how many different choices a camp gives instead of <see cref="CAMP_CHOICES"/>.</summary>
+        public const int LONG_REST_CAMP_CHOICES = 2;
+
+        /// <summary>Bounty Hunter: the gold an elite win pays on top of the fight's pay.</summary>
+        public const int BOUNTY_HUNTER_GOLD = 4;
+
+        /// <summary>Bounty Hunter: the pieces an elite reward offers instead of <see cref="OFFER_SIZE"/>.</summary>
+        public const int BOUNTY_HUNTER_OFFERS = 4;
+
+        // Leaders: after New Run the player picks 1 of LEADER_OFFERS different leaders, with no reroll.
+
+        /// <summary>The leaders a new run offers.</summary>
+        public const int LEADER_OFFERS = 3;
+
+        /// <summary>Captain: the units offered at the start, each of a different run class.</summary>
+        public const int CAPTAIN_OFFERS = 3;
+
+        /// <summary>Captain: the tier of the units offered.</summary>
+        public const int CAPTAIN_UNIT_TIER = 2;
+
+        /// <summary>Captain: the rank the picked unit joins at.</summary>
+        public const int CAPTAIN_UNIT_RANK = 3;
+
+        /// <summary>Treasurer: after a won fight, 1 gold for every this many gold held (before the fight's pay).</summary>
+        public const int TREASURER_GOLD_STEP = 10;
+
+        /// <summary>Treasurer: the most gold one win's saving pays.</summary>
+        public const int TREASURER_MAX_GOLD = 3;
+
+        // Boons: three picks per run of 1 of BOON_OFFERS different boons not taken yet, with one free reroll per pick.
+        // Pick 1 is due after the player leaves a stop on FIRST_BOON_PICK_FLOOR; pick 2 after the first elite win or
+        // after SECOND_BOON_PICK_FLOOR, whichever comes first; pick 3 after THIRD_BOON_PICK_FLOOR.
+
+        /// <summary>The boons a pick offers.</summary>
+        public const int BOON_OFFERS = 3;
+
+        /// <summary>The boon picks of a run.</summary>
+        public const int BOON_PICKS = 3;
+
+        /// <summary>The floor after which the first boon pick is due.</summary>
+        public const int FIRST_BOON_PICK_FLOOR = 3;
+
+        /// <summary>The floor after which the second boon pick is due when no elite has been won yet.</summary>
+        public const int SECOND_BOON_PICK_FLOOR = 7;
+
+        /// <summary>The floor after which the third boon pick is due.</summary>
+        public const int THIRD_BOON_PICK_FLOOR = 10;
+
         // A unit's worth in hearts, by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9. A unit that falls costs it,
         // and releasing a unit gives it back.
         public const int HEART_COST_RANKS_PER_HEART = 3;
+
+        /// <summary>Old Guard: the lowest rank whose units cost <see cref="OLD_GUARD_HEART_DISCOUNT"/> heart less.</summary>
+        public const int OLD_GUARD_FIRST_RANK = 4;
+
+        /// <summary>Old Guard: the hearts taken off the worth of a unit of <see cref="OLD_GUARD_FIRST_RANK"/> and up.</summary>
+        public const int OLD_GUARD_HEART_DISCOUNT = 1;
 
         // Recruit dice: the only way prep recruits units, claimed for free.
 
@@ -149,11 +224,17 @@ namespace Autobattler.Run
         /// <summary>The ranks above the recruit rank a die of a pair or a triple claims at.</summary>
         public const int DICE_COMBO_RANK_BONUS = 1;
 
+        /// <summary>Twinbinder: the ranks above the recruit rank a die of a pair claims at (a triple's stays <see cref="DICE_COMBO_RANK_BONUS"/>).</summary>
+        public const int TWINBINDER_PAIR_RANK_BONUS = 2;
+
         /// <summary>The tiers above its own that every die of a triple shows (never past the top tier).</summary>
         public const int DICE_TRIPLE_TIER_BONUS = 1;
 
         /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
         public const int CARVE_FACES = 2;
+
+        /// <summary>Banner-Bearer: the faces of the free carve at the start of the run, one on each die.</summary>
+        public const int BANNER_CARVE_FACES = DICE_COUNT;
 
         /// <summary>The gold a normal stat piece of gear costs.</summary>
         public const int NORMAL_GEAR_PRICE = 3;
@@ -167,6 +248,12 @@ namespace Autobattler.Run
         /// <summary>The normal pieces the prep's gear shop offers at once.</summary>
         public const int GEAR_SHOP_SIZE = 4;
 
+        /// <summary>Quartermaster: the pieces the gear shop offers instead of <see cref="GEAR_SHOP_SIZE"/>.</summary>
+        public const int QUARTERMASTER_GEAR_SHOP_SIZE = 5;
+
+        /// <summary>Masterwork Stock: the chance, in percent, that a gear shop card is the Masterwork version of its piece, at the normal price.</summary>
+        public const int MASTERWORK_STOCK_PERCENT = 20;
+
         /// <summary>The gold a new set of gear shop pieces costs (a reroll also clears the freeze).</summary>
         public const int GEAR_REROLL_COST = 2;
 
@@ -179,6 +266,9 @@ namespace Autobattler.Run
         /// <summary>The share of its price a piece sold from the Armory gives back (rounded down).</summary>
         public const int GEAR_SELL_PERCENT = 50;
 
+        // Quartermaster sells normal and combined pieces for their full price; Masterwork and ability pieces still sell for
+        // GEAR_SELL_PERCENT, so a shop Masterwork from Masterwork Stock can't be sold for a profit.
+
         /// <summary>The gold the blacksmith asks to combine two normal pieces into one (sacrificing is free).</summary>
         public const int COMBINE_COST = 3;
 
@@ -188,8 +278,11 @@ namespace Autobattler.Run
         /// <summary>The most gear slots a unit can have (a camp's Forge adds one at a time).</summary>
         public const int MAX_SLOTS = 3;
 
-        public const int SAVE_VERSION = 11;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 11;
+        /// <summary>Wider Ranks: the units the board holds above the party level's size.</summary>
+        public const int WIDER_RANKS_BOARD_BONUS = 1;
+
+        public const int SAVE_VERSION = 12;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 12;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
 

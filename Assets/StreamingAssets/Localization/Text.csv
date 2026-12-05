@@ -558,6 +558,8 @@ promotion.ui.preview_masters,Masters!
 prep.error.not_promotable,This unit can't be promoted yet
 prep.error.already_promoted,This unit has already picked its path
 prep.error.no_such_branch,That path doesn't exist
+prep.error.not_retrainable,This unit has no other path to switch to
+prep.error.retrain_used,Retrain is used up until the next fight
 gear.iron_sword.name,Iron Sword
 gear.swift_bow.name,Swift Bow
 gear.whetstone.name,Whetstone
@@ -695,3 +697,39 @@ trait.barbarian.full,Hits on them deal {0}% less per adjacent enemy (up to {1})
 trait.rogue.small,The first basic attack on each new target crits
 trait.rogue.full,"After a killing blow, Stealth for {0} s: no enemy targets them"
 trait.name_join,"{0}, {1}"
+leader.drillmaster.name,Drillmaster
+leader.drillmaster.line,Units promote at rank {0} and master their branch at rank {1}
+leader.captain.name,Captain
+leader.captain.line,"Start with a tier {0} unit at rank {1}, picked from {2} of your classes"
+leader.banner_bearer.name,Banner-Bearer
+leader.banner_bearer.line,"Start with a free carve of {0} faces, one on each die, into a class you choose"
+leader.twinbinder.name,Twinbinder
+leader.twinbinder.line,A pair's claim is {0} ranks above the recruit rank
+leader.quartermaster.name,Quartermaster
+leader.quartermaster.line,"The gear shop shows {0} pieces, and normal and combined pieces sell for full price"
+leader.treasurer.name,Treasurer
+leader.treasurer.line,"After each won fight, +1 gold for every {0} gold held, up to +{1}"
+boon.reserves_drill.name,Reserves Drill
+boon.reserves_drill.line,Bench units gain {0} XP after each won fight
+boon.mentor.name,Mentor
+boon.mentor.line,"Training gives {0} XP, plus the copy's XP as usual"
+boon.field_medic.name,Field Medic
+boon.field_medic.line,The first unit to fall in each fight costs no hearts
+boon.bounty_hunter.name,Bounty Hunter
+boon.bounty_hunter.line,"Elite wins pay {0} more gold, and their pick shows {1} cards"
+boon.long_rest.name,Long Rest
+boon.long_rest.line,Each camp gives {0} of its choices
+boon.field_forge.name,Field Forge
+boon.field_forge.line,"Combine two normal pieces during any prep, at the usual price"
+boon.retrain.name,Retrain
+boon.retrain.line,"Once per prep, a promoted unit may switch to its other branch for free"
+boon.quick_study.name,Quick Study
+boon.quick_study.line,Party XP costs {0} gold
+boon.wider_ranks.name,Wider Ranks
+boon.wider_ranks.line,+{0} unit on the board
+boon.veteran_recruits.name,Veteran Recruits
+boon.veteran_recruits.line,Recruits join {0} rank higher
+boon.old_guard.name,Old Guard
+boon.old_guard.line,Units of rank {0} and up cost {1} heart less when they fall
+boon.masterwork_stock.name,Masterwork Stock
+boon.masterwork_stock.line,"Each gear shop piece has a {0}% chance to be Masterwork, at the normal price"

@@ -11,7 +11,7 @@ namespace Autobattler.Run.Tests
 
         private static RunState AtCamp()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             RunTestPlay.GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
             return run;
@@ -52,7 +52,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ACarveNeedsACamp()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
 
             Assert.That(run.CampCarve(run.Prep.Classes[0], 1, 2), Is.EqualTo(RunResult.WrongPhase));
         }

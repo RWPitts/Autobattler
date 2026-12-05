@@ -34,10 +34,10 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// 3 different free pieces in a random order: one Masterwork, one ability piece, and one more of either (fewer
-        /// when the catalog has fewer higher-end pieces).
+        /// <paramref name="count"/> different free pieces in a random order (3, or 4 with Bounty Hunter): one Masterwork, one
+        /// ability piece, and the rest of either (fewer when the catalog has fewer higher-end pieces).
         /// </summary>
-        public GearOffer[] EliteOffers(SeededRandom random)
+        public GearOffer[] EliteOffers(SeededRandom random, int count)
         {
             var picks = new List<GearCatalogEntry>();
             picks.AddRange(RandomPicks.Draw(masterwork, 1, random));
@@ -46,7 +46,7 @@ namespace Autobattler.Run
             var rest = new List<GearCatalogEntry>(masterwork);
             rest.AddRange(ability);
             rest.RemoveAll(picks.Contains);
-            int missing = Math.Min(RunRules.OFFER_SIZE - picks.Count, rest.Count);
+            int missing = Math.Min(count - picks.Count, rest.Count);
             picks.AddRange(RandomPicks.Draw(rest, missing, random));
 
             RandomPicks.Shuffle(picks, random);
@@ -59,6 +59,33 @@ namespace Autobattler.Run
             List<GearCatalogEntry> picks = RandomPicks.Draw(masterwork, RunRules.MERCHANT_MASTERWORK_PIECES, random);
             picks.AddRange(RandomPicks.Draw(ability, RunRules.MERCHANT_ABILITY_PIECES, random));
             return ToOffers(picks, entry => entry.Price);
+        }
+
+        /// <summary>
+        /// The Captain's offer: <see cref="RunRules.CAPTAIN_OFFERS"/> units of <see cref="RunRules.CAPTAIN_UNIT_TIER"/>, each of a
+        /// different run class (fewer when fewer classes have such a unit).
+        /// </summary>
+        public CatalogEntry[] CaptainOffers(SeededRandom random)
+        {
+            var classes = new List<UnitClass>();
+            foreach (CatalogEntry unit in units)
+            {
+                if (unit.Tier == RunRules.CAPTAIN_UNIT_TIER && !classes.Contains(unit.Class))
+                {
+                    classes.Add(unit.Class);
+                }
+            }
+
+            List<UnitClass> picked = RandomPicks.Draw(classes, Math.Min(RunRules.CAPTAIN_OFFERS, classes.Count), random);
+            var offers = new CatalogEntry[picked.Count];
+            for (int i = 0; i < offers.Length; i++)
+            {
+                UnitClass unitClass = picked[i];
+                List<CatalogEntry> ofClass = units.FindAll(unit => unit.Tier == RunRules.CAPTAIN_UNIT_TIER && unit.Class == unitClass);
+                offers[i] = ofClass[random.NextInt(ofClass.Count)];
+            }
+
+            return offers;
         }
 
         /// <summary>One unit of the run's classes at any tier, or null when there are none.</summary>

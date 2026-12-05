@@ -77,12 +77,12 @@ namespace Autobattler.Run
             party.Restore(data.partyLevel, data.partyXp);
         }
 
-        public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, PrepSaveData data)
+        public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, PrepSaveData data)
         {
             RunSaveException.Require(data.units != null, "The save has no units.");
             foreach (UnitSaveData saved in data.units)
             {
-                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, gear, saved);
+                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, gear, bonuses, saved);
                 RunSaveException.Require(roster.Get(slot) == null, "Two saved units share a slot.");
                 roster.Place(slot, unit);
             }
@@ -94,10 +94,11 @@ namespace Autobattler.Run
             armory.AddAll(ReadGear(gear, data.armoryIds, data.armoryMasterwork, data.armorySecondIds, "Armory"));
         }
 
-        /// <summary>The gear shop's cards and freeze, refusing a card that is not a normal piece of the gear catalog.</summary>
-        public static void ReadGearShop(GearShop shop, GearCatalog gear, PrepSaveData data)
+        /// <summary>The gear shop's cards and freeze, refusing a card that is not a normal piece of the gear catalog or its Masterwork version.</summary>
+        public static void ReadGearShop(GearShop shop, PrepSaveData data)
         {
-            RunSaveException.Require(data.shopIds != null && data.shopIds.Length == shop.Size, "The saved gear shop is missing or broken.");
+            bool whole = data.shopIds != null && data.shopMasterwork != null && data.shopIds.Length == shop.Size && data.shopMasterwork.Length == shop.Size;
+            RunSaveException.Require(whole, "The saved gear shop is missing or broken.");
             var cards = new OwnedGear?[data.shopIds.Length];
             for (int i = 0; i < cards.Length; i++)
             {
@@ -106,16 +107,16 @@ namespace Autobattler.Run
                     continue;
                 }
 
-                GearCatalogEntry entry = gear.Find(new OwnedGear(data.shopIds[i]));
-                RunSaveException.Require(entry != null && entry.Kind == GearKind.Normal, "The saved gear shop has a piece that is not a normal piece of the gear catalog: " + data.shopIds[i] + ".");
-                cards[i] = entry.Owned;
+                var piece = new OwnedGear(data.shopIds[i], data.shopMasterwork[i]);
+                RunSaveException.Require(shop.CanStock(piece), "The saved gear shop has a piece that is not a normal piece of the gear catalog: " + piece + ".");
+                cards[i] = piece;
             }
 
             shop.Restore(cards, data.shopFrozen);
         }
 
-        /// <summary>One saved unit with its slot and gear, refusing a unit the catalogs or the rules could not have produced.</summary>
-        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, GearCatalog gear, UnitSaveData saved)
+        /// <summary>One saved unit with its slot and gear, refusing a unit the catalogs or the rules (with the run's leader and boons) could not have produced.</summary>
+        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, UnitSaveData saved)
         {
             RunSaveException.Require(saved != null, "A saved unit is missing.");
             CatalogEntry entry = catalog.Find(saved.unitId);
@@ -124,12 +125,13 @@ namespace Autobattler.Run
                 && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1);
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
             bool branchFits = saved.branch >= (int)PromotionBranch.None && saved.branch <= (int)PromotionBranch.Second
-                && (saved.branch == (int)PromotionBranch.None || saved.rank >= RunRules.PROMOTION_RANK);
+                && (saved.branch == (int)PromotionBranch.None || saved.rank >= bonuses.PromotionRank);
             RunSaveException.Require(branchFits, "A saved unit has a promotion branch it could not have.");
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
             var unit = new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch);
+            unit.FollowBonuses(bonuses);
             RunSaveException.Require(saved.slots >= RunRules.START_SLOTS && saved.slots <= RunRules.MAX_SLOTS, "A saved unit has an impossible number of gear slots.");
             unit.KeepMoreSlots(saved.slots);
             List<OwnedGear> worn = ReadGear(gear, saved.gearIds, saved.gearMasterwork, saved.gearSecondIds, "unit's gear");

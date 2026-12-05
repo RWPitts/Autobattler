@@ -19,7 +19,7 @@ namespace Autobattler.Run
         /// <summary>The Recruit dice have no rolls left this prep.</summary>
         NoRollsLeft,
 
-        /// <summary>The unit is below <see cref="RunRules.PROMOTION_RANK"/>, so it cannot pick a branch yet.</summary>
+        /// <summary>The unit is below its <see cref="OwnedUnit.PromotionRank"/>, so it cannot pick a branch yet.</summary>
         NotPromotable,
 
         /// <summary>The unit already picked its branch; a pick is for good.</summary>
@@ -39,5 +39,11 @@ namespace Autobattler.Run
 
         /// <summary>There is no such piece (in the Armory or on the unit), or a piece can't move onto the unit already wearing it.</summary>
         InvalidGear,
+
+        /// <summary>The unit can't switch branches: the run has no Retrain boon, or the unit has no branch yet.</summary>
+        NotRetrainable,
+
+        /// <summary>This prep's free branch switch (Retrain) is used up; it is free again after the next fight.</summary>
+        RetrainUsed,
     }
 }

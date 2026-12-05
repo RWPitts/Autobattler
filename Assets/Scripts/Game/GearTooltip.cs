@@ -1,3 +1,4 @@
+using System;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
@@ -19,11 +20,14 @@ namespace Autobattler
         private readonly Label tagLabel;
         private readonly VisualElement lines;
         private readonly Label priceLabel;
+        private readonly Func<RunBonuses> bonuses;
 
         /// <param name="documentRoot">The root of the prep document: the card sits above the unit card, so it is not inside the prep screen.</param>
-        public GearTooltip(VisualElement documentRoot, GearCatalog catalog)
+        /// <param name="bonuses">The run's leader and boons, which may change sell prices; null (or a null result) for the base prices.</param>
+        public GearTooltip(VisualElement documentRoot, GearCatalog catalog, Func<RunBonuses> bonuses)
         {
             this.catalog = catalog;
+            this.bonuses = bonuses;
             panel = documentRoot.Q("gear-tooltip");
             nameLabel = panel.Q<Label>("gear-tooltip-name");
             tagLabel = panel.Q<Label>("gear-tooltip-tag");
@@ -54,7 +58,8 @@ namespace Autobattler
             tagLabel.text = tag;
             tagLabel.style.display = string.IsNullOrEmpty(tag) ? DisplayStyle.None : DisplayStyle.Flex;
             GearLineList.Fill(lines, GearText.Lines(entry.Piece, wearer));
-            priceLabel.text = GameText.Format("gear.sell_price", entry.SellPrice);
+            int sellPrice = bonuses()?.SellPrice(entry) ?? entry.SellPrice;
+            priceLabel.text = GameText.Format("gear.sell_price", sellPrice);
 
             panel.style.left = anchor.center.x;
             panel.style.top = anchor.y - GAP;

@@ -19,7 +19,7 @@ namespace Autobattler.Run.Tests
         [SetUp]
         public void SetUp()
         {
-            run = RunState.Start(Content, 1);
+            run = RunTestPlay.StartWithoutLeader(Content, 1);
             commands = new PrepCommands(() => run.Prep, new Toast(new Label(), 1f), () => run.CommitPartyChanges());
             run.OnSavePoint += () => saves++;
         }

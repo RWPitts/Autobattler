@@ -17,7 +17,7 @@ namespace Autobattler.Run.Tests
 
         private static RunSaveData SavedAtFirstPrep()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             run.MoveTo(run.Choices[0]);
             return run.Save();
         }
@@ -30,7 +30,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AFreshRunComesBackIdentical()
         {
-            RunState run = RunState.Start(Content, 12345);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 12345);
 
             RunState loaded = Reload(run);
 
@@ -45,7 +45,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ARunMidPrepKeepsItsStopDiceUnitsAndGold()
         {
-            RunState run = RunState.Start(Content, 5);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 5);
             run.MoveTo(run.Choices[1]);
             run.Prep.ClaimFace(0);
             run.Prep.ClaimFace(1);
@@ -66,7 +66,7 @@ namespace Autobattler.Run.Tests
         public void AfterFightsHeartsAndStatsAreKept()
         {
             RunContent quiet = RunTestContent.Create(QuietEvent());
-            RunState run = WithHearts(RunState.Start(quiet, 2), quiet, 7);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(quiet, 2), quiet, 7);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0));
             run.ResolveFight(FightOutcome.Loss);
@@ -193,7 +193,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ReloadingMidPrepGivesBackTheDiceTheSavePointHad()
         {
-            RunState run = RunState.Start(Content, 9);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 9);
             run.MoveTo(run.Choices[0]);
             string atPrepStart = Json(run);
             string diceAtStart = RunTestSupport.DiceText(run.Prep);
@@ -209,7 +209,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TheThrowsAfterALoadAreTheOnesTheOriginalWouldHaveThrown()
         {
-            RunState run = RunState.Start(Content, 9);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 9);
             run.MoveTo(run.Choices[0]);
             RunState loaded = Reload(run);
 
@@ -225,7 +225,7 @@ namespace Autobattler.Run.Tests
         public void AnEventsRandomUnitIsTheSameAfterALoad()
         {
             RunContent gift = RunTestContent.Create(RunTestContent.Event("gift", RunTestContent.Choice("take", EventEffect.RandomUnit(1)), RunTestContent.Choice("leave")));
-            RunState run = RunState.Start(gift, 2);
+            RunState run = RunTestPlay.StartWithoutLeader(gift, 2);
             GoTo(run, StopType.Event);
             RunState loaded = LoadFromJson(gift, Json(run));
 
@@ -253,7 +253,7 @@ namespace Autobattler.Run.Tests
         public void APieceBoughtFromTheMerchantSurvivesTheSaveInTheArmory()
         {
             RunContent quiet = RunTestContent.Create(QuietEvent());
-            RunState run = RunState.Start(quiet, 3);
+            RunState run = RunTestPlay.StartWithoutLeader(quiet, 3);
             GoTo(run, StopType.Merchant);
             run.Prep.AddGold(100);
             OwnedGear piece = run.Offers[0].Piece;

@@ -14,7 +14,7 @@ namespace Autobattler.Run.Tests
         /// <summary>Walks to the nearest elite, wins its fight and stands at its reward.</summary>
         private static RunState AtEliteReward(int seed = 1, RunContent content = null)
         {
-            RunState run = RunState.Start(content ?? Content, seed);
+            RunState run = RunTestPlay.StartWithoutLeader(content ?? Content, seed);
             GoTo(run, StopType.Elite);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
             run.ResolveFight(FightOutcome.Win);
@@ -24,7 +24,7 @@ namespace Autobattler.Run.Tests
 
         private static RunState AtMerchant(int seed = 1)
         {
-            RunState run = RunState.Start(Content, seed);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, seed);
             GoTo(run, StopType.Merchant);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Merchant));
             run.Prep.AddGold(100);
@@ -104,7 +104,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(run.Prep.Armory.Pieces, Is.EqualTo(new[] { piece }));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.BoonPick), "the first elite win opens the second boon pick");
             Assert.That(run.Offers, Is.Empty);
         }
 
@@ -116,7 +116,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.SkipReward(), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Armory.Pieces, Is.Empty);
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.BoonPick), "the first elite win opens the second boon pick");
             Assert.That(run.Offers, Is.Empty);
             Assert.That(run.TakeOffer(0), Is.EqualTo(RunResult.WrongPhase));
         }
@@ -124,7 +124,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void OnlyAnEliteWinEarnsAReward()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             GoTo(run, StopType.Elite);
             PlaceUnit(run, BoardSlot(0));
 
@@ -137,7 +137,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AnOrdinaryFightWinEarnsNoReward()
         {
-            RunState run = RunState.Start(Content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             run.MoveTo(run.Choices[0]);
 
             run.ResolveFight(FightOutcome.Win);

@@ -15,7 +15,7 @@ namespace Autobattler.Run.Tests
         private static RunState AtFirstFight(int hearts = RunRules.STARTING_HEARTS)
         {
             RunContent content = RunTestContent.Create(QuietEvent());
-            RunState run = WithHearts(RunState.Start(content, 1), content, hearts);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(content, 1), content, hearts);
             Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
             return run;
         }
@@ -240,7 +240,7 @@ namespace Autobattler.Run.Tests
         public void AnEliteWinShortOfHeartsOffersItsRewardAfterTheFallenStep()
         {
             RunContent content = RunTestContent.Create(QuietEvent());
-            RunState run = RunState.Start(content, 1);
+            RunState run = RunTestPlay.StartWithoutLeader(content, 1);
             GoTo(run, StopType.Elite);
             run = WithHearts(run, content, 0);
             PlaceUnit(run, BoardSlot(0));
@@ -259,7 +259,7 @@ namespace Autobattler.Run.Tests
         public void ABossWinShortOfHeartsWinsTheRunAfterTheFallenStep()
         {
             RunContent content = RunTestContent.Create(QuietEvent());
-            RunState run = RunState.Start(content, 4);
+            RunState run = RunTestPlay.StartWithoutLeader(content, 4);
             GoToBoss(run);
             run = WithHearts(run, content, 0);
             PlaceUnit(run, BoardSlot(0));

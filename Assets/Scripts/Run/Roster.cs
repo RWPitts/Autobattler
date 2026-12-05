@@ -13,6 +13,13 @@ namespace Autobattler.Run
     {
         private readonly OwnedUnit[] bench = new OwnedUnit[RunRules.BENCH_SLOTS];
         private readonly OwnedUnit[,] board = new OwnedUnit[SimulationRules.ROWS_PER_TEAM, SimulationRules.COLUMNS];
+        private readonly RunBonuses bonuses;
+
+        /// <param name="bonuses">The run's leader and boons, which every unit the roster takes follows (promotion ranks, training XP).</param>
+        internal Roster(RunBonuses bonuses)
+        {
+            this.bonuses = bonuses;
+        }
 
         /// <summary>How many units stand on the board.</summary>
         public int BoardCount
@@ -186,6 +193,7 @@ namespace Autobattler.Run
 
         private void Write(Slot slot, OwnedUnit unit)
         {
+            unit?.FollowBonuses(bonuses);
             if (slot.IsBench)
             {
                 bench[slot.BenchIndex] = unit;
@@ -265,11 +273,11 @@ namespace Autobattler.Run
                 return PrepResult.MaxRank;
             }
 
-            int gained = RunRules.TRAIN_XP + source.TotalXp;
+            int gained = bonuses.TrainXp + source.TotalXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
             PromotionBranch branchAfter = BranchAfterTraining(source, trained);
-            bool unlocksPromotion = trained.Rank < RunRules.PROMOTION_RANK && rankAfter >= RunRules.PROMOTION_RANK && branchAfter == PromotionBranch.None;
-            bool masters = trained.Rank < RunRules.MASTERY_RANK && rankAfter >= RunRules.MASTERY_RANK && branchAfter != PromotionBranch.None;
+            bool unlocksPromotion = trained.Rank < bonuses.PromotionRank && rankAfter >= bonuses.PromotionRank && branchAfter == PromotionBranch.None;
+            bool masters = trained.Rank < bonuses.MasteryRank && rankAfter >= bonuses.MasteryRank && branchAfter != PromotionBranch.None;
             info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPromotion, masters);
             return PrepResult.Ok;
         }

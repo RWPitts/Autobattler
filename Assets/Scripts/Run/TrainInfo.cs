@@ -34,10 +34,10 @@ namespace Autobattler.Run
 
         public bool RankedUp => RankAfter > RankBefore;
 
-        /// <summary>The target crosses <see cref="RunRules.PROMOTION_RANK"/> and will have no branch, so it may pick one.</summary>
+        /// <summary>The target crosses its promotion rank (<see cref="OwnedUnit.PromotionRank"/>) and will have no branch, so it may pick one.</summary>
         public bool UnlocksPromotion { get; }
 
-        /// <summary>The target crosses <see cref="RunRules.MASTERY_RANK"/> and will have a branch, which becomes its mastered move.</summary>
+        /// <summary>The target crosses its mastery rank (<see cref="OwnedUnit.MasteryRank"/>) and will have a branch, which becomes its mastered move.</summary>
         public bool Masters { get; }
     }
 }

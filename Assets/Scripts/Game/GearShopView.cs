@@ -73,7 +73,7 @@ namespace Autobattler
 
             for (int i = 0; i < cards.Length; i++)
             {
-                ShowCard(cards[i], state.GearShop.CardAt(i), state.Gold);
+                ShowCard(cards[i], state.GearShop.CardAt(i), state.GearShop.PriceAt(i), state.Gold);
             }
 
             rerollButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < RunRules.GEAR_REROLL_COST);
@@ -81,11 +81,11 @@ namespace Autobattler
             freezeTitle.text = GameText.Get(state.GearShop.IsFrozen ? "shop.unfreeze" : "shop.freeze");
         }
 
-        private void ShowCard(Card card, OwnedGear? piece, int gold)
+        private void ShowCard(Card card, OwnedGear? piece, int price, int gold)
         {
             GearCatalogEntry entry = piece.HasValue ? loop.State.Gear.Find(piece.Value) : null;
             card.Button.EnableInClassList(EMPTY_CLASS, entry == null);
-            card.Button.EnableInClassList(CARD_UNAFFORDABLE_CLASS, entry != null && gold < entry.Price);
+            card.Button.EnableInClassList(CARD_UNAFFORDABLE_CLASS, entry != null && gold < price);
             if (entry == null)
             {
                 pictures.Clear(card.Picture);
@@ -93,8 +93,8 @@ namespace Autobattler
             }
 
             pictures.Show(card.Picture, piece.Value);
-            card.Price.text = GameText.Format("price.format", entry.Price);
-            card.Price.EnableInClassList(UNAFFORDABLE_CLASS, gold < entry.Price);
+            card.Price.text = GameText.Format("price.format", price);
+            card.Price.EnableInClassList(UNAFFORDABLE_CLASS, gold < price);
             card.Name.text = GearText.Name(entry);
             GearLineList.Fill(card.Lines, GearText.Lines(entry.Piece));
         }

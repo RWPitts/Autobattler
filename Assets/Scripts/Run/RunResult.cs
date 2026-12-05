@@ -36,5 +36,7 @@ namespace Autobattler.Run
         SameGear,
         /// <summary>Only normal pieces can be combined: not Masterwork, combined or ability pieces.</summary>
         CannotCombine,
+        /// <summary>The boon pick's one free reroll is used up.</summary>
+        RerollUsed,
     }
 }

@@ -78,9 +78,10 @@ namespace Autobattler
         }
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>
-        public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int rank)
+        /// <param name="trainXp">The XP training gives on top of the copy's (<see cref="RunBonuses.TrainXp"/>).</param>
+        public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int rank, int trainXp)
         {
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, rank));
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, rank, trainXp));
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>
@@ -96,9 +97,9 @@ namespace Autobattler
         }
 
         /// <summary>What training an owned class-mate with a new unit at <paramref name="rank"/> would give, or null when the player owns none.</summary>
-        private static string TrainHint(UnitClass unitClass, bool isOwned, int rank)
+        private static string TrainHint(UnitClass unitClass, bool isOwned, int rank, int trainXp)
         {
-            return isOwned ? GameText.Format("inspector.train_hint", RunRules.TRAIN_XP + UnitXp.ToReachRank(rank), ClassText.NameOf(unitClass)) : null;
+            return isOwned ? GameText.Format("inspector.train_hint", trainXp + UnitXp.ToReachRank(rank), ClassText.NameOf(unitClass)) : null;
         }
     }
 }

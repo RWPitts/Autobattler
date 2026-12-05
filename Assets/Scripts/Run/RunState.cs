@@ -20,6 +20,14 @@ namespace Autobattler.Run
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
         private List<StopId> path = new List<StopId>();
+        private LeaderKind[] leaderOffers = Array.Empty<LeaderKind>();
+        private CatalogEntry[] captainOffers = Array.Empty<CatalogEntry>();
+        private BoonKind[] boonOffers = Array.Empty<BoonKind>();
+        private bool boonRerollUsed;
+        private List<CampChoice> campChoices = new List<CampChoice>();
+
+        /// <summary>Whether an elite has been won: the first elite win makes the second boon pick due.</summary>
+        private bool eliteWon;
 
         /// <summary>On the Fallen step: whether the fight was won, so confirming goes on like a win (else the stop is fought again).</summary>
         private bool fallenAfterWin;
@@ -56,7 +64,7 @@ namespace Autobattler.Run
         public RunStatus Status { get; private set; }
         public RunPhase Phase { get; private set; }
 
-        /// <summary>The hearts left: every unit that falls in a fight costs its <see cref="RunRules.HeartCost"/>, and releasing a unit gives it back. There is no cap, and running out never ends the run by itself.</summary>
+        /// <summary>The hearts left: every unit that falls in a fight costs its worth (<see cref="RunBonuses.HeartCost"/>), and releasing a unit gives it back. There is no cap, and running out never ends the run by itself.</summary>
         public int Hearts { get; private set; } = RunRules.STARTING_HEARTS;
 
         /// <summary>The stop the player is on, or null before the first move.</summary>
@@ -113,12 +121,37 @@ namespace Autobattler.Run
         /// <summary>At an event stop: the event. Null in any other phase.</summary>
         public EventDefinition CurrentEvent => Phase == RunPhase.Event ? content.Events.Find(CurrentStop.EventId) : null;
 
-        /// <summary>Starts a run: a new map from the seed, <see cref="RunRules.STARTING_HEARTS"/> hearts, the starting gold and the player standing before floor 1.</summary>
+        /// <summary>At the leader pick, before a leader is chosen: the <see cref="RunRules.LEADER_OFFERS"/> leaders on offer. Empty otherwise.</summary>
+        public IReadOnlyList<LeaderKind> LeaderOffers => leaderOffers;
+
+        /// <summary>At the leader pick after choosing the Captain: the tier 2 units on offer, each of a different run class. Empty otherwise.</summary>
+        public IReadOnlyList<CatalogEntry> CaptainOffers => captainOffers;
+
+        /// <summary>Whether the leader pick waits for the Banner-Bearer's carve (<see cref="BannerCarve"/>).</summary>
+        public bool IsBannerCarvePending => Phase == RunPhase.LeaderPick && Prep.Bonuses.Leader == LeaderKind.BannerBearer;
+
+        /// <summary>At a boon pick: the boons on offer. Empty otherwise.</summary>
+        public IReadOnlyList<BoonKind> BoonOffers => boonOffers;
+
+        /// <summary>Whether the boon pick's one free reroll is still there.</summary>
+        public bool CanRerollBoons => Phase == RunPhase.BoonPick && !boonRerollUsed;
+
+        /// <summary>At a camp: the choices already made there (one is all a camp gives, two with Long Rest). Empty otherwise.</summary>
+        public IReadOnlyList<CampChoice> CampChoicesMade => campChoices;
+
+        /// <summary>
+        /// Starts a run: a new map from the seed, <see cref="RunRules.STARTING_HEARTS"/> hearts, the starting gold and the
+        /// player standing before floor 1, picking 1 of <see cref="RunRules.LEADER_OFFERS"/> leaders first.
+        /// </summary>
         public static RunState Start(RunContent content, int seed)
         {
             ActMap map = ActMapGenerator.Generate(seed, content);
             var prep = new PrepState(content.Units, seed, RunRules.StartingGold(), content.Gear);
-            return new RunState(content, seed, map, prep, new SeededRandom(RunSeeds.Rewards(seed)));
+            var run = new RunState(content, seed, map, prep, new SeededRandom(RunSeeds.Rewards(seed)));
+            var leaders = (LeaderKind[])Enum.GetValues(typeof(LeaderKind));
+            run.leaderOffers = RandomPicks.Draw(leaders, RunRules.LEADER_OFFERS, run.rewardRandom).ToArray();
+            run.Phase = RunPhase.LeaderPick;
+            return run;
         }
 
         /// <summary>
@@ -132,7 +165,8 @@ namespace Autobattler.Run
             RunSaveException.Require(versionFits, "The save has version " + data.version + ", not " + RunRules.MIN_SUPPORTED_SAVE_VERSION + " to " + RunRules.SAVE_VERSION + ".");
             ActMap map = ActMap.FromSave(data.map);
             RunSaveCodec.CheckContent(map, content);
-            PrepState prep = PrepState.Restore(content.Units, data.prep, content.Gear);
+            RunBonuses bonuses = RunPicksCodec.ReadBonuses(data);
+            PrepState prep = PrepState.Restore(content.Units, data.prep, content.Gear, bonuses);
             var run = new RunState(content, data.seed, map, prep, SeededRandom.FromState(data.rewardRandomState));
             run.ReadProgress(data);
             return run;
@@ -160,7 +194,154 @@ namespace Autobattler.Run
                 fallenAfterWin = fallenAfterWin,
                 offers = RunSaveCodec.WriteOffers(offers),
                 fallen = RunSaveCodec.WriteFallen(fallen),
+                hasLeader = Prep.Bonuses.Leader.HasValue,
+                leader = Prep.Bonuses.Leader.GetValueOrDefault(),
+                leaderOffers = (LeaderKind[])leaderOffers.Clone(),
+                captainOffers = Array.ConvertAll(captainOffers, unit => unit.Id),
+                boons = new List<BoonKind>(Prep.Bonuses.Boons).ToArray(),
+                boonOffers = (BoonKind[])boonOffers.Clone(),
+                boonRerollUsed = boonRerollUsed,
+                eliteWon = eliteWon,
+                campChoices = campChoices.ToArray(),
             };
+        }
+
+        /// <summary>
+        /// At the leader pick: takes one of <see cref="LeaderOffers"/> as the run's leader. The Captain then offers its units
+        /// and the Banner-Bearer waits for its carve, both still in the leader pick; any other leader goes to the map.
+        /// </summary>
+        public RunResult ChooseLeader(int index)
+        {
+            if (Phase != RunPhase.LeaderPick || leaderOffers.Length == 0)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (index < 0 || index >= leaderOffers.Length)
+            {
+                return RunResult.InvalidIndex;
+            }
+
+            LeaderKind leader = leaderOffers[index];
+            leaderOffers = Array.Empty<LeaderKind>();
+            Prep.Bonuses.SetLeader(leader);
+            if (leader == LeaderKind.Quartermaster)
+            {
+                Prep.RefillGearShop();
+            }
+            else if (leader == LeaderKind.Captain)
+            {
+                captainOffers = offerRoller.CaptainOffers(rewardRandom);
+            }
+
+            if (captainOffers.Length == 0 && leader != LeaderKind.BannerBearer)
+            {
+                Phase = RunPhase.ChooseStop;
+            }
+
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
+        /// <summary>At the leader pick with the Captain: takes one of <see cref="CaptainOffers"/> at <see cref="RunRules.CAPTAIN_UNIT_RANK"/>, free, then goes to the map.</summary>
+        public RunResult ChooseCaptainUnit(int index)
+        {
+            if (Phase != RunPhase.LeaderPick || captainOffers.Length == 0)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (index < 0 || index >= captainOffers.Length)
+            {
+                return RunResult.InvalidIndex;
+            }
+
+            PrepResult result = Prep.AcquireUnit(captainOffers[index], RunRules.CAPTAIN_UNIT_RANK, 0);
+            if (result != PrepResult.Ok)
+            {
+                return ToRunResult(result);
+            }
+
+            captainOffers = Array.Empty<CatalogEntry>();
+            Phase = RunPhase.ChooseStop;
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether the Banner-Bearer's carve can take this class: one of the run's classes, with a face of another class on every die.</summary>
+        public bool CanBannerCarve(UnitClass unitClass)
+        {
+            return IsRunClass(unitClass) && Prep.Dice.CanTakeCarveOnEachDie(unitClass);
+        }
+
+        /// <summary>
+        /// At the leader pick with the Banner-Bearer: carves one face on each die (tray faces 0 to 17, the n-th on die n) into
+        /// one of the run's classes for good, free, then goes to the map. The first prep's dice are thrown again so the new
+        /// faces count from its first roll.
+        /// </summary>
+        public RunResult BannerCarve(UnitClass unitClass, IReadOnlyList<int> faces)
+        {
+            if (!IsBannerCarvePending)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (!IsRunClass(unitClass) || !Prep.Dice.CanCarveOnEachDie(unitClass, faces))
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            Prep.Dice.CarveOnEachDie(unitClass, faces, Prep.Party.Level);
+            Prep.NotifyUnitsChanged();
+            Phase = RunPhase.ChooseStop;
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
+        /// <summary>At a boon pick: the one free reroll, which offers new boons (none of the current ones while the pool has enough others).</summary>
+        public RunResult RerollBoons()
+        {
+            if (Phase != RunPhase.BoonPick)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (boonRerollUsed)
+            {
+                return RunResult.RerollUsed;
+            }
+
+            boonOffers = BoonPicks.Offer(Prep.Bonuses, rewardRandom, boonOffers);
+            boonRerollUsed = true;
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
+        /// <summary>At a boon pick: takes one of <see cref="BoonOffers"/> for the rest of the run, then goes on choosing the next stop.</summary>
+        public RunResult ChooseBoon(int index)
+        {
+            if (Phase != RunPhase.BoonPick)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (index < 0 || index >= boonOffers.Length)
+            {
+                return RunResult.InvalidIndex;
+            }
+
+            Prep.Bonuses.AddBoon(boonOffers[index]);
+            boonOffers = Array.Empty<BoonKind>();
+            boonRerollUsed = false;
+            Prep.NotifyUnitsChanged();
+            Phase = RunPhase.ChooseStop;
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
         }
 
         /// <summary>Moves to one of <see cref="Choices"/>.</summary>
@@ -202,15 +383,17 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Ends the fight of the current stop with the player's result and the board slots of the units that fell. A win pays
-        /// <see cref="RunRules.FightPay"/> and completes the fight in the prep state (party and unit XP, the fallen included,
-        /// and the next prep's rolls). A loss is a try that gives nothing (<see cref="PrepState.CompleteLostTry"/>) and must be
-        /// fought again. Then every unit that fell costs its <see cref="RunRules.HeartCost"/>: when the hearts cover them all
+        /// <see cref="RunRules.FightPay"/> (and the Treasurer's <see cref="RunBonuses.SavingsGold"/> for the gold held before
+        /// it) and completes the fight in the prep state (party and unit XP, the fallen included, and the next prep's rolls).
+        /// A loss is a try that gives nothing (<see cref="PrepState.CompleteLostTry"/>) and must be fought again. Then every
+        /// unit that fell costs its worth (<see cref="RunBonuses.HeartCost"/>; with Field Medic the first to fall is free and
+        /// stays): when the hearts cover them all
         /// they are paid and every unit stays, healthy; otherwise the fallen leave the board and the phase is
         /// <see cref="RunPhase.Fallen"/>, where the player chooses whom to bring back. Without a Fallen step the run goes on at
         /// once: a beaten boss wins the run, a loss preps for the same stop again, an elite win offers its reward, and any
         /// other win returns to the map.
         /// </summary>
-        /// <param name="fallen">The board slots of the player's units that fell, each once (summons are not among them). Null for none.</param>
+        /// <param name="fallen">The board slots of the player's units that fell, each once, in the order they fell (<see cref="FightFallen.SlotsOf"/>; summons are not among them). Null for none.</param>
         /// <param name="pickpocketGold">The gold the player's Cutpurses stole (<see cref="FightPickpocket.GoldOf"/>); it is paid with a win's income.</param>
         public RunResult ResolveFight(FightOutcome outcome, IReadOnlyCollection<Slot> fallen = null, int pickpocketGold = 0)
         {
@@ -229,7 +412,8 @@ namespace Autobattler.Run
             if (isWin)
             {
                 FightsWon++;
-                Prep.AddGold(RunRules.FightPay(CurrentStop.Id.Floor, outcome, pickpocketGold));
+                int savings = Prep.Bonuses.SavingsGold(Prep.Gold);
+                Prep.AddGold(RunRules.FightPay(CurrentStop.Id.Floor, outcome, pickpocketGold) + savings);
                 Prep.CompleteFight(outcome);
             }
             else
@@ -442,8 +626,9 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// At a blacksmith: combines the pieces at two locations (two normal pieces) into one piece with both buffs, for
-        /// <see cref="RunRules.COMBINE_COST"/> gold. The new piece takes the first piece's place; the second piece goes.
+        /// At a blacksmith, or during prep with Field Forge: combines the pieces at two locations (two normal pieces) into one
+        /// piece with both buffs, for <see cref="RunRules.COMBINE_COST"/> gold. The new piece takes the first piece's place;
+        /// the second piece goes.
         /// </summary>
         public RunResult Combine(GearLocation first, GearLocation second)
         {
@@ -463,7 +648,8 @@ namespace Autobattler.Run
         /// <summary>Whether <see cref="Combine"/> would work, and the reason when it would not. Changes nothing.</summary>
         public RunResult CheckCombine(GearLocation first, GearLocation second)
         {
-            return Phase != RunPhase.Blacksmith ? RunResult.WrongPhase : BlacksmithRules.CheckCombine(Prep, first, second);
+            bool canCombineHere = Phase == RunPhase.Blacksmith || (Phase == RunPhase.Prep && Prep.Bonuses.CanCombineInPrep);
+            return canCombineHere ? BlacksmithRules.CheckCombine(Prep, first, second) : RunResult.WrongPhase;
         }
 
         /// <summary>
@@ -576,29 +762,45 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>At a camp: restore <see cref="RunRules.CAMP_HEARTS"/> hearts.</summary>
-        public RunResult CampRest()
+        /// <summary>
+        /// Whether a camp choice can be taken now: Ok, or why not (not at a camp, or already chosen at this camp). A camp gives
+        /// <see cref="RunBonuses.CampChoices"/> different choices; the last one leaves it.
+        /// </summary>
+        public RunResult CheckCampChoice(CampChoice choice)
         {
             if (Phase != RunPhase.Camp)
             {
                 return RunResult.WrongPhase;
             }
 
+            return campChoices.Contains(choice) ? RunResult.InvalidChoice : RunResult.Ok;
+        }
+
+        /// <summary>At a camp: restore <see cref="RunRules.CAMP_HEARTS"/> hearts.</summary>
+        public RunResult CampRest()
+        {
+            RunResult check = CheckCampChoice(CampChoice.Rest);
+            if (check != RunResult.Ok)
+            {
+                return check;
+            }
+
             Hearts += RunRules.CAMP_HEARTS;
-            Leave();
+            EndCampChoice(CampChoice.Rest);
             return RunResult.Ok;
         }
 
         /// <summary>At a camp: take party XP instead.</summary>
         public RunResult CampTrain()
         {
-            if (Phase != RunPhase.Camp)
+            RunResult check = CheckCampChoice(CampChoice.Train);
+            if (check != RunResult.Ok)
             {
-                return RunResult.WrongPhase;
+                return check;
             }
 
             Prep.AddXp(RunRules.CAMP_XP);
-            Leave();
+            EndCampChoice(CampChoice.Train);
             return RunResult.Ok;
         }
 
@@ -608,9 +810,10 @@ namespace Autobattler.Run
         /// </summary>
         public RunResult CampCarve(UnitClass unitClass, int faceA, int faceB)
         {
-            if (Phase != RunPhase.Camp)
+            RunResult check = CheckCampChoice(CampChoice.Carve);
+            if (check != RunResult.Ok)
             {
-                return RunResult.WrongPhase;
+                return check;
             }
 
             if (!IsRunClass(unitClass) || !Prep.Dice.CanCarve(unitClass, faceA, faceB))
@@ -620,16 +823,17 @@ namespace Autobattler.Run
 
             Prep.Dice.Carve(unitClass, faceA, faceB, Prep.Party.Level);
             Prep.NotifyUnitsChanged();
-            Leave();
+            EndCampChoice(CampChoice.Carve);
             return RunResult.Ok;
         }
 
         /// <summary>At a camp: give one unit of the party another gear slot, up to <see cref="RunRules.MAX_SLOTS"/>.</summary>
         public RunResult CampForge(Slot unit)
         {
-            if (Phase != RunPhase.Camp)
+            RunResult check = CheckCampChoice(CampChoice.Forge);
+            if (check != RunResult.Ok)
             {
-                return RunResult.WrongPhase;
+                return check;
             }
 
             if (Roster.Validate(unit) != PrepResult.Ok)
@@ -650,6 +854,23 @@ namespace Autobattler.Run
 
             owned.AddSlot();
             Prep.NotifyUnitsChanged();
+            EndCampChoice(CampChoice.Forge);
+            return RunResult.Ok;
+        }
+
+        /// <summary>At a camp with Long Rest: leaves after one choice, giving up the second.</summary>
+        public RunResult LeaveCamp()
+        {
+            if (Phase != RunPhase.Camp)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            if (campChoices.Count == 0)
+            {
+                return RunResult.InvalidChoice;
+            }
+
             Leave();
             return RunResult.Ok;
         }
@@ -697,7 +918,13 @@ namespace Autobattler.Run
             position = data.positionFloor == 0 ? (StopId?)null : new StopId(data.positionFloor, data.positionIndex);
             path = RunSaveCodec.ReadPath(Map, data);
             offers = RunSaveCodec.ReadOffers(content, data);
-            fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster);
+            fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster, Prep.Bonuses);
+            leaderOffers = RunPicksCodec.ReadLeaderOffers(data);
+            captainOffers = RunPicksCodec.ReadCaptainOffers(content, data);
+            boonOffers = RunPicksCodec.ReadBoonOffers(data, Prep.Bonuses);
+            boonRerollUsed = data.boonRerollUsed;
+            eliteWon = data.eliteWon;
+            campChoices = RunPicksCodec.ReadCampChoices(data, Prep.Bonuses);
         }
 
         private void Arrive(StopId id)
@@ -732,19 +959,26 @@ namespace Autobattler.Run
         /// <summary>
         /// Pays the hearts for the units that fell and returns true, or, when the hearts can't cover them all, takes every one
         /// of them off the board to wait on the Fallen step and returns false. A unit costs what its rank is worth after the
-        /// fight's XP.
+        /// fight's XP (<see cref="RunBonuses.HeartCost"/>). With Field Medic the first slot, the first unit to fall, costs
+        /// nothing and always stays.
         /// </summary>
         private bool PayForFallen(IReadOnlyCollection<Slot> slots)
         {
-            if (slots == null || slots.Count == 0)
+            var paid = new List<Slot>(slots ?? Array.Empty<Slot>());
+            if (Prep.Bonuses.FirstFallIsFree && paid.Count > 0)
+            {
+                paid.RemoveAt(0);
+            }
+
+            if (paid.Count == 0)
             {
                 return true;
             }
 
             int cost = 0;
-            foreach (Slot slot in slots)
+            foreach (Slot slot in paid)
             {
-                cost += RunRules.HeartCost(Prep.Roster.Get(slot).Rank);
+                cost += Prep.Bonuses.HeartCost(Prep.Roster.Get(slot).Rank);
             }
 
             if (cost <= Hearts)
@@ -754,9 +988,10 @@ namespace Autobattler.Run
             }
 
             fallen = new List<FallenUnit>();
-            foreach (Slot slot in slots)
+            foreach (Slot slot in paid)
             {
-                fallen.Add(new FallenUnit(slot, Prep.Roster.Get(slot)));
+                OwnedUnit unit = Prep.Roster.Get(slot);
+                fallen.Add(new FallenUnit(slot, unit, Prep.Bonuses.HeartCost(unit.Rank)));
                 Prep.Roster.Remove(slot);
             }
 
@@ -791,7 +1026,7 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Where the run goes once the fallen are settled: a beaten boss wins the run, a loss that left no unit loses it, any other loss preps for the same stop again, an elite win offers its reward and any other win returns to the map.</summary>
+        /// <summary>Where the run goes once the fallen are settled: a beaten boss wins the run, a loss that left no unit loses it, any other loss preps for the same stop again, an elite win offers its reward (with Bounty Hunter's gold and cards) and any other win returns to the map (<see cref="ReturnToMap"/>).</summary>
         private void ContinueAfterFight(bool isWin)
         {
             MapStop stop = CurrentStop;
@@ -813,22 +1048,28 @@ namespace Autobattler.Run
             }
             else if (stop.Type == StopType.Elite)
             {
-                offers = offerRoller.EliteOffers(rewardRandom);
+                eliteWon = true;
+                if (Prep.Bonuses.EliteBonusGold > 0)
+                {
+                    Prep.AddGold(Prep.Bonuses.EliteBonusGold);
+                }
+
+                offers = offerRoller.EliteOffers(rewardRandom, Prep.Bonuses.EliteOfferCount);
                 Phase = RunPhase.EliteReward;
             }
             else
             {
-                Phase = RunPhase.ChooseStop;
+                ReturnToMap();
             }
 
             Changed();
             OnSavePoint?.Invoke();
         }
 
-        /// <summary>A released unit gives back its worth in hearts (<see cref="RunRules.HeartCost"/>).</summary>
+        /// <summary>A released unit gives back its worth in hearts (<see cref="RunBonuses.HeartCost"/>), the same a fall would cost.</summary>
         private void RefundHearts(OwnedUnit released)
         {
-            Hearts += RunRules.HeartCost(released.Rank);
+            Hearts += Prep.Bonuses.HeartCost(released.Rank);
             Changed();
         }
 
@@ -837,7 +1078,7 @@ namespace Autobattler.Run
             CatalogEntry unit = offerRoller.RandomUnit(rewardRandom);
             if (unit != null)
             {
-                int recruitRank = RunRules.RewardRecruitRank(rank, Prep.Party.Level);
+                int recruitRank = Math.Min(RunRules.RewardRecruitRank(rank, Prep.Party.Level) + Prep.Bonuses.RecruitRankBonus, SimulationRules.MAX_RANK);
                 Prep.AcquireUnit(unit, recruitRank, 0);
             }
         }
@@ -875,11 +1116,46 @@ namespace Autobattler.Run
             return false;
         }
 
+        /// <summary>A camp choice is made: the camp stays while it gives more (Long Rest), else the player leaves it.</summary>
+        private void EndCampChoice(CampChoice choice)
+        {
+            campChoices.Add(choice);
+            if (campChoices.Count < Prep.Bonuses.CampChoices)
+            {
+                Changed();
+                OnSavePoint?.Invoke();
+                return;
+            }
+
+            Leave();
+        }
+
+        /// <summary>Leaves a stop that has no fight to go on with (the reward, merchant, blacksmith, event or camp) for the map; an open boon pick is saved at once.</summary>
         private void Leave()
         {
-            Phase = RunPhase.ChooseStop;
-            offers = Array.Empty<GearOffer>();
+            ReturnToMap();
             Changed();
+            if (Phase == RunPhase.BoonPick)
+            {
+                OnSavePoint?.Invoke();
+            }
+        }
+
+        /// <summary>
+        /// Every return to the map goes through here: the stop's offers and camp choices end, and the player picks a boon
+        /// first when one is due (<see cref="BoonPicks.IsDue"/>), else chooses the next stop.
+        /// </summary>
+        private void ReturnToMap()
+        {
+            offers = Array.Empty<GearOffer>();
+            campChoices.Clear();
+            if (BoonPicks.IsDue(Prep.Bonuses.Boons.Count, CurrentStop.Id.Floor, eliteWon))
+            {
+                boonOffers = BoonPicks.Offer(Prep.Bonuses, rewardRandom, Array.Empty<BoonKind>());
+                boonRerollUsed = false;
+            }
+
+            Phase = boonOffers.Length > 0 ? RunPhase.BoonPick : RunPhase.ChooseStop;
         }
 
         private void Finish(RunStatus status)
@@ -889,6 +1165,11 @@ namespace Autobattler.Run
             offers = Array.Empty<GearOffer>();
             fallen = new List<FallenUnit>();
             fallenAfterWin = false;
+            leaderOffers = Array.Empty<LeaderKind>();
+            captainOffers = Array.Empty<CatalogEntry>();
+            boonOffers = Array.Empty<BoonKind>();
+            boonRerollUsed = false;
+            campChoices.Clear();
             Changed();
         }
 

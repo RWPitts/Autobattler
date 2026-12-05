@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEngine;
@@ -17,7 +18,48 @@ namespace Autobattler.Run.Tests
 
         public static RunState NewRun(int seed = 1, params EventDefinition[] events)
         {
-            return RunState.Start(RunTestContent.Create(events), seed);
+            return StartWithoutLeader(RunTestContent.Create(events), seed);
+        }
+
+        /// <summary>
+        /// A new run past its leader pick with no leader, as runs were before leaders, for tests of anything else. Made
+        /// through its save (a real run always picks a leader), so the run's own rules are untouched.
+        /// </summary>
+        public static RunState StartWithoutLeader(RunContent content, int seed)
+        {
+            RunSaveData data = RunState.Start(content, seed).Save();
+            data.phase = RunPhase.ChooseStop;
+            data.leaderOffers = new LeaderKind[0];
+            return RunState.Load(content, data);
+        }
+
+        /// <summary>The boons that change the least for a test that doesn't look at them, quietest first.</summary>
+        private static readonly BoonKind[] QUIET_BOONS = { BoonKind.Retrain, BoonKind.FieldForge, BoonKind.QuickStudy, BoonKind.Mentor };
+
+        /// <summary>At a boon pick: takes the quietest boon on offer (<see cref="QUIET_BOONS"/>), rerolling once when none is, else the first card.</summary>
+        public static void ChooseQuietBoon(RunState run)
+        {
+            for (int tries = 0; tries < 2; tries++)
+            {
+                foreach (BoonKind quiet in QUIET_BOONS)
+                {
+                    for (int i = 0; i < run.BoonOffers.Count; i++)
+                    {
+                        if (run.BoonOffers[i] == quiet)
+                        {
+                            Assert.That(run.ChooseBoon(i), Is.EqualTo(RunResult.Ok));
+                            return;
+                        }
+                    }
+                }
+
+                if (run.CanRerollBoons)
+                {
+                    Assert.That(run.RerollBoons(), Is.EqualTo(RunResult.Ok));
+                }
+            }
+
+            Assert.That(run.ChooseBoon(0), Is.EqualTo(RunResult.Ok));
         }
 
         /// <summary>The whole run as the JSON the game layer would write; two runs in the same state give the same text.</summary>
@@ -31,10 +73,22 @@ namespace Autobattler.Run.Tests
             return RunState.Load(content, JsonUtility.FromJson<RunSaveData>(json));
         }
 
-        /// <summary>Does the least that gets a run back to the map: a win at a fight, every unit the hearts allow brought back, nothing taken, the first choice open at an event, XP at a camp.</summary>
+        /// <summary>Does the least that gets a run back to the map: a win at a fight, every unit the hearts allow brought back, nothing taken, the first choice open at an event, XP at a camp, the quietest boon at a boon pick.</summary>
         public static void ReturnToMap(RunState run)
         {
-            for (int guard = 0; guard < 10 && run.Phase != RunPhase.ChooseStop; guard++)
+            LeaveStop(run);
+            if (run.Phase == RunPhase.BoonPick)
+            {
+                ChooseQuietBoon(run);
+            }
+
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+        }
+
+        /// <summary>Does the least that leaves the stop the player is on (see <see cref="ReturnToMap"/>), stopping at a boon pick when one opens.</summary>
+        public static void LeaveStop(RunState run)
+        {
+            for (int guard = 0; guard < 10 && run.Phase != RunPhase.ChooseStop && run.Phase != RunPhase.BoonPick; guard++)
             {
                 switch (run.Phase)
                 {
@@ -70,7 +124,7 @@ namespace Autobattler.Run.Tests
                 }
             }
 
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop).Or.EqualTo(RunPhase.BoonPick));
         }
 
         /// <summary>Walks the shortest way to the nearest stop of this type and stands on it, clearing the stops on the way with <see cref="ReturnToMap"/>.</summary>
@@ -180,8 +234,8 @@ namespace Autobattler.Run.Tests
         /// <summary>
         /// Plays up to this many actions of a fixed script: always the first stop to move to, buy the first affordable
         /// card and place bench units on the board in prep, win or lose fights in a repeating order (the salt picks
-        /// where in it), take the first offer, buy every offer the gold allows, take the first open event choice, and
-        /// alternate the two camp choices. It stops when the run ends.
+        /// where in it), take the first offer, buy every offer the gold allows, take the first open event choice,
+        /// alternate the two camp choices (a Long Rest camp's second is the other one), and take a boon picked by the salt. It stops when the run ends.
         /// </summary>
         public static int PlayActions(RunState run, int actions, int salt = 0)
         {
@@ -222,7 +276,11 @@ namespace Autobattler.Run.Tests
                         ChooseFirstOpenEventChoice(run);
                         break;
                     case RunPhase.Camp:
-                        Assert.That(camps++ % 2 == 0 ? run.CampRest() : run.CampTrain(), Is.EqualTo(RunResult.Ok));
+                        bool rest = run.CampChoicesMade.Count == 0 ? camps++ % 2 == 0 : !run.CampChoicesMade.Contains(CampChoice.Rest);
+                        Assert.That(rest ? run.CampRest() : run.CampTrain(), Is.EqualTo(RunResult.Ok));
+                        break;
+                    case RunPhase.BoonPick:
+                        Assert.That(run.ChooseBoon((played + salt) % run.BoonOffers.Count), Is.EqualTo(RunResult.Ok));
                         break;
                 }
 

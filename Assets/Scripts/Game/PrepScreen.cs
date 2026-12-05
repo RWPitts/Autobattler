@@ -112,7 +112,7 @@ namespace Autobattler
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
             var party = new PartyContext(() => loop.State, loop.Catalog, loop.PlayerColor, () => loop.Phase == BattlePhase.Prep);
             var gearPictures = new GearPictures(gearArt, state.Gear);
-            gearTooltip = new GearTooltip(documentRoot, state.Gear);
+            gearTooltip = new GearTooltip(documentRoot, state.Gear, () => loop.State.Bonuses);
             shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
             gearShop = new GearShopView(root, loop, commands, gearPictures);
             diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);

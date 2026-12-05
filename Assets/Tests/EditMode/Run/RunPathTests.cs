@@ -12,7 +12,7 @@ namespace Autobattler.Run.Tests
 
         private static RunState RunAfterMoves(int moves)
         {
-            RunState run = RunState.Start(Content, 7);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 7);
             for (int i = 0; i < moves; i++)
             {
                 ReturnToMap(run);
@@ -31,7 +31,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ThePathGrowsOnEveryMoveAndEndsOnTheCurrentStop()
         {
-            RunState run = RunState.Start(Content, 7);
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 7);
             Assert.That(run.Path, Is.Empty);
 
             var walked = new List<StopId>();
@@ -61,7 +61,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AFreshRunSavesAnEmptyPath()
         {
-            RunSaveData data = RunState.Start(Content, 7).Save();
+            RunSaveData data = RunTestPlay.StartWithoutLeader(Content, 7).Save();
 
             Assert.That(data.pathFloors, Is.Empty);
             Assert.That(data.pathIndices, Is.Empty);
@@ -93,7 +93,7 @@ namespace Autobattler.Run.Tests
             positionWithoutPath.pathIndices = new int[0];
             AssertRefused(positionWithoutPath);
 
-            RunSaveData fresh = RunState.Start(Content, 7).Save();
+            RunSaveData fresh = RunTestPlay.StartWithoutLeader(Content, 7).Save();
             fresh.pathFloors = new[] { 1 };
             fresh.pathIndices = new[] { 0 };
             AssertRefused(fresh);

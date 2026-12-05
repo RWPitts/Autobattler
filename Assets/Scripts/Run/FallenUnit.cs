@@ -19,10 +19,12 @@ namespace Autobattler.Run
     /// </summary>
     public sealed class FallenUnit
     {
-        internal FallenUnit(Slot slot, OwnedUnit unit, FallenChoice choice = FallenChoice.Undecided)
+        /// <param name="cost">The hearts the unit is worth (<see cref="RunBonuses.HeartCost"/>).</param>
+        internal FallenUnit(Slot slot, OwnedUnit unit, int cost, FallenChoice choice = FallenChoice.Undecided)
         {
             Slot = slot;
             Unit = unit;
+            Cost = cost;
             Choice = choice;
         }
 
@@ -33,7 +35,7 @@ namespace Autobattler.Run
 
         public FallenChoice Choice { get; internal set; }
 
-        /// <summary>The hearts it costs to bring the unit back (<see cref="RunRules.HeartCost"/>).</summary>
-        public int Cost => RunRules.HeartCost(Unit.Rank);
+        /// <summary>The hearts it costs to bring the unit back: its worth by rank (<see cref="RunBonuses.HeartCost"/>).</summary>
+        public int Cost { get; }
     }
 }

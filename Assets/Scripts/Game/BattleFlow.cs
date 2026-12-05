@@ -52,7 +52,7 @@ namespace Autobattler
         /// <summary>The hearts releasing this unit gives back: its worth in a run, none in the practice loop.</summary>
         public int ReleaseRefund(OwnedUnit unit)
         {
-            return IsRun ? RunRules.HeartCost(unit.Rank) : 0;
+            return IsRun ? State.Bonuses.HeartCost(unit.Rank) : 0;
         }
 
         /// <summary>The hearts of the run (only while <see cref="IsRun"/>).</summary>

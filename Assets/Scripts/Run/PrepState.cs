@@ -14,8 +14,9 @@ namespace Autobattler.Run
     {
         private readonly SeededRandom random;
         private readonly DiceTray dice;
-        private readonly Roster roster = new Roster();
-        private readonly PartyLevel party = new PartyLevel();
+        private readonly RunBonuses bonuses;
+        private readonly Roster roster;
+        private readonly PartyLevel party;
         private readonly Armory armory = new Armory();
         private readonly GearCatalog gearCatalog;
         private readonly GearShop gearShop;
@@ -25,18 +26,24 @@ namespace Autobattler.Run
         public PrepState(UnitCatalog catalog, int seed, int startingGold = 0, GearCatalog gear = null)
         {
             gearCatalog = gear ?? GearCatalog.Empty;
+            bonuses = new RunBonuses();
+            roster = new Roster(bonuses);
+            party = new PartyLevel(bonuses);
             random = new SeededRandom(seed);
             Classes = ClassRotation.Pick(random);
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes));
             dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
-            gearShop = new GearShop(gearCatalog);
+            gearShop = new GearShop(gearCatalog, bonuses);
             gearShop.Reroll(random);
             Gold = startingGold;
         }
 
-        private PrepState(UnitCatalog catalog, GearCatalog gear, PrepSaveData data)
+        private PrepState(UnitCatalog catalog, GearCatalog gear, PrepSaveData data, RunBonuses bonuses)
         {
             gearCatalog = gear;
+            this.bonuses = bonuses;
+            roster = new Roster(bonuses);
+            party = new PartyLevel(bonuses);
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
@@ -44,11 +51,12 @@ namespace Autobattler.Run
             PrepSaveReader.ReadThrow(dice, catalog, data);
 
             PrepSaveReader.ReadParty(party, data);
-            PrepSaveReader.ReadUnits(roster, catalog, gear, data);
+            PrepSaveReader.ReadUnits(roster, catalog, gear, bonuses, data);
             PrepSaveReader.ReadArmory(armory, gear, data);
-            gearShop = new GearShop(gear);
-            PrepSaveReader.ReadGearShop(gearShop, gear, data);
+            gearShop = new GearShop(gear, bonuses);
+            PrepSaveReader.ReadGearShop(gearShop, data);
             Gold = data.gold;
+            RetrainUsed = data.retrainUsed;
         }
 
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
@@ -86,6 +94,12 @@ namespace Autobattler.Run
 
         public int Gold { get; private set; }
 
+        /// <summary>The run's leader and boons and the rule numbers they change; none in the practice loop.</summary>
+        public RunBonuses Bonuses => bonuses;
+
+        /// <summary>Whether this prep's free branch switch (Retrain, <see cref="RetrainUnit"/>) is used up.</summary>
+        public bool RetrainUsed { get; private set; }
+
         /// <summary>The 6 classes whose units this run's dice show.</summary>
         public IReadOnlyList<UnitClass> Classes { get; }
 
@@ -110,12 +124,15 @@ namespace Autobattler.Run
 
         /// <summary>
         /// The rank a die (0 to 2) of the current throw claims at: the recruit rank, plus
-        /// <see cref="RunRules.DICE_COMBO_RANK_BONUS"/> for a die of a pair or a triple (never past the top rank).
+        /// <see cref="RunBonuses.PairRankBonus"/> for a die of a pair or <see cref="RunRules.DICE_COMBO_RANK_BONUS"/> for a
+        /// die of a triple, plus <see cref="RunBonuses.RecruitRankBonus"/> (never past the top rank).
         /// </summary>
         public int ClaimRankAt(int die)
         {
-            int bonus = dice.ComboAt(die) == DiceCombo.None ? 0 : RunRules.DICE_COMBO_RANK_BONUS;
-            return Math.Min(RunRules.RecruitRankAtPartyLevel(party.Level) + bonus, SimulationRules.MAX_RANK);
+            DiceCombo combo = dice.ComboAt(die);
+            int comboBonus = combo == DiceCombo.Pair ? bonuses.PairRankBonus : combo == DiceCombo.Triple ? RunRules.DICE_COMBO_RANK_BONUS : 0;
+            int rank = RunRules.RecruitRankAtPartyLevel(party.Level) + comboBonus + bonuses.RecruitRankBonus;
+            return Math.Min(rank, SimulationRules.MAX_RANK);
         }
 
         /// <summary>
@@ -288,7 +305,8 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/>, a unit of the same
-        /// kind in another slot: the target gains 4 XP plus all the XP the copy stood for, and the copy is used up.
+        /// class in another slot: the target gains <see cref="RunBonuses.TrainXp"/> plus all the XP the copy stood for, and
+        /// the copy is used up.
         /// </summary>
         public PrepResult TrainUnit(Slot copy, Slot target)
         {
@@ -312,7 +330,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Gives the unit in a slot the promotion branch the player picked, which reshapes its own move. A unit may pick
-        /// once it reaches <see cref="RunRules.PROMOTION_RANK"/>, any time during prep, and only once.
+        /// once it reaches its <see cref="OwnedUnit.PromotionRank"/>, any time during prep, and only once.
         /// </summary>
         public PrepResult PromoteUnit(Slot slot, PromotionBranch branch)
         {
@@ -353,6 +371,48 @@ namespace Autobattler.Run
             }
 
             return unit.CanPromote ? PrepResult.Ok : PrepResult.NotPromotable;
+        }
+
+        /// <summary>
+        /// Retrain: switches a promoted unit in a slot to its other branch, free. Only with the Retrain boon, and once per
+        /// prep (it is free again after each fight).
+        /// </summary>
+        public PrepResult RetrainUnit(Slot slot)
+        {
+            PrepResult result = CheckRetrain(slot);
+            if (result == PrepResult.Ok)
+            {
+                OwnedUnit unit = roster.Get(slot);
+                unit.Promote(unit.Branch == PromotionBranch.First ? PromotionBranch.Second : PromotionBranch.First);
+                RetrainUsed = true;
+                NotifyChanged();
+                OnPromoted?.Invoke(slot);
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="RetrainUnit"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckRetrain(Slot slot)
+        {
+            PrepResult check = Roster.Validate(slot);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            OwnedUnit unit = roster.Get(slot);
+            if (unit == null)
+            {
+                return PrepResult.EmptySlot;
+            }
+
+            if (!bonuses.CanRetrain || unit.Branch == PromotionBranch.None)
+            {
+                return PrepResult.NotRetrainable;
+            }
+
+            return RetrainUsed ? PrepResult.RetrainUsed : PrepResult.Ok;
         }
 
         /// <summary>Puts the Armory piece at <paramref name="armoryIndex"/> on a free gear slot of the unit in <paramref name="unit"/>. Free.</summary>
@@ -412,13 +472,19 @@ namespace Autobattler.Run
             return GearRules.CheckMove(roster, from, gearIndex, to);
         }
 
-        /// <summary>Sells the Armory piece at <paramref name="armoryIndex"/> for its sell price (<see cref="GearCatalogEntry.SellPrice"/>).</summary>
+        /// <summary>What selling a piece gives back (<see cref="RunBonuses.SellPrice"/>).</summary>
+        public int SellPriceOf(OwnedGear piece)
+        {
+            return bonuses.SellPrice(gearCatalog.Find(piece));
+        }
+
+        /// <summary>Sells the Armory piece at <paramref name="armoryIndex"/> for its sell price (<see cref="SellPriceOf"/>).</summary>
         public PrepResult SellGear(int armoryIndex)
         {
             PrepResult result = CheckSellGear(armoryIndex);
             if (result == PrepResult.Ok)
             {
-                Gold += gearCatalog.Find(armory.TakeAt(armoryIndex)).SellPrice;
+                Gold += SellPriceOf(armory.TakeAt(armoryIndex));
                 NotifyChanged();
             }
 
@@ -437,7 +503,7 @@ namespace Autobattler.Run
             PrepResult result = CheckSellWornGear(unit, gearIndex);
             if (result == PrepResult.Ok)
             {
-                Gold += gearCatalog.Find(roster.Get(unit).TakeOff(gearIndex)).SellPrice;
+                Gold += SellPriceOf(roster.Get(unit).TakeOff(gearIndex));
                 NotifyChanged();
             }
 
@@ -450,15 +516,14 @@ namespace Autobattler.Run
             return GearRules.CheckUnequip(roster, unit, gearIndex);
         }
 
-        /// <summary>Buys the gear shop's card at <paramref name="index"/> for its price: the piece goes to the Armory and the card is left empty.</summary>
+        /// <summary>Buys the gear shop's card at <paramref name="index"/> for its price (<see cref="GearShop.PriceAt"/>): the piece goes to the Armory and the card is left empty.</summary>
         public PrepResult BuyGear(int index)
         {
             PrepResult result = CheckBuyGear(index);
             if (result == PrepResult.Ok)
             {
-                OwnedGear piece = gearShop.TakeAt(index);
-                Gold -= gearCatalog.Find(piece).Price;
-                armory.Add(piece);
+                Gold -= gearShop.PriceAt(index);
+                armory.Add(gearShop.TakeAt(index));
                 NotifyChanged();
             }
 
@@ -468,7 +533,7 @@ namespace Autobattler.Run
         /// <summary>Whether <see cref="BuyGear"/> would work, and the reason when it would not. Changes nothing.</summary>
         public PrepResult CheckBuyGear(int index)
         {
-            return gearShop.CheckBuy(index, Gold, gearCatalog);
+            return gearShop.CheckBuy(index, Gold);
         }
 
         /// <summary>Pays <see cref="RunRules.GEAR_REROLL_COST"/> gold for a new set of gear shop cards; it clears the freeze.</summary>
@@ -518,13 +583,20 @@ namespace Autobattler.Run
             NotifyChanged();
         }
 
+        /// <summary>A new set of gear shop cards, free, after the leader changed the shop's size (Quartermaster).</summary>
+        internal void RefillGearShop()
+        {
+            gearShop.Reroll(random);
+            NotifyChanged();
+        }
+
         /// <summary>Puts every piece a unit leaving the party wore in the Armory (no change is raised).</summary>
         internal void StoreGearOf(OwnedUnit unit)
         {
             armory.AddAll(unit.TakeOffAll());
         }
 
-        /// <summary>Pays 4 gold for 4 XP. Refused (and free) at the maximum party level.</summary>
+        /// <summary>Pays <see cref="RunBonuses.XpCost"/> gold for <see cref="RunRules.XP_PURCHASE_AMOUNT"/> XP. Refused (and free) at the maximum party level.</summary>
         public PrepResult BuyXp()
         {
             if (party.IsMax)
@@ -532,12 +604,12 @@ namespace Autobattler.Run
                 return PrepResult.MaxLevel;
             }
 
-            if (Gold < RunRules.XP_PURCHASE_COST)
+            if (Gold < bonuses.XpCost)
             {
                 return PrepResult.NotEnoughGold;
             }
 
-            Gold -= RunRules.XP_PURCHASE_COST;
+            Gold -= bonuses.XpCost;
             GainXp(RunRules.XP_PURCHASE_AMOUNT);
             return PrepResult.Ok;
         }
@@ -554,7 +626,8 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win), then the next prep's
+        /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win) and after a win
+        /// <see cref="RunBonuses.BenchXp"/> for every bench unit, then the next prep's
         /// <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their first throw, and after a win the gear shop's free
         /// refresh (<see cref="GearShop.RefreshAfterWin"/>). Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
         /// different amounts.
@@ -562,6 +635,7 @@ namespace Autobattler.Run
         public void CompleteFight(FightOutcome outcome)
         {
             int levelBefore = party.Level;
+            RetrainUsed = false;
             party.AddXp(RunRules.FIGHT_XP);
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
             dice.StartRolls(RunRules.DICE_ROLLS_PER_PREP, party.Level);
@@ -583,6 +657,7 @@ namespace Autobattler.Run
         /// <summary>Call after a run's lost try instead of <see cref="CompleteFight"/>: it gives nothing, no XP, no rolls and no gear shop refresh, so the retry's prep has no dice to throw.</summary>
         public void CompleteLostTry()
         {
+            RetrainUsed = false;
             dice.StartRolls(0, party.Level);
             NotifyChanged();
         }
@@ -631,10 +706,11 @@ namespace Autobattler.Run
 
         /// <summary>Rebuilds a prep state from <see cref="Save"/>, refusing data that does not fit the catalog or the rules (<see cref="RunSaveException"/>).</summary>
         /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
-        public static PrepState Restore(UnitCatalog catalog, PrepSaveData data, GearCatalog gear = null)
+        /// <param name="bonuses">The run's leader and boons, rebuilt from the run's save before the prep state; none when null (the practice loop).</param>
+        public static PrepState Restore(UnitCatalog catalog, PrepSaveData data, GearCatalog gear = null, RunBonuses bonuses = null)
         {
             RunSaveException.Require(data != null, "The save has no prep state.");
-            return new PrepState(catalog, gear ?? GearCatalog.Empty, data);
+            return new PrepState(catalog, gear ?? GearCatalog.Empty, data, bonuses ?? new RunBonuses());
         }
 
         /// <summary>Raises <see cref="OnChanged"/> after the run changed a unit directly (a unit coming back), so the screens redraw.</summary>
@@ -650,13 +726,20 @@ namespace Autobattler.Run
             OnUnitJoined?.Invoke(landed);
         }
 
+        /// <summary>The fight's XP for every unit on the board, and after a win the bench's XP (Reserves Drill); returns the board units that ranked up.</summary>
         private List<(Slot Slot, int Rank)> GiveBoardXp(FightOutcome outcome)
         {
-            int amount = RunRules.FIGHT_UNIT_XP + (outcome == FightOutcome.Win ? RunRules.WIN_UNIT_XP : 0);
+            bool isWin = outcome == FightOutcome.Win;
+            int amount = RunRules.FIGHT_UNIT_XP + (isWin ? RunRules.WIN_UNIT_XP : 0);
+            int benchAmount = isWin ? bonuses.BenchXp : 0;
             var rankedUp = new List<(Slot, int)>();
             foreach ((Slot slot, OwnedUnit unit) in roster.Occupied())
             {
-                if (!slot.IsBench && unit.AddXp(amount) > 0)
+                if (slot.IsBench)
+                {
+                    unit.AddXp(benchAmount);
+                }
+                else if (unit.AddXp(amount) > 0)
                 {
                     rankedUp.Add((slot, unit.Rank));
                 }

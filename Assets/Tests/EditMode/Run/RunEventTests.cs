@@ -38,7 +38,7 @@ namespace Autobattler.Run.Tests
         private static RunState AtEvent(EventDefinition definition, int hearts = RunRules.STARTING_HEARTS)
         {
             RunContent content = Create(definition);
-            RunState run = WithHearts(RunState.Start(content, 2), content, hearts);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(content, 2), content, hearts);
             GoTo(run, StopType.Event);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Event));
             return run;
@@ -47,7 +47,7 @@ namespace Autobattler.Run.Tests
         private static RunState AtCamp(int hearts = RunRules.STARTING_HEARTS)
         {
             RunContent content = Create(QuietEvent());
-            RunState run = WithHearts(RunState.Start(content, 1), content, hearts);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(content, 1), content, hearts);
             GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
             return run;
@@ -240,7 +240,7 @@ namespace Autobattler.Run.Tests
         public void AChoiceGivingAUnitIsUnavailableWithAFullBenchUntilASlotIsFreed()
         {
             RunContent content = Create(Shrine());
-            RunState run = RunState.Start(content, 2);
+            RunState run = RunTestPlay.StartWithoutLeader(content, 2);
             GoTo(run, StopType.Event);
             FillBench(run, content);
 

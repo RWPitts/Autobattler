@@ -22,7 +22,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A rank 5 and a rank 2 unit fell (3 hearts) with 2 hearts left, so the player must choose.</summary>
         private static RunState OnTheFallenStep(FightOutcome outcome)
         {
-            RunState run = WithHearts(RunState.Start(Content, 1), Content, 2);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(Content, 1), Content, 2);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0), 5);
             PlaceUnit(run, BoardSlot(1), 2);
@@ -41,7 +41,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TheHeartsLeftAfterAPaidFightComeBack()
         {
-            RunState run = WithHearts(RunState.Start(Content, 1), Content, 7);
+            RunState run = WithHearts(RunTestPlay.StartWithoutLeader(Content, 1), Content, 7);
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0));
             PlaceUnit(run, BoardSlot(1));
@@ -123,10 +123,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheSaveVersionIsNowEleven()
+        public void TheSaveVersionIsNowTwelve()
         {
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(11));
-            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(11));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(12));
+            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(12));
         }
 
         [Test]
