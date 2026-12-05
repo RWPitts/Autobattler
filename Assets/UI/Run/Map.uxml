@@ -1,6 +1,8 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
     <ui:Style src="../Battle/Prep.uss" />
     <ui:Style src="Hearts.uss" />
+    <ui:Style src="../Party/PanelPieces.uss" />
+    <ui:Style src="RunPicks.uss" />
     <ui:Style src="Run.uss" />
     <ui:Template name="UnitList" src="../Party/UnitList.uxml" />
     <ui:Template name="BenchAndArmory" src="../Party/BenchAndArmory.uxml" />
@@ -61,6 +63,7 @@
             <ui:VisualElement class="panel-card camp-card">
                 <ui:Label name="camp-title" class="panel-title" picking-mode="Ignore" />
                 <ui:Label name="camp-text" class="panel-text" picking-mode="Ignore" />
+                <ui:Label name="camp-left" class="camp-left" picking-mode="Ignore" />
                 <ui:VisualElement class="camp-options">
                     <ui:Button name="camp-rest" class="camp-option">
                         <ui:Label name="camp-rest-title" class="camp-option-title" picking-mode="Ignore" />
@@ -79,6 +82,7 @@
                         <ui:Label name="camp-forge-desc" class="camp-option-desc" picking-mode="Ignore" />
                     </ui:Button>
                 </ui:VisualElement>
+                <ui:Button name="camp-leave" class="panel-button panel-button--quiet camp-leave" />
                 <ui:VisualElement name="camp-carve-view" class="carve-view">
                     <ui:Label name="carve-class-label" class="carve-label" picking-mode="Ignore" />
                     <ui:VisualElement name="carve-classes" class="carve-classes" />
@@ -123,6 +127,33 @@
                 <ui:Button name="blacksmith-leave" class="panel-button panel-button--quiet" />
             </ui:VisualElement>
         </ui:VisualElement>
+        <ui:VisualElement name="leader-panel" class="overlay">
+            <ui:VisualElement class="panel-card pick-panel-card">
+                <ui:Label name="leader-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="leader-subtitle" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="leader-classes" class="carve-classes leader-classes" picking-mode="Ignore" />
+                <ui:VisualElement name="leader-cards" class="pick-cards" />
+                <ui:VisualElement name="captain-cards" class="pick-cards" />
+                <ui:VisualElement name="banner-carve-view" class="carve-view">
+                    <ui:Label name="carve-class-label" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="carve-classes" class="carve-classes" />
+                    <ui:Label name="carve-faces-label" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="carve-dice" class="carve-dice" />
+                    <ui:VisualElement class="confirm-buttons">
+                        <ui:Button name="carve-back" class="panel-button panel-button--quiet" />
+                        <ui:Button name="carve-confirm" class="panel-button carve-confirm" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="boon-panel" class="overlay">
+            <ui:VisualElement class="panel-card pick-panel-card">
+                <ui:Label name="boon-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="boon-subtitle" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="boon-cards" class="pick-cards" />
+                <ui:Button name="boon-reroll" class="panel-button panel-button--quiet boon-reroll" />
+            </ui:VisualElement>
+        </ui:VisualElement>
         <ui:VisualElement name="end-screen" class="overlay overlay--end">
             <ui:VisualElement class="panel-card end-card">
                 <ui:Label name="end-banner" class="end-banner" picking-mode="Ignore" />
@@ -138,6 +169,11 @@
             </ui:VisualElement>
             <ui:VisualElement name="hearts-chip" class="chip chip--hearts-map" />
             <ui:Label name="gold-label" class="chip chip--gold" />
+            <ui:VisualElement name="run-picks" class="run-picks" />
+        </ui:VisualElement>
+        <ui:VisualElement name="picks-hover" class="picks-hover" picking-mode="Ignore">
+            <ui:Label name="picks-hover-name" class="picks-hover__name" picking-mode="Ignore" />
+            <ui:Label name="picks-hover-line" class="picks-hover__line" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="confirm-overlay" class="overlay overlay--confirm">
             <ui:VisualElement class="panel-card confirm-card">

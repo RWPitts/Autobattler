@@ -1,15 +1,25 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Autobattler.Run;
 using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The panel of a camp: Rest (restore hearts), Train (gain XP), Carve (faces of the Recruit dice into one class) or Forge (a gear slot for one unit).</summary>
+    /// <summary>
+    /// The panel of a camp: Rest (restore hearts), Train (gain XP), Carve (faces of the Recruit dice into one class) or Forge
+    /// (a gear slot for one unit). With Long Rest a camp gives more than one: the panel stays after a choice, shows the
+    /// taken ones greyed and how many are left, and offers Leave to give up the rest.
+    /// </summary>
     public sealed class CampPanel
     {
+        private const string TAKEN_CLASS = "camp-option--taken";
+
         private readonly VisualElement panel;
         private readonly Label text;
+        private readonly Label choicesLeft;
+        private readonly Button leave;
+        private readonly Dictionary<CampChoice, Button> choiceButtons = new Dictionary<CampChoice, Button>();
         private readonly VisualElement options;
         private readonly Button rest;
         private readonly Button train;
@@ -21,6 +31,8 @@ namespace Autobattler
         private readonly Action<float> hold;
         private RunState run;
         private UnitCatalogAsset units;
+        private bool hasMoreThanOneChoice;
+        private bool canLeave;
 
         /// <param name="hold">Asks the screen to wait this many seconds before it moves on from the next change, so the feedback can be seen.</param>
         public CampPanel(VisualElement root, StopFeedback feedback, Action<float> hold)
@@ -44,7 +56,22 @@ namespace Autobattler
             panel.Q<Label>("camp-carve-desc").text = GameText.Format("camp.carve_desc", RunRules.CARVE_FACES);
             panel.Q<Label>("camp-forge-title").text = GameText.Get("camp.forge");
             panel.Q<Label>("camp-forge-desc").text = GameText.Format("camp.forge_desc", RunRules.MAX_SLOTS);
-            carvePicker = new CarvePicker(panel, feedback, hold, ShowOptions);
+            choicesLeft = panel.Q<Label>("camp-left");
+            leave = panel.Q<Button>("camp-leave");
+            leave.text = GameText.Get("camp.leave");
+            leave.clicked += Leave;
+            choiceButtons[CampChoice.Rest] = rest;
+            choiceButtons[CampChoice.Train] = train;
+            choiceButtons[CampChoice.Carve] = carve;
+            choiceButtons[CampChoice.Forge] = forge;
+            foreach (Button option in choiceButtons.Values)
+            {
+                var taken = new Label(GameText.Get("camp.taken")) { pickingMode = PickingMode.Ignore };
+                taken.AddToClassList("camp-option-taken");
+                option.Add(taken);
+            }
+
+            carvePicker = new CarvePicker(panel.Q("camp-carve-view"), new CampCarveRule(), feedback, hold, ShowOptions);
             forgePicker = new ForgePicker(panel, feedback, hold, ShowOptions);
             rest.clicked += Rest;
             train.clicked += Train;
@@ -57,8 +84,20 @@ namespace Autobattler
         {
             run = currentRun;
             units = unitAssets;
-            carve.SetEnabled(run.Prep.Classes.Any(run.CanCarve));
-            forge.SetEnabled(run.ForgeChoices().Count > 0);
+            foreach (KeyValuePair<CampChoice, Button> option in choiceButtons)
+            {
+                option.Value.EnableInClassList(TAKEN_CLASS, run.CampChoicesMade.Contains(option.Key));
+            }
+
+            rest.SetEnabled(IsOpen(CampChoice.Rest));
+            train.SetEnabled(IsOpen(CampChoice.Train));
+            carve.SetEnabled(IsOpen(CampChoice.Carve) && run.Prep.Classes.Any(run.CanCarve));
+            forge.SetEnabled(IsOpen(CampChoice.Forge) && run.ForgeChoices().Count > 0);
+            int choices = run.Prep.Bonuses.CampChoices;
+            int left = choices - run.CampChoicesMade.Count;
+            choicesLeft.text = GameText.Format("camp.choices_left", left, choices);
+            hasMoreThanOneChoice = choices > 1;
+            canLeave = run.CampChoicesMade.Count > 0;
             ShowOptions();
             panel.style.display = DisplayStyle.Flex;
         }
@@ -69,12 +108,31 @@ namespace Autobattler
             panel.style.display = DisplayStyle.None;
         }
 
+        private bool IsOpen(CampChoice choice)
+        {
+            return run.CheckCampChoice(choice) == RunResult.Ok;
+        }
+
         private void ShowOptions()
         {
             carvePicker.Hide();
             forgePicker.Hide();
-            text.style.display = DisplayStyle.Flex;
-            options.style.display = DisplayStyle.Flex;
+            SetOptionsVisible(true);
+        }
+
+        /// <summary>The camp's text, its choices left, its options and Leave show together, and hide while a carve or forge view is open.</summary>
+        private void SetOptionsVisible(bool isVisible)
+        {
+            DisplayStyle display = isVisible ? DisplayStyle.Flex : DisplayStyle.None;
+            text.style.display = display;
+            options.style.display = display;
+            choicesLeft.style.display = isVisible && hasMoreThanOneChoice ? DisplayStyle.Flex : DisplayStyle.None;
+            leave.style.display = isVisible && canLeave ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void Leave()
+        {
+            run?.LeaveCamp();
         }
 
         private void OpenCarve()
@@ -84,8 +142,7 @@ namespace Autobattler
                 return;
             }
 
-            text.style.display = DisplayStyle.None;
-            options.style.display = DisplayStyle.None;
+            SetOptionsVisible(false);
             carvePicker.Show(run);
         }
 
@@ -96,8 +153,7 @@ namespace Autobattler
                 return;
             }
 
-            text.style.display = DisplayStyle.None;
-            options.style.display = DisplayStyle.None;
+            SetOptionsVisible(false);
             forgePicker.Show(run, units);
         }
 

@@ -1,0 +1,134 @@
+/* The leaders' portraits and the boons' icons (pick-art--<id>, from RunPickText), and their slots in the top bars of the
+   map and the prep screen, with the hover box that names them. Imported by Map.uxml and Prep.uxml. */
+
+.pick-art {
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.pick-art--drillmaster {
+    background-image: url("../../Art/UI/Leaders/Temp_Leader_Drillmaster.png");
+}
+
+.pick-art--captain {
+    background-image: url("../../Art/UI/Leaders/Temp_Leader_Captain.png");
+}
+
+.pick-art--banner_bearer {
+    background-image: url("../../Art/UI/Leaders/Temp_Leader_BannerBearer.png");
+}
+
+.pick-art--twinbinder {
+    background-image: url("../../Art/UI/Leaders/Temp_Leader_Twinbinder.png");
+}
+
+.pick-art--quartermaster {
+    background-image: url("../../Art/UI/Leaders/Temp_Leader_Quartermaster.png");
+}
+
+.pick-art--treasurer {
+    background-image: url("../../Art/UI/Leaders/Temp_Leader_Treasurer.png");
+}
+
+.pick-art--reserves_drill {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_ReservesDrill.png");
+}
+
+.pick-art--mentor {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_Mentor.png");
+}
+
+.pick-art--field_medic {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_FieldMedic.png");
+}
+
+.pick-art--bounty_hunter {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_BountyHunter.png");
+}
+
+.pick-art--long_rest {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_LongRest.png");
+}
+
+.pick-art--field_forge {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_FieldForge.png");
+}
+
+.pick-art--retrain {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_Retrain.png");
+}
+
+.pick-art--quick_study {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_QuickStudy.png");
+}
+
+.pick-art--wider_ranks {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_WiderRanks.png");
+}
+
+.pick-art--veteran_recruits {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_VeteranRecruits.png");
+}
+
+.pick-art--old_guard {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_OldGuard.png");
+}
+
+.pick-art--masterwork_stock {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_MasterworkStock.png");
+}
+
+.run-picks {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 6px;
+}
+
+.pick-icon {
+    width: 52px;
+    height: 52px;
+    margin-right: 6px;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.pick-icon--leader {
+    width: 64px;
+    height: 64px;
+    margin-right: 10px;
+}
+
+/* A slot not filled yet: a faint ring, so the three boons to come have their places. */
+.pick-icon--empty {
+    background-image: none;
+    border-width: 3px;
+    border-color: var(--text-light-3);
+    border-radius: 26px;
+    background-color: rgba(42, 39, 73, 0.55);
+}
+
+.pick-icon--leader.pick-icon--empty {
+    border-radius: 12px;
+}
+
+.picks-hover {
+    display: none;
+    position: absolute;
+    width: 440px;
+    padding: 12px 16px;
+    background-color: var(--panel);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.picks-hover__name {
+    font-size: 28px;
+    color: var(--gold);
+    -unity-font-definition: var(--font-title);
+}
+
+.picks-hover__line {
+    margin-top: 4px;
+    font-size: 22px;
+    color: var(--cream);
+    white-space: normal;
+}

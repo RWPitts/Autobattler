@@ -6,8 +6,9 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The carve view of a camp: pick one of the run's classes and <see cref="RunRules.CARVE_FACES"/> faces of
-    /// the Recruit dice that aren't that class, then carve them into it. Picks toggle until Confirm; Back drops them.
+    /// A carve view: pick one of the run's classes and faces of the Recruit dice that aren't that class, then carve them
+    /// into it. The <see cref="ICarveRule"/> says how many faces and which (a camp's two, or the Banner-Bearer's one on each
+    /// die). Picks toggle until Confirm; Back (when there is one) drops them.
     /// </summary>
     public sealed class CarvePicker
     {
@@ -20,28 +21,36 @@ namespace Autobattler
         private readonly Button[] faces = new Button[DiceTray.FACE_COUNT];
         private readonly Label[] faceNames = new Label[DiceTray.FACE_COUNT];
         private readonly List<Button> classButtons = new List<Button>();
-        private readonly List<int> pickedFaces = new List<int>(RunRules.CARVE_FACES);
+        private readonly List<int> pickedFaces = new List<int>();
+        private readonly ICarveRule rule;
         private readonly StopFeedback feedback;
         private readonly Action<float> hold;
         private RunState run;
         private UnitClass? pickedClass;
 
-        /// <param name="back">Returns the camp to its options.</param>
-        public CarvePicker(VisualElement root, StopFeedback feedback, Action<float> hold, Action back)
+        /// <param name="view">The carve view, holding carve-classes, carve-dice, the two labels, carve-confirm and carve-back.</param>
+        /// <param name="back">Returns to what opened the view; null hides Back (the carve can't be put off).</param>
+        public CarvePicker(VisualElement view, ICarveRule rule, StopFeedback feedback, Action<float> hold, Action back)
         {
-            view = root.Q("camp-carve-view");
-            classRow = root.Q("carve-classes");
-            confirm = root.Q<Button>("carve-confirm");
+            this.view = view;
+            this.rule = rule;
             this.feedback = feedback;
             this.hold = hold;
-            root.Q<Label>("carve-class-label").text = GameText.Get("camp.carve_pick_class");
-            root.Q<Label>("carve-faces-label").text = GameText.Format("camp.carve_pick_faces", RunRules.CARVE_FACES);
+            classRow = view.Q("carve-classes");
+            confirm = view.Q<Button>("carve-confirm");
+            view.Q<Label>("carve-class-label").text = GameText.Get("camp.carve_pick_class");
+            view.Q<Label>("carve-faces-label").text = rule.FacesLabel;
             confirm.text = GameText.Get("camp.carve_confirm");
-            var backButton = root.Q<Button>("carve-back");
+            var backButton = view.Q<Button>("carve-back");
             backButton.text = GameText.Get("camp.carve_back");
-            backButton.clicked += back;
+            backButton.style.display = back != null ? DisplayStyle.Flex : DisplayStyle.None;
+            if (back != null)
+            {
+                backButton.clicked += back;
+            }
+
             confirm.clicked += Confirm;
-            BuildDice(root.Q("carve-dice"));
+            BuildDice(view.Q("carve-dice"));
         }
 
         public void Show(RunState currentRun)
@@ -117,16 +126,7 @@ namespace Autobattler
 
         private void ToggleFace(int face)
         {
-            if (!pickedFaces.Remove(face))
-            {
-                if (pickedFaces.Count == RunRules.CARVE_FACES)
-                {
-                    pickedFaces.RemoveAt(0);
-                }
-
-                pickedFaces.Add(face);
-            }
-
+            rule.Toggle(pickedFaces, face);
             Refresh();
         }
 
@@ -141,7 +141,7 @@ namespace Autobattler
             foreach (Button button in classButtons)
             {
                 var unitClass = (UnitClass)button.userData;
-                button.SetEnabled(run.CanCarve(unitClass));
+                button.SetEnabled(rule.CanTake(run, unitClass));
                 button.EnableInClassList(SELECTED_CLASS, pickedClass == unitClass);
             }
 
@@ -164,9 +164,7 @@ namespace Autobattler
 
         private bool CanConfirm()
         {
-            return pickedClass.HasValue
-                && pickedFaces.Count == RunRules.CARVE_FACES
-                && run.Prep.Dice.CanCarve(pickedClass.Value, pickedFaces[0], pickedFaces[1]);
+            return pickedClass.HasValue && pickedFaces.Count == rule.FaceCount && rule.CanCarve(run, pickedClass.Value, pickedFaces);
         }
 
         private void Confirm()
@@ -177,18 +175,22 @@ namespace Autobattler
             }
 
             UnitClass unitClass = pickedClass.Value;
-            int faceA = pickedFaces[0];
-            int faceB = pickedFaces[1];
+            int[] carved = pickedFaces.ToArray();
             hold(feedback.HoldSeconds);
-            if (run.CampCarve(unitClass, faceA, faceB) != RunResult.Ok)
+            if (rule.Carve(run, unitClass, carved) != RunResult.Ok)
             {
                 feedback.Refused(confirm);
                 return;
             }
 
-            faceNames[faceA].text = ClassText.NameOf(unitClass);
-            faceNames[faceB].text = ClassText.NameOf(unitClass);
-            feedback.FacesCarved(faces[faceA], faces[faceB], unitClass);
+            var tiles = new List<VisualElement>(carved.Length);
+            foreach (int face in carved)
+            {
+                faceNames[face].text = ClassText.NameOf(unitClass);
+                tiles.Add(faces[face]);
+            }
+
+            rule.Celebrate(feedback, tiles, unitClass);
         }
     }
 }

@@ -177,6 +177,9 @@ camp.forge,Forge
 camp.forge_desc,Add a gear slot to one unit (up to {0})
 camp.forge_pick,Choose a unit to get a gear slot
 camp.forge_slots,Gear slots {0}/{1}
+camp.choices_left,{0} of {1} choices left
+camp.taken,Taken
+camp.leave,Leave
 end.victory,Act 1 cleared
 end.victory_sub,The boss has fallen.
 end.defeat,Defeat
@@ -733,3 +736,20 @@ boon.old_guard.name,Old Guard
 boon.old_guard.line,Units of rank {0} and up cost {1} heart less when they fall
 boon.masterwork_stock.name,Masterwork Stock
 boon.masterwork_stock.line,"Each gear shop piece has a {0}% chance to be Masterwork, at the normal price"
+leader.pick_title,Choose your leader
+leader.pick_subtitle,Your run's classes. Your leader leads the whole run.
+leader.captain_title,Captain: choose your unit
+leader.captain_subtitle,It joins your party free at rank {0}
+leader.captain_class,"{0}, tier {1}"
+leader.banner_title,Banner-Bearer: carve your banner
+leader.banner_subtitle,"Pick a class, then one face on each die to carve into it: {0} faces, free"
+leader.banner_pick_faces,Choose one face on each die
+boon.pick_title,Choose a boon
+boon.pick_subtitle,Boon {0} of {1}: it lasts the whole run
+boon.reroll,Reroll (free)
+boon.reroll_used,Reroll used
+retrain.button,Retrain: switch path
+field_forge.button,Forge
+field_forge.title,Field Forge
+field_forge.subtitle,"Pick two normal pieces to combine into one with both buffs, at the blacksmith's price. The new piece takes the first pick's place."
+field_forge.close,Close

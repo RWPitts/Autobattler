@@ -72,6 +72,8 @@ namespace Autobattler
         private CampPanel campPanel;
         private OfferPanel offerPanel;
         private BlacksmithPanel blacksmithPanel;
+        private LeaderPanel leaderPanel;
+        private BoonPanel boonPanel;
         private EndScreen endScreen;
         private MapPartyPanel partyPanel;
         private bool isArriving;
@@ -103,6 +105,8 @@ namespace Autobattler
             campPanel = new CampPanel(root, feedback, Hold);
             offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
             blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor);
+            leaderPanel = new LeaderPanel(root, feedback, Hold, map.PlayerColor, topBar.Picks);
+            boonPanel = new BoonPanel(root, feedback, Hold, topBar.Picks);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
             partyPanel = new MapPartyPanel(documentRoot, mapScreen, () => run, CanChangeParty, content, map.PlayerColor, toast, effects, sounds, party);
 
@@ -291,6 +295,12 @@ namespace Autobattler
                 case RunPhase.Blacksmith:
                     blacksmithPanel.Show(run, content.Units);
                     break;
+                case RunPhase.LeaderPick:
+                    leaderPanel.Show(run, content.Units);
+                    break;
+                case RunPhase.BoonPick:
+                    boonPanel.Show(run);
+                    break;
                 default:
                     offerPanel.Show(run, content.Units);
                     break;
@@ -305,6 +315,8 @@ namespace Autobattler
             campPanel.Hide();
             offerPanel.Hide();
             blacksmithPanel.Hide();
+            leaderPanel.Hide();
+            boonPanel.Hide();
             topBar.SetVisible(false);
             partyPanel.SetVisible(false);
             mapScreen.style.display = DisplayStyle.None;

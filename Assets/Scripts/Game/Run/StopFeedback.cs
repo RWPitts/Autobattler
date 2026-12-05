@@ -1,11 +1,12 @@
 using System;
+using System.Collections.Generic;
 using Autobattler.Run;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest, training and carving.</summary>
+    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest, training and carving, and the leader and boon picks.</summary>
     [Serializable]
     public sealed class StopFeedbackSettings
     {
@@ -72,6 +73,24 @@ namespace Autobattler
         [SerializeField, Min(0), Tooltip("Particles thrown out of each sacrificed piece (Combine uses Burst Count).")]
         private int sacrificeBurstCount = 7;
 
+        [SerializeField, Tooltip("The glow over a picked leader, boon or Captain unit card, and its particles.")]
+        private Color pickColor = new Color(1f, 0.84f, 0.42f, 1f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the glow over a picked card takes to fade.")]
+        private float pickGlowSeconds = 0.35f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a picked leader's portrait (or boon's icon, or Captain unit) takes to fly to its place in the top bar.")]
+        private float pickFlySeconds = 0.55f;
+
+        [SerializeField, Tooltip("Pixels the flight of a pick bows upward on its way to the top bar.")]
+        private float pickFlyArcPixels = 90f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds each boon card takes to turn over after a reroll.")]
+        private float rerollFlipSeconds = 0.25f;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds between one rerolled boon card turning over and the next.")]
+        private float rerollStaggerSeconds = 0.08f;
+
         public float HoldSeconds => holdSeconds;
         public int BurstCount => burstCount;
         public float BurstSpeed => burstSpeed;
@@ -93,6 +112,12 @@ namespace Autobattler
         public Color SparkColor => sparkColor;
         public float SacrificeFadeSeconds => sacrificeFadeSeconds;
         public int SacrificeBurstCount => sacrificeBurstCount;
+        public Color PickColor => pickColor;
+        public float PickGlowSeconds => pickGlowSeconds;
+        public float PickFlySeconds => pickFlySeconds;
+        public float PickFlyArcPixels => pickFlyArcPixels;
+        public float RerollFlipSeconds => rerollFlipSeconds;
+        public float RerollStaggerSeconds => rerollStaggerSeconds;
     }
 
     /// <summary>
@@ -180,21 +205,100 @@ namespace Autobattler
             floatText.Show(center, GameText.Format("camp.xp_gained", amount), settings.XpColor);
         }
 
-        /// <summary>Two die faces were carved into a class at a camp: each takes the class's band and pops, one after the other, with stone chips, a thud and the rank-up chime, and "+2 Rogue" rises.</summary>
-        public void FacesCarved(VisualElement firstFace, VisualElement secondFace, UnitClass unitClass)
+        /// <summary>Die faces were carved into a class (two at a camp, one on each die for the Banner-Bearer): each takes the class's band and pops, one after the other, with stone chips, a thud and the rank-up chime, and "+2 Rogue" rises.</summary>
+        public void FacesCarved(IReadOnlyList<VisualElement> carved, UnitClass unitClass)
         {
-            VisualElement[] carved = { firstFace, secondFace };
-            for (int i = 0; i < carved.Length; i++)
+            Vector2 between = Vector2.zero;
+            for (int i = 0; i < carved.Count; i++)
             {
                 ClassBand.Show(carved[i], unitClass);
                 PanelMotion.Pop(carved[i], settings.PopSeconds, settings.PopOvershoot, i * settings.CarveStaggerSeconds);
                 effects.Burst(carved[i].worldBound.center, settings.ChipColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
+                between += carved[i].worldBound.center / carved.Count;
             }
 
             sounds.Play(SoundCue.Thud);
             sounds.Play(SoundCue.RankUp);
-            Vector2 between = (firstFace.worldBound.center + secondFace.worldBound.center) * 0.5f;
-            floatText.Show(between, GameText.Format("camp.carved", carved.Length, ClassText.NameOf(unitClass)), settings.ChipColor);
+            floatText.Show(between, GameText.Format("camp.carved", carved.Count, ClassText.NameOf(unitClass)), settings.ChipColor);
+        }
+
+        /// <summary>The Banner-Bearer's carve: the faces pop as at a camp, then the leader's portrait in the top bar swells.</summary>
+        public void BannerCarved(IReadOnlyList<VisualElement> carved, UnitClass unitClass, VisualElement leaderSlot)
+        {
+            FacesCarved(carved, unitClass);
+            PanelMotion.Pulse(leaderSlot, settings.PopSeconds, settings.PopOvershoot, carved.Count * settings.CarveStaggerSeconds);
+        }
+
+        /// <summary>
+        /// A leader or a boon was picked: its card glows and swells with particles and the level-up fanfare, and a copy of its
+        /// picture flies to its slot in the top bar, which pops in with a thud as it lands.
+        /// </summary>
+        public void PickTaken(VisualElement card, VisualElement picture, string artClass, VisualElement slot)
+        {
+            CardPicked(card);
+            var copy = new VisualElement();
+            copy.AddToClassList("pick-art");
+            copy.AddToClassList(artClass);
+            effects.Adopt(copy);
+            FlyToSlot(copy, picture.worldBound, slot, () => effects.Discard(copy));
+        }
+
+        /// <summary>The Captain's unit was picked: its card glows and swells, and the unit's shape flies to the Captain's portrait in the top bar.</summary>
+        public void CaptainUnitTaken(VisualElement card, VisualElement portrait, Sprite sprite, Color tint, VisualElement leaderSlot)
+        {
+            CardPicked(card);
+            VisualElement ghost = effects.Ghost(portrait.worldBound, sprite, tint);
+            FlyToSlot(ghost, portrait.worldBound, leaderSlot, () => effects.Release(ghost));
+        }
+
+        /// <summary>The boon pick's free reroll: a shuffle, a puff from the button, and the new cards turn over one after the other.</summary>
+        public void BoonsRerolled(IReadOnlyList<VisualElement> cards, VisualElement button)
+        {
+            sounds.Play(SoundCue.Shuffle);
+            effects.Burst(button.worldBound.center, settings.PickColor, settings.BurstCount / 2, settings.BurstSpeed * 0.6f, settings.BurstSize, settings.BurstSeconds);
+            for (int i = 0; i < cards.Count; i++)
+            {
+                PanelMotion.Flip(cards[i], settings.RerollFlipSeconds, i * settings.RerollStaggerSeconds);
+            }
+        }
+
+        private void CardPicked(VisualElement card)
+        {
+            Rect area = card.worldBound;
+            sounds.Play(SoundCue.LevelUp);
+            effects.Flash(area, new Color(settings.PickColor.r, settings.PickColor.g, settings.PickColor.b, 0.6f), settings.PickGlowSeconds);
+            effects.Burst(area.center, settings.PickColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
+            PanelMotion.Pulse(card, settings.PopSeconds, 1.08f);
+        }
+
+        /// <summary>
+        /// Moves an element of the effects layer from <paramref name="from"/> onto <paramref name="slot"/> on a bowed path,
+        /// shrinking to the slot's size; the slot stays hidden until it lands, then pops with a thud and particles.
+        /// </summary>
+        private void FlyToSlot(VisualElement copy, Rect from, VisualElement slot, Action done)
+        {
+            Rect to = slot.worldBound;
+            slot.style.opacity = 0f;
+            PanelTween.Run(
+                copy,
+                settings.PickFlySeconds,
+                progress =>
+                {
+                    float eased = Easing.OutCubic(progress);
+                    float lift = Mathf.Sin(progress * Mathf.PI) * settings.PickFlyArcPixels;
+                    copy.style.left = Mathf.Lerp(from.x, to.x, eased);
+                    copy.style.top = Mathf.Lerp(from.y, to.y, eased) - lift;
+                    copy.style.width = Mathf.Lerp(from.width, to.width, eased);
+                    copy.style.height = Mathf.Lerp(from.height, to.height, eased);
+                },
+                () =>
+                {
+                    done();
+                    slot.style.opacity = StyleKeyword.Null;
+                    PanelMotion.Pop(slot, settings.PopSeconds, settings.PopOvershoot);
+                    effects.Burst(to.center, settings.PickColor, settings.BurstCount, settings.BurstSpeed * 0.7f, settings.BurstSize, settings.BurstSeconds);
+                    sounds.Play(SoundCue.Thud);
+                });
         }
 
         /// <summary>

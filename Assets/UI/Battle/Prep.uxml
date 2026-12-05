@@ -2,6 +2,8 @@
     <ui:Style src="Prep.uss" />
     <ui:Style src="Dice.uss" />
     <ui:Style src="../Run/Hearts.uss" />
+    <ui:Style src="../Party/PanelPieces.uss" />
+    <ui:Style src="../Run/RunPicks.uss" />
     <ui:Template name="UnitList" src="../Party/UnitList.uxml" />
     <ui:Template name="BenchAndArmory" src="../Party/BenchAndArmory.uxml" />
     <ui:Template name="DragGhost" src="../Party/DragGhost.uxml" />
@@ -45,7 +47,16 @@
             <ui:Label name="units-label" class="chip chip--units" />
             <ui:Button name="fight-button" class="fight-button" />
         </ui:VisualElement>
+        <ui:VisualElement name="picks-hover" class="picks-hover" picking-mode="Ignore">
+            <ui:Label name="picks-hover-name" class="picks-hover__name" picking-mode="Ignore" />
+            <ui:Label name="picks-hover-line" class="picks-hover__line" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Instance template="BenchAndArmory" class="party-layer" picking-mode="Ignore" />
+        <ui:VisualElement name="run-picks" class="run-picks run-picks--prep" />
+        <ui:Button name="field-forge-button" class="field-forge-button">
+            <ui:Label name="field-forge-button-title" class="field-forge-button__title" picking-mode="Ignore" />
+            <ui:Label name="field-forge-button-price" class="field-forge-button__price" picking-mode="Ignore" />
+        </ui:Button>
         <ui:VisualElement name="shop-row" class="shop-row">
             <ui:VisualElement name="dice-tray" class="dice-tray">
                 <ui:VisualElement name="die-slot-0" class="die-slot">
@@ -161,6 +172,18 @@
                 </ui:Button>
             </ui:VisualElement>
             <ui:Button name="promotion-later" class="promotion-later" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+    <ui:VisualElement name="field-forge-popup" class="promotion-popup field-forge-popup">
+        <ui:VisualElement class="promotion-panel field-forge-panel">
+            <ui:Label name="field-forge-title" class="promotion-title" picking-mode="Ignore" />
+            <ui:Label name="field-forge-subtitle" class="promotion-subtitle" picking-mode="Ignore" />
+            <ui:ScrollView name="field-forge-pieces" class="blacksmith-pieces" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+            <ui:Label name="field-forge-empty" class="promotion-subtitle blacksmith-empty" picking-mode="Ignore" />
+            <ui:VisualElement class="blacksmith-actions">
+                <ui:Button name="field-forge-combine" class="panel-button" />
+                <ui:Button name="field-forge-close" class="panel-button panel-button--quiet" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
     <ui:Instance template="GearDrag" class="party-layer" picking-mode="Ignore" />

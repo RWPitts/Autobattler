@@ -42,6 +42,7 @@
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
         <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
         <ui:Button name="inspector-promote" class="promote-button" />
+        <ui:Button name="inspector-retrain" class="promote-button retrain-button" />
         <ui:Button name="inspector-release" class="release-button" />
     </ui:VisualElement>
 </ui:UXML>

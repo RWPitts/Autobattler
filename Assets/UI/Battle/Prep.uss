@@ -1670,3 +1670,79 @@
     color: rgba(90, 77, 99, 0.6);
     -unity-font-definition: var(--font-body);
 }
+
+/* Retrain (the Retrain boon): under Promote on the card, in the night-blue of a second choice; greyed with its reason when used up. */
+.retrain-button {
+    color: var(--cream);
+    background-color: var(--button);
+    font-size: 24px;
+}
+
+.retrain-button:hover {
+    background-color: var(--button-hover);
+}
+
+.retrain-button:active {
+    background-color: var(--button-press);
+}
+
+.retrain-button:disabled {
+    opacity: 0.6;
+    font-size: 20px;
+    white-space: normal;
+}
+
+/* The leader and boons of a run, in their own row under the top bar (the bar itself is full). */
+.run-picks--prep {
+    position: absolute;
+    left: 360px;
+    top: 96px;
+}
+
+/* Field Forge (the boon): a Forge tab on the Armory's top-right corner, and its popup of pieces to combine. */
+.field-forge-button {
+    display: none;
+    position: absolute;
+    left: 1352px;
+    top: 726px;
+    height: 40px;
+    margin: 0;
+    padding: 0 14px;
+    flex-direction: row;
+    align-items: center;
+    background-color: var(--gold);
+    border-width: 2px;
+    border-bottom-width: 5px;
+    border-color: var(--ink);
+    border-radius: 10px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.field-forge-button:hover {
+    background-color: var(--gold-hi);
+    translate: 0 -2px;
+}
+
+.field-forge-button:active {
+    background-color: var(--gold-dark);
+    translate: 0 2px;
+    border-bottom-width: 2px;
+}
+
+.field-forge-button__title {
+    font-size: 24px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+}
+
+.field-forge-button__price {
+    margin-left: 8px;
+    font-size: 20px;
+    color: var(--gold-ink);
+    -unity-font-definition: var(--font-title);
+}
+
+.field-forge-panel {
+    width: 1100px;
+}

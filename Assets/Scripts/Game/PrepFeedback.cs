@@ -122,6 +122,29 @@ namespace Autobattler
             }
         }
 
+        /// <summary>Retrain switched a unit's branch: the rank-up chime, and the unit pops in its slot with particles.</summary>
+        public void Retrained(Slot slot)
+        {
+            sounds.Play(SoundCue.RankUp);
+            views.Pop(slot);
+            BoonToolFeedbackSettings tools = settings.BoonTools;
+            effects.Burst(views.RectOf(slot).center, tools.RetrainColor, tools.BurstCount, tools.BurstSpeed, tools.BurstSize, tools.BurstSeconds);
+        }
+
+        /// <summary>Field Forge combined two pieces: an anvil clang, sparks over the new piece, and it pops in.</summary>
+        public void FieldForged(VisualElement made)
+        {
+            sounds.Play(SoundCue.Anvil);
+            if (made == null)
+            {
+                return;
+            }
+
+            BoonToolFeedbackSettings tools = settings.BoonTools;
+            effects.Burst(made.worldBound.center, tools.ForgeColor, tools.BurstCount, tools.BurstSpeed, tools.BurstSize, tools.BurstSeconds);
+            PanelMotion.Pop(made, tools.PopSeconds, tools.PopOvershoot);
+        }
+
         public void XpBought()
         {
             sounds.Play(SoundCue.XpGain);
@@ -138,6 +161,13 @@ namespace Autobattler
             {
                 PanelMotion.Shake(shaken, settings.Failure.ShakeSeconds, settings.Failure.ShakePixels);
             }
+        }
+
+        /// <summary>A refused press of a button that says its own reason: a buzz, and the button shakes.</summary>
+        public void Refused(VisualElement pressed)
+        {
+            sounds.Play(SoundCue.Error);
+            PanelMotion.Shake(pressed, settings.Failure.ShakeSeconds, settings.Failure.ShakePixels);
         }
 
         private VisualElement ShakenBy(PrepResult result)

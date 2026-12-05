@@ -36,6 +36,7 @@ namespace Autobattler
         private readonly Label hintLabel;
         private readonly Button releaseButton;
         private readonly Button promoteButton;
+        private readonly Button retrainButton;
         private readonly VisualElement gearRow;
         private readonly InspectorGear gear;
 
@@ -51,6 +52,13 @@ namespace Autobattler
                 if (selection.HasSelection)
                 {
                     openPromotion(selection.Slot);
+                }
+            };
+            retrainButton.clicked += () =>
+            {
+                if (selection.HasSelection)
+                {
+                    commands.Retrain(selection.Slot);
                 }
             };
             releaseButton.clicked += () =>
@@ -93,6 +101,7 @@ namespace Autobattler
             releaseButton = panel.Q<Button>("inspector-release");
             promoteButton = panel.Q<Button>("inspector-promote");
             promoteButton.text = GameText.Get("promotion.ui.promote");
+            retrainButton = panel.Q<Button>("inspector-retrain");
             gearRow = panel.Q("inspector-gear");
         }
 
@@ -107,6 +116,7 @@ namespace Autobattler
             panel.pickingMode = picking;
             releaseButton.pickingMode = picking;
             promoteButton.pickingMode = picking;
+            retrainButton.pickingMode = picking;
             if (gearRow != null)
             {
                 gearRow.pickingMode = picking;
@@ -178,6 +188,21 @@ namespace Autobattler
             releaseButton.style.display = unit.CanRelease ? DisplayStyle.Flex : DisplayStyle.None;
             releaseButton.text = ReleaseText.Of(unit.ReleaseRefund);
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;
+            ShowRetrain(unit.RetrainCheck);
+        }
+
+        /// <summary>Retrain, with the boon on a promoted unit: pressable, or greyed with the reason it can't be used now.</summary>
+        private void ShowRetrain(PrepResult? check)
+        {
+            retrainButton.style.display = check.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!check.HasValue)
+            {
+                return;
+            }
+
+            bool canRetrain = check.Value == PrepResult.Ok;
+            retrainButton.SetEnabled(canRetrain);
+            retrainButton.text = canRetrain ? GameText.Get("retrain.button") : GameText.Get(PrepMessages.KeyFor(check.Value) ?? "prep.error.invalid");
         }
 
         /// <summary>The XP bar of an owned unit: filled by its progress to the next rank, with the numbers over it (MAX at the top rank).</summary>

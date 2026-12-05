@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The prep screen's top bar: round (or floor), hearts in a run, gold, party level with its XP bar, units placed out of the board size, and FIGHT.</summary>
+    /// <summary>The prep screen's top bar: round (or floor), hearts in a run, gold, party level with its XP bar, units placed out of the board size, FIGHT, and in a run the leader and boons.</summary>
     public sealed class TopBarView
     {
         private const string FULL_CLASS = "chip--full";
@@ -18,6 +18,7 @@ namespace Autobattler
         private readonly Label unitsLabel;
         private readonly VisualElement levelChip;
         private readonly Button fightButton;
+        private readonly RunPicksBar picks;
 
         public TopBarView(VisualElement root, BattleFlow loop, GoldCounterSettings goldSettings, XpBarSettings xpSettings, HeartsFeedbackSettings heartsSettings, PanelEffects effects)
         {
@@ -34,6 +35,7 @@ namespace Autobattler
             fightButton = root.Q<Button>("fight-button");
             fightButton.text = GameText.Get("fight.button");
             fightButton.clicked += loop.StartFight;
+            picks = new RunPicksBar(root.Q("run-picks"), root.Q("picks-hover"));
         }
 
         public GoldCounter Gold { get; }
@@ -77,6 +79,11 @@ namespace Autobattler
             unitsLabel.text = GameText.Format("units.label", placed, state.Party.BoardSize);
             unitsLabel.EnableInClassList(FULL_CLASS, placed >= state.Party.BoardSize);
             fightButton.SetEnabled(loop.CanFight);
+            picks.SetVisible(loop.IsRun);
+            if (loop.IsRun)
+            {
+                picks.Refresh(state.Bonuses);
+            }
         }
     }
 }

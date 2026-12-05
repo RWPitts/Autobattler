@@ -85,6 +85,7 @@ namespace Autobattler
         private DiceComboTips comboTips;
         private TraitsPanel traitsPanel;
         private TraitReach traitReach;
+        private FieldForgePopup fieldForge;
 
         private void Start()
         {
@@ -125,7 +126,7 @@ namespace Autobattler
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, unitList, shop, boardView, focus, feedbackSettings.Placement);
             var unitTargets = new PrepUnitTargets(party, unitList, bench, board, new DropCursor(root, board, feedbackSettings.Placement));
             gearDragger = new GearDragger(documentRoot, party, selection, commands, unitTargets, shop, armory, gearPictures, gearTooltip, feedbackSettings.Gear);
-            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen);
+            clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen || (fieldForge != null && fieldForge.IsOpen));
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
             targetsToggle = new TargetsToggle(root, focus);
@@ -137,6 +138,7 @@ namespace Autobattler
             var gearShopFeedback = new GearShopFeedback(gearFeedback, effects, gearShop, shop, sounds, feedbackSettings.Gear);
             feedback = new PrepFeedback(loop, root, effects, topBar, shop, diceTray, bench, slotViews, sounds, shake, feedbackSettings, gearFeedback, gearShopFeedback);
             commands.AttachFeedback(feedback);
+            fieldForge = new FieldForgePopup(root, documentRoot, loop, toast, feedback);
 
             state.OnChanged += HandleStateChanged;
             state.OnTrained += HandleTrained;
@@ -215,6 +217,7 @@ namespace Autobattler
             if (!isPrep)
             {
                 popup.Close();
+                fieldForge.Close();
                 gearTooltip.Hide();
                 traitsPanel.HideHover();
             }
@@ -246,6 +249,7 @@ namespace Autobattler
             RefreshSelectionMarker();
             RefreshHint();
             badges.Refresh();
+            fieldForge.Refresh();
             RefreshTraits();
             TryTeach();
         }

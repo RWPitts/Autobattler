@@ -838,48 +838,6 @@
     color: var(--ink);
 }
 
-.panel-button {
-    min-width: 240px;
-    height: 68px;
-    margin: 10px 12px 0 12px;
-    padding: 0 24px;
-    font-size: 34px;
-    color: var(--ink);
-    background-color: var(--gold);
-    border-width: 3px;
-    border-bottom-width: 7px;
-    border-color: var(--ink);
-    border-radius: 12px;
-    -unity-font-definition: var(--font-title);
-    transition-property: background-color, translate, border-bottom-width;
-    transition-duration: 0.12s, 0.08s, 0.08s;
-}
-
-.panel-button:hover {
-    background-color: var(--gold-hi);
-    translate: 0 -2px;
-}
-
-.panel-button:active {
-    background-color: var(--gold-dark);
-    translate: 0 2px;
-    border-bottom-width: 3px;
-}
-
-.panel-button--quiet {
-    color: var(--cream);
-    background-color: var(--button);
-    -unity-font-definition: var(--font-strong);
-}
-
-.panel-button--quiet:hover {
-    background-color: var(--button-hover);
-}
-
-.panel-button--quiet:active {
-    background-color: var(--button-press);
-}
-
 /* Event */
 
 .event-card {
@@ -1003,7 +961,7 @@
     flex-wrap: wrap;
 }
 
-/* Beside .carve-class (which sets a lower height later in the file), so both classes are named. */
+/* Beside .carve-class (PanelPieces.uss sets a lower height), so both classes are named. */
 .carve-class.forge-unit {
     height: 84px;
     margin-bottom: 12px;
@@ -1034,34 +992,6 @@
     justify-content: center;
 }
 
-.carve-class {
-    width: 170px;
-    height: 64px;
-    margin: 0 8px;
-    padding: 10px 6px 0 6px;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--button);
-    border-width: 3px;
-    border-bottom-width: 7px;
-    border-color: var(--ink);
-    border-radius: 12px;
-    transition-property: background-color, translate, border-bottom-width;
-    transition-duration: 0.12s, 0.08s, 0.08s;
-}
-
-.carve-class:hover {
-    background-color: var(--button-hover);
-    translate: 0 -2px;
-}
-
-.carve-class-name {
-    font-size: 24px;
-    color: var(--cream);
-    -unity-font-definition: var(--font-title);
-}
-
-.carve-class .class-band,
 .carve-face .class-band {
     position: absolute;
     left: 0;
@@ -1073,13 +1003,6 @@
     border-top-right-radius: 9px;
 }
 
-.carve-class--selected,
-.carve-class--selected:hover {
-    border-color: var(--gold);
-    translate: 0 -4px;
-}
-
-.carve-class:disabled,
 .carve-face:disabled {
     opacity: 0.4;
 }
@@ -1133,6 +1056,148 @@
     opacity: 0.4;
 }
 
+/* With Long Rest: how many choices are left, a taken choice marked and greyed, and Leave. */
+.camp-left {
+    display: none;
+    margin: -10px 0 18px 0;
+    font-size: 26px;
+    color: var(--gold-ink);
+    -unity-font-definition: var(--font-strong);
+    -unity-text-align: middle-center;
+}
+
+.camp-option-taken {
+    display: none;
+    position: absolute;
+    top: -14px;
+    right: -10px;
+    padding: 0 10px;
+    font-size: 20px;
+    color: var(--ink);
+    background-color: var(--gold);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 10px;
+    -unity-font-definition: var(--font-title);
+}
+
+.camp-option--taken .camp-option-taken {
+    display: flex;
+}
+
+.camp-option--taken:disabled {
+    opacity: 0.6;
+    border-color: var(--gold);
+}
+
+.camp-leave {
+    display: none;
+    align-self: center;
+    margin-top: 24px;
+}
+
+/* Leader and boon picks: a card per leader, boon or Captain unit, with its picture, name and line. */
+
+.pick-panel-card {
+    width: 1240px;
+    align-items: center;
+}
+
+.pick-cards {
+    flex-direction: row;
+    justify-content: center;
+    margin: 14px 0 10px 0;
+}
+
+.leader-classes {
+    margin-bottom: 8px;
+}
+
+.carve-class.leader-class:hover {
+    background-color: var(--button);
+    translate: 0 0;
+}
+
+.pick-card {
+    width: 340px;
+    height: 400px;
+    margin: 0 14px;
+    padding: 18px 16px;
+    align-items: center;
+    justify-content: flex-start;
+    background-color: var(--button);
+    border-width: 3px;
+    border-bottom-width: 7px;
+    border-color: var(--ink);
+    border-radius: 16px;
+    transition-property: background-color, translate, border-bottom-width;
+    transition-duration: 0.12s, 0.08s, 0.08s;
+}
+
+.pick-card:hover {
+    background-color: var(--button-hover);
+    border-color: var(--gold);
+    translate: 0 -4px;
+}
+
+.pick-card:active {
+    background-color: var(--button-press);
+    translate: 0 2px;
+    border-bottom-width: 3px;
+}
+
+.pick-card-art {
+    width: 150px;
+    height: 150px;
+    margin-bottom: 12px;
+}
+
+.pick-card-name {
+    font-size: 36px;
+    color: var(--gold);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+}
+
+.pick-card-line {
+    margin-top: 8px;
+    font-size: 24px;
+    color: var(--cream);
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.captain-card .class-band {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 12px;
+    border-top-left-radius: 13px;
+    border-top-right-radius: 13px;
+}
+
+.captain-portrait {
+    width: 150px;
+    height: 150px;
+    margin: 8px 0 10px 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.captain-class {
+    font-size: 22px;
+    color: var(--text-light-2);
+    -unity-text-align: middle-center;
+}
+
+.boon-reroll {
+    margin-top: 16px;
+}
+
+.boon-reroll:disabled {
+    opacity: 0.45;
+}
+
 /* Merchant and elite reward */
 
 .offer-panel-card {
@@ -1184,88 +1249,6 @@
 .blacksmith-panel-card {
     width: 1100px;
     align-items: center;
-}
-
-.blacksmith-pieces {
-    max-height: 330px;
-    width: 100%;
-    margin-bottom: 12px;
-}
-
-/* The top padding leaves room for a picked piece's lift and its pick badge, which the scroll view would clip. */
-.blacksmith-piece-grid {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    padding-top: 16px;
-}
-
-.carve-class.blacksmith-piece {
-    width: 240px;
-    height: 112px;
-    margin: 0 6px 12px 6px;
-    padding: 6px 8px;
-}
-
-.blacksmith-piece .carve-class-name {
-    font-size: 22px;
-    white-space: normal;
-    -unity-text-align: middle-center;
-}
-
-.blacksmith-piece-tag {
-    font-size: 17px;
-    color: var(--gold-hi);
-}
-
-.blacksmith-piece-place {
-    font-size: 17px;
-    color: var(--text-light-2);
-}
-
-.blacksmith-pick-badge {
-    position: absolute;
-    top: -12px;
-    right: -10px;
-    padding: 0 8px;
-    font-size: 18px;
-    color: var(--ink);
-    background-color: var(--gold);
-    border-width: 2px;
-    border-color: var(--ink);
-    border-radius: 10px;
-    -unity-font-definition: var(--font-title);
-}
-
-.blacksmith-piece--first,
-.blacksmith-piece--first:hover {
-    border-color: var(--gold);
-    translate: 0 -4px;
-}
-
-.blacksmith-piece--second,
-.blacksmith-piece--second:hover {
-    border-color: var(--merchant);
-    translate: 0 -4px;
-}
-
-.blacksmith-piece--second .blacksmith-pick-badge {
-    background-color: var(--merchant);
-}
-
-.blacksmith-empty {
-    display: none;
-}
-
-.blacksmith-actions {
-    flex-direction: row;
-    justify-content: center;
-    margin-bottom: 22px;
-}
-
-/* A greyed action would be refused; pressing it still says why. */
-.panel-button.blacksmith-action--refused {
-    opacity: 0.45;
 }
 
 /* While a panel is open over the map, the cards and the hint beside the map step aside. */

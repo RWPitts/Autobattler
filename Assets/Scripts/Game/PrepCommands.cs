@@ -84,6 +84,18 @@ namespace Autobattler
             return Report(State.PromoteUnit(slot, branch));
         }
 
+        /// <summary>Retrain: switches the promoted unit in <paramref name="slot"/> to its other branch, free, once per prep.</summary>
+        public PrepResult Retrain(Slot slot)
+        {
+            PrepResult result = Report(State.RetrainUnit(slot));
+            if (result == PrepResult.Ok)
+            {
+                feedback?.Retrained(slot);
+            }
+
+            return result;
+        }
+
         public PrepResult BuyXp()
         {
             PrepResult result = Report(State.BuyXp());

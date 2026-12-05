@@ -1096,7 +1096,10 @@ Steps 1 to 5.3 and 5c are built.
      picks 2–3 only, no repeats, and the save.
    - **5b.2 Screens and feel:** the leader pick screen after New Run, the boon panel on the map, the leader and boon
      icons with hover detail in the top bar, `Temp_` portraits and icons, and 3-channel feedback (sight, sound,
-     motion) for picking. Then a play-check with the user.
+     motion) for picking. It also gives the 3 boons whose rules have no screen their UI: a Forge button in prep
+     (Field Forge: pick two pieces, then Combine at the usual price), a Retrain button on the unit card in prep
+     (Retrain), and the camp's second choice (Long Rest: the taken choice greyed, the choices left, and Leave). Then a
+     play-check with the user.
 5c. **Dice that pay** (v4.9, items 88–90), in 2 hand-offs on Sonnet 5.5 high, each started with its own yes:
    - **5c.1 Rules:** Hold, pairs and triples (a triple's tier is set after all three faces are rolled, so seeded dice
      tests may change), the locks in the tray and the one-line combo tips in `Text.csv`. Files: `Run/DiceTray.cs`,

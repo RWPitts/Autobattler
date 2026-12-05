@@ -110,6 +110,44 @@ namespace Autobattler
         public float FreezePulseScale => freezePulseScale;
     }
 
+    /// <summary>The feedback of the prep tools that boons give: Retrain's branch switch and Field Forge's combine.</summary>
+    [Serializable]
+    public sealed class BoonToolFeedbackSettings
+    {
+        [SerializeField, Tooltip("The particles around a retrained unit.")]
+        private Color retrainColor = new Color(1f, 0.827f, 0.431f, 1f);
+
+        [SerializeField, Tooltip("The sparks over a piece made by Field Forge.")]
+        private Color forgeColor = new Color(1f, 0.72f, 0.3f, 1f);
+
+        [SerializeField, Min(0), Tooltip("Particles thrown out of a retrained unit or a forged piece.")]
+        private int burstCount = 16;
+
+        [SerializeField, Min(0f), Tooltip("Pixels per second of the fastest particle.")]
+        private float burstSpeed = 220f;
+
+        [SerializeField, Min(1f), Tooltip("Pixels across of a particle.")]
+        private float burstSize = 9f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a particle lasts.")]
+        private float burstSeconds = 0.6f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a forged piece takes to pop in.")]
+        private float popSeconds = 0.4f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger than its size a forged piece swells before it settles.")]
+        private float popOvershoot = 1.4f;
+
+        public Color RetrainColor => retrainColor;
+        public Color ForgeColor => forgeColor;
+        public int BurstCount => burstCount;
+        public float BurstSpeed => burstSpeed;
+        public float BurstSize => burstSize;
+        public float BurstSeconds => burstSeconds;
+        public float PopSeconds => popSeconds;
+        public float PopOvershoot => popOvershoot;
+    }
+
     /// <summary>Every tuning value of the prep screen's feedback (juice), grouped by what it is for. It sits on the <see cref="PrepScreen"/> component.</summary>
     [Serializable]
     public sealed class PrepFeedbackSettings
@@ -150,6 +188,9 @@ namespace Autobattler
         [SerializeField, Tooltip("A trait reaching a new breakpoint on the traits panel.")]
         private TraitFeedbackSettings traits = new TraitFeedbackSettings();
 
+        [SerializeField, Tooltip("The prep tools of boons: Retrain and Field Forge.")]
+        private BoonToolFeedbackSettings boonTools = new BoonToolFeedbackSettings();
+
         public GoldCounterSettings Gold => gold;
         public XpBarSettings Xp => xp;
         public PlacementSettings Placement => placement;
@@ -162,5 +203,6 @@ namespace Autobattler
         public DiceFeedbackSettings Dice => dice;
         public GearFeedbackSettings Gear => gear;
         public TraitFeedbackSettings Traits => traits;
+        public BoonToolFeedbackSettings BoonTools => boonTools;
     }
 }

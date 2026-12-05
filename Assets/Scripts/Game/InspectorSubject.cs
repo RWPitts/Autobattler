@@ -12,8 +12,9 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null)
         {
+            RetrainCheck = retrainCheck;
             GearSlot = gearSlot;
             ReleaseRefund = releaseRefund;
             Definition = definition;
@@ -66,15 +67,21 @@ namespace Autobattler
         public Slot? GearSlot { get; }
 
         /// <summary>
+        /// Whether the panel offers Retrain (the Retrain boon, a promoted unit, the selected unit during prep): null for no
+        /// button, Ok for a button to press, or why it can't be pressed now (the button shows greyed with the reason).
+        /// </summary>
+        public PrepResult? RetrainCheck { get; }
+
+        /// <summary>
         /// One of the player's units on the bench or board: it shows how to release it and its XP, can be released when
         /// <paramref name="canRelease"/> (it is the selected one), and promoted when it may pick its branch and
         /// <paramref name="canPromote"/> (the selected unit during prep). Releasing it gives back <paramref name="releaseRefund"/> hearts.
-        /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given, and the note of
-        /// <paramref name="noteKey"/> (how to release it there).
+        /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given, the note of
+        /// <paramref name="noteKey"/> (how to release it there), and Retrain as <paramref name="retrainCheck"/> says.
         /// </summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release")
+        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release", PrepResult? retrainCheck = null)
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot, retrainCheck);
         }
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>

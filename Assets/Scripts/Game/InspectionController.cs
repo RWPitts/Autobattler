@@ -159,7 +159,15 @@ namespace Autobattler
         {
             OwnedUnit owned = loop.State.Roster.Get(slot);
             bool isSelected = selection.HasSelection && selection.Slot.Equals(slot);
-            return owned == null ? (InspectorSubject?)null : InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor, isSelected, isSelected && loop.Phase == BattlePhase.Prep, loop.ReleaseRefund(owned), slot);
+            if (owned == null)
+            {
+                return null;
+            }
+
+            bool isActing = isSelected && loop.Phase == BattlePhase.Prep;
+            bool offersRetrain = isActing && loop.State.Bonuses.CanRetrain && owned.Branch != PromotionBranch.None;
+            PrepResult? retrain = offersRetrain ? loop.State.CheckRetrain(slot) : (PrepResult?)null;
+            return InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor, isSelected, isActing, loop.ReleaseRefund(owned), slot, retrainCheck: retrain);
         }
     }
 }
