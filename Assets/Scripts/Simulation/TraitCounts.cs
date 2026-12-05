@@ -65,5 +65,11 @@ namespace Autobattler.Simulation
         {
             return origin != UnitOrigin.None && OriginCount(origin) >= breakpoint;
         }
+
+        /// <summary>Whether the team reaches the class's breakpoint (see <see cref="TraitRules.CLASS_SMALL"/> and <see cref="TraitRules.CLASS_FULL"/>).</summary>
+        public bool HasClass(int classId, int breakpoint)
+        {
+            return classId != UnitDefinition.NO_CLASS && ClassCount(classId) >= breakpoint;
+        }
     }
 }

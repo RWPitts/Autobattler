@@ -178,7 +178,10 @@ namespace Autobattler
             }
         }
 
-        /// <summary>A treant appears: it grows on its cell (the summoner's own impact look plays there) and, being a unit of the fight, can be hit from now on.</summary>
+        /// <summary>
+        /// A treant appears: it grows on its cell (the summoner's own impact look plays there) and, being a unit of the fight, can be
+        /// hit from now on. A fallen Druid's thornbush grows the same way, without the summoner's impact: no move made it.
+        /// </summary>
         private void HandleSummoned(BattleEvent battleEvent, float time)
         {
             UnitView treant = views[battleEvent.UnitId];
@@ -186,7 +189,10 @@ namespace Autobattler
             Vector3 place = BoardLayout.CellToWorld(battleEvent.To);
             treant.Grow(place, time);
             effects.TreantGrown(place);
-            effects.PlayEffect(looks[battleEvent.OtherUnitId].AbilityImpact, place, summoner.Position, time, summoner.TeamColor);
+            if (!battleEvent.IsThornbush)
+            {
+                effects.PlayEffect(looks[battleEvent.OtherUnitId].AbilityImpact, place, summoner.Position, time, summoner.TeamColor);
+            }
         }
 
         /// <summary>A charge ends once the Raider's last step has finished sliding: it squashes on landing, with dust, a thud and a shake.</summary>

@@ -589,14 +589,17 @@ All numbers are placeholders until the QA pass (item 72).
 
   | Class | (2) | (3) |
   |---|---|---|
-  | Paladin | Paladins start the fight with a shield | allies directly behind a Paladin in its lane do too |
-  | Cleric | a Cleric's overhealing becomes a shield | the overhealing also goes to the next most-hurt ally |
-  | Druid | a fallen Druid leaves a thornbush blocker (the treant engine) | the thornbush has Thorns |
-  | Wizard | Wizards start the fight with some mana | each Wizard cast gives the other Wizards mana |
-  | Ranger | more damage the farther the target | +1 range |
-  | Warlock | a Warlock's move Curses its target (it takes extra damage) | a Cursed enemy that falls passes the curse to the nearest enemy |
-  | Barbarian | more damage per adjacent enemy | they also take less damage |
-  | Rogue | the first hit on each new target crits | after a kill, it can't be targeted briefly |
+  | Paladin | Paladins start the fight with a shield of 15% of max HP | the ally on the cell directly behind each Paladin in its lane gets one of 15% of its own max HP |
+  | Cleric | a Cleric move's overhealing becomes a shield on the healed ally (not with a move that already shields its overflow) | the overhealing also heals the next most-hurt ally |
+  | Druid | a fallen Druid leaves a thornbush blocker on its cell (40% of the Druid's max HP; it never acts, can be hit and keeps the team in the fight) | the thornbush has Thorns (20 at rank 1) |
+  | Wizard | Wizards start the fight with 30 mana | each Wizard cast gives the other Wizards 15 mana |
+  | Ranger | hits deal 10% more per cell of distance beyond 1 | +1 range |
+  | Warlock | a Warlock's move Curses its enemy target for 4 s (hits on it deal 20% more) | a Cursed unit that falls passes a fresh Curse to its nearest ally |
+  | Barbarian | hits deal 10% more per adjacent enemy (up to 3) | hits on them deal 10% less per adjacent enemy (up to 3) |
+  | Rogue | the first basic attack on each new target crits | after a killing blow, Stealth for 1.5 s: no enemy targets it (area damage still hits) |
+
+  Class numbers are placeholders until the QA balance pass (`Simulation/TraitRules.cs`). "Hits" are basic attacks and move
+  damage, not poison, burns or Thorns. Units grown in a fight (treants, thornbushes) never count toward or get a class.
 
 ### Hearts and retries
 

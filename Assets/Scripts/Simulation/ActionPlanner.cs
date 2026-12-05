@@ -19,6 +19,11 @@ namespace Autobattler.Simulation
 
         public UnitIntent Plan(BattleUnit unit)
         {
+            if (unit.IsBlocker)
+            {
+                return default;
+            }
+
             Cell? blockedCell = unit.BlockedCell;
             unit.BlockedCell = null;
 
@@ -69,7 +74,7 @@ namespace Autobattler.Simulation
                 return default;
             }
 
-            bool hasStep = pathFinder.TryGetFirstStep(unit.Team, unit.Cell, target.Cell, unit.Definition.AttackRange, blockedCell, out Cell step);
+            bool hasStep = pathFinder.TryGetFirstStep(unit.Team, unit.Cell, target.Cell, unit.AttackRange, blockedCell, out Cell step);
             return hasStep ? UnitIntent.Move(step) : default;
         }
     }

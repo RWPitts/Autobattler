@@ -42,6 +42,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Body colour of team B, the enemy side.")]
         private Color teamBColor = new Color(1f, 0.35f, 0.35f, 1f);
 
+        [SerializeField, Tooltip("The look of the thornbush a fallen Druid leaves (Druid trait), whoever the Druid was.")]
+        private UnitAsset thornbush;
+
         private readonly List<UnitView> views = new List<UnitView>();
         private readonly List<Cell> startCells = new List<Cell>();
         private readonly List<UnitEffects> looks = new List<UnitEffects>();
@@ -248,7 +251,10 @@ namespace Autobattler
             }
         }
 
-        /// <summary>The start of a unit grown during the fight: the look of its summoner's summoned unit, on the cell the Summoned event names.</summary>
+        /// <summary>
+        /// The start of a unit grown during the fight, on the cell the Summoned event names: the look of its summoner's summoned unit,
+        /// or the thornbush's for a fallen Druid's thornbush.
+        /// </summary>
         private UnitStart SummonedStart(UnitStart summoner, int unitId)
         {
             UnitAsset asset = summoner.Summons;
@@ -258,6 +264,7 @@ namespace Autobattler
                 if (battleEvent.Type == BattleEventType.Summoned && battleEvent.UnitId == unitId)
                 {
                     cell = battleEvent.To;
+                    asset = battleEvent.IsThornbush ? thornbush : asset;
                     break;
                 }
             }

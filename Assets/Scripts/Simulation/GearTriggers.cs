@@ -145,7 +145,7 @@ namespace Autobattler.Simulation
 
             if (PassiveFamily.Wards(passive))
             {
-                return e.Type == BattleEventType.Saved && e.OtherUnitId == wearer.Id;
+                return e.Type == BattleEventType.Saved && e.OtherUnitId == wearer.Id && !e.IsHollowSave;
             }
 
             if (PassiveFamily.Rages(passive))

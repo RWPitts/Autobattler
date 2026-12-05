@@ -76,6 +76,24 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
+        public void AHollowSaveDoesNotSetOffTheSavedUnitsWardGear()
+        {
+            // A Hollow High Priest: its own Death Ward saves it after the Hollow save does (ticks 10, then 30), and its gear fires
+            // when its ward saves someone. Only the ward's save sets it off.
+            var sigil = new GearPiece("gear.wardens_sigil.name", new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 80, 0, 0));
+            var priest = new UnitDefinition("Priest", 50, 1, attackRange: 6, critEvery: 0, passive: UnitPassive.DeathWard, passiveAmount: 10,
+                origin: UnitOrigin.Hollow);
+            BattleResult result = Fight(TeamA(UnitOrigin.Hollow, 3, Place(priest, 3, 2, gear: new[] { sigil })), TeamOf(Place(ProtectionUnits.Hitter(100), 3, 3)));
+
+            var saves = EventsOf(result, BattleEventType.Saved, HOLLOW).ToList();
+            var fired = EventsOf(result, BattleEventType.GearFired, HOLLOW).Select(e => e.Tick).ToList();
+
+            Assert.That(saves.Select(e => e.IsHollowSave), Is.EqualTo(new[] { true, false }));
+            Assert.That(fired, Has.No.Member(saves[0].Tick), "the Hollow save");
+            Assert.That(fired, Has.Member(saves[1].Tick), "the ward's own save");
+        }
+
+        [Test]
         public void ThreeHollowUnitsSaveNobody()
         {
             BattleResult result = HollowTakesBigHits(2);

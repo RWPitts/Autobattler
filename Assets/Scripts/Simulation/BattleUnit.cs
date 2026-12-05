@@ -99,6 +99,21 @@ namespace Autobattler.Simulation
         /// <summary>The Chills that have landed on it since it was last free of Chill or frozen by Frostborn (4) (see <see cref="FrostbornChill"/>).</summary>
         public int ChillsInARow { get; set; }
 
+        /// <summary>The enemies it has made a basic attack on, for a Rogue's first-attack crit (see <see cref="RogueAmbush"/>).</summary>
+        public HashSet<int> AttackedTargets { get; } = new HashSet<int>();
+
+        /// <summary>The Warlock whose Curse is on it, or was last; null while it has never been Cursed (see <see cref="WarlockCurse"/>).</summary>
+        public BattleUnit Curser { get; set; }
+
+        /// <summary>A blocker (a Druid's thornbush) never moves, attacks or gains mana; it only stands in the way and can be hit.</summary>
+        public bool IsBlocker { get; set; }
+
+        /// <summary>Cells added to the definition's attack range (Ranger (3), see <see cref="RangerAim"/>).</summary>
+        public int RangeBonus { get; set; }
+
+        /// <summary>Chebyshev range in cells it attacks and casts from: the definition's, plus any bonus. Melee is still the definition's range of 1.</summary>
+        public int AttackRange => Definition.AttackRange + RangeBonus;
+
         /// <summary>The hits it has landed, for a Snatch or Light Fingers.</summary>
         public int PassiveHitCount { get; set; }
 

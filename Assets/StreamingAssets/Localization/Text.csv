@@ -295,6 +295,7 @@ unit.cutpurse.name,Cutpurse
 unit.raider.name,Raider
 unit.grove_keeper.name,Grove Keeper
 unit.treant.name,Treant
+unit.thornbush.name,Thornbush
 ability.summon_treant.name,Summon Treant
 ability.effect.summon,grow a treant with {0} HP in the empty cell in front of it
 passive.flank.name,Flank

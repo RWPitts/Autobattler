@@ -9,7 +9,9 @@ namespace Autobattler.Simulation
     /// included), then all healing, then all shields, then all statuses, poisons and burns. Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
-    /// Feyborn unit may ignore the hit, a Hollow unit may be saved, and a hit chills (Frostborn) or burns (Emberborn).
+    /// Feyborn unit may ignore the hit, a Hollow unit may be saved, and a hit chills (Frostborn) or burns (Emberborn). The class
+    /// traits change a hit's base damage when it is queued (see <see cref="ClassDamage"/>), a Rogue's killing blow stealths it, and
+    /// a Cleric's move overflow shields (see <see cref="ClericGrace"/>).
     /// </summary>
     internal sealed class PendingEffects
     {
@@ -29,11 +31,14 @@ namespace Autobattler.Simulation
             this.state = state;
         }
 
-        /// <summary>Queues damage; crit, counter multiplier and mitigation are worked out here. A Blood Frenzy's hit halves the victim's armor first.</summary>
+        /// <summary>
+        /// Queues a hit; the class traits' changes, crit and mitigation are worked out here. A Blood Frenzy's hit halves the victim's
+        /// armor first.
+        /// </summary>
         public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false,
             bool isExecute = false, bool halvesArmor = false)
         {
-            int amount = MitigatedDamage(victim, baseDamage, type, isCrit, halvesArmor);
+            int amount = MitigatedDamage(victim, ClassDamage.Adjust(state, source, victim, baseDamage), type, isCrit, halvesArmor);
             damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false));
         }
 
@@ -55,9 +60,21 @@ namespace Autobattler.Simulation
             summons.Add(new SummonEntry(source, unit));
         }
 
-        public void AddHeal(BattleUnit source, BattleUnit target, int amount)
+        /// <summary>Queues healing; <paramref name="isMove"/> marks a move's heal (not an aura, lifesteal or gear), for a Cleric's overflow.</summary>
+        public void AddHeal(BattleUnit source, BattleUnit target, int amount, bool isMove = false)
         {
-            heals.Add(new HealEntry(source, target, amount));
+            heals.Add(new HealEntry(source, target, amount, isMove));
+        }
+
+        /// <summary>Heals at once, with the usual healing cuts and a Healed event for the HP restored; anything past full HP is lost.</summary>
+        public void HealNow(BattleUnit source, BattleUnit target, int amount)
+        {
+            int restored = Math.Min(HealingReceived(target, amount), target.MaxHp - target.Hp);
+            if (restored > 0)
+            {
+                target.Hp += restored;
+                state.Emit(BattleEvent.Healed(state.Tick, target.Id, source.Id, restored));
+            }
         }
 
         public void AddShield(BattleUnit source, BattleUnit target, int amount)
@@ -226,7 +243,7 @@ namespace Autobattler.Simulation
             {
                 int healed = Math.Min(HealingReceived(target, HollowRites.SaveHeal(target)), target.MaxHp - target.Hp);
                 target.Hp += healed;
-                state.Emit(BattleEvent.Saved(state.Tick, target.Id, target.Id, healed));
+                state.Emit(BattleEvent.Saved(state.Tick, target.Id, target.Id, healed, isHollowSave: true));
             }
             else if (ward != null)
             {
@@ -240,6 +257,10 @@ namespace Autobattler.Simulation
             {
                 target.KilledBy ??= entry.Source;
                 StealOnKill(entry, target);
+                if (!entry.IsThorns && !entry.IsPulse)
+                {
+                    RogueAmbush.OnKillingBlow(state, this, entry.Source, target);
+                }
             }
 
             if (absorbed > 0 && target.Shield == 0)
@@ -407,21 +428,28 @@ namespace Autobattler.Simulation
                     state.Emit(BattleEvent.Healed(state.Tick, entry.Target.Id, entry.Source.Id, restored));
                 }
 
-                ShieldOverflow(entry, received - Math.Max(restored, 0));
+                int overflow = received - Math.Max(restored, 0);
+                if (!ShieldOverflow(entry, overflow) && entry.IsMove)
+                {
+                    ClericGrace.OnMoveOverflow(state, this, entry.Source, entry.Target, overflow);
+                }
             }
 
             heals.Clear();
         }
 
-        /// <summary>Healing past full HP from a move with the overflow rider becomes a shield from the healer.</summary>
-        private void ShieldOverflow(HealEntry entry, int overflow)
+        /// <summary>Healing past full HP from a move with the overflow rider becomes a shield from the healer; true when it did.</summary>
+        private bool ShieldOverflow(HealEntry entry, int overflow)
         {
             AbilityDefinition ability = entry.Source.Ability;
             if (overflow > 0 && entry.Target.Hp > 0 && ability != null && ability.Rider == AbilityRider.OverflowShield)
             {
                 entry.Target.AddShield(overflow, state.Tick, entry.Source);
                 state.Emit(BattleEvent.ShieldApplied(state.Tick, entry.Target.Id, entry.Source.Id, overflow));
+                return true;
             }
+
+            return false;
         }
 
         /// <summary>Healing a unit receives: halved once while it is poisoned, withered or under a healing cut. Shields are not healing and are never halved.</summary>
@@ -460,6 +488,10 @@ namespace Autobattler.Simulation
                 if (entry.Kind == StatusKind.Chill)
                 {
                     FrostbornChill.OnChillLanded(state, entry.Source, entry.Target);
+                }
+                else if (entry.Kind == StatusKind.Curse)
+                {
+                    entry.Target.Curser = entry.Source;
                 }
             }
 
@@ -550,16 +582,20 @@ namespace Autobattler.Simulation
 
         private readonly struct HealEntry
         {
-            public HealEntry(BattleUnit source, BattleUnit target, int amount)
+            public HealEntry(BattleUnit source, BattleUnit target, int amount, bool isMove)
             {
                 Source = source;
                 Target = target;
                 Amount = amount;
+                IsMove = isMove;
             }
 
             public BattleUnit Source { get; }
             public BattleUnit Target { get; }
             public int Amount { get; }
+
+            /// <summary>A move's heal, which a Cleric's overflow acts on.</summary>
+            public bool IsMove { get; }
         }
 
         private readonly struct ShieldEntry

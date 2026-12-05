@@ -7778,6 +7778,7 @@ MonoBehaviour:
   effects: {fileID: 2099426454}
   teamAColor: {r: 0.3, g: 0.55, b: 1, a: 1}
   teamBColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  thornbush: {fileID: 11400000, guid: 1d18b750c436e624bb3541f6307cff5d, type: 2}
 --- !u!4 &1911225617
 Transform:
   m_ObjectHideFlags: 0

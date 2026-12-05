@@ -95,7 +95,7 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Gains (or, for a negative change, loses) mana and tells it; a unit with no ability or mana bar, or mana that didn't move, tells nothing.</summary>
-        private static void ChangeMana(BattleState state, BattleUnit unit, int change)
+        public static void ChangeMana(BattleState state, BattleUnit unit, int change)
         {
             int before = unit.Mana;
             if (change >= 0)

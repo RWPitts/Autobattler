@@ -88,7 +88,7 @@ namespace Autobattler.Simulation
 
         private static bool IsReached(BattleUnit unit, BattleUnit target)
         {
-            return target != null && target.IsAlive && BattleGrid.Distance(unit.Cell, target.Cell) <= unit.Definition.AttackRange;
+            return target != null && target.IsAlive && BattleGrid.Distance(unit.Cell, target.Cell) <= unit.AttackRange;
         }
 
         private static void PickRaidTarget(BattleState state, BattleUnit unit)

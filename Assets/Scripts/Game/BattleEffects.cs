@@ -477,11 +477,11 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Wither, haste and the trait statuses (chill, charm, speed burst) have no look yet: they show nothing.</summary>
+        /// <summary>Wither, haste and the trait statuses (chill, charm, speed burst, curse, stealth) have no look yet: they show nothing.</summary>
         private static bool HasLook(StatusKind kind)
         {
             return kind != StatusKind.Wither && kind != StatusKind.Haste && kind != StatusKind.Chill && kind != StatusKind.Charm
-                && kind != StatusKind.SpeedBurst;
+                && kind != StatusKind.SpeedBurst && kind != StatusKind.Curse && kind != StatusKind.Stealth;
         }
 
         private Color StatusColor(StatusKind kind)

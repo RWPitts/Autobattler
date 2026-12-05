@@ -4,13 +4,13 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// Picks targets. Every tie ends in forward rank (relative to the unit looking) and then absolute column, so
-    /// mirrored setups pick mirrored targets.
+    /// mirrored setups pick mirrored targets. No target search finds a Stealthed unit (see <see cref="RogueAmbush"/>).
     /// </summary>
     internal static class Targeting
     {
         /// <summary>
-        /// Keeps the current target while it lives; otherwise takes the nearest enemy. A Deadeye instead takes the weakest
-        /// enemy it can shoot whenever there is one (see <see cref="FindDeadeyeTarget"/>).
+        /// Keeps the current target while it lives and isn't Stealthed; otherwise takes the nearest enemy. A Deadeye instead takes the
+        /// weakest enemy it can shoot whenever there is one (see <see cref="FindDeadeyeTarget"/>).
         /// </summary>
         public static BattleUnit EnsureTarget(BattleState state, BattleUnit unit)
         {
@@ -24,12 +24,18 @@ namespace Autobattler.Simulation
                 }
             }
 
-            if (unit.Target == null || !unit.Target.IsAlive)
+            if (unit.Target == null || !IsTargetableEnemy(state, unit, unit.Target))
             {
                 unit.Target = FindNearestEnemy(state, unit);
             }
 
             return unit.Target;
+        }
+
+        /// <summary>A living enemy of the unit that may be targeted: not Stealthed.</summary>
+        private static bool IsTargetableEnemy(BattleState state, BattleUnit unit, BattleUnit candidate)
+        {
+            return candidate.IsAlive && candidate.Team != unit.Team && !RogueAmbush.IsHidden(state, candidate);
         }
 
         /// <summary>The nearest enemy by Chebyshev distance; ties go to the front-most row, then the lowest column.</summary>
@@ -40,7 +46,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team)
+                if (!IsTargetableEnemy(state, unit, candidate))
                 {
                     continue;
                 }
@@ -83,7 +89,10 @@ namespace Autobattler.Simulation
             return IsInRange(unit, target) || (PassiveFamily.SpotsOwnLane(unit.Definition.Passive) && target.Cell.Column == unit.Cell.Column);
         }
 
-        /// <summary>The nearest living enemy of the shooter standing behind the target in the target's lane, seen from the shooter; null when there is none.</summary>
+        /// <summary>
+        /// The nearest living enemy of the shooter standing behind the target in the target's lane, seen from the shooter; null when
+        /// there is none. A pierce is area damage, not a target: a Stealthed unit can be found.
+        /// </summary>
         public static BattleUnit FindBehindInLane(BattleState state, BattleUnit shooter, BattleUnit target)
         {
             int targetRank = BattleGrid.ForwardRank(shooter.Team, target.Cell);
@@ -116,7 +125,7 @@ namespace Autobattler.Simulation
 
         private static bool IsInRange(BattleUnit unit, BattleUnit candidate)
         {
-            return BattleGrid.Distance(unit.Cell, candidate.Cell) <= unit.Definition.AttackRange;
+            return BattleGrid.Distance(unit.Cell, candidate.Cell) <= unit.AttackRange;
         }
 
         /// <summary>Which enemies a weakest-enemy search looks at (an enum, not a delegate, so the per-tick search allocates nothing).</summary>
@@ -147,7 +156,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team || !Accepts(unit, candidate, among))
+                if (!IsTargetableEnemy(state, unit, candidate) || !Accepts(unit, candidate, among))
                 {
                     continue;
                 }
@@ -168,7 +177,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team)
+                if (!IsTargetableEnemy(state, unit, candidate))
                 {
                     continue;
                 }
@@ -201,7 +210,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team || !moveCheck(candidate))
+                if (!IsTargetableEnemy(state, unit, candidate) || !moveCheck(candidate))
                 {
                     continue;
                 }
@@ -222,7 +231,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team == unit.Team || candidate.Cell.Column != unit.Cell.Column)
+                if (!IsTargetableEnemy(state, unit, candidate) || candidate.Cell.Column != unit.Cell.Column)
                 {
                     continue;
                 }
@@ -281,19 +290,25 @@ namespace Autobattler.Simulation
             return FindMostHurtAlly(state, unit, false);
         }
 
+        /// <summary>The most-hurt living ally other than <paramref name="besides"/>, chosen as <see cref="FindMostHurtAlly(BattleState, BattleUnit)"/> does.</summary>
+        public static BattleUnit FindMostHurtAllyBesides(BattleState state, BattleUnit unit, BattleUnit besides)
+        {
+            return FindMostHurtAlly(state, unit, false, besides);
+        }
+
         /// <summary>The most-hurt ally standing in the unit's team's back row; with none hurt there, the most-hurt ally anywhere.</summary>
         public static BattleUnit FindMostHurtBackRowAlly(BattleState state, BattleUnit unit)
         {
             return FindMostHurtAlly(state, unit, true) ?? FindMostHurtAlly(state, unit, false);
         }
 
-        private static BattleUnit FindMostHurtAlly(BattleState state, BattleUnit unit, bool backRowOnly)
+        private static BattleUnit FindMostHurtAlly(BattleState state, BattleUnit unit, bool backRowOnly, BattleUnit besides = null)
         {
             BattleUnit best = null;
 
             foreach (BattleUnit candidate in state.Units)
             {
-                if (!candidate.IsAlive || candidate.Team != unit.Team || candidate.Hp >= candidate.MaxHp
+                if (!candidate.IsAlive || candidate.Hp <= 0 || candidate == besides || candidate.Team != unit.Team || candidate.Hp >= candidate.MaxHp
                     || (backRowOnly && !BackRowWatch.IsInBackRow(unit.Team, candidate.Cell)))
                 {
                     continue;

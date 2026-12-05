@@ -42,19 +42,21 @@ namespace Autobattler.Simulation
     /// no Thorns).</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
-    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze, hex, wither, haste, chill, charm or speed burst) for Amount ticks from OtherUnitId.</item>
+    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze, hex, wither, haste, chill, charm, speed burst, curse or stealth) for Amount ticks from OtherUnitId.</item>
     /// <item>StatusEnded: Status wears off UnitId.</item>
     /// <item>ShieldApplied: UnitId gets a shield of Amount from OtherUnitId.</item>
     /// <item>ShieldEnded: the shield fades from UnitId with Amount of it unspent (a shield used up by hits ends with no event).</item>
     /// <item>Guarded: UnitId, a Guard, takes Amount of the hit aimed at OtherUnitId. The two Damaged events of the split come first.</item>
     /// <item>Saved: UnitId would have fallen and lives at 1 HP, healed by Amount (HP restored) from OtherUnitId's Death Ward
-    /// (OtherUnitId is UnitId itself for an Undying Rage, which heals nothing).</item>
+    /// (OtherUnitId is UnitId itself for an Undying Rage, which heals nothing). IsHollowSave marks a Hollow (4) save instead: OtherUnitId is
+    /// UnitId itself and no Death Ward was spent.</item>
     /// <item>RageStarted, RageEnded: UnitId starts or stops raging: it drops below half HP or climbs back, a War Cry next to it
     /// starts or stops, or a Blood Bond's timed rage starts or runs out.</item>
     /// <item>PoisonApplied: UnitId is poisoned by OtherUnitId for Amount ticks (a poison already on it is replaced). Each pulse is a
     /// Damaged event with IsPoison, from the poisoner; PoisonEnded: the poison wears off UnitId (a unit that dies ends it with no event).</item>
     /// <item>Summoned: UnitId is a new unit (a treant) that OtherUnitId grew on the cell To, with Amount max HP. Its id comes after every
-    /// unit placed before the fight. A cast that finds no empty cell grows nothing and has no Summoned event.</item>
+    /// unit placed before the fight. A cast that finds no empty cell grows nothing and has no Summoned event. IsThornbush marks the
+    /// thornbush a fallen Druid leaves on its own cell (OtherUnitId is the Druid): a blocker that never acts.</item>
     /// <item>ChargeStarted: UnitId (a Raider) starts its charge from From toward To, the cell it means to stop on, taking Amount ticks per
     /// step. Each step of it is a Moved event with Amount set to those ticks.</item>
     /// <item>ChargeEnded: UnitId's charge is over, on the cell To (it arrived, or something stood in its way).</item>
@@ -99,6 +101,8 @@ namespace Autobattler.Simulation
             bool isExecute = false,
             bool isPoison = false,
             bool isBurn = false,
+            bool isHollowSave = false,
+            bool isThornbush = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -117,6 +121,8 @@ namespace Autobattler.Simulation
             IsExecute = isExecute;
             IsPoison = isPoison;
             IsBurn = isBurn;
+            IsHollowSave = isHollowSave;
+            IsThornbush = isThornbush;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -149,6 +155,12 @@ namespace Autobattler.Simulation
 
         /// <summary>Damaged only: a poison or burn pulse, which is not a hit (no mana, no Guard, no Thorns).</summary>
         public bool IsPulse => IsPoison || IsBurn;
+
+        /// <summary>Saved only: a Hollow (4) save, which no Death Ward gave.</summary>
+        public bool IsHollowSave { get; }
+
+        /// <summary>Summoned only: a Druid's thornbush, not its summoner's own summon.</summary>
+        public bool IsThornbush { get; }
 
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
@@ -208,9 +220,9 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.Guarded, guardId, allyId, amount);
         }
 
-        internal static BattleEvent Saved(int tick, int unitId, int wardId, int healed)
+        internal static BattleEvent Saved(int tick, int unitId, int wardId, int healed, bool isHollowSave = false)
         {
-            return new BattleEvent(tick, BattleEventType.Saved, unitId, wardId, healed);
+            return new BattleEvent(tick, BattleEventType.Saved, unitId, wardId, healed, isHollowSave: isHollowSave);
         }
 
         internal static BattleEvent RageStarted(int tick, int unitId)
@@ -243,9 +255,9 @@ namespace Autobattler.Simulation
             return new BattleEvent(tick, BattleEventType.BurnEnded, unitId);
         }
 
-        internal static BattleEvent Summoned(int tick, int unitId, int summonerId, Cell cell, int maxHp)
+        internal static BattleEvent Summoned(int tick, int unitId, int summonerId, Cell cell, int maxHp, bool isThornbush = false)
         {
-            return new BattleEvent(tick, BattleEventType.Summoned, unitId, summonerId, maxHp, fromCell: cell, toCell: cell);
+            return new BattleEvent(tick, BattleEventType.Summoned, unitId, summonerId, maxHp, isThornbush: isThornbush, fromCell: cell, toCell: cell);
         }
 
         internal static BattleEvent ChargeStarted(int tick, int unitId, Cell fromCell, Cell stopCell, int stepTicks)

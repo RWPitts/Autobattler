@@ -82,6 +82,8 @@ namespace Autobattler.Simulation
             caster.ResetMana();
             caster.AttackCooldown = caster.AttackIntervalAt(state.Tick);
             WatchForRecast(caster, target);
+            WizardFocus.OnCast(state, caster);
+            WarlockCurse.OnCast(state, effects, caster, target);
 
             foreach (AbilityEffect effect in caster.Ability.Effects)
             {
@@ -93,7 +95,7 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Heal:
                         foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
-                            effects.AddHeal(caster, ally, caster.MoveAmount(effect.Amount));
+                            effects.AddHeal(caster, ally, caster.MoveAmount(effect.Amount), isMove: true);
                         }
 
                         break;
@@ -211,7 +213,7 @@ namespace Autobattler.Simulation
 
         private static BattleUnit CurrentTargetInRange(BattleUnit caster)
         {
-            bool inRange = BattleGrid.Distance(caster.Cell, caster.Target.Cell) <= caster.Definition.AttackRange;
+            bool inRange = BattleGrid.Distance(caster.Cell, caster.Target.Cell) <= caster.AttackRange;
             return inRange ? caster.Target : null;
         }
 

@@ -13,7 +13,7 @@ namespace Autobattler.Simulation
         private static readonly StatusKind[] ALL_STATUS_KINDS =
         {
             StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste, StatusKind.Chill,
-            StatusKind.Charm, StatusKind.SpeedBurst
+            StatusKind.Charm, StatusKind.SpeedBurst, StatusKind.Curse, StatusKind.Stealth
         };
 
         private readonly BattleState state;
@@ -34,6 +34,8 @@ namespace Autobattler.Simulation
             CastTriggers.CheckFightStart(state);
             GearTriggers.CheckFightStart(state, pending);
             StormbornSurge.CheckFightStart(state, pending);
+            PaladinVow.CheckFightStart(state, pending);
+            WizardFocus.CheckFightStart(state);
         }
 
         /// <summary>Plays a whole fight.</summary>
@@ -124,7 +126,8 @@ namespace Autobattler.Simulation
         {
             UnitDefinition definition = attacker.Definition;
             attacker.BasicAttackCount++;
-            bool isCrit = attacker.CritEvery > 0 && attacker.BasicAttackCount % attacker.CritEvery == 0;
+            bool isFirstAttack = RogueAmbush.IsFirstAttack(state, attacker, target);
+            bool isCrit = isFirstAttack || (attacker.CritEvery > 0 && attacker.BasicAttackCount % attacker.CritEvery == 0);
 
             bool isBackstab = AttackPassives.IsBackstab(attacker, target);
             bool isExecute = PassiveRules.IsDeadeyeExecute(attacker, target);
@@ -180,10 +183,12 @@ namespace Autobattler.Simulation
             }
         }
 
+        /// <summary>Units at 0 HP or below fall. A thornbush grown here is added to the units as they are walked, and stands at full HP.</summary>
         private void ResolveDeaths()
         {
-            foreach (BattleUnit unit in state.Units)
+            for (int i = 0; i < state.Units.Count; i++)
             {
+                BattleUnit unit = state.Units[i];
                 if (unit.IsAlive && unit.Hp <= 0)
                 {
                     unit.MarkDead();
@@ -193,6 +198,8 @@ namespace Autobattler.Simulation
                     RageRules.CheckFallen(state, unit);
                     EmberbornFlames.OnFallen(state, pending, unit);
                     HollowRites.OnFallen(state, pending);
+                    WarlockCurse.OnFallen(state, pending, unit);
+                    DruidThornbush.OnFallen(state, unit);
                 }
             }
         }

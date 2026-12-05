@@ -19,6 +19,7 @@ namespace Autobattler.Simulation
             AddTeam(Team.TeamB, teamB, nextId);
             teamATraits = TraitCounts.For(teamA);
             teamBTraits = TraitCounts.For(teamB);
+            RangerAim.GiveRangeBonus(this);
         }
 
         private readonly TraitCounts teamATraits;
@@ -48,18 +49,30 @@ namespace Autobattler.Simulation
             return unit.Definition.Origin == origin && TraitsOf(unit.Team).HasOrigin(origin, breakpoint);
         }
 
+        /// <summary>
+        /// Whether the unit has the class (see <see cref="ClassIds"/>) and its team reaches the breakpoint. A unit grown in the fight
+        /// never counts toward a class and never gets its effect, even with a class of its own (a treant is a Druid).
+        /// </summary>
+        public bool HasClassTrait(BattleUnit unit, int classId, int breakpoint)
+        {
+            return unit.Summoner == null && unit.Definition.ClassId == classId && TraitsOf(unit.Team).HasClass(classId, breakpoint);
+        }
+
         public void Emit(BattleEvent battleEvent)
         {
             Events.Add(battleEvent);
         }
 
-        /// <summary>Puts a new unit on the board mid-fight, with the next unit id, and tells the event list. The cell must be free.</summary>
-        public BattleUnit AddSummoned(BattleUnit summoner, UnitDefinition definition, Cell cell)
+        /// <summary>
+        /// Puts a new unit on the board mid-fight, with the next unit id, and tells the event list. The cell must be free. A thornbush
+        /// (see <see cref="DruidThornbush"/>) is a blocker: it never acts.
+        /// </summary>
+        public BattleUnit AddSummoned(BattleUnit summoner, UnitDefinition definition, Cell cell, bool isThornbush = false)
         {
-            var unit = new BattleUnit(Units.Count, summoner.Team, new UnitPlacement(definition, summoner.Rank, cell), summoner);
+            var unit = new BattleUnit(Units.Count, summoner.Team, new UnitPlacement(definition, summoner.Rank, cell), summoner) { IsBlocker = isThornbush };
             Units.Add(unit);
             Grid.Place(unit);
-            Emit(BattleEvent.Summoned(Tick, unit.Id, summoner.Id, cell, unit.MaxHp));
+            Emit(BattleEvent.Summoned(Tick, unit.Id, summoner.Id, cell, unit.MaxHp, isThornbush));
             return unit;
         }
 
