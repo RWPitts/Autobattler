@@ -18,6 +18,32 @@ namespace Autobattler
         public float ShakePixels => shakePixels;
     }
 
+    /// <summary>How the traits panel answers when a trait reaches a new breakpoint: its row swells and the new breakpoint's chip pops and glows.</summary>
+    [Serializable]
+    public sealed class TraitFeedbackSettings
+    {
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the row of a trait that reached a new breakpoint takes to swell and settle.")]
+        private float rowPulseSeconds = 0.35f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger the row swells at the top of its pulse.")]
+        private float rowPulseScale = 1.12f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the newly reached breakpoint's chip takes to pop in.")]
+        private float chipPopSeconds = 0.35f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger than its size the newly reached chip swells before it settles.")]
+        private float chipPopOvershoot = 1.7f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the newly reached chip keeps its bright glow.")]
+        private float chipGlowSeconds = 0.9f;
+
+        public float RowPulseSeconds => rowPulseSeconds;
+        public float RowPulseScale => rowPulseScale;
+        public float ChipPopSeconds => chipPopSeconds;
+        public float ChipPopOvershoot => chipPopOvershoot;
+        public float ChipGlowSeconds => chipGlowSeconds;
+    }
+
     /// <summary>How gear answers on the prep screen: pictures flying to their new place, pops, the sale's gold and the gear shop's cards.</summary>
     [Serializable]
     public sealed class GearFeedbackSettings
@@ -121,6 +147,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Gear: buying, equipping, taking off, selling, and the gear shop's Reroll and Freeze.")]
         private GearFeedbackSettings gear = new GearFeedbackSettings();
 
+        [SerializeField, Tooltip("A trait reaching a new breakpoint on the traits panel.")]
+        private TraitFeedbackSettings traits = new TraitFeedbackSettings();
+
         public GoldCounterSettings Gold => gold;
         public XpBarSettings Xp => xp;
         public PlacementSettings Placement => placement;
@@ -132,5 +161,6 @@ namespace Autobattler
         public HeartsFeedbackSettings Hearts => hearts;
         public DiceFeedbackSettings Dice => dice;
         public GearFeedbackSettings Gear => gear;
+        public TraitFeedbackSettings Traits => traits;
     }
 }

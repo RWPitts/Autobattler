@@ -1062,7 +1062,7 @@
 .targets-button {
     position: absolute;
     left: 40px;
-    top: 500px;
+    top: 650px;
     width: 300px;
     height: 60px;
     margin: 0;
@@ -1486,4 +1486,187 @@
     border-width: 2px;
     border-color: var(--ink);
     border-radius: 8px;
+}
+
+/* The traits panel: left of the board, one row per trait on it, a chip per breakpoint */
+
+.traits-panel {
+    position: absolute;
+    left: 40px;
+    top: 110px;
+    width: 300px;
+    padding: 8px 10px 10px 10px;
+    display: none;
+    background-color: var(--panel-deep);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.traits-panel__title {
+    margin: 0 0 4px 2px;
+    padding: 0;
+    font-size: 22px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-title);
+}
+
+.trait-row {
+    flex-direction: row;
+    align-items: center;
+    height: 32px;
+    margin-top: 2px;
+    padding: 0 4px;
+    border-radius: 8px;
+}
+
+.trait-row:hover {
+    background-color: var(--button);
+}
+
+.trait-row--dim {
+    opacity: 0.55;
+}
+
+.trait-row__swatch {
+    width: 8px;
+    height: 22px;
+    margin: 0 8px 0 0;
+    border-width: 0;
+    border-radius: 4px;
+}
+
+.trait-row__swatch--origin {
+    width: 12px;
+    height: 12px;
+    margin-left: -2px;
+    margin-right: 6px;
+    rotate: 45deg;
+    border-radius: 2px;
+    background-color: var(--cream-2);
+}
+
+.trait-row__name {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: var(--cream);
+    -unity-font-definition: var(--font-strong);
+}
+
+.trait-row__count {
+    width: 28px;
+    margin: 0 6px 0 0;
+    padding: 0;
+    font-size: 20px;
+    -unity-text-align: middle-right;
+    color: var(--cream);
+    -unity-font-definition: var(--font-strong);
+}
+
+.trait-row__chips {
+    flex-direction: row;
+}
+
+.trait-chip {
+    width: 26px;
+    height: 26px;
+    margin: 0 0 0 4px;
+    padding: 0;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+    color: var(--text-light-2);
+    border-width: 2px;
+    border-color: var(--text-light-3);
+    border-radius: 7px;
+    -unity-font-definition: var(--font-strong);
+    transition-property: background-color, border-color;
+    transition-duration: 0.3s, 0.3s;
+}
+
+.trait-chip--reached {
+    color: var(--ink);
+    background-color: var(--gold);
+    border-color: var(--gold-dark);
+}
+
+.trait-chip--next {
+    color: var(--gold-hi);
+    border-color: var(--gold-hi);
+}
+
+.trait-chip--later {
+    color: var(--text-light-3);
+}
+
+.trait-chip--out {
+    color: rgba(255, 241, 214, 0.3);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.trait-chip--glow {
+    background-color: var(--gold-hi);
+    border-color: var(--cream);
+    transition-duration: 0s, 0s;
+}
+
+/* The hover box beside the traits panel: the trait under the pointer explained */
+
+.trait-hover {
+    position: absolute;
+    left: 350px;
+    width: 276px;
+    padding: 8px 12px 10px 12px;
+    display: none;
+    background-color: var(--cream);
+    border-width: 3px;
+    border-bottom-width: 6px;
+    border-color: var(--ink);
+    border-radius: 12px;
+}
+
+.trait-hover__name {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+}
+
+.trait-hover__counting {
+    margin: 2px 0 4px 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 17px;
+    color: var(--text-ink-2);
+    -unity-font-definition: var(--font-body);
+}
+
+.trait-hover__line {
+    margin: 4px 0 0 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 18px;
+    color: var(--text-ink-2);
+    -unity-font-definition: var(--font-body);
+}
+
+.trait-hover__line--reached {
+    color: var(--ink);
+    -unity-font-definition: var(--font-strong);
+}
+
+.trait-hover__line--out {
+    color: rgba(90, 77, 99, 0.5);
+}
+
+.trait-hover__out {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    -unity-font-style: italic;
+    color: rgba(90, 77, 99, 0.6);
+    -unity-font-definition: var(--font-body);
 }

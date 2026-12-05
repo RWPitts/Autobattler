@@ -152,7 +152,7 @@ namespace Autobattler
             UnitIcons.ShowShape(icon, unit.Sprite, unit.Tint);
             UnitIcons.ShowRank(rankBadge, rank);
             nameLabel.text = GameText.Get(definition.Name);
-            classLabel.text = ClassText.NameOf((UnitClass)definition.ClassId);
+            classLabel.text = TraitText.CardLine(definition.Origin, (UnitClass)definition.ClassId, GameText.Get);
             rankLabel.text = GameText.Format("inspector.rank", rank);
             ShowXp(unit);
 

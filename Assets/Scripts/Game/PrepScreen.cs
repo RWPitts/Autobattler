@@ -1,4 +1,5 @@
 using Autobattler.Run;
+using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -7,7 +8,7 @@ namespace Autobattler
     /// <summary>
     /// The prep half of the battle screen (Prep.uxml): shows it during prep and hides it for the fight, and wires its
     /// parts together: the top bar, the prep row (dice, gear shop, Buy XP), the bench and the Armory, the unit list, the
-    /// inspector, the drag controls (units and gear), the toast and the feedback (juice). It redraws them all whenever the prep state, the phase or the selection changes.
+    /// inspector, the traits panel, the drag controls (units and gear), the toast and the feedback (juice). It redraws them all whenever the prep state, the phase or the selection changes.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
     public sealed class PrepScreen : MonoBehaviour
@@ -82,6 +83,8 @@ namespace Autobattler
         private PromotionBadges badges;
         private PromotionTeaching teaching;
         private DiceComboTips comboTips;
+        private TraitsPanel traitsPanel;
+        private TraitReach traitReach;
 
         private void Start()
         {
@@ -126,6 +129,8 @@ namespace Autobattler
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
             targetsToggle = new TargetsToggle(root, focus);
+            traitReach = TraitReach.FromCatalog(loop.Catalog, state.Classes);
+            traitsPanel = new TraitsPanel(root, sounds, feedbackSettings.Traits);
 
             var slotViews = new SlotViews(board, bench, boardView, feedbackSettings.Placement);
             var gearFeedback = new GearFeedback(party, effects, gearPictures, armory, slotViews, unitList, sounds, feedbackSettings.Gear);
@@ -211,6 +216,7 @@ namespace Autobattler
             {
                 popup.Close();
                 gearTooltip.Hide();
+                traitsPanel.HideHover();
             }
 
             root.style.display = isPrep ? DisplayStyle.Flex : DisplayStyle.None;
@@ -221,6 +227,7 @@ namespace Autobattler
             {
                 threatLine.Show(loop.Threat);
                 diceTray.StartPrep();
+                traitsPanel.Forget();
                 Refresh();
                 feedback.PrepShown();
             }
@@ -239,7 +246,15 @@ namespace Autobattler
             RefreshSelectionMarker();
             RefreshHint();
             badges.Refresh();
+            RefreshTraits();
             TryTeach();
+        }
+
+        /// <summary>Redraws the traits panel from the board; a new breakpoint is celebrated only during prep.</summary>
+        private void RefreshTraits()
+        {
+            TeamSetup team = loop.State.BuildTeam(loop.Catalog.DefinitionOf);
+            traitsPanel.Refresh(TraitList.Build(team, traitReach), loop.Phase == BattlePhase.Prep);
         }
 
         /// <summary>Opens the choice by itself the first time ever a unit may pick its branch during prep, so the player learns it exists.</summary>

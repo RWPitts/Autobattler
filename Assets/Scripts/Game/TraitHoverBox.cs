@@ -1,0 +1,85 @@
+using UnityEngine.UIElements;
+
+namespace Autobattler
+{
+    /// <summary>
+    /// The box beside the traits panel that explains the trait under the pointer: its name and count, the board units
+    /// that count, and each breakpoint's effect (lit when reached, grey with "Out of reach this run" when the run can't).
+    /// </summary>
+    public sealed class TraitHoverBox
+    {
+        private const string LINE_CLASS = "trait-hover__line";
+        private const string LINE_REACHED_CLASS = "trait-hover__line--reached";
+        private const string LINE_OUT_CLASS = "trait-hover__line--out";
+        private const string OUT_NOTE_CLASS = "trait-hover__out";
+
+        private readonly VisualElement box;
+        private readonly VisualElement layer;
+        private readonly Label nameLabel;
+        private readonly Label countingLabel;
+        private readonly VisualElement lines;
+
+        public TraitHoverBox(VisualElement root)
+        {
+            layer = root;
+            box = root.Q("trait-hover");
+            nameLabel = box.Q<Label>("trait-hover-name");
+            countingLabel = box.Q<Label>("trait-hover-counting");
+            lines = box.Q("trait-hover-lines");
+            Hide();
+        }
+
+        /// <summary>The trait shown, or null while the box is hidden.</summary>
+        public Trait? Shown { get; private set; }
+
+        /// <summary>Shows a row's trait, level with <paramref name="row"/> (its element on the panel).</summary>
+        public void Show(TraitRow data, VisualElement row)
+        {
+            Shown = data.Trait;
+            nameLabel.text = GameText.Format("trait.hover_title", TraitText.NameOf(data.Trait), data.Count);
+            countingLabel.text = GameText.Format("trait.counting", UnitNames(data));
+            lines.Clear();
+            for (int i = 0; i < data.States.Count; i++)
+            {
+                AddLine(data.Trait, i, data.States[i]);
+            }
+
+            box.style.top = row.worldBound.y - layer.worldBound.y;
+            box.style.display = DisplayStyle.Flex;
+        }
+
+        public void Hide()
+        {
+            Shown = null;
+            box.style.display = DisplayStyle.None;
+        }
+
+        private void AddLine(Trait trait, int index, BreakpointState state)
+        {
+            string effect = GameText.Format("trait.breakpoint_line", trait.Breakpoint(index), TraitText.BreakpointLine(trait, index));
+            var line = new Label(effect) { pickingMode = PickingMode.Ignore };
+            line.AddToClassList(LINE_CLASS);
+            line.EnableInClassList(LINE_REACHED_CLASS, state == BreakpointState.Reached);
+            line.EnableInClassList(LINE_OUT_CLASS, state == BreakpointState.OutOfReach);
+            lines.Add(line);
+            if (state == BreakpointState.OutOfReach)
+            {
+                var note = new Label(GameText.Get("trait.out_of_reach")) { pickingMode = PickingMode.Ignore };
+                note.AddToClassList(OUT_NOTE_CLASS);
+                lines.Add(note);
+            }
+        }
+
+        private static string UnitNames(TraitRow data)
+        {
+            string names = string.Empty;
+            for (int i = 0; i < data.UnitNameKeys.Count; i++)
+            {
+                string name = GameText.Get(data.UnitNameKeys[i]);
+                names = i == 0 ? name : GameText.Format("trait.name_join", names, name);
+            }
+
+            return names;
+        }
+    }
+}

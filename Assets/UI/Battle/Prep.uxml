@@ -19,6 +19,15 @@
         </ui:VisualElement>
         <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
         <ui:Button name="targets-button" class="targets-button" />
+        <ui:VisualElement name="traits-panel" class="traits-panel">
+            <ui:Label name="traits-title" class="traits-panel__title" picking-mode="Ignore" />
+            <ui:VisualElement name="traits-rows" class="traits-rows" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="trait-hover" class="trait-hover" picking-mode="Ignore">
+            <ui:Label name="trait-hover-name" class="trait-hover__name" picking-mode="Ignore" />
+            <ui:Label name="trait-hover-counting" class="trait-hover__counting" picking-mode="Ignore" />
+            <ui:VisualElement name="trait-hover-lines" class="trait-hover__lines" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Instance template="UnitList" class="party-layer" picking-mode="Ignore" />
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />

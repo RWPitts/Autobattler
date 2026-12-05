@@ -81,7 +81,10 @@ namespace Autobattler
         // Gear: a clink when a piece goes on a unit, a softer one when it comes off, and the blacksmith's anvil.
         GearEquip,
         GearUnequip,
-        Anvil
+        Anvil,
+
+        // Traits: a short chime when a trait reaches a new breakpoint on the prep screen.
+        TraitChime
     }
 
     /// <summary>

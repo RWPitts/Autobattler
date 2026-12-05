@@ -660,3 +660,38 @@ unitlist.empty,No units on the board yet
 shop.reroll,Reroll
 shop.freeze,Freeze
 shop.unfreeze,Unfreeze
+trait.panel_title,Traits
+trait.hover_title,{0} ({1})
+trait.counting,Counting: {0}
+trait.out_of_reach,Out of reach this run
+trait.breakpoint_line,({0}) {1}
+trait.card_line,{0} {1}
+trait.radiant.small,"Each second, allies next to a Radiant unit heal {0}% of max HP"
+trait.radiant.full,"Heals {0}% instead, and reaches {1} cells"
+trait.frostborn.small,Enemies that hit them are Chilled for {0} s (attacks {1}% slower)
+trait.frostborn.full,An enemy Chilled {0} times in a row is frozen for {1} s
+trait.emberborn.small,Attacks and moves set targets Burning ({0} a pulse at rank 1)
+trait.emberborn.full,"A Burning enemy that falls bursts, setting its neighbours Burning"
+trait.stormborn.small,A {0} s speed burst at the start of the fight (attacks and steps {1}% faster)
+trait.stormborn.full,"Every {0} attacks, lightning arcs to a second enemy for {1}% of the damage (magic)"
+trait.feyborn.small,The first hit each would take is ignored
+trait.feyborn.full,That attacker is Charmed (can't attack or cast) for {0} s
+trait.hollow.small,They heal {0}% of max HP whenever any unit falls
+trait.hollow.full,"Once a fight, the first Hollow unit to fall lives at 1 HP and heals {0}%"
+trait.paladin.small,Paladins start the fight with a shield of {0}% of max HP
+trait.paladin.full,The ally right behind each Paladin gets a shield of {0}% of its own max HP
+trait.cleric.small,A Cleric move's overhealing becomes a shield on the healed ally
+trait.cleric.full,The overhealing also heals the next most-hurt ally
+trait.druid.small,A fallen Druid leaves a thornbush with {0}% of its max HP
+trait.druid.full,The thornbush has Thorns ({0} at rank 1)
+trait.wizard.small,Wizards start the fight with {0} mana
+trait.wizard.full,Each Wizard cast gives the other Wizards {0} mana
+trait.ranger.small,Hits deal {0}% more per cell of distance beyond 1
+trait.ranger.full,+{0} range
+trait.warlock.small,A Warlock's move Curses its target for {0} s (hits on it deal {1}% more)
+trait.warlock.full,A Cursed unit that falls passes a fresh Curse to its nearest ally
+trait.barbarian.small,Hits deal {0}% more per adjacent enemy (up to {1})
+trait.barbarian.full,Hits on them deal {0}% less per adjacent enemy (up to {1})
+trait.rogue.small,The first basic attack on each new target crits
+trait.rogue.full,"After a killing blow, Stealth for {0} s: no enemy targets them"
+trait.name_join,"{0}, {1}"
