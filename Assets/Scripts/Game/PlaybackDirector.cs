@@ -8,8 +8,9 @@ namespace Autobattler
     /// <summary>
     /// Plays a finished fight's event list on the playback clock. It only reads the result and drives the views, so
     /// it can never change who wins. Events act when the clock reaches their tick; a ranged hit lands after its
-    /// projectile has flown, and a death waits for the last hit on that unit. A character's attack and cast animations
-    /// start a lead ahead of their events, so the clip's release or blow comes on the event itself. Alongside each view action it asks
+    /// projectile has flown, and a death waits for the last hit on that unit. Each character is handed its attack and
+    /// cast animations up front (<see cref="ActionWindow"/>): they start a lead ahead of their events, so the clip's
+    /// release or blow comes on the event itself. Alongside each view action it asks
     /// <see cref="BattleEffects"/> for the matching sound, numbers, particles and library effects (the units' own
     /// looks, <see cref="UnitEffects"/>), and it raises <see cref="OnFightEnded"/> when the clock reaches the
     /// FightEnded event.
@@ -22,12 +23,10 @@ namespace Autobattler
         private readonly ProjectileLauncher projectiles;
         private readonly BattleEffects effects;
         private readonly float projectileSeconds;
-        private readonly float actionLeadSeconds;
         private readonly List<ScheduledAction> scheduled = new List<ScheduledAction>();
         private readonly int[] castTicks;
         private readonly int[] rimeBurstTicks;
         private int nextEvent;
-        private int nextLookAhead;
         private int suddenDeathTick = -1;
 
         public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, IReadOnlyList<UnitEffects> looks, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds, float actionLeadSeconds)
@@ -38,7 +37,11 @@ namespace Autobattler
             this.projectiles = projectiles;
             this.effects = effects;
             this.projectileSeconds = projectileSeconds;
-            this.actionLeadSeconds = actionLeadSeconds;
+            for (int i = 0; i < views.Count; i++)
+            {
+                views[i].SetActionWindows(ActionWindow.ListFor(result.Events, i, actionLeadSeconds, views[i].HasCastAnimation));
+            }
+
             castTicks = new int[views.Count];
             Array.Fill(castTicks, -1);
             rimeBurstTicks = new int[views.Count];
@@ -51,7 +54,6 @@ namespace Autobattler
         /// <summary>Runs every event and delayed hit due by playback time <paramref name="now"/>, in time order.</summary>
         public void Advance(float now)
         {
-            LookAhead(now);
             while (true)
             {
                 float eventTime = nextEvent < result.Events.Count ? BattleTime.TickToSeconds(result.Events[nextEvent].Tick) : float.PositiveInfinity;
@@ -71,35 +73,6 @@ namespace Autobattler
                 else
                 {
                     return;
-                }
-            }
-        }
-
-        /// <summary>
-        /// Queues the start of each attack and cast animation whose window has opened by <paramref name="now"/>: the
-        /// lead before its event, but not before the fight starts.
-        /// </summary>
-        private void LookAhead(float now)
-        {
-            for (; nextLookAhead < result.Events.Count; nextLookAhead++)
-            {
-                BattleEvent battleEvent = result.Events[nextLookAhead];
-                float hitTime = BattleTime.TickToSeconds(battleEvent.Tick);
-                float startTime = ActionClipTime.StartTime(hitTime, actionLeadSeconds);
-                if (startTime > now)
-                {
-                    return;
-                }
-
-                if (battleEvent.Type == BattleEventType.Attacked)
-                {
-                    UnitView attacker = views[battleEvent.UnitId];
-                    Schedule(startTime, () => attacker.BeginAttackAnimation(startTime, hitTime));
-                }
-                else if (battleEvent.Type == BattleEventType.Cast)
-                {
-                    UnitView caster = views[battleEvent.UnitId];
-                    Schedule(startTime, () => caster.BeginCastAnimation(startTime, hitTime));
                 }
             }
         }

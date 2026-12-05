@@ -41,9 +41,7 @@ namespace Autobattler
         private ClipTiming deadClip;
         private ClipTiming attackClip;
         private ClipTiming skillClip;
-        private ClipTiming actionClip;
-        private float actionStart;
-        private float actionHitTime;
+        private readonly ActionTrack actionTrack = new ActionTrack();
         private SpriteRenderer ownShot;
         private Vector3 ownShotScale;
         private SpriteRenderer[] characterRenderers = System.Array.Empty<SpriteRenderer>();
@@ -72,7 +70,10 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Playback-clock seconds a character's attack or cast animation plays on after its hit moment (the bow's release, the blow, the spell) before it returns to idle.")]
         private float followThroughSeconds = 0.3f;
 
-        [SerializeField, Range(0f, 1f), Tooltip("Where the hit moment sits in an attack or skill clip that has no hit event (some monsters), as a share of the clip's length.")]
+        [SerializeField, Min(0f), Tooltip("When a character's next attack or cast starts within this many playback-clock seconds of its last one's follow-through ending, it holds the last pose instead of flashing back to idle.")]
+        private float holdBetweenActionsSeconds = 0.25f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Where the hit moment sits in an attack or skill clip with neither its hit event nor an unnamed event marking the strike, as a share of the clip's length.")]
         private float fallbackHitFraction = 0.55f;
 
         [SerializeField, Min(0f), Tooltip("How far a melee unit lunges toward its target, in cells.")]
@@ -130,8 +131,11 @@ namespace Autobattler
         private float leapArcHeight = 0.8f;
 
         [Header("Death")]
-        [SerializeField, Min(0.01f), Tooltip("Seconds a dying unit takes to collapse and fade out at 1x speed.")]
+        [SerializeField, Min(0.01f), Tooltip("Seconds a dying plain-shape unit (no death clip) takes to collapse and fade out at 1x speed.")]
         private float fadeSeconds = 0.4f;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds a dying character takes at 1x speed: its whole death clip (the fall, then its own ghost and fade) plays through in this time, then it is gone.")]
+        private float characterDeathSeconds = 0.8f;
 
         [SerializeField, Min(0f), Tooltip("How wide a dying unit gets as it collapses, as a multiple of its resting width.")]
         private float collapseWidth = 1.3f;
@@ -226,6 +230,9 @@ namespace Autobattler
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : body.sprite;
 
         /// <summary>The unit's own shot (a bow unit's arrow), or null when it has none and fires the plain dot.</summary>
+        /// <summary>Whether the character has a Skill clip to play on its casts; without one a cast only pulses and glows.</summary>
+        public bool HasCastAnimation => skillClip.Exists;
+
         public Sprite ShotSprite => ownShot != null ? ownShot.sprite : null;
 
         /// <summary>The world scale of the unit's own shot, as it sits in the character's hand.</summary>
@@ -368,7 +375,7 @@ namespace Autobattler
             moveFrom = moveTo = startPosition;
             moveSeconds = 0f;
             isMoving = false;
-            actionClip = default;
+            actionTrack.Clear();
 
             gameObject.SetActive(!startsHidden);
             bars.gameObject.SetActive(true);
@@ -471,19 +478,12 @@ namespace Autobattler
         }
 
         /// <summary>
-        /// A character's attack animation, from <paramref name="startTime"/>, timed so the clip's release or blow comes
-        /// at <paramref name="hitTime"/>; it plays on for the follow-through, then the unit returns to idle. A new one
-        /// restarts the clip.
+        /// The character's attack and cast animations for this fight, each timed so the clip's release or blow comes at
+        /// its hit; after the follow-through the unit returns to idle.
         /// </summary>
-        public void BeginAttackAnimation(float startTime, float hitTime)
+        public void SetActionWindows(IReadOnlyList<ActionWindow> windows)
         {
-            BeginAction(attackClip, startTime, hitTime);
-        }
-
-        /// <summary>The cast's version of <see cref="BeginAttackAnimation"/>, with the Skill clip; characters without one only pulse and glow.</summary>
-        public void BeginCastAnimation(float startTime, float hitTime)
-        {
-            BeginAction(skillClip, startTime, hitTime);
+            actionTrack.Set(windows);
         }
 
         public void Lunge(Vector3 towardPosition, float startTime)
@@ -587,18 +587,6 @@ namespace Autobattler
             UpdateFade(now);
         }
 
-        private void BeginAction(ClipTiming clip, float startTime, float hitTime)
-        {
-            if (!followsPlaybackClock || !clip.Exists)
-            {
-                return;
-            }
-
-            actionClip = clip;
-            actionStart = startTime;
-            actionHitTime = hitTime;
-        }
-
         private void StartMove(Vector3 destination, float startTime, float seconds, float arcHeight)
         {
             moveFrom = PositionAt(startTime);
@@ -649,7 +637,7 @@ namespace Autobattler
             float growth = GrowthAt(now);
             float shapeX = (1f + squash + stretch) * growth;
             float shapeY = (1f - squash - stretch * 0.5f) * growth;
-            if (isDying)
+            if (isDying && !PlaysDeathClip)
             {
                 float progress = FadeProgress(now);
                 shapeX *= Mathf.Lerp(1f, collapseWidth, progress);
@@ -718,10 +706,14 @@ namespace Autobattler
             target.SetPropertyBlock(flashBlock);
         }
 
+        /// <summary>How far the death has got, 0 to 1: over the character's death clip, or the plain shape's collapse.</summary>
         private float FadeProgress(float now)
         {
-            return Mathf.Clamp01((now - deathStart) / fadeSeconds);
+            return Mathf.Clamp01((now - deathStart) / (PlaysDeathClip ? characterDeathSeconds : fadeSeconds));
         }
+
+        /// <summary>A character with a death clip dies by that clip, which falls and fades on its own; others collapse and fade.</summary>
+        private bool PlaysDeathClip => followsPlaybackClock && characterAnimator != null && deadClip.Exists;
 
         private void UpdateFade(float now)
         {
@@ -810,7 +802,7 @@ namespace Autobattler
 
             PoseAnimation(now);
             Color tint = StatusTinted(Color.white);
-            float fade = isDying ? 1f - FadeProgress(now) : 1f;
+            float fade = isDying && !PlaysDeathClip ? 1f - FadeProgress(now) : 1f;
             for (int i = 0; i < characterRenderers.Length; i++)
             {
                 Color posed = characterRenderers[i].color;
@@ -831,12 +823,10 @@ namespace Autobattler
                 return;
             }
 
-            float actionTime = actionClip.Exists
-                ? ActionClipTime.At(now, actionStart, actionHitTime, followThroughSeconds, actionClip.HitTime, actionClip.Length)
-                : ActionClipTime.OUTSIDE;
+            float actionTime = actionTrack.ClipTimeAt(now, attackClip, skillClip, followThroughSeconds, holdBetweenActionsSeconds, out ClipTiming actionClip);
             if (isDying && deadClip.Exists)
             {
-                ShowPose(deadClip, deadClip.Clamp(now - deathStart));
+                ShowPose(deadClip, deadClip.Clamp(FadeProgress(now) * deadClip.Length));
             }
             else if (actionTime >= 0f)
             {

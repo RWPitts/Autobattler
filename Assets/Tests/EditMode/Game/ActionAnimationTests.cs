@@ -1,11 +1,12 @@
+using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEngine;
 
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// Checks how the playback clock maps onto an attack or cast clip (its hit moment lands on the event), and how a
-    /// shot looks: a bow unit's own arrow or the team-coloured dot.
+    /// Checks how the playback clock maps onto an attack or cast clip (its hit moment lands on the event), how one
+    /// unit's actions follow each other without flashing idle, and how a shot looks: a bow unit's own arrow or the team-coloured dot.
     /// </summary>
     public class ActionAnimationTests
     {
@@ -117,6 +118,101 @@ namespace Autobattler.Tests
 
             Quaternion upRight = ShotLook.RotationAlong(Vector3.zero, new Vector3(1f, 1f, 0f), out _);
             Assert.AreEqual(45f, upRight.eulerAngles.z, 0.01f);
+        }
+
+        [Test]
+        public void AFollowThroughOfZeroEndsTheClipAtTheHit()
+        {
+            Assert.AreEqual(ActionClipTime.OUTSIDE, ActionClipTime.At(HIT_TIME + 0.01f, START, HIT_TIME, 0f, CLIP_HIT, CLIP_LENGTH));
+        }
+
+        [Test]
+        public void AWindowOpensOneLeadBeforeItsHitButNotBeforeThePreviousHit()
+        {
+            // Ticks are 1/20 s: hits at 2.0 s and 2.2 s, with a 0.3 s lead.
+            var events = new[] { BattleEvent.Attacked(40, 0, 1), BattleEvent.Attacked(44, 0, 1) };
+
+            var windows = ActionWindow.ListFor(events, 0, LEAD, true);
+
+            Assert.AreEqual(2, windows.Count);
+            Assert.AreEqual(1.7f, windows[0].Start, TOLERANCE);
+            Assert.AreEqual(2f, windows[1].Start, TOLERANCE, "A very fast attacker's next window waits for its previous release.");
+            Assert.AreEqual(2.2f, windows[1].Hit, TOLERANCE);
+        }
+
+        [Test]
+        public void AWindowListKeepsOnlyItsOwnUnitAndLeavesCastsOutWithoutASkillClip()
+        {
+            var events = new[] { BattleEvent.Attacked(40, 0, 1), BattleEvent.Attacked(42, 1, 0), BattleEvent.Cast(60, 0, 1) };
+
+            Assert.AreEqual(1, ActionWindow.ListFor(events, 0, LEAD, false).Count);
+            var withCasts = ActionWindow.ListFor(events, 0, LEAD, true);
+            Assert.AreEqual(2, withCasts.Count);
+            Assert.IsTrue(withCasts[1].IsCast);
+        }
+
+        [Test]
+        public void ASecondActionOnTheSameTickReplacesTheFirst()
+        {
+            var events = new[] { BattleEvent.Attacked(40, 0, 1), BattleEvent.Cast(40, 0, 1) };
+
+            var windows = ActionWindow.ListFor(events, 0, LEAD, true);
+
+            Assert.AreEqual(1, windows.Count);
+            Assert.IsTrue(windows[0].IsCast);
+            Assert.AreEqual(1.7f, windows[0].Start, TOLERANCE);
+        }
+
+        [Test]
+        public void BackToBackAttacksEndTheClipAsTheNextStartsAndNeverFlashIdle()
+        {
+            // Hits 0.55 s apart (a hasted attacker): the second window opens 0.25 s after the first hit, before the 0.3 s follow-through ends.
+            ActionTrack track = TrackOf(new ActionWindow(false, 0.7f, 1f), new ActionWindow(false, 1.25f, 1.55f));
+            ClipTiming attack = AttackClip();
+
+            float justBeforeNext = track.ClipTimeAt(1.2499f, attack, default, FOLLOW, 0.2f, out _);
+            Assert.That(justBeforeNext, Is.GreaterThan(CLIP_LENGTH - 0.01f), "The shortened follow-through reaches the clip's end as the next attack starts.");
+            Assert.AreEqual(0f, track.ClipTimeAt(1.25f, attack, default, FOLLOW, 0.2f, out _), TOLERANCE);
+
+            for (float now = 0.7f; now <= 1.85f; now += 0.01f)
+            {
+                Assert.AreNotEqual(ActionClipTime.OUTSIDE, track.ClipTimeAt(now, attack, default, FOLLOW, 0.2f, out _), "at " + now);
+            }
+        }
+
+        [Test]
+        public void AShortGapHoldsTheLastPoseAndALongGapReturnsToIdle()
+        {
+            ClipTiming attack = AttackClip();
+            // Hits 0.7 s apart: the follow-through ends at 1.3 s, the next window opens at 1.4 s.
+            ActionTrack close = TrackOf(new ActionWindow(false, 0.7f, 1f), new ActionWindow(false, 1.4f, 1.7f));
+            Assert.AreEqual(ActionClipTime.LastTime(CLIP_HIT, CLIP_LENGTH), close.ClipTimeAt(1.35f, attack, default, FOLLOW, 0.2f, out _), TOLERANCE);
+
+            // Hits 1.5 s apart: the 0.9 s gap goes back to idle.
+            ActionTrack far = TrackOf(new ActionWindow(false, 0.7f, 1f), new ActionWindow(false, 2.2f, 2.5f));
+            Assert.AreEqual(ActionClipTime.OUTSIDE, far.ClipTimeAt(1.5f, attack, default, FOLLOW, 0.2f, out _));
+        }
+
+        [Test]
+        public void ACastWindowPlaysTheSkillClip()
+        {
+            var skill = new ClipTiming(2, 1.167f, 0.867f);
+            ActionTrack track = TrackOf(new ActionWindow(true, 0.7f, 1f));
+
+            Assert.AreEqual(0.867f, track.ClipTimeAt(1f, AttackClip(), skill, FOLLOW, 0.2f, out ClipTiming clip), TOLERANCE);
+            Assert.AreEqual(skill.StateId, clip.StateId);
+        }
+
+        private static ClipTiming AttackClip()
+        {
+            return new ClipTiming(1, CLIP_LENGTH, CLIP_HIT);
+        }
+
+        private static ActionTrack TrackOf(params ActionWindow[] windows)
+        {
+            var track = new ActionTrack();
+            track.Set(windows);
+            return track;
         }
 
         private static Sprite MakeSprite()

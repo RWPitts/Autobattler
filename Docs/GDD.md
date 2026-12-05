@@ -1026,7 +1026,8 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Animation states:** IDLE, WALK, ATTACK, CAST, HIT, DIE, with smooth tweening, a white hit-flash and a brief
   hit-stop on heavy hits. The attack and cast animations start a short lead ahead of the moment and peak on it: the
   bow is released as the shot leaves, the blow lands as the hit lands, then the clip follows through. Bow units shoot
-  their own arrows, which leave from the hand and point at their target.
+  their own arrows, which leave from the hand and point at their target. A fast attacker's swings run back to back without flashing
+  idle in between. A character dies by its own death clip: it falls, then its ghost rises and fades.
 - **Facing:** units are drawn facing right; the enemy side shows them mirrored.
 - **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and a rank number badge.
 - **Unit card:** rank, an XP bar, its class and origin, the unit's move in one line, and a line per gear piece

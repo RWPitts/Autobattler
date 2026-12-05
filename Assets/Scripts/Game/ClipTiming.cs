@@ -5,7 +5,7 @@ namespace Autobattler
     /// <summary>The length of the clip an Animator state plays and the moment its hit lands, measured from the clip itself.</summary>
     public readonly struct ClipTiming
     {
-        private ClipTiming(int stateId, float length, float hitTime)
+        public ClipTiming(int stateId, float length, float hitTime)
         {
             StateId = stateId;
             Length = length;
@@ -33,7 +33,8 @@ namespace Autobattler
 
         /// <summary>
         /// Measures the clip that state <paramref name="stateId"/> plays: its length and the time of its
-        /// <paramref name="hitEventName"/> event, or <paramref name="fallbackHitFraction"/> of its length when it has none.
+        /// <paramref name="hitEventName"/> event, else of its first unnamed event (the monster packs mark their strike
+        /// that way), else <paramref name="fallbackHitFraction"/> of its length.
         /// It leaves the Animator in that state at its start; pose it again afterwards.
         /// </summary>
         public static ClipTiming Measure(Animator animator, int stateId, string hitEventName, float fallbackHitFraction)
@@ -52,17 +53,32 @@ namespace Autobattler
             }
 
             AnimationClip clip = clips[0].clip;
-            float hitTime = clip.length * fallbackHitFraction;
-            foreach (AnimationEvent clipEvent in clip.events)
+            float hitTime = EventTime(clip, hitEventName);
+            if (hitTime < 0f)
             {
-                if (clipEvent.functionName == hitEventName)
-                {
-                    hitTime = clipEvent.time;
-                    break;
-                }
+                hitTime = EventTime(clip, string.Empty);
+            }
+
+            if (hitTime < 0f)
+            {
+                hitTime = clip.length * fallbackHitFraction;
             }
 
             return new ClipTiming(stateId, clip.length, hitTime);
+        }
+
+        /// <summary>The time of <paramref name="clip"/>'s first event calling <paramref name="functionName"/>, or -1 when it has none.</summary>
+        private static float EventTime(AnimationClip clip, string functionName)
+        {
+            foreach (AnimationEvent clipEvent in clip.events)
+            {
+                if (clipEvent.functionName == functionName)
+                {
+                    return clipEvent.time;
+                }
+            }
+
+            return -1f;
         }
     }
 }

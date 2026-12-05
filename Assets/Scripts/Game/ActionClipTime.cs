@@ -41,14 +41,27 @@ namespace Autobattler
                 return lead > 0f ? clipHitTime * (now - startTime) / lead : clipHitTime;
             }
 
-            float progress = followThroughSeconds > 0f ? (now - hitTime) / followThroughSeconds : 1f;
-            if (progress > 1f)
+            if (now > hitTime + followThroughSeconds)
             {
                 return OUTSIDE;
             }
 
-            float lastTime = Mathf.Max(clipHitTime, clipLength - END_MARGIN);
-            return Mathf.Lerp(clipHitTime, lastTime, progress);
+            return Mathf.Lerp(clipHitTime, LastTime(clipHitTime, clipLength), (now - hitTime) / followThroughSeconds);
+        }
+
+        /// <summary>The clip's last pose, where the follow-through ends: just short of the end, where a looping clip would wrap.</summary>
+        public static float LastTime(float clipHitTime, float clipLength)
+        {
+            return Mathf.Max(clipHitTime, clipLength - END_MARGIN);
+        }
+
+        /// <summary>
+        /// The follow-through of a hit at <paramref name="hitTime"/>: <paramref name="followThroughSeconds"/>, or less when
+        /// the unit's next action starts sooner, so the clip has reached its end when the next one begins.
+        /// </summary>
+        public static float FollowThrough(float hitTime, float followThroughSeconds, float nextStartTime)
+        {
+            return Mathf.Clamp(nextStartTime - hitTime, 0f, followThroughSeconds);
         }
     }
 }
