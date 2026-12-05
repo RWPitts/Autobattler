@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.11)
+# Game Design Document: Shattered Realms (v4.12)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -318,6 +318,29 @@ play-testing, where most fights ended in a loss or a draw)
 100. **Saved:** the leader, the boons taken, and an open pick with its cards and whether its reroll was used, so a reload
      can't re-roll a pick.
 
+**v4.12** (decided 2026-12-05: the special face rules in full; section 1, "Special faces")
+
+101. **Wild** takes its class when it lands, after the other dice: the class both other dice show (a triple), else the
+     class of the one other die showing a unit class (a pair), else one of the two others' classes at random (a pair).
+     Two Wilds with a class die make a triple of that class; two Wilds without one are a pair of one random run class;
+     a Wild alone shows a random run class. A held Wild keeps its class. Wild never matches Gold, Gear or Echo.
+102. **Gilded and a triple stack:** Gilded is +1 tier and a triple +1 more, up to tier 3.
+103. **Gold, Gear and Echo pair only with their own kind,** and a triple of them is the pair bonus plus keeping the
+     roll, like a unit triple: Gold pays 4 (a pair or triple 6), Gear gives 1 random normal piece (a pair or triple a
+     pick of 1 of 2, which waits in prep and is saved), Echo is +1 rank in a pair or triple.
+104. **Echo** shows the unit type of a random unit the player owns (board or bench), joining at the recruit rank like
+     any claim, without the original's rank or gear; with no units owned it shows a random run class.
+105. **The limit counts Gold and Gear together:** at most 2 of them on a die. When no die has room, sources don't offer
+     them.
+106. **Placing a face:** a new face may replace any face, a special one too. A Gilded face goes only on a class face and
+     keeps its class, so a Gilded card is a free Gild; the blacksmith's Gild (5 gold) works on a plain class face.
+     Backing out of the picker returns to the cards with nothing taken.
+107. **Random faces** are one of the 5 kinds, equally likely (Gold and Gear left out when no die has room). An elite
+     reward shows 1 face card and 2 gear cards (3 with Bounty Hunter); the merchant adds 2 face cards at 6 gold beside
+     its 4 pieces. Events get a face effect, with one placeholder event (3 hearts for a Wild face) until step 6. No
+     leader starts with a face yet.
+108. **Saved:** each face's kind and class, an open face placement and an open Gear pick (save version 13).
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -372,6 +395,26 @@ Claiming any face uses up the roll. Special faces of one kind pair too: an Echo 
 +2 gold and a Gear pair offers a pick of 1 of 2 pieces; any triple keeps the roll. A die holds at most 2 Gold or Gear
 faces. Faces come from elite picks (one card of the three), the merchant (2 at 6 gold each), the blacksmith's Gild
 (5 gold), events and leaders.
+
+- **Wild** takes its class when it lands, after the other dice: the class both other dice show (a triple), else the
+  class of the one other die showing a unit class (a pair), else one of the two others' classes at random (a pair). Two
+  Wilds with a class die make a triple of that class; two Wilds without one are a pair of one random run class; a Wild
+  alone shows a random run class. A held Wild keeps its class. Wild never matches Gold, Gear or Echo.
+- **Gilded and a triple stack:** Gilded is +1 tier and a triple +1 more, up to tier 3.
+- **Gold, Gear and Echo pair only with their own kind.** Their triple is the pair bonus plus keeping the roll, like a
+  unit triple. A Gold pair or triple claim pays 6; a Gear pair or triple claim offers a pick of 1 of 2 normal pieces,
+  which waits in prep and is saved; an Echo pair or triple claim is +1 rank.
+- **Echo** shows the unit type of a random unit the player owns (board or bench) at the recruit rank, without the
+  original's rank or gear; with no units owned it shows a random run class.
+- **The limit counts Gold and Gear together:** at most 2 of them on a die. When no die has room, sources don't offer
+  them.
+- **Placing:** a new face may replace any face, a special one too. A Gilded face goes only on a class face and keeps its
+  class (a free Gild); the blacksmith's Gild works on a plain class face. Backing out of the picker returns to the cards
+  with nothing taken.
+- **Random faces** are one of the 5 kinds, equally likely (Gold and Gear left out when no die has room). An elite reward
+  shows 1 face card and 2 gear cards (3 with Bounty Hunter); the merchant adds 2 face cards at 6 gold beside its 4
+  pieces. Events may give a face (a placeholder: 3 hearts for a Wild face). No leader starts with a face yet.
+- **Saved:** each face's kind and class, an open face placement and an open Gear pick.
 
 **Battle dice.** 2 Battle dice are thrown at the start of every prep. Each face is a bonus for the next fight only,
 shown before placement, so fights stay deterministic. They have locks and a 2-gold Rethrow like the Recruit dice, and a
@@ -1107,11 +1150,17 @@ Steps 1 to 5.3 and 5c are built.
      and triple claims, a triple keeping the roll.
    - **5c.2 Feel:** the throw of item 90 on `Game/DiceFeedback.cs` and its settings, with the three new sounds. Then a
      play-check with the user.
-5d. **Special faces** (v4.10, items 91–92), in 2 hand-offs, each started with its own yes:
-   - **5d.1 Rules:** the 5 face kinds, their claims and pairs, the 2-per-die limit, the sources (elite card, merchant,
-     Gild, events) and placing a face in the Carve picker; faces in the save. Files: `Run/RecruitDie.cs`,
-     `DiceTray.cs`, `DiceRoller.cs`, `PrepSaveData.cs`, `Game/Run/CarvePicker.cs`. Tests: each kind, pairs, the limit.
-   - **5d.2 Look and feel:** the face art and the claim effects (coins, crate, echo ring).
+5d. **Special faces** (v4.10 and v4.12, items 91–92 and 101–108), in 2 hand-offs on Sonnet 5.5 high, each started
+    with its own yes:
+   - **5d.1 Rules:** the 5 face kinds, their claims, pairs and triples, the 2-per-die limit, the sources (elite card,
+     merchant, Gild, an event effect), placing a face and the open Gear pick as run rules, faces in the save, and the
+     names and lines in `Text.csv`. Face cards sit in their own list beside the gear offers, so the screens don't change
+     yet. Files: `Run/RecruitDie.cs`, `DiceTray.cs`, `DiceRoller.cs`, `PrepState.cs`, `RunState.cs`, `OfferRoller.cs`,
+     `BlacksmithRules.cs`, `EventEffect.cs`, the prep save. Tests: each kind, pairs and triples, Wild matching, the
+     limit, each source and the save.
+   - **5d.2 Screens and feel:** the tray showing faces, a place-a-face mode in `Game/Run/CarvePicker.cs`, face cards at
+     the elite and the merchant, the Gild button, the Gear-pair pick, `Temp_` face art and the claim effects (coins,
+     crate, echo ring). Then a play-check with the user.
 5e. **Dice boons** (v4.10, item 93), in 1 hand-off after 5b: the 6 dice boons in the boon pool, with tests.
 5f. **Battle dice** (v4.10, items 94–95), in 2 hand-offs, each started with its own yes:
    - **5f.1 Engine and rules:** team-wide fight bonuses in the simulation (`Simulation/TeamSetup.cs`,
