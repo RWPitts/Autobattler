@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.wolf.name
   unitClass: 8
-  originKey: 
+  origin: 0
   tier: 3
   bodySprite: {fileID: 21300000, guid: b69504d4d58dc68449676cae81fe3e41, type: 3}
   characterPrefab: {fileID: 7454506752429640450, guid: 22b58f19592df994a8ca5d2c7dca5218, type: 3}

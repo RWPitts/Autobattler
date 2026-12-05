@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.longbow.name
   unitClass: 5
-  originKey:
+  origin: 1
   cost: 2
   bodySprite: {fileID: 21300000, guid: d9d022427e3f5dc47998581b7757c01c, type: 3}
   characterPrefab: {fileID: 1430125135085301737, guid: cd8a2fa1bb4fc854baa65d41638327c4, type: 3}

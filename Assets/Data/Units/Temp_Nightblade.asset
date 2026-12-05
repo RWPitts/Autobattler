@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.nightblade.name
   unitClass: 1
-  originKey: 
+  origin: 6
   cost: 2
   bodySprite: {fileID: 21300000, guid: 80a5bfc8d03f4ef498ec91e4a5f56746, type: 3}
   characterPrefab: {fileID: 6609120484373560218, guid: 4f83c1753f628244fbc7afb2fcaef90f, type: 3}

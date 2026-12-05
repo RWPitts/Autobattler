@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.turtle.name
   unitClass: 8
-  originKey: 
+  origin: 0
   tier: 2
   bodySprite: {fileID: 21300000, guid: 8b83d15f22fe689499ee7c26a4ec4244, type: 3}
   characterPrefab: {fileID: 3252038259482949362, guid: 27d8984650c4fcd4a95e00c20b9166ad, type: 3}

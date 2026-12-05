@@ -33,6 +33,12 @@ namespace Autobattler.Simulation
             return IsActive(StatusKind.Hex, tick);
         }
 
+        /// <summary>Charmed: no attacking or casting, though it still moves and picks targets.</summary>
+        public bool IsCharmed(int tick)
+        {
+            return IsActive(StatusKind.Charm, tick);
+        }
+
         public void Apply(StatusKind kind, int tick, int ticks)
         {
             int index = (int)kind;

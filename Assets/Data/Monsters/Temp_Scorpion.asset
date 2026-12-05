@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.scorpion.name
   unitClass: 8
-  originKey: 
+  origin: 0
   tier: 3
   bodySprite: {fileID: 21300000, guid: 23a264b19db0f154eaa98ea418687a5b, type: 3}
   characterPrefab: {fileID: 4541547858502866488, guid: fd951ec3c4786094d83ecc7d26ff1778, type: 3}

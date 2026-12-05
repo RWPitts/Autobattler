@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.hexer.name
   unitClass: 6
-  originKey:
+  origin: 5
   cost: 2
   bodySprite: {fileID: 21300000, guid: 59165a3daa4028f504e5f5ab6a45ab1d, type: 3}
   characterPrefab: {fileID: 9091784683839152907, guid: d81bdbc4b8259c145be462656921253d, type: 3}

@@ -10,7 +10,11 @@ namespace Autobattler.Simulation
     /// </summary>
     public sealed class BattleEngine
     {
-        private static readonly StatusKind[] ALL_STATUS_KINDS = { StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste };
+        private static readonly StatusKind[] ALL_STATUS_KINDS =
+        {
+            StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste, StatusKind.Chill,
+            StatusKind.Charm, StatusKind.SpeedBurst
+        };
 
         private readonly BattleState state;
         private readonly PendingEffects pending;
@@ -29,6 +33,7 @@ namespace Autobattler.Simulation
             GearEffects.AnnounceStartingMana(state);
             CastTriggers.CheckFightStart(state);
             GearTriggers.CheckFightStart(state, pending);
+            StormbornSurge.CheckFightStart(state, pending);
         }
 
         /// <summary>Plays a whole fight.</summary>
@@ -93,6 +98,7 @@ namespace Autobattler.Simulation
             }
 
             FlankCharge.CheckSteps(state, pending, intents);
+            RadiantAura.Pulse(state, pending);
             pending.ApplyAll();
             SuddenDeath.Pulse(state);
             RimeBursts.Trigger(state);
@@ -136,6 +142,7 @@ namespace Autobattler.Simulation
             pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true, isExecute: isExecute,
                 halvesArmor: AttackPassives.HalvesArmor(attacker));
             AttackPassives.Apply(state, pending, attacker, target, isBackstab, isCrit);
+            StormbornSurge.OnBasicAttack(state, pending, attacker, target, baseDamage);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
             attacker.AttackCooldown = attacker.AttackIntervalAt(state.Tick);
         }
@@ -152,7 +159,7 @@ namespace Autobattler.Simulation
             int chargeStepTicks = 0;
             if (intent.Kind == IntentKind.Move)
             {
-                unit.MoveCooldown = unit.Definition.MoveInterval;
+                unit.MoveCooldown = unit.MoveIntervalAt(state.Tick);
             }
             else if (intent.Kind == IntentKind.Charge)
             {
@@ -184,6 +191,8 @@ namespace Autobattler.Simulation
                     state.Emit(BattleEvent.Died(state.Tick, unit.Id));
                     CastTriggers.CheckFallen(state, unit);
                     RageRules.CheckFallen(state, unit);
+                    EmberbornFlames.OnFallen(state, pending, unit);
+                    HollowRites.OnFallen(state, pending);
                 }
             }
         }
@@ -222,6 +231,10 @@ namespace Autobattler.Simulation
                     if (unit.Status.EndIfExpired(kind, state.Tick))
                     {
                         state.Emit(BattleEvent.StatusEnded(state.Tick, unit.Id, kind));
+                        if (kind == StatusKind.Chill)
+                        {
+                            unit.ChillsInARow = 0;
+                        }
                     }
                 }
 

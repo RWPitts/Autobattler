@@ -33,14 +33,15 @@ namespace Autobattler.Simulation
                 return PlanCharge(unit, blockedCell);
             }
 
-            if (unit.AttackCooldown == 0 && abilities.TryPlanCast(unit, blockedCell, out UnitIntent cast))
+            bool isCharmed = unit.Status.IsCharmed(state.Tick);
+            if (!isCharmed && unit.AttackCooldown == 0 && abilities.TryPlanCast(unit, blockedCell, out UnitIntent cast))
             {
                 return cast;
             }
 
             if (Targeting.CanShoot(unit, target))
             {
-                return unit.AttackCooldown == 0 ? UnitIntent.Attack(target) : default;
+                return unit.AttackCooldown == 0 && !isCharmed ? UnitIntent.Attack(target) : default;
             }
 
             return PlanMove(unit, target, blockedCell);

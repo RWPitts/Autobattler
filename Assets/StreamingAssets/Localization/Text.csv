@@ -42,6 +42,12 @@ class.ranger,Ranger
 class.warlock,Warlock
 class.barbarian,Barbarian
 class.monster,Monster
+origin.radiant.name,Radiant
+origin.frostborn.name,Frostborn
+origin.emberborn.name,Emberborn
+origin.stormborn.name,Stormborn
+origin.feyborn.name,Feyborn
+origin.hollow.name,Hollow
 continue.button,Continue
 fight.button,FIGHT
 round.label,Round {0}

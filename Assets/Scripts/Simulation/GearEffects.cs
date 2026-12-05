@@ -137,7 +137,7 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>The living enemy of the wearer nearest the target, other than the target, within ARC_RANGE of it; ties to the lowest id, null with none.</summary>
-        private static BattleUnit ArcVictim(BattleState state, BattleUnit wearer, BattleUnit target)
+        internal static BattleUnit ArcVictim(BattleState state, BattleUnit wearer, BattleUnit target)
         {
             BattleUnit nearest = null;
             int nearestDistance = SimulationRules.ARC_RANGE + 1;

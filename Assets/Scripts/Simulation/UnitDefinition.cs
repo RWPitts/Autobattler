@@ -4,10 +4,13 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// The rank 1 stats of one kind of unit. Intervals and cooldowns are in ticks, armor and magic resist reduce
-    /// damage as damage * 100 / (100 + resist), and classId indexes the counter table.
+    /// damage as damage * 100 / (100 + resist), and classId and origin name the unit's traits (see <see cref="TraitCounts"/>).
     /// </summary>
     public sealed class UnitDefinition
     {
+        /// <summary>The class id of a unit with no class: it counts toward no class trait.</summary>
+        public const int NO_CLASS = -1;
+
         public UnitDefinition(
             string name,
             int maxHp,
@@ -20,10 +23,11 @@ namespace Autobattler.Simulation
             int moveInterval = SimulationRules.DEFAULT_MOVE_INTERVAL,
             int critEvery = SimulationRules.DEFAULT_CRIT_EVERY,
             int maxMana = SimulationRules.DEFAULT_MAX_MANA,
-            int classId = 0,
+            int classId = NO_CLASS,
             AbilityDefinition ability = null,
             UnitPassive passive = UnitPassive.None,
-            int passiveAmount = 0)
+            int passiveAmount = 0,
+            UnitOrigin origin = UnitOrigin.None)
         {
             RequireAtLeast(maxHp, 1, nameof(maxHp));
             RequireAtLeast(attackDamage, 1, nameof(attackDamage));
@@ -34,7 +38,7 @@ namespace Autobattler.Simulation
             RequireAtLeast(moveInterval, 1, nameof(moveInterval));
             RequireAtLeast(critEvery, 0, nameof(critEvery));
             RequireAtLeast(maxMana, 0, nameof(maxMana));
-            RequireAtLeast(classId, 0, nameof(classId));
+            RequireAtLeast(classId, NO_CLASS, nameof(classId));
             RequireAtLeast(passiveAmount, 0, nameof(passiveAmount));
             if (classId >= SimulationRules.MAX_CLASSES)
             {
@@ -56,6 +60,7 @@ namespace Autobattler.Simulation
             Ability = ability;
             Passive = passive;
             PassiveAmount = passiveAmount;
+            Origin = origin;
         }
 
         public string Name { get; }
@@ -80,7 +85,11 @@ namespace Autobattler.Simulation
         /// <summary>Mana needed to cast. A unit without an ability never gathers mana.</summary>
         public int MaxMana { get; }
 
+        /// <summary>The unit's class for the class traits, or <see cref="NO_CLASS"/>.</summary>
         public int ClassId { get; }
+
+        public UnitOrigin Origin { get; }
+
         public AbilityDefinition Ability { get; }
         public UnitPassive Passive { get; }
 

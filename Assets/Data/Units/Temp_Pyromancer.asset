@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.pyromancer.name
   unitClass: 3
-  originKey: 
+  origin: 3
   cost: 3
   bodySprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
   characterPrefab: {fileID: 7904785803685768249, guid: 64962d11ab6559047809077a70e02390, type: 3}

@@ -17,11 +17,11 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the unit's name in Text.csv. Show it with GameText.Get(NameKey).")]
         private string nameKey;
 
-        [SerializeField, Tooltip("The unit's class. Its number is the class index of the counter table.")]
+        [SerializeField, Tooltip("The unit's class, for the class traits. Its number is the simulation's class id.")]
         private UnitClass unitClass;
 
-        [SerializeField, Tooltip("Text key of the unit's origin name in Text.csv. Leave empty for none: origins are not designed yet.")]
-        private string originKey;
+        [SerializeField, Tooltip("The unit's origin, for the origin traits. None for monsters and summons.")]
+        private UnitOrigin origin;
 
         [SerializeField, FormerlySerializedAs("cost"), Range(1, RunRules.TIERS), Tooltip("Unit tier (1 to 3): sets its strength and its dice odds.")]
         private int tier = 1;
@@ -102,7 +102,10 @@ namespace Autobattler
 
         public string NameKey => nameKey;
         public UnitClass UnitClass => unitClass;
-        public string OriginKey => originKey;
+        public UnitOrigin Origin => origin;
+
+        /// <summary>Text key of the origin's name in Text.csv; empty for none.</summary>
+        public string OriginNameKey => origin == UnitOrigin.None ? string.Empty : "origin." + origin.ToString().ToLowerInvariant() + ".name";
         public int Tier => tier;
         public Sprite BodySprite => bodySprite;
         public CharacterLook Character => new CharacterLook(characterPrefab, characterScale, characterFacesLeft);
@@ -160,7 +163,8 @@ namespace Autobattler
                 (int)unitClass,
                 move != null ? move.ToAbility() : UnitMove.BuildAbility(abilityNameKey, abilityTargeting, abilityEffects),
                 move != null ? move.Passive : passive,
-                move != null ? move.PassiveAmount : passiveAmount);
+                move != null ? move.PassiveAmount : passiveAmount,
+                origin);
         }
 
         /// <summary>The promoted move the form fights with, or null for the base move.</summary>

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.rootcaller.name
   unitClass: 2
-  originKey: 
+  origin: 2
   cost: 2
   bodySprite: {fileID: 21300000, guid: 6d19e1e934d8ab2518d1c758ca68326f, type: 3}
   characterPrefab: {fileID: 3488816363031403522, guid: 4a2f7efe64612e44daabd12731e54ac6, type: 3}

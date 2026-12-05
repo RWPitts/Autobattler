@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.golem.name
   unitClass: 8
-  originKey: 
+  origin: 0
   tier: 3
   bodySprite: {fileID: 21300000, guid: 123f6300970fc3143a8b8c5964ee0fb4, type: 3}
   characterPrefab: {fileID: 3296661359835857684, guid: 84ccd47ae94098f489358e7e865939be, type: 3}

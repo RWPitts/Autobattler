@@ -27,7 +27,8 @@ namespace Autobattler.Simulation
         ManaChanged,
         BurnApplied,
         BurnEnded,
-        SuddenDeath
+        SuddenDeath,
+        HitIgnored
     }
 
     /// <summary>
@@ -41,7 +42,7 @@ namespace Autobattler.Simulation
     /// no Thorns).</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
-    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze, hex, wither or haste) for Amount ticks from OtherUnitId.</item>
+    /// <item>StatusApplied: UnitId gets Status (stun, root, freeze, hex, wither, haste, chill, charm or speed burst) for Amount ticks from OtherUnitId.</item>
     /// <item>StatusEnded: Status wears off UnitId.</item>
     /// <item>ShieldApplied: UnitId gets a shield of Amount from OtherUnitId.</item>
     /// <item>ShieldEnded: the shield fades from UnitId with Amount of it unspent (a shield used up by hits ends with no event).</item>
@@ -74,6 +75,7 @@ namespace Autobattler.Simulation
     /// <see cref="SimulationRules.SUDDEN_DEATH_START_TICKS"/>, gives one to every living unit, in unit id order, after the tick's damage
     /// and healing; <see cref="SimulationRules.SuddenDeathPercent"/> of the event's tick is the pulse's share of max HP. It ignores
     /// shields (nothing is absorbed) and is not a hit.</item>
+    /// <item>HitIgnored: UnitId, a Feyborn unit, ignores the hit OtherUnitId aimed at it (its first of the fight): no damage, no Guard, nothing the hit would set off.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -285,6 +287,11 @@ namespace Autobattler.Simulation
         internal static BattleEvent SuddenDeath(int tick, int unitId, int hpLost)
         {
             return new BattleEvent(tick, BattleEventType.SuddenDeath, unitId, amount: hpLost);
+        }
+
+        internal static BattleEvent HitIgnored(int tick, int unitId, int sourceId)
+        {
+            return new BattleEvent(tick, BattleEventType.HitIgnored, unitId, sourceId);
         }
     }
 }

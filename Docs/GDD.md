@@ -578,12 +578,14 @@ All numbers are placeholders until the QA pass (item 72).
 
   | Origin | Units | (2) | (4) |
   |---|---|---|---|
-  | Radiant | Templar, Acolyte, Longbow, Grove Keeper | allies next to a Radiant unit regain HP over time | stronger, and reaches 2 cells |
-  | Frostborn | Shieldbearer, Frostcaller, Rootcaller, Berserker | enemies that hit one are Chilled (slower attacks) | an enemy Chilled 3 times in a row is frozen |
-  | Emberborn | Crusader, Marauder, Cultist, Pyromancer | attacks and moves set targets Burning | a Burning enemy that falls bursts, setting its neighbours Burning |
-  | Stormborn | Raider, Cutpurse, Stormcaller, Sharpshooter | a speed burst (moving and attacking) at the start of the fight | every few attacks, lightning arcs to a second enemy |
-  | Feyborn | Backstabber, Trapper, Hexer, Priest | the first hit each would take is ignored | that attacker is Charmed (can't attack) briefly |
-  | Hollow | Nightblade, Bramblekin, Plaguebringer, High Priest | they heal a little whenever any unit falls | once a fight, the first Hollow unit that would fall lives |
+  | Radiant | Templar, Acolyte, Longbow, Grove Keeper | each second, allies next to a Radiant unit heal 2% of max HP (never from their own aura) | 4%, and reaches 2 cells |
+  | Frostborn | Shieldbearer, Frostcaller, Rootcaller, Berserker | enemies that hit one are Chilled for 3 s (attacks 30% slower) | an enemy Chilled 3 times in a row is frozen for 1.5 s |
+  | Emberborn | Crusader, Marauder, Cultist, Pyromancer | attacks and moves set targets Burning (20 a pulse at rank 1) | a Burning enemy that falls bursts, setting its neighbours Burning |
+  | Stormborn | Raider, Cutpurse, Stormcaller, Sharpshooter | a 3 s speed burst (attacks and steps 50% faster) at the start of the fight | every 3rd attack, lightning arcs to a second enemy for half its damage (magic) |
+  | Feyborn | Backstabber, Trapper, Hexer, Priest | the first hit each would take is ignored | that attacker is Charmed (can't attack or cast) for 2 s |
+  | Hollow | Nightblade, Bramblekin, Plaguebringer, High Priest | they heal 5% of max HP whenever any unit falls | once a fight, the first Hollow unit that would fall lives at 1 HP and heals 25% (before a Death Ward) |
+
+  Origin numbers are placeholders until the QA balance pass (`Simulation/TraitRules.cs`). Both teams get traits.
 
   | Class | (2) | (3) |
   |---|---|---|
@@ -990,7 +992,7 @@ Steps 1 to 5.3 and 5c are built.
     imperfect board check with lower early and mid bands and a formation check from the mid stage (v4.4, items 70–71),
     built in hand-offs B, C1 and C2. Done once, before gear and boons add player power and before step 6 tunes the full
     set of groups.
-5. **Gear and traits** (v4.7, items 78–85), built in 9 hand-offs on Sonnet 5.5 high, in this order, each started with
+5. **Gear and traits** (v4.7, items 78–85), built in 10 hand-offs on Sonnet 5.5 high, in this order, each started with
    its own yes. Each adds its player-facing text to `Text.csv`; numbers are placeholders on settings assets with
    tooltips, and balance tests stay `[Explicit]` (item 72). The files are where each starts; its brief names the lines.
    Then a play-check with the user.
@@ -1024,10 +1026,13 @@ Steps 1 to 5.3 and 5c are built.
    - **5.7 Unit list and the map:** the right-side unit list on prep and the map; on the map, gear, training
      and releasing with the bench and Armory strips. Files: `Game/Run/MapScene.cs`, `MapView.cs`, `ArmyStrip.cs`,
      `HeartsView.cs`, `PrepScreen.cs`, the Map and Battle scenes. Tests: Run tests for the map-side actions.
-   - **5.8 Traits engine:** origins on the 24 units, counting each unit once, and the 14 effects with new engine pieces
-     (Chill, Charm, Curse, ignore-a-hit, speed burst, thornbush; Burning and arc from 5.3). Files: trait rules beside
-     `Simulation/PassiveRules.cs`, `UnitDefinition.cs`, `Game/UnitAsset.cs`, the 24 unit assets. Tests: one per trait
-     and breakpoint.
+   - **5.8 A Traits engine, origins (done):** origins on the 24 units, counting each unit once, and the 6 origins with
+     new engine pieces (Chill, Charm, ignore-a-hit, speed burst; Burning and arc from 5.3). Files: `Simulation/TraitRules.cs`,
+     `TraitCounts.cs`, one small class per origin, `UnitDefinition.cs`, `Game/UnitAsset.cs`, the 24 unit assets. Tests:
+     one per origin and breakpoint, and counting.
+   - **5.8 B Traits engine, classes:** the 8 class traits with Curse, the thornbush (with a `Temp_Thornbush` look) and
+     untargetable. Files: class rules beside the origin classes, `TraitCounts.cs` (class counts are there already). Tests:
+     one per class and breakpoint.
    - **5.9 Traits UI:** the traits panel (counts, breakpoints, hover detail, greyed unreachable breakpoints) and the
      card's class and origin. Files: `Game/ClassBand.cs`, `ClassText.cs`, `UnitInspector.cs`, the Battle scene.
 5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of

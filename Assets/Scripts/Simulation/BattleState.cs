@@ -17,7 +17,12 @@ namespace Autobattler.Simulation
             Units = new List<BattleUnit>(teamA.Placements.Count + teamB.Placements.Count + EXTRA_UNIT_CAPACITY);
             int nextId = AddTeam(Team.TeamA, teamA, 0);
             AddTeam(Team.TeamB, teamB, nextId);
+            teamATraits = TraitCounts.For(teamA);
+            teamBTraits = TraitCounts.For(teamB);
         }
+
+        private readonly TraitCounts teamATraits;
+        private readonly TraitCounts teamBTraits;
 
         public int Tick { get; set; }
         /// <summary>Indexed by unit id: team A's placements, team B's, then every unit grown in the fight in the order it appeared.</summary>
@@ -27,6 +32,21 @@ namespace Autobattler.Simulation
 
         /// <summary>Seeded for the fight. No Phase 1 rule draws from it; random abilities will.</summary>
         public SeededRandom Random { get; }
+
+        /// <summary>Indexed by team: true once the team's Hollow (4) save has kept a unit up (see <see cref="HollowRites"/>).</summary>
+        public bool[] HollowSaveSpent { get; } = new bool[2];
+
+        /// <summary>The team's traits, counted from its placements when the fight began.</summary>
+        public TraitCounts TraitsOf(Team team)
+        {
+            return team == Team.TeamA ? teamATraits : teamBTraits;
+        }
+
+        /// <summary>Whether the unit has the origin and its team reaches the breakpoint.</summary>
+        public bool HasOriginTrait(BattleUnit unit, UnitOrigin origin, int breakpoint)
+        {
+            return unit.Definition.Origin == origin && TraitsOf(unit.Team).HasOrigin(origin, breakpoint);
+        }
 
         public void Emit(BattleEvent battleEvent)
         {

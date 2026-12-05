@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.frostcaller.name
   unitClass: 3
-  originKey:
+  origin: 2
   cost: 1
   bodySprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
   characterPrefab: {fileID: 5144757024092203464, guid: 4709f781e68acf6409989c13d4953407, type: 3}

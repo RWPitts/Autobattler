@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.cultist.name
   unitClass: 6
-  originKey: 
+  origin: 3
   cost: 1
   bodySprite: {fileID: 21300000, guid: 59165a3daa4028f504e5f5ab6a45ab1d, type: 3}
   characterPrefab: {fileID: 9033569892020851328, guid: 0506b7356e5b6cb43b9dec695f571d84, type: 3}

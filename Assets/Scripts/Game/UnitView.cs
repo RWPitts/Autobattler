@@ -474,6 +474,9 @@ namespace Autobattler
                     break;
                 case StatusKind.Wither:
                 case StatusKind.Haste:
+                case StatusKind.Chill:
+                case StatusKind.Charm:
+                case StatusKind.SpeedBurst:
                     return;
                 default:
                     isRooted = active;

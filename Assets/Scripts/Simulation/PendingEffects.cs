@@ -8,7 +8,8 @@ namespace Autobattler.Simulation
     /// <see cref="ApplyAll"/> first moves units (swaps, then pushes), then lands all damage (the tick's poison and burn pulses
     /// included), then all healing, then all shields, then all statuses, poisons and burns. Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
-    /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage.
+    /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
+    /// Feyborn unit may ignore the hit, a Hollow unit may be saved, and a hit chills (Frostborn) or burns (Emberborn).
     /// </summary>
     internal sealed class PendingEffects
     {
@@ -151,6 +152,11 @@ namespace Autobattler.Simulation
         {
             BattleUnit victim = entry.Victim;
             bool isHit = !entry.IsThorns && !entry.IsPulse;
+            if (isHit && FeybornGlamour.TryIgnore(state, this, entry.Source, victim, entry.Amount))
+            {
+                return;
+            }
+
             int amount = isHit ? HitPassives.Shatter(state, victim, entry.Amount) : entry.Amount;
 
             BattleUnit guard = isHit ? PassiveRules.FindGuard(state, victim) : null;
@@ -173,6 +179,12 @@ namespace Autobattler.Simulation
             {
                 ReturnThorns(entry);
                 HitPassives.AfterHit(state, this, entry.Source, victim);
+                if (amount > 0)
+                {
+                    FrostbornChill.OnHit(state, this, entry.Source, victim);
+                }
+
+                EmberbornFlames.OnHit(state, this, entry.Source, victim);
             }
 
             if (entry.IsBasicAttack)
@@ -183,14 +195,19 @@ namespace Autobattler.Simulation
             HealLifestealSource(entry);
         }
 
-        /// <summary>Hurts one unit: its shield takes what it can, then HP; a ready Death Ward (or Undying Rage) turns a fatal blow into 1 HP and a heal.</summary>
+        /// <summary>
+        /// Hurts one unit: its shield takes what it can, then HP; a ready Hollow (4) save, else a Death Ward (or Undying Rage), turns
+        /// a fatal blow into 1 HP and a heal.
+        /// </summary>
         private void Hurt(DamageEntry entry, BattleUnit target, int amount)
         {
             int absorbed = target.AbsorbWithShield(amount);
             int lostHp = amount - absorbed;
 
-            BattleUnit ward = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0 ? DeathWards.TrySpend(state, target) : null;
-            if (ward != null)
+            bool wouldFall = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0;
+            bool hollowSave = wouldFall && HollowRites.TrySpendSave(state, target);
+            BattleUnit ward = wouldFall && !hollowSave ? DeathWards.TrySpend(state, target) : null;
+            if (ward != null || hollowSave)
             {
                 lostHp = target.Hp - 1;
             }
@@ -205,7 +222,13 @@ namespace Autobattler.Simulation
             state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
                 entry.IsThorns, entry.IsExecute, entry.IsPoison, entry.IsBurn));
 
-            if (ward != null)
+            if (hollowSave)
+            {
+                int healed = Math.Min(HealingReceived(target, HollowRites.SaveHeal(target)), target.MaxHp - target.Hp);
+                target.Hp += healed;
+                state.Emit(BattleEvent.Saved(state.Tick, target.Id, target.Id, healed));
+            }
+            else if (ward != null)
             {
                 int healed = Math.Min(HealingReceived(target, ward.PassiveAmount), target.MaxHp - target.Hp);
                 target.Hp += healed;
@@ -434,6 +457,10 @@ namespace Autobattler.Simulation
 
                 entry.Target.Status.Apply(entry.Kind, state.Tick, entry.Ticks);
                 state.Emit(BattleEvent.StatusApplied(state.Tick, entry.Target.Id, entry.Source.Id, entry.Kind, entry.Ticks));
+                if (entry.Kind == StatusKind.Chill)
+                {
+                    FrostbornChill.OnChillLanded(state, entry.Source, entry.Target);
+                }
             }
 
             statuses.Clear();

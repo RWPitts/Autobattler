@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Autobattler.Game::Autobattler.UnitAsset
   nameKey: unit.jellyfish.name
   unitClass: 8
-  originKey: 
+  origin: 0
   tier: 2
   bodySprite: {fileID: 21300000, guid: 2aa89b03d94785a4bbb9a94cbe26f1d1, type: 3}
   characterPrefab: {fileID: 6255399419141855548, guid: 290940e643e1b9547bf5619cc362ecc7, type: 3}

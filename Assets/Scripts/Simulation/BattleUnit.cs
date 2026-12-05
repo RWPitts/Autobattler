@@ -93,6 +93,12 @@ namespace Autobattler.Simulation
         /// <summary>The units its passive has already acted on once: Permafrost's enemies next to it, Trample's trampled enemies, Martyr's Grace's saved allies.</summary>
         public HashSet<int> PassiveSeen { get; } = new HashSet<int>();
 
+        /// <summary>True once a Feyborn unit has ignored its one hit of the fight (see <see cref="FeybornGlamour"/>).</summary>
+        public bool HitIgnoreSpent { get; set; }
+
+        /// <summary>The Chills that have landed on it since it was last free of Chill or frozen by Frostborn (4) (see <see cref="FrostbornChill"/>).</summary>
+        public int ChillsInARow { get; set; }
+
         /// <summary>The hits it has landed, for a Snatch or Light Fingers.</summary>
         public int PassiveHitCount { get; set; }
 
@@ -166,13 +172,36 @@ namespace Autobattler.Simulation
         /// <summary>A raging unit attacks twice as fast and heals from its basic attacks: its own rage, or a War Cry's while its giver rages.</summary>
         public bool IsEnraged => HasOwnRage || (IsAlive && Hp > 0 && RageGiver != null && RageGiver.HasOwnRage);
 
-        /// <summary>Ticks between basic attacks at <paramref name="tick"/>: the geared base, sped up while hasted, then halved while enraged.</summary>
+        /// <summary>
+        /// Ticks between basic attacks at <paramref name="tick"/>: the geared base, sped up while hasted, slowed while chilled, sped
+        /// up during a speed burst, then halved while enraged.
+        /// </summary>
         public int AttackIntervalAt(int tick)
         {
-            int interval = Status.IsActive(StatusKind.Haste, tick)
-                ? Math.Max(1, BaseAttackInterval * 100 / (100 + SimulationRules.HASTE_PERCENT))
-                : BaseAttackInterval;
+            int interval = BaseAttackInterval;
+            if (Status.IsActive(StatusKind.Haste, tick))
+            {
+                interval = interval * 100 / (100 + SimulationRules.HASTE_PERCENT);
+            }
+
+            if (Status.IsActive(StatusKind.Chill, tick))
+            {
+                interval = interval * (100 + TraitRules.CHILL_SLOW_PERCENT) / 100;
+            }
+
+            interval = Math.Max(1, BurstAt(interval, tick));
             return IsEnraged ? Math.Max(1, interval / SimulationRules.RAGE_SPEED_FACTOR) : interval;
+        }
+
+        /// <summary>Ticks between ordinary steps at <paramref name="tick"/>: the definition's, sped up during a speed burst.</summary>
+        public int MoveIntervalAt(int tick)
+        {
+            return Math.Max(1, BurstAt(Definition.MoveInterval, tick));
+        }
+
+        private int BurstAt(int interval, int tick)
+        {
+            return Status.IsActive(StatusKind.SpeedBurst, tick) ? interval * 100 / (100 + TraitRules.STORMBORN_BURST_PERCENT) : interval;
         }
 
         /// <summary>The passive's number at this unit's rank and move power (Thorns damage, Death Ward healing).</summary>
