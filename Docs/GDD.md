@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.10)
+# Game Design Document: Shattered Realms (v4.11)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -304,6 +304,20 @@ play-testing, where most fights ended in a loss or a draw)
     toward its class trait for the fight. Battle faces come from the same places as item 92: an elite pick, the
     merchant or an event may offer a Battle face instead of a Recruit face.
 
+**v4.11** (decided 2026-12-04: the first leaders and boons; section 1, "Leaders and boons")
+
+96. **Leaders and boons change the run, never the fight:** every effect works on gold, dice, ranks, hearts, gear or the
+    map. Online snapshots already carry what they produce (ranks, branches, gear), so online stays fair. Leaders and
+    boons that change fights (e.g. "your Rogues leap twice") wait until step 5f has built team-wide fight bonuses.
+97. **6 leaders:** Drillmaster, Captain, Banner-Bearer, Twinbinder, Quartermaster and Treasurer. The run offers 3 of
+    them after New Run, once the run's 6 classes are known, with no reroll (one reroll would show all 6).
+98. **12 boons:** 8 for any pick and 4, which add more raw power, for picks 2 and 3 only. Each boon appears at most
+    once per run; the 6 dice boons (item 93) join the pool in step 5e.
+99. **Boon timing:** pick 1 after floor 3; pick 2 after the first elite win or the end of floor 7, whichever comes first;
+    pick 3 after floor 10. This replaces "around floor 9" and covers a run that never wins an elite.
+100. **Saved:** the leader, the boons taken, and an open pick with its cards and whether its reroll was used, so a reload
+     can't re-roll a pick.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -469,8 +483,8 @@ All numbers in this section and the next are first numbers, tuned with the Balan
   - A Fallen unit brought back keeps its branch.
   - Enemies don't promote (step 6 may author a branch on an elite or boss placement later). An online snapshot records
     each unit as {unitId, rank, branch, cell, gear}.
-  - Hooks for leaders and boons (step 5b, not built): a leader "your units promote at rank 3"; a boon or camp
-    "Retrain: change one unit's branch".
+  - Leaders and boons bend these rules: the Drillmaster's units promote at rank 3 with their mastery at rank 6, and
+    the Retrain boon lets a promoted unit switch branches (see "Leaders and boons").
 - **Targets the numbers are tuned to:** a unit fielded and winning from floor 1 is about rank 4 at the Act 1 boss, rank
   6 at the Act 2 boss and rank 7–8 at the end. Rank 9 is a chase: a favourite unit fed several copies.
 - **Recruits** (dice claims and event units) start at rank 2 through party level 2, then join one rank above the
@@ -718,16 +732,53 @@ All numbers are placeholders until the QA pass (item 72).
 Every random layer gives the player a choice (pick 1 of 3, with a reroll), and fights stay deterministic: randomness
 comes before decisions, never inside combat.
 
-- **Leaders:** at the start of each run, pick 1 of 3 leaders. Each has a passive that bends the run's strategy (e.g.
-  "your Rogues leap twice", "the shop shows 5 gear cards", "start with a rank 3 unit"), and may later get its own gear
-  pool. New leaders are unlocked between runs. (Hearthstone Battlegrounds' heroes and The Bazaar's hero item pools are
-  the models.)
-- **Boons:** three times per run (after floor 3, after the first elite win, and around floor 9), pick 1 of 3 run-wide
-  boons, with one reroll per pick. Boons change how the run plays rather than only adding power; early boons that
-  just snowball a strong start are avoided (lesson from TFT's augments). The pool includes dice boons that change
-  the dice rules: Loaded Dice (the first Rethrow each prep is free), Lucky Pairs (a pair also pays 2 gold), Steady
-  Hand (a locked die rises one tier each Rethrow it sits through, up to 3), Extra Roll (each prep after the first has
-  4 rolls), Gilded Path (2 class faces of the player's choice become Gilded) and Fortune (Gold faces pay 7).
+- **The run, never the fight:** every leader and boon works on gold, dice, ranks, hearts, gear or the map, never
+  inside the simulation. Online snapshots already carry what they produce (ranks, branches, gear), so online battles
+  stay fair with nothing extra. Fight-changing ones (e.g. "your Rogues leap twice") wait until step 5f has built
+  team-wide fight bonuses.
+- **Leaders:** after New Run, once the run's 6 classes are known (the pick screen shows them), pick 1 of 3 leaders, with
+  no reroll. Each has a passive that bends the run's strategy, and may later get its own gear pool. New leaders are
+  unlocked between runs (step 7); until then all 6 are in the pool. (Hearthstone Battlegrounds' heroes and The Bazaar's
+  hero item pools are the models.)
+
+  | Leader | Passive | The run it pushes |
+  |---|---|---|
+  | **Drillmaster** | Units promote at rank 3, and the mastery comes at rank 6 instead of 7 | Early promotions |
+  | **Captain** | The run starts with a tier 2 unit at rank 3, picked from 3 offered in the run's classes | Building around one unit from floor 1 |
+  | **Banner-Bearer** | The run starts with a free Carve of 3 faces, one on each die, into a class the player picks | Committing to a class |
+  | **Twinbinder** | A pair's claim is 2 ranks above the recruit rank instead of 1 | Locking dice and chasing pairs |
+  | **Quartermaster** | The gear shop shows 5 pieces, and gear sells for its full price | Swapping gear freely |
+  | **Treasurer** | After each won fight, +1 gold for every 10 gold held, up to +3 (the one exception to "no interest in v1") | Saving gold and spending late |
+
+  A spare, for a later swap or unlock: **Hearthkeeper** (the run starts with 40 hearts, and each elite win restores 5).
+- **Boons:** three times per run, pick 1 of 3 run-wide boons, with one free reroll per pick. Pick 1 comes after floor 3;
+  pick 2 after the first elite win or the end of floor 7, whichever comes first; pick 3 after floor 10. The pick opens
+  in a panel on the map. A boon appears at most once per run. Boons change how the run plays rather than only adding
+  power; early boons that just snowball a strong start are avoided (lesson from TFT's augments), so pick 1 offers only
+  the "any pick" boons.
+
+  | Boon | When | Effect |
+  |---|---|---|
+  | **Reserves Drill** | Any pick | Bench units gain 2 XP after each won fight |
+  | **Mentor** | Any pick | Training gives 8 XP instead of 4, plus the copy's XP as usual |
+  | **Field Medic** | Any pick | The first unit to fall in each fight costs no hearts |
+  | **Bounty Hunter** | Any pick | Elite wins pay 4 more gold, and their pick shows 4 cards |
+  | **Long Rest** | Any pick | Each camp gives 2 of its 4 choices |
+  | **Field Forge** | Any pick | Combine two normal pieces during any prep, at the usual price |
+  | **Retrain** | Any pick | During prep, a promoted unit may switch to its other branch, free, once per prep |
+  | **Quick Study** | Any pick | Party XP costs 3 gold instead of 4 |
+  | **Wider Ranks** | Picks 2–3 | +1 unit on the board |
+  | **Veteran Recruits** | Picks 2–3 | Recruits join 1 rank higher |
+  | **Old Guard** | Picks 2–3 | Units of rank 4 and up cost 1 heart less when they fall |
+  | **Masterwork Stock** | Picks 2–3 | Each gear-shop piece has a 1 in 5 chance to be Masterwork, at the normal price |
+
+  All leader and boon numbers are first numbers on a settings asset, tuned in the QA pass.
+- **Dice boons** join the pool in step 5e: Loaded Dice (the first Rethrow each prep is free), Lucky Pairs (a pair also
+  pays 2 gold), Steady Hand (a locked die rises one tier each Rethrow it sits through, up to 3), Extra Roll (each prep
+  after the first has 4 rolls), Gilded Path (2 class faces of the player's choice become Gilded) and Fortune (Gold
+  faces pay 7).
+- **Saved:** the leader, the boons taken, and an open pick with its cards and whether its reroll was used, so a reload
+  can't re-roll a pick.
 - **Power budget:** gear and slots, boons, elite rewards, promotions, dice combos, special faces and Battle dice are
   counted together when tuning enemy
   difficulty, so stacked power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
@@ -1038,8 +1089,13 @@ Steps 1 to 5.3 and 5c are built.
      one per class and breakpoint.
    - **5.9 Traits UI:** the traits panel (counts, breakpoints, hover detail, greyed unreachable breakpoints) and the
      card's class and origin. Files: `Game/ClassBand.cs`, `ClassText.cs`, `UnitInspector.cs`, the Battle scene.
-5b. **Leaders and boons:** the leader pick at the start of a run, boon picks three times per run, and a first set of
-    each.
+5b. **Leaders and boons** (v4.11, items 96–100), in 2 hand-offs on Sonnet 5.5 high, each started with its own yes:
+   - **5b.1 Rules:** leader and boon data, the 6 leader and 12 boon effects, the seeded offers and the pick timing, the
+     save, and the names and lines in `Text.csv`. Tests: one per effect, the timing (with and without an elite win),
+     picks 2–3 only, no repeats, and the save.
+   - **5b.2 Screens and feel:** the leader pick screen after New Run, the boon panel on the map, the leader and boon
+     icons with hover detail in the top bar, `Temp_` portraits and icons, and 3-channel feedback (sight, sound,
+     motion) for picking. Then a play-check with the user.
 5c. **Dice that pay** (v4.9, items 88–90), in 2 hand-offs on Sonnet 5.5 high, each started with its own yes:
    - **5c.1 Rules:** Hold, pairs and triples (a triple's tier is set after all three faces are rolled, so seeded dice
      tests may change), the locks in the tray and the one-line combo tips in `Text.csv`. Files: `Run/DiceTray.cs`,
