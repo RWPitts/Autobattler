@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.12)
+# Game Design Document: Shattered Realms (v4.13)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -340,6 +340,21 @@ play-testing, where most fights ended in a loss or a draw)
      its 4 pieces. Events get a face effect, with one placeholder event (3 hearts for a Wild face) until step 6. No
      leader starts with a face yet.
 108. **Saved:** each face's kind and class, an open face placement and an open Gear pick (save version 13).
+
+**v4.13** (decided 2026-12-05: the dice boon rules in full; section 1, "Leaders and boons")
+
+109. **Loaded Dice:** the first Rethrow of each prep costs nothing; the free one returns after each fight or lost try,
+     like Retrain. Whether it was used is saved, so a reload can't give a second one.
+110. **Lucky Pairs:** claiming a die of a pair (any face) pays 2 more gold, on top of a Gold pair's own +2. A triple
+     doesn't pay it.
+111. **Steady Hand:** at each Rethrow, every held die showing a unit from a Class, Gilded or Wild face is drawn again one
+     tier higher in its class, up to tier 3, before the other dice are thrown, so a triple's +1 can stack on top (still
+     up to 3). Echo, Gold and Gear dice stay as they are, as in a triple.
+112. **Extra Roll** gives 4 rolls to every prep after the first; **Fortune** makes Gold faces pay 7, with a pair's +2 on
+     top.
+113. **Gilded Path:** right after the pick, the player places 2 Gilded faces on plain class faces (as many as there are
+     when fewer are left), through the same placing step as face cards; the run moves on once they are placed.
+114. **Dice boons in the pool:** all 6 may appear in any pick; Fortune is offered only when a die holds a Gold face.
 
 ## 1. Core design pillars and modes
 
@@ -820,7 +835,7 @@ comes before decisions, never inside combat.
 - **Dice boons** join the pool in step 5e: Loaded Dice (the first Rethrow each prep is free), Lucky Pairs (a pair also
   pays 2 gold), Steady Hand (a locked die rises one tier each Rethrow it sits through, up to 3), Extra Roll (each prep
   after the first has 4 rolls), Gilded Path (2 class faces of the player's choice become Gilded) and Fortune (Gold
-  faces pay 7).
+  faces pay 7). The full rules are items 109–114 (v4.13).
 - **Saved:** the leader, the boons taken, and an open pick with its cards and whether its reroll was used, so a reload
   can't re-roll a pick.
 - **Power budget:** gear and slots, boons, elite rewards, promotions, dice combos, special faces and Battle dice are
@@ -1164,7 +1179,8 @@ Steps 1 to 5.3 and 5c are built.
    - **5d.2 Screens and feel:** the tray showing faces, a place-a-face mode in `Game/Run/CarvePicker.cs`, face cards at
      the elite and the merchant, the Gild button, the Gear-pair pick, `Temp_` face art and the claim effects (coins,
      crate, echo ring). Then a play-check with the user.
-5e. **Dice boons** (v4.10, item 93), in 1 hand-off after 5b: the 6 dice boons in the boon pool, with tests.
+5e. **Dice boons** (v4.10 and v4.13, items 93 and 109–114), in 1 hand-off after 5b: the 6 dice boons in the boon pool,
+    with tests. Gilded Path's placing uses the place-a-face screen of 5d.2.
 5f. **Battle dice** (v4.10, items 94–95), in 2 hand-offs, each started with its own yes:
    - **5f.1 Engine and rules:** team-wide fight bonuses in the simulation (`Simulation/TeamSetup.cs`,
      `BattleEngine.cs`), the Battle dice with locks, Rethrow and pairs, Banner faces counting toward class traits,
