@@ -110,6 +110,52 @@ namespace Autobattler.Run.Tests
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
+        [Test]
+        public void LoadedDiceUsedFreeRethrowStaysUsedAfterALoad()
+        {
+            RunState run = StartWithBoon(BoonKind.LoadedDice);
+            Assert.That(run.Prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+
+            RunState loaded = RoundTrip(run);
+
+            Assert.That(loaded.Prep.FreeRethrowUsed, Is.True);
+            Assert.That(loaded.Prep.RethrowCost, Is.EqualTo(RunRules.RETHROW_COST));
+        }
+
+        [Test]
+        public void GildedPathHalfPlacedGoesOnAfterALoad()
+        {
+            RunState run = AtGildedPathPick();
+            run.ChooseBoon(0);
+            Assert.That(run.PlaceFace(4), Is.EqualTo(RunResult.Ok));
+
+            RunState loaded = RoundTrip(run);
+
+            Assert.That(loaded.GildedPathLeft, Is.EqualTo(1));
+            Assert.That(loaded.PlacingFace, Is.EqualTo(FaceKind.Gilded));
+            Assert.That(loaded.Prep.Dice.FaceOf(4).Kind, Is.EqualTo(FaceKind.Gilded));
+            Assert.That(loaded.MoveTo(loaded.Choices[0]), Is.EqualTo(RunResult.FacePlacementOpen));
+            Assert.That(loaded.PlaceFace(9), Is.EqualTo(RunResult.Ok));
+            Assert.That(loaded.MoveTo(loaded.Choices[0]), Is.EqualTo(RunResult.Ok));
+        }
+
+        [TestCase(RunRules.GILDED_PATH_FACES + 1, true)]
+        [TestCase(-1, true)]
+        [TestCase(1, false)]
+        public void ASaveWithGildedPathFacesThatDoNotFitIsRefused(int left, bool hasBoon)
+        {
+            RunState run = hasBoon ? AtGildedPathPick() : RunTestPlay.StartWithoutLeader(Content, 1);
+            if (hasBoon)
+            {
+                run.ChooseBoon(0);
+            }
+
+            RunSaveData data = run.Save();
+            data.gildedPathLeft = left;
+
+            Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
+        }
+
         /// <summary>Saves the run as the game's JSON and loads it back, checking that the loaded run saves the same text.</summary>
         private static RunState RoundTrip(RunState run)
         {

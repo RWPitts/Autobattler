@@ -59,6 +59,7 @@ namespace Autobattler.Run
             PrepSaveReader.ReadGearShop(gearShop, data);
             Gold = data.gold;
             RetrainUsed = data.retrainUsed;
+            FreeRethrowUsed = data.freeRethrowUsed;
         }
 
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
@@ -102,6 +103,12 @@ namespace Autobattler.Run
         /// <summary>Whether this prep's free branch switch (Retrain, <see cref="RetrainUnit"/>) is used up.</summary>
         public bool RetrainUsed { get; private set; }
 
+        /// <summary>Whether this prep has had a Rethrow, so Loaded Dice's free one is used up.</summary>
+        public bool FreeRethrowUsed { get; private set; }
+
+        /// <summary>The gold the next Rethrow costs: none for this prep's first with Loaded Dice, else <see cref="RunRules.RETHROW_COST"/>.</summary>
+        public int RethrowCost => bonuses.HasFreeRethrow && !FreeRethrowUsed ? 0 : RunRules.RETHROW_COST;
+
         /// <summary>The 6 classes whose units this run's dice show.</summary>
         public IReadOnlyList<UnitClass> Classes { get; }
 
@@ -142,8 +149,9 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Claims what a die (0 to 2) shows in the current throw, for free. A unit (Class, Gilded, Wild or Echo face) joins
-        /// the first free bench slot at <see cref="ClaimRankAt"/>. A Gold face pays <see cref="RunRules.GOLD_FACE_GOLD"/>
-        /// gold (<see cref="RunRules.GOLD_FACE_COMBO_GOLD"/> more in a pair or a triple). A Gear face gives a random normal
+        /// the first free bench slot at <see cref="ClaimRankAt"/>. A Gold face pays <see cref="RunBonuses.GoldFaceGold"/>
+        /// gold (<see cref="RunRules.GOLD_FACE_COMBO_GOLD"/> more in a pair or a triple), and any die of a pair pays
+        /// <see cref="RunBonuses.PairClaimGold"/> more (Lucky Pairs). A Gear face gives a random normal
         /// piece to the Armory, or in a pair or a triple opens a <see cref="GearPick"/> of
         /// <see cref="RunRules.GEAR_PICK_PIECES"/>. A claim uses up a roll, and the dice are thrown again at once while
         /// rolls are left. A triple's claim keeps the roll: all 3 dice are thrown again for free.
@@ -166,7 +174,8 @@ namespace Autobattler.Run
             }
 
             DieFace face = dice.ThrownFace(die);
-            bool inCombo = dice.ComboAt(die) != DiceCombo.None;
+            DiceCombo combo = dice.ComboAt(die);
+            bool inCombo = combo != DiceCombo.None;
             if (face.ShowsUnit && !roster.HasFreeBenchSlot)
             {
                 return PrepResult.BenchFull;
@@ -188,17 +197,19 @@ namespace Autobattler.Run
                 dice.UseRoll(party.Level);
             }
 
-            if (face.Kind == FaceKind.Gold)
-            {
-                AddGold(RunRules.GOLD_FACE_GOLD + (inCombo ? RunRules.GOLD_FACE_COMBO_GOLD : 0));
-            }
-            else if (face.Kind == FaceKind.Gear)
+            if (face.Kind == FaceKind.Gear)
             {
                 ClaimGear(inCombo);
             }
-            else
+            else if (face.Kind != FaceKind.Gold)
             {
                 TakeIn(new OwnedUnit(card, rank));
+            }
+
+            int gold = ClaimGold(face.Kind, combo);
+            if (gold > 0)
+            {
+                AddGold(gold);
             }
 
             OnFaceClaimed?.Invoke(die);
@@ -242,7 +253,10 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
-        /// <summary>Pays <see cref="RunRules.RETHROW_COST"/> gold for a new throw of the same roll: the held dice keep their faces and units, the rest are thrown again. The rolls left stay the same.</summary>
+        /// <summary>
+        /// Pays <see cref="RethrowCost"/> gold for a new throw of the same roll: the held dice keep their faces and units
+        /// (with Steady Hand their units rise a tier first), the rest are thrown again. The rolls left stay the same.
+        /// </summary>
         public PrepResult Rethrow()
         {
             if (dice.RollsLeft == 0)
@@ -250,12 +264,19 @@ namespace Autobattler.Run
                 return PrepResult.NoRollsLeft;
             }
 
-            if (Gold < RunRules.RETHROW_COST)
+            int cost = RethrowCost;
+            if (Gold < cost)
             {
                 return PrepResult.NotEnoughGold;
             }
 
-            Gold -= RunRules.RETHROW_COST;
+            Gold -= cost;
+            FreeRethrowUsed = true;
+            if (bonuses.RaisesHeldDice)
+            {
+                dice.RaiseHeldUnits();
+            }
+
             dice.Throw(party.Level);
             NotifyChanged();
             OnDiceThrown?.Invoke();
@@ -669,7 +690,7 @@ namespace Autobattler.Run
         /// <summary>
         /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win) and after a win
         /// <see cref="RunBonuses.BenchXp"/> for every bench unit, then the next prep's
-        /// <see cref="RunRules.DICE_ROLLS_PER_PREP"/> rolls and their first throw, and after a win the gear shop's free
+        /// <see cref="RunBonuses.RollsPerPrep"/> rolls and their first throw, and after a win the gear shop's free
         /// refresh (<see cref="GearShop.RefreshAfterWin"/>). Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
         /// different amounts.
         /// </summary>
@@ -677,9 +698,10 @@ namespace Autobattler.Run
         {
             int levelBefore = party.Level;
             RetrainUsed = false;
+            FreeRethrowUsed = false;
             party.AddXp(RunRules.FIGHT_XP);
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
-            dice.StartRolls(RunRules.DICE_ROLLS_PER_PREP, party.Level);
+            dice.StartRolls(bonuses.RollsPerPrep, party.Level);
             if (outcome == FightOutcome.Win)
             {
                 gearShop.RefreshAfterWin(random);
@@ -699,6 +721,7 @@ namespace Autobattler.Run
         public void CompleteLostTry()
         {
             RetrainUsed = false;
+            FreeRethrowUsed = false;
             dice.StartRolls(0, party.Level);
             NotifyChanged();
         }
@@ -819,6 +842,18 @@ namespace Autobattler.Run
         private IReadOnlyList<CatalogEntry> OwnedUnitTypes()
         {
             return roster.Occupied().ConvertAll(owned => owned.Unit.Entry);
+        }
+
+        /// <summary>The gold a claim pays: a Gold face's, more in a combo, and Lucky Pairs' for any die of a pair.</summary>
+        private int ClaimGold(FaceKind kind, DiceCombo combo)
+        {
+            int gold = combo == DiceCombo.Pair ? bonuses.PairClaimGold : 0;
+            if (kind == FaceKind.Gold)
+            {
+                gold += bonuses.GoldFaceGold + (combo != DiceCombo.None ? RunRules.GOLD_FACE_COMBO_GOLD : 0);
+            }
+
+            return gold;
         }
 
         /// <summary>A claimed Gear face: one random normal piece to the Armory, or in a combo a pick of <see cref="RunRules.GEAR_PICK_PIECES"/> (none when the run has no normal pieces).</summary>

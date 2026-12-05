@@ -154,14 +154,14 @@ namespace Autobattler.Run.Tests
             var seen = new HashSet<BoonKind>();
             for (int seed = 1; seed <= 300; seed++)
             {
-                foreach (BoonKind boon in BoonPicks.Offer(new RunBonuses(), new SeededRandom(seed), new BoonKind[0]))
+                foreach (BoonKind boon in BoonPicks.Offer(new RunBonuses(), PlainTray, new SeededRandom(seed), new BoonKind[0]))
                 {
                     Assert.That(boon.FitsFirstPick(), Is.True, boon.ToString());
                     seen.Add(boon);
                 }
             }
 
-            Assert.That(seen.Count, Is.EqualTo(8));
+            Assert.That(seen.Count, Is.EqualTo(13), "every first-pick boon but Fortune, which needs a Gold face");
         }
 
         [Test]
@@ -172,14 +172,44 @@ namespace Autobattler.Run.Tests
             var seen = new HashSet<BoonKind>();
             for (int seed = 1; seed <= 300; seed++)
             {
-                BoonKind[] offer = BoonPicks.Offer(bonuses, new SeededRandom(seed), new BoonKind[0]);
+                BoonKind[] offer = BoonPicks.Offer(bonuses, PlainTray, new SeededRandom(seed), new BoonKind[0]);
                 Assert.That(offer, Is.Unique);
                 Assert.That(offer, Has.No.Member(BoonKind.Mentor));
                 seen.UnionWith(offer);
             }
 
-            Assert.That(seen.Count, Is.EqualTo(BoonKinds.ALL.Length - 1));
+            Assert.That(seen.Count, Is.EqualTo(BoonKinds.ALL.Length - 2), "every boon but Mentor and Fortune");
         }
+
+        [Test]
+        public void FortuneIsOfferedOnlyWhileADieHoldsAGoldFace()
+        {
+            PrepState withGold = RunTestSupport.NewPrep();
+            withGold.Dice.Place(FaceKind.Gold, 0, withGold.Party.Level);
+            bool offeredPlain = false;
+            bool offeredWithGold = false;
+            for (int seed = 1; seed <= 300; seed++)
+            {
+                offeredPlain |= System.Array.IndexOf(BoonPicks.Offer(new RunBonuses(), PlainTray, new SeededRandom(seed), new BoonKind[0]), BoonKind.Fortune) >= 0;
+                offeredWithGold |= System.Array.IndexOf(BoonPicks.Offer(new RunBonuses(), withGold.Dice, new SeededRandom(seed), new BoonKind[0]), BoonKind.Fortune) >= 0;
+            }
+
+            Assert.That(offeredPlain, Is.False);
+            Assert.That(offeredWithGold, Is.True);
+        }
+
+        [Test]
+        public void EveryDiceBoonFitsTheFirstPick()
+        {
+            BoonKind[] diceBoons = { BoonKind.LoadedDice, BoonKind.LuckyPairs, BoonKind.SteadyHand, BoonKind.ExtraRoll, BoonKind.GildedPath, BoonKind.Fortune };
+            foreach (BoonKind boon in diceBoons)
+            {
+                Assert.That(boon.FitsFirstPick(), Is.True, boon.ToString());
+            }
+        }
+
+        /// <summary>A new tray: Class faces only, so no Gold face for Fortune.</summary>
+        private static readonly DiceTray PlainTray = RunTestSupport.NewPrep().Dice;
 
         private static RunState AtFirstPick()
         {

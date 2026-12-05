@@ -38,6 +38,12 @@ namespace Autobattler
                 case BoonKind.WiderRanks: return "wider_ranks";
                 case BoonKind.VeteranRecruits: return "veteran_recruits";
                 case BoonKind.OldGuard: return "old_guard";
+                case BoonKind.LoadedDice: return "loaded_dice";
+                case BoonKind.LuckyPairs: return "lucky_pairs";
+                case BoonKind.SteadyHand: return "steady_hand";
+                case BoonKind.ExtraRoll: return "extra_roll";
+                case BoonKind.GildedPath: return "gilded_path";
+                case BoonKind.Fortune: return "fortune";
                 default: return "masterwork_stock";
             }
         }
@@ -100,6 +106,11 @@ namespace Autobattler
                 case BoonKind.VeteranRecruits: return new object[] { RunRules.VETERAN_RECRUITS_RANK_BONUS };
                 case BoonKind.OldGuard: return new object[] { RunRules.OLD_GUARD_FIRST_RANK, RunRules.OLD_GUARD_HEART_DISCOUNT };
                 case BoonKind.MasterworkStock: return new object[] { RunRules.MASTERWORK_STOCK_PERCENT };
+                case BoonKind.LuckyPairs: return new object[] { RunRules.LUCKY_PAIRS_GOLD };
+                case BoonKind.SteadyHand: return new object[] { RunRules.TIERS };
+                case BoonKind.ExtraRoll: return new object[] { RunRules.EXTRA_ROLL_ROLLS_PER_PREP };
+                case BoonKind.GildedPath: return new object[] { RunRules.GILDED_PATH_FACES };
+                case BoonKind.Fortune: return new object[] { RunRules.FORTUNE_GOLD_FACE_GOLD };
                 default: return new object[0];
             }
         }

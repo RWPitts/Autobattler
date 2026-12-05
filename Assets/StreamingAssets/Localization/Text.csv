@@ -751,6 +751,18 @@ boon.old_guard.name,Old Guard
 boon.old_guard.line,Units of rank {0} and up cost {1} heart less when they fall
 boon.masterwork_stock.name,Masterwork Stock
 boon.masterwork_stock.line,"Each gear shop piece has a {0}% chance to be Masterwork, at the normal price"
+boon.loaded_dice.name,Loaded Dice
+boon.loaded_dice.line,The first Rethrow each prep is free
+boon.lucky_pairs.name,Lucky Pairs
+boon.lucky_pairs.line,Claiming a die of a pair also pays {0} gold
+boon.steady_hand.name,Steady Hand
+boon.steady_hand.line,"A held die rises one tier each Rethrow it sits through, up to tier {0}"
+boon.extra_roll.name,Extra Roll
+boon.extra_roll.line,Each prep after the first has {0} rolls
+boon.gilded_path.name,Gilded Path
+boon.gilded_path.line,{0} class faces of your choice become Gilded
+boon.fortune.name,Fortune
+boon.fortune.line,Gold faces pay {0} gold
 leader.pick_title,Choose your leader
 leader.pick_subtitle,Your run's classes. Your leader leads the whole run.
 leader.captain_title,Captain: choose your unit

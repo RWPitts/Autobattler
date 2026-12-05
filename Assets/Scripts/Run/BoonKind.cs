@@ -43,6 +43,24 @@ namespace Autobattler.Run
 
         /// <summary>Picks 2 and 3 only: each gear shop piece has a <see cref="RunRules.MASTERWORK_STOCK_PERCENT"/>% chance to be Masterwork, at the normal price.</summary>
         MasterworkStock,
+
+        /// <summary>The first Rethrow of each prep costs no gold.</summary>
+        LoadedDice,
+
+        /// <summary>Claiming a die of a pair (not a triple) pays <see cref="RunRules.LUCKY_PAIRS_GOLD"/> gold more, whatever its face.</summary>
+        LuckyPairs,
+
+        /// <summary>At each Rethrow, every held die showing a unit from a Class, Gilded or Wild face rises <see cref="RunRules.STEADY_HAND_TIER_STEP"/> tier, up to <see cref="RunRules.TIERS"/>.</summary>
+        SteadyHand,
+
+        /// <summary>Every prep after the first has <see cref="RunRules.EXTRA_ROLL_ROLLS_PER_PREP"/> rolls.</summary>
+        ExtraRoll,
+
+        /// <summary>On taking it, <see cref="RunRules.GILDED_PATH_FACES"/> Class faces of the player's choice become Gilded faces.</summary>
+        GildedPath,
+
+        /// <summary>Gold faces pay <see cref="RunRules.FORTUNE_GOLD_FACE_GOLD"/> gold; offered only while a die holds a Gold face.</summary>
+        Fortune,
     }
 
     /// <summary>What a boon knows about itself beyond its effect.</summary>

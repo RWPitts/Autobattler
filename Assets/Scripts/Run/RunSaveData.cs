@@ -50,6 +50,9 @@ namespace Autobattler.Run
         public bool facePlacementOpen;
 
         public int facePlacementIndex;
+
+        /// <summary>The Gilded faces Gilded Path still has to place on the map (0 when none). Older saves lack it and read 0.</summary>
+        public int gildedPathLeft;
         /// <summary>The units waiting on the Fallen step (empty otherwise), each with the choice made so far.</summary>
         public FallenSaveData[] fallen;
 

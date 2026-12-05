@@ -63,7 +63,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>The open boon pick's cards: some exactly in the boon pick, all different and each one the pick may offer.</summary>
-        public static BoonKind[] ReadBoonOffers(RunSaveData data, RunBonuses bonuses)
+        public static BoonKind[] ReadBoonOffers(RunSaveData data, RunBonuses bonuses, DiceTray tray)
         {
             RunSaveException.Require(data.boonOffers != null, "The save has no list of offered boons.");
             bool isOpen = data.phase == RunPhase.BoonPick;
@@ -72,11 +72,21 @@ namespace Autobattler.Run
             var seen = new HashSet<BoonKind>();
             foreach (BoonKind boon in data.boonOffers)
             {
-                bool fits = Enum.IsDefined(typeof(BoonKind), boon) && seen.Add(boon) && BoonPicks.CanOffer(bonuses, boon);
+                bool fits = Enum.IsDefined(typeof(BoonKind), boon) && seen.Add(boon) && BoonPicks.CanOffer(bonuses, tray, boon);
                 RunSaveException.Require(fits, "The saved boon offers have a boon that is unknown, repeated or not allowed in this pick.");
             }
 
             return data.boonOffers;
+        }
+
+        /// <summary>Gilded Path's faces still to place: only on the map with the boon taken, at most <see cref="RunRules.GILDED_PATH_FACES"/> and no more than the tray's Class faces.</summary>
+        public static int ReadGildedPathLeft(RunSaveData data, RunBonuses bonuses, DiceTray tray)
+        {
+            int left = data.gildedPathLeft;
+            bool inRange = left >= 0 && left <= RunRules.GILDED_PATH_FACES && left <= tray.CountFaces(FaceKind.Class);
+            bool fits = left == 0 || (data.phase == RunPhase.ChooseStop && bonuses.Has(BoonKind.GildedPath));
+            RunSaveException.Require(inRange && fits, "The saved Gilded Path faces do not fit the run.");
+            return left;
         }
 
         /// <summary>The choices made at the camp the player is on (Long Rest): only at a camp, all different, fewer than the camp gives.</summary>

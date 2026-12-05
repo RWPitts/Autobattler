@@ -1,12 +1,13 @@
 using System.Collections.Generic;
 using Autobattler.Simulation;
 using NUnit.Framework;
+using static Autobattler.Run.Tests.FaceTestSupport;
 using static Autobattler.Run.Tests.LeaderBoonTestSupport;
 using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>What each of the 12 boons changes.</summary>
+    /// <summary>What each of the 18 boons changes.</summary>
     public class BoonTests
     {
         [Test]
@@ -361,6 +362,287 @@ namespace Autobattler.Run.Tests
 
             Assert.Fail("The shop never stocked a Masterwork piece.");
             return -1;
+        }
+
+        [Test]
+        public void LoadedDiceMakesTheFirstRethrowOfEachPrepFree()
+        {
+            PrepState prep = PrepWithBoon(BoonKind.LoadedDice);
+            int gold = prep.Gold;
+
+            Assert.That(prep.RethrowCost, Is.EqualTo(0));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Gold, Is.EqualTo(gold));
+
+            Assert.That(prep.RethrowCost, Is.EqualTo(RunRules.RETHROW_COST));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Gold, Is.EqualTo(gold - RunRules.RETHROW_COST));
+
+            prep.CompleteFight(FightOutcome.Win);
+            Assert.That(prep.RethrowCost, Is.EqualTo(0));
+
+            prep.Rethrow();
+            prep.CompleteLostTry();
+            Assert.That(prep.FreeRethrowUsed, Is.False);
+            Assert.That(prep.RethrowCost, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void WithoutLoadedDiceEveryRethrowCostsGold()
+        {
+            PrepState prep = NewPrep();
+
+            Assert.That(prep.RethrowCost, Is.EqualTo(RunRules.RETHROW_COST));
+            prep.Rethrow();
+            Assert.That(prep.Gold, Is.EqualTo(RICH - RunRules.RETHROW_COST));
+        }
+
+        [Test]
+        public void LoadedDiceFreeRethrowNeedsNoGold()
+        {
+            PrepState prep = new PrepState(UniformCatalog(), 1, 0);
+            Take(prep.Bonuses, BoonKind.LoadedDice);
+
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.NotEnoughGold));
+        }
+
+        [Test]
+        public void LuckyPairsPaysTwoGoldForADieOfAPair()
+        {
+            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(0), ClassFace(1));
+            Take(prep.Bonuses, BoonKind.LuckyPairs);
+            int gold = prep.Gold;
+
+            Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
+            Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(prep.Gold, Is.EqualTo(gold + RunRules.LUCKY_PAIRS_GOLD));
+            Assert.That(prep.Roster.Get(Bench(0)), Is.Not.Null);
+        }
+
+        [Test]
+        public void LuckyPairsPaysNothingForATripleOrALoneDie()
+        {
+            PrepState triple = PrepWithDice(ClassFace(0), ClassFace(0), ClassFace(0));
+            Take(triple.Bonuses, BoonKind.LuckyPairs);
+            int gold = triple.Gold;
+            triple.ClaimFace(0);
+            Assert.That(triple.Gold, Is.EqualTo(gold));
+
+            PrepState alone = PrepWithDice(ClassFace(0), ClassFace(0), ClassFace(1));
+            Take(alone.Bonuses, BoonKind.LuckyPairs);
+            alone.ClaimFace(2);
+            Assert.That(alone.Gold, Is.EqualTo(gold));
+        }
+
+        [Test]
+        public void WithoutLuckyPairsAPairPaysNoGold()
+        {
+            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(0), ClassFace(1));
+            int gold = prep.Gold;
+
+            prep.ClaimFace(0);
+
+            Assert.That(prep.Gold, Is.EqualTo(gold));
+        }
+
+        [Test]
+        public void LuckyPairsStacksWithAGoldPair()
+        {
+            PrepState prep = PrepWithDice(Face(FaceKind.Gold), Face(FaceKind.Gold), ClassFace(0));
+            Take(prep.Bonuses, BoonKind.LuckyPairs);
+            int gold = prep.Gold;
+
+            prep.ClaimFace(1);
+
+            Assert.That(prep.Gold, Is.EqualTo(gold + RunRules.GOLD_FACE_GOLD + RunRules.GOLD_FACE_COMBO_GOLD + RunRules.LUCKY_PAIRS_GOLD));
+        }
+
+        [Test]
+        public void SteadyHandRaisesAHeldClassDieATierEachRethrowUpToTheTop()
+        {
+            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
+            Take(prep.Bonuses, BoonKind.SteadyHand);
+            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1));
+            Assert.That(prep.ToggleLock(0), Is.EqualTo(PrepResult.Ok));
+
+            prep.Rethrow();
+            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(2));
+            Assert.That(prep.Dice.CardAt(0).Class, Is.EqualTo(Classes[0]));
+
+            prep.Rethrow();
+            CatalogEntry top = prep.Dice.CardAt(0);
+            Assert.That(top.Tier, Is.EqualTo(RunRules.TIERS));
+
+            prep.Rethrow();
+            Assert.That(prep.Dice.CardAt(0), Is.SameAs(top));
+        }
+
+        [Test]
+        public void WithoutSteadyHandAHeldDieKeepsItsUnit()
+        {
+            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
+            prep.ToggleLock(0);
+            CatalogEntry held = prep.Dice.CardAt(0);
+
+            prep.Rethrow();
+
+            Assert.That(prep.Dice.CardAt(0), Is.SameAs(held));
+        }
+
+        [TestCase(FaceKind.Gold)]
+        [TestCase(FaceKind.Gear)]
+        public void SteadyHandLeavesHeldEchoGoldAndGearDice(FaceKind kind)
+        {
+            PrepState prep = PrepWithDice(Face(kind), Face(FaceKind.Echo), ClassFace(0));
+            Take(prep.Bonuses, BoonKind.SteadyHand);
+            prep.ToggleLock(0);
+            prep.ToggleLock(1);
+            CatalogEntry echo = prep.Dice.CardAt(1);
+
+            prep.Rethrow();
+
+            Assert.That(prep.Dice.ThrownFace(0).Kind, Is.EqualTo(kind));
+            Assert.That(prep.Dice.CardAt(0), Is.Null);
+            Assert.That(prep.Dice.CardAt(1), Is.SameAs(echo));
+        }
+
+        [Test]
+        public void SteadyHandStacksWithATriple()
+        {
+            var faces = new DieFace[DiceTray.FACE_COUNT];
+            for (int face = 0; face < faces.Length; face++)
+            {
+                bool isOddFace = face >= 2 * RunRules.DIE_FACES && face % RunRules.DIE_FACES >= RunRules.DIE_FACES / 2;
+                faces[face] = ClassFace(isOddFace ? 1 : 0);
+            }
+
+            for (int warmUp = 0; warmUp < 200; warmUp++)
+            {
+                PrepState prep = PrepWithFaces(faces);
+                Take(prep.Bonuses, BoonKind.SteadyHand);
+                for (int i = 0; i < warmUp; i++)
+                {
+                    prep.Dice.Throw(prep.Party.Level);
+                }
+
+                if (prep.Dice.IsTriple)
+                {
+                    continue;
+                }
+
+                prep.ToggleLock(0);
+                prep.ToggleLock(1);
+                Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1));
+                prep.Rethrow();
+                if (!prep.Dice.IsTriple)
+                {
+                    continue;
+                }
+
+                Assert.That(prep.Dice.BaseCardAt(0).Tier, Is.EqualTo(2));
+                Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(RunRules.TIERS));
+                Assert.That(prep.Dice.CardAt(1).Tier, Is.EqualTo(RunRules.TIERS));
+                return;
+            }
+
+            Assert.Fail("No rethrow came out a triple.");
+        }
+
+        [Test]
+        public void ExtraRollGivesEveryPrepAfterTheFirstFourRolls()
+        {
+            PrepState prep = PrepWithBoon(BoonKind.ExtraRoll);
+            Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
+
+            prep.CompleteFight(FightOutcome.Win);
+            Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.EXTRA_ROLL_ROLLS_PER_PREP));
+
+            prep.CompleteFight(FightOutcome.Loss);
+            Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.EXTRA_ROLL_ROLLS_PER_PREP));
+
+            prep.CompleteLostTry();
+            Assert.That(prep.Dice.RollsLeft, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void FortuneGoldFacesPaySevenAndNineInAPair()
+        {
+            PrepState lone = PrepWithDice(Face(FaceKind.Gold), ClassFace(0), ClassFace(1));
+            Take(lone.Bonuses, BoonKind.Fortune);
+            int gold = lone.Gold;
+            lone.ClaimFace(0);
+            Assert.That(lone.Gold, Is.EqualTo(gold + RunRules.FORTUNE_GOLD_FACE_GOLD));
+
+            PrepState pair = PrepWithDice(Face(FaceKind.Gold), Face(FaceKind.Gold), ClassFace(0));
+            Take(pair.Bonuses, BoonKind.Fortune);
+            pair.ClaimFace(0);
+            Assert.That(pair.Gold, Is.EqualTo(gold + RunRules.FORTUNE_GOLD_FACE_GOLD + RunRules.GOLD_FACE_COMBO_GOLD));
+        }
+
+        [Test]
+        public void GildedPathPlacesTwoGildedFacesBeforeTheRunMovesOn()
+        {
+            RunState run = AtGildedPathPick();
+
+            Assert.That(run.ChooseBoon(0), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
+            Assert.That(run.GildedPathLeft, Is.EqualTo(RunRules.GILDED_PATH_FACES));
+            Assert.That(run.PlacingFace, Is.EqualTo(FaceKind.Gilded));
+            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.FacePlacementOpen));
+            Assert.That(run.CancelFacePlacement(), Is.EqualTo(RunResult.WrongPhase));
+
+            Assert.That(run.PlaceFace(4), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.Prep.Dice.FaceOf(4).Kind, Is.EqualTo(FaceKind.Gilded));
+            Assert.That(run.PlaceFace(4), Is.EqualTo(RunResult.InvalidChoice));
+            Assert.That(run.PlaceFace(9), Is.EqualTo(RunResult.Ok));
+
+            Assert.That(run.GildedPathLeft, Is.EqualTo(0));
+            Assert.That(run.PlacingFace, Is.Null);
+            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
+        }
+
+        [Test]
+        public void GildedPathTakesOnlyPlainClassFaces()
+        {
+            RunState run = AtGildedPathPick();
+            run.Prep.Dice.Place(FaceKind.Gold, 0, run.Prep.Party.Level);
+            run.Prep.Dice.Place(FaceKind.Wild, 1, run.Prep.Party.Level);
+            run.Prep.Dice.Place(FaceKind.Gilded, 2, run.Prep.Party.Level);
+
+            run.ChooseBoon(0);
+
+            Assert.That(run.CheckPlaceFace(0), Is.EqualTo(RunResult.InvalidChoice));
+            Assert.That(run.CheckPlaceFace(1), Is.EqualTo(RunResult.InvalidChoice));
+            Assert.That(run.CheckPlaceFace(2), Is.EqualTo(RunResult.InvalidChoice));
+            Assert.That(run.CheckPlaceFace(3), Is.EqualTo(RunResult.Ok));
+        }
+
+        [Test]
+        public void GildedPathPlacesOneFaceWhenTheTrayHasOneClassFaceLeft()
+        {
+            RunState run = AtGildedPathPick();
+            KeepClassFaces(run, 1);
+
+            run.ChooseBoon(0);
+
+            Assert.That(run.GildedPathLeft, Is.EqualTo(1));
+            Assert.That(run.PlaceFace(0), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
+        }
+
+        [Test]
+        public void GildedPathWithNoClassFacePlacesNothing()
+        {
+            RunState run = AtGildedPathPick();
+            KeepClassFaces(run, 0);
+
+            run.ChooseBoon(0);
+
+            Assert.That(run.GildedPathLeft, Is.EqualTo(0));
+            Assert.That(run.PlacingFace, Is.Null);
+            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
         }
     }
 }

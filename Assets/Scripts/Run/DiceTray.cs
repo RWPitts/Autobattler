@@ -400,6 +400,36 @@ namespace Autobattler.Run
             }
         }
 
+        /// <summary>
+        /// Steady Hand, before a rethrow: every held die showing a unit from a Class, Gilded or Wild face shows a unit of its
+        /// class <see cref="RunRules.STEADY_HAND_TIER_STEP"/> tier higher. A unit already at the top tier stays as it is,
+        /// and so do Echo, Gold and Gear dice.
+        /// </summary>
+        internal void RaiseHeldUnits()
+        {
+            for (int die = 0; die < dice.Length; die++)
+            {
+                bool isUnitDie = MatchKind(ThrownFace(die).Kind) == FaceKind.Class && throwCards[die] != null;
+                if (locks[die] && isUnitDie && throwCards[die].Tier < RunRules.TIERS)
+                {
+                    int tier = Math.Min(throwCards[die].Tier + RunRules.STEADY_HAND_TIER_STEP, RunRules.TIERS);
+                    throwCards[die] = roller.DrawAtTier(throwClasses[die], tier, random);
+                }
+            }
+        }
+
+        /// <summary>The faces of the tray of this kind.</summary>
+        public int CountFaces(FaceKind kind)
+        {
+            int count = 0;
+            for (int face = 0; face < FACE_COUNT; face++)
+            {
+                count += FaceOf(face).Kind == kind ? 1 : 0;
+            }
+
+            return count;
+        }
+
         /// <summary>Sets the throw and the rolls left straight from a save, without throwing; no die is held.</summary>
         /// <param name="classes">The class each die's unit shows (a Wild's taken class).</param>
         internal void Restore(CatalogEntry[] cards, int[] faces, UnitClass[] classes, int rollsLeft)

@@ -16,6 +16,7 @@ namespace Autobattler.Run
                 classes = WriteClasses(prep),
                 units = WriteUnits(prep.Roster),
                 retrainUsed = prep.RetrainUsed,
+                freeRethrowUsed = prep.FreeRethrowUsed,
             };
 
             (data.armoryIds, data.armoryMasterwork, data.armorySecondIds) = WriteGear(prep.Armory.Pieces);

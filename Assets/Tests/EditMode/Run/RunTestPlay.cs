@@ -247,6 +247,12 @@ namespace Autobattler.Run.Tests
                 switch (run.Phase)
                 {
                     case RunPhase.ChooseStop:
+                        if (run.GildedPathLeft > 0)
+                        {
+                            PlaceFirstFace(run);
+                            break;
+                        }
+
                         Assert.That(run.MoveTo(run.Choices[(played + salt) % run.Choices.Count]), Is.EqualTo(RunResult.Ok));
                         break;
                     case RunPhase.Prep:
@@ -288,6 +294,21 @@ namespace Autobattler.Run.Tests
             }
 
             return played;
+        }
+
+        /// <summary>Puts the face being placed on the first tray face that takes it.</summary>
+        public static void PlaceFirstFace(RunState run)
+        {
+            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
+            {
+                if (run.CheckPlaceFace(face) == RunResult.Ok)
+                {
+                    Assert.That(run.PlaceFace(face), Is.EqualTo(RunResult.Ok));
+                    return;
+                }
+            }
+
+            Assert.Fail("No tray face takes the face being placed.");
         }
 
         private static void PrepScript(RunState run)

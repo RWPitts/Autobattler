@@ -39,6 +39,7 @@ namespace Autobattler
         private readonly Label rollsLabel;
         private readonly VisualElement[] pips = new VisualElement[MAX_PIPS];
         private readonly Button rethrowButton;
+        private readonly Label rethrowPrice;
         private readonly Button passButton;
         private int pipCount;
         private float inputOpensAt;
@@ -76,7 +77,7 @@ namespace Autobattler
 
             rethrowButton = tray.Q<Button>("rethrow-button");
             rethrowButton.Q<Label>("rethrow-title").text = GameText.Get("dice.rethrow");
-            rethrowButton.Q<Label>("rethrow-price").text = GameText.Format("price.format", RunRules.RETHROW_COST);
+            rethrowPrice = rethrowButton.Q<Label>("rethrow-price");
             rethrowButton.clicked += () => WhenInputOpen(() => commands.Rethrow());
 
             passButton = tray.Q<Button>("pass-button");
@@ -220,7 +221,9 @@ namespace Autobattler
 
             rollsLabel.text = RollsText(dice.RollsLeft);
             bool hasRolls = dice.RollsLeft > 0;
-            rethrowButton.EnableInClassList(OFF_CLASS, !hasRolls || state.Gold < RunRules.RETHROW_COST);
+            int rethrowCost = state.RethrowCost;
+            rethrowPrice.text = rethrowCost == 0 ? GameText.Get("reward.free") : GameText.Format("price.format", rethrowCost);
+            rethrowButton.EnableInClassList(OFF_CLASS, !hasRolls || state.Gold < rethrowCost);
             passButton.EnableInClassList(OFF_CLASS, !hasRolls);
         }
 

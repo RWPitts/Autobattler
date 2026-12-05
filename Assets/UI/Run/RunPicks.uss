@@ -77,6 +77,30 @@
     background-image: url("../../Art/UI/Boons/Temp_Boon_MasterworkStock.png");
 }
 
+.pick-art--loaded_dice {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_LoadedDice.png");
+}
+
+.pick-art--lucky_pairs {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_LuckyPairs.png");
+}
+
+.pick-art--steady_hand {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_SteadyHand.png");
+}
+
+.pick-art--extra_roll {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_ExtraRoll.png");
+}
+
+.pick-art--gilded_path {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_GildedPath.png");
+}
+
+.pick-art--fortune {
+    background-image: url("../../Art/UI/Boons/Temp_Boon_Fortune.png");
+}
+
 .run-picks {
     flex-direction: row;
     align-items: center;

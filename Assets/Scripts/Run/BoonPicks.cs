@@ -28,23 +28,29 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>Whether a boon may be on offer for the next pick: not taken yet, and fit for the first pick when no boon is taken.</summary>
+        /// <summary>Whether a boon may be taken as the next pick: not taken yet, and fit for the first pick when no boon is taken.</summary>
         public static bool CanOffer(RunBonuses bonuses, BoonKind boon)
         {
             return !bonuses.Has(boon) && (bonuses.Boons.Count > 0 || boon.FitsFirstPick());
+        }
+
+        /// <summary>Whether a boon may be on offer now: <see cref="CanOffer(RunBonuses, BoonKind)"/>, and Fortune only while a die holds a Gold face.</summary>
+        public static bool CanOffer(RunBonuses bonuses, DiceTray tray, BoonKind boon)
+        {
+            return CanOffer(bonuses, boon) && (boon != BoonKind.Fortune || tray.CountFaces(FaceKind.Gold) > 0);
         }
 
         /// <summary>
         /// <see cref="RunRules.BOON_OFFERS"/> different boons for the next pick (fewer when the pool has fewer), avoiding the
         /// boons of <paramref name="avoid"/> (a reroll's current cards) while the pool has enough others.
         /// </summary>
-        public static BoonKind[] Offer(RunBonuses bonuses, SeededRandom random, IReadOnlyList<BoonKind> avoid)
+        public static BoonKind[] Offer(RunBonuses bonuses, DiceTray tray, SeededRandom random, IReadOnlyList<BoonKind> avoid)
         {
             var fresh = new List<BoonKind>();
             var avoided = new List<BoonKind>();
             foreach (BoonKind boon in BoonKinds.ALL)
             {
-                if (CanOffer(bonuses, boon))
+                if (CanOffer(bonuses, tray, boon))
                 {
                     (Contains(avoid, boon) ? avoided : fresh).Add(boon);
                 }

@@ -43,6 +43,27 @@ namespace Autobattler.Run.Tests
             return prep;
         }
 
+        /// <summary>A run at its first boon pick, with Gilded Path the one boon on offer (set through its save).</summary>
+        public static RunState AtGildedPathPick()
+        {
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
+            RunTestPlay.GoTo(run, stop => stop.Id.Floor == RunRules.FIRST_BOON_PICK_FLOOR, "floor 3");
+            RunTestPlay.LeaveStop(run);
+            Assert.That(run.Phase, Is.EqualTo(RunPhase.BoonPick));
+            RunSaveData data = run.Save();
+            data.boonOffers = new[] { BoonKind.GildedPath };
+            return RunState.Load(Content, data);
+        }
+
+        /// <summary>Puts Echo faces on every tray face but the first <paramref name="keep"/>, so only those stay plain Class faces.</summary>
+        public static void KeepClassFaces(RunState run, int keep)
+        {
+            for (int face = keep; face < DiceTray.FACE_COUNT; face++)
+            {
+                run.Prep.Dice.Place(FaceKind.Echo, face, run.Prep.Party.Level);
+            }
+        }
+
         /// <summary>Takes a boon; a picks-2–3 boon comes after Field Forge, as a run's first pick can't offer it.</summary>
         public static void Take(RunBonuses bonuses, BoonKind boon)
         {

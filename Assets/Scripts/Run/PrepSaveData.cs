@@ -61,6 +61,9 @@ namespace Autobattler.Run
 
         /// <summary>Whether this prep's free branch switch (Retrain) is used up.</summary>
         public bool retrainUsed;
+
+        /// <summary>Whether this prep has had a Rethrow, so Loaded Dice's free one is used up. Older saves lack it and read false.</summary>
+        public bool freeRethrowUsed;
     }
 
     /// <summary>One unit the player owns, as plain data: what it is, its rank, its XP toward the next rank, its slot, its gear slots and the gear it wears.</summary>

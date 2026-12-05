@@ -21,6 +21,9 @@ namespace Autobattler.Run
 
         /// <summary>The face card being placed: a <see cref="faceOffers"/> index at an elite reward or the merchant, an event choice index at an event; null when none is.</summary>
         private int? facePlacement;
+
+        /// <summary>The Gilded faces Gilded Path still has to place on the map; while any are left, the player can't move on.</summary>
+        private int gildedPathLeft;
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
         private List<StopId> path = new List<StopId>();
@@ -122,8 +125,15 @@ namespace Autobattler.Run
         /// <summary>The special face cards on offer at an elite reward or the merchant (empty otherwise); a card already taken is null.</summary>
         public IReadOnlyList<FaceOffer> FaceOffers => faceOffers;
 
-        /// <summary>The kind of the face card being placed (<see cref="PlaceFace"/> or <see cref="CancelFacePlacement"/>), or null when none is.</summary>
-        public FaceKind? PlacingFace => facePlacement.HasValue ? PlacingFaceOf(facePlacement.Value) : (FaceKind?)null;
+        /// <summary>
+        /// The kind of the face being placed (<see cref="PlaceFace"/>, or <see cref="CancelFacePlacement"/> for a face card),
+        /// or null when none is. Gilded Path's faces are Gilded, placed on the map right after the boon is taken.
+        /// </summary>
+        public FaceKind? PlacingFace => gildedPathLeft > 0 ? FaceKind.Gilded
+            : facePlacement.HasValue ? PlacingFaceOf(facePlacement.Value) : (FaceKind?)null;
+
+        /// <summary>The Gilded faces Gilded Path still has to place (0 when none): the player picks a Class face for each before moving on.</summary>
+        public int GildedPathLeft => gildedPathLeft;
 
         /// <summary>At the Fallen step: the units that died, in the order of their slots, each with the choice made so far. Empty in any other phase.</summary>
         public IReadOnlyList<FallenUnit> Fallen => fallen;
@@ -206,6 +216,7 @@ namespace Autobattler.Run
                 faceOffers = RunSaveCodec.WriteFaceOffers(faceOffers),
                 facePlacementOpen = facePlacement.HasValue,
                 facePlacementIndex = facePlacement.GetValueOrDefault(),
+                gildedPathLeft = gildedPathLeft,
                 fallen = RunSaveCodec.WriteFallen(fallen),
                 hasLeader = Prep.Bonuses.Leader.HasValue,
                 leader = Prep.Bonuses.Leader.GetValueOrDefault(),
@@ -327,14 +338,18 @@ namespace Autobattler.Run
                 return RunResult.RerollUsed;
             }
 
-            boonOffers = BoonPicks.Offer(Prep.Bonuses, rewardRandom, boonOffers);
+            boonOffers = BoonPicks.Offer(Prep.Bonuses, Prep.Dice, rewardRandom, boonOffers);
             boonRerollUsed = true;
             Changed();
             OnSavePoint?.Invoke();
             return RunResult.Ok;
         }
 
-        /// <summary>At a boon pick: takes one of <see cref="BoonOffers"/> for the rest of the run, then goes on choosing the next stop.</summary>
+        /// <summary>
+        /// At a boon pick: takes one of <see cref="BoonOffers"/> for the rest of the run, then goes on choosing the next stop.
+        /// Gilded Path first asks for its Gilded faces (<see cref="GildedPathLeft"/>, one per Class face the tray has, up to
+        /// <see cref="RunRules.GILDED_PATH_FACES"/>).
+        /// </summary>
         public RunResult ChooseBoon(int index)
         {
             if (Phase != RunPhase.BoonPick)
@@ -347,7 +362,13 @@ namespace Autobattler.Run
                 return RunResult.InvalidIndex;
             }
 
-            Prep.Bonuses.AddBoon(boonOffers[index]);
+            BoonKind boon = boonOffers[index];
+            Prep.Bonuses.AddBoon(boon);
+            if (boon == BoonKind.GildedPath)
+            {
+                gildedPathLeft = Math.Min(RunRules.GILDED_PATH_FACES, Prep.Dice.CountFaces(FaceKind.Class));
+            }
+
             boonOffers = Array.Empty<BoonKind>();
             boonRerollUsed = false;
             Prep.NotifyUnitsChanged();
@@ -357,12 +378,17 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Moves to one of <see cref="Choices"/>.</summary>
+        /// <summary>Moves to one of <see cref="Choices"/>; refused while Gilded Path's faces wait to be placed.</summary>
         public RunResult MoveTo(StopId stop)
         {
             if (Phase != RunPhase.ChooseStop)
             {
                 return RunResult.WrongPhase;
+            }
+
+            if (gildedPathLeft > 0)
+            {
+                return RunResult.FacePlacementOpen;
             }
 
             foreach (StopId choice in Choices)
@@ -688,7 +714,8 @@ namespace Autobattler.Run
         /// <summary>
         /// Puts the face being placed on a tray face (0 to 17) for good (<see cref="DiceTray.CanPlace"/>), which completes
         /// the take: an elite reward ends, the merchant charges the card's price and stays open, an event's choice applies
-        /// its other effects and the event ends.
+        /// its other effects and the event ends. A Gilded Path face counts down <see cref="GildedPathLeft"/>, and the last
+        /// one saves the run.
         /// </summary>
         public RunResult PlaceFace(int face)
         {
@@ -696,6 +723,12 @@ namespace Autobattler.Run
             if (check != RunResult.Ok)
             {
                 return check;
+            }
+
+            if (gildedPathLeft > 0)
+            {
+                PlaceGildedPathFace(face);
+                return RunResult.Ok;
             }
 
             int index = facePlacement.Value;
@@ -723,7 +756,7 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Backs out of the face being placed: back to the cards or the event's choices, with nothing taken or paid.</summary>
+        /// <summary>Backs out of the face card being placed: back to the cards or the event's choices, with nothing taken or paid. Gilded Path's faces can't be backed out of (the boon is taken).</summary>
         public RunResult CancelFacePlacement()
         {
             if (!facePlacement.HasValue)
@@ -1093,7 +1126,8 @@ namespace Autobattler.Run
             fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster, Prep.Bonuses);
             leaderOffers = RunPicksCodec.ReadLeaderOffers(data);
             captainOffers = RunPicksCodec.ReadCaptainOffers(content, data);
-            boonOffers = RunPicksCodec.ReadBoonOffers(data, Prep.Bonuses);
+            boonOffers = RunPicksCodec.ReadBoonOffers(data, Prep.Bonuses, Prep.Dice);
+            gildedPathLeft = RunPicksCodec.ReadGildedPathLeft(data, Prep.Bonuses, Prep.Dice);
             boonRerollUsed = data.boonRerollUsed;
             eliteWon = data.eliteWon;
             campChoices = RunPicksCodec.ReadCampChoices(data, Prep.Bonuses);
@@ -1266,6 +1300,18 @@ namespace Autobattler.Run
             }
         }
 
+        private void PlaceGildedPathFace(int face)
+        {
+            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Party.Level);
+            gildedPathLeft--;
+            Prep.NotifyUnitsChanged();
+            Changed();
+            if (gildedPathLeft == 0)
+            {
+                OnSavePoint?.Invoke();
+            }
+        }
+
         private RunResult LeaveWhen(RunPhase phase)
         {
             if (Phase != phase)
@@ -1337,7 +1383,7 @@ namespace Autobattler.Run
             campChoices.Clear();
             if (BoonPicks.IsDue(Prep.Bonuses.Boons.Count, CurrentStop.Id.Floor, eliteWon))
             {
-                boonOffers = BoonPicks.Offer(Prep.Bonuses, rewardRandom, Array.Empty<BoonKind>());
+                boonOffers = BoonPicks.Offer(Prep.Bonuses, Prep.Dice, rewardRandom, Array.Empty<BoonKind>());
                 boonRerollUsed = false;
             }
 

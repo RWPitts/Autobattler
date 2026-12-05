@@ -311,7 +311,22 @@ namespace Autobattler.Run
         /// <summary>Wider Ranks: the units the board holds above the party level's size.</summary>
         public const int WIDER_RANKS_BOARD_BONUS = 1;
 
-        public const int SAVE_VERSION = 13;
+        /// <summary>Lucky Pairs: the gold claiming a die of a pair pays on top of what its face gives (not a triple's die).</summary>
+        public const int LUCKY_PAIRS_GOLD = 2;
+
+        /// <summary>Extra Roll: the rolls every prep after the first gets instead of <see cref="DICE_ROLLS_PER_PREP"/>.</summary>
+        public const int EXTRA_ROLL_ROLLS_PER_PREP = 4;
+
+        /// <summary>Fortune: the gold a claimed Gold face pays instead of <see cref="GOLD_FACE_GOLD"/> (the combo's gold still on top).</summary>
+        public const int FORTUNE_GOLD_FACE_GOLD = 7;
+
+        /// <summary>Gilded Path: the Class faces the player turns into Gilded faces on taking it (fewer when the tray has fewer).</summary>
+        public const int GILDED_PATH_FACES = 2;
+
+        /// <summary>Steady Hand: the tiers a held unit die rises at each Rethrow it sits through (never past <see cref="TIERS"/>).</summary>
+        public const int STEADY_HAND_TIER_STEP = 1;
+
+        public const int SAVE_VERSION = 14;
         public const int MIN_SUPPORTED_SAVE_VERSION = 13;
 
         private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };

@@ -63,6 +63,21 @@ namespace Autobattler.Run
         /// <summary>How many different choices a camp gives.</summary>
         public int CampChoices => Has(BoonKind.LongRest) ? RunRules.LONG_REST_CAMP_CHOICES : RunRules.CAMP_CHOICES;
 
+        /// <summary>The rolls every prep after the first gets.</summary>
+        public int RollsPerPrep => Has(BoonKind.ExtraRoll) ? RunRules.EXTRA_ROLL_ROLLS_PER_PREP : RunRules.DICE_ROLLS_PER_PREP;
+
+        /// <summary>The gold a claimed Gold face pays, before a combo's <see cref="RunRules.GOLD_FACE_COMBO_GOLD"/>.</summary>
+        public int GoldFaceGold => Has(BoonKind.Fortune) ? RunRules.FORTUNE_GOLD_FACE_GOLD : RunRules.GOLD_FACE_GOLD;
+
+        /// <summary>The gold claiming a die of a pair pays on top of what its face gives (Lucky Pairs; 0 without it).</summary>
+        public int PairClaimGold => Has(BoonKind.LuckyPairs) ? RunRules.LUCKY_PAIRS_GOLD : 0;
+
+        /// <summary>Whether the first Rethrow of each prep is free (Loaded Dice).</summary>
+        public bool HasFreeRethrow => Has(BoonKind.LoadedDice);
+
+        /// <summary>Whether held unit dice rise a tier at each Rethrow (Steady Hand).</summary>
+        public bool RaisesHeldDice => Has(BoonKind.SteadyHand);
+
         /// <summary>Whether the first unit to fall in each fight costs no hearts (Field Medic).</summary>
         public bool FirstFallIsFree => Has(BoonKind.FieldMedic);
 
