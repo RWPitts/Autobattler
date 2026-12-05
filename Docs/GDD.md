@@ -1168,7 +1168,7 @@ Steps 1 to 5.3 and 5c are built.
      and triple claims, a triple keeping the roll.
    - **5c.2 Feel:** the throw of item 90 on `Game/DiceFeedback.cs` and its settings, with the three new sounds. Then a
      play-check with the user.
-5d. **Special faces** (v4.10 and v4.12, items 91–92 and 101–108), in 2 hand-offs on Sonnet 5.5 high, each started
+5d. **Special faces** (v4.10 and v4.12, items 91–92 and 101–108), in 3 hand-offs on Sonnet 5.5 high, each started
     with its own yes:
    - **5d.1 Rules:** the 5 face kinds, their claims, pairs and triples, the 2-per-die limit, the sources (elite card,
      merchant, Gild, an event effect), placing a face and the open Gear pick as run rules, faces in the save, and the
@@ -1176,11 +1176,15 @@ Steps 1 to 5.3 and 5c are built.
      yet. Files: `Run/RecruitDie.cs`, `DiceTray.cs`, `DiceRoller.cs`, `PrepState.cs`, `RunState.cs`, `OfferRoller.cs`,
      `BlacksmithRules.cs`, `EventEffect.cs`, the prep save. Tests: each kind, pairs and triples, Wild matching, the
      limit, each source and the save.
-   - **5d.2 Screens and feel:** the tray showing faces, a place-a-face mode in `Game/Run/CarvePicker.cs`, face cards at
-     the elite and the merchant, the Gild button, the Gear-pair pick, `Temp_` face art and the claim effects (coins,
-     crate, echo ring). Then a play-check with the user.
+   - **5d.2 Screens and feel**, in 2 hand-offs:
+     - **5d.2 A Screens:** the tray showing faces, the face placer (a view of its own that shares the carve grid) for
+       face cards, events, Gilded Path and Gild, face cards at the elite and the merchant, the Gild button, the
+       Gear-pair pick popup in prep, `Temp_` face art and the text.
+     - **5d.2 B Feel:** the claim effects (coins to the gold counter, the crate and its piece to the Armory, the Echo
+       ring, the Wild star flash), the placing stamp and the popup's entrance, with existing sounds only. Then a
+       play-check with the user.
 5e. **Dice boons** (v4.10 and v4.13, items 93 and 109–114), in 1 hand-off after 5b: the 6 dice boons in the boon pool,
-    with tests. Gilded Path's placing uses the place-a-face screen of 5d.2.
+    with tests. Gilded Path's placing uses the face placer of 5d.2 A.
 5f. **Battle dice** (v4.10, items 94–95), in 2 hand-offs, each started with its own yes:
    - **5f.1 Engine and rules:** team-wide fight bonuses in the simulation (`Simulation/TeamSetup.cs`,
      `BattleEngine.cs`), the Battle dice with locks, Rethrow and pairs, Banner faces counting toward class traits,
