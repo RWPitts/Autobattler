@@ -231,6 +231,9 @@ namespace Autobattler.Tests
             bool PulledIn(BattleResult result) => Events(result, BattleEventType.Moved, 2).Any(e => e.To == new Cell(3, 0));
             Assert.That(PulledIn(SwapFight(MoveForm.Base)), Is.False, "base: it leaps, the target stays");
             Assert.That(PulledIn(SwapFight(SECOND)), Is.True, "Shadow Swap: the target lands in its cell");
+            BattleResult swapped = SwapFight(SECOND);
+            Assert.That(Events(swapped, BattleEventType.Moved, 2).First(e => e.To == new Cell(3, 0)).IsForced, Is.True, "the swapped target was moved");
+            Assert.That(Events(swapped, BattleEventType.Moved, 0).Any(e => e.To == new Cell(3, 5) && !e.IsForced), Is.True, "the swapper moved itself");
 
             bool StunnedAtCast(BattleResult result)
             {

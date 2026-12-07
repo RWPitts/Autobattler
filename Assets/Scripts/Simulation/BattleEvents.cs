@@ -34,7 +34,7 @@ namespace Autobattler.Simulation
     /// <summary>
     /// One thing that happened in a fight. Which fields are filled depends on the type:
     /// <list type="bullet">
-    /// <item>Moved: UnitId, From, To (also used for a leap's landing). Amount is the ticks a Raider's charge step takes, 0 for any other move.</item>
+    /// <item>Moved: UnitId, From, To (also used for a leap's landing). Amount is the ticks a Raider's charge step takes, 0 for any other move. IsForced marks a push or the swapped target of a swap: the unit did not choose to move.</item>
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
     /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
     /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker, IsExecute
@@ -103,6 +103,7 @@ namespace Autobattler.Simulation
             bool isBurn = false,
             bool isHollowSave = false,
             bool isThornbush = false,
+            bool isForced = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -123,6 +124,7 @@ namespace Autobattler.Simulation
             IsBurn = isBurn;
             IsHollowSave = isHollowSave;
             IsThornbush = isThornbush;
+            IsForced = isForced;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -162,15 +164,18 @@ namespace Autobattler.Simulation
         /// <summary>Summoned only: a Druid's thornbush, not its summoner's own summon.</summary>
         public bool IsThornbush { get; }
 
+        /// <summary>Moved only: a push, or the target's half of a swap. The unit was moved; it did not step there itself.</summary>
+        public bool IsForced { get; }
+
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
         public Cell From { get; }
         public Cell To { get; }
         public BattleWinner Winner { get; }
 
-        internal static BattleEvent Moved(int tick, int unitId, Cell fromCell, Cell toCell, int chargeStepTicks = 0)
+        internal static BattleEvent Moved(int tick, int unitId, Cell fromCell, Cell toCell, int chargeStepTicks = 0, bool isForced = false)
         {
-            return new BattleEvent(tick, BattleEventType.Moved, unitId, amount: chargeStepTicks, fromCell: fromCell, toCell: toCell);
+            return new BattleEvent(tick, BattleEventType.Moved, unitId, amount: chargeStepTicks, isForced: isForced, fromCell: fromCell, toCell: toCell);
         }
 
         internal static BattleEvent Attacked(int tick, int unitId, int targetId)

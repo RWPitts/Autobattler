@@ -223,6 +223,8 @@ namespace Autobattler
         private TimedEffect grow;
         private Vector3 lungeDirection;
         private Vector3 knockbackDirection;
+        private float spawnFacing = 1f;
+        private float facing = 1f;
 
         public Vector3 Position => transform.position;
         public Color TeamColor => teamColor;
@@ -263,6 +265,7 @@ namespace Autobattler
             this.maxHp = maxHp;
             this.maxMana = maxMana;
             startPosition = transform.position;
+            spawnFacing = facesLeft ? -1f : 1f;
             body.sprite = sprite;
             this.portraitSprite = portraitSprite;
             if (character.Prefab != null)
@@ -375,6 +378,7 @@ namespace Autobattler
             moveFrom = moveTo = startPosition;
             moveSeconds = 0f;
             isMoving = false;
+            facing = spawnFacing;
             actionTrack.Clear();
 
             gameObject.SetActive(!startsHidden);
@@ -484,6 +488,12 @@ namespace Autobattler
         public void SetActionWindows(IReadOnlyList<ActionWindow> windows)
         {
             actionTrack.Set(windows);
+        }
+
+        /// <summary>The unit turns to face <paramref name="position"/>, unless it is straight above or below; it keeps that facing until turned again.</summary>
+        public void FaceToward(Vector3 position)
+        {
+            facing = UnitFacing.Toward(transform.position.x, position.x, facing);
         }
 
         public void Lunge(Vector3 towardPosition, float startTime)
@@ -626,8 +636,9 @@ namespace Autobattler
         }
 
         /// <summary>
-        /// Sizes the body: the cast pulse grows it about its centre, the wind-up squash and the death collapse
-        /// change its shape with its bottom edge staying put.
+        /// Turns and sizes the body: it is mirrored when it faces away from the side it spawned facing, the cast pulse
+        /// grows it about its centre, the wind-up squash and the death collapse change its shape with its bottom edge
+        /// staying put.
         /// </summary>
         private void PoseBody(float now)
         {
@@ -644,7 +655,8 @@ namespace Autobattler
                 shapeY *= Mathf.Lerp(1f, collapseHeight, progress);
             }
 
-            visualRoot.localScale = new Vector3(bodyRestScale.x * pulseScale * shapeX, bodyRestScale.y * pulseScale * shapeY, bodyRestScale.z);
+            float turn = facing * spawnFacing;
+            visualRoot.localScale = new Vector3(bodyRestScale.x * turn * pulseScale * shapeX, bodyRestScale.y * pulseScale * shapeY, bodyRestScale.z);
             float bottomAnchorShift = bodyRestScale.y * 0.5f * pulseScale * (1f - shapeY);
             visualRoot.localPosition = bodyRestPosition + Vector3.down * bottomAnchorShift;
         }

@@ -336,7 +336,7 @@ namespace Autobattler.Simulation
                 Cell targetCell = target.Cell;
                 state.Grid.Swap(caster, target);
                 state.Emit(BattleEvent.Moved(state.Tick, caster.Id, casterCell, targetCell));
-                state.Emit(BattleEvent.Moved(state.Tick, target.Id, targetCell, casterCell));
+                state.Emit(BattleEvent.Moved(state.Tick, target.Id, targetCell, casterCell, isForced: true));
             }
 
             swaps.Clear();
@@ -362,7 +362,7 @@ namespace Autobattler.Simulation
                 if (BattleGrid.IsInside(to) && state.Grid.IsFree(to))
                 {
                     state.Grid.Move(target, to);
-                    state.Emit(BattleEvent.Moved(state.Tick, target.Id, from, to));
+                    state.Emit(BattleEvent.Moved(state.Tick, target.Id, from, to, isForced: true));
                 }
             }
 

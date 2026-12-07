@@ -388,6 +388,7 @@ namespace Autobattler.Simulation.Tests
             Assert.That(pushed.Tick, Is.EqualTo(gearFired.Tick + 1));
             Assert.That(pushed.From, Is.EqualTo(new Cell(3, 4)));
             Assert.That(pushed.To, Is.EqualTo(new Cell(3, 5)));
+            Assert.That(pushed.IsForced, Is.True, "a push is not the unit's own step, so it does not turn the unit");
         }
 
         [Test]

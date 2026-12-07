@@ -10,11 +10,12 @@ namespace Autobattler
     /// </summary>
     public readonly struct ActionWindow
     {
-        public ActionWindow(bool isCast, float start, float hit)
+        public ActionWindow(bool isCast, float start, float hit, int targetId = BattleEvent.NO_UNIT)
         {
             IsCast = isCast;
             Start = start;
             Hit = hit;
+            TargetId = targetId;
         }
 
         /// <summary>True for a cast (the Skill clip), false for an attack (the Attack clip).</summary>
@@ -22,6 +23,9 @@ namespace Autobattler
 
         public float Start { get; }
         public float Hit { get; }
+
+        /// <summary>The unit the attack or cast is aimed at, which the character turns to face as the window opens; NO_UNIT when none.</summary>
+        public int TargetId { get; }
 
         /// <summary>
         /// Every attack (and cast, when <paramref name="includesCasts"/>) of unit <paramref name="unitId"/>, in time order.
@@ -44,12 +48,12 @@ namespace Autobattler
                 int last = windows.Count - 1;
                 if (last >= 0 && windows[last].Hit >= hit)
                 {
-                    windows[last] = new ActionWindow(isCast, windows[last].Start, hit);
+                    windows[last] = new ActionWindow(isCast, windows[last].Start, hit, battleEvent.OtherUnitId);
                     continue;
                 }
 
                 float previousHit = last >= 0 ? windows[last].Hit : 0f;
-                windows.Add(new ActionWindow(isCast, Mathf.Max(ActionClipTime.StartTime(hit, leadSeconds), previousHit), hit));
+                windows.Add(new ActionWindow(isCast, Mathf.Max(ActionClipTime.StartTime(hit, leadSeconds), previousHit), hit, battleEvent.OtherUnitId));
             }
 
             return windows;

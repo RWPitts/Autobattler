@@ -10,7 +10,7 @@ namespace Autobattler
     /// it can never change who wins. Events act when the clock reaches their tick; a ranged hit lands after its
     /// projectile has flown, and a death waits for the last hit on that unit. Each character is handed its attack and
     /// cast animations up front (<see cref="ActionWindow"/>): they start a lead ahead of their events, so the clip's
-    /// release or blow comes on the event itself. Alongside each view action it asks
+    /// release or blow comes on the event itself, and it turns to face its target as each one opens. Alongside each view action it asks
     /// <see cref="BattleEffects"/> for the matching sound, numbers, particles and library effects (the units' own
     /// looks, <see cref="UnitEffects"/>), and it raises <see cref="OnFightEnded"/> when the clock reaches the
     /// FightEnded event.
@@ -39,7 +39,9 @@ namespace Autobattler
             this.projectileSeconds = projectileSeconds;
             for (int i = 0; i < views.Count; i++)
             {
-                views[i].SetActionWindows(ActionWindow.ListFor(result.Events, i, actionLeadSeconds, views[i].HasCastAnimation));
+                List<ActionWindow> windows = ActionWindow.ListFor(result.Events, i, actionLeadSeconds, views[i].HasCastAnimation);
+                views[i].SetActionWindows(windows);
+                ScheduleTurns(views[i], windows);
             }
 
             castTicks = new int[views.Count];
@@ -158,10 +160,31 @@ namespace Autobattler
             }
         }
 
+        /// <summary>A unit turns to face each target as its attack or cast wind-up starts, so it never swings or shoots away from it.</summary>
+        private void ScheduleTurns(UnitView view, IReadOnlyList<ActionWindow> windows)
+        {
+            foreach (ActionWindow window in windows)
+            {
+                if (window.TargetId == BattleEvent.NO_UNIT)
+                {
+                    continue;
+                }
+
+                UnitView target = views[window.TargetId];
+                Schedule(window.Start, () => view.FaceToward(target.Position));
+            }
+        }
+
+        /// <summary>A unit turns toward where it steps, charges or leaps; a pushed or swapped unit keeps its facing.</summary>
         private void HandleMoved(BattleEvent battleEvent, float time)
         {
             UnitView view = views[battleEvent.UnitId];
             Vector3 destination = BoardLayout.CellToWorld(battleEvent.To);
+            if (!battleEvent.IsForced)
+            {
+                view.FaceToward(destination);
+            }
+
             int cellsCovered = Math.Max(Math.Abs(battleEvent.To.Column - battleEvent.From.Column), Math.Abs(battleEvent.To.Row - battleEvent.From.Row));
             if (cellsCovered > 1)
             {
@@ -259,6 +282,12 @@ namespace Autobattler
             if (ability == null || ability.HasLeap || ability.Targeting == AbilityTargeting.Self)
             {
                 return;
+            }
+
+            // A character with a Skill clip already turned as its cast wind-up started; one without turns on the cast itself.
+            if (!caster.HasCastAnimation && battleEvent.OtherUnitId != BattleEvent.NO_UNIT)
+            {
+                caster.FaceToward(views[battleEvent.OtherUnitId].Position);
             }
 
             AbilityArea? spread = SpreadArea(ability);

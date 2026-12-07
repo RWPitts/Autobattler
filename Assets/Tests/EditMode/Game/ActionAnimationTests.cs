@@ -154,13 +154,41 @@ namespace Autobattler.Tests
         [Test]
         public void ASecondActionOnTheSameTickReplacesTheFirst()
         {
-            var events = new[] { BattleEvent.Attacked(40, 0, 1), BattleEvent.Cast(40, 0, 1) };
+            var events = new[] { BattleEvent.Attacked(40, 0, 1), BattleEvent.Cast(40, 0, 2) };
 
             var windows = ActionWindow.ListFor(events, 0, LEAD, true);
 
             Assert.AreEqual(1, windows.Count);
             Assert.IsTrue(windows[0].IsCast);
             Assert.AreEqual(1.7f, windows[0].Start, TOLERANCE);
+            Assert.AreEqual(2, windows[0].TargetId, "The unit turns toward the later action's target.");
+        }
+
+        [Test]
+        public void EachWindowRemembersTheUnitItIsAimedAt()
+        {
+            var events = new[] { BattleEvent.Attacked(40, 0, 1), BattleEvent.Attacked(80, 0, 3) };
+
+            var windows = ActionWindow.ListFor(events, 0, LEAD, true);
+
+            Assert.AreEqual(1, windows[0].TargetId);
+            Assert.AreEqual(3, windows[1].TargetId);
+        }
+
+        [Test]
+        public void AUnitTurnsTowardATargetOnEitherSide()
+        {
+            Assert.AreEqual(-1f, UnitFacing.Toward(2f, -1f, 1f), "A right-facing unit turns to a target behind it.");
+            Assert.AreEqual(1f, UnitFacing.Toward(2f, 4f, -1f), "A left-facing unit turns to a target behind it.");
+            Assert.AreEqual(1f, UnitFacing.Toward(2f, 3f, 1f));
+        }
+
+        [Test]
+        public void AUnitKeepsItsFacingForATargetStraightAboveOrBelow()
+        {
+            Assert.AreEqual(-1f, UnitFacing.Toward(2f, 2f, -1f));
+            Assert.AreEqual(1f, UnitFacing.Toward(2f, 2f + UnitFacing.SIDEWAYS_DEAD_ZONE * 0.5f, 1f));
+            Assert.AreEqual(-1f, UnitFacing.Toward(2f, 2f + UnitFacing.SIDEWAYS_DEAD_ZONE * 0.5f, -1f), "A slightly-off target does not flip it.");
         }
 
         [Test]
