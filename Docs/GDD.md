@@ -1115,7 +1115,7 @@ Assets/
 
 ## 6. Build order
 
-Steps 1 to 5.3 and 5c are built.
+Steps 1 to 5.9, 5b, 5c, 5d.1, 5d.2 A and 5e are built; 5d.2 B is in progress. 5f is held back.
 
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
    abilities, damage, the event list; tests that the same fight always plays out the same.
@@ -1170,7 +1170,7 @@ Steps 1 to 5.3 and 5c are built.
    - **5.7 Unit list and the map:** the right-side unit list on prep and the map; on the map, gear, training
      and releasing with the bench and Armory strips. Files: `Game/Run/MapScene.cs`, `MapView.cs`, `ArmyStrip.cs`,
      `HeartsView.cs`, `PrepScreen.cs`, the Map and Battle scenes. Tests: Run tests for the map-side actions.
-   - **5.8 A Traits engine, origins (done):** origins on the 24 units, counting each unit once, and the 6 origins with
+   - **5.8 A Traits engine, origins:** origins on the 24 units, counting each unit once, and the 6 origins with
      new engine pieces (Chill, Charm, ignore-a-hit, speed burst; Burning and arc from 5.3). Files: `Simulation/TraitRules.cs`,
      `TraitCounts.cs`, one small class per origin, `UnitDefinition.cs`, `Game/UnitAsset.cs`, the 24 unit assets. Tests:
      one per origin and breakpoint, and counting.
@@ -1215,6 +1215,13 @@ Steps 1 to 5.3 and 5c are built.
     with tests. Gilded Path's placing uses the face placer of 5d.2 A.
 5f. **Battle dice:** held back (v4.14, item 120). The team-wide fight bonuses in the simulation (`TeamSetup`,
     `BattleEngine`) get built with the first leader or boon that changes fights.
+5g. **QA review changes** (v4.14, items 115–119), in 2 hand-offs on Sonnet 5.5 high, each started with its own yes:
+   - **5g.1 Rules:** Quickening replaces Overflow (Priest rank 7 B) and Cleric (2) loses its exception; Hollow (4)
+     becomes 25% less damage below half HP; the 5 s (passive) and 2 s (cast) wait on "its move fires" pieces, with the
+     "Once a fight" tag; Mirrorblade, the 13th piece, with the 7th trigger "It lands a crit". Names and lines in
+     `Text.csv`. Tests: Quickening, Hollow (4), both waits, the trigger and Mirrorblade's splash.
+   - **5g.2 Move preview:** hovering or dragging a unit tints the cells its move covers from that cell, for both
+     teams, with the existing cell tints.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
    possible Act 1 bosses, each with a twist. Enemies are monsters, so the groups draw on the two monster packs (about
    34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
