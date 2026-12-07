@@ -25,6 +25,7 @@ namespace Autobattler
         private readonly StopFeedback feedback;
         private readonly Color tint;
         private readonly Action openGild;
+        private IVisualElementScheduledItem opening;
         private RunState run;
         private UnitCatalogAsset catalog;
 
@@ -70,6 +71,7 @@ namespace Autobattler
         {
             panel.style.display = DisplayStyle.None;
             grid.ClearPicks();
+            opening?.Pause();
         }
 
         private void UpdateActions()
@@ -79,7 +81,7 @@ namespace Autobattler
             gild.EnableInClassList(REFUSED_CLASS, GildFaceRule.CheckAny(run) != RunResult.Ok);
         }
 
-        /// <summary>Opens the face placer to gild a face, or says why no face can be gilded now.</summary>
+        /// <summary>Opens the face placer to gild a face once the button has popped, or says why no face can be gilded now.</summary>
         private void Gild()
         {
             if (run == null)
@@ -95,7 +97,13 @@ namespace Autobattler
                 return;
             }
 
-            openGild();
+            if (opening != null && opening.isActive)
+            {
+                return;
+            }
+
+            feedback.PlacerOpening(gild);
+            opening = gild.schedule.Execute(openGild).StartingIn((long)(feedback.PlacerOpenSeconds * 1000f));
         }
 
         private void Combine()

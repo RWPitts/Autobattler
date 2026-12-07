@@ -108,6 +108,18 @@ namespace Autobattler
             return faces[die].Button.worldBound;
         }
 
+        /// <summary>Where a die's picture (its unit, coin pile or crate) is on the panel.</summary>
+        public Rect IconRect(int die)
+        {
+            return faces[die].Icon.worldBound;
+        }
+
+        /// <summary>The Wild star or Echo ring badge of a die (0 to 2).</summary>
+        public VisualElement BadgeElement(int die)
+        {
+            return faces[die].Badge;
+        }
+
         /// <summary>A die (0 to 2) itself, for motions of its own.</summary>
         public VisualElement DieElement(int die)
         {

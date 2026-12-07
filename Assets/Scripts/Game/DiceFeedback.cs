@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Autobattler.Run;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -126,6 +127,63 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("How far past its size the Hold tag pops (1.2 is 20 percent).")]
         private float lockPopOvershoot = 1.2f;
 
+        [SerializeField, Tooltip("Colour of the coins, sparks and \"+3g\" of gold paid by a claim (a Gold face, or a pair with Lucky Pairs).")]
+        private Color goldColor = new Color(0.949f, 0.702f, 0.239f, 1f);
+
+        [SerializeField, Min(0), Tooltip("How many gold sparks burst from a die whose claim paid gold.")]
+        private int goldBurstCount = 10;
+
+        [SerializeField, Min(0), Tooltip("How many coins fly from that die to the gold counter.")]
+        private int goldCoinCount = 5;
+
+        [SerializeField, Min(2f), Tooltip("Pixels across of a flying coin.")]
+        private float goldCoinSize = 14f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a coin takes to fly from the die to the gold counter.")]
+        private float goldCoinFlySeconds = 0.45f;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds between one coin setting off and the next.")]
+        private float goldCoinStaggerSeconds = 0.05f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, a coin's flight bows sideways at its middle.")]
+        private float goldCoinArcPixels = 60f;
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the \"+3g\" over a claimed die rises and fades.")]
+        private float goldFloatSeconds = 0.9f;
+
+        [SerializeField, Min(0f), Tooltip("Pixels the \"+3g\" rises.")]
+        private float goldFloatPixels = 70f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a claimed Gold face's coin pile (or Gear face's crate) takes to swell off its die and fade.")]
+        private float facePopSeconds = 0.3f;
+
+        [SerializeField, Min(1f), Tooltip("How big that coin pile or crate swells as it fades (1.6 is 60 percent bigger).")]
+        private float facePopScale = 1.6f;
+
+        [SerializeField, Tooltip("Colour of the ring an Echo face sends out from its die as it is claimed, and of the die's flash.")]
+        private Color echoRingColor = new Color(0.62f, 0.85f, 1f, 0.95f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the Echo ring takes to spread and fade.")]
+        private float echoRingSeconds = 0.45f;
+
+        [SerializeField, Min(1f), Tooltip("How wide the Echo ring spreads, in die widths.")]
+        private float echoRingScale = 1.8f;
+
+        [SerializeField, Min(1f), Tooltip("Thickness in pixels of the Echo ring.")]
+        private float echoRingThickness = 5f;
+
+        [SerializeField, Tooltip("Colour of the sparks and ring as a Wild die's star flashes on landing.")]
+        private Color wildFlashColor = new Color(1f, 0.9f, 0.4f, 1f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the Wild star swells and settles as its die lands.")]
+        private float wildPopSeconds = 0.35f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger the Wild star swells (1.7 is 70 percent).")]
+        private float wildPopScale = 1.7f;
+
+        [SerializeField, Min(0), Tooltip("How many sparks fly from the Wild star as it flashes.")]
+        private int wildSparkCount = 8;
+
         public float TumbleSeconds => tumbleSeconds;
         public float TumbleStaggerSeconds => tumbleStaggerSeconds;
         public float TumbleOvershoot => tumbleOvershoot;
@@ -165,12 +223,32 @@ namespace Autobattler
         public float TripleShakePixels => tripleShakePixels;
         public float LockPopSeconds => lockPopSeconds;
         public float LockPopOvershoot => lockPopOvershoot;
+        public Color GoldColor => goldColor;
+        public int GoldBurstCount => goldBurstCount;
+        public int GoldCoinCount => goldCoinCount;
+        public float GoldCoinSize => goldCoinSize;
+        public float GoldCoinFlySeconds => goldCoinFlySeconds;
+        public float GoldCoinStaggerSeconds => goldCoinStaggerSeconds;
+        public float GoldCoinArcPixels => goldCoinArcPixels;
+        public float GoldFloatSeconds => goldFloatSeconds;
+        public float GoldFloatPixels => goldFloatPixels;
+        public float FacePopSeconds => facePopSeconds;
+        public float FacePopScale => facePopScale;
+        public Color EchoRingColor => echoRingColor;
+        public float EchoRingSeconds => echoRingSeconds;
+        public float EchoRingScale => echoRingScale;
+        public float EchoRingThickness => echoRingThickness;
+        public Color WildFlashColor => wildFlashColor;
+        public float WildPopSeconds => wildPopSeconds;
+        public float WildPopScale => wildPopScale;
+        public int WildSparkCount => wildSparkCount;
     }
 
     /// <summary>
     /// The juice of the Recruit dice. A throw: a shuffle, then the <see cref="DiceThrowShow"/>. A claim: the die
     /// flashes and its unit flies to the bench, landing with a thud; a pair's or triple's unit carries a "+1 rank" tag.
-    /// A pass: the units drop away with a soft click. A rethrow: the button pops with a coin sound and the old units
+    /// A special face plays its own claim (<see cref="FaceClaimEffects"/>): a Gold face's coins fly to the gold counter, a
+    /// Gear face's piece to the Armory, an Echo face rings. A pass: the units drop away with a soft click. A rethrow: the button pops with a coin sound and the old units
     /// spin away. A Hold tag pops with a click. A used roll's pip swells as it goes out. Copies of the units showing
     /// (and their combos) are taken just before each dice action, since the state throws again at once.
     /// </summary>
@@ -187,11 +265,15 @@ namespace Autobattler
         private readonly SoundPlayer sounds;
         private readonly DiceFeedbackSettings settings;
         private readonly DiceThrowShow show;
+        private readonly FaceClaimEffects faces;
         private readonly DiceCombo[] outgoingCombos = new DiceCombo[RunRules.DICE_COUNT];
+        private readonly FaceKind?[] outgoingKinds = new FaceKind?[RunRules.DICE_COUNT];
         private VisualElement[] outgoing;
         private Slot? joined;
+        private int goldBefore;
+        private int armoryBefore;
 
-        public DiceFeedback(BattleFlow loop, PanelEffects effects, DiceTrayView tray, ShopView shop, SlotViews views, SoundPlayer sounds, DiceFeedbackSettings settings)
+        public DiceFeedback(BattleFlow loop, PanelEffects effects, DiceTrayView tray, ShopView shop, SlotViews views, SoundPlayer sounds, DiceFeedbackSettings settings, GoldCounter gold, GearFeedback gear)
         {
             this.loop = loop;
             state = loop.State;
@@ -201,7 +283,8 @@ namespace Autobattler
             this.views = views;
             this.sounds = sounds;
             this.settings = settings;
-            show = new DiceThrowShow(state, tray, effects, sounds, settings);
+            faces = new FaceClaimEffects(effects, gold, gear, sounds, settings);
+            show = new DiceThrowShow(state, tray, effects, sounds, settings, faces);
             state.OnUnitJoined += HandleUnitJoined;
             state.OnFaceClaimed += HandleFaceClaimed;
             state.OnRollPassed += HandleRollPassed;
@@ -222,7 +305,7 @@ namespace Autobattler
             PlayThrow();
         }
 
-        /// <summary>Call just before a claim, pass or rethrow: the units showing are copied so they can leave in style.</summary>
+        /// <summary>Call just before a claim, pass or rethrow: the units showing are copied so they can leave in style, and what the dice show is noted for the claim.</summary>
         public void ActionStarting()
         {
             DiscardOutgoing();
@@ -230,7 +313,11 @@ namespace Autobattler
             for (int die = 0; die < outgoingCombos.Length; die++)
             {
                 outgoingCombos[die] = state.Dice.ComboAt(die);
+                outgoingKinds[die] = state.Dice.Shows(die) ? state.Dice.ThrownFace(die).Kind : (FaceKind?)null;
             }
+
+            goldBefore = state.Gold;
+            armoryBefore = state.Armory.Pieces.Count;
         }
 
         /// <summary>The dice action was refused: the copies are not needed.</summary>
@@ -260,7 +347,9 @@ namespace Autobattler
         private void HandleFaceClaimed(int die)
         {
             tray.PulsePip(state.Dice.RollsLeft);
-            effects.Flash(tray.DieRect(die), settings.ClaimFlashColor, settings.ClaimFlashSeconds);
+            Rect area = tray.DieRect(die);
+            effects.Flash(area, settings.ClaimFlashColor, settings.ClaimFlashSeconds);
+            PlayFaceClaim(die, area);
             VisualElement ghost = outgoing?[die];
             if (ghost != null && joined.HasValue)
             {
@@ -269,6 +358,32 @@ namespace Autobattler
             }
 
             ReleaseOutgoing(Drop);
+        }
+
+        /// <summary>What the claimed die's special face does: a coin pile or crate swells off it, an Echo rings, gold flies to the counter and a piece to the Armory (a Gear pick opens its popup instead).</summary>
+        private void PlayFaceClaim(int die, Rect area)
+        {
+            FaceKind? kind = outgoingKinds[die];
+            if (kind == FaceKind.Gold || kind == FaceKind.Gear)
+            {
+                faces.ArtPopped(kind.Value, tray.IconRect(die));
+            }
+            else if (kind == FaceKind.Echo)
+            {
+                faces.EchoClaimed(area);
+            }
+
+            IReadOnlyList<OwnedGear> armory = state.Armory.Pieces;
+            if (kind == FaceKind.Gear && armory.Count > armoryBefore)
+            {
+                faces.GearGained(area, armory[armory.Count - 1]);
+            }
+
+            int gained = state.Gold - goldBefore;
+            if (gained > 0)
+            {
+                faces.GoldGained(area, gained);
+            }
         }
 
         private void HandleRollPassed()

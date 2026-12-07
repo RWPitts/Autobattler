@@ -8,7 +8,7 @@ namespace Autobattler
 {
     /// <summary>
     /// A Recruit throw played as a show. The free dice tumble in one by one and puff dust as they land; when the last
-    /// one could still make a pair or a triple it tumbles longer. Once all have landed the combo is revealed: the
+    /// one could still make a pair or a triple it tumbles longer; a Wild die's star flashes as it lands. Once all have landed the combo is revealed: the
     /// matching dice glow and swell under a gold bracket with a "Pair!" or "Triple!" callout and a chime. A triple's
     /// dice first show their units as thrown, then flip edge-on, turn into the units one tier higher in a burst, hold
     /// for a hit-stop while the tray shakes, and flip back with a pop. A press anywhere on prep lands every die at once.
@@ -24,17 +24,19 @@ namespace Autobattler
         private readonly PanelEffects effects;
         private readonly SoundPlayer sounds;
         private readonly DiceFeedbackSettings settings;
+        private readonly FaceClaimEffects faces;
         private readonly List<IVisualElementScheduledItem> steps = new List<IVisualElementScheduledItem>();
         private int diceToLand;
         private bool isRevealing;
 
-        public DiceThrowShow(PrepState state, DiceTrayView tray, PanelEffects effects, SoundPlayer sounds, DiceFeedbackSettings settings)
+        public DiceThrowShow(PrepState state, DiceTrayView tray, PanelEffects effects, SoundPlayer sounds, DiceFeedbackSettings settings, FaceClaimEffects faces)
         {
             this.state = state;
             this.tray = tray;
             this.effects = effects;
             this.sounds = sounds;
             this.settings = settings;
+            this.faces = faces;
             tray.OnSettleRequested += Settle;
         }
 
@@ -89,6 +91,11 @@ namespace Autobattler
         {
             Rect area = tray.DieRect(die);
             effects.Burst(new Vector2(area.center.x, area.yMax), settings.DustColor, settings.DustCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
+            if (state.Dice.CardAt(die) != null && state.Dice.ThrownFace(die).Kind == FaceKind.Wild)
+            {
+                faces.WildLanded(tray.BadgeElement(die));
+            }
+
             diceToLand--;
             if (diceToLand == 0)
             {

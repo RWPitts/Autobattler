@@ -106,7 +106,7 @@ namespace Autobattler
             campPanel = new CampPanel(root, feedback, Hold);
             offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
             blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor, OpenGild);
-            facePlacer = new FacePlacer(root, toast, feedback);
+            facePlacer = new FacePlacer(root, toast, feedback, Hold);
             leaderPanel = new LeaderPanel(root, feedback, Hold, map.PlayerColor, topBar.Picks);
             boonPanel = new BoonPanel(root, feedback, Hold, topBar.Picks);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);

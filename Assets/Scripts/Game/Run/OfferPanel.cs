@@ -122,7 +122,7 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Opens the placer for a face card (the run's change shows it); a refusal says why.</summary>
+        /// <summary>Opens the placer for a face card (the run's change shows it, once the card has popped); a refusal says why.</summary>
         private void TakeFace(int index)
         {
             if (run == null || index >= run.FaceOffers.Count || run.FaceOffers[index] == null)
@@ -130,12 +130,16 @@ namespace Autobattler
                 return;
             }
 
+            hold(feedback.PlacerOpenSeconds);
             RunResult result = run.TakeFaceOffer(index);
             if (result != RunResult.Ok)
             {
                 toast.Show(result == RunResult.InvalidChoice ? GameText.Get("face_card.error.no_room") : RunMessages.For(result));
                 feedback.Refused(faceCards[index].Element);
+                return;
             }
+
+            feedback.PlacerOpening(faceCards[index].Element);
         }
 
         private void Choose(int index)

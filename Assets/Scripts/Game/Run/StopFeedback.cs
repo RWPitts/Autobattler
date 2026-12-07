@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest, training and carving, and the leader and boon picks.</summary>
+    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest, training and carving, placing a special face, and the leader and boon picks.</summary>
     [Serializable]
     public sealed class StopFeedbackSettings
     {
@@ -91,6 +91,24 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between one rerolled boon card turning over and the next.")]
         private float rerollStaggerSeconds = 0.08f;
 
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a placed die face takes to stamp onto its tile: it starts big and slams down to its size.")]
+        private float stampSeconds = 0.3f;
+
+        [SerializeField, Min(1f), Tooltip("How big the placed face starts before it slams down (1.5 is 50 percent bigger).")]
+        private float stampScale = 1.5f;
+
+        [SerializeField, Tooltip("The flash over a die face as a special face is stamped onto it.")]
+        private Color stampFlashColor = new Color(1f, 0.84f, 0.35f, 0.8f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds the flash over a stamped face takes to fade.")]
+        private float stampFlashSeconds = 0.4f;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds a pressed face card (or the Gild button) pops before the face placer opens.")]
+        private float placerOpenSeconds = 0.2f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger that card or button swells as it pops.")]
+        private float placerOpenScale = 1.08f;
+
         public float HoldSeconds => holdSeconds;
         public int BurstCount => burstCount;
         public float BurstSpeed => burstSpeed;
@@ -118,6 +136,12 @@ namespace Autobattler
         public float PickFlyArcPixels => pickFlyArcPixels;
         public float RerollFlipSeconds => rerollFlipSeconds;
         public float RerollStaggerSeconds => rerollStaggerSeconds;
+        public float StampSeconds => stampSeconds;
+        public float StampScale => stampScale;
+        public Color StampFlashColor => stampFlashColor;
+        public float StampFlashSeconds => stampFlashSeconds;
+        public float PlacerOpenSeconds => placerOpenSeconds;
+        public float PlacerOpenScale => placerOpenScale;
     }
 
     /// <summary>
@@ -144,6 +168,9 @@ namespace Autobattler
         }
 
         public float HoldSeconds => settings.HoldSeconds;
+
+        /// <summary>How long the screen waits after a face card or the Gild button is pressed, so its pop shows before the face placer opens.</summary>
+        public float PlacerOpenSeconds => settings.PlacerOpenSeconds;
 
         /// <summary>A piece of gear was bought (merchant) or taken (reward): particles from its card and a sound.</summary>
         public void OfferTaken(Rect cardArea, bool isPaid)
@@ -227,6 +254,43 @@ namespace Autobattler
         {
             FacesCarved(carved, unitClass);
             PanelMotion.Pulse(leaderSlot, settings.PopSeconds, settings.PopOvershoot, carved.Count * settings.CarveStaggerSeconds);
+        }
+
+        /// <summary>A face card or the Gild button was pressed: it swells with a click as the face placer opens.</summary>
+        public void PlacerOpening(VisualElement pressed)
+        {
+            sounds.Play(SoundCue.MenuOpen);
+            PanelMotion.Pulse(pressed, settings.PlacerOpenSeconds, settings.PlacerOpenScale);
+        }
+
+        /// <summary>
+        /// A special face was placed on a die: it stamps onto its tile (starting big, slamming down) under a gold flash, a
+        /// Gilded face with a burst of gold, with the coin sound when it was paid for and the pick fanfare otherwise.
+        /// </summary>
+        public void FacePlaced(VisualElement tile, FaceKind kind, bool isPaid)
+        {
+            Rect area = tile.worldBound;
+            sounds.Play(isPaid ? SoundCue.Coin : SoundCue.LevelUp);
+            PanelTween.Run(
+                tile,
+                settings.StampSeconds,
+                progress => tile.style.scale = new Scale(Vector3.one * Mathf.Lerp(settings.StampScale, 1f, Easing.InQuad(progress))),
+                () =>
+                {
+                    tile.style.scale = StyleKeyword.Null;
+                    effects.Flash(area, settings.StampFlashColor, settings.StampFlashSeconds);
+                    sounds.Play(SoundCue.Thud);
+                    if (kind == FaceKind.Gilded)
+                    {
+                        effects.Burst(area.center, settings.GoldColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
+                    }
+                });
+        }
+
+        /// <summary>Gilded Path's count went down between its placements: the title swells as it shows the new count.</summary>
+        public void CountedDown(VisualElement title)
+        {
+            PanelMotion.Pulse(title, settings.PopSeconds, settings.PlacerOpenScale);
         }
 
         /// <summary>

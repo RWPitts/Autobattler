@@ -93,6 +93,24 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("How much bigger the gear shop's cards swell when Freeze is pressed.")]
         private float freezePulseScale = 1.05f;
 
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the Gear pick popup's panel takes to pop in when a Gear pair or triple opens it.")]
+        private float pickPopupPopSeconds = 0.3f;
+
+        [SerializeField, Min(1f), Tooltip("How much bigger than its size the Gear pick panel swells as it pops in.")]
+        private float pickPopupOvershoot = 1.08f;
+
+        [SerializeField, Tooltip("The glow (border and face) of the Gear pick card that was picked.")]
+        private Color pickGlowColor = new Color(1f, 0.84f, 0.35f, 1f);
+
+        [SerializeField, Min(1f), Tooltip("How much bigger the picked Gear pick card swells as it glows.")]
+        private float pickPulseScale = 1.08f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the picked card glows while the other cards fade, before its piece flies to the Armory.")]
+        private float pickGlowSeconds = 0.3f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the Gear pick popup takes to fade away while the piece flies.")]
+        private float pickCloseSeconds = 0.25f;
+
         public float FlightSeconds => flightSeconds;
         public float FlightArcPixels => flightArcPixels;
         public float PictureSize => pictureSize;
@@ -108,6 +126,12 @@ namespace Autobattler
         public float CardFlipSeconds => cardFlipSeconds;
         public float CardStaggerSeconds => cardStaggerSeconds;
         public float FreezePulseScale => freezePulseScale;
+        public float PickPopupPopSeconds => pickPopupPopSeconds;
+        public float PickPopupOvershoot => pickPopupOvershoot;
+        public Color PickGlowColor => pickGlowColor;
+        public float PickPulseScale => pickPulseScale;
+        public float PickGlowSeconds => pickGlowSeconds;
+        public float PickCloseSeconds => pickCloseSeconds;
     }
 
     /// <summary>The feedback of the prep tools that boons give: Retrain's branch switch and Field Forge's combine.</summary>

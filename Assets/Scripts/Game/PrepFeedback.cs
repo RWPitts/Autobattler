@@ -43,7 +43,7 @@ namespace Autobattler
             trainEffect = new TrainEffect(effects, views, sounds, shake, root, settings.Train);
             releaseEffect = new ReleaseEffect(effects, settings.Release);
             levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
-            Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice);
+            Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice, topBar.Gold, gear);
             Gear = gear;
             GearShop = gearShop;
 
@@ -143,6 +143,41 @@ namespace Autobattler
             BoonToolFeedbackSettings tools = settings.BoonTools;
             effects.Burst(made.worldBound.center, tools.ForgeColor, tools.BurstCount, tools.BurstSpeed, tools.BurstSize, tools.BurstSeconds);
             PanelMotion.Pop(made, tools.PopSeconds, tools.PopOvershoot);
+        }
+
+        /// <summary>A Gear pair or triple opened the Gear pick: its panel pops in with a sound.</summary>
+        public void GearPickOpened(VisualElement panel)
+        {
+            sounds.Play(SoundCue.MenuOpen);
+            PanelMotion.Pop(panel, settings.Gear.PickPopupPopSeconds, settings.Gear.PickPopupOvershoot);
+        }
+
+        /// <summary>
+        /// A piece of the Gear pick was picked: its card glows and swells with the pick fanfare while the other cards fade,
+        /// then the popup fades as the piece flies from the card to its new Armory chip (a thud as it lands), and
+        /// <paramref name="closed"/> is called. The popup puts the cards' looks back when it hides.
+        /// </summary>
+        public void GearPicked(VisualElement popup, VisualElement picked, IReadOnlyList<VisualElement> others, OwnedGear piece, Vector2 from, Action closed)
+        {
+            GearFeedbackSettings gear = settings.Gear;
+            sounds.Play(SoundCue.LevelUp);
+            picked.style.borderTopColor = picked.style.borderBottomColor = picked.style.borderLeftColor = picked.style.borderRightColor = gear.PickGlowColor;
+            PanelMotion.Pulse(picked, gear.PickGlowSeconds, gear.PickPulseScale);
+            PanelTween.Run(
+                popup,
+                gear.PickGlowSeconds,
+                progress =>
+                {
+                    foreach (VisualElement other in others)
+                    {
+                        other.style.opacity = 1f - progress;
+                    }
+                },
+                () =>
+                {
+                    Gear.FlyToArmory(piece, from, SoundCue.Thud);
+                    PanelTween.Run(popup, gear.PickCloseSeconds, progress => popup.style.opacity = 1f - progress, closed);
+                });
         }
 
         public void XpBought()
