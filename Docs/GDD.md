@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v4.13)
+# Game Design Document: Shattered Realms (v4.14)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -356,6 +356,27 @@ play-testing, where most fights ended in a loss or a draw)
      when fewer are left), through the same placing step as face cards; the run moves on once they are placed.
 114. **Dice boons in the pool:** all 6 may appear in any pick; Fortune is offered only when a die holds a Gold face.
 
+**v4.14** (decided 2026-12-06: the QA review of gear, traits and moves)
+
+115. **Quickening replaces Overflow (Priest, rank 7 B):** every ally a Lifeline heals also attacks 30% faster for 3 s.
+     Overflow did what Cleric (2) already does, so with 2 Clerics the mastery added nothing; Cleric (2) loses its
+     exception.
+116. **Hollow (4) no longer saves a unit:** Hollow units below half HP take 25% less damage. The High Priest's Death
+     Ward is the only cheat-death, so the two no longer overlap, and the origin's (4) pays off without anyone falling.
+117. **Passives set off "its move fires" pieces less often:** after a passive sets a piece off, it waits 5 s; after a
+     cast, 2 s. On a unit whose passive fires once a fight, the piece's line carries a "Once a fight" tag. Guard,
+     Thorns, Backstab and Deadeye units no longer fire Warden's Sigil or Stormglass Prism about 2.5 times as often as
+     casters.
+118. **Mirrorblade, a 13th ability piece, with a 7th trigger, "It lands a crit":** the enemy nearest its target (within
+     1 cell of it) takes 75% of that hit's damage, of the same type. Crits (Whetstone, Rogue (2)) get a piece to build
+     around.
+119. **Move preview:** hovering or dragging a unit also tints the cells its move covers from that cell, for both teams,
+     so formations built on lanes, rows and guards read before the fight.
+120. **Battle dice are held back** (items 94–95 stay as their design, like the run omens). Prep already carries the
+     Recruit dice, special faces, the gear shop, party XP, leaders and boons; a second 2-gold Rethrow right before each
+     fight split gold and attention for small +15% bonuses. Banner faces go with them. The team-wide fight bonuses step
+     5f would have built come later, with the first leader or boon that changes fights.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -374,7 +395,7 @@ play-testing, where most fights ended in a loss or a draw)
 - **A lost fight is retried:** the party goes back to prep at the same stop. A lost try gives nothing.
 - **The run ends** when a lost fight leaves the player with no units on the board or the bench. Bench units don't
   fight, so a reserve on the bench is real insurance: the backup team always gets its chance.
-- **Online battles** never cost hearts, never kill units and don't use Battle dice.
+- **Online battles** never cost hearts and never kill units.
 - **Economy:** the run starts with 10 gold. After every won fight: 4 + floor number gold (capped at 12), plus 2. A lost
   try pays nothing.
   The floor number is run-wide: floors count across the Acts (Act 2's floor 1 is run floor 15), so Acts 2 and 3 pay
@@ -431,13 +452,9 @@ faces. Faces come from elite picks (one card of the three), the merchant (2 at 6
   pieces. Events may give a face (a placeholder: 3 hearts for a Wild face). No leader starts with a face yet.
 - **Saved:** each face's kind and class, an open face placement and an open Gear pick.
 
-**Battle dice.** 2 Battle dice are thrown at the start of every prep. Each face is a bonus for the next fight only,
-shown before placement, so fights stay deterministic. They have locks and a 2-gold Rethrow like the Recruit dice, and a
-Battle pair doubles its bonus. After a lost try they keep their result. Both start with Swift (+15% attack speed),
-Fury (+15% damage), Bulwark (the front column starts with a shield of 15% max HP), Focus (units start with 30% mana),
-Leech (10% lifesteal) and Calm (blank). **Banner [class]** faces, earned like special faces, make that class count one
-higher toward its class trait for the fight. Enemies have no Battle dice, and online battles don't use them. All
-numbers are first numbers on a settings asset.
+**Battle dice (held back).** A pair of dice thrown each prep for a one-fight bonus (items 94–95) is held back: prep
+already carries the Recruit dice, special faces, the gear shop, party XP, leaders and boons. Items 94–95 keep the
+design if it returns, for example as an unlock.
 
 ### Units and roster
 
@@ -562,7 +579,7 @@ base move's until the QA pass.
 | Crusader (Bash) | **Hold the Line**: the first time an enemy comes next to it, it bashes that enemy at once. *Answers flanks* | **Iron Gate**: this happens for each new enemy that comes next to it, not once a fight | **Earthshaker**: stuns every enemy next to it for 1.5 s instead of one; it still deals no damage. *For a tight group* | **Quake**: stuns every enemy within 2 cells of it |
 | Templar (Sanctuary) | **Bastion Line**: shields itself and every ally in its row. *Answers area damage* | **Rally**: also casts at once when an ally falls | **Phalanx**: shields itself and every ally in its lane. *For a stacked lane* | **Retribution**: when a shield it gave breaks, the enemy that broke it is stunned for 1 s |
 | Acolyte (Blessing) | **Watchful**: shields 2 allies: the most-hurt ally in your back row and the most-hurt ally anywhere. *Answers dives* | **Guardian Angel**: also casts at once when an enemy first reaches your back row | **Halo**: shields the most-hurt ally and every ally next to it. *For a tight group* | **Vigil**: also casts at once when an ally next to it falls |
-| Priest (Mend) | **Circle of Mending**: heals the most-hurt ally and every ally next to it. *Answers area damage* | **Second Wind**: also casts at once when an ally falls | **Lifeline**: heals itself and every ally in its lane. *For a stacked lane* | **Overflow**: healing past full HP becomes a shield |
+| Priest (Mend) | **Circle of Mending**: heals the most-hurt ally and every ally next to it. *Answers area damage* | **Second Wind**: also casts at once when an ally falls | **Lifeline**: heals itself and every ally in its lane. *For a stacked lane* | **Quickening**: every ally it heals also attacks 30% faster for 3 s |
 | Rootcaller (Entangle) | **Choke**: goes for the enemy whose move hits an area, at any range, so rooted casters can't walk into range, and roots every enemy next to it too. *Answers area damage* | **Deep Roots**: also casts when the fight starts | **Root Wall**: still damages only its target, but roots every enemy in the target's row. *For a back line* | **Strangleweed**: its damage hits the whole row too |
 | Grove Keeper (Summon Treant) | **Sapling Watch**: also grows a treant when the fight starts; stand it in the edge lane. *Answers flanks* | **Briar Treant**: its treants have Thorns | **Guardian Oak**: its treant has Guard, so it guards the ally behind it in its lane. *For a stacked lane* | **Elder Oak**: its treant has Bulwark, so it guards every ally behind it in its lane |
 | Cultist (Shadow Bolt) | **Withering Bolt**: also poisons the target; it receives half healing. *Answers healers* | **Soul Harvest**: if the target falls, it casts once more at once | **Blood Rite**: also casts at once when an ally next to it falls. *For a tight group* | **Dark Pact**: the bolt also hits every enemy around the target |
@@ -613,9 +630,11 @@ All numbers are placeholders until the QA pass (item 72).
   | Mana Vial | starting mana |
   | Leech Charm | heals for part of all the damage it deals, attacks and moves |
 
-- **Ability pieces (12)** add one trigger and one effect on top of the unit's move and never reshape it (promotions do
-  that, item 74). "Its move fires" counts casts and passives alike, with a short gear cooldown so a passive that fires
-  often (Guard, Thorns) can't set it off on every hit.
+- **Ability pieces (13)** add one trigger and one effect on top of the unit's move and never reshape it (promotions do
+  that, item 74). "Its move fires" counts casts and passives alike. After firing, a piece waits 2 s when a cast set it
+  off and 5 s when a passive did, so a passive that fires often (Guard, Thorns, Backstab, Deadeye) can't set it off on
+  every hit. On a unit whose passive fires once a fight (Rage, Death Ward, Rime Burst, Flank), a "move fires" piece's
+  line carries a "Once a fight" tag; it still works.
 
   | Trigger | Piece | Effect |
   |---|---|---|
@@ -631,6 +650,10 @@ All numbers are placeholders until the QA pass (item 72).
   | An adjacent ally falls | Gravewarden's Lantern | it gains a shield and mana |
   | First time below half HP | Mirror of Last Light | its mana fills |
   | Start of the fight | War Banner | allies in its lane attack faster for a few seconds |
+  | It lands a crit | Mirrorblade | the enemy nearest its target (within 1 cell) also takes 75% of that hit's damage |
+
+- **Mirrorblade:** any crit sets it off, a Rogue's first-attack crit and a Backstab crit included. The extra hit is not
+  an attack: it can't crit, gives no mana and sets off no Thorns, Guard or gear. It uses the 2 s gear cooldown.
 
 - **The blacksmith** (a map stop) allows any number of actions per visit:
   - **Combine** two normal pieces (two of the same piece too) into one piece that carries both buffs, for gold. The 9
@@ -655,14 +678,14 @@ All numbers are placeholders until the QA pass (item 72).
   | Emberborn | Crusader, Marauder, Cultist, Pyromancer | attacks and moves set targets Burning (20 a pulse at rank 1) | a Burning enemy that falls bursts, setting its neighbours Burning |
   | Stormborn | Raider, Cutpurse, Stormcaller, Sharpshooter | a 3 s speed burst (attacks and steps 50% faster) at the start of the fight | every 3rd attack, lightning arcs to a second enemy for half its damage (magic) |
   | Feyborn | Backstabber, Trapper, Hexer, Priest | the first hit each would take is ignored | that attacker is Charmed (can't attack or cast) for 2 s |
-  | Hollow | Nightblade, Bramblekin, Plaguebringer, High Priest | they heal 5% of max HP whenever any unit falls | once a fight, the first Hollow unit that would fall lives at 1 HP and heals 25% (before a Death Ward) |
+  | Hollow | Nightblade, Bramblekin, Plaguebringer, High Priest | they heal 5% of max HP whenever any unit falls | below half HP, Hollow units take 25% less damage (a dark veil shows it) |
 
   Origin numbers are placeholders until the QA balance pass (`Simulation/TraitRules.cs`). Both teams get traits.
 
   | Class | (2) | (3) |
   |---|---|---|
   | Paladin | Paladins start the fight with a shield of 15% of max HP | the ally on the cell directly behind each Paladin in its lane gets one of 15% of its own max HP |
-  | Cleric | a Cleric move's overhealing becomes a shield on the healed ally (not with a move that already shields its overflow) | the overhealing also heals the next most-hurt ally |
+  | Cleric | a Cleric move's overhealing becomes a shield on the healed ally | the overhealing also heals the next most-hurt ally |
   | Druid | a fallen Druid leaves a thornbush blocker on its cell (40% of the Druid's max HP; it never acts, can be hit and keeps the team in the fight) | the thornbush has Thorns (20 at rank 1) |
   | Wizard | Wizards start the fight with 30 mana | each Wizard cast gives the other Wizards 15 mana |
   | Ranger | hits deal 10% more per cell of distance beyond 1 | +1 range |
@@ -716,8 +739,8 @@ All numbers are placeholders until the QA pass (item 72).
 - **Stop types:**
   - **Fight:** a normal campaign fight, with prep first.
   - **Elite:** a harder fight; a win offers a pick of 1 of 3: higher-end pieces (Masterwork or ability pieces, see
-    "Gear"), the main source of higher-end gear, with one card a random special or Battle face.
-  - **Merchant:** sells higher-end pieces for gold, and 2 random special or Battle faces at 6 gold each.
+    "Gear"), the main source of higher-end gear, with one card a random special face.
+  - **Merchant:** sells higher-end pieces for gold, and 2 random special faces at 6 gold each.
   - **Event:** a short story choice with a trade-off (e.g. spend 2 hearts for a rank 3 unit).
   - **Camp:** a safe stop: restore 10 hearts, take +4 party XP, Carve 2 dice faces into one class, or Forge a new slot
     onto one unit (up to 3).
@@ -778,7 +801,7 @@ All numbers are placeholders until the QA pass (item 72).
 
 - **First run:** systems appear one at a time. Units, the dice (with their locks) and training come first; each
   dice combo explains itself with a one-line tip the first time it lands; the gear shop after the first
-  fights; each special face kind is explained when the first one is earned; Battle dice from floor 4; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
+  fights; each special face kind is explained when the first one is earned; the party level after a couple of floors; promotions at the first rank 4 (the first unit that can promote
   opens the popup by itself); hearts at the first unit that falls, and the Fallen screen the first time the hearts fall short; higher-end gear at the first elite; Forge
   at the first camp; the blacksmith on the first visit; then traits and threats.
 - **Later runs:** everything is shown from floor 1.
@@ -792,8 +815,8 @@ comes before decisions, never inside combat.
 
 - **The run, never the fight:** every leader and boon works on gold, dice, ranks, hearts, gear or the map, never
   inside the simulation. Online snapshots already carry what they produce (ranks, branches, gear), so online battles
-  stay fair with nothing extra. Fight-changing ones (e.g. "your Rogues leap twice") wait until step 5f has built
-  team-wide fight bonuses.
+  stay fair with nothing extra. Fight-changing ones (e.g. "your Rogues leap twice") wait for team-wide fight
+  bonuses, built with the first of them (item 120).
 - **Leaders:** after New Run, once the run's 6 classes are known (the pick screen shows them), pick 1 of 3 leaders, with
   no reroll. Each has a passive that bends the run's strategy, and may later get its own gear pool. New leaders are
   unlocked between runs (step 7); until then all 6 are in the pool. (Hearthstone Battlegrounds' heroes and The Bazaar's
@@ -838,7 +861,7 @@ comes before decisions, never inside combat.
   faces pay 7). The full rules are items 109–114 (v4.13).
 - **Saved:** the leader, the boons taken, and an open pick with its cards and whether its reroll was used, so a reload
   can't re-roll a pick.
-- **Power budget:** gear and slots, boons, elite rewards, promotions, dice combos, special faces and Battle dice are
+- **Power budget:** gear and slots, boons, elite rewards, promotions, dice combos and special faces are
   counted together when tuning enemy
   difficulty, so stacked power sources don't outgrow the enemies (lesson from TFT's Inkborn set).
 - **Teaching:** leaders and boons are introduced by the first-run teaching (build step 7).
@@ -978,6 +1001,13 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   While dragging, the line updates for the cell under the cursor. A "Show targets" toggle draws every unit's line.
   Only the first target is shown, never the rest of the fight, so placement stays a decision rather than trial and
   error.
+- **Move preview (item 119):** hovering or dragging a unit (yours or the enemy's) also tints the cells its move covers
+  from where it stands: a Guard's guarded cells, a lane or row move's line, an area move's cells around its first
+  target, a back-row trigger's back row, a charge's path. While dragging, the tint follows the cell under the cursor.
+  Enemy shapes use the enemy's colour, so the player sees which of their cells an enemy Lightning Bolt, Volley or
+  Raider charge reaches. Like the target line, it shows only the shape from the current positions, never how the
+  fight moves. The tint follows the unit's promotion branch (Storm Lance shows its own lane, Bulwark every cell behind
+  it).
 - **Gear shop:** 4 normal pieces, Reroll (2g), Freeze (keeps this shop through the next refresh) and XP (4g). The shop
   refreshes for free after each won fight unless frozen; rerolling clears the freeze. A piece costs its price and sells
   for part of it.
@@ -992,8 +1022,6 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   timings sit on `DiceFeedbackSettings`.
 - **Special faces** look different from class faces at a glance: Gilded faces have a gold frame, Wild a star, Gold a
   coin pile, Gear a crate and Echo the owned unit's portrait in a ring.
-- **Battle dice:** 2 dice beside FIGHT, a lock under each, with their own Rethrow (2g). Hovering a die shows its
-  bonus; the units it affects show its icon, and a Banner face lights its trait in the traits panel.
 - **Unit list:** on the right of prep and the map, one row per board unit: its rank and its 1–3 gear slots. Hovering
   a row shows the unit card over the list. Rows take dropped gear and training copies, so on the map the list is where
   gear and training happen.
@@ -1185,13 +1213,8 @@ Steps 1 to 5.3 and 5c are built.
        play-check with the user.
 5e. **Dice boons** (v4.10 and v4.13, items 93 and 109–114), in 1 hand-off after 5b: the 6 dice boons in the boon pool,
     with tests. Gilded Path's placing uses the face placer of 5d.2 A.
-5f. **Battle dice** (v4.10, items 94–95), in 2 hand-offs, each started with its own yes:
-   - **5f.1 Engine and rules:** team-wide fight bonuses in the simulation (`Simulation/TeamSetup.cs`,
-     `BattleEngine.cs`), the Battle dice with locks, Rethrow and pairs, Banner faces counting toward class traits,
-     keeping the result after a lost try, and the save. Tests: each face, a Battle pair, Banner breakpoints, online
-     battles ignoring them.
-   - **5f.2 UI and feel:** the dice beside FIGHT, the bonus icons on units and the traits panel. Then a play-check with
-     the user.
+5f. **Battle dice:** held back (v4.14, item 120). The team-wide fight bonuses in the simulation (`TeamSetup`,
+    `BattleEngine`) get built with the first leader or boon that changes fights.
 6. **Act 1 content and balance:** about 20 threat-built enemy groups, elites with random affixes, 12+ events, and 2–3
    possible Act 1 bosses, each with a twist. Enemies are monsters, so the groups draw on the two monster packs (about
    34 types), and this step decides whether monsters get moves of their own or keep copying roster moves.
