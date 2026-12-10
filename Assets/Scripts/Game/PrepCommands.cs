@@ -78,10 +78,10 @@ namespace Autobattler
             return PartyChange(State.TrainUnit(copy, target));
         }
 
-        /// <summary>Gives the unit in <paramref name="slot"/> the promotion branch the player picked; the screen answers the state's event.</summary>
-        public PrepResult Promote(Slot slot, PromotionBranch branch)
+        /// <summary>Makes the next promotion pick of the unit in <paramref name="slot"/> with the option the player chose; the screen answers the state's event.</summary>
+        public PrepResult Promote(Slot slot, PickOption option)
         {
-            return Report(State.PromoteUnit(slot, branch));
+            return Report(State.PromoteUnit(slot, option));
         }
 
         /// <summary>Retrain: switches the promoted unit in <paramref name="slot"/> to its other branch, free, once per prep.</summary>

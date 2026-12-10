@@ -11,17 +11,17 @@ namespace Autobattler.Run
     {
         private readonly List<OwnedGear> gear = new List<OwnedGear>(RunRules.MAX_SLOTS);
 
-        /// <summary>The run's leader and boons, which may change the promotion and mastery ranks; null for the base rules.</summary>
+        /// <summary>The run's leader and boons, which may change the levels of the promotion picks; null for the base rules.</summary>
         private RunBonuses bonuses;
 
-        /// <param name="branch">The promotion branch it already picked (a restored unit), or None.</param>
+        /// <param name="picks">The promotion picks it already made (a restored unit), or none.</param>
         /// <param name="joinRank">The rank it joined the party at (a restored unit); its current rank when null.</param>
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, PromotionBranch branch = PromotionBranch.None, int? joinRank = null)
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, UnitPicks picks = default, int? joinRank = null)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
-            Branch = branch;
+            Picks = picks;
             JoinRank = joinRank ?? rank;
         }
 
@@ -43,23 +43,32 @@ namespace Autobattler.Run
         /// <summary>The XP the unit earned since it joined, which a copy hands over when it trains another unit.</summary>
         public int EarnedXp => TotalXp - UnitXp.ToReachRank(JoinRank);
 
-        /// <summary>The promotion branch the unit picked, or None. It stays with the unit through training and falling.</summary>
-        public PromotionBranch Branch { get; private set; }
+        /// <summary>The promotion picks the unit made. They stay with the unit through training and falling.</summary>
+        public UnitPicks Picks { get; private set; }
 
-        /// <summary>The rank at which the unit may pick a branch: <see cref="RunRules.PROMOTION_RANK"/>, unless the run's leader changes it.</summary>
-        public int PromotionRank => bonuses?.PromotionRank ?? RunRules.PROMOTION_RANK;
+        /// <summary>The promotion branch the unit picked, or None.</summary>
+        public PickOption Branch => Picks.Branch;
 
-        /// <summary>The rank at which its branch becomes its mastered move: <see cref="RunRules.MASTERY_RANK"/>, unless the run's leader changes it.</summary>
-        public int MasteryRank => bonuses?.MasteryRank ?? RunRules.MASTERY_RANK;
+        /// <summary>The upgrade of its branch the unit picked, or None.</summary>
+        public PickOption Upgrade => Picks.Upgrade;
 
-        /// <summary>Whether the unit may pick a branch now: it has reached <see cref="PromotionRank"/> and has none yet.</summary>
-        public bool CanPromote => Rank >= PromotionRank && Branch == PromotionBranch.None;
+        /// <summary>The capstone of its class the unit picked, or None.</summary>
+        public PickOption Capstone => Picks.Capstone;
 
-        /// <summary>Whether its branch has become its mastered move: it has a branch and has reached <see cref="MasteryRank"/>.</summary>
-        public bool IsMastered => Branch != PromotionBranch.None && Rank >= MasteryRank;
+        /// <summary>The pick the unit may make now (<see cref="UnitPicks.NextPick"/>), or None.</summary>
+        public PromotionPick NextPick => Picks.NextPick(Entry.Options, Rank, PickLevel);
+
+        /// <summary>Whether the unit has a promotion pick open now.</summary>
+        public bool CanPromote => NextPick != PromotionPick.None;
 
         /// <summary>The version of its move the unit fights with.</summary>
-        public MoveForm Form => new MoveForm(Branch, IsMastered);
+        public MoveForm Form => new MoveForm(Branch, Upgrade);
+
+        /// <summary>The level at which the unit may make a pick: <see cref="RunRules.PickLevel"/>, unless the run's leader changes it.</summary>
+        public int PickLevel(PromotionPick pick)
+        {
+            return bonuses?.PickLevel(pick) ?? RunRules.PickLevel(pick);
+        }
 
         /// <summary>How many pieces of gear the unit can wear: <see cref="RunRules.START_SLOTS"/> at first, up to <see cref="RunRules.MAX_SLOTS"/>.</summary>
         public int Slots { get; private set; } = RunRules.START_SLOTS;
@@ -133,10 +142,23 @@ namespace Autobattler.Run
             return pieces;
         }
 
-        /// <summary>Sets the unit's branch. The caller checks the rules first (<see cref="CanPromote"/>, or training passing a copy's branch on).</summary>
-        internal void Promote(PromotionBranch branch)
+        /// <summary>Makes one pick. The caller checks the rules first (<see cref="NextPick"/> and the option's data).</summary>
+        internal void Pick(PromotionPick pick, PickOption option)
         {
-            Branch = branch;
+            Picks = Picks.With(pick, option);
+        }
+
+        /// <summary>Takes all its picks at once (training passing a copy's picks on). The caller checks the rules first.</summary>
+        internal void TakePicks(UnitPicks picks)
+        {
+            Picks = picks;
+        }
+
+        /// <summary>Retrain: switches a promoted unit to its other branch and clears the upgrade, so it picks that again; the capstone stays.</summary>
+        internal void SwitchBranch()
+        {
+            PickOption other = Branch == PickOption.First ? PickOption.Second : PickOption.First;
+            Picks = new UnitPicks(other, PickOption.None, Capstone);
         }
 
         /// <summary>Gives XP, ranking the unit up as often as it earns; returns how many ranks it gained.</summary>

@@ -319,7 +319,7 @@ namespace Autobattler
             ShowTrainPreview(row, list.RectOf(row));
         }
 
-        /// <summary>Shows "+N XP → Rank R" (and "Promotes!" or "Masters!" under it when it does) over the unit (at <paramref name="rect"/>) the dragged one would train when dropped on it, and hides the label for any other target.</summary>
+        /// <summary>Shows "+N XP → Level L" (and "Promotes!" under it when it opens a promotion pick) over the unit (at <paramref name="rect"/>) the dragged one would train when dropped on it, and hides the label for any other target.</summary>
         private void ShowTrainPreview(Slot? target, Rect rect)
         {
             if (!target.HasValue || loop.State.CheckTrain(source, target.Value, out TrainInfo preview) != PrepResult.Ok)

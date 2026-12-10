@@ -24,11 +24,11 @@ namespace Autobattler.Run
             return boons.Contains(boon);
         }
 
-        /// <summary>The rank at which a unit may pick its promotion branch.</summary>
-        public int PromotionRank => Leader == LeaderKind.Drillmaster ? RunRules.DRILLMASTER_PROMOTION_RANK : RunRules.PROMOTION_RANK;
-
-        /// <summary>The rank at which a promoted unit's branch becomes its mastered move.</summary>
-        public int MasteryRank => Leader == LeaderKind.Drillmaster ? RunRules.DRILLMASTER_MASTERY_RANK : RunRules.MASTERY_RANK;
+        /// <summary>The level at which a unit may make a promotion pick (the Drillmaster's come early).</summary>
+        public int PickLevel(PromotionPick pick)
+        {
+            return Leader == LeaderKind.Drillmaster ? RunRules.DrillmasterPickLevel(pick) : RunRules.PickLevel(pick);
+        }
 
         /// <summary>The XP training gives (times the Act's XP scale) on top of the XP the copy earned since it joined.</summary>
         public int TrainXp => Has(BoonKind.Mentor) ? RunRules.MENTOR_TRAIN_XP : RunRules.TRAIN_XP;

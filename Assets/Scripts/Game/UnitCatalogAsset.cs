@@ -18,8 +18,14 @@ namespace Autobattler
         [SerializeField, Tooltip("Enemy-only units of the class Monster. Fights find them by id (DefinitionOf), but the shop never sells them: they are not part of BuildCatalog or Get.")]
         private List<UnitAsset> monsters = new List<UnitAsset>();
 
+        [SerializeField, Tooltip("The 2 capstones of each class, offered at the level-20 promotion pick. Empty: no unit has a capstone pick.")]
+        private CapstoneCatalogAsset capstones;
+
         public IReadOnlyList<UnitAsset> Units => units;
         public IReadOnlyList<UnitAsset> Monsters => monsters;
+
+        /// <summary>The capstones of each class; null when the catalog has none.</summary>
+        public CapstoneCatalogAsset Capstones => capstones;
 
         /// <summary>The catalog the prep rules sell from: one entry per unit, in this asset's order.</summary>
         public UnitCatalog BuildCatalog()
@@ -32,10 +38,20 @@ namespace Autobattler
                     throw new System.InvalidOperationException("The unit catalog " + name + " has an empty slot.");
                 }
 
-                entries.Add(new CatalogEntry(unit.NameKey, unit.Tier, unit.UnitClass));
+                entries.Add(new CatalogEntry(unit.NameKey, unit.Tier, unit.UnitClass, OptionsOf(unit)));
             }
 
             return new UnitCatalog(entries);
+        }
+
+        /// <summary>Which promotion options of a unit have data: its branches' second upgrades and its class's capstones.</summary>
+        private PromotionOptions OptionsOf(UnitAsset unit)
+        {
+            return new PromotionOptions(
+                unit.FirstPromotion != null && unit.FirstPromotion.HasSecondUpgrade,
+                unit.SecondPromotion != null && unit.SecondPromotion.HasSecondUpgrade,
+                capstones != null && capstones.Has(unit.UnitClass, PickOption.First),
+                capstones != null && capstones.Has(unit.UnitClass, PickOption.Second));
         }
 
         /// <summary>The unit with this catalog id.</summary>

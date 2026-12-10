@@ -82,8 +82,14 @@ namespace Autobattler.Run
         public int column;
         public int row;
 
-        /// <summary>The unit's <see cref="PromotionBranch"/> as a number: 0 none, 1 first, 2 second.</summary>
+        /// <summary>The unit's promotion branch (<see cref="PickOption"/>) as a number: 0 none, 1 first, 2 second.</summary>
         public int branch;
+
+        /// <summary>The upgrade of its branch (<see cref="PickOption"/>) as a number: 0 none, 1 first (the mastery), 2 second.</summary>
+        public int upgrade;
+
+        /// <summary>The capstone of its class (<see cref="PickOption"/>) as a number: 0 none, 1 first, 2 second.</summary>
+        public int capstone;
 
         /// <summary>How many gear slots the unit has.</summary>
         public int slots;

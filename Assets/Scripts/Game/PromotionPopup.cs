@@ -4,19 +4,20 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The promotion choice (Prep.uxml's promotion-popup): a unit that reached the promotion rank shows its 2 branches
-    /// as cards, and a card click makes that branch its own for good. Later closes it, and the backdrop does nothing,
-    /// so a stray click can't pick a path.
+    /// The promotion choice (Prep.uxml's promotion-popup) for the unit's next open pick: its 2 branches, the 1 or 2
+    /// upgrades of its branch, or its class's 2 capstones, as cards (only the options with data). A card click makes
+    /// that option its own for good. Later closes it, and the backdrop does nothing, so a stray click can't pick a path.
     /// </summary>
     public sealed class PromotionPopup
     {
-        private const int CARD_COUNT = 2;
+        private static readonly PickOption[] OPTIONS = { PickOption.First, PickOption.Second };
 
         private readonly BattleFlow loop;
         private readonly PrepCommands commands;
         private readonly VisualElement popup;
+        private readonly Label title;
         private readonly Label subtitle;
-        private readonly CardElements[] cards = new CardElements[CARD_COUNT];
+        private readonly CardElements[] cards = new CardElements[OPTIONS.Length];
         private Slot slot;
 
         /// <param name="documentRoot">The root of the prep document: the popup covers the whole screen, the inspector included.</param>
@@ -25,18 +26,18 @@ namespace Autobattler
             this.loop = loop;
             this.commands = commands;
             popup = documentRoot.Q("promotion-popup");
-            popup.Q<Label>("promotion-title").text = GameText.Get("promotion.ui.title");
+            title = popup.Q<Label>("promotion-title");
             subtitle = popup.Q<Label>("promotion-subtitle");
 
             Button later = popup.Q<Button>("promotion-later");
             later.text = GameText.Get("promotion.ui.later");
             later.clicked += Close;
 
-            for (int i = 0; i < CARD_COUNT; i++)
+            for (int i = 0; i < OPTIONS.Length; i++)
             {
-                PromotionBranch branch = i == 0 ? PromotionBranch.First : PromotionBranch.Second;
+                PickOption option = OPTIONS[i];
                 cards[i] = new CardElements(popup.Q<Button>("promotion-card-" + i));
-                cards[i].Button.clicked += () => commands.Promote(slot, branch);
+                cards[i].Button.clicked += () => commands.Promote(slot, option);
             }
 
             Close();
@@ -44,20 +45,31 @@ namespace Autobattler
 
         public bool IsOpen { get; private set; }
 
-        /// <summary>Opens the choice for the unit in <paramref name="unitSlot"/>; does nothing when that unit may not pick its branch.</summary>
+        /// <summary>Opens the choice for the unit in <paramref name="unitSlot"/>; does nothing when that unit has no pick open.</summary>
         public void Open(Slot unitSlot)
         {
             OwnedUnit unit = loop.State.Roster.Get(unitSlot);
-            if (unit == null || !unit.CanPromote)
+            PromotionPick pick = unit?.NextPick ?? PromotionPick.None;
+            if (pick == PromotionPick.None)
             {
                 return;
             }
 
             slot = unitSlot;
             UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
-            subtitle.text = GameText.Format("promotion.ui.subtitle", GameText.Get(asset.ToDefinition(unit.Form).Name), unit.Rank);
-            cards[0].Show(PromotionCards.For(asset, PromotionBranch.First, unit.Rank, GameText.Get));
-            cards[1].Show(PromotionCards.For(asset, PromotionBranch.Second, unit.Rank, GameText.Get));
+            (string titleKey, string subtitleKey) = TextKeysOf(pick);
+            title.text = GameText.Get(titleKey);
+            subtitle.text = GameText.Format(subtitleKey, GameText.Get(asset.ToDefinition(unit.Form).Name), unit.Rank);
+            for (int i = 0; i < OPTIONS.Length; i++)
+            {
+                bool hasData = unit.Entry.Options.Has(pick, unit.Branch, OPTIONS[i]);
+                cards[i].Button.style.display = hasData ? DisplayStyle.Flex : DisplayStyle.None;
+                if (hasData)
+                {
+                    cards[i].Show(CardOf(pick, asset, unit, OPTIONS[i]));
+                }
+            }
+
             popup.style.display = DisplayStyle.Flex;
             IsOpen = true;
         }
@@ -68,7 +80,31 @@ namespace Autobattler
             IsOpen = false;
         }
 
-        /// <summary>One branch card: its move name, its line at the unit's rank, and the hint tag (hidden when empty).</summary>
+        /// <summary>The text keys of the popup's title and subtitle for a pick.</summary>
+        private static (string Title, string Subtitle) TextKeysOf(PromotionPick pick)
+        {
+            switch (pick)
+            {
+                case PromotionPick.Upgrade: return ("promotion.ui.upgrade_title", "promotion.ui.upgrade_subtitle");
+                case PromotionPick.Capstone: return ("promotion.ui.capstone_title", "promotion.ui.capstone_subtitle");
+                default: return ("promotion.ui.title", "promotion.ui.subtitle");
+            }
+        }
+
+        private PromotionCard CardOf(PromotionPick pick, UnitAsset asset, OwnedUnit unit, PickOption option)
+        {
+            switch (pick)
+            {
+                case PromotionPick.Upgrade:
+                    return PromotionCards.ForUpgrade(asset, unit.Branch, option, unit.Rank, GameText.Get);
+                case PromotionPick.Capstone:
+                    return PromotionCards.ForCapstone(loop.Catalog.Capstones.Get(asset.UnitClass, option), option, GameText.Get);
+                default:
+                    return PromotionCards.ForBranch(asset, option, unit.Rank, GameText.Get);
+            }
+        }
+
+        /// <summary>One option card: its name, its line, and the hint tag (hidden when empty).</summary>
         private readonly struct CardElements
         {
             private readonly Label name;

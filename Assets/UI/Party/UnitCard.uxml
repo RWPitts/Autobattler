@@ -41,6 +41,7 @@
         <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
         <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
+        <ui:Label name="inspector-capstone" class="inspector-hint" picking-mode="Ignore" />
         <ui:Button name="inspector-promote" class="promote-button" />
         <ui:Button name="inspector-retrain" class="promote-button retrain-button" />
         <ui:Button name="inspector-release" class="release-button" />

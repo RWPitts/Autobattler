@@ -6,7 +6,7 @@ namespace Autobattler.Run
     /// </summary>
     public enum LeaderKind
     {
-        /// <summary>Units promote at <see cref="RunRules.DRILLMASTER_PROMOTION_RANK"/> and master at <see cref="RunRules.DRILLMASTER_MASTERY_RANK"/>.</summary>
+        /// <summary>Each promotion pick comes 2 levels early (<see cref="RunRules.DrillmasterPickLevel"/>).</summary>
         Drillmaster,
 
         /// <summary>The run starts with a tier 2 unit at rank 3, picked from 3 offered in the run's classes.</summary>

@@ -102,10 +102,10 @@ namespace Autobattler
         private List<AbilityEffectEntry> abilityEffects = new List<AbilityEffectEntry>();
 
         [Header("Promotions")]
-        [SerializeField, Tooltip("Branch A: answers a threat. At promotion rank it replaces the move above; empty keeps the base move.")]
+        [SerializeField, Tooltip("Branch A: answers a threat. Picked at level 5, it replaces the move above; empty keeps the base move.")]
         private UnitPromotion firstPromotion = new UnitPromotion();
 
-        [SerializeField, Tooltip("Branch B: leans into one of the player's own formations. At promotion rank it replaces the move above; empty keeps the base move.")]
+        [SerializeField, Tooltip("Branch B: leans into one of the player's own formations. Picked at level 5, it replaces the move above; empty keeps the base move.")]
         private UnitPromotion secondPromotion = new UnitPromotion();
 
         [Header("Looks")]
@@ -120,14 +120,14 @@ namespace Autobattler
         public string OriginNameKey => origin == UnitOrigin.None ? string.Empty : "origin." + origin.ToString().ToLowerInvariant() + ".name";
         public int Tier => tier;
         public Sprite BodySprite => bodySprite;
-        public CharacterLook Character => CharacterFor(PromotionBranch.None);
+        public CharacterLook Character => CharacterFor(PickOption.None);
 
-        public CharacterLook CharacterFor(PromotionBranch branch)
+        public CharacterLook CharacterFor(PickOption branch)
         {
             Sprite promotionSprite = branch switch
             {
-                PromotionBranch.First => firstPromotionSprite,
-                PromotionBranch.Second => secondPromotionSprite,
+                PickOption.First => firstPromotionSprite,
+                PickOption.Second => secondPromotionSprite,
                 _ => null
             };
             return new CharacterLook(characterPrefab, characterScale, characterFacesLeft, floatsAboveGround, promotionPartName, promotionSprite);
@@ -139,6 +139,12 @@ namespace Autobattler
         public UnitEffects Effects => effects;
         public UnitPromotion FirstPromotion => firstPromotion;
         public UnitPromotion SecondPromotion => secondPromotion;
+
+        /// <summary>The promotion of a branch, or null for None.</summary>
+        public UnitPromotion PromotionOf(PickOption branch)
+        {
+            return branch == PickOption.First ? firstPromotion : branch == PickOption.Second ? secondPromotion : null;
+        }
 
         /// <summary>The battle-only unit this unit's ability grows (a Grove Keeper's treant), or null.</summary>
         public UnitAsset SummonedUnit
@@ -165,8 +171,8 @@ namespace Autobattler
 
         /// <summary>
         /// The simulation's view of this unit with the move of a promotion form: every stat stays, only the ability and
-        /// passive change. A branch gives its move and a mastered branch its mastered move; an empty move falls back to
-        /// the one before it (mastered to the branch's move, the branch's move to the base move).
+        /// passive change. A branch gives its move and an upgraded branch its upgrade's move; an empty move falls back to
+        /// the one before it (an upgrade to the branch's move, the branch's move to the base move).
         /// </summary>
         public UnitDefinition ToDefinition(MoveForm form)
         {
@@ -193,17 +199,16 @@ namespace Autobattler
         /// <summary>The promoted move the form fights with, or null for the base move.</summary>
         private UnitMove MoveOf(MoveForm form)
         {
-            UnitPromotion promotion = form.Branch == PromotionBranch.First ? firstPromotion
-                : form.Branch == PromotionBranch.Second ? secondPromotion
-                : null;
+            UnitPromotion promotion = PromotionOf(form.Branch);
             if (promotion == null)
             {
                 return null;
             }
 
-            if (form.IsMastered && promotion.Mastered != null && !promotion.Mastered.IsEmpty)
+            UnitMove upgraded = promotion.UpgradeOf(form.Upgrade);
+            if (upgraded != null && !upgraded.IsEmpty)
             {
-                return promotion.Mastered;
+                return upgraded;
             }
 
             return promotion.Move != null && !promotion.Move.IsEmpty ? promotion.Move : null;

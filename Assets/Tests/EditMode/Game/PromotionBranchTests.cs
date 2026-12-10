@@ -24,10 +24,10 @@ namespace Autobattler.Tests
         private const int BLAST = 91;
         private const int HUNT_MANA = 50;
 
-        private static readonly MoveForm FIRST = new MoveForm(PromotionBranch.First, false);
-        private static readonly MoveForm FIRST_MASTERED = new MoveForm(PromotionBranch.First, true);
-        private static readonly MoveForm SECOND = new MoveForm(PromotionBranch.Second, false);
-        private static readonly MoveForm SECOND_MASTERED = new MoveForm(PromotionBranch.Second, true);
+        private static readonly MoveForm FIRST = new MoveForm(PickOption.First);
+        private static readonly MoveForm FIRST_MASTERED = new MoveForm(PickOption.First, PickOption.First);
+        private static readonly MoveForm SECOND = new MoveForm(PickOption.Second);
+        private static readonly MoveForm SECOND_MASTERED = new MoveForm(PickOption.Second, PickOption.First);
         private static readonly MoveForm[] FORMS = { MoveForm.Base, FIRST, FIRST_MASTERED, SECOND, SECOND_MASTERED };
 
         private static UnitAsset Load(string unit)

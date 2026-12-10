@@ -34,6 +34,7 @@ namespace Autobattler
         private readonly Label abilityLabel;
         private readonly Label noteLabel;
         private readonly Label hintLabel;
+        private readonly Label capstoneLabel;
         private readonly Button releaseButton;
         private readonly Button promoteButton;
         private readonly Button retrainButton;
@@ -91,6 +92,7 @@ namespace Autobattler
             abilityLabel = panel.Q<Label>("inspector-ability");
             noteLabel = panel.Q<Label>("inspector-note");
             hintLabel = panel.Q<Label>("inspector-hint");
+            capstoneLabel = panel.Q<Label>("inspector-capstone");
 
             panel.Q<Label>("inspector-hp-name").text = GameText.Get("inspector.stat.hp");
             panel.Q<Label>("inspector-attack-name").text = GameText.Get("inspector.stat.attack");
@@ -185,6 +187,9 @@ namespace Autobattler
             bool hasHint = !string.IsNullOrEmpty(unit.Hint);
             hintLabel.text = hasHint ? unit.Hint : string.Empty;
             hintLabel.style.display = hasHint ? DisplayStyle.Flex : DisplayStyle.None;
+            bool hasCapstone = !string.IsNullOrEmpty(unit.Capstone);
+            capstoneLabel.text = hasCapstone ? unit.Capstone : string.Empty;
+            capstoneLabel.style.display = hasCapstone ? DisplayStyle.Flex : DisplayStyle.None;
             releaseButton.style.display = unit.CanRelease ? DisplayStyle.Flex : DisplayStyle.None;
             releaseButton.text = ReleaseText.Of(unit.ReleaseRefund);
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;

@@ -18,14 +18,14 @@ namespace Autobattler.Run
         /// <summary>The Recruit dice have no rolls left this prep.</summary>
         NoRollsLeft,
 
-        /// <summary>The unit is below its <see cref="OwnedUnit.PromotionRank"/>, so it cannot pick a branch yet.</summary>
+        /// <summary>The unit has no branch and is below the branch pick's level (<see cref="OwnedUnit.PickLevel"/>), so it cannot pick yet.</summary>
         NotPromotable,
 
-        /// <summary>The unit already picked its branch; a pick is for good.</summary>
+        /// <summary>The unit has made every pick open to it so far; a pick is for good.</summary>
         AlreadyPromoted,
 
-        /// <summary>The branch is not one of the 2 a unit can pick.</summary>
-        NoSuchBranch,
+        /// <summary>The option is not one of the 2 of the unit's next pick, or has no data yet.</summary>
+        NoSuchOption,
 
         /// <summary>The die can't be held: there are no rolls left, it shows no unit, or the throw is a triple.</summary>
         CannotLock,

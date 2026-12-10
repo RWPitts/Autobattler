@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The pulsing star on every unit that may pick its promotion branch: on the bench it is each slot's slot-promote
+    /// The pulsing star on every unit with a promotion pick open: on the bench it is each slot's slot-promote
     /// element, on the board a badge made here and placed over the unit's cell in the promotion-badges layer.
     /// </summary>
     public sealed class PromotionBadges

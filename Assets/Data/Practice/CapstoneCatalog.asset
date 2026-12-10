@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4887cb0b44d08a4c8d6294c1a6e82ac, type: 3}
+  m_Name: CapstoneCatalog
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.CapstoneCatalogAsset
+  classes:
+  - unitClass: 0
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 1
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 2
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 3
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 4
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 5
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 6
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 
+  - unitClass: 7
+    first:
+      nameKey: 
+      lineKey: 
+    second:
+      nameKey: 
+      lineKey: 

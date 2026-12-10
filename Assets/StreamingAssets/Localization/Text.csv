@@ -374,6 +374,7 @@ gear_pick.title,Gear crate
 gear_pick.subtitle,Pick one piece for your Armory
 hint.claim_face,Claim a unit from the dice
 inspector.dice_face,Free to claim
+inspector.capstone,{0}: {1}
 ability.effect.swap,swap cells with the target
 passive.sentinel.name,Sentinel
 passive.sentinel.line,Takes half the damage aimed at any ally in its back row.
@@ -587,10 +588,13 @@ promotion.ui.subtitle,{0} reached Level {1}. Pick one path for good.
 promotion.ui.later,Later
 promotion.ui.promote,Promote
 promotion.ui.preview_promotes,Promotes!
-promotion.ui.preview_masters,Masters!
+promotion.ui.upgrade_title,Upgrade!
+promotion.ui.upgrade_subtitle,{0} reached Level {1}. Pick one upgrade for good.
+promotion.ui.capstone_title,Capstone!
+promotion.ui.capstone_subtitle,{0} reached Level {1}. Pick one capstone for good.
 prep.error.not_promotable,This unit can't be promoted yet
 prep.error.already_promoted,This unit has already picked its path
-prep.error.no_such_branch,That path doesn't exist
+prep.error.no_such_option,That option doesn't exist
 prep.error.not_retrainable,This unit has no other path to switch to
 prep.error.retrain_used,Retrain is used up until the next fight
 gear.iron_sword.name,Iron Sword
@@ -734,7 +738,7 @@ trait.rogue.small,The first basic attack on each new target crits
 trait.rogue.full,"After a killing blow, Stealth for {0} s: no enemy targets them"
 trait.name_join,"{0}, {1}"
 leader.drillmaster.name,Drillmaster
-leader.drillmaster.line,Units promote at level {0} and master their branch at level {1}
+leader.drillmaster.line,"Each promotion pick comes 2 levels early: at levels {0}, {1} and {2}"
 leader.captain.name,Captain
 leader.captain.line,"Start with a tier {0} unit at level {1}, picked from {2} of your classes"
 leader.banner_bearer.name,Banner-Bearer
@@ -758,7 +762,7 @@ boon.long_rest.line,Each camp gives {0} of its choices
 boon.field_forge.name,Field Forge
 boon.field_forge.line,"Combine two normal pieces during any prep, at the usual price"
 boon.retrain.name,Retrain
-boon.retrain.line,"Once per prep, a promoted unit may switch to its other branch for free"
+boon.retrain.line,"Once per prep, a promoted unit may switch to its other branch for free; its level-14 upgrade is picked again"
 boon.wider_ranks.name,Wider Ranks
 boon.wider_ranks.line,+{0} unit on the board
 boon.veteran_recruits.name,Veteran Recruits

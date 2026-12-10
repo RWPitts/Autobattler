@@ -1422,9 +1422,9 @@ own yes; balance tests stay `[Explicit]` until QA.
      level, the text in `Text.csv`, the hearts by level in `Game/Run/HeartsView.cs`, and the Balance Report's
      expected-level lines.
 5j. **Three promotion picks** (v5.0, item 128), in 3 parts:
-   - **5j.1 Rules and screens:** picks at levels 5, 14 and 20 as data, the mastery moved to level 14 as one of 2
-     options, the pick popup for upgrades and capstones, the card's lines, enemy picks by Act, the Drillmaster and
-     Retrain changes, the save.
+   - **5j.1 Rules and screens (done):** picks at levels 5, 14 and 20 as data, the mastery moved to level 14 as one
+     of 2 options, the pick popup for upgrades and capstones, the card's lines, the Drillmaster and Retrain changes,
+     the save (enemy picks by Act moved to 6b).
    - **5j.2 The 48 new level-14 upgrades:** designed with the user first, then built in hand-offs grouped by the
      engine pieces they need, like step 4d.
    - **5j.3 The 16 class capstones:** designed with the user first, then built.
@@ -1445,8 +1445,9 @@ own yes; balance tests stay `[Explicit]` until QA.
    cores draw on the two monster packs (about 34 types), and this step decides whether monsters get moves of their own
    or keep copying roster moves.
 6b. **Acts 2–9:** the run continues past the Act 1 boss. Each Act gets its own map, cores, elites, events and bosses;
-    8 new units join in Acts 4 and 7; enemy promotions and two-threat groups by Act; the save records `act`. Designed
-    in its own planning session after step 6, probably a few Acts at a time.
+    8 new units join in Acts 4 and 7; enemy promotion picks by Act (elites and bosses a branch from Act 4, an upgrade
+    from Act 7, bosses a capstone) and two-threat groups by Act; the save records `act`. Designed in its own planning
+    session after step 6, probably a few Acts at a time.
 
 7. **First-run teaching and unlocks between runs.** The teaching covers threats, in the order of section 1 ("Teaching
    and unlocks").

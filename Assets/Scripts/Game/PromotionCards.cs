@@ -4,48 +4,61 @@ using Autobattler.Simulation;
 
 namespace Autobattler
 {
-    /// <summary>What one promotion card shows: the branch's move name, its line at the unit's rank, and the hint tag.</summary>
+    /// <summary>What one promotion card shows: the option's name, its line, and the hint tag (branch cards only).</summary>
     public readonly struct PromotionCard
     {
-        public PromotionCard(PromotionBranch branch, string name, string line, string hint)
+        public PromotionCard(PickOption option, string name, string line, string hint)
         {
-            Branch = branch;
+            Option = option;
             Name = name;
             Line = line;
             Hint = hint;
         }
 
-        public PromotionBranch Branch { get; }
+        public PickOption Option { get; }
         public string Name { get; }
         public string Line { get; }
         public string Hint { get; }
     }
 
-    /// <summary>The text of the promotion choice: each branch's card, and the note a training preview adds when it promotes or masters.</summary>
+    /// <summary>The text of the promotion picks: each option's card, and the note a training preview adds when it opens a pick.</summary>
     public static class PromotionCards
     {
         /// <summary>The card of one of the unit's branches, described at <paramref name="rank"/>, with its text looked up through <paramref name="text"/>.</summary>
-        public static PromotionCard For(UnitAsset asset, PromotionBranch branch, int rank, Func<string, string> text)
+        public static PromotionCard ForBranch(UnitAsset asset, PickOption branch, int rank, Func<string, string> text)
         {
-            UnitDefinition definition = asset.ToDefinition(new MoveForm(branch, false));
-            string nameKey = AbilitySummary.MoveNameKey(definition);
-            string name = nameKey == null ? string.Empty : text(nameKey);
-            string line = AbilitySummary.Build(definition, rank, text);
-            UnitPromotion promotion = branch == PromotionBranch.First ? asset.FirstPromotion : asset.SecondPromotion;
-            string hintKey = promotion?.HintKey;
+            (string name, string line) = MoveText(asset, new MoveForm(branch), rank, text);
+            string hintKey = asset.PromotionOf(branch)?.HintKey;
             string hint = string.IsNullOrEmpty(hintKey) ? string.Empty : text(hintKey);
             return new PromotionCard(branch, name, line, hint);
         }
 
-        /// <summary>The text key of the note a training preview adds when the training masters or unlocks a branch, or null when it does neither.</summary>
+        /// <summary>The card of one upgrade of the unit's branch: the upgraded move's name and line at <paramref name="rank"/>, no hint.</summary>
+        public static PromotionCard ForUpgrade(UnitAsset asset, PickOption branch, PickOption upgrade, int rank, Func<string, string> text)
+        {
+            (string name, string line) = MoveText(asset, new MoveForm(branch, upgrade), rank, text);
+            return new PromotionCard(upgrade, name, line, string.Empty);
+        }
+
+        /// <summary>The card of one capstone of the unit's class: its name and line from the capstone catalog.</summary>
+        public static PromotionCard ForCapstone(CapstoneCatalogAsset.Capstone capstone, PickOption option, Func<string, string> text)
+        {
+            string line = string.IsNullOrEmpty(capstone.LineKey) ? string.Empty : text(capstone.LineKey);
+            return new PromotionCard(option, text(capstone.NameKey), line, string.Empty);
+        }
+
+        /// <summary>The text key of the note a training preview adds when the training opens a promotion pick, or null when it does not.</summary>
         public static string TrainNoteKey(TrainInfo preview)
         {
-            if (preview.Masters)
-            {
-                return "promotion.ui.preview_masters";
-            }
+            return preview.UnlocksPick ? "promotion.ui.preview_promotes" : null;
+        }
 
-            return preview.UnlocksPromotion ? "promotion.ui.preview_promotes" : null;
+        private static (string Name, string Line) MoveText(UnitAsset asset, MoveForm form, int rank, Func<string, string> text)
+        {
+            UnitDefinition definition = asset.ToDefinition(form);
+            string nameKey = AbilitySummary.MoveNameKey(definition);
+            string name = nameKey == null ? string.Empty : text(nameKey);
+            return (name, AbilitySummary.Build(definition, rank, text));
         }
     }
 }

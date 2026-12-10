@@ -19,7 +19,7 @@ namespace Autobattler
         [SerializeField, Tooltip("How a released unit dissolves.")]
         private ReleaseFeedbackSettings release = new ReleaseFeedbackSettings();
 
-        [SerializeField, Min(0.1f), Tooltip("Real seconds between the swells of the star badge on a unit that may pick its promotion branch.")]
+        [SerializeField, Min(0.1f), Tooltip("Real seconds between the swells of the star badge on a unit with a promotion pick open.")]
         private float badgePulseSeconds = 0.6f;
 
         public PlacementSettings Placement => placement;

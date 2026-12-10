@@ -1,0 +1,68 @@
+namespace Autobattler.Run
+{
+    /// <summary>
+    /// Which options of its 3 promotion picks one kind of unit has data for. Both branches always do, and so does the
+    /// first upgrade (the branch's mastery). The second upgrade of each branch and the class's 2 capstones only count
+    /// once their data exists, so a pick with no option is never offered.
+    /// </summary>
+    public sealed class PromotionOptions
+    {
+        /// <summary>Both branches, each with its mastery alone, and no capstone.</summary>
+        public static readonly PromotionOptions Default = new PromotionOptions(false, false, false, false);
+
+        private readonly bool firstBranchHasSecondUpgrade;
+        private readonly bool secondBranchHasSecondUpgrade;
+        private readonly bool hasFirstCapstone;
+        private readonly bool hasSecondCapstone;
+
+        public PromotionOptions(bool firstBranchHasSecondUpgrade, bool secondBranchHasSecondUpgrade, bool hasFirstCapstone, bool hasSecondCapstone)
+        {
+            this.firstBranchHasSecondUpgrade = firstBranchHasSecondUpgrade;
+            this.secondBranchHasSecondUpgrade = secondBranchHasSecondUpgrade;
+            this.hasFirstCapstone = hasFirstCapstone;
+            this.hasSecondCapstone = hasSecondCapstone;
+        }
+
+        /// <summary>Whether an option of a pick has data; for the upgrade, the option of the given branch.</summary>
+        public bool Has(PromotionPick pick, PickOption branch, PickOption option)
+        {
+            if (option != PickOption.First && option != PickOption.Second)
+            {
+                return false;
+            }
+
+            switch (pick)
+            {
+                case PromotionPick.Branch:
+                    return true;
+                case PromotionPick.Upgrade:
+                    return HasUpgrade(branch, option);
+                case PromotionPick.Capstone:
+                    return option == PickOption.First ? hasFirstCapstone : hasSecondCapstone;
+                default:
+                    return false;
+            }
+        }
+
+        /// <summary>Whether a pick has at least one option with data; for the upgrade, of the given branch.</summary>
+        public bool HasAny(PromotionPick pick, PickOption branch)
+        {
+            return Has(pick, branch, PickOption.First) || Has(pick, branch, PickOption.Second);
+        }
+
+        private bool HasUpgrade(PickOption branch, PickOption option)
+        {
+            if (branch == PickOption.None)
+            {
+                return false;
+            }
+
+            if (option == PickOption.First)
+            {
+                return true;
+            }
+
+            return branch == PickOption.First ? firstBranchHasSecondUpgrade : secondBranchHasSecondUpgrade;
+        }
+    }
+}

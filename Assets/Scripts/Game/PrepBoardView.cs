@@ -216,7 +216,7 @@ namespace Autobattler
             }
         }
 
-        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool facesLeft = false, PromotionBranch branch = PromotionBranch.None)
+        private UnitView Spawn(UnitAsset unit, int rank, Cell cell, Color color, bool facesLeft = false, PickOption branch = PickOption.None)
         {
             UnitView view = Instantiate(unitPrefab, BoardLayout.CellToWorld(cell), Quaternion.identity, unitsRoot);
             view.name = unit.NameKey + " " + cell.Column + "," + cell.Row;

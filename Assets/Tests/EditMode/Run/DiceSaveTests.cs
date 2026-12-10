@@ -114,14 +114,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionFourteenSaveIsRefused()
+        public void AVersionFifteenSaveIsRefused()
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 14;
+            data.version = 15;
 
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(15));
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(15));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(16));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(16));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 

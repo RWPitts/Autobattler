@@ -41,7 +41,7 @@ namespace Autobattler.Tests
         [Test]
         public void PromotionRefusalsSayWhatWentWrong()
         {
-            PrepResult[] refusals = { PrepResult.NotPromotable, PrepResult.AlreadyPromoted, PrepResult.NoSuchBranch };
+            PrepResult[] refusals = { PrepResult.NotPromotable, PrepResult.AlreadyPromoted, PrepResult.NoSuchOption };
             foreach (PrepResult result in refusals)
             {
                 Assert.AreNotEqual("prep.error.invalid", PrepMessages.KeyFor(result), result.ToString());

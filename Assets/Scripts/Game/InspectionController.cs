@@ -165,9 +165,9 @@ namespace Autobattler
             }
 
             bool isActing = isSelected && loop.Phase == BattlePhase.Prep;
-            bool offersRetrain = isActing && loop.State.Bonuses.CanRetrain && owned.Branch != PromotionBranch.None;
+            bool offersRetrain = isActing && loop.State.Bonuses.CanRetrain && owned.Branch != PickOption.None;
             PrepResult? retrain = offersRetrain ? loop.State.CheckRetrain(slot) : (PrepResult?)null;
-            return InspectorSubject.Owned(loop.Catalog.Get(owned.Entry.Id), owned, loop.PlayerColor, isSelected, isActing, loop.ReleaseRefund(owned), slot, retrainCheck: retrain);
+            return InspectorSubject.Owned(loop.Catalog, owned, loop.PlayerColor, isSelected, isActing, loop.ReleaseRefund(owned), slot, retrainCheck: retrain);
         }
     }
 }

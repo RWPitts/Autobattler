@@ -32,17 +32,12 @@ namespace Autobattler.Run
         /// <summary>Reserves Drill: the XP every bench unit gains after a won fight.</summary>
         public const int RESERVES_DRILL_BENCH_XP = 1;
 
-        /// <summary>The level at which a unit may pick one of its 2 promotion branches, which reshapes its own move.</summary>
-        public const int PROMOTION_RANK = 5;
+        // The levels of the 3 promotion picks, in pick order: the branch (one of 2, reshaping the unit's own move), the
+        // branch's upgrade (its mastery or its second upgrade) and the class's capstone (one of 2).
+        private static readonly int[] PICK_LEVELS = { 5, 14, 20 };
 
-        /// <summary>The level at which a promoted unit's branch becomes its mastered move.</summary>
-        public const int MASTERY_RANK = 14;
-
-        /// <summary>Drillmaster: the level at which units may promote instead of <see cref="PROMOTION_RANK"/>.</summary>
-        public const int DRILLMASTER_PROMOTION_RANK = 3;
-
-        /// <summary>Drillmaster: the level at which a promoted unit masters its branch instead of <see cref="MASTERY_RANK"/>.</summary>
-        public const int DRILLMASTER_MASTERY_RANK = 12;
+        // Drillmaster: each pick comes 2 levels early.
+        private static readonly int[] DRILLMASTER_PICK_LEVELS = { 3, 12, 18 };
 
         /// <summary>Veteran Recruits: the levels every recruit (a claimed face or a reward unit) joins above its usual level, never past the top level.</summary>
         public const int VETERAN_RECRUITS_RANK_BONUS = 2;
@@ -55,6 +50,28 @@ namespace Autobattler.Run
 
         /// <summary>The levels a spread team's level may be exceeded by on an enemy unit (<see cref="ExpectedLevelAtFloor(int)"/>).</summary>
         public const int ENEMY_LEVEL_MARGIN = 2;
+
+        /// <summary>The level at which a unit may make a promotion pick: 5 for the branch, 14 for its upgrade, 20 for the capstone.</summary>
+        public static int PickLevel(PromotionPick pick)
+        {
+            return PICK_LEVELS[PickIndex(pick)];
+        }
+
+        /// <summary>Drillmaster: the level of a promotion pick instead of <see cref="PickLevel"/> (3, 12 and 18).</summary>
+        public static int DrillmasterPickLevel(PromotionPick pick)
+        {
+            return DRILLMASTER_PICK_LEVELS[PickIndex(pick)];
+        }
+
+        private static int PickIndex(PromotionPick pick)
+        {
+            if (pick < PromotionPick.Branch || pick > PromotionPick.Capstone)
+            {
+                throw new ArgumentOutOfRangeException(nameof(pick));
+            }
+
+            return (int)pick - (int)PromotionPick.Branch;
+        }
 
         /// <summary>The level recruits join at in an Act (1 to 9): 1, 4, 7 … 25.</summary>
         public static int ActStartingLevel(int act)
@@ -358,8 +375,8 @@ namespace Autobattler.Run
         /// <summary>Steady Hand: the tiers a held unit die rises at each Rethrow it sits through (never past <see cref="TIERS"/>).</summary>
         public const int STEADY_HAND_TIER_STEP = 1;
 
-        public const int SAVE_VERSION = 15;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 15;
+        public const int SAVE_VERSION = 16;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 16;
 
         // How many units the board holds in Acts 1 to 9.
         private static readonly int[] ACT_BOARD_SIZES = { 3, 4, 4, 5, 5, 6, 6, 7, 7 };

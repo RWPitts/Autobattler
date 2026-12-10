@@ -388,15 +388,16 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Gives the unit in a slot the promotion branch the player picked, which reshapes its own move. A unit may pick
-        /// once it reaches its <see cref="OwnedUnit.PromotionRank"/>, any time during prep, and only once.
+        /// Makes the next open promotion pick of the unit in a slot (<see cref="OwnedUnit.NextPick"/>: its branch, that
+        /// branch's upgrade or its capstone) with the option the player chose. Any time during prep; each pick is for good.
         /// </summary>
-        public PrepResult PromoteUnit(Slot slot, PromotionBranch branch)
+        public PrepResult PromoteUnit(Slot slot, PickOption option)
         {
-            PrepResult result = CheckPromote(slot, branch);
+            PrepResult result = CheckPromote(slot, option);
             if (result == PrepResult.Ok)
             {
-                roster.Get(slot).Promote(branch);
+                OwnedUnit unit = roster.Get(slot);
+                unit.Pick(unit.NextPick, option);
                 NotifyChanged();
                 OnPromoted?.Invoke(slot);
             }
@@ -405,7 +406,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>Whether <see cref="PromoteUnit"/> would work, and the reason when it would not. Changes nothing.</summary>
-        public PrepResult CheckPromote(Slot slot, PromotionBranch branch)
+        public PrepResult CheckPromote(Slot slot, PickOption option)
         {
             PrepResult check = Roster.Validate(slot);
             if (check != PrepResult.Ok)
@@ -419,30 +420,30 @@ namespace Autobattler.Run
                 return PrepResult.EmptySlot;
             }
 
-            if (branch != PromotionBranch.First && branch != PromotionBranch.Second)
+            if (option != PickOption.First && option != PickOption.Second)
             {
-                return PrepResult.NoSuchBranch;
+                return PrepResult.NoSuchOption;
             }
 
-            if (unit.Branch != PromotionBranch.None)
+            PromotionPick pick = unit.NextPick;
+            if (pick == PromotionPick.None)
             {
-                return PrepResult.AlreadyPromoted;
+                return unit.Branch == PickOption.None ? PrepResult.NotPromotable : PrepResult.AlreadyPromoted;
             }
 
-            return unit.CanPromote ? PrepResult.Ok : PrepResult.NotPromotable;
+            return unit.Entry.Options.Has(pick, unit.Branch, option) ? PrepResult.Ok : PrepResult.NoSuchOption;
         }
 
         /// <summary>
-        /// Retrain: switches a promoted unit in a slot to its other branch, free. Only with the Retrain boon, and once per
-        /// prep (it is free again after each fight).
+        /// Retrain: switches a promoted unit in a slot to its other branch, free, and clears its upgrade so that pick opens
+        /// again; its capstone stays. Only with the Retrain boon, and once per prep (it is free again after each fight).
         /// </summary>
         public PrepResult RetrainUnit(Slot slot)
         {
             PrepResult result = CheckRetrain(slot);
             if (result == PrepResult.Ok)
             {
-                OwnedUnit unit = roster.Get(slot);
-                unit.Promote(unit.Branch == PromotionBranch.First ? PromotionBranch.Second : PromotionBranch.First);
+                roster.Get(slot).SwitchBranch();
                 RetrainUsed = true;
                 NotifyChanged();
                 OnPromoted?.Invoke(slot);
@@ -466,7 +467,7 @@ namespace Autobattler.Run
                 return PrepResult.EmptySlot;
             }
 
-            if (!bonuses.CanRetrain || unit.Branch == PromotionBranch.None)
+            if (!bonuses.CanRetrain || unit.Branch == PickOption.None)
             {
                 return PrepResult.NotRetrainable;
             }

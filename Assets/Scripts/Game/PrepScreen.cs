@@ -51,7 +51,7 @@ namespace Autobattler
         [SerializeField, Tooltip("How the first-target lines and the counter glow on the board look.")]
         private BoardPreviewSettings previewSettings = new BoardPreviewSettings();
 
-        [SerializeField, Min(0.1f), Tooltip("Real seconds between the swells of the star badge on a unit that may pick its promotion branch.")]
+        [SerializeField, Min(0.1f), Tooltip("Real seconds between the swells of the star badge on a unit with a promotion pick open.")]
         private float badgePulseSeconds = 0.6f;
 
         private PrepState state;
@@ -198,10 +198,10 @@ namespace Autobattler
             Refresh();
         }
 
-        /// <summary>Training that lets a unit pick its branch opens the choice at once.</summary>
+        /// <summary>Training that opens a promotion pick opens the choice at once.</summary>
         private void HandleTrained(TrainInfo info)
         {
-            if (info.UnlocksPromotion && loop.Phase == BattlePhase.Prep)
+            if (info.UnlocksPick && loop.Phase == BattlePhase.Prep)
             {
                 popup.Open(info.Target);
             }

@@ -9,7 +9,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The unit list on the right of the screen (GDD 4.1): one row per board unit, in board order (row, then column), with
-    /// its portrait, rank, name and gear slots, and the pulsing star while it may pick its promotion branch. Hovering a
+    /// its portrait, rank, name and gear slots, and the pulsing star while it has a promotion pick open. Hovering a
     /// row asks for its unit card (<see cref="OnRowHovered"/>) and clicking it selects the unit. Rows are drop targets:
     /// a row stands for its board unit, so gear and training copies dropped on it go to that unit. A worn piece in a row
     /// carries its <see cref="GearLocation"/>, so <see cref="GearDragger"/> can drag it out.

@@ -160,13 +160,11 @@ namespace Autobattler.Run
                 && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1)
                 && saved.joinRank >= 1 && saved.joinRank <= saved.rank;
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
-            bool branchFits = saved.branch >= (int)PromotionBranch.None && saved.branch <= (int)PromotionBranch.Second
-                && (saved.branch == (int)PromotionBranch.None || saved.rank >= bonuses.PromotionRank);
-            RunSaveException.Require(branchFits, "A saved unit has a promotion branch it could not have.");
+            UnitPicks picks = ReadPicks(bonuses, saved);
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            var unit = new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch, saved.joinRank);
+            var unit = new OwnedUnit(entry, saved.rank, saved.xp, picks, saved.joinRank);
             unit.FollowBonuses(bonuses);
             RunSaveException.Require(saved.slots >= RunRules.START_SLOTS && saved.slots <= RunRules.MAX_SLOTS, "A saved unit has an impossible number of gear slots.");
             unit.KeepMoreSlots(saved.slots);
@@ -178,6 +176,24 @@ namespace Autobattler.Run
             }
 
             return (slot, unit);
+        }
+
+        /// <summary>
+        /// A saved unit's promotion picks, refusing an unknown option or a pick it could not have made: each needs its
+        /// level reached, and the upgrade and capstone need a branch (Retrain may have cleared the upgrade under a capstone).
+        /// </summary>
+        private static UnitPicks ReadPicks(RunBonuses bonuses, UnitSaveData saved)
+        {
+            var picks = new UnitPicks((PickOption)saved.branch, (PickOption)saved.upgrade, (PickOption)saved.capstone);
+            foreach (PromotionPick pick in UnitPicks.ORDER)
+            {
+                int option = (int)picks.Of(pick);
+                bool fits = option >= (int)PickOption.None && option <= (int)PickOption.Second
+                    && (option == (int)PickOption.None || (saved.rank >= bonuses.PickLevel(pick) && picks.Branch != PickOption.None));
+                RunSaveException.Require(fits, "A saved unit has a promotion pick it could not have made.");
+            }
+
+            return picks;
         }
 
         /// <summary>

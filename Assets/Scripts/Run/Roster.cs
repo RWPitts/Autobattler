@@ -15,7 +15,7 @@ namespace Autobattler.Run
         private readonly OwnedUnit[,] board = new OwnedUnit[SimulationRules.ROWS_PER_TEAM, SimulationRules.COLUMNS];
         private readonly RunBonuses bonuses;
 
-        /// <param name="bonuses">The run's leader and boons, which every unit the roster takes follows (promotion ranks, training XP).</param>
+        /// <param name="bonuses">The run's leader and boons, which every unit the roster takes follows (promotion pick levels, training XP).</param>
         internal Roster(RunBonuses bonuses)
         {
             this.bonuses = bonuses;
@@ -64,7 +64,7 @@ namespace Autobattler.Run
             return false;
         }
 
-        /// <summary>The first unit that may pick its promotion branch (bench in slot order, then the board row by row), or null when none may.</summary>
+        /// <summary>The first unit with a promotion pick open (bench in slot order, then the board row by row), or null when none has.</summary>
         public Slot? FirstPromotable()
         {
             foreach ((Slot slot, OwnedUnit unit) in Occupied())
@@ -139,7 +139,7 @@ namespace Autobattler.Run
                 throw new InvalidOperationException("The bench is full; check HasFreeBenchSlot first.");
             }
 
-            bench[free] = unit;
+            Write(Slot.Bench(free), unit);
             return Slot.Bench(free);
         }
 
@@ -233,7 +233,7 @@ namespace Autobattler.Run
 
             OwnedUnit trained = Get(target);
             OwnedUnit source = Get(copy);
-            trained.Promote(BranchAfterTraining(source, trained));
+            trained.TakePicks(PicksAfterTraining(source, trained, info.RankAfter));
             trained.KeepMoreSlots(source.Slots);
 
             trained.AddXp(info.XpGained);
@@ -275,22 +275,24 @@ namespace Autobattler.Run
 
             int gained = bonuses.TrainXp * RunRules.ActXpScale(RunRules.CURRENT_ACT) + source.EarnedXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
-            PromotionBranch branchAfter = BranchAfterTraining(source, trained);
-            bool unlocksPromotion = trained.Rank < bonuses.PromotionRank && rankAfter >= bonuses.PromotionRank && branchAfter == PromotionBranch.None;
-            bool masters = trained.Rank < bonuses.MasteryRank && rankAfter >= bonuses.MasteryRank && branchAfter != PromotionBranch.None;
-            info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPromotion, masters);
+            PromotionPick nextPick = PicksAfterTraining(source, trained, rankAfter).NextPick(trained.Entry.Options, rankAfter, bonuses.PickLevel);
+            bool unlocksPick = nextPick != PromotionPick.None && trained.Rank < bonuses.PickLevel(nextPick);
+            info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPick);
             return PrepResult.Ok;
         }
 
-        /// <summary>The trained unit keeps its own branch; one with none takes the copy's, but only from a unit of the same kind (a branch reshapes that kind's own move).</summary>
-        private static PromotionBranch BranchAfterTraining(OwnedUnit source, OwnedUnit trained)
+        /// <summary>
+        /// The trained unit keeps its own picks; one with no branch takes the copy's picks up to the level it reaches, but
+        /// only from a unit of the same kind (a branch reshapes that kind's own move).
+        /// </summary>
+        private UnitPicks PicksAfterTraining(OwnedUnit source, OwnedUnit trained, int rankAfter)
         {
-            if (trained.Branch != PromotionBranch.None || source.Entry.Id != trained.Entry.Id)
+            if (trained.Branch != PickOption.None || source.Entry.Id != trained.Entry.Id)
             {
-                return trained.Branch;
+                return trained.Picks;
             }
 
-            return source.Branch;
+            return source.Picks.UpTo(rankAfter, bonuses.PickLevel);
         }
     }
 }

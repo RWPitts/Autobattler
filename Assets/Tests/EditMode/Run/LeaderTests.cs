@@ -33,20 +33,22 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void DrillmasterUnitsPromoteAtRankThreeAndMasterAtRankTwelve()
+        public void DrillmasterUnitsPickTheirBranchAtThreeAndUpgradeAtTwelve()
         {
             RunState run = StartWithLeader(LeaderKind.Drillmaster);
-            OwnedUnit recruit = RunTestPlay.PlaceUnit(run, Slot.Bench(0), RunRules.DRILLMASTER_PROMOTION_RANK);
-            OwnedUnit veteran = RunTestPlay.PlaceUnit(run, Slot.Bench(1), RunRules.DRILLMASTER_MASTERY_RANK);
+            OwnedUnit recruit = RunTestPlay.PlaceUnit(run, Slot.Bench(0), RunRules.DrillmasterPickLevel(PromotionPick.Branch));
+            OwnedUnit veteran = RunTestPlay.PlaceUnit(run, Slot.Bench(1), RunRules.DrillmasterPickLevel(PromotionPick.Upgrade));
 
             Assert.That(recruit.CanPromote, Is.True);
-            Assert.That(run.Prep.PromoteUnit(Slot.Bench(0), PromotionBranch.First), Is.EqualTo(PrepResult.Ok));
-            Assert.That(recruit.IsMastered, Is.False);
-            Assert.That(run.Prep.PromoteUnit(Slot.Bench(1), PromotionBranch.Second), Is.EqualTo(PrepResult.Ok));
-            Assert.That(veteran.IsMastered, Is.True);
+            Assert.That(run.Prep.PromoteUnit(Slot.Bench(0), PickOption.First), Is.EqualTo(PrepResult.Ok));
+            Assert.That(recruit.CanPromote, Is.False, "the upgrade waits for level 12");
+            Assert.That(run.Prep.PromoteUnit(Slot.Bench(1), PickOption.Second), Is.EqualTo(PrepResult.Ok));
+            Assert.That(veteran.NextPick, Is.EqualTo(PromotionPick.Upgrade));
+            Assert.That(run.Prep.PromoteUnit(Slot.Bench(1), PickOption.First), Is.EqualTo(PrepResult.Ok));
+            Assert.That(veteran.Form, Is.EqualTo(new MoveForm(PickOption.Second, PickOption.First)));
 
             RunState plain = RunTestPlay.StartWithoutLeader(Content, 1);
-            Assert.That(RunTestPlay.PlaceUnit(plain, Slot.Bench(0), RunRules.DRILLMASTER_PROMOTION_RANK).CanPromote, Is.False);
+            Assert.That(RunTestPlay.PlaceUnit(plain, Slot.Bench(0), RunRules.DrillmasterPickLevel(PromotionPick.Branch)).CanPromote, Is.False);
         }
 
         [Test]
@@ -54,11 +56,11 @@ namespace Autobattler.Run.Tests
         {
             RunState run = StartWithLeader(LeaderKind.Drillmaster);
             RunTestPlay.PlaceUnit(run, Slot.Bench(0), 3);
-            run.Prep.PromoteUnit(Slot.Bench(0), PromotionBranch.First);
+            run.Prep.PromoteUnit(Slot.Bench(0), PickOption.First);
 
             RunState loaded = RunTestPlay.LoadFromJson(Content, RunTestPlay.Json(run));
 
-            Assert.That(loaded.Prep.Roster.Get(Slot.Bench(0)).Branch, Is.EqualTo(PromotionBranch.First));
+            Assert.That(loaded.Prep.Roster.Get(Slot.Bench(0)).Branch, Is.EqualTo(PickOption.First));
             Assert.That(RunTestPlay.Json(loaded), Is.EqualTo(RunTestPlay.Json(run)));
         }
 

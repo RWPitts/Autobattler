@@ -28,9 +28,9 @@ namespace Autobattler.Run.Tests
         /// <summary>Promotes the copy in bench slot 1 and wins it enough fights on the board that training the target (one level below promotion) reaches the promotion level; returns the copy's slot.</summary>
         private static Slot PromotedCopyWithEnoughEarnedXp(PrepState prep)
         {
-            prep.PromoteUnit(Bench(1), PromotionBranch.Second);
+            prep.PromoteUnit(Bench(1), PickOption.Second);
             MoveOk(prep, Bench(1), Board(3, 0));
-            int wins = UnitXp.ToNextRank(RunRules.PROMOTION_RANK - 1) - RunRules.TRAIN_XP;
+            int wins = UnitXp.ToNextRank(RunRules.PickLevel(PromotionPick.Branch) - 1) - RunRules.TRAIN_XP;
             for (int fight = 0; fight < wins; fight++)
             {
                 prep.CompleteFight(FightOutcome.Win);
@@ -68,28 +68,28 @@ namespace Autobattler.Run.Tests
         public void ABranchIsNotPassedAcrossKinds()
         {
             PrepState prep = NewPrep();
-            PrepWith(prep, Kind(prep), RunRules.PROMOTION_RANK - 1, ClassMate(prep), RunRules.PROMOTION_RANK);
+            PrepWith(prep, Kind(prep), RunRules.PickLevel(PromotionPick.Branch) - 1, ClassMate(prep), RunRules.PickLevel(PromotionPick.Branch));
             Slot copy = PromotedCopyWithEnoughEarnedXp(prep);
 
             prep.CheckTrain(copy, Bench(0), out TrainInfo preview);
             prep.TrainUnit(copy, Bench(0));
 
-            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.None));
-            Assert.That(preview.UnlocksPromotion, Is.True, "it crosses the promotion level with no branch of its own");
+            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PickOption.None));
+            Assert.That(preview.UnlocksPick, Is.True, "it crosses the promotion level with no branch of its own");
         }
 
         [Test]
         public void ABranchIsPassedWithinAKind()
         {
             PrepState prep = NewPrep();
-            PrepWith(prep, Kind(prep), RunRules.PROMOTION_RANK - 1, Kind(prep), RunRules.PROMOTION_RANK);
+            PrepWith(prep, Kind(prep), RunRules.PickLevel(PromotionPick.Branch) - 1, Kind(prep), RunRules.PickLevel(PromotionPick.Branch));
             Slot copy = PromotedCopyWithEnoughEarnedXp(prep);
 
             prep.CheckTrain(copy, Bench(0), out TrainInfo preview);
             prep.TrainUnit(copy, Bench(0));
 
-            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.Second));
-            Assert.That(preview.UnlocksPromotion, Is.False, "it arrives with the copy's branch");
+            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PickOption.Second));
+            Assert.That(preview.UnlocksPick, Is.False, "it arrives with the copy's branch");
         }
 
         [Test]

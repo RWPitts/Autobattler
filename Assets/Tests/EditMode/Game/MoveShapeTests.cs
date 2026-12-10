@@ -15,8 +15,8 @@ namespace Autobattler.Tests
     public class MoveShapeTests
     {
         private const string CATALOG_PATH = "Assets/Data/Practice/Temp_UnitCatalog.asset";
-        private static readonly MoveForm BRANCH_A = new MoveForm(PromotionBranch.First, false);
-        private static readonly MoveForm BRANCH_B = new MoveForm(PromotionBranch.Second, false);
+        private static readonly MoveForm BRANCH_A = new MoveForm(PickOption.First);
+        private static readonly MoveForm BRANCH_B = new MoveForm(PickOption.Second);
         private static readonly UnitDefinition DUMMY = new UnitDefinition("Dummy", maxHp: 1000, attackDamage: 1);
 
         private UnitCatalogAsset catalog;

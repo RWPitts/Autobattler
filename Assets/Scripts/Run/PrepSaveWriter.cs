@@ -102,6 +102,8 @@ namespace Autobattler.Run
                 column = slot.IsBench ? 0 : slot.Cell.Column,
                 row = slot.IsBench ? 0 : slot.Cell.Row,
                 branch = (int)unit.Branch,
+                upgrade = (int)unit.Upgrade,
+                capstone = (int)unit.Capstone,
                 slots = unit.Slots,
                 gearIds = gearIds,
                 gearMasterwork = gearMasterwork,

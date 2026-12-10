@@ -6,14 +6,15 @@ namespace Autobattler
 {
     /// <summary>
     /// What the inspector describes: a unit at a rank, with its shape and colour, one line of note under the stats, an
-    /// optional hint line, the XP bar of a unit the player owns, and whether the player may release it from there. Owned
+    /// optional hint line, an owned unit's capstone line, the XP bar of a unit the player owns, and whether the player may release it from there. Owned
     /// units, Recruit dice faces, offers, enemy units and the units of a fight all come through here, so the panel does
     /// not care where a unit came from.
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null, string capstone = null)
         {
+            Capstone = capstone;
             RetrainCheck = retrainCheck;
             GearSlot = gearSlot;
             ReleaseRefund = releaseRefund;
@@ -48,11 +49,14 @@ namespace Autobattler
         /// <summary>The hearts releasing the unit gives back, shown on the Release button; 0 for none.</summary>
         public int ReleaseRefund { get; }
 
-        /// <summary>Whether the panel offers a Promote button: the unit may pick its promotion branch now.</summary>
+        /// <summary>Whether the panel offers a Promote button: the unit has a promotion pick open now.</summary>
         public bool CanPromote { get; }
 
-        /// <summary>A line of advice under the note, such as that the player owns this unit and can train it. Null or empty for none.</summary>
+        /// <summary>A line of advice under the note, such as that the player owns this unit and can train it, or an owned unit's branch hint tag. Null or empty for none.</summary>
         public string Hint { get; }
+
+        /// <summary>An owned unit's capstone, its name and line, under the hint. Null or empty for none.</summary>
+        public string Capstone { get; }
 
         /// <summary>Whether the panel shows an XP bar (only for a unit the player owns).</summary>
         public bool ShowsXp { get; }
@@ -73,15 +77,32 @@ namespace Autobattler
         public PrepResult? RetrainCheck { get; }
 
         /// <summary>
-        /// One of the player's units on the bench or board: it shows how to release it and its XP, can be released when
-        /// <paramref name="canRelease"/> (it is the selected one), and promoted when it may pick its branch and
+        /// One of the player's units on the bench or board (looked up in <paramref name="catalog"/>): it shows how to release
+        /// it, its XP, its branch's hint tag and its capstone, can be released when
+        /// <paramref name="canRelease"/> (it is the selected one), and promoted when it has a pick open and
         /// <paramref name="canPromote"/> (the selected unit during prep). Releasing it gives back <paramref name="releaseRefund"/> hearts.
         /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given, the note of
         /// <paramref name="noteKey"/> (how to release it there), and Retrain as <paramref name="retrainCheck"/> says.
         /// </summary>
-        public static InspectorSubject Owned(UnitAsset asset, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release", PrepResult? retrainCheck = null)
+        public static InspectorSubject Owned(UnitCatalogAsset catalog, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release", PrepResult? retrainCheck = null)
         {
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, null, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot, retrainCheck);
+            UnitAsset asset = catalog.Get(unit.Entry.Id);
+            string hintKey = asset.PromotionOf(unit.Branch)?.HintKey;
+            string hint = string.IsNullOrEmpty(hintKey) ? null : GameText.Get(hintKey);
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, hint, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot, retrainCheck, CapstoneLine(catalog.Capstones, asset.UnitClass, unit.Capstone));
+        }
+
+        /// <summary>The capstone's name and line, or null when the unit has none (or it has no data).</summary>
+        private static string CapstoneLine(CapstoneCatalogAsset capstones, UnitClass unitClass, PickOption option)
+        {
+            CapstoneCatalogAsset.Capstone capstone = option == PickOption.None ? null : capstones?.Get(unitClass, option);
+            if (capstone == null)
+            {
+                return null;
+            }
+
+            string line = string.IsNullOrEmpty(capstone.LineKey) ? string.Empty : GameText.Get(capstone.LineKey);
+            return GameText.Format("inspector.capstone", GameText.Get(capstone.NameKey), line);
         }
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>

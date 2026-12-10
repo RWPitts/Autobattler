@@ -149,32 +149,32 @@ namespace Autobattler.Run.Tests
         public void RetrainSwitchesAPromotedUnitsBranchOncePerPrep()
         {
             PrepState prep = PrepWithBoon(BoonKind.Retrain);
-            prep.AcquireUnit(FindFace(prep, UnitId(prep, 0)), RunRules.PROMOTION_RANK, 0);
-            prep.AcquireUnit(FindFace(prep, UnitId(prep, 1)), RunRules.PROMOTION_RANK, 0);
-            prep.PromoteUnit(Bench(0), PromotionBranch.First);
+            prep.AcquireUnit(FindFace(prep, UnitId(prep, 0)), RunRules.PickLevel(PromotionPick.Branch), 0);
+            prep.AcquireUnit(FindFace(prep, UnitId(prep, 1)), RunRules.PickLevel(PromotionPick.Branch), 0);
+            prep.PromoteUnit(Bench(0), PickOption.First);
 
             Assert.That(prep.RetrainUnit(Bench(1)), Is.EqualTo(PrepResult.NotRetrainable));
             Assert.That(prep.RetrainUnit(Bench(0)), Is.EqualTo(PrepResult.Ok));
-            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.Second));
+            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PickOption.Second));
             Assert.That(prep.RetrainUnit(Bench(0)), Is.EqualTo(PrepResult.RetrainUsed));
 
             prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(prep.RetrainUnit(Bench(0)), Is.EqualTo(PrepResult.Ok));
-            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.First));
+            Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PickOption.First));
         }
 
         [Test]
         public void RetrainNeedsTheBoonAndItsUseIsSaved()
         {
             PrepState plain = NewPrep();
-            plain.AcquireUnit(FindFace(plain, UnitId(plain, 0)), RunRules.PROMOTION_RANK, 0);
-            plain.PromoteUnit(Bench(0), PromotionBranch.First);
+            plain.AcquireUnit(FindFace(plain, UnitId(plain, 0)), RunRules.PickLevel(PromotionPick.Branch), 0);
+            plain.PromoteUnit(Bench(0), PickOption.First);
             Assert.That(plain.RetrainUnit(Bench(0)), Is.EqualTo(PrepResult.NotRetrainable));
 
             PrepState prep = PrepWithBoon(BoonKind.Retrain);
-            prep.AcquireUnit(FindFace(prep, UnitId(prep, 0)), RunRules.PROMOTION_RANK, 0);
-            prep.PromoteUnit(Bench(0), PromotionBranch.First);
+            prep.AcquireUnit(FindFace(prep, UnitId(prep, 0)), RunRules.PickLevel(PromotionPick.Branch), 0);
+            prep.PromoteUnit(Bench(0), PickOption.First);
             prep.RetrainUnit(Bench(0));
 
             PrepState restored = PrepState.Restore(UniformCatalog(), prep.Save(), null, prep.Bonuses);

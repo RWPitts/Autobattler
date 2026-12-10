@@ -239,7 +239,7 @@ namespace Autobattler
             return false;
         }
 
-        /// <summary>Shows "+N XP → Rank R" (and "Promotes!" or "Masters!" under it when it does) over the unit at <paramref name="rect"/>.</summary>
+        /// <summary>Shows "+N XP → Level L" (and "Promotes!" under it when it opens a promotion pick) over the unit at <paramref name="rect"/>.</summary>
         private void ShowTrainPreview(TrainInfo preview, Rect rect)
         {
             string noteKey = PromotionCards.TrainNoteKey(preview);

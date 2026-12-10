@@ -61,7 +61,7 @@ namespace Autobattler.Tests
         [Test]
         public void ABranchSwapsOnlyTheMove()
         {
-            UnitDefinition definition = asset.ToDefinition(new MoveForm(PromotionBranch.First, false));
+            UnitDefinition definition = asset.ToDefinition(new MoveForm(PickOption.First));
 
             Assert.IsNull(definition.Ability);
             Assert.AreEqual(UnitPassive.Thorns, definition.Passive);
@@ -73,7 +73,7 @@ namespace Autobattler.Tests
         [Test]
         public void AMasteredBranchFightsWithItsMasteredMove()
         {
-            UnitDefinition definition = asset.ToDefinition(new MoveForm(PromotionBranch.First, true));
+            UnitDefinition definition = asset.ToDefinition(new MoveForm(PickOption.First, PickOption.First));
 
             Assert.AreEqual("ability.mastered.name", definition.Ability.Name);
             Assert.AreEqual(MASTERED_DAMAGE, definition.Ability.Effects[0].Amount);
@@ -83,8 +83,8 @@ namespace Autobattler.Tests
         [Test]
         public void AnEmptyBranchFallsBackToTheBaseMove()
         {
-            Assert.AreEqual("ability.base.name", asset.ToDefinition(new MoveForm(PromotionBranch.Second, false)).Ability.Name);
-            Assert.AreEqual("ability.base.name", asset.ToDefinition(new MoveForm(PromotionBranch.Second, true)).Ability.Name);
+            Assert.AreEqual("ability.base.name", asset.ToDefinition(new MoveForm(PickOption.Second)).Ability.Name);
+            Assert.AreEqual("ability.base.name", asset.ToDefinition(new MoveForm(PickOption.Second, PickOption.First)).Ability.Name);
         }
 
         [Test]
@@ -94,7 +94,14 @@ namespace Autobattler.Tests
             serialized.FindProperty("firstPromotion.mastered.effects").arraySize = 0;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
-            Assert.AreEqual(UnitPassive.Thorns, asset.ToDefinition(new MoveForm(PromotionBranch.First, true)).Passive);
+            Assert.AreEqual(UnitPassive.Thorns, asset.ToDefinition(new MoveForm(PickOption.First, PickOption.First)).Passive);
+        }
+
+        [Test]
+        public void AnEmptySecondUpgradeKeepsTheBranchsMove()
+        {
+            Assert.IsFalse(asset.FirstPromotion.HasSecondUpgrade);
+            Assert.AreEqual(UnitPassive.Thorns, asset.ToDefinition(new MoveForm(PickOption.First, PickOption.Second)).Passive);
         }
 
         [Test]
@@ -108,9 +115,9 @@ namespace Autobattler.Tests
             }
 
             var prep = new PrepState(new UnitCatalog(entries), 1, 0);
-            prep.AcquireUnit(entry, RunRules.PROMOTION_RANK, 0);
-            prep.AcquireUnit(entry, RunRules.PROMOTION_RANK, 0);
-            prep.PromoteUnit(Slot.Bench(0), PromotionBranch.First);
+            prep.AcquireUnit(entry, RunRules.PickLevel(PromotionPick.Branch), 0);
+            prep.AcquireUnit(entry, RunRules.PickLevel(PromotionPick.Branch), 0);
+            prep.PromoteUnit(Slot.Bench(0), PickOption.First);
             prep.MoveUnit(Slot.Bench(0), Slot.Board(new Cell(0, 0)));
             prep.MoveUnit(Slot.Bench(1), Slot.Board(new Cell(1, 0)));
 

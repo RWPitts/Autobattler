@@ -51,3 +51,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a2d4c2f56139458e899074b0471f55e1, type: 2}
   - {fileID: 11400000, guid: 5c4fe3a46c1c4f11814dea1b3a7f83f8, type: 2}
   - {fileID: 11400000, guid: f2bc481ab43e47f4b9cb69de9eb67fb0, type: 2}
+  capstones: {fileID: 11400000, guid: 7d7e0ed7e933ae04898413ae1c586e31, type: 2}

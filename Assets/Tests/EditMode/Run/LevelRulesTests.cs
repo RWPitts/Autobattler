@@ -98,16 +98,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void UnitsPromoteAtFiveAndMasterAtFourteenOrThreeAndTwelveWithTheDrillmaster()
+        public void PromotionPicksComeAtFiveFourteenAndTwentyOrTwoLevelsEarlyWithTheDrillmaster()
         {
             var bonuses = new RunBonuses();
-            Assert.That(bonuses.PromotionRank, Is.EqualTo(5));
-            Assert.That(bonuses.MasteryRank, Is.EqualTo(14));
+            Assert.That(bonuses.PickLevel(PromotionPick.Branch), Is.EqualTo(5));
+            Assert.That(bonuses.PickLevel(PromotionPick.Upgrade), Is.EqualTo(14));
+            Assert.That(bonuses.PickLevel(PromotionPick.Capstone), Is.EqualTo(20));
 
             bonuses.SetLeader(LeaderKind.Drillmaster);
 
-            Assert.That(bonuses.PromotionRank, Is.EqualTo(3));
-            Assert.That(bonuses.MasteryRank, Is.EqualTo(12));
+            Assert.That(bonuses.PickLevel(PromotionPick.Branch), Is.EqualTo(3));
+            Assert.That(bonuses.PickLevel(PromotionPick.Upgrade), Is.EqualTo(12));
+            Assert.That(bonuses.PickLevel(PromotionPick.Capstone), Is.EqualTo(18));
         }
 
         [TestCase(1, 1, 1)]

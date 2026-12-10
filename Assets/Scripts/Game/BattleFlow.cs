@@ -176,7 +176,7 @@ namespace Autobattler
             foreach (UnitPlacement placement in teamA.Placements)
             {
                 UnitAsset unit = Catalog.Get(placement.Definition.Name);
-                PromotionBranch branch = State.Roster.Get(Slot.Board(placement.Cell))?.Branch ?? PromotionBranch.None;
+                PickOption branch = State.Roster.Get(Slot.Board(placement.Cell))?.Branch ?? PickOption.None;
                 starts.Add(new UnitStart(unit.BodySprite, placement.Cell, unit.Effects, unit.SummonedUnit, unit.CharacterFor(branch), false, unit.PortraitSprite));
             }
 

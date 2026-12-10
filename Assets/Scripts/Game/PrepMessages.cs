@@ -38,8 +38,8 @@ namespace Autobattler
                     return "prep.error.not_promotable";
                 case PrepResult.AlreadyPromoted:
                     return "prep.error.already_promoted";
-                case PrepResult.NoSuchBranch:
-                    return "prep.error.no_such_branch";
+                case PrepResult.NoSuchOption:
+                    return "prep.error.no_such_option";
                 case PrepResult.NotRetrainable:
                     return "prep.error.not_retrainable";
                 case PrepResult.RetrainUsed:
