@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The prep screen's top bar: round (or floor), hearts in a run, gold, units placed out of the board size, FIGHT, and in a run the leader and boons.</summary>
+    /// <summary>The prep screen's top bar: round (or the Act and stops to the boss), gold, hearts in a run, units placed out of the board size, FIGHT, and in a run the leader and boons.</summary>
     public sealed class TopBarView
     {
         private const string FULL_CLASS = "chip--full";
@@ -24,7 +24,6 @@ namespace Autobattler
             heartsChip = root.Q("hearts-chip");
             Hearts = new HeartsView(heartsChip, heartsSettings, effects);
             unitsLabel = root.Q<Label>("units-label");
-            root.Q("level-chip").style.display = DisplayStyle.None;
             Gold = new GoldCounter(root.Q<Label>("gold-label"), goldSettings);
             fightButton = root.Q<Button>("fight-button");
             fightButton.text = GameText.Get("fight.button");

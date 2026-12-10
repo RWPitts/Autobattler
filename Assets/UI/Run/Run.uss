@@ -616,7 +616,7 @@
 .team-tile-rank .rank-badge {
     min-width: 21px;
     height: 21px;
-    padding: 0;
+    padding: 0 3px;
     font-size: 13px;
     color: var(--ink);
     background-color: var(--gold);
@@ -701,7 +701,7 @@
 .team-rank .rank-badge {
     min-width: 28px;
     height: 28px;
-    padding: 0;
+    padding: 0 4px;
     font-size: 18px;
     color: var(--ink);
     background-color: var(--gold);

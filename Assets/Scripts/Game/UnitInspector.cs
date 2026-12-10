@@ -7,7 +7,7 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The small panel on the right that describes a unit at its rank: stats, its ability (its move) in one line, an XP bar for a unit the player owns, its gear during prep, and a note.
+    /// The small panel on the right that describes a unit at its level ("Level N"): stats, its ability (its move) in one line, an XP bar for a unit the player owns, its gear during prep, and a note.
     /// It shows whatever <see cref="InspectionController"/> hands it, and offers a Release button only for the player's own
     /// selected unit.
     /// </summary>
@@ -205,7 +205,7 @@ namespace Autobattler
             retrainButton.text = canRetrain ? GameText.Get("retrain.button") : GameText.Get(PrepMessages.KeyFor(check.Value) ?? "prep.error.invalid");
         }
 
-        /// <summary>The XP bar of an owned unit: filled by its progress to the next rank, with the numbers over it (MAX at the top rank).</summary>
+        /// <summary>The XP bar of an owned unit: filled by its progress to the next level, with the numbers over it (MAX at the top level).</summary>
         private void ShowXp(InspectorSubject unit)
         {
             xpBar.style.display = unit.ShowsXp ? DisplayStyle.Flex : DisplayStyle.None;

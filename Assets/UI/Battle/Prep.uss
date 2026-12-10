@@ -49,7 +49,7 @@
 }
 
 .chip--round {
-    width: 264px;
+    width: 400px;
     font-size: 24px;
     white-space: normal;
 }
@@ -74,43 +74,6 @@
 
 .chip--full {
     color: rgb(255, 170, 90);
-}
-
-.chip--level {
-    width: 340px;
-    padding: 0 20px;
-}
-
-.level-row {
-    flex-direction: row;
-    justify-content: space-between;
-}
-
-.level-text {
-    font-size: 24px;
-    color: var(--cream);
-    -unity-font-definition: var(--font-title);
-}
-
-.level-text--xp {
-    color: rgb(150, 205, 255);
-}
-
-.xp-track {
-    height: 14px;
-    margin-top: 3px;
-    background-color: var(--panel-deep);
-    border-width: 2px;
-    border-color: var(--ink);
-    border-radius: 7px;
-    overflow: hidden;
-}
-
-.xp-fill {
-    width: 0;
-    height: 10px;
-    background-color: var(--gold);
-    border-radius: 5px;
 }
 
 /* Fight is the screen's main call to action, so it is the gold primary button. */
@@ -1023,20 +986,6 @@
     top: 0;
     right: 0;
     bottom: 0;
-}
-
-.levelup-label {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 300px;
-    height: 140px;
-    display: none;
-    font-size: 96px;
-    -unity-font-definition: var(--font-title);
-    -unity-text-align: middle-center;
-    -unity-text-outline-width: 2px;
-    -unity-text-outline-color: var(--ink);
 }
 
 /* Toast and drag ghost */

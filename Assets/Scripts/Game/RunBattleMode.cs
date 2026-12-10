@@ -29,9 +29,9 @@ namespace Autobattler
 
         public PrepState State => run.Prep;
         public UnitCatalogAsset Catalog => content.Units;
-        public string ProgressText => run.CurrentStop.Type == StopType.Boss
+        public string ProgressText => GameText.Format("prep.act_progress", run.Prep.Act, run.CurrentStop.Type == StopType.Boss
             ? GameText.Get("prep.boss_fight")
-            : StopsToBoss.Text(run.CurrentStop.Id.Floor);
+            : StopsToBoss.Text(run.CurrentStop.Id.Floor));
         public int? Hearts => run.Hearts;
         public RunState Run => run;
         public int FightSeed => run.FightSeed;

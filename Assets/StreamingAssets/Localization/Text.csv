@@ -64,7 +64,7 @@ hint.place_unit,Drag a unit from the bench onto the board
 prep.error.not_enough_gold,Not enough gold
 prep.error.bench_full,Bench full
 prep.error.board_full,Board full
-prep.error.max_rank,This unit is already at the highest rank
+prep.error.max_rank,This unit is already at the highest level
 prep.error.cannot_train,Only units of the same class can train each other
 prep.error.invalid,That can't be done
 prep.error.no_gear_slot,This unit has no free gear slot
@@ -73,7 +73,7 @@ inspector.stat.attack,Attack
 inspector.stat.range,Range
 inspector.stat.armor,Armor
 inspector.stat.magic_resist,Magic resist
-inspector.rank,Rank {0}
+inspector.rank,Level {0}
 inspector.attack_value,{0} {1}
 inspector.release,Drag onto the dice and shop row to release
 inspector.release_map,Select it to release it with the button below
@@ -92,12 +92,11 @@ ability.effect.root,root for {0:0.#} s
 ability.effect.shield,shield the most-hurt ally for {0}
 ability.effect.shield_area,shield itself and every ally next to it for {0}
 inspector.enemy,Enemy unit
-prep.level_up,Level up!
 inspector.yours,Your unit
 inspector.train_hint,You own a {1}: trains it for +{0} XP
-train.preview,+{0} XP → Rank {1}
+train.preview,+{0} XP → Level {1}
 train.xp_gained,+{0} XP
-rank.up,Rank {0}!
+rank.up,Level {0}!
 targets.button,Show targets: {0}
 start.title,Shattered Realms
 start.new_run,New Run
@@ -111,6 +110,7 @@ common.cancel,Cancel
 map.stops_to_boss,{0} stops to the boss
 map.stops_to_boss_one,1 stop to the boss
 prep.boss_fight,Boss fight
+prep.act_progress,Act {0} • {1}
 map.hint.first,Choose where your run begins.
 map.hint.next,Choose your next stop.
 map.hint.hover,Hover a fight to see its enemies.
@@ -122,7 +122,7 @@ stop.merchant,Merchant
 stop.camp,Camp
 stop.boss,Boss
 stop.hint.event,Something strange awaits. You pick how to deal with it.
-stop.hint.merchant,Buy rank 3 units with your gold.
+stop.hint.merchant,Buy level 3 units with your gold.
 stop.hint.camp,"Rest to restore hearts, or train for XP."
 stop.blacksmith,Blacksmith
 stop.hint.blacksmith,"Combine two pieces of gear into one, or melt two down for a new one."
@@ -187,7 +187,7 @@ end.back,Back to start
 result.gold_gained,+{0} gold
 event.temp_blood_altar.title,Blood Altar
 event.temp_blood_altar.text,"A cracked altar hums with hungry power. It pays well, but only in blood."
-event.temp_blood_altar.choice_0,"Offer your blood: spend 2 hearts, gain a random rank 3 unit"
+event.temp_blood_altar.choice_0,"Offer your blood: spend 2 hearts, gain a random level 3 unit"
 event.temp_blood_altar.choice_1,Leave
 event.temp_scholar.title,Wandering Scholar
 event.temp_scholar.text,"A scholar offers a crash course in tactics, for a fee."
@@ -200,7 +200,7 @@ event.temp_wild_shrine.choice_1,Leave
 event.temp_old_chest.title,Abandoned Chest
 event.temp_old_chest.text,"A chest sits in the road, half open. You can only carry so much."
 event.temp_old_chest.choice_0,Take the coins: gain 6 gold
-event.temp_old_chest.choice_1,Take the recruit hiding inside: gain a random rank 1 unit
+event.temp_old_chest.choice_1,Take the recruit hiding inside: gain a random level 1 unit
 event.temp_cursed_hoard.title,Cursed Hoard
 event.temp_cursed_hoard.text,"Gold glitters in a ruined vault, but the walls whisper threats."
 event.temp_cursed_hoard.choice_0,"Take it all: gain 12 gold, lose 2 hearts"
@@ -338,14 +338,14 @@ dice.rolls_left_one,1 roll left
 dice.rolls_used,No rolls left
 dice.no_rolls_retry,No rolls when you retry the boss
 dice.hold,Hold
-dice.tip.pair,Pair! Claim either matching die for +1 rank
-dice.tip.triple,"Triple! One tier higher, +1 rank, and the claim keeps your roll"
+dice.tip.pair,Pair! Claim either matching die for +1 level
+dice.tip.triple,"Triple! One tier higher, +1 level, and the claim keeps your roll"
 dice.error.cannot_hold,That die can't be held now
 dice.error.last_free_die,Leave one die free to throw
 dice.error.gear_pick_open,Pick a piece from the last Gear crate first
 dice.callout.pair,Pair!
 dice.callout.triple,Triple!
-dice.rank_bonus,+1 rank
+dice.rank_bonus,+1 level
 dice.face.gilded.name,Gilded {0}
 dice.face.gilded.line,Shows its class one tier higher
 dice.face.wild.name,Wild
@@ -355,7 +355,7 @@ dice.face.gold.line,"Pays {0} gold when claimed, {1} in a pair or triple"
 dice.face.gear.name,Gear
 dice.face.gear.line,"Gives a random normal piece when claimed; a pair or triple offers a pick of 1 of {0}"
 dice.face.echo.name,Echo
-dice.face.echo.line,"A copy of a random unit you own, without its rank or gear"
+dice.face.echo.line,"A copy of a random unit you own, without its level or gear"
 dice.face.gilded.kind,Gilded
 dice.face.gold.amount,+{0}g
 face_placer.title.gilded,Gild one of your Class faces
@@ -583,7 +583,7 @@ promotion.hint.wide_wall,For a wide wall
 promotion.hint.edge,For an edge lane
 promotion.hint.back_line,For a back line
 promotion.ui.title,Promotion!
-promotion.ui.subtitle,{0} reached Rank {1}. Pick one path for good.
+promotion.ui.subtitle,{0} reached Level {1}. Pick one path for good.
 promotion.ui.later,Later
 promotion.ui.promote,Promote
 promotion.ui.preview_promotes,Promotes!
@@ -708,7 +708,7 @@ trait.radiant.small,"Each second, allies next to a Radiant unit heal {0}% of max
 trait.radiant.full,"Heals {0}% instead, and reaches {1} cells"
 trait.frostborn.small,Enemies that hit them are Chilled for {0} s (attacks {1}% slower)
 trait.frostborn.full,An enemy Chilled {0} times in a row is frozen for {1} s
-trait.emberborn.small,Attacks and moves set targets Burning ({0} a pulse at rank 1)
+trait.emberborn.small,Attacks and moves set targets Burning ({0} a pulse at level 1)
 trait.emberborn.full,"A Burning enemy that falls bursts, setting its neighbours Burning"
 trait.stormborn.small,A {0} s speed burst at the start of the fight (attacks and steps {1}% faster)
 trait.stormborn.full,"Every {0} attacks, lightning arcs to a second enemy for {1}% of the damage (magic)"
@@ -721,7 +721,7 @@ trait.paladin.full,The ally right behind each Paladin gets a shield of {0}% of i
 trait.cleric.small,A Cleric move's overhealing becomes a shield on the healed ally
 trait.cleric.full,The overhealing also heals the next most-hurt ally
 trait.druid.small,A fallen Druid leaves a thornbush with {0}% of its max HP
-trait.druid.full,The thornbush has Thorns ({0} at rank 1)
+trait.druid.full,The thornbush has Thorns ({0} at level 1)
 trait.wizard.small,Wizards start the fight with {0} mana
 trait.wizard.full,Each Wizard cast gives the other Wizards {0} mana
 trait.ranger.small,Hits deal {0}% more per cell of distance beyond 1
@@ -734,13 +734,13 @@ trait.rogue.small,The first basic attack on each new target crits
 trait.rogue.full,"After a killing blow, Stealth for {0} s: no enemy targets them"
 trait.name_join,"{0}, {1}"
 leader.drillmaster.name,Drillmaster
-leader.drillmaster.line,Units promote at rank {0} and master their branch at rank {1}
+leader.drillmaster.line,Units promote at level {0} and master their branch at level {1}
 leader.captain.name,Captain
-leader.captain.line,"Start with a tier {0} unit at rank {1}, picked from {2} of your classes"
+leader.captain.line,"Start with a tier {0} unit at level {1}, picked from {2} of your classes"
 leader.banner_bearer.name,Banner-Bearer
 leader.banner_bearer.line,"Start with a free carve of {0} faces, one on each die, into a class you choose"
 leader.twinbinder.name,Twinbinder
-leader.twinbinder.line,A pair's claim is {0} ranks above the recruit rank
+leader.twinbinder.line,A pair's claim is {0} levels above the recruit level
 leader.quartermaster.name,Quartermaster
 leader.quartermaster.line,"The gear shop shows {0} pieces, and normal and combined pieces sell for full price"
 leader.treasurer.name,Treasurer
@@ -762,9 +762,9 @@ boon.retrain.line,"Once per prep, a promoted unit may switch to its other branch
 boon.wider_ranks.name,Wider Ranks
 boon.wider_ranks.line,+{0} unit on the board
 boon.veteran_recruits.name,Veteran Recruits
-boon.veteran_recruits.line,Recruits join {0} rank higher
+boon.veteran_recruits.line,Recruits join {0} level higher
 boon.old_guard.name,Old Guard
-boon.old_guard.line,Units of rank {0} and up cost {1} heart less when they fall
+boon.old_guard.line,Units of level {0} and up cost {1} heart less when they fall
 boon.masterwork_stock.name,Masterwork Stock
 boon.masterwork_stock.line,"Each gear shop piece has a {0}% chance to be Masterwork, at the normal price"
 boon.loaded_dice.name,Loaded Dice
@@ -782,7 +782,7 @@ boon.fortune.line,Gold faces pay {0} gold
 leader.pick_title,Choose your leader
 leader.pick_subtitle,Your run's classes. Your leader leads the whole run.
 leader.captain_title,Captain: choose your unit
-leader.captain_subtitle,It joins your party free at rank {0}
+leader.captain_subtitle,It joins your party free at level {0}
 leader.captain_class,"{0}, tier {1}"
 leader.banner_title,Banner-Bearer: carve your banner
 leader.banner_subtitle,"Pick a class, then one face on each die to carve into it: {0} faces, free"

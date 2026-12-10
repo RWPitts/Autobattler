@@ -179,9 +179,6 @@ namespace Autobattler
         [SerializeField, Tooltip("The gold counter: how it counts and flashes.")]
         private GoldCounterSettings gold = new GoldCounterSettings();
 
-        [SerializeField, Tooltip("The XP bar: how it fills and flashes.")]
-        private XpBarSettings xp = new XpBarSettings();
-
         [SerializeField, Tooltip("Units arriving on the bench or board, and the highlight under a dragged unit.")]
         private PlacementSettings placement = new PlacementSettings();
 
@@ -191,11 +188,8 @@ namespace Autobattler
         [SerializeField, FormerlySerializedAs("sell"), Tooltip("A released unit leaving.")]
         private ReleaseFeedbackSettings release = new ReleaseFeedbackSettings();
 
-        [SerializeField, Tooltip("Training a unit with a copy, and the rank-up it can cause.")]
+        [SerializeField, Tooltip("Training a unit with a copy, and the level-up it can cause.")]
         private TrainFeedbackSettings train = new TrainFeedbackSettings();
-
-        [SerializeField, Tooltip("A party level-up.")]
-        private LevelUpSettings levelUp = new LevelUpSettings();
 
         [SerializeField, Tooltip("A refused action.")]
         private FailureFeedbackSettings failure = new FailureFeedbackSettings();
@@ -216,12 +210,10 @@ namespace Autobattler
         private BoonToolFeedbackSettings boonTools = new BoonToolFeedbackSettings();
 
         public GoldCounterSettings Gold => gold;
-        public XpBarSettings Xp => xp;
         public PlacementSettings Placement => placement;
         public ShopFeedbackSettings Shop => shop;
         public ReleaseFeedbackSettings Release => release;
         public TrainFeedbackSettings Train => train;
-        public LevelUpSettings LevelUp => levelUp;
         public FailureFeedbackSettings Failure => failure;
         public HeartsFeedbackSettings Hearts => hearts;
         public DiceFeedbackSettings Dice => dice;

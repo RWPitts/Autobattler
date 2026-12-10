@@ -130,10 +130,10 @@ namespace Autobattler.Run.Tests
 
             string report = BalanceReport.Build(CATALOG, BalanceTestUnits.Definition, groups);
 
-            Assert.That(report, Does.Contain("== Units (rank 1) =="));
-            Assert.That(report, Does.Contain("== Duels at rank 1").And.Contain("== Duels at rank 4"));
-            Assert.That(report, Does.Contain("== Equal tier points").And.Contain("== Same-size, same-rank teams"));
-            Assert.That(report, Does.Contain("rank: a spread team's expected level"));
+            Assert.That(report, Does.Contain("== Units (level 1) =="));
+            Assert.That(report, Does.Contain("== Duels at level 1").And.Contain("== Duels at level 4"));
+            Assert.That(report, Does.Contain("== Equal tier points").And.Contain("== Same-size, same-level teams"));
+            Assert.That(report, Does.Contain("level: a spread team's expected level"));
             Assert.That(report, Does.Contain("== Expected gold and tier points by floor").And.Contain("== Enemy groups"));
             Assert.That(report, Does.Contain("one").And.Contain("two"));
             Assert.That(BalanceReport.Build(CATALOG, BalanceTestUnits.Definition, groups), Is.EqualTo(report));

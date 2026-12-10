@@ -39,17 +39,8 @@
         <ui:Instance template="UnitList" class="party-layer" picking-mode="Ignore" />
         <ui:VisualElement name="top-bar" class="top-bar">
             <ui:Label name="round-label" class="chip chip--round" />
-            <ui:VisualElement name="hearts-chip" class="chip chip--hearts" />
             <ui:Label name="gold-label" class="chip chip--gold" />
-            <ui:VisualElement name="level-chip" class="chip chip--level">
-                <ui:VisualElement class="level-row" picking-mode="Ignore">
-                    <ui:Label name="level-label" class="level-text" picking-mode="Ignore" />
-                    <ui:Label name="xp-label" class="level-text level-text--xp" picking-mode="Ignore" />
-                </ui:VisualElement>
-                <ui:VisualElement class="xp-track" picking-mode="Ignore">
-                    <ui:VisualElement name="xp-fill" class="xp-fill" picking-mode="Ignore" />
-                </ui:VisualElement>
-            </ui:VisualElement>
+            <ui:VisualElement name="hearts-chip" class="chip chip--hearts" />
             <ui:Label name="units-label" class="chip chip--units" />
             <ui:Button name="fight-button" class="fight-button" />
         </ui:VisualElement>
@@ -153,7 +144,6 @@
         </ui:VisualElement>
         <ui:Label name="train-preview" class="train-preview" picking-mode="Ignore" />
         <ui:VisualElement name="effects-layer" class="effects-layer" picking-mode="Ignore" />
-        <ui:Label name="levelup-label" class="levelup-label" picking-mode="Ignore" />
         <ui:Label name="toast" class="toast" picking-mode="Ignore" />
         <ui:VisualElement name="picks-hover" class="picks-hover" picking-mode="Ignore">
             <ui:Label name="picks-hover-name" class="picks-hover__name" picking-mode="Ignore" />

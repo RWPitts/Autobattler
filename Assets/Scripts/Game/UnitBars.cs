@@ -6,7 +6,7 @@ using UnityEngine;
 namespace Autobattler
 {
     /// <summary>
-    /// The cluster along the bottom edge of a unit's own cell, drawn with sprites: a rank badge, an HP bar with a tick every
+    /// The cluster along the bottom edge of a unit's own cell, drawn with sprites: a level badge (one or two digits), an HP bar with a tick every
     /// 250 HP, and a mana bar. This object sits at the cell's centre; the layout stays within the cell. Colours live on the sprites in the prefab; this class only places and
     /// sizes them.
     /// </summary>
@@ -34,10 +34,10 @@ namespace Autobattler
         [SerializeField, Tooltip("The round backing of the rank badge. The digit is its child, so popping the badge pops both.")]
         private SpriteRenderer rankBack;
 
-        [SerializeField, Tooltip("The rank number drawn on the badge: its sprite is swapped for the unit's rank.")]
+        [SerializeField, Tooltip("The level's last digit drawn on the badge: its sprite is swapped for the unit's level. A copy draws the first digit of a two-digit level.")]
         private SpriteRenderer rankDigit;
 
-        [SerializeField, Tooltip("The digit sprites for ranks 1 to 9, rank 1 first.")]
+        [SerializeField, Tooltip("The digit sprites 0 to 9, 0 first.")]
         private Sprite[] rankDigits;
 
         [Header("Layout")]
@@ -64,6 +64,15 @@ namespace Autobattler
 
         [SerializeField, Range(0.1f, 1f), Tooltip("How much of the badge's diameter the digit fills.")]
         private float digitFill = 0.75f;
+
+        [SerializeField, Min(1f), Tooltip("How much wider than tall the badge grows for a two-digit level, so both digits keep the one-digit size.")]
+        private float twoDigitWidth = 1.45f;
+
+        [SerializeField, Range(0.1f, 1f), Tooltip("The share of a digit sprite's width its drawn shape covers; the two digits of a two-digit level sit this far apart.")]
+        private float digitShapeWidth = 0.6f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Space between the two digits of a two-digit level, as a share of one digit's width.")]
+        private float digitSpacing = 0.12f;
 
         [Header("Shield")]
         [SerializeField, Tooltip("Colour of the shield segment drawn on the HP bar: it follows the HP fill, and covers the end of the bar when HP is full.")]
@@ -97,6 +106,8 @@ namespace Autobattler
         private SpriteRenderer[] barRenderers = System.Array.Empty<SpriteRenderer>();
         private int[] sortingOffsets = System.Array.Empty<int>();
         private SpriteRenderer shieldFill;
+        private SpriteRenderer tensDigit;
+        private float rankWidth;
         private bool hasMana;
 
         /// <summary>Lays the bars out for a unit. A <paramref name="maxMana"/> of 0 hides the mana bar.</summary>
@@ -161,7 +172,7 @@ namespace Autobattler
         /// <summary>Pops the rank badge: it grows from nothing past its size and settles. Runs on real time.</summary>
         public void PopRank(float seconds, float overshoot)
         {
-            StartCoroutine(PopRoutine(rankBack.transform, rankSize, seconds, overshoot));
+            StartCoroutine(PopRoutine(rankBack.transform, new Vector2(rankWidth, rankSize), seconds, overshoot));
         }
 
         /// <summary>Pops the gear pip at <paramref name="index"/> the same way. Runs on real time.</summary>
@@ -169,18 +180,19 @@ namespace Autobattler
         {
             if (index >= 0 && index < pips.Count && isActiveAndEnabled)
             {
-                StartCoroutine(PopRoutine(pips[index].transform, pipSize, seconds, overshoot));
+                StartCoroutine(PopRoutine(pips[index].transform, new Vector2(pipSize, pipSize), seconds, overshoot));
             }
         }
 
-        private static IEnumerator PopRoutine(Transform target, float size, float seconds, float overshoot)
+        private static IEnumerator PopRoutine(Transform target, Vector2 size, float seconds, float overshoot)
         {
             float start = Time.unscaledTime;
             float progress = 0f;
             while (progress < 1f && target != null)
             {
                 progress = Mathf.Clamp01((Time.unscaledTime - start) / Mathf.Max(seconds, 0.0001f));
-                target.localScale = new Vector3(size, size, 1f) * Easing.Pop(progress, overshoot);
+                float pop = Easing.Pop(progress, overshoot);
+                target.localScale = new Vector3(size.x * pop, size.y * pop, 1f);
                 yield return null;
             }
         }
@@ -188,11 +200,12 @@ namespace Autobattler
         private void LayoutRank(int rank, float rankY)
         {
             rankBack.transform.localPosition = new Vector3(0f, rankY, 0f);
-            rankBack.transform.localScale = new Vector3(rankSize, rankSize, 1f);
-            rankDigit.transform.localPosition = Vector3.zero;
+            if (tensDigit == null)
+            {
+                tensDigit = Instantiate(rankDigit, rankBack.transform);
+                tensDigit.name = "TensDigit";
+            }
 
-            // The digit is a child of the badge, so its scale is relative to the badge's.
-            rankDigit.transform.localScale = new Vector3(digitFill, digitFill, 1f);
             ShowRank(rank);
         }
 
@@ -211,15 +224,14 @@ namespace Autobattler
                 isAdded = true;
             }
 
-            float y = rankBack.transform.localPosition.y;
-            float startX = rankSize / 2f + gap + pipSize / 2f;
             for (int i = 0; i < pips.Count; i++)
             {
                 pips[i].gameObject.SetActive(i < slots);
-                pips[i].transform.localPosition = new Vector3(startX + i * (pipSize + gap), y, 0f);
                 pips[i].transform.localScale = new Vector3(pipSize, pipSize, 1f);
                 pips[i].color = i < worn.Count ? PipColor(worn[i]) : emptyPipColor;
             }
+
+            PlacePips();
 
             if (isAdded)
             {
@@ -243,10 +255,42 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Draws a rank's digit on the badge.</summary>
+        /// <summary>The pips sit in a row just right of the badge, however wide it is.</summary>
+        private void PlacePips()
+        {
+            float y = rankBack.transform.localPosition.y;
+            float startX = rankWidth / 2f + gap + pipSize / 2f;
+            for (int i = 0; i < pips.Count; i++)
+            {
+                pips[i].transform.localPosition = new Vector3(startX + i * (pipSize + gap), y, 0f);
+            }
+        }
+
+        /// <summary>Draws a level on the badge: one digit in the round badge, or two digits side by side in a wider one.</summary>
         public void ShowRank(int rank)
         {
-            rankDigit.sprite = rankDigits[Mathf.Clamp(rank, 1, rankDigits.Length) - 1];
+            int level = Mathf.Clamp(rank, 1, SimulationRules.MAX_RANK);
+            bool isTwoDigits = level >= 10;
+            float widthFactor = isTwoDigits ? twoDigitWidth : 1f;
+            rankWidth = rankSize * widthFactor;
+            rankBack.transform.localScale = new Vector3(rankWidth, rankSize, 1f);
+
+            // The digits are children of the badge, so their scale and place are relative to the badge's.
+            var digitScale = new Vector3(digitFill / widthFactor, digitFill, 1f);
+            float digitWidth = rankDigits[0].bounds.size.x * digitShapeWidth;
+            float offset = isTwoDigits ? digitWidth * digitFill * (1f + digitSpacing) / 2f / widthFactor : 0f;
+            rankDigit.sprite = rankDigits[level % 10];
+            rankDigit.transform.localScale = digitScale;
+            rankDigit.transform.localPosition = new Vector3(offset, 0f, 0f);
+            tensDigit.gameObject.SetActive(isTwoDigits);
+            if (isTwoDigits)
+            {
+                tensDigit.sprite = rankDigits[level / 10];
+                tensDigit.transform.localScale = digitScale;
+                tensDigit.transform.localPosition = new Vector3(-offset, 0f, 0f);
+            }
+
+            PlacePips();
         }
 
         private void LayoutTicks(int maxHp, float hpY)

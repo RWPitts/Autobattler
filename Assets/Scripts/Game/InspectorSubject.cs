@@ -57,10 +57,10 @@ namespace Autobattler
         /// <summary>Whether the panel shows an XP bar (only for a unit the player owns).</summary>
         public bool ShowsXp { get; }
 
-        /// <summary>The unit's XP toward its next rank.</summary>
+        /// <summary>The unit's XP toward its next level.</summary>
         public int Xp { get; }
 
-        /// <summary>The XP the next rank needs; 0 at the maximum rank.</summary>
+        /// <summary>The XP the next level needs; 0 at the maximum level.</summary>
         public int XpToNext { get; }
 
         /// <summary>Where the player's unit stands, when the card shows its gear (during prep); null for any other unit.</summary>
