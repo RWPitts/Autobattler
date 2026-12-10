@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -36,7 +35,7 @@ namespace Autobattler
                 return;
             }
 
-            TeamSetup player = PlayerTeam(out Cell? focusedCell);
+            TeamSetup player = FocusedTeam.Of(loop, focus, out Cell? focusedCell);
             if (!focus.ShowAllTargets && !focusedCell.HasValue)
             {
                 layer.Clear();
@@ -54,50 +53,6 @@ namespace Autobattler
             }
 
             layer.SetLines(drawn);
-        }
-
-        /// <summary>
-        /// The player's team as the preview should see it (with the dragged unit moved to the cell under the pointer),
-        /// and the cell of the unit whose line is wanted: the dragged or the hovered one, or null when there is none.
-        /// </summary>
-        private TeamSetup PlayerTeam(out Cell? focusedCell)
-        {
-            TeamSetup team = loop.State.BuildTeam(loop.Catalog.DefinitionOf);
-            focusedCell = focus.HoveredCell;
-            OwnedUnit dragged = focus.IsDragging ? loop.State.Roster.Get(focus.DragSource) : null;
-            if (dragged == null)
-            {
-                return team;
-            }
-
-            focusedCell = null;
-            Slot source = focus.DragSource;
-            if (!focus.DragCell.HasValue)
-            {
-                focusedCell = source.IsBench ? (Cell?)null : source.Cell;
-                return team;
-            }
-
-            Cell target = focus.DragCell.Value;
-            if (!source.Equals(Slot.Board(target)) && loop.State.CheckMove(source, Slot.Board(target)) != PrepResult.Ok)
-            {
-                focusedCell = source.IsBench ? (Cell?)null : source.Cell;
-                return team;
-            }
-
-            focusedCell = target;
-            if (source.Equals(Slot.Board(target)))
-            {
-                return team;
-            }
-
-            if (source.IsBench)
-            {
-                var placement = new UnitPlacement(loop.Catalog.DefinitionOf(dragged.Entry.Id, dragged.Form), dragged.Rank, target);
-                return HypotheticalPlacement.WithBenchUnitPlaced(team, placement);
-            }
-
-            return HypotheticalPlacement.MovedOnBoard(team, source.Cell, target);
         }
     }
 }

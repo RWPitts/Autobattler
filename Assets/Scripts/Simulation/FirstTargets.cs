@@ -26,5 +26,53 @@ namespace Autobattler.Simulation
 
             return targets;
         }
+
+        /// <summary>
+        /// The unit each unit's move would be cast on from the starting board, as unit ids like <see cref="Of"/>. It asks
+        /// the same finders a cast does, except that a move cast on the current target is not held back by range: the
+        /// preview shows where a move aims, not when it reaches. <see cref="NONE"/> for a unit with no move to cast, or
+        /// with no one to cast it on (a heal before anyone is hurt).
+        /// </summary>
+        public static int[] MoveTargetsOf(TeamSetup teamA, TeamSetup teamB)
+        {
+            var state = new BattleState(0, teamA, teamB);
+            var targets = new int[state.Units.Count];
+            for (int i = 0; i < targets.Length; i++)
+            {
+                BattleUnit unit = state.Units[i];
+                Targeting.EnsureTarget(state, unit);
+                BattleUnit target = unit.Ability == null ? null : MoveTarget(state, unit);
+                targets[i] = target == null ? NONE : target.Id;
+            }
+
+            return targets;
+        }
+
+        private static BattleUnit MoveTarget(BattleState state, BattleUnit caster)
+        {
+            switch (caster.Ability.Targeting)
+            {
+                case AbilityTargeting.CurrentTarget:
+                    return caster.Target;
+                case AbilityTargeting.MostHurtAlly:
+                    return Targeting.FindMostHurtAlly(state, caster);
+                case AbilityTargeting.SelfAndAdjacentAllies:
+                case AbilityTargeting.SelfAndRowAllies:
+                case AbilityTargeting.SelfAndLaneAllies:
+                case AbilityTargeting.Self:
+                    return caster;
+                case AbilityTargeting.MostHurtBackRowAlly:
+                case AbilityTargeting.MostHurtBackRowAndMostHurtAlly:
+                    return Targeting.FindMostHurtBackRowAlly(state, caster);
+                case AbilityTargeting.EnemyHealer:
+                    return Targeting.FindHealerEnemy(state, caster);
+                case AbilityTargeting.EnemyAreaCaster:
+                    return Targeting.FindAreaCasterEnemy(state, caster);
+                case AbilityTargeting.EnemyOwnLane:
+                    return Targeting.FindOwnLaneEnemy(state, caster) ?? caster.Target;
+                default:
+                    return Targeting.FindBacklineEnemy(state, caster);
+            }
+        }
     }
 }

@@ -1,4 +1,5 @@
 using System;
+using Autobattler.Simulation;
 using UnityEngine;
 
 namespace Autobattler
@@ -41,6 +42,27 @@ namespace Autobattler
         public float StackSpread => stackSpread;
     }
 
+    /// <summary>How the move preview's tinted cells look.</summary>
+    [Serializable]
+    public sealed class MovePreviewSettings
+    {
+        [SerializeField, Tooltip("Tint of the cells a move of yours covers. Its alpha is the frame's; the fill uses Fill Alpha.")]
+        private Color playerColor = new Color(0.3f, 0.55f, 1f, 0.85f);
+
+        [SerializeField, Tooltip("Tint of the cells an enemy's move covers. Its alpha is the frame's; the fill uses Fill Alpha.")]
+        private Color enemyColor = new Color(1f, 0.35f, 0.35f, 0.85f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How opaque the fill inside a tinted cell is. The team colour's own alpha is replaced by this.")]
+        private float fillAlpha = 0.22f;
+
+        public float FillAlpha => fillAlpha;
+
+        public Color ColorOf(Team team)
+        {
+            return team == Team.TeamA ? playerColor : enemyColor;
+        }
+    }
+
     /// <summary>The tuning of what the board shows when a unit is hovered, selected or dragged. It sits on the <see cref="PrepScreen"/> component.</summary>
     [Serializable]
     public sealed class BoardPreviewSettings
@@ -48,6 +70,10 @@ namespace Autobattler
         [SerializeField, Tooltip("The lines from a unit to the unit it attacks first.")]
         private TargetLineSettings targetLines = new TargetLineSettings();
 
+        [SerializeField, Tooltip("The tinted cells a hovered or dragged unit's move covers.")]
+        private MovePreviewSettings movePreview = new MovePreviewSettings();
+
         public TargetLineSettings TargetLines => targetLines;
+        public MovePreviewSettings MovePreview => movePreview;
     }
 }

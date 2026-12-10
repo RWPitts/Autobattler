@@ -76,6 +76,7 @@ namespace Autobattler
         private BoardFocus focus;
         private BoardHover hover;
         private TargetLinesView targetLines;
+        private MovePreviewView movePreview;
         private TargetsToggle targetsToggle;
         private PrepFeedback feedback;
         private ThreatLine threatLine;
@@ -133,6 +134,7 @@ namespace Autobattler
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen || (fieldForge != null && fieldForge.IsOpen) || (gearPick != null && gearPick.IsOpen));
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);
+            movePreview = new MovePreviewView(root, loop, board, focus, previewSettings.MovePreview);
             targetsToggle = new TargetsToggle(root, focus);
             traitReach = TraitReach.FromCatalog(loop.Catalog, state.Classes);
             traitsPanel = new TraitsPanel(root, sounds, feedbackSettings.Traits);
@@ -291,10 +293,11 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Redraws what the board shows for the unit pointed at: the first-target lines.</summary>
+        /// <summary>Redraws what the board shows for the unit pointed at: the first-target lines and the cells its move covers.</summary>
         private void RefreshBoardPreviews()
         {
             targetLines.Refresh();
+            movePreview.Refresh();
         }
 
         private void RefreshSelectionMarker()
