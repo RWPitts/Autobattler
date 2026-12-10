@@ -461,13 +461,17 @@ rewritten)
      and positioning through the normal prep controls, with a Skip button. It runs once per player. Details in
      section 1, "Teaching and unlocks".
 
-**v5.2** (2026-12-10: the 16 class capstones, designed for step 5j.3)
+**v5.2** (2026-12-10: the 16 class capstones and the 48 second upgrades, designed for steps 5j.3 and 5j.2)
 
 150. **The class capstones:** each class has 2 level-20 capstones that pull different ways, each working for every
      unit of the class, passives included: Paladin Last Stand and Challenge, Cleric Hallowed Ground and Martyrdom,
      Druid Wild Growth and Regrowth, Wizard Twin Cast and Blink, Ranger Eagle Eye and Snares, Warlock Dominate and
      Curse Link, Barbarian Bloodlust and Rampage, Rogue Shadow Step and Assassin's Edge. Lines and engine pieces in
      section 1, "Promotions".
+151. **The second upgrades:** each of the 48 branches gets a second level-14 upgrade beside its mastery, taking the
+     branch another way (a new effect, never a number). Mostly existing effects; the new engine pieces are immunity to
+     stuns and roots (shared with Hallowed Ground), cleanse, pull, execute, a mana block, overhealing as damage and a
+     short "can't drop below 1 HP" window. The second upgrades table is in section 1, "Promotions".
 
 ## 1. Core design pillars and modes
 
@@ -703,7 +707,7 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
     an edge, the back line). Neither is strictly better, but each is better than the base move: it never plays the
     same as the base move and never worse, even when its threat or formation isn't there.
   - **Level 14, the upgrade:** the unit picks 1 of 2 upgrades for its branch: the branch's mastery from the table
-    below, or a second upgrade that takes the branch another way (48 new, designed in step 5j). Both change how the
+    below, or the second upgrade that takes the branch another way (the second upgrades table). Both change how the
     move plays, not its numbers.
   - **Level 20, the capstone:** the unit picks 1 of its class's 2 capstones (16 in all, designed in step 5j). A
     capstone is a rule-breaker that makes the unit a late-run star; it changes how the unit plays, never only its
@@ -723,7 +727,7 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
   Retrain boon lets a promoted unit switch branches (see "Leaders and boons").
 
 **Promotions table.** Each unit's 2 branches: the level-5 move, its mastery (the first of its 2 level-14 upgrades;
-the second comes in step 5j) and the hint tag. Amounts are the base move's until the QA pass.
+the second is in the second upgrades table) and the hint tag. Amounts are the base move's until the QA pass.
 
 | Unit (base move) | A: level 5 | A: mastery (level 14) | B: level 5 | B: mastery (level 14) |
 |---|---|---|---|---|
@@ -751,6 +755,39 @@ the second comes in step 5j) and the hint tag. Amounts are the base move's until
 | High Priest (Death Ward) | **Guardian Spirit**: the ward is kept for the first ally in your back row that would fall. *Answers dives* | **Sanctify**: the saved ally is also shielded | **Martyr's Grace**: every ally next to it is warded once. *For a tight group* | **Retribution Ward**: when a ward saves an ally, every enemy next to that ally is stunned for 1 s |
 | Raider (Flank) | **Raid the Camp**: after the charge, it goes for the enemy healer (else the back line). *Answers healers* | **Sack**: the unit it reaches is stunned for 1 s | **Spearhead**: charges down its own lane instead of the nearest edge lane. *For a set lane* | **Trample**: every enemy it passes is stunned for 1 s |
 | Sharpshooter (Deadeye) | **Overwatch**: shoots enemies in your back row first, then the lowest-HP enemy in range. *Answers dives* | **Suppress**: its hits on an enemy in your back row also root it for 1 s | **Spotter**: shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range. *For a set lane* | **Piercing Shot**: each shot also hits the enemy behind its target in that lane |
+
+**Second upgrades table.** Each branch's second level-14 upgrade, the other option beside its mastery (same branch
+order as the table above). Numbers are first numbers until the QA pass. New engine pieces: immunity to stuns and roots
+(Stand Fast, Steadfast Line, Battle Trance; shared with Hallowed Ground), cleanse (Cleansing Halo), overhealing as
+damage (Smite), a "can't drop below 1 HP" window (Hold On), pull (Dragging Roots), execute (Execute) and a mana block
+(Choking Fog); the rest use existing effects.
+
+| Unit (base move) | A: second upgrade (level 14) | B: second upgrade (level 14) |
+|---|---|---|
+| Shieldbearer (Guard) | **Intercept**: when an enemy reaches your back row, it steps into a cell next to that enemy (every 4 s at most) | **Stand Fast**: while it guards an ally, it can't be stunned, rooted, frozen or pushed |
+| Stormcaller (Lightning Bolt) | **Static Field**: the bolt also pushes every enemy next to it 1 cell back | **Chain Lance**: the bolt arcs from the last enemy hit to the nearest enemy in the next lane |
+| Nightblade (Backline Leap) | **Crippling Leap**: the target is also rooted for 2 s | **Expose**: the swapped enemy is hexed for 5 s, inside your formation |
+| Crusader (Bash) | **Shield Bash**: the bashed enemy is also pushed 1 cell back | **Rallying Strike**: each cast also shields every ally next to it |
+| Templar (Sanctuary) | **Steadfast Line**: shielded allies can't be stunned or rooted while the shield holds | **Spear Wall**: while shielded, allies in its lane have Thorns |
+| Acolyte (Blessing) | **Blinding Light**: the enemy attacking a shielded ally is Charmed for 1.5 s | **Cleansing Halo**: shielded allies also lose any stun, root, freeze or poison |
+| Priest (Mend) | **Smite**: the overhealing also hits the nearest enemy as magic damage | **Hold On**: allies it heals can't drop below 1 HP for 1.5 s |
+| Rootcaller (Entangle) | **Silencing Vines**: rooted enemies' mana empties | **Dragging Roots**: rooted enemies are first pulled 1 cell forward |
+| Grove Keeper (Summon Treant) | **Snaring Saplings**: its treants root the first enemy that comes next to them for 2 s | **Heartwood**: when its treant falls, every ally in its lane heals 20% of max HP |
+| Cultist (Shadow Bolt) | **Draining Bolt**: it heals for the bolt's damage | **Blood Price**: also casts at once the first time it drops below half HP |
+| Hexer (Hex) | **Enfeeble**: hexed enemies are also Chilled | **Hex Snare**: the hexed target is also rooted for 1.5 s |
+| Longbow (Volley) | **Disrupting Volley**: every enemy hit loses its mana | **Poison Arrows**: enemies hit are poisoned: half healing for 4 s |
+| Marauder (Cleave) | **Bloodletting**: it heals 25% of the damage its cleave deals | **Shove**: every enemy hit is pushed 1 cell back |
+| Plaguebringer (Blight) | **Rot**: poisoned enemies also lose half their armor | **Choking Fog**: poisoned enemies gain no mana while poisoned |
+| Pyromancer (Fireball) | **Searing Ward**: every enemy hit by the burst is set Burning | **Flush Out**: enemies hit are pushed 1 cell forward, out of their back line |
+| Trapper (Pinning Shot) | **Hamstring**: after the root ends, the target is Chilled for 4 s | **Lane Sweep**: every enemy in the lane is also pushed 1 cell back |
+| Backstabber (Backstab) | **Mana Cut**: a backstab also empties the target's mana | **Edge Ambush**: every enemy in the edge lane it charges down is Chilled for 3 s |
+| Berserker (Rage) | **Reckless Leap**: when it starts raging, it leaps onto the lowest-HP enemy | **Battle Trance**: raging units it set off can't be stunned or rooted |
+| Bramblekin (Thorns) | **Poison Barbs**: its Thorns also poison: half healing for 3 s | **Snaring Thicket**: an enemy that sets off Thicket's Thorns 3 times is rooted for 1.5 s |
+| Cutpurse (Pickpocket) | **Distract**: its first hit each fight also Charms the target for 1.5 s | **Cut and Run**: after each steal, it is in Stealth for 1.5 s |
+| Frostcaller (Rime Burst) | **Ice Armor**: each burst also shields it | **Cold Snap**: the burst fires again when an ally in its row falls |
+| High Priest (Death Ward) | **Spirit Rebuke**: the enemy whose killing blow was stopped is Charmed for 2 s and pushed 1 cell back | **Last Rites**: a saved ally's mana fills, so it casts at once |
+| Raider (Flank) | **Silent Raid**: it is in Stealth during the charge and for 2 s after | **Battle Charge**: when it charges, allies in its lane attack 30% faster for 4 s |
+| Sharpshooter (Deadeye) | **Knockback Shot**: its hits on an enemy in your back row push it 1 cell back | **Execute**: an enemy in its lane below 15% HP falls at once when it shoots |
 
 **Capstones table.** Each class's 2 level-20 capstones. Numbers are first numbers until the QA pass. Each needs a
 clear tell in the fight, since bosses carry capstones in Acts 7–9.
@@ -1458,8 +1495,8 @@ own yes; balance tests stay `[Explicit]` until QA.
    - **5j.1 Rules and screens (done):** picks at levels 5, 14 and 20 as data, the mastery moved to level 14 as one
      of 2 options, the pick popup for upgrades and capstones, the card's lines, the Drillmaster and Retrain changes,
      the save (enemy picks by Act moved to 6b).
-   - **5j.2 The 48 new level-14 upgrades:** designed with the user first, then built in hand-offs grouped by the
-     engine pieces they need, like step 4d.
+   - **5j.2 The 48 second level-14 upgrades:** designed (v5.2, item 151, the second upgrades table in
+     "Promotions"); then built in hand-offs grouped by the engine pieces they need, like step 4d.
    - **5j.3 The 16 class capstones:** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
      ignoring protections).
