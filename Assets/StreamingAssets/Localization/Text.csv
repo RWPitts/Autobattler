@@ -104,7 +104,6 @@ train.xp_gained,+{0} XP
 rank.up,Rank {0}!
 targets.button,Show targets: {0}
 start.title,Shattered Realms
-start.subtitle,Act 1
 start.new_run,New Run
 start.continue,Continue
 start.save_invalid,Your saved run could not be loaded. You can start a new run.

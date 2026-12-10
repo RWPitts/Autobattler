@@ -59,7 +59,7 @@ namespace Autobattler.Tests
         {
             foreach (string key in new[]
             {
-                "start.title", "start.subtitle", "start.new_run", "start.continue", "start.save_invalid", "confirm.new_run", "confirm.new_run.yes",
+                "start.title", "start.new_run", "start.continue", "start.save_invalid", "confirm.new_run", "confirm.new_run.yes",
                 "common.cancel", "map.stops_to_boss", "map.stops_to_boss_one", "prep.boss_fight", "map.hint.first", "map.hint.next", "map.legend",
                 "preview.title_fight", "preview.title_elite", "preview.title_boss", "merchant.title", "merchant.buy", "merchant.leave",
                 "reward.title", "reward.take", "reward.skip", "reward.free", "army.title",

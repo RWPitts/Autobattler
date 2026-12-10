@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.0)
+# Game Design Document: Shattered Realms (v5.1)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -454,6 +454,12 @@ rewritten)
 148. **First, a small-board test:** before the rest is built, Act 1 plays 3 units per side (elites and the boss 4) on
      today's 7-lane grid, to feel whether a small board is open and tactical or empty. If it feels empty, the next
      option is a field that widens with the Act.
+
+**v5.1** (2026-12-10: the opening tutorial, built ahead of step 7)
+
+149. **The opening tutorial:** a new player's first run opens with two scripted fights that teach recruiting, placing
+     and positioning through the normal prep controls, with a Skip button. It runs once per player. Details in
+     section 1, "Teaching and unlocks".
 
 ## 1. Core design pillars and modes
 
@@ -965,6 +971,21 @@ All numbers are placeholders until the QA pass (item 72).
   first reached; hearts at the first unit that falls, and the Fallen screen the first time the hearts fall short;
   higher-end gear at the first elite; Forge at the first camp; the blacksmith on the first visit; then traits and
   threats.
+- **Opening tutorial (built):** while the player hasn't finished or skipped it, a new run opens with it. One prompt
+  sits above the prep screen at a time, with a Skip button; the controls are the normal ones, nothing is locked.
+  - **Setup:** the run starts with a Shieldbearer already on the board, and the class rotation always includes the
+    Wizards. Floors 1 and 2's fights use two hand-made tutorial groups, kept apart from the normal group pools. The
+    rest of the map is drawn as usual. Tutorial fights show no threat line.
+  - **Fight 1, recruiting:** the dice are set so one die shows a Pyromancer (an opening triple is broken, so it joins
+    at the normal level), and the prompts walk through it: claim the highlighted Pyromancer die, drag it to a back
+    square so it can attack from range, then press Fight (the button is highlighted). The group is weak enough that
+    this setup wins.
+  - **Fight 2, positioning:** every unit's target line is shown during this prep. The prompts ask the player to move
+    a unit and watch the lines change. With the Pyromancer in the back, the enemy goes for it first. Moving the
+    Shieldbearer in front of it turns that line onto the Shieldbearer, and the prompt says so. The tutorial counts as done when this fight starts.
+  - **Around it:** the first time a unit falls, the fight result shows a one-time line on what hearts do. The dice's
+    Hold and Rethrow buttons and the gear cards carry short tooltips.
+  - **Not covered yet:** the rest of the first-run teaching above (step 7).
 
 - **Later runs:** everything is shown from floor 1.
 - **Between runs:** playing and winning unlock new units, items and starting options, like Slay the Spire. Unlocks
@@ -1272,7 +1293,7 @@ Assets/
 
 ## 6. Build order
 
-Steps 1 to 5.9, 5b, 5c, 5d.1, 5d.2 and 5e are built. v5.0 (the 9-Act run) adds steps 5h to 5o and changes 5f, 6
+Steps 1 to 5.9, 5b, 5c, 5d.1, 5d.2 and 5e are built, plus step 7's opening tutorial (v5.1). v5.0 (the 9-Act run) adds steps 5h to 5o and changes 5f, 6
 and 6b. The order from here: 5h (the small-board test), 5g, 5i to 5o, 6, 6b, 5f, 7, 8. Each hand-off starts with its
 own yes; balance tests stay `[Explicit]` until QA.
 
