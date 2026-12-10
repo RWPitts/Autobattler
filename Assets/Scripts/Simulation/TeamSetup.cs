@@ -9,12 +9,16 @@ namespace Autobattler.Simulation
         private static readonly GearPiece[] NO_GEAR = new GearPiece[0];
 
         /// <param name="gear">The gear the unit fights with, at most <see cref="SimulationRules.MAX_GEAR_PIECES"/> pieces; null for none.</param>
-        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear = null)
-            : this(definition, rank, cell, gear, false)
+        /// <param name="capstone">The level-20 capstone it picked; None for none.</param>
+        /// <param name="capstoneUnit">The unit its capstone grows when its own move grows none (Wild Growth's treant); null for none.</param>
+        public UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear = null, ClassCapstone capstone = ClassCapstone.None,
+            UnitDefinition capstoneUnit = null)
+            : this(definition, rank, cell, gear, capstone, capstoneUnit, false)
         {
         }
 
-        private UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear, bool startsAtHalfHp)
+        private UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear, ClassCapstone capstone, UnitDefinition capstoneUnit,
+            bool startsAtHalfHp)
         {
             if (definition == null)
             {
@@ -35,6 +39,8 @@ namespace Autobattler.Simulation
             Rank = rank;
             Cell = cell;
             Gear = gear ?? NO_GEAR;
+            Capstone = capstone;
+            CapstoneUnit = capstoneUnit;
             StartsAtHalfHp = startsAtHalfHp;
         }
 
@@ -42,6 +48,8 @@ namespace Autobattler.Simulation
         public int Rank { get; }
         public Cell Cell { get; }
         public IReadOnlyList<GearPiece> Gear { get; }
+        public ClassCapstone Capstone { get; }
+        public UnitDefinition CapstoneUnit { get; }
 
         /// <summary>Tests only: the unit starts the fight at half its max HP (rounded down, at least 1). The game always places units at full HP.</summary>
         internal bool StartsAtHalfHp { get; }
@@ -49,7 +57,7 @@ namespace Autobattler.Simulation
         /// <summary>Tests only: the same placement starting at half HP, so heals and below-half rules have something to act on from the first tick.</summary>
         internal UnitPlacement StartingAtHalfHp()
         {
-            return new UnitPlacement(Definition, Rank, Cell, Gear, true);
+            return new UnitPlacement(Definition, Rank, Cell, Gear, Capstone, CapstoneUnit, true);
         }
     }
 

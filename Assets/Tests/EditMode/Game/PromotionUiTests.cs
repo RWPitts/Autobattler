@@ -67,14 +67,18 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void TheCapstoneCatalogStartsWithEveryClassEmpty()
+        public void EveryCapstoneWithDataCarriesItsRuleIntoTheFight()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH);
             Assert.IsNotNull(catalog.Capstones, "the unit catalog references the capstone catalog");
 
             foreach (CatalogEntry entry in catalog.BuildCatalog().Entries)
             {
-                Assert.IsFalse(entry.Options.HasAny(PromotionPick.Capstone, PickOption.First), entry.Id + " has no capstone data yet (step 5j.3)");
+                foreach (PickOption option in new[] { PickOption.First, PickOption.Second })
+                {
+                    bool hasData = entry.Options.Has(PromotionPick.Capstone, PickOption.First, option);
+                    Assert.AreEqual(hasData, entry.Options.CapstoneOf(option).Kind != Simulation.ClassCapstone.None, entry.Id + " " + option);
+                }
             }
         }
 

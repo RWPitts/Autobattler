@@ -24,6 +24,7 @@ namespace Autobattler.Simulation
 
         private readonly TraitCounts teamATraits;
         private readonly TraitCounts teamBTraits;
+        private readonly HashSet<ClassCapstone> capstones = new HashSet<ClassCapstone>();
 
         public int Tick { get; set; }
         /// <summary>Indexed by unit id: team A's placements, team B's, then every unit grown in the fight in the order it appeared.</summary>
@@ -53,6 +54,12 @@ namespace Autobattler.Simulation
         public bool HasClassTrait(BattleUnit unit, int classId, int breakpoint)
         {
             return unit.Summoner == null && unit.Definition.ClassId == classId && TraitsOf(unit.Team).HasClass(classId, breakpoint);
+        }
+
+        /// <summary>Whether any unit placed before the fight has the capstone, so a capstone no unit has costs nothing to check.</summary>
+        public bool HasCapstone(ClassCapstone capstone)
+        {
+            return capstones.Contains(capstone);
         }
 
         public void Emit(BattleEvent battleEvent)
@@ -102,6 +109,7 @@ namespace Autobattler.Simulation
                 }
 
                 var unit = new BattleUnit(id, team, placement);
+                capstones.Add(placement.Capstone);
                 Units.Add(unit);
                 Grid.Place(unit);
                 id++;

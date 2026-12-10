@@ -7,7 +7,7 @@ namespace Autobattler.Run
     /// <summary>Turns the units on the board into the player's team (team A) for a fight.</summary>
     internal static class TeamBuilder
     {
-        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A promoted unit fights with its branch move, and every unit with the gear it wears.</summary>
+        /// <summary>Placements run row by row (row 0 first, then column 0 first), so unit ids in the fight are stable. A promoted unit fights with its branch move and its capstone, and every unit with the gear it wears.</summary>
         /// <param name="gear">Turns the pieces the units wear into the fight's pieces.</param>
         public static TeamSetup Build(Roster roster, Func<string, MoveForm, UnitDefinition> definitionOf, GearCatalog gear)
         {
@@ -25,7 +25,8 @@ namespace Autobattler.Run
             foreach (Slot slot in FightOrder(roster))
             {
                 OwnedUnit unit = roster.Get(slot);
-                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell, PiecesOf(unit, gear)));
+                CapstoneRule capstone = unit.Entry.Options.CapstoneOf(unit.Capstone);
+                placements.Add(new UnitPlacement(definitionOf(unit.Entry.Id, unit.Form), unit.Rank, slot.Cell, PiecesOf(unit, gear), capstone.Kind, capstone.GrownUnit));
             }
 
             return new TeamSetup(placements);

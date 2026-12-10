@@ -15,6 +15,8 @@ namespace Autobattler.Simulation
             Rank = placement.Rank;
             Cell = placement.Cell;
             Ability = Definition.Ability;
+            Capstone = placement.Capstone;
+            CapstoneUnit = placement.CapstoneUnit;
             gear = new GearBonuses(placement.Gear);
             GearSlots = GearSlot.ListFor(placement.Gear);
 
@@ -40,6 +42,33 @@ namespace Autobattler.Simulation
         public UnitDefinition Definition { get; }
         public int Rank { get; }
         public AbilityDefinition Ability { get; }
+
+        /// <summary>The level-20 capstone it fights with; None for a unit without one and for every unit grown in the fight.</summary>
+        public ClassCapstone Capstone { get; }
+
+        /// <summary>The unit its capstone grows when its own move grows none (Wild Growth's treant); null for none.</summary>
+        public UnitDefinition CapstoneUnit { get; }
+
+        /// <summary>True once its once-a-fight capstone has acted (Last Stand).</summary>
+        public bool CapstoneSpent { get; set; }
+
+        /// <summary>The first tick its capstone may act again: Blink's wait, Wild Growth's timer.</summary>
+        public int CapstoneReadyTick { get; set; }
+
+        /// <summary>Bloodlust's count of the enemies that have fallen next to it.</summary>
+        public int CapstoneStacks { get; set; }
+
+        /// <summary>The ids of the units its Wild Growth has grown.</summary>
+        public List<int> CapstoneGrown { get; } = new List<int>();
+
+        /// <summary>True while the mana a Twin Cast refilled waits to be spent, so that next cast is the half-power second firing.</summary>
+        public bool IsTwinCastReady { get; set; }
+
+        /// <summary>The tick a Twin Cast Rime Burst fires its half-power second burst; -1 when none is waiting.</summary>
+        public int TwinBurstTick { get; set; } = -1;
+
+        /// <summary>True from a Shadow Step's killing blow until it leaps, after the tick's deaths.</summary>
+        public bool IsShadowStepReady { get; set; }
 
         /// <summary>Max HP and attack damage at this unit's rank, raised by its gear.</summary>
         public int MaxHp { get; }
@@ -123,8 +152,11 @@ namespace Autobattler.Simulation
         /// <summary>Cells added to the definition's attack range (Ranger (3), see <see cref="RangerAim"/>).</summary>
         public int RangeBonus { get; set; }
 
-        /// <summary>Chebyshev range in cells it attacks and casts from: the definition's, plus any bonus. Melee is still the definition's range of 1.</summary>
-        public int AttackRange => Definition.AttackRange + RangeBonus;
+        /// <summary>
+        /// Chebyshev range in cells it attacks and casts from: the definition's, plus any bonus; with Eagle Eye, the whole board. Melee
+        /// is still the definition's range of 1.
+        /// </summary>
+        public int AttackRange => Capstone == ClassCapstone.EagleEye ? SimulationRules.EAGLE_EYE_RANGE : Definition.AttackRange + RangeBonus;
 
         /// <summary>The hits it has landed, for a Snatch or Light Fingers.</summary>
         public int PassiveHitCount { get; set; }

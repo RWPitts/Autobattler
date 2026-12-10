@@ -7,7 +7,7 @@ namespace Autobattler.Simulation
     /// The damage, healing, shields, statuses, poisons and burns queued during a tick. Nothing lands while units are still deciding;
     /// <see cref="ApplyAll"/> first moves units (swaps, then pushes), then lands all damage (the tick's poison and burn pulses
     /// included), then all healing, then all shields, then all statuses, poisons and burns, then mana drains (a delayed status waits for its tick). Landing damage is where the passives act: a Guard takes its share, a shield takes its
-    /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
+    /// part, a Death Ward may keep the unit up (or a Last Stand take the blow), Thorns hit back, a raging attacker heals, the on-hit passives act (see
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
     /// Feyborn unit may ignore the hit and a hit chills (Frostborn) or burns (Emberborn). The class
     /// traits change a hit's base damage when it is queued (see <see cref="ClassDamage"/>), a Rogue's killing blow stealths it, and
@@ -90,15 +90,18 @@ namespace Autobattler.Simulation
             heals.Add(new HealEntry(source, target, amount, isMove));
         }
 
-        /// <summary>Heals at once, with the usual healing cuts and a Healed event for the HP restored; anything past full HP is lost.</summary>
-        public void HealNow(BattleUnit source, BattleUnit target, int amount)
+        /// <summary>Heals at once, with the usual healing cuts and a Healed event for the HP restored; returns the healing past full HP, which is lost.</summary>
+        public int HealNow(BattleUnit source, BattleUnit target, int amount)
         {
-            int restored = Math.Min(HealingReceived(target, amount), target.MaxHp - target.Hp);
+            int received = HealingReceived(target, amount);
+            int restored = Math.Max(0, Math.Min(received, target.MaxHp - target.Hp));
             if (restored > 0)
             {
                 target.Hp += restored;
                 state.Emit(BattleEvent.Healed(state.Tick, target.Id, source.Id, restored));
             }
+
+            return received - restored;
         }
 
         public void AddShield(BattleUnit source, BattleUnit target, int amount)
@@ -272,10 +275,14 @@ namespace Autobattler.Simulation
             bool wouldFall = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0;
             bool holdsOn = wouldFall && target.Status.IsActive(StatusKind.HoldOn, state.Tick);
             BattleUnit ward = wouldFall && !holdsOn ? DeathWards.TrySpend(state, target) : null;
+            BattleUnit lastStand = wouldFall && !holdsOn && ward == null ? LastStand.TrySpend(state, target) : null;
             if (holdsOn || ward != null)
             {
                 lostHp = target.Hp - 1;
             }
+
+            int takenByLastStand = lastStand != null ? lostHp : 0;
+            lostHp -= takenByLastStand;
 
             bool wasUp = target.Hp > 0;
             target.Hp -= lostHp;
@@ -286,6 +293,11 @@ namespace Autobattler.Simulation
 
             state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
                 entry.IsThorns, entry.IsExecute, entry.IsPoison, entry.IsBurn));
+
+            if (lastStand != null)
+            {
+                LastStand.TakeBlow(state, lastStand, target, entry.Source, takenByLastStand, entry.IsCrit, entry.Type);
+            }
 
             if (ward != null)
             {
@@ -302,6 +314,7 @@ namespace Autobattler.Simulation
                 if (entry.IsHit)
                 {
                     RogueAmbush.OnKillingBlow(state, this, entry.Source, target);
+                    ShadowStep.OnKillingBlow(entry.Source, target);
                 }
             }
 

@@ -1,13 +1,14 @@
 using System;
 using System.Collections.Generic;
 using Autobattler.Run;
+using Autobattler.Simulation;
 using UnityEngine;
 
 namespace Autobattler
 {
     /// <summary>
     /// The 2 capstones of each class, which a unit picks one of at its level-20 promotion pick. A capstone with no name
-    /// key has no data yet and is never offered. Capstones change nothing in the fight yet (step 5j.3 adds their effects).
+    /// key has no data yet and is never offered. Its kind is the rule it carries into the fight.
     /// </summary>
     [CreateAssetMenu(fileName = "CapstoneCatalog", menuName = "Autobattler/Capstone Catalog")]
     public sealed class CapstoneCatalogAsset : ScriptableObject
@@ -62,7 +63,7 @@ namespace Autobattler
             }
         }
 
-        /// <summary>One capstone: the text keys of its name and of the line that says what it does.</summary>
+        /// <summary>One capstone: the text keys of its name and of the line that says what it does, and the rule it fights with.</summary>
         [Serializable]
         public sealed class Capstone
         {
@@ -72,9 +73,19 @@ namespace Autobattler
             [SerializeField, Tooltip("Text key of the line in Text.csv that says what the capstone does.")]
             private string lineKey;
 
+            [SerializeField, Tooltip("The rule the capstone carries into the fight. None: it does nothing in the fight yet.")]
+            private ClassCapstone kind;
+
+            [SerializeField, Tooltip("Wild Growth only: the treant it grows for a unit whose own move grows none. A battle-only unit asset; the unit's rank scales it.")]
+            private UnitAsset grownUnit;
+
             public string NameKey => nameKey;
             public string LineKey => lineKey;
+            public ClassCapstone Kind => kind;
             public bool HasData => !string.IsNullOrEmpty(nameKey);
+
+            /// <summary>What the capstone does in the fight.</summary>
+            public CapstoneRule Rule => new CapstoneRule(kind, grownUnit != null ? grownUnit.ToDefinition() : null);
         }
     }
 }

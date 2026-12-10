@@ -3,7 +3,7 @@ namespace Autobattler.Run
     /// <summary>
     /// Which options of its 3 promotion picks one kind of unit has data for. Both branches always do, and so does the
     /// first upgrade (the branch's mastery). The second upgrade of each branch and the class's 2 capstones only count
-    /// once their data exists, so a pick with no option is never offered.
+    /// once their data exists, so a pick with no option is never offered. It also holds what each capstone does in the fight.
     /// </summary>
     public sealed class PromotionOptions
     {
@@ -14,13 +14,26 @@ namespace Autobattler.Run
         private readonly bool secondBranchHasSecondUpgrade;
         private readonly bool hasFirstCapstone;
         private readonly bool hasSecondCapstone;
+        private readonly CapstoneRule firstCapstone;
+        private readonly CapstoneRule secondCapstone;
 
-        public PromotionOptions(bool firstBranchHasSecondUpgrade, bool secondBranchHasSecondUpgrade, bool hasFirstCapstone, bool hasSecondCapstone)
+        /// <param name="firstCapstone">What the class's first capstone does in the fight; default for nothing.</param>
+        /// <param name="secondCapstone">What the class's second capstone does in the fight; default for nothing.</param>
+        public PromotionOptions(bool firstBranchHasSecondUpgrade, bool secondBranchHasSecondUpgrade, bool hasFirstCapstone, bool hasSecondCapstone,
+            CapstoneRule firstCapstone = default, CapstoneRule secondCapstone = default)
         {
             this.firstBranchHasSecondUpgrade = firstBranchHasSecondUpgrade;
             this.secondBranchHasSecondUpgrade = secondBranchHasSecondUpgrade;
             this.hasFirstCapstone = hasFirstCapstone;
             this.hasSecondCapstone = hasSecondCapstone;
+            this.firstCapstone = firstCapstone;
+            this.secondCapstone = secondCapstone;
+        }
+
+        /// <summary>What the capstone taken at <paramref name="option"/> does in the fight; default (None) for no capstone.</summary>
+        public CapstoneRule CapstoneOf(PickOption option)
+        {
+            return option == PickOption.First ? firstCapstone : option == PickOption.Second ? secondCapstone : default;
         }
 
         /// <summary>Whether an option of a pick has data; for the upgrade, the option of the given branch.</summary>

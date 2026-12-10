@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield, a Stand Fast, a Battle Trance), and the gate statuses
+    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield, a Stand Fast, a Battle Trance, a Hallowed Ground next to it), and the gate statuses
     /// and pushes pass through. A blocked status or push lands with no event; <see cref="ClearImmuneStatuses"/> ends the
     /// statuses a unit already had when it became immune.
     /// </summary>
@@ -12,7 +12,27 @@ namespace Autobattler.Simulation
         /// <summary>Every effect the unit is immune to at this tick.</summary>
         public static Immunity Of(BattleState state, BattleUnit unit)
         {
-            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit) | BattleTrance(unit);
+            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit) | BattleTrance(unit) | HallowedGround(state, unit);
+        }
+
+        /// <summary>An ally next to a living Hallowed Ground Cleric (not the Cleric itself) can't be stunned, rooted, frozen or Charmed.</summary>
+        private static Immunity HallowedGround(BattleState state, BattleUnit unit)
+        {
+            if (!state.HasCapstone(ClassCapstone.HallowedGround))
+            {
+                return Immunity.None;
+            }
+
+            foreach (BattleUnit cleric in state.Units)
+            {
+                if (cleric.Capstone == ClassCapstone.HallowedGround && cleric != unit && cleric.Team == unit.Team && cleric.IsAlive && cleric.Hp > 0
+                    && BattleGrid.Distance(cleric.Cell, unit.Cell) <= 1)
+                {
+                    return Immunity.Stun | Immunity.Root | Immunity.Freeze | Immunity.Charm;
+                }
+            }
+
+            return Immunity.None;
         }
 
         /// <summary>A raging Battle Trance, and each ally raging because its War Cry set it off, can't be stunned or rooted.</summary>

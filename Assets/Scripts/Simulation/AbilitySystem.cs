@@ -14,6 +14,9 @@ namespace Autobattler.Simulation
         private readonly BattleGrid grid;
         private readonly PendingEffects effects;
 
+        /// <summary>The power of the cast being executed, in percent: 100, or a Twin Cast's second firing.</summary>
+        private int powerPercent = 100;
+
         public AbilitySystem(BattleState state, BattleGrid grid, PendingEffects effects)
         {
             this.state = state;
@@ -84,6 +87,8 @@ namespace Autobattler.Simulation
         {
             BattleUnit target = intent.Target;
             state.Emit(BattleEvent.Cast(state.Tick, caster.Id, target.Id));
+            bool isSecondFiring = TwinCast.TakeSecondFiring(caster);
+            powerPercent = isSecondFiring ? SimulationRules.TWIN_CAST_POWER_PERCENT : 100;
             caster.ResetMana();
             caster.AttackCooldown = caster.AttackIntervalAt(state.Tick);
             WatchForRecast(caster, target);
@@ -102,14 +107,14 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Heal:
                         foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
-                            effects.AddHeal(caster, ally, caster.MoveAmount(effect.Amount), isMove: true);
+                            effects.AddHeal(caster, ally, Powered(caster.MoveAmount(effect.Amount)), isMove: true);
                         }
 
                         break;
                     case AbilityEffectKind.Shield:
                         foreach (BattleUnit ally in AlliesReached(caster, target, effect))
                         {
-                            effects.AddShield(caster, ally, caster.MoveAmount(effect.Amount));
+                            effects.AddShield(caster, ally, Powered(caster.MoveAmount(effect.Amount)));
                         }
 
                         break;
@@ -131,7 +136,7 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Poison:
                         foreach (BattleUnit enemy in EnemiesHit(caster, target, effect))
                         {
-                            effects.AddPoison(caster, enemy, caster.MoveAmount(effect.Amount));
+                            effects.AddPoison(caster, enemy, Powered(caster.MoveAmount(effect.Amount)));
                         }
 
                         break;
@@ -150,7 +155,7 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Burn:
                         foreach (BattleUnit unit in UnitsReached(caster, target, effect))
                         {
-                            effects.AddBurn(caster, unit, caster.ScaleByRank(TraitRules.EMBERBORN_BURN_PER_PULSE));
+                            effects.AddBurn(caster, unit, Powered(caster.ScaleByRank(TraitRules.EMBERBORN_BURN_PER_PULSE)));
                         }
 
                         break;
@@ -169,6 +174,17 @@ namespace Autobattler.Simulation
                         break;
                 }
             }
+
+            if (!isSecondFiring)
+            {
+                TwinCast.ReadySecondFiring(state, caster);
+            }
+        }
+
+        /// <summary>A move's amount (damage, healing, a shield, a poison, a status's ticks) at the power of the cast being executed; never below 1.</summary>
+        private int Powered(int amount)
+        {
+            return powerPercent == 100 ? amount : System.Math.Max(1, amount * powerPercent / 100);
         }
 
         /// <summary>The percent of its hits' damage the move heals its caster: the sum of its lifesteal effects.</summary>
@@ -207,7 +223,7 @@ namespace Autobattler.Simulation
             BattleUnit victim = NearestEnemy.Besides(state, caster, from, ANY_DISTANCE, unit => Math.Abs(unit.Cell.Column - from.Cell.Column) == 1);
             if (victim != null)
             {
-                effects.AddDamage(caster, victim, caster.MoveAmount(effect.Amount), DamageType.Magic, false, lifestealPercent: lifesteal);
+                effects.AddDamage(caster, victim, Powered(caster.MoveAmount(effect.Amount)), DamageType.Magic, false, lifestealPercent: lifesteal);
             }
         }
 
@@ -350,7 +366,7 @@ namespace Autobattler.Simulation
         /// <summary>Queues the damage on every unit it reaches; returns the last one hit (the farthest from the caster, first in unit order on ties), or null for none.</summary>
         private BattleUnit DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect, int lifesteal)
         {
-            int damage = caster.MoveAmount(effect.Amount);
+            int damage = Powered(caster.MoveAmount(effect.Amount));
             BattleUnit last = null;
             foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
@@ -368,7 +384,7 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
-                effects.AddStatus(caster, unit, kind, effect.Amount, effect.DelayTicks);
+                effects.AddStatus(caster, unit, kind, Powered(effect.Amount), effect.DelayTicks);
             }
         }
 

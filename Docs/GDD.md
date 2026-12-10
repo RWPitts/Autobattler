@@ -798,7 +798,7 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
 | Paladin | **Challenge** | At the start of the fight, and each time a shield on it breaks, enemies within 2 cells must attack it for 3 s | Forced targeting (taunt): new |
 | Cleric | **Hallowed Ground** | Allies next to it can't be stunned, rooted, frozen or Charmed | Immunity to those effects as an aura: new |
 | Cleric | **Martyrdom** | When it falls, every ally heals to full; overhealing becomes a shield | Death trigger, heal and overheal-to-shield: exist |
-| Druid | **Wild Growth** | Every 8 s it grows a treant in an empty cell next to it (at most 2 alive) | Summoning a treant: exists; a timer trigger: small, new |
+| Druid | **Wild Growth** | Every 8 s it grows a treant in an empty cell next to it (at most 2 alive); a Grove Keeper grows its own move's treant; other Druids grow the plain treant | Summoning a treant: exists; a timer trigger: small, new |
 | Druid | **Regrowth** | When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight | Thornbush: exists; coming back to life: new |
 | Wizard | **Twin Cast** | Its move fires a second time at half power (Rime Burst: a second freeze at half the duration) | Casting once more: exists; half power: small, new |
 | Wizard | **Blink** | When an enemy comes next to it, it teleports to the empty cell farthest from the enemies (every 4 s at most) | The "enemy comes next to it" trigger and moving to a cell: exist |
@@ -1501,7 +1501,7 @@ own yes; balance tests stay `[Explicit]` until QA.
      H3a (10 passive upgrades) done. H3b (8 passive upgrades) done.
    - **5j.3 The 16 class capstones:** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
-     ignoring protections).
+     ignoring protections). C1 (capstones in the fight; 10 capstones) done.
 5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
     going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
     Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.

@@ -2,7 +2,7 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// The class traits' changes to a hit's base damage, before crit and mitigation: Ranger distance, Barbarian crowds (dealt and
-    /// taken), Curse and the Hollow (4) veil below half HP. Each is a percent of the base damage, and they add up. Poison, burns,
+    /// taken), Curse, the Hollow (4) veil below half HP and the Bloodlust capstone. Each is a percent of the base damage, and they add up. Poison, burns,
     /// Thorns and a Mirrorblade's splash are not hits and never come here.
     /// </summary>
     internal static class ClassDamage
@@ -15,7 +15,7 @@ namespace Autobattler.Simulation
             }
 
             int percent = 100 + RangerAim.BonusPercent(state, source, victim) + BarbarianFury.DealtPercent(state, source)
-                - BarbarianFury.TakenPercent(state, victim) - HollowRites.TakenPercent(state, victim) + WarlockCurse.TakenPercent(state, victim);
+                - BarbarianFury.TakenPercent(state, victim) - HollowRites.TakenPercent(state, victim) + WarlockCurse.TakenPercent(state, victim) + Bloodlust.DealtPercent(source);
             return baseDamage * percent / 100;
         }
     }

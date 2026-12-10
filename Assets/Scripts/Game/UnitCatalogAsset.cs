@@ -44,14 +44,18 @@ namespace Autobattler
             return new UnitCatalog(entries);
         }
 
-        /// <summary>Which promotion options of a unit have data: its branches' second upgrades and its class's capstones.</summary>
+        /// <summary>Which promotion options of a unit have data (its branches' second upgrades and its class's capstones), and what its capstones do in the fight.</summary>
         private PromotionOptions OptionsOf(UnitAsset unit)
         {
+            CapstoneCatalogAsset.Capstone first = capstones != null ? capstones.Get(unit.UnitClass, PickOption.First) : null;
+            CapstoneCatalogAsset.Capstone second = capstones != null ? capstones.Get(unit.UnitClass, PickOption.Second) : null;
             return new PromotionOptions(
                 unit.FirstPromotion != null && unit.FirstPromotion.HasSecondUpgrade,
                 unit.SecondPromotion != null && unit.SecondPromotion.HasSecondUpgrade,
-                capstones != null && capstones.Has(unit.UnitClass, PickOption.First),
-                capstones != null && capstones.Has(unit.UnitClass, PickOption.Second));
+                first != null,
+                second != null,
+                first?.Rule ?? default,
+                second?.Rule ?? default);
         }
 
         /// <summary>The unit with this catalog id.</summary>

@@ -5,7 +5,9 @@ namespace Autobattler.Simulation
     /// the tick ended with and never depends on the order units are checked in. A Rime Burst fires once a fight, the first tick a
     /// living enemy stands next to it (diagonals included), and freezes every enemy next to it. A Permafrost fires again for
     /// each new enemy next to it; a Glacial Wall's burst also freezes every enemy next to any ally in its row. An Ice Armor's burst
-    /// also shields it; a Cold Snap's fires again each time an ally in its row falls (see <see cref="OnFallen"/>).
+    /// also shields it; a Cold Snap's fires again each time an ally in its row falls (see <see cref="OnFallen"/>). With Twin Cast,
+    /// each burst fires a second time when its freeze ends, at <see cref="SimulationRules.TWIN_CAST_POWER_PERCENT"/> power: a second
+    /// freeze (and shield or root) at half, on the enemies in the burst then.
     /// </summary>
     internal static class RimeBursts
     {
@@ -14,6 +16,11 @@ namespace Autobattler.Simulation
             foreach (BattleUnit unit in state.Units)
             {
                 UnitPassive passive = unit.Definition.Passive;
+                if (PassiveFamily.Bursts(passive) && IsUp(unit) && unit.TwinBurstTick == state.Tick)
+                {
+                    Burst(state, unit, SimulationRules.TWIN_CAST_POWER_PERCENT);
+                }
+
                 if (!PassiveFamily.Bursts(passive) || !IsUp(unit) || unit.PassiveSpent || !IsTriggered(state, unit))
                 {
                     continue;
@@ -37,20 +44,28 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>Freezes every enemy in the burst; an Ice Armor also shields itself for a share of its max HP.</summary>
-        private static void Burst(BattleState state, BattleUnit unit)
+        /// <summary>
+        /// Freezes every enemy in the burst; an Ice Armor also shields itself for a share of its max HP. A full-power Twin Cast burst
+        /// sets its second burst for when the freeze ends.
+        /// </summary>
+        private static void Burst(BattleState state, BattleUnit unit, int powerPercent = 100)
         {
             foreach (BattleUnit enemy in state.Units)
             {
                 if (IsUp(enemy) && enemy.Team != unit.Team && IsInBurst(state, unit, enemy))
                 {
-                    Freeze(state, unit, enemy);
+                    Freeze(state, unit, enemy, powerPercent);
                 }
+            }
+
+            if (powerPercent == 100 && unit.Capstone == ClassCapstone.TwinCast)
+            {
+                unit.TwinBurstTick = state.Tick + SimulationRules.RIME_BURST_FREEZE_TICKS;
             }
 
             if (unit.Definition.Passive == UnitPassive.IceArmor)
             {
-                int amount = unit.MaxHp * SimulationRules.ICE_ARMOR_SHIELD_PERCENT / 100;
+                int amount = unit.MaxHp * SimulationRules.ICE_ARMOR_SHIELD_PERCENT / 100 * powerPercent / 100;
                 unit.AddShield(amount, state.Tick, unit);
                 state.Emit(BattleEvent.ShieldApplied(state.Tick, unit.Id, unit.Id, amount));
             }
@@ -96,18 +111,18 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Freezes the enemy; a Shatter readies its double-damage hit, a Hoarfrost roots it for a while after the freeze ends.</summary>
-        private static void Freeze(BattleState state, BattleUnit unit, BattleUnit enemy)
+        private static void Freeze(BattleState state, BattleUnit unit, BattleUnit enemy, int powerPercent)
         {
-            const int FREEZE = SimulationRules.RIME_BURST_FREEZE_TICKS;
-            bool frozen = Immunities.TryApplyNow(state, unit, enemy, StatusKind.Freeze, FREEZE);
+            int freeze = SimulationRules.RIME_BURST_FREEZE_TICKS * powerPercent / 100;
+            bool frozen = Immunities.TryApplyNow(state, unit, enemy, StatusKind.Freeze, freeze);
             if (frozen && unit.Definition.Passive == UnitPassive.Shatter)
             {
-                enemy.ShatterLastTick = state.Tick + FREEZE;
+                enemy.ShatterLastTick = state.Tick + freeze;
             }
 
             if (unit.Definition.Passive == UnitPassive.Hoarfrost)
             {
-                Immunities.TryApplyNow(state, unit, enemy, StatusKind.Root, FREEZE + SimulationRules.HOARFROST_ROOT_TICKS);
+                Immunities.TryApplyNow(state, unit, enemy, StatusKind.Root, freeze + SimulationRules.HOARFROST_ROOT_TICKS * powerPercent / 100);
             }
         }
 

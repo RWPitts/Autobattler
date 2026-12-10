@@ -923,3 +923,23 @@ tutorial.position,The red line shows who the enemy attacks first. Move a frontli
 tutorial.position_basic,Drag a unit to a different square and watch the lines. They show who each unit attacks first.
 tutorial.position_covered,The red line points to your Shieldbearer. Try another square to see where it goes or press Fight.
 tutorial.hold_tip,Hold a die you want to keep. Rethrow spends gold and rolls only the unheld dice.
+capstone.last_stand.name,Last Stand
+capstone.last_stand.line,"Once a fight, it takes a killing blow aimed at an ally next to it and survives at 1 HP."
+capstone.hallowed_ground.name,Hallowed Ground
+capstone.hallowed_ground.line,"Allies next to it can't be stunned, rooted, frozen or Charmed."
+capstone.martyrdom.name,Martyrdom
+capstone.martyrdom.line,"When it falls, every ally heals to full; overhealing becomes a shield."
+capstone.wild_growth.name,Wild Growth
+capstone.wild_growth.line,Every 8 s it grows a treant in an empty cell next to it (at most 2 alive).
+capstone.twin_cast.name,Twin Cast
+capstone.twin_cast.line,Its move fires a second time at half power. Rime Burst: a second freeze at half the duration.
+capstone.blink.name,Blink
+capstone.blink.line,"When an enemy comes next to it, it teleports to the empty cell farthest from the enemies (every 4 s at most)."
+capstone.eagle_eye.name,Eagle Eye
+capstone.eagle_eye.line,Its range covers the whole board; its move keeps its own targeting rule.
+capstone.bloodlust.name,Bloodlust
+capstone.bloodlust.line,Each enemy that falls next to it makes its hits deal 10% more for the rest of the fight.
+capstone.rampage.name,Rampage
+capstone.rampage.line,Its basic attacks hit every enemy next to it.
+capstone.shadow_step.name,Shadow Step
+capstone.shadow_step.line,"After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue trait makes it crit)."

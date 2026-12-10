@@ -36,6 +36,7 @@ namespace Autobattler.Simulation
             StormbornSurge.CheckFightStart(state, pending);
             PaladinVow.CheckFightStart(state, pending);
             WizardFocus.CheckFightStart(state);
+            WildGrowth.Arm(state);
         }
 
         /// <summary>Plays a whole fight.</summary>
@@ -108,8 +109,11 @@ namespace Autobattler.Simulation
             TreantPassives.TriggerSnares(state);
             InterceptSteps.Check(state);
             CastTriggers.Check(state);
+            Blink.Check(state);
             RageRules.Announce(state);
             ResolveDeaths();
+            TakeShadowSteps();
+            WildGrowth.Grow(state);
             GearTriggers.Check(state, pending, firstEventOfTick);
         }
 
@@ -147,6 +151,7 @@ namespace Autobattler.Simulation
             state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
             pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true, isExecute: isExecute,
                 halvesArmor: AttackPassives.HalvesArmor(attacker));
+            Rampage.HitNeighbours(state, pending, attacker, target, isCrit, AttackPassives.HalvesArmor(attacker));
             AttackPassives.Apply(state, pending, attacker, target, isBackstab, isCrit);
             StormbornSurge.OnBasicAttack(state, pending, attacker, target, baseDamage);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK, state.Tick);
@@ -206,6 +211,21 @@ namespace Autobattler.Simulation
                     DruidThornbush.OnFallen(state, unit);
                     TreantPassives.OnFallen(state, pending, unit);
                     RimeBursts.OnFallen(state, unit);
+                    Martyrdom.OnFallen(state, pending, unit);
+                    Bloodlust.OnFallen(state, unit);
+                }
+            }
+        }
+
+        /// <summary>Each Shadow Step whose hit killed this tick leaps to its prey and attacks it at once; the attack lands with the next tick's damage.</summary>
+        private void TakeShadowSteps()
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                BattleUnit prey = ShadowStep.TryLeap(state, unit);
+                if (prey != null)
+                {
+                    Attack(unit, prey);
                 }
             }
         }

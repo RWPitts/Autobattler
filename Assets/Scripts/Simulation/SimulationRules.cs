@@ -124,6 +124,20 @@ namespace Autobattler.Simulation
         public const int CUT_AND_RUN_STEALTH_TICKS = 30;
         public const int EDGE_AMBUSH_CHILL_TICKS = 60;
 
+        /// <summary>
+        /// The class capstones (step 5j.3): Martyrdom's heal on each ally, in percent of the Cleric's max HP; Twin Cast's second
+        /// firing, in percent of the move's power; Blink's wait between teleports (4 s); Eagle Eye's range, which covers the whole
+        /// board; Bloodlust's damage per enemy fallen next to it, in percent; Wild Growth's time between treants (8 s) and the most
+        /// alive at once.
+        /// </summary>
+        public const int MARTYRDOM_HEAL_PERCENT = 100;
+        public const int TWIN_CAST_POWER_PERCENT = 50;
+        public const int BLINK_WAIT_TICKS = 80;
+        public const int EAGLE_EYE_RANGE = COLUMNS > ROWS ? COLUMNS : ROWS;
+        public const int BLOODLUST_PERCENT_PER_FALL = 10;
+        public const int WILD_GROWTH_TICKS = 160;
+        public const int WILD_GROWTH_MAX_ALIVE = 2;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

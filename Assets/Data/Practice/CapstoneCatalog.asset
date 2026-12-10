@@ -15,57 +15,89 @@ MonoBehaviour:
   classes:
   - unitClass: 0
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.last_stand.name
+      lineKey: capstone.last_stand.line
+      kind: 1
+      grownUnit: {fileID: 0}
     second:
       nameKey: 
       lineKey: 
+      kind: 0
+      grownUnit: {fileID: 0}
   - unitClass: 1
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.shadow_step.name
+      lineKey: capstone.shadow_step.line
+      kind: 15
+      grownUnit: {fileID: 0}
     second:
       nameKey: 
       lineKey: 
+      kind: 0
+      grownUnit: {fileID: 0}
   - unitClass: 2
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.wild_growth.name
+      lineKey: capstone.wild_growth.line
+      kind: 5
+      grownUnit: {fileID: 11400000, guid: fe0b84b5b01b4f0191021aeacfd12f59, type: 2}
     second:
       nameKey: 
       lineKey: 
+      kind: 0
+      grownUnit: {fileID: 0}
   - unitClass: 3
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.twin_cast.name
+      lineKey: capstone.twin_cast.line
+      kind: 7
+      grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.blink.name
+      lineKey: capstone.blink.line
+      kind: 8
+      grownUnit: {fileID: 0}
   - unitClass: 4
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.hallowed_ground.name
+      lineKey: capstone.hallowed_ground.line
+      kind: 3
+      grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.martyrdom.name
+      lineKey: capstone.martyrdom.line
+      kind: 4
+      grownUnit: {fileID: 0}
   - unitClass: 5
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.eagle_eye.name
+      lineKey: capstone.eagle_eye.line
+      kind: 9
+      grownUnit: {fileID: 0}
     second:
       nameKey: 
       lineKey: 
+      kind: 0
+      grownUnit: {fileID: 0}
   - unitClass: 6
     first:
       nameKey: 
       lineKey: 
+      kind: 0
+      grownUnit: {fileID: 0}
     second:
       nameKey: 
       lineKey: 
+      kind: 0
+      grownUnit: {fileID: 0}
   - unitClass: 7
     first:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.bloodlust.name
+      lineKey: capstone.bloodlust.line
+      kind: 13
+      grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
+      nameKey: capstone.rampage.name
+      lineKey: capstone.rampage.line
+      kind: 14
+      grownUnit: {fileID: 0}
