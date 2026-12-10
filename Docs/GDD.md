@@ -1498,6 +1498,7 @@ own yes; balance tests stay `[Explicit]` until QA.
    - **5j.2 The 48 second level-14 upgrades:** designed (v5.2, item 151, the second upgrades table in
      "Promotions"); then built in hand-offs grouped by the engine pieces they need, like step 4d. H1 (21 ability
      upgrades, the effects kit) done. H2 (9 shield, heal and treant upgrades; immunity, cleanse, mana block) done.
+     H3a (10 passive upgrades) done.
    - **5j.3 The 16 class capstones:** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
      ignoring protections).

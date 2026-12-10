@@ -106,6 +106,7 @@ namespace Autobattler.Simulation
             SuddenDeath.Pulse(state);
             RimeBursts.Trigger(state);
             TreantPassives.TriggerSnares(state);
+            InterceptSteps.Check(state);
             CastTriggers.Check(state);
             RageRules.Announce(state);
             ResolveDeaths();
@@ -203,6 +204,7 @@ namespace Autobattler.Simulation
                     WarlockCurse.OnFallen(state, pending, unit);
                     DruidThornbush.OnFallen(state, unit);
                     TreantPassives.OnFallen(state, pending, unit);
+                    RimeBursts.OnFallen(state, unit);
                 }
             }
         }

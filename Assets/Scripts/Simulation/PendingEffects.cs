@@ -57,6 +57,15 @@ namespace Autobattler.Simulation
             damages.Add(new DamageEntry(source, victim, amount, false, type, false, false, false, false, false, false, isSplash: true));
         }
 
+        /// <summary>
+        /// Queues an Execute's finishing blow: when it lands, after the tick's earlier hits, the victim takes its HP and shield, so
+        /// it falls unless a save (a Death Ward, Undying Rage or Hold On) keeps it up.
+        /// </summary>
+        public void AddExecute(BattleUnit source, BattleUnit victim)
+        {
+            damages.Add(new DamageEntry(source, victim, 0, false, DamageType.Physical, false, true, false, false, true, false, isFinishing: true));
+        }
+
         /// <summary>Queues the poison on a victim; it starts when the tick's statuses land and replaces any poison already there.</summary>
         public void AddPoison(BattleUnit source, BattleUnit victim, int perPulse)
         {
@@ -195,6 +204,16 @@ namespace Autobattler.Simulation
         private void Land(DamageEntry entry)
         {
             BattleUnit victim = entry.Victim;
+            if (entry.IsFinishing)
+            {
+                if (victim.IsAlive && victim.Hp > 0)
+                {
+                    Hurt(entry, victim, victim.Hp + victim.Shield);
+                }
+
+                return;
+            }
+
             bool isHit = entry.IsHit;
             if (isHit && FeybornGlamour.TryIgnore(state, this, entry.Source, victim, entry.Amount))
             {
@@ -273,7 +292,7 @@ namespace Autobattler.Simulation
                 int healed = Math.Min(HealingReceived(target, ward.PassiveAmount), target.MaxHp - target.Hp);
                 target.Hp += healed;
                 state.Emit(BattleEvent.Saved(state.Tick, target.Id, ward.Id, healed));
-                DeathWards.ApplyRiders(state, this, ward, target);
+                DeathWards.ApplyRiders(state, this, ward, target, entry.Source);
             }
 
             if (wasUp && target.Hp <= 0)
@@ -407,7 +426,7 @@ namespace Autobattler.Simulation
         /// <summary>
         /// A melee attacker whose basic attack hit a unit with Thorns (its own, a Thicket's next to it, or a Spear Wall shield's it held
         /// as the hit landed) takes the thorns damage: a fixed amount, which nothing mitigates. A Bramble Hide's Thorns hit every
-        /// attacker, ranged attacks and moves included.
+        /// attacker, ranged attacks and moves included. Then the Thorns' own riders act (see <see cref="HitPassives.AfterThorns"/>).
         /// </summary>
         private void ReturnThorns(DamageEntry entry, AbilityRider shieldRider)
         {
@@ -428,6 +447,7 @@ namespace Autobattler.Simulation
             if (isMeleeAttack || PassiveFamily.ThornsHitEveryAttacker(thorns.Definition.Passive))
             {
                 damages.Add(new DamageEntry(thorns, entry.Source, amount, false, DamageType.Physical, false, false, true, false, false, false));
+                HitPassives.AfterThorns(this, thorns, entry.Source);
             }
         }
 
@@ -601,9 +621,10 @@ namespace Autobattler.Simulation
         private readonly struct DamageEntry
         {
             public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
-                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false, int lifestealPercent = 0)
+                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false, int lifestealPercent = 0, bool isFinishing = false)
             {
                 LifestealPercent = lifestealPercent;
+                IsFinishing = isFinishing;
                 Source = source;
                 Victim = victim;
                 Amount = amount;
@@ -637,6 +658,9 @@ namespace Autobattler.Simulation
 
             /// <summary>The share of this damage a move's lifesteal heals its source, in percent; 0 for anything but such a move.</summary>
             public int LifestealPercent { get; }
+
+            /// <summary>An Execute's finishing blow: it deals the victim's HP and shield as it lands, and nothing guards, ignores or doubles it.</summary>
+            public bool IsFinishing { get; }
 
             /// <summary>A poison or burn pulse: not a hit.</summary>
             public bool IsPulse => IsPoison || IsBurn;

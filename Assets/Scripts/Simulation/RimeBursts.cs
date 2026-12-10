@@ -4,7 +4,8 @@ namespace Autobattler.Simulation
     /// Rime Burst and its branches. <see cref="Trigger"/> runs after the tick's damage has landed, so it follows the positions
     /// the tick ended with and never depends on the order units are checked in. A Rime Burst fires once a fight, the first tick a
     /// living enemy stands next to it (diagonals included), and freezes every enemy next to it. A Permafrost fires again for
-    /// each new enemy next to it; a Glacial Wall's burst also freezes every enemy next to any ally in its row.
+    /// each new enemy next to it; a Glacial Wall's burst also freezes every enemy next to any ally in its row. An Ice Armor's burst
+    /// also shields it; a Cold Snap's fires again each time an ally in its row falls (see <see cref="OnFallen"/>).
     /// </summary>
     internal static class RimeBursts
     {
@@ -18,15 +19,40 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
-                foreach (BattleUnit enemy in state.Units)
-                {
-                    if (IsUp(enemy) && enemy.Team != unit.Team && IsInBurst(state, unit, enemy))
-                    {
-                        Freeze(state, unit, enemy);
-                    }
-                }
-
+                Burst(state, unit);
                 unit.PassiveSpent = !PassiveFamily.BurstsForEachEnemy(passive);
+            }
+        }
+
+        /// <summary>A living Cold Snap in the fallen ally's row bursts again, whether or not its once-a-fight burst is spent.</summary>
+        public static void OnFallen(BattleState state, BattleUnit fallen)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (unit != fallen && unit.Team == fallen.Team && IsUp(unit) && unit.Definition.Passive == UnitPassive.ColdSnap
+                    && unit.Cell.Row == fallen.Cell.Row)
+                {
+                    Burst(state, unit);
+                }
+            }
+        }
+
+        /// <summary>Freezes every enemy in the burst; an Ice Armor also shields itself for a share of its max HP.</summary>
+        private static void Burst(BattleState state, BattleUnit unit)
+        {
+            foreach (BattleUnit enemy in state.Units)
+            {
+                if (IsUp(enemy) && enemy.Team != unit.Team && IsInBurst(state, unit, enemy))
+                {
+                    Freeze(state, unit, enemy);
+                }
+            }
+
+            if (unit.Definition.Passive == UnitPassive.IceArmor)
+            {
+                int amount = unit.MaxHp * SimulationRules.ICE_ARMOR_SHIELD_PERCENT / 100;
+                unit.AddShield(amount, state.Tick, unit);
+                state.Emit(BattleEvent.ShieldApplied(state.Tick, unit.Id, unit.Id, amount));
             }
         }
 

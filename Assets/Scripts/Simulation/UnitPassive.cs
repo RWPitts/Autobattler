@@ -144,6 +144,36 @@ namespace Autobattler.Simulation
         SnaringRoots,
 
         /// <summary>Guard, and when it falls every ally in its lane heals a share of its own max HP (Heartwood's oak).</summary>
-        Heartwood
+        Heartwood,
+
+        /// <summary>Sentinel, and when an enemy reaches its team's back row it steps into an empty cell next to that enemy, every 4 s at most.</summary>
+        Intercept,
+
+        /// <summary>Bulwark, and it can't be stunned, rooted, frozen or pushed while a living ally stands behind it in its lane.</summary>
+        StandFast,
+
+        /// <summary>Guardian Spirit, and the enemy whose blow its ward stopped is charmed and pushed 1 cell back.</summary>
+        SpiritRebuke,
+
+        /// <summary>Martyr's Grace, and an ally one of its wards saves has its mana filled.</summary>
+        LastRites,
+
+        /// <summary>Bramble Hide, and its Thorns also wither the attacker (half healing) for a while.</summary>
+        PoisonBarbs,
+
+        /// <summary>Thicket, and an enemy that sets off its Thorns 3 times is rooted for a while; its count then starts again.</summary>
+        SnaringThicket,
+
+        /// <summary>Permafrost, and each burst also shields it for a share of its max HP.</summary>
+        IceArmor,
+
+        /// <summary>Glacial Wall, and the burst fires again each time an ally in its row falls.</summary>
+        ColdSnap,
+
+        /// <summary>Overwatch, and its hits on an enemy in its team's back row push it 1 cell back.</summary>
+        KnockbackShot,
+
+        /// <summary>Spotter, and its shot on an enemy in its lane below 15% HP deals that enemy's HP and shield, so it falls unless saved.</summary>
+        Execute
     }
 }

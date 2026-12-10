@@ -41,19 +41,32 @@ namespace Autobattler.Simulation
             return null;
         }
 
-        /// <summary>After a save: a Sanctify shields the saved ally for its ward's amount; a Retribution Ward stuns every enemy next to it.</summary>
-        public static void ApplyRiders(BattleState state, PendingEffects pending, BattleUnit ward, BattleUnit saved)
+        /// <summary>
+        /// After a save: a Sanctify shields the saved ally for its ward's amount; a Retribution Ward stuns every enemy next to it; a
+        /// Spirit Rebuke charms the enemy whose blow it stopped and pushes it 1 cell back (the push lands with the next tick's
+        /// pushes); a Last Rites fills the saved ally's mana.
+        /// </summary>
+        public static void ApplyRiders(BattleState state, PendingEffects pending, BattleUnit ward, BattleUnit saved, BattleUnit blocked)
         {
-            if (ward.Definition.Passive == UnitPassive.Sanctify)
+            switch (ward.Definition.Passive)
             {
-                pending.AddShield(ward, saved, ward.PassiveAmount);
+                case UnitPassive.Sanctify:
+                    pending.AddShield(ward, saved, ward.PassiveAmount);
+                    break;
+                case UnitPassive.RetributionWard:
+                    StunNeighbours(state, pending, ward, saved);
+                    break;
+                case UnitPassive.SpiritRebuke:
+                    Rebuke(pending, ward, saved, blocked);
+                    break;
+                case UnitPassive.LastRites:
+                    FillMana(state, saved);
+                    break;
             }
+        }
 
-            if (ward.Definition.Passive != UnitPassive.RetributionWard)
-            {
-                return;
-            }
-
+        private static void StunNeighbours(BattleState state, PendingEffects pending, BattleUnit ward, BattleUnit saved)
+        {
             foreach (BattleUnit enemy in state.Units)
             {
                 if (enemy.Team != saved.Team && enemy.IsAlive && enemy.Hp > 0 && BattleGrid.Distance(enemy.Cell, saved.Cell) <= 1)
@@ -61,6 +74,28 @@ namespace Autobattler.Simulation
                     pending.AddStatus(ward, enemy, StatusKind.Stun, SimulationRules.PASSIVE_STUN_TICKS);
                 }
             }
+        }
+
+        private static void Rebuke(PendingEffects pending, BattleUnit ward, BattleUnit saved, BattleUnit blocked)
+        {
+            if (blocked.Team == saved.Team || !blocked.IsAlive || blocked.Hp <= 0)
+            {
+                return;
+            }
+
+            pending.AddStatus(ward, blocked, StatusKind.Charm, SimulationRules.SPIRIT_REBUKE_CHARM_TICKS);
+            pending.AddPush(ward, blocked);
+        }
+
+        private static void FillMana(BattleState state, BattleUnit saved)
+        {
+            if (saved.Ability == null)
+            {
+                return;
+            }
+
+            saved.FillMana(state.Tick);
+            state.Emit(BattleEvent.ManaChanged(state.Tick, saved.Id, saved.Mana));
         }
 
         private static bool IsReadyAlly(BattleUnit ward, BattleUnit victim)

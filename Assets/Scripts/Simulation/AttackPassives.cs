@@ -1,8 +1,9 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// What a basic attack's passive adds once the attack is queued: a backstab's healing cut and ambush stun, Suppress's root on
-    /// an enemy in its team's back row, and a Piercing Shot's hit on the enemy behind the target.
+    /// What a basic attack's passive adds once the attack is queued: a backstab's healing cut and ambush stun, Suppress's root and
+    /// Knockback Shot's push on an enemy in its team's back row, a Piercing Shot's hit on the enemy behind the target, and an
+    /// Execute's finishing blow.
     /// </summary>
     internal static class AttackPassives
     {
@@ -29,6 +30,16 @@ namespace Autobattler.Simulation
             if (passive == UnitPassive.Suppress && BackRowWatch.IsInBackRow(attacker.Team, target.Cell))
             {
                 pending.AddStatus(attacker, target, StatusKind.Root, SimulationRules.SUPPRESS_ROOT_TICKS);
+            }
+
+            if (passive == UnitPassive.KnockbackShot && BackRowWatch.IsInBackRow(attacker.Team, target.Cell))
+            {
+                pending.AddPush(attacker, target);
+            }
+
+            if (IsExecute(attacker, target))
+            {
+                pending.AddExecute(attacker, target);
             }
 
             if (passive == UnitPassive.PiercingShot)
@@ -61,6 +72,13 @@ namespace Autobattler.Simulation
                 attacker.PassiveSpent = true;
                 pending.AddStatus(attacker, target, StatusKind.Stun, SimulationRules.PASSIVE_STUN_TICKS);
             }
+        }
+
+        /// <summary>True when an Execute shoots an enemy in its own lane below 15% of its max HP (integer math).</summary>
+        public static bool IsExecute(BattleUnit attacker, BattleUnit target)
+        {
+            return attacker.Definition.Passive == UnitPassive.Execute && target.Cell.Column == attacker.Cell.Column
+                   && target.Hp * 100 < target.MaxHp * SimulationRules.EXECUTE_BELOW_PERCENT;
         }
 
         /// <summary>The enemy behind the target in its lane takes the shot too, with its own Deadeye double damage below 30% HP.</summary>

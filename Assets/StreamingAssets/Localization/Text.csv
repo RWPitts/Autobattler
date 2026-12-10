@@ -643,6 +643,26 @@ passive.snaring_roots.name,Snaring Roots
 passive.snaring_roots.line,The first enemy that comes next to it is rooted for 2 s.
 passive.heartwood.name,Heartwood
 passive.heartwood.line,"Takes half the damage aimed at the ally behind it in its lane. When it falls, every ally in its lane heals 20% of its max HP."
+passive.intercept.name,Intercept
+passive.intercept.line,"Takes half the damage aimed at any ally in its back row. When an enemy reaches your back row, it steps next to that enemy, at most every 4 s."
+passive.stand_fast.name,Stand Fast
+passive.stand_fast.line,"Takes half the damage aimed at every ally behind it in its lane. While an ally stands behind it in its lane, it can't be stunned, rooted, frozen or pushed."
+passive.spirit_rebuke.name,Spirit Rebuke
+passive.spirit_rebuke.line,"Once a fight, the first ally in your back row that would fall lives at 1 HP and is healed for {0}. The enemy whose blow was stopped is charmed for 2 s and pushed 1 cell back."
+passive.last_rites.name,Last Rites
+passive.last_rites.line,"Once a fight, the first ally that would fall lives at 1 HP and is healed for {0}; each ally next to it is also saved once. A saved ally's mana fills, so it casts at its next action."
+passive.poison_barbs.name,Poison Barbs
+passive.poison_barbs.line,"Every attacker takes {0} damage every time it hits it, ranged attacks and moves included, and is withered (half healing) for 3 s."
+passive.snaring_thicket.name,Snaring Thicket
+passive.snaring_thicket.line,"Melee attackers take {0} damage every time they hit it or an ally next to it. An enemy that sets off these Thorns 3 times is rooted for 1.5 s."
+passive.ice_armor.name,Ice Armor
+passive.ice_armor.line,"Each time a new enemy reaches it, freezes every adjacent enemy for 1.5 s and shields itself for 15% of its max HP."
+passive.cold_snap.name,Cold Snap
+passive.cold_snap.line,"Once a fight, when an enemy first reaches it, freezes every enemy next to it or to an ally in its row for 1.5 s. It does this again each time an ally in its row falls."
+passive.knockback_shot.name,Knockback Shot
+passive.knockback_shot.line,"Shoots enemies in your back row first and pushes them 1 cell back, then the lowest-HP enemy in range; double damage below 30% HP."
+passive.execute.name,Execute
+passive.execute.line,"Shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range; double damage below 30% HP. An enemy in its lane below 15% HP falls when it shoots it."
 unit.briar_treant.name,Briar Treant
 unit.guardian_oak.name,Guardian Oak
 unit.elder_oak.name,Elder Oak

@@ -93,8 +93,17 @@ namespace Autobattler.Simulation
         /// </summary>
         public bool PassiveSpent { get; set; }
 
-        /// <summary>The units its passive has already acted on once: Permafrost's enemies next to it, Trample's trampled enemies, Martyr's Grace's saved allies.</summary>
+        /// <summary>
+        /// The units its passive has already acted on once: Permafrost's enemies next to it, Trample's trampled enemies, Martyr's
+        /// Grace's saved allies, the enemies in its back row an Intercept has answered.
+        /// </summary>
         public HashSet<int> PassiveSeen { get; } = new HashSet<int>();
+
+        /// <summary>The first tick its passive may act again, for an Intercept's wait between steps.</summary>
+        public int PassiveReadyTick { get; set; }
+
+        /// <summary>A Snaring Thicket's count, per enemy id, of the times that enemy has set off its Thorns since its last root.</summary>
+        public Dictionary<int, int> ThornsSetOffCounts { get; } = new Dictionary<int, int>();
 
         /// <summary>True once a Feyborn unit has ignored its one hit of the fight (see <see cref="FeybornGlamour"/>).</summary>
         public bool HitIgnoreSpent { get; set; }

@@ -101,6 +101,19 @@ namespace Autobattler.Simulation
         public const int SNARING_ROOT_TICKS = 40;
         public const int HEARTWOOD_HEAL_PERCENT = 20;
 
+        /// <summary>
+        /// The passive second upgrades (step 5j.2): Intercept's wait between steps (4 s), Spirit Rebuke's charm (2 s), Poison Barbs'
+        /// wither (3 s), Snaring Thicket's root (1.5 s) once an enemy has set off its Thorns SNARING_THICKET_EVERY times, Ice Armor's
+        /// shield in percent of its max HP, and the percent of max HP an enemy must be below for an Execute. Durations are in ticks.
+        /// </summary>
+        public const int INTERCEPT_WAIT_TICKS = 80;
+        public const int SPIRIT_REBUKE_CHARM_TICKS = 40;
+        public const int POISON_BARBS_WITHER_TICKS = 60;
+        public const int SNARING_THICKET_ROOT_TICKS = 30;
+        public const int SNARING_THICKET_EVERY = 3;
+        public const int ICE_ARMOR_SHIELD_PERCENT = 15;
+        public const int EXECUTE_BELOW_PERCENT = 15;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

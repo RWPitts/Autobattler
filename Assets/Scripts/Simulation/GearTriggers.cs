@@ -149,7 +149,9 @@ namespace Autobattler.Simulation
                 case UnitPassive.Heartwood:
                 case UnitPassive.Sentinel:
                 case UnitPassive.Warden:
+                case UnitPassive.Intercept:
                 case UnitPassive.Bulwark:
+                case UnitPassive.StandFast:
                 case UnitPassive.Rampart:
                     return e.Type == BattleEventType.Guarded && e.UnitId == wearer.Id;
             }

@@ -2,7 +2,7 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// The passives that act as a hit lands (a basic attack or a move; thorns and poison pulses are not hits): a Shatter's
-    /// double damage, whose Thorns answer the hit, Entwine's root, Snatch's mana theft, and the Gang Up that steals with an
+    /// double damage, whose Thorns answer the hit and what those Thorns add, Entwine's root, Snatch's mana theft, and the Gang Up that steals with an
     /// ally's killing blow. Each answer comes from the live state.
     /// </summary>
     internal static class HitPassives
@@ -45,6 +45,34 @@ namespace Autobattler.Simulation
             }
 
             return null;
+        }
+
+        /// <summary>
+        /// Once its Thorns hit an attacker back: a Poison Barbs withers the attacker for a while; a Snaring Thicket roots an enemy
+        /// that has now set off its Thorns (its own or a covered ally's) SNARING_THICKET_EVERY times, and that enemy's count starts again.
+        /// </summary>
+        public static void AfterThorns(PendingEffects pending, BattleUnit thorns, BattleUnit attacker)
+        {
+            UnitPassive passive = thorns.Definition.Passive;
+            if (passive == UnitPassive.PoisonBarbs)
+            {
+                pending.AddStatus(thorns, attacker, StatusKind.Wither, SimulationRules.POISON_BARBS_WITHER_TICKS);
+            }
+
+            if (passive != UnitPassive.SnaringThicket)
+            {
+                return;
+            }
+
+            thorns.ThornsSetOffCounts.TryGetValue(attacker.Id, out int count);
+            count++;
+            if (count >= SimulationRules.SNARING_THICKET_EVERY)
+            {
+                pending.AddStatus(thorns, attacker, StatusKind.Root, SimulationRules.SNARING_THICKET_ROOT_TICKS);
+                count = 0;
+            }
+
+            thorns.ThornsSetOffCounts[attacker.Id] = count;
         }
 
         /// <summary>Entwine roots the first enemy that hits it; a Snatch's first hit (and every 3rd for Light Fingers) empties the target's mana.</summary>

@@ -58,19 +58,20 @@ namespace Autobattler.Simulation
         /// <summary>Hits back at attackers.</summary>
         public static bool HasThorns(UnitPassive passive)
         {
-            return passive is UnitPassive.Thorns or UnitPassive.BrambleHide or UnitPassive.Entwine or UnitPassive.Thicket or UnitPassive.BriarWall;
+            return passive is UnitPassive.Thorns or UnitPassive.BrambleHide or UnitPassive.Entwine or UnitPassive.Thicket or UnitPassive.BriarWall
+                or UnitPassive.PoisonBarbs or UnitPassive.SnaringThicket;
         }
 
         /// <summary>Its Thorns hit every attacker, ranged attacks and moves included, not only melee basic attacks.</summary>
         public static bool ThornsHitEveryAttacker(UnitPassive passive)
         {
-            return passive is UnitPassive.BrambleHide or UnitPassive.Entwine;
+            return passive is UnitPassive.BrambleHide or UnitPassive.Entwine or UnitPassive.PoisonBarbs;
         }
 
         /// <summary>Allies next to it have its Thorns too.</summary>
         public static bool SharesThorns(UnitPassive passive)
         {
-            return passive is UnitPassive.Thicket or UnitPassive.BriarWall;
+            return passive is UnitPassive.Thicket or UnitPassive.BriarWall or UnitPassive.SnaringThicket;
         }
 
         /// <summary>Steals gold with its killing blows.</summary>
@@ -94,55 +95,58 @@ namespace Autobattler.Simulation
         /// <summary>Freezes the enemies that come next to it.</summary>
         public static bool Bursts(UnitPassive passive)
         {
-            return passive is UnitPassive.RimBurst or UnitPassive.Permafrost or UnitPassive.Shatter or UnitPassive.GlacialWall or UnitPassive.Hoarfrost;
+            return passive is UnitPassive.RimBurst or UnitPassive.Permafrost or UnitPassive.Shatter or UnitPassive.GlacialWall or UnitPassive.Hoarfrost
+                or UnitPassive.IceArmor or UnitPassive.ColdSnap;
         }
 
         /// <summary>Its burst fires for each new enemy next to it, not once a fight.</summary>
         public static bool BurstsForEachEnemy(UnitPassive passive)
         {
-            return passive is UnitPassive.Permafrost or UnitPassive.Shatter;
+            return passive is UnitPassive.Permafrost or UnitPassive.Shatter or UnitPassive.IceArmor;
         }
 
         /// <summary>Its burst also freezes every enemy next to any ally in its row.</summary>
         public static bool BurstsAlongRow(UnitPassive passive)
         {
-            return passive is UnitPassive.GlacialWall or UnitPassive.Hoarfrost;
+            return passive is UnitPassive.GlacialWall or UnitPassive.Hoarfrost or UnitPassive.ColdSnap;
         }
 
         /// <summary>Holds a once-a-fight Death Ward.</summary>
         public static bool Wards(UnitPassive passive)
         {
-            return passive is UnitPassive.DeathWard or UnitPassive.GuardianSpirit or UnitPassive.Sanctify or UnitPassive.MartyrsGrace or UnitPassive.RetributionWard;
+            return passive is UnitPassive.DeathWard or UnitPassive.GuardianSpirit or UnitPassive.Sanctify or UnitPassive.MartyrsGrace or UnitPassive.RetributionWard
+                or UnitPassive.SpiritRebuke or UnitPassive.LastRites;
         }
 
         /// <summary>Its Death Ward is kept for an ally in its team's back row.</summary>
         public static bool WardsBackRow(UnitPassive passive)
         {
-            return passive is UnitPassive.GuardianSpirit or UnitPassive.Sanctify;
+            return passive is UnitPassive.GuardianSpirit or UnitPassive.Sanctify or UnitPassive.SpiritRebuke;
         }
 
         /// <summary>Every ally next to it is also warded once.</summary>
         public static bool WardsNeighbours(UnitPassive passive)
         {
-            return passive is UnitPassive.MartyrsGrace or UnitPassive.RetributionWard;
+            return passive is UnitPassive.MartyrsGrace or UnitPassive.RetributionWard or UnitPassive.LastRites;
         }
 
         /// <summary>Picks its target by HP and deals double damage to a target below 30% HP.</summary>
         public static bool HasDeadeye(UnitPassive passive)
         {
-            return passive is UnitPassive.Deadeye or UnitPassive.Overwatch or UnitPassive.Suppress or UnitPassive.Spotter or UnitPassive.PiercingShot;
+            return passive is UnitPassive.Deadeye or UnitPassive.Overwatch or UnitPassive.Suppress or UnitPassive.Spotter or UnitPassive.PiercingShot
+                or UnitPassive.KnockbackShot or UnitPassive.Execute;
         }
 
         /// <summary>Shoots enemies in its team's back row first.</summary>
         public static bool WatchesBackRow(UnitPassive passive)
         {
-            return passive is UnitPassive.Overwatch or UnitPassive.Suppress;
+            return passive is UnitPassive.Overwatch or UnitPassive.Suppress or UnitPassive.KnockbackShot;
         }
 
         /// <summary>Shoots the enemies in its own lane first, at any range.</summary>
         public static bool SpotsOwnLane(UnitPassive passive)
         {
-            return passive is UnitPassive.Spotter or UnitPassive.PiercingShot;
+            return passive is UnitPassive.Spotter or UnitPassive.PiercingShot or UnitPassive.Execute;
         }
     }
 }

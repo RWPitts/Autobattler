@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield so far), and the gate statuses
+    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield, a Stand Fast), and the gate statuses
     /// and pushes pass through. A blocked status or push lands with no event; <see cref="ClearImmuneStatuses"/> ends the
     /// statuses a unit already had when it became immune.
     /// </summary>
@@ -12,7 +12,28 @@ namespace Autobattler.Simulation
         /// <summary>Every effect the unit is immune to at this tick.</summary>
         public static Immunity Of(BattleState state, BattleUnit unit)
         {
-            return ShieldRiders.ImmunityHeld(unit);
+            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit);
+        }
+
+        /// <summary>A Stand Fast can't be stunned, rooted, frozen or pushed while a living ally stands behind it in its lane.</summary>
+        private static Immunity StandFast(BattleState state, BattleUnit unit)
+        {
+            if (unit.Definition.Passive != UnitPassive.StandFast)
+            {
+                return Immunity.None;
+            }
+
+            int rank = BattleGrid.ForwardRank(unit.Team, unit.Cell);
+            foreach (BattleUnit ally in state.Units)
+            {
+                if (ally != unit && ally.Team == unit.Team && ally.IsAlive && ally.Hp > 0 && ally.Cell.Column == unit.Cell.Column
+                    && BattleGrid.ForwardRank(ally.Team, ally.Cell) < rank)
+                {
+                    return Immunity.Stun | Immunity.Root | Immunity.Freeze | Immunity.Push;
+                }
+            }
+
+            return Immunity.None;
         }
 
         public static bool BlocksStatus(BattleState state, BattleUnit unit, StatusKind kind)

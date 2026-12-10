@@ -141,6 +141,7 @@ namespace Autobattler
                     AddGuarded(cells, caster, true);
                     break;
                 case UnitPassive.Bulwark:
+                case UnitPassive.StandFast:
                     AddGuarded(cells, caster, false);
                     break;
                 case UnitPassive.Rampart:
@@ -149,26 +150,33 @@ namespace Autobattler
                     break;
                 case UnitPassive.Sentinel:
                 case UnitPassive.Warden:
+                case UnitPassive.Intercept:
                 case UnitPassive.GuardianSpirit:
                 case UnitPassive.Sanctify:
+                case UnitPassive.SpiritRebuke:
                 case UnitPassive.Overwatch:
                 case UnitPassive.Suppress:
+                case UnitPassive.KnockbackShot:
                     AddRow(cells, BackRow(caster.Team));
                     break;
                 case UnitPassive.RimBurst:
                 case UnitPassive.Permafrost:
                 case UnitPassive.Shatter:
+                case UnitPassive.IceArmor:
                     AddAround(cells, caster.Cell, 1, null);
                     break;
                 case UnitPassive.GlacialWall:
                 case UnitPassive.Hoarfrost:
+                case UnitPassive.ColdSnap:
                     AddAroundRow(cells, caster);
                     break;
                 case UnitPassive.Thicket:
+                case UnitPassive.SnaringThicket:
                 case UnitPassive.WarCry:
                 case UnitPassive.BloodBond:
                 case UnitPassive.MartyrsGrace:
                 case UnitPassive.RetributionWard:
+                case UnitPassive.LastRites:
                 case UnitPassive.GangUp:
                     AddAround(cells, caster.Cell, 1, caster.Team);
                     break;
@@ -179,6 +187,7 @@ namespace Autobattler
                     break;
                 case UnitPassive.Spotter:
                 case UnitPassive.PiercingShot:
+                case UnitPassive.Execute:
                     AddLane(cells, caster.Cell.Column, Opponent(caster.Team));
                     break;
                 case UnitPassive.Backstab:
