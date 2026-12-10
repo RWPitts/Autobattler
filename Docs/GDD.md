@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.1)
+# Game Design Document: Shattered Realms (v5.2)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -461,6 +461,14 @@ rewritten)
      and positioning through the normal prep controls, with a Skip button. It runs once per player. Details in
      section 1, "Teaching and unlocks".
 
+**v5.2** (2026-12-10: the 16 class capstones, designed for step 5j.3)
+
+150. **The class capstones:** each class has 2 level-20 capstones that pull different ways, each working for every
+     unit of the class, passives included: Paladin Last Stand and Challenge, Cleric Hallowed Ground and Martyrdom,
+     Druid Wild Growth and Regrowth, Wizard Twin Cast and Blink, Ranger Eagle Eye and Snares, Warlock Dominate and
+     Curse Link, Barbarian Bloodlust and Rampage, Rogue Shadow Step and Assassin's Edge. Lines and engine pieces in
+     section 1, "Promotions".
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -700,9 +708,7 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
   - **Level 20, the capstone:** the unit picks 1 of its class's 2 capstones (16 in all, designed in step 5j). A
     capstone is a rule-breaker that makes the unit a late-run star; it changes how the unit plays, never only its
     stats. Being shared by the class, it works for every unit of the class, and later Acts' units get theirs with
-    nothing new. First ideas: Wizard *Twin Cast* (its move fires a second time at half power), Barbarian *Bloodlust*
-    (each enemy that falls next to it makes it hit harder for the rest of the fight), Paladin *Last Stand* (once a
-    fight, it takes a killing blow aimed at an ally next to it and survives at 1 HP).
+    nothing new. The 16 are in the capstones table below.
 - A passive stays a passive and an ability an ability. The card still shows one move: the branch's move name and line
   with its upgrade, a hint tag ("Answers dives", "For a stacked lane") and the capstone's line.
 - **Making a pick:** picks are made in order, during prep, whenever a unit has reached a pick's level without making
@@ -745,6 +751,33 @@ the second comes in step 5j) and the hint tag. Amounts are the base move's until
 | High Priest (Death Ward) | **Guardian Spirit**: the ward is kept for the first ally in your back row that would fall. *Answers dives* | **Sanctify**: the saved ally is also shielded | **Martyr's Grace**: every ally next to it is warded once. *For a tight group* | **Retribution Ward**: when a ward saves an ally, every enemy next to that ally is stunned for 1 s |
 | Raider (Flank) | **Raid the Camp**: after the charge, it goes for the enemy healer (else the back line). *Answers healers* | **Sack**: the unit it reaches is stunned for 1 s | **Spearhead**: charges down its own lane instead of the nearest edge lane. *For a set lane* | **Trample**: every enemy it passes is stunned for 1 s |
 | Sharpshooter (Deadeye) | **Overwatch**: shoots enemies in your back row first, then the lowest-HP enemy in range. *Answers dives* | **Suppress**: its hits on an enemy in your back row also root it for 1 s | **Spotter**: shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range. *For a set lane* | **Piercing Shot**: each shot also hits the enemy behind its target in that lane |
+
+**Capstones table.** Each class's 2 level-20 capstones. Numbers are first numbers until the QA pass. Each needs a
+clear tell in the fight, since bosses carry capstones in Acts 7–9.
+
+| Class | Capstone | Line | Engine pieces |
+|---|---|---|---|
+| Paladin | **Last Stand** | Once a fight, it takes a killing blow aimed at an ally next to it and survives at 1 HP | Redirecting a blow (like Guard) and surviving at 1 HP (like Undying Rage): exist |
+| Paladin | **Challenge** | At the start of the fight, and each time a shield on it breaks, enemies within 2 cells must attack it for 3 s | Forced targeting (taunt): new |
+| Cleric | **Hallowed Ground** | Allies next to it can't be stunned, rooted, frozen or Charmed | Immunity to those effects as an aura: new |
+| Cleric | **Martyrdom** | When it falls, every ally heals to full; overhealing becomes a shield | Death trigger, heal and overheal-to-shield: exist |
+| Druid | **Wild Growth** | Every 8 s it grows a treant in an empty cell next to it (at most 2 alive) | Summoning a treant: exists; a timer trigger: small, new |
+| Druid | **Regrowth** | When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight | Thornbush: exists; coming back to life: new |
+| Wizard | **Twin Cast** | Its move fires a second time at half power (Rime Burst: a second freeze at half the duration) | Casting once more: exists; half power: small, new |
+| Wizard | **Blink** | When an enemy comes next to it, it teleports to the empty cell farthest from the enemies (every 4 s at most) | The "enemy comes next to it" trigger and moving to a cell: exist |
+| Ranger | **Eagle Eye** | Its range covers the whole board; its move keeps its own targeting rule | Unlimited range (like Storm Lance): exists |
+| Ranger | **Snares** | At the start of the fight it sets a trap on 2 empty cells in front of your line; the first enemy to step on one is rooted for 2 s | Traps on cells: new |
+| Warlock | **Dominate** | Each time its move fires, its target fights for your side for 2 s (bosses 1 s) | Switching sides for a while: new, the largest piece |
+| Warlock | **Curse Link** | Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy | Curse: exists; sharing damage: new |
+| Barbarian | **Bloodlust** | Each enemy that falls next to it makes its hits deal 10% more for the rest of the fight | "An enemy falls next to it" trigger and a stacking buff: small, new |
+| Barbarian | **Rampage** | Its basic attacks hit every enemy next to it | Hitting all adjacent enemies (like Whirlwind) on basic attacks: small, new |
+| Rogue | **Shadow Step** | After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue trait makes it crit) | Kill trigger and leap: exist |
+| Rogue | **Assassin's Edge** | Its hits ignore shields and Guard, and an enemy it brings to 0 HP can't be saved (Death Ward, Undying Rage, Last Stand) | Ignoring those protections: new |
+
+- **How each pair pulls:** Paladin saves one ally or draws fire; Cleric keeps allies acting or becomes a front-line
+  bomb; Druid builds walls over time or comes back; Wizard doubles its damage or escapes dives; Ranger reaches any enemy
+  or controls the approach; Warlock turns enemies or spreads damage across the Cursed; Barbarian grows from kills or
+  punishes crowds; Rogue chains kills or cuts through protection.
 
 ### Gear
 
@@ -1427,7 +1460,9 @@ own yes; balance tests stay `[Explicit]` until QA.
      the save (enemy picks by Act moved to 6b).
    - **5j.2 The 48 new level-14 upgrades:** designed with the user first, then built in hand-offs grouped by the
      engine pieces they need, like step 4d.
-   - **5j.3 The 16 class capstones:** designed with the user first, then built.
+   - **5j.3 The 16 class capstones:** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
+     in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
+     ignoring protections).
 5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
     going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
     Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.
