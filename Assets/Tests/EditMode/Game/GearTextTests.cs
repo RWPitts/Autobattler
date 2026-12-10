@@ -9,14 +9,14 @@ namespace Autobattler.Tests
 {
     /// <summary>
     /// Checks the gear's words and pictures for the prep screen: every piece the run hands out (9 normal, 9 Masterwork,
-    /// 12 ability) and every combined piece (45) has a name and a line per thing it does in Text.csv, the no-effect lines
+    /// 13 ability) and every combined piece (45) has a name and a line per thing it does in Text.csv, the no-effect lines
     /// exist, and every stat or ability piece has a picture.
     /// </summary>
     public class GearTextTests
     {
         private const string CATALOG_PATH = "Assets/Data/Gear/GearCatalog.asset";
         private const string TEXT_PATH = "Assets/StreamingAssets/Localization/Text.csv";
-        private const int RUN_PIECE_COUNT = 9 + 9 + 12;
+        private const int RUN_PIECE_COUNT = 9 + 9 + 13;
         private const int COMBINED_COUNT = 45;
 
         private GearCatalogAsset asset;
@@ -61,10 +61,22 @@ namespace Autobattler.Tests
         [Test]
         public void TheNoEffectAndTagTextsExist()
         {
-            foreach (string key in new[] { "gear.no_effect.passive", "gear.no_effect.no_amount", "gear.tag.masterwork", "gear.tag.ability", "gear.tag.combined" })
+            foreach (string key in new[] { "gear.no_effect.passive", "gear.no_effect.no_amount", "gear.tag.masterwork", "gear.tag.ability", "gear.tag.combined", "gear.tag.once_a_fight" })
             {
                 AssertHasText(key);
             }
+        }
+
+        [Test]
+        public void AMoveFiresLineOnAWearerWhoseMoveActsOnceAFightCarriesTheTag()
+        {
+            GearPiece sigil = asset.ToPiece("gear.wardens_sigil.name", false);
+            var rager = new UnitDefinition("Rager", 500, 50, passive: UnitPassive.Rage);
+            var thorny = new UnitDefinition("Thorny", 500, 50, passive: UnitPassive.Thorns, passiveAmount: 5);
+
+            Assert.That(GearText.Lines(sigil, rager)[0].IsOnceAFight, Is.True);
+            Assert.That(GearText.Lines(sigil, thorny)[0].IsOnceAFight, Is.False);
+            Assert.That(GearText.Lines(sigil)[0].IsOnceAFight, Is.False, "no wearer");
         }
 
         [Test]

@@ -24,7 +24,6 @@ namespace Autobattler.Simulation.Tests
                 hash = Mix(hash, e.IsExecute ? 1 : 0);
                 hash = Mix(hash, e.IsPoison ? 1 : 0);
                 hash = Mix(hash, e.IsBurn ? 1 : 0);
-                hash = Mix(hash, e.IsHollowSave ? 1 : 0);
                 hash = Mix(hash, e.IsThornbush ? 1 : 0);
                 hash = Mix(hash, e.Absorbed);
                 hash = Mix(hash, (int)e.DamageType);

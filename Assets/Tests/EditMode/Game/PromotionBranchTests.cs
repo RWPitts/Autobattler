@@ -359,12 +359,14 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void PriestLifelineHealsItsLaneAndOverflowTurnsExtraHealingIntoShields()
+        public void PriestLifelineHealsItsLaneAndQuickeningHastesEveryAllyItHeals()
         {
             Assert.That(ReachedAtFirstCast(LifelineFight(MoveForm.Base), BattleEventType.Healed), Has.Length.EqualTo(1), "base: the most-hurt ally");
             Assert.That(ReachedAtFirstCast(LifelineFight(SECOND), BattleEventType.Healed), Is.EqualTo(new[] { 1, 2 }), "Lifeline: its hurt lane");
             Assert.That(ReachedAtFirstCast(LifelineFight(SECOND), BattleEventType.ShieldApplied), Is.Empty);
-            Assert.That(ReachedAtFirstCast(LifelineFight(SECOND_MASTERED), BattleEventType.ShieldApplied), Has.Member(0), "Overflow: healing itself past full");
+            Assert.That(ReachedAtFirstCast(LifelineFight(SECOND), BattleEventType.StatusApplied), Is.Empty);
+            Assert.That(ReachedAtFirstCast(LifelineFight(SECOND_MASTERED), BattleEventType.StatusApplied), Is.EqualTo(new[] { 0, 1, 2 }), "Quickening: itself and its lane");
+            Assert.That(ReachedAtFirstCast(LifelineFight(SECOND_MASTERED), BattleEventType.ShieldApplied), Is.Empty, "no Overflow shield");
         }
 
         // Rootcaller at (3, 0): a plain enemy (unit 1) is nearest, an area caster (unit 2) stands far back.

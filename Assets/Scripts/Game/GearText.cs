@@ -43,7 +43,8 @@ namespace Autobattler
             if (piece.Ability != null)
             {
                 GearNoEffect reason = wearer == null ? GearNoEffect.None : GearUse.ReasonFor(piece.Ability, wearer);
-                lines.Add(new GearLine(AbilityLine(piece.Id, piece.Ability), reason));
+                bool isOnceAFight = wearer != null && GearUse.FiresOnceAFight(piece.Ability, wearer);
+                lines.Add(new GearLine(AbilityLine(piece.Id, piece.Ability), reason, isOnceAFight));
                 return lines;
             }
 
@@ -54,6 +55,12 @@ namespace Autobattler
             }
 
             return lines;
+        }
+
+        /// <summary>The "Once a fight" tag of a line whose piece fires at most once a fight on its wearer.</summary>
+        public static string OnceAFightTag()
+        {
+            return GameText.Get("gear.tag.once_a_fight");
         }
 
         /// <summary>"No effect: passive move", or null when the piece does something.</summary>

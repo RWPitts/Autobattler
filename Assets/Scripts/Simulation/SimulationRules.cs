@@ -31,8 +31,12 @@ namespace Autobattler.Simulation
         /// <summary>A shield fades this many ticks after it was given (4 seconds); a new shield gives the unit a fresh 4 seconds.</summary>
         public const int SHIELD_TICKS = 80;
 
-        /// <summary>After an ability gear piece fires, it can't fire again for this many ticks (2 seconds). Each piece keeps its own.</summary>
-        public const int GEAR_COOLDOWN_TICKS = 40;
+        /// <summary>
+        /// After an ability gear piece fires, it can't fire again for a while; each piece keeps its own wait. A piece set off by its
+        /// wearer's passive acting waits GEAR_PASSIVE_WAIT_TICKS (5 seconds); every other piece GEAR_CAST_WAIT_TICKS (2 seconds).
+        /// </summary>
+        public const int GEAR_CAST_WAIT_TICKS = 40;
+        public const int GEAR_PASSIVE_WAIT_TICKS = 100;
 
         /// <summary>A Guard takes this fraction of the damage aimed at the ally it guards: 1 in GUARD_SHARE_DIVISOR (a half).</summary>
         public const int GUARD_SHARE_DIVISOR = 2;
@@ -47,6 +51,9 @@ namespace Autobattler.Simulation
 
         /// <summary>Rime Burst freezes every adjacent enemy for this many ticks (1.5 seconds).</summary>
         public const int RIME_BURST_FREEZE_TICKS = 30;
+
+        /// <summary>Quickening hastes every living ally its move heals for this many ticks (3 seconds).</summary>
+        public const int QUICKENING_HASTE_TICKS = 60;
 
         /// <summary>A hexed unit's armor and magic resist are divided by this (halved).</summary>
         public const int HEX_RESIST_DIVISOR = 2;

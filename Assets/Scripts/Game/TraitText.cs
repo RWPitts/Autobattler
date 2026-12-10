@@ -80,7 +80,7 @@ namespace Autobattler
                 ["trait.stormborn.full"] = new object[] { TraitRules.STORMBORN_ARC_EVERY, TraitRules.STORMBORN_ARC_PERCENT },
                 ["trait.feyborn.full"] = new object[] { Seconds(TraitRules.FEYBORN_CHARM_TICKS) },
                 ["trait.hollow.small"] = new object[] { TraitRules.HOLLOW_HEAL_PERCENT },
-                ["trait.hollow.full"] = new object[] { TraitRules.HOLLOW_SAVE_HEAL_PERCENT },
+                ["trait.hollow.full"] = new object[] { TraitRules.HOLLOW_VEIL_PERCENT },
                 ["trait.paladin.small"] = new object[] { TraitRules.PALADIN_SHIELD_PERCENT },
                 ["trait.paladin.full"] = new object[] { TraitRules.PALADIN_SHIELD_PERCENT },
                 ["trait.druid.small"] = new object[] { TraitRules.DRUID_THORNBUSH_HP_PERCENT },

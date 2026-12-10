@@ -500,8 +500,8 @@ ability.second_wind.name,Second Wind
 ability.line.second_wind,"heal the most-hurt ally and every ally next to it for {0}, and it casts at once when an ally falls"
 ability.lifeline.name,Lifeline
 ability.line.lifeline,heal itself and every ally in its lane for {0}
-ability.overflow.name,Overflow
-ability.line.overflow,heal itself and every ally in its lane for {0}; healing past full HP becomes a shield
+ability.quickening.name,Quickening
+ability.line.quickening,heal itself and every ally in its lane for {0}; every ally it heals attacks 30% faster for 3 s
 ability.choke.name,Choke
 ability.line.choke,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it and every enemy next to it for {1:0.#} s"
 ability.deep_roots.name,Deep Roots
@@ -621,6 +621,7 @@ gear.gale_charm.name,Gale Charm
 gear.stormglass_prism.name,Stormglass Prism
 gear.emberheart_aegis.name,Emberheart Aegis
 gear.war_banner.name,War Banner
+gear.mirrorblade.name,Mirrorblade
 gear.combined.iron_mail.iron_mail.name,Bulwark Plate
 gear.combined.iron_mail.iron_sword.name,Champion's Harness
 gear.combined.iron_mail.leech_charm.name,Vampire's Cuirass
@@ -669,6 +670,7 @@ gear.combined.whetstone.whetstone.name,Deathmark Hone
 gear.tag.masterwork,Masterwork
 gear.tag.ability,Ability piece
 gear.tag.combined,Combined
+gear.tag.once_a_fight,Once a fight
 gear.stat.attack_damage,+{0}% attack damage
 gear.stat.attack_speed,+{0}% attack speed
 gear.stat.crit_sooner,Crits come sooner (-{0} attacks)
@@ -690,6 +692,7 @@ gear.gale_charm.desc,"When its move fires, its target is pushed 1 cell back"
 gear.stormglass_prism.desc,"When its move fires, lightning arcs from its target to another enemy for {0} magic damage"
 gear.emberheart_aegis.desc,"When it gains a shield, enemies next to it Burn for {0} a pulse"
 gear.war_banner.desc,"At the start of the fight, allies in its lane attack faster for {2}s"
+gear.mirrorblade.desc,"When it lands a crit, the enemy nearest its target takes {0}% of that hit's damage"
 gear.no_effect.passive,No effect: passive move
 gear.no_effect.no_amount,No effect: move has no amount
 gear.sell,Sell +{0}g
@@ -719,7 +722,7 @@ trait.stormborn.full,"Every {0} attacks, lightning arcs to a second enemy for {1
 trait.feyborn.small,The first hit each would take is ignored
 trait.feyborn.full,That attacker is Charmed (can't attack or cast) for {0} s
 trait.hollow.small,They heal {0}% of max HP whenever any unit falls
-trait.hollow.full,"Once a fight, the first Hollow unit to fall lives at 1 HP and heals {0}%"
+trait.hollow.full,"Below half HP, Hollow units take {0}% less damage"
 trait.paladin.small,Paladins start the fight with a shield of {0}% of max HP
 trait.paladin.full,The ally right behind each Paladin gets a shield of {0}% of its own max HP
 trait.cleric.small,A Cleric move's overhealing becomes a shield on the healed ally

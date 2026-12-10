@@ -2,8 +2,8 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// What ability gear pieces do (see <see cref="GearEffect"/>), and the mana gear gives at the start of a fight. Every
-    /// mana change is told with a ManaChanged event; shields, statuses, pushes, arc damage and burns are queued and land with
-    /// the next tick's. The wearer's move power never raises these numbers: gear is not the move.
+    /// mana change is told with a ManaChanged event; shields, statuses, pushes, arc and splash damage and burns are queued and
+    /// land with the next tick's. The wearer's move power never raises these numbers: gear is not the move.
     /// </summary>
     internal static class GearEffects
     {
@@ -23,7 +23,8 @@ namespace Autobattler.Simulation
         /// Whether the effect has something to act on, and the unit it acts on besides the wearer (<paramref name="other"/>, null
         /// for an effect on the wearer alone or on several units). An effect on the target needs a living enemy target (a healer's
         /// cast on an ally gives it nothing to act on); an arc also needs an enemy in range of it, a nearest-ally effect a living
-        /// ally, and a burn an enemy next to the wearer. A piece that can't fire neither fires nor starts its cooldown.
+        /// ally, a burn an enemy next to the wearer, and a splash an enemy target (living or not) with another living enemy next to
+        /// it. A piece that can't fire neither fires nor starts its wait.
         /// </summary>
         public static bool CanFire(BattleState state, BattleUnit wearer, GearEffect effect, BattleUnit target, out BattleUnit other)
         {
@@ -45,12 +46,16 @@ namespace Autobattler.Simulation
                     return other != null;
                 case GearEffect.BurnAdjacentEnemies:
                     return HasAdjacentEnemy(state, wearer);
+                case GearEffect.SplashNearTarget:
+                    other = target != null && target.Team != wearer.Team ? SplashVictim(state, wearer, target) : null;
+                    return other != null;
                 default:
                     return true;
             }
         }
 
-        public static void Apply(BattleState state, PendingEffects pending, BattleUnit wearer, GearAbility ability, BattleUnit other)
+        /// <summary>Does what the piece does; <paramref name="cause"/> is the event that set it off (a splash takes its hit's damage and type).</summary>
+        public static void Apply(BattleState state, PendingEffects pending, BattleUnit wearer, GearAbility ability, BattleUnit other, BattleEvent cause)
         {
             switch (ability.Effect)
             {
@@ -90,6 +95,9 @@ namespace Autobattler.Simulation
                     break;
                 case GearEffect.HasteLane:
                     HasteLane(state, pending, wearer, ability.Ticks);
+                    break;
+                case GearEffect.SplashNearTarget:
+                    pending.AddSplash(wearer, other, cause.Amount * ability.Amount / 100, cause.DamageType);
                     break;
             }
         }
@@ -139,8 +147,19 @@ namespace Autobattler.Simulation
         /// <summary>The living enemy of the wearer nearest the target, other than the target, within ARC_RANGE of it; ties to the lowest id, null with none.</summary>
         internal static BattleUnit ArcVictim(BattleState state, BattleUnit wearer, BattleUnit target)
         {
+            return NearestEnemyBesides(state, wearer, target, SimulationRules.ARC_RANGE);
+        }
+
+        /// <summary>The living enemy of the wearer nearest the target, other than the target, within 1 cell of it; ties to the lowest id, null with none.</summary>
+        private static BattleUnit SplashVictim(BattleState state, BattleUnit wearer, BattleUnit target)
+        {
+            return NearestEnemyBesides(state, wearer, target, 1);
+        }
+
+        private static BattleUnit NearestEnemyBesides(BattleState state, BattleUnit wearer, BattleUnit target, int range)
+        {
             BattleUnit nearest = null;
-            int nearestDistance = SimulationRules.ARC_RANGE + 1;
+            int nearestDistance = range + 1;
             foreach (BattleUnit unit in state.Units)
             {
                 if (unit == target || !IsLivingEnemy(wearer, unit))

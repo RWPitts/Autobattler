@@ -12,7 +12,7 @@ namespace Autobattler.Simulation
         /// <summary>When a shield the caster gave breaks, the enemy that broke it is stunned for the rider's amount in ticks.</summary>
         ShieldBreakStun,
 
-        /// <summary>Healing past full HP becomes a shield instead.</summary>
-        OverflowShield
+        /// <summary>Every living ally the move heals attacks faster for a while (see <see cref="SimulationRules.QUICKENING_HASTE_TICKS"/>).</summary>
+        Quickening
     }
 }

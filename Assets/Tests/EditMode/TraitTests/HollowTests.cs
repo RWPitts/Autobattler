@@ -5,7 +5,7 @@ using static Autobattler.Simulation.Tests.TraitUnits;
 
 namespace Autobattler.Simulation.Tests
 {
-    /// <summary>Hollow: Hollow units heal whenever any unit falls; (4) once a fight, the first Hollow unit that would fall lives.</summary>
+    /// <summary>Hollow: Hollow units heal whenever any unit falls; (4) below half HP, they take a quarter less damage from hits.</summary>
     public class HollowTests
     {
         private const int HOLLOW = 0;
@@ -41,65 +41,36 @@ namespace Autobattler.Simulation.Tests
             Assert.That(EventsOf(result, BattleEventType.Healed), Is.Empty);
         }
 
-        /// <summary>A 50 HP Hollow unit in front of an enemy that hits for 100 every second (ticks 10, 30, ...); the other team A units are far away.</summary>
-        private static BattleResult HollowTakesBigHits(int fillers, params UnitPlacement[] extra)
+        /// <summary>A 100 HP Hollow unit in front of an enemy that hits for 20 every second (ticks 10, 30, ...); the other team A units are far away.</summary>
+        private static BattleResult HollowTakesHits(int fillers)
         {
-            UnitPlacement[] placements = new[] { Place(Unit("Shade", UnitOrigin.Hollow, maxHp: 50), 3, 2) }.Concat(extra).ToArray();
-            return Fight(TeamA(UnitOrigin.Hollow, fillers, placements), TeamOf(Place(ProtectionUnits.Hitter(100), 3, 3)));
+            return Fight(TeamA(UnitOrigin.Hollow, fillers, Place(Unit("Shade", UnitOrigin.Hollow, maxHp: 100), 3, 2)),
+                TeamOf(Place(ProtectionUnits.Hitter(20), 3, 3)));
+        }
+
+        private static int[] HitsTaken(BattleResult result)
+        {
+            return EventsOf(result, BattleEventType.Damaged, HOLLOW).Select(e => e.Amount).ToArray();
         }
 
         [Test]
-        public void FourHollowUnitsKeepTheFirstOneThatWouldFallUpOnce()
+        public void FourHollowUnitsTakeAQuarterLessFromHitsOnlyBelowHalfHpAndNeverSave()
         {
-            BattleResult result = HollowTakesBigHits(3);
+            BattleResult result = HollowTakesHits(3);
+            int veiled = 20 * (100 - TraitRules.HOLLOW_VEIL_PERCENT) / 100;
 
-            BattleEvent saved = EventsOf(result, BattleEventType.Saved).Single();
-
-            Assert.That(saved.Tick, Is.EqualTo(10));
-            Assert.That(saved.UnitId, Is.EqualTo(HOLLOW));
-            Assert.That(saved.OtherUnitId, Is.EqualTo(HOLLOW));
-            Assert.That(saved.Amount, Is.EqualTo(50 * TraitRules.HOLLOW_SAVE_HEAL_PERCENT / 100));
-            Assert.That(EventsOf(result, BattleEventType.Died, HOLLOW).Single().Tick, Is.EqualTo(30), "the save is once a fight");
-        }
-
-        [Test]
-        public void TheHollowSaveComesBeforeTheTeamsDeathWard()
-        {
-            BattleResult result = HollowTakesBigHits(3, Place(TestUnits.HighPriest(), 6, 0));
-            int ward = 1;
-
-            var saves = EventsOf(result, BattleEventType.Saved, HOLLOW).ToList();
-
-            Assert.That(saves.Select(e => e.Tick).Take(2), Is.EqualTo(new[] { 10, 30 }));
-            Assert.That(saves[0].OtherUnitId, Is.EqualTo(HOLLOW), "the Hollow save first");
-            Assert.That(saves[1].OtherUnitId, Is.EqualTo(ward), "the Death Ward was still ready");
-        }
-
-        [Test]
-        public void AHollowSaveDoesNotSetOffTheSavedUnitsWardGear()
-        {
-            // A Hollow High Priest: its own Death Ward saves it after the Hollow save does (ticks 10, then 30), and its gear fires
-            // when its ward saves someone. Only the ward's save sets it off.
-            var sigil = new GearPiece("gear.wardens_sigil.name", new GearAbility(GearTrigger.MoveFires, GearEffect.ShieldSelf, 80, 0, 0));
-            var priest = new UnitDefinition("Priest", 50, 1, attackRange: 6, critEvery: 0, passive: UnitPassive.DeathWard, passiveAmount: 10,
-                origin: UnitOrigin.Hollow);
-            BattleResult result = Fight(TeamA(UnitOrigin.Hollow, 3, Place(priest, 3, 2, gear: new[] { sigil })), TeamOf(Place(ProtectionUnits.Hitter(100), 3, 3)));
-
-            var saves = EventsOf(result, BattleEventType.Saved, HOLLOW).ToList();
-            var fired = EventsOf(result, BattleEventType.GearFired, HOLLOW).Select(e => e.Tick).ToList();
-
-            Assert.That(saves.Select(e => e.IsHollowSave), Is.EqualTo(new[] { true, false }));
-            Assert.That(fired, Has.No.Member(saves[0].Tick), "the Hollow save");
-            Assert.That(fired, Has.Member(saves[1].Tick), "the ward's own save");
-        }
-
-        [Test]
-        public void ThreeHollowUnitsSaveNobody()
-        {
-            BattleResult result = HollowTakesBigHits(2);
-
+            // 100 -> 80 -> 60 -> 40 at full hits; below half from then on: 40 -> 25 -> 10 -> falls.
+            Assert.That(HitsTaken(result), Is.EqualTo(new[] { 20, 20, 20, veiled, veiled, veiled }));
             Assert.That(EventsOf(result, BattleEventType.Saved), Is.Empty);
-            Assert.That(EventsOf(result, BattleEventType.Died, HOLLOW).Single().Tick, Is.EqualTo(10));
+            Assert.That(EventsOf(result, BattleEventType.Died, HOLLOW), Has.Count.EqualTo(1));
+        }
+
+        [Test]
+        public void ThreeHollowUnitsTakeFullHitsBelowHalfHp()
+        {
+            BattleResult result = HollowTakesHits(2);
+
+            Assert.That(HitsTaken(result), Is.EqualTo(new[] { 20, 20, 20, 20, 20 }));
         }
     }
 }

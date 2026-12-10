@@ -1466,6 +1466,15 @@
     white-space: normal;
 }
 
+.gear-line__tag {
+    margin: 0 0 0 8px;
+    padding: 0;
+    font-size: 15px;
+    color: var(--ink);
+    -unity-font-style: bold;
+    white-space: normal;
+}
+
 .gear-tooltip {
     position: absolute;
     width: 300px;

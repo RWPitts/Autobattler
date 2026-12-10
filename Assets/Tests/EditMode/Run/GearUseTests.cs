@@ -3,7 +3,11 @@ using NUnit.Framework;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The "does nothing on this unit" rule: move power on a move with no amount, starting mana and the mana-only ability pieces on a passive move, and a combined piece only when both its buffs do nothing.</summary>
+    /// <summary>
+    /// The "does nothing on this unit" rule: move power on a move with no amount, starting mana and the mana-only ability pieces
+    /// on a passive move, and a combined piece only when both its buffs do nothing. And the "Once a fight" tag: a "move fires"
+    /// piece on a passive that acts once a fight.
+    /// </summary>
     public class GearUseTests
     {
         private static readonly GearPiece Runestone = Normal(GearStat.MovePower);
@@ -12,6 +16,7 @@ namespace Autobattler.Run.Tests
         private static readonly GearPiece Bloodhorn = AbilityPiece(GearTrigger.LandsKill, GearEffect.GainHalfMana);
         private static readonly GearPiece Mirror = AbilityPiece(GearTrigger.FirstBelowHalfHp, GearEffect.FillMana);
         private static readonly GearPiece Lantern = AbilityPiece(GearTrigger.AdjacentAllyFalls, GearEffect.ShieldAndManaSelf);
+        private static readonly GearPiece Sigil = AbilityPiece(GearTrigger.MoveFires, GearEffect.ShieldSelf);
 
         private static readonly UnitDefinition Caster = Unit(new AbilityDefinition("Fireball", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 100)));
         private static readonly UnitDefinition Rooter = Unit(new AbilityDefinition("Entangle", AbilityTargeting.CurrentTarget, AbilityEffect.Root(40)));
@@ -73,6 +78,39 @@ namespace Autobattler.Run.Tests
         {
             Assert.That(GearUse.ReasonFor(GearStat.StartingMana, Guard), Is.EqualTo(GearNoEffect.PassiveMove));
             Assert.That(GearUse.ReasonFor(GearStat.AttackDamage, Guard), Is.EqualTo(GearNoEffect.None));
+        }
+
+        [TestCase(UnitPassive.Rage)]
+        [TestCase(UnitPassive.UndyingRage)]
+        [TestCase(UnitPassive.DeathWard)]
+        [TestCase(UnitPassive.GuardianSpirit)]
+        [TestCase(UnitPassive.RimBurst)]
+        [TestCase(UnitPassive.GlacialWall)]
+        [TestCase(UnitPassive.Flank)]
+        [TestCase(UnitPassive.Spearhead)]
+        public void AMoveFiresPieceOnAPassiveThatActsOnceAFightIsTaggedOnceAFight(UnitPassive passive)
+        {
+            Assert.That(GearUse.FiresOnceAFight(Sigil.Ability, Unit(null, passive)), Is.True);
+        }
+
+        [TestCase(UnitPassive.Permafrost)]
+        [TestCase(UnitPassive.Shatter)]
+        [TestCase(UnitPassive.ShadowFlank)]
+        [TestCase(UnitPassive.Guard)]
+        [TestCase(UnitPassive.Thorns)]
+        [TestCase(UnitPassive.Backstab)]
+        [TestCase(UnitPassive.Deadeye)]
+        [TestCase(UnitPassive.Pickpocket)]
+        public void AMoveFiresPieceOnAPassiveThatActsAgainIsNotTagged(UnitPassive passive)
+        {
+            Assert.That(GearUse.FiresOnceAFight(Sigil.Ability, Unit(null, passive)), Is.False);
+        }
+
+        [Test]
+        public void OnlyAMoveFiresPieceOnAPassiveIsTagged()
+        {
+            Assert.That(GearUse.FiresOnceAFight(Sigil.Ability, Caster), Is.False, "a cast fires again");
+            Assert.That(GearUse.FiresOnceAFight(Lantern.Ability, Unit(null, UnitPassive.Rage)), Is.False, "another trigger");
         }
 
         private static GearPiece Normal(GearStat stat)

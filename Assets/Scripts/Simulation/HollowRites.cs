@@ -2,8 +2,7 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// Hollow (2): whenever any unit falls (either team, grown units too), each living Hollow unit heals a share of its max HP.
-    /// (4): once a fight per team, the first Hollow unit that would fall lives at 1 HP and heals a bigger share. That save comes
-    /// before a Death Ward's, so the team's ward stays ready for the others.
+    /// (4): below half HP, a Hollow unit takes less damage from hits (see <see cref="ClassDamage"/>).
     /// </summary>
     internal static class HollowRites
     {
@@ -20,23 +19,11 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>True when the victim's team spends its Hollow save on this blow, which would make it fall: it must live at 1 HP.</summary>
-        public static bool TrySpendSave(BattleState state, BattleUnit victim)
+        /// <summary>The percent less a hit on the victim deals: Hollow (4) below half HP, else 0.</summary>
+        public static int TakenPercent(BattleState state, BattleUnit victim)
         {
-            int team = (int)victim.Team;
-            if (state.HollowSaveSpent[team] || !state.HasOriginTrait(victim, UnitOrigin.Hollow, TraitRules.ORIGIN_FULL))
-            {
-                return false;
-            }
-
-            state.HollowSaveSpent[team] = true;
-            return true;
-        }
-
-        /// <summary>The HP the save heals on top of the 1 HP, before healing cuts.</summary>
-        public static int SaveHeal(BattleUnit saved)
-        {
-            return saved.MaxHp * TraitRules.HOLLOW_SAVE_HEAL_PERCENT / 100;
+            bool belowHalf = victim.Hp * 2 < victim.MaxHp;
+            return belowHalf && state.HasOriginTrait(victim, UnitOrigin.Hollow, TraitRules.ORIGIN_FULL) ? TraitRules.HOLLOW_VEIL_PERCENT : 0;
         }
     }
 }

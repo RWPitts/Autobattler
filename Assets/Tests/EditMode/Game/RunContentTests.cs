@@ -37,6 +37,13 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void MirrorbladeIsAnAbilityPieceThatElitesAndTheMerchantCanOffer()
+        {
+            // Elite picks and the merchant draw their ability pieces from every ability piece in the run's gear (OfferRoller).
+            Assert.That(content.Gear.OfKind(GearKind.Ability).Exists(entry => entry.Id == "gear.mirrorblade.name"), Is.True);
+        }
+
+        [Test]
         public void ThereAreThreeNormalGroupsInEachStage()
         {
             foreach (GroupStage stage in Enum.GetValues(typeof(GroupStage)))

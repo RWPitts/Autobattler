@@ -126,16 +126,21 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void HealingPastFullHpWithTheOverflowRiderBecomesAShield()
+        public void TheQuickeningRiderHastesTheHealedAllyForThreeSeconds()
         {
             var mend = new AbilityDefinition("Mend", AbilityTargeting.MostHurtAlly, AbilityEffect.Heal(500));
             TeamSetup Allies(AbilityDefinition ability) => TeamOf(Place(Caster(ability), 6, 0), Hurt(3, 0));
 
-            BattleResult overflow = Fight(Allies(mend.WithRider(AbilityRider.OverflowShield, 0)), TeamOf(Place(TestUnits.Turret(), 0, 5)));
+            BattleResult quickening = Fight(Allies(mend.WithRider(AbilityRider.Quickening, 0)), TeamOf(Place(TestUnits.Turret(), 0, 5)));
             BattleResult plain = Fight(Allies(mend), TeamOf(Place(TestUnits.Turret(), 0, 5)));
 
-            Assert.That(ReachedAtFirstCast(overflow, BattleEventType.ShieldApplied), Is.EqualTo(new[] { 1 }));
-            Assert.That(ReachedAtFirstCast(plain, BattleEventType.ShieldApplied), Is.Empty);
+            int castTick = EventsOf(quickening, BattleEventType.Cast, 0).First().Tick;
+            BattleEvent haste = EventsOf(quickening, BattleEventType.StatusApplied, 1).Single(e => e.Tick == castTick);
+            Assert.That(haste.Status, Is.EqualTo(StatusKind.Haste));
+            Assert.That(haste.Amount, Is.EqualTo(SimulationRules.QUICKENING_HASTE_TICKS));
+            Assert.That(haste.OtherUnitId, Is.EqualTo(0));
+            Assert.That(ReachedAtFirstCast(quickening, BattleEventType.ShieldApplied), Is.Empty, "no shield from the rider any more");
+            Assert.That(ReachedAtFirstCast(plain, BattleEventType.StatusApplied), Is.Empty);
         }
     }
 }

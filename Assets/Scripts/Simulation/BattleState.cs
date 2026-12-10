@@ -34,9 +34,6 @@ namespace Autobattler.Simulation
         /// <summary>Seeded for the fight. No Phase 1 rule draws from it; random abilities will.</summary>
         public SeededRandom Random { get; }
 
-        /// <summary>Indexed by team: true once the team's Hollow (4) save has kept a unit up (see <see cref="HollowRites"/>).</summary>
-        public bool[] HollowSaveSpent { get; } = new bool[2];
-
         /// <summary>The team's traits, counted from its placements when the fight began.</summary>
         public TraitCounts TraitsOf(Team team)
         {

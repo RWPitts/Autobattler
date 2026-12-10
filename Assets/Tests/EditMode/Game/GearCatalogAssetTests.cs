@@ -7,7 +7,7 @@ using UnityEditor;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// Checks the GearCatalog asset: one stat piece per stat, stronger Masterwork amounts, the 12 ability pieces with their
+    /// Checks the GearCatalog asset: one stat piece per stat, stronger Masterwork amounts, the 13 ability pieces with their
     /// triggers and effects, and every name in Text.csv.
     /// </summary>
     public class GearCatalogAssetTests
@@ -31,6 +31,7 @@ namespace Autobattler.Tests
             { "gear.stormglass_prism.name", (GearTrigger.MoveFires, GearEffect.ArcFromTarget) },
             { "gear.emberheart_aegis.name", (GearTrigger.GainsShield, GearEffect.BurnAdjacentEnemies) },
             { "gear.war_banner.name", (GearTrigger.FightStart, GearEffect.HasteLane) },
+            { "gear.mirrorblade.name", (GearTrigger.LandsCrit, GearEffect.SplashNearTarget) },
         };
 
         private GearCatalogAsset asset;
@@ -80,7 +81,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void HasTheTwelveAbilityPiecesWithTheirTriggersAndEffects()
+        public void HasTheThirteenAbilityPiecesWithTheirTriggersAndEffects()
         {
             Assert.AreEqual(ABILITY_PIECES.Count, asset.AbilityPieces.Count);
             foreach (GearCatalogAsset.AbilityEntry entry in asset.AbilityPieces)
@@ -113,7 +114,8 @@ namespace Autobattler.Tests
         [TestCase("gear.stormglass_prism.name", 60, 0)]
         [TestCase("gear.emberheart_aegis.name", 15, 0)]
         [TestCase("gear.war_banner.name", 0, 80)]
-        public void TheLastFiveAbilityPiecesCarryTheirAmountsAndTicks(string id, int amount, int ticks)
+        [TestCase("gear.mirrorblade.name", 75, 0)]
+        public void TheLastSixAbilityPiecesCarryTheirAmountsAndTicks(string id, int amount, int ticks)
         {
             GearAbility ability = asset.ToPiece(id, false).Ability;
 

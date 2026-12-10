@@ -66,8 +66,8 @@ namespace Autobattler.Simulation
         /// <summary>Hollow (2): whenever any unit falls, each living Hollow unit heals this percent of its max HP.</summary>
         public const int HOLLOW_HEAL_PERCENT = 5;
 
-        /// <summary>Hollow (4): the Hollow unit saved at 1 HP then heals this percent of its max HP.</summary>
-        public const int HOLLOW_SAVE_HEAL_PERCENT = 25;
+        /// <summary>Hollow (4): below half HP, a Hollow unit takes this percent less damage from hits.</summary>
+        public const int HOLLOW_VEIL_PERCENT = 25;
 
         /// <summary>Paladin (2): each Paladin starts the fight with a shield of this percent of its max HP; (3) the ally behind it gets one of its own max HP too.</summary>
         public const int PALADIN_SHIELD_PERCENT = 15;

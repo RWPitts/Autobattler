@@ -3,9 +3,11 @@ namespace Autobattler.Simulation
     /// <summary>
     /// Fires ability gear pieces. <see cref="Check"/> runs at the end of every tick, after deaths resolve: it reads the
     /// tick's events in order, the ones it adds itself included, and fires each living wearer's pieces whose trigger
-    /// matches and whose cooldown is over; then the below-half-HP pieces. <see cref="CheckFightStart"/> fires the fight-start
-    /// pieces once, before the first tick. A piece's target is the cast's target for a cast, and the wearer's current target
-    /// for every other trigger. <see cref="GearEffects"/> applies what it does.
+    /// matches and whose wait is over; then the below-half-HP pieces. <see cref="CheckFightStart"/> fires the fight-start
+    /// pieces once, before the first tick. A piece's target is the cast's target for a cast, the unit hit for a crit, and the
+    /// wearer's current target for every other trigger. A piece its wearer's passive set off waits the passive time before it
+    /// can fire again; every other piece waits the cast time (see <see cref="SimulationRules.GEAR_CAST_WAIT_TICKS"/>).
+    /// <see cref="GearEffects"/> applies what it does.
     /// </summary>
     internal static class GearTriggers
     {
@@ -23,7 +25,7 @@ namespace Autobattler.Simulation
                 {
                     if (slot.Ability.Trigger == GearTrigger.FightStart)
                     {
-                        Fire(state, pending, wearer, slot, wearer.Target);
+                        Fire(state, pending, wearer, slot, wearer.Target, SimulationRules.GEAR_CAST_WAIT_TICKS, default);
                     }
                 }
             }
@@ -48,9 +50,10 @@ namespace Autobattler.Simulation
 
                     foreach (GearSlot slot in wearer.GearSlots)
                     {
-                        if (slot.IsReady(state.Tick) && Matches(state, wearer, slot.Ability.Trigger, battleEvent, out BattleUnit target))
+                        if (slot.IsReady(state.Tick) && Matches(state, wearer, slot.Ability.Trigger, battleEvent, out BattleUnit target, out bool byPassive))
                         {
-                            Fire(state, pending, wearer, slot, target);
+                            int waitTicks = byPassive ? SimulationRules.GEAR_PASSIVE_WAIT_TICKS : SimulationRules.GEAR_CAST_WAIT_TICKS;
+                            Fire(state, pending, wearer, slot, target, waitTicks, battleEvent);
                         }
                     }
                 }
@@ -72,17 +75,18 @@ namespace Autobattler.Simulation
                 {
                     if (slot.Ability.Trigger == GearTrigger.FirstBelowHalfHp && !slot.HasFired)
                     {
-                        Fire(state, pending, wearer, slot, wearer.Target);
+                        Fire(state, pending, wearer, slot, wearer.Target, SimulationRules.GEAR_CAST_WAIT_TICKS, default);
                     }
                 }
             }
         }
 
         /// <summary>
-        /// Fires the piece unless its effect has nothing to act on; then it neither fires nor starts its cooldown. An arc's
-        /// GearFired carries the jump from the target's cell to its victim's.
+        /// Fires the piece unless its effect has nothing to act on; then it neither fires nor starts its wait. An arc's
+        /// GearFired carries the jump from the target's cell to its victim's. <paramref name="cause"/> is the event that set the
+        /// piece off (default for a fight-start or below-half-HP piece).
         /// </summary>
-        private static void Fire(BattleState state, PendingEffects pending, BattleUnit wearer, GearSlot slot, BattleUnit target)
+        private static void Fire(BattleState state, PendingEffects pending, BattleUnit wearer, GearSlot slot, BattleUnit target, int waitTicks, BattleEvent cause)
         {
             GearEffect effect = slot.Ability.Effect;
             if (!GearEffects.CanFire(state, wearer, effect, target, out BattleUnit other))
@@ -90,16 +94,18 @@ namespace Autobattler.Simulation
                 return;
             }
 
-            slot.Fire(state.Tick);
+            slot.Fire(state.Tick, waitTicks);
             bool isArc = effect == GearEffect.ArcFromTarget;
             state.Emit(BattleEvent.GearFired(state.Tick, wearer.Id, other?.Id ?? BattleEvent.NO_UNIT, slot.Index,
                 isArc ? target.Cell : default, isArc ? other.Cell : default));
-            GearEffects.Apply(state, pending, wearer, slot.Ability, other);
+            GearEffects.Apply(state, pending, wearer, slot.Ability, other, cause);
         }
 
-        private static bool Matches(BattleState state, BattleUnit wearer, GearTrigger trigger, BattleEvent battleEvent, out BattleUnit target)
+        /// <summary>Whether the event sets off the trigger; <paramref name="byPassive"/> is true when the wearer's passive acting did.</summary>
+        private static bool Matches(BattleState state, BattleUnit wearer, GearTrigger trigger, BattleEvent battleEvent, out BattleUnit target, out bool byPassive)
         {
             target = wearer.Target;
+            byPassive = false;
             switch (trigger)
             {
                 case GearTrigger.MoveFires:
@@ -109,13 +115,22 @@ namespace Autobattler.Simulation
                         return true;
                     }
 
-                    return PassiveActed(wearer, battleEvent);
+                    byPassive = PassiveActed(wearer, battleEvent);
+                    return byPassive;
                 case GearTrigger.LandsKill:
                     return battleEvent.Type == BattleEventType.Died && state.Units[battleEvent.UnitId].KilledBy == wearer;
                 case GearTrigger.AdjacentAllyFalls:
                     return battleEvent.Type == BattleEventType.Died && IsAdjacentAlly(wearer, state.Units[battleEvent.UnitId]);
                 case GearTrigger.GainsShield:
                     return battleEvent.Type == BattleEventType.ShieldApplied && battleEvent.UnitId == wearer.Id;
+                case GearTrigger.LandsCrit:
+                    if (battleEvent.Type == BattleEventType.Damaged && battleEvent.IsCrit && battleEvent.OtherUnitId == wearer.Id)
+                    {
+                        target = state.Units[battleEvent.UnitId];
+                        return true;
+                    }
+
+                    return false;
                 default:
                     return false;
             }
@@ -145,7 +160,7 @@ namespace Autobattler.Simulation
 
             if (PassiveFamily.Wards(passive))
             {
-                return e.Type == BattleEventType.Saved && e.OtherUnitId == wearer.Id && !e.IsHollowSave;
+                return e.Type == BattleEventType.Saved && e.OtherUnitId == wearer.Id;
             }
 
             if (PassiveFamily.Rages(passive))

@@ -40,6 +40,12 @@ namespace Autobattler.Simulation
         BurnAdjacentEnemies,
 
         /// <summary>Every living ally in the wearer's column, the wearer included, is hasted for Ticks.</summary>
-        HasteLane
+        HasteLane,
+
+        /// <summary>
+        /// The nearest other living enemy within 1 cell of the target (ties to the lowest id) takes Amount percent of the damage
+        /// of the hit that set the piece off, of the same damage type. It is not a hit (see <see cref="PendingEffects.AddSplash"/>).
+        /// </summary>
+        SplashNearTarget
     }
 }

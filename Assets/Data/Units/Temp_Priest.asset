@@ -93,7 +93,7 @@ MonoBehaviour:
       passive: 0
       passiveAmount: 0
     mastered:
-      nameKey: ability.overflow.name
+      nameKey: ability.quickening.name
       targeting: 8
       effects:
       - kind: 1
@@ -106,7 +106,7 @@ MonoBehaviour:
       recastOnKill: 0
       rider: 2
       riderAmount: 0
-      lineKey: ability.line.overflow
+      lineKey: ability.line.quickening
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.stacked_lane

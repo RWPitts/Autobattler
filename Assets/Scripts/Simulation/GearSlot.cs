@@ -28,11 +28,11 @@ namespace Autobattler.Simulation
             return tick >= readyTick;
         }
 
-        /// <summary>Marks the piece fired at <paramref name="tick"/>: it waits <see cref="SimulationRules.GEAR_COOLDOWN_TICKS"/> before it can fire again.</summary>
-        public void Fire(int tick)
+        /// <summary>Marks the piece fired at <paramref name="tick"/>: it waits <paramref name="waitTicks"/> before it can fire again.</summary>
+        public void Fire(int tick, int waitTicks)
         {
             HasFired = true;
-            readyTick = tick + SimulationRules.GEAR_COOLDOWN_TICKS;
+            readyTick = tick + waitTicks;
         }
 
         /// <summary>A slot for each ability piece in <paramref name="gear"/>, in gear order.</summary>

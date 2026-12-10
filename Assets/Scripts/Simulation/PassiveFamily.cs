@@ -4,7 +4,7 @@ namespace Autobattler.Simulation
     /// Which passives share a rule. A promotion branch keeps its base passive's rule unless its line replaces it, so each
     /// base rule asks "is this passive one of these?" here instead of naming one passive.
     /// </summary>
-    internal static class PassiveFamily
+    public static class PassiveFamily
     {
         /// <summary>Double damage on a target attacking some other unit.</summary>
         public static bool Backstabs(UnitPassive passive)

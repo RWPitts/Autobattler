@@ -14,19 +14,19 @@ namespace Autobattler.Simulation.Tests
         private const int OTHER = 2;
 
         /// <summary>Its first attack (tick 10) fills its mana, and it heals the most-hurt ally at its next action (tick 30).</summary>
-        private static UnitDefinition Mender(bool hasOverflowRider = false)
+        private static UnitDefinition Mender(bool hasQuickeningRider = false)
         {
             var mend = new AbilityDefinition("Mend", AbilityTargeting.MostHurtAlly, AbilityEffect.Heal(HEAL));
-            return ClassUnit("Mender", ClassIds.CLERIC, ability: hasOverflowRider ? mend.WithRider(AbilityRider.OverflowShield, 0) : mend, maxMana: 10);
+            return ClassUnit("Mender", ClassIds.CLERIC, ability: hasQuickeningRider ? mend.WithRider(AbilityRider.Quickening, 0) : mend, maxMana: 10);
         }
 
         /// <summary>
         /// The Mender heals the patient (50 of 100 HP, in front, so it wins the tie with the other ally) for 200, 150 past full. The
         /// other ally is at 500 of 1000 HP.
         /// </summary>
-        private static BattleResult MenderHeals(int fillers, bool hasOverflowRider = false)
+        private static BattleResult MenderHeals(int fillers, bool hasQuickeningRider = false)
         {
-            TeamSetup teamA = ClassTeam(ClassIds.CLERIC, fillers, Place(Mender(hasOverflowRider), 3, 1),
+            TeamSetup teamA = ClassTeam(ClassIds.CLERIC, fillers, Place(Mender(hasQuickeningRider), 3, 1),
                 Place(ClassUnit("Patient", UnitDefinition.NO_CLASS, maxHp: 100), 4, 2).StartingAtHalfHp(),
                 Place(ClassUnit("Other", UnitDefinition.NO_CLASS, maxHp: 1000), 5, 0).StartingAtHalfHp());
             return Fight(teamA, TeamOf(Place(Idle("Foe"), 3, 5)));
@@ -61,9 +61,9 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void AnOverflowRiderShieldsOnceWithoutTheTraitAddingAnother()
+        public void TwoClericsShieldTheOverhealOfAMoveWithTheQuickeningRider()
         {
-            BattleResult result = MenderHeals(1, hasOverflowRider: true);
+            BattleResult result = MenderHeals(1, hasQuickeningRider: true);
             BattleEvent heal = FirstHeal(result);
 
             BattleEvent shield = EventsOf(result, BattleEventType.ShieldApplied, PATIENT).Single(e => e.Tick == heal.Tick);

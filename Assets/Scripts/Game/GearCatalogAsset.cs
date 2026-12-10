@@ -48,13 +48,13 @@ namespace Autobattler
             [SerializeField, Tooltip("The piece's picture on gear cards, chips and slots.")]
             private Sprite picture;
 
-            [SerializeField, Tooltip("When the piece fires. After firing it waits 2 seconds before it can fire again.")]
+            [SerializeField, Tooltip("When the piece fires. After firing it waits 2 seconds before it can fire again, or 5 seconds when its wearer's passive acting set it off.")]
             private GearTrigger trigger;
 
             [SerializeField, Tooltip("What the piece does when it fires; it never changes the wearer's move.")]
             private GearEffect effect;
 
-            [SerializeField, Min(0), Tooltip("DrainTargetMana, NearestAllyGainsMana: the mana (flat). ShieldSelf, ShieldAndManaSelf: the shield at rank 1. ArcFromTarget: the arc's magic damage at rank 1. BurnAdjacentEnemies: the burn's magic damage per pulse at rank 1. Rank 1 amounts scale with the wearer's rank. Unused by the other effects.")]
+            [SerializeField, Min(0), Tooltip("DrainTargetMana, NearestAllyGainsMana: the mana (flat). ShieldSelf, ShieldAndManaSelf: the shield at rank 1. ArcFromTarget: the arc's magic damage at rank 1. BurnAdjacentEnemies: the burn's magic damage per pulse at rank 1. Rank 1 amounts scale with the wearer's rank. SplashNearTarget: the percent of the crit's damage the splash deals (not scaled by rank). Unused by the other effects.")]
             private int amount;
 
             [SerializeField, Min(0), Tooltip("ShieldAndManaSelf only: the mana the wearer gains (flat).")]

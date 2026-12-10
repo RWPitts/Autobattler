@@ -9,7 +9,7 @@ namespace Autobattler.Simulation
     /// included), then all healing, then all shields, then all statuses, poisons and burns. Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
-    /// Feyborn unit may ignore the hit, a Hollow unit may be saved, and a hit chills (Frostborn) or burns (Emberborn). The class
+    /// Feyborn unit may ignore the hit and a hit chills (Frostborn) or burns (Emberborn). The class
     /// traits change a hit's base damage when it is queued (see <see cref="ClassDamage"/>), a Rogue's killing blow stealths it, and
     /// a Cleric's move overflow shields (see <see cref="ClericGrace"/>).
     /// </summary>
@@ -40,6 +40,16 @@ namespace Autobattler.Simulation
         {
             int amount = MitigatedDamage(victim, ClassDamage.Adjust(state, source, victim, baseDamage), type, isCrit, halvesArmor);
             damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false));
+        }
+
+        /// <summary>
+        /// Queues a Mirrorblade's splash: <paramref name="baseDamage"/> cut by the victim's armor or magic resist, never a crit. It
+        /// is not a hit: no class trait changes it, and it gives no mana and sets off no Guard, Thorns or on-hit passive.
+        /// </summary>
+        public void AddSplash(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type)
+        {
+            int amount = MitigatedDamage(victim, baseDamage, type, false);
+            damages.Add(new DamageEntry(source, victim, amount, false, type, false, false, false, false, false, false, isSplash: true));
         }
 
         /// <summary>Queues the poison on a victim; it starts when the tick's statuses land and replaces any poison already there.</summary>
@@ -168,7 +178,7 @@ namespace Autobattler.Simulation
         private void Land(DamageEntry entry)
         {
             BattleUnit victim = entry.Victim;
-            bool isHit = !entry.IsThorns && !entry.IsPulse;
+            bool isHit = entry.IsHit;
             if (isHit && FeybornGlamour.TryIgnore(state, this, entry.Source, victim, entry.Amount))
             {
                 return;
@@ -213,8 +223,8 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Hurts one unit: its shield takes what it can, then HP; a ready Hollow (4) save, else a Death Ward (or Undying Rage), turns
-        /// a fatal blow into 1 HP and a heal.
+        /// Hurts one unit: its shield takes what it can, then HP; a ready Death Ward (or Undying Rage) turns a fatal blow into 1 HP
+        /// and a heal.
         /// </summary>
         private void Hurt(DamageEntry entry, BattleUnit target, int amount)
         {
@@ -222,16 +232,15 @@ namespace Autobattler.Simulation
             int lostHp = amount - absorbed;
 
             bool wouldFall = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0;
-            bool hollowSave = wouldFall && HollowRites.TrySpendSave(state, target);
-            BattleUnit ward = wouldFall && !hollowSave ? DeathWards.TrySpend(state, target) : null;
-            if (ward != null || hollowSave)
+            BattleUnit ward = wouldFall ? DeathWards.TrySpend(state, target) : null;
+            if (ward != null)
             {
                 lostHp = target.Hp - 1;
             }
 
             bool wasUp = target.Hp > 0;
             target.Hp -= lostHp;
-            if (!entry.IsPulse)
+            if (!entry.IsPulse && !entry.IsSplash)
             {
                 target.GainMana(SimulationRules.MANA_PER_HIT);
             }
@@ -239,13 +248,7 @@ namespace Autobattler.Simulation
             state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
                 entry.IsThorns, entry.IsExecute, entry.IsPoison, entry.IsBurn));
 
-            if (hollowSave)
-            {
-                int healed = Math.Min(HealingReceived(target, HollowRites.SaveHeal(target)), target.MaxHp - target.Hp);
-                target.Hp += healed;
-                state.Emit(BattleEvent.Saved(state.Tick, target.Id, target.Id, healed, isHollowSave: true));
-            }
-            else if (ward != null)
+            if (ward != null)
             {
                 int healed = Math.Min(HealingReceived(target, ward.PassiveAmount), target.MaxHp - target.Hp);
                 target.Hp += healed;
@@ -257,7 +260,7 @@ namespace Autobattler.Simulation
             {
                 target.KilledBy ??= entry.Source;
                 StealOnKill(entry, target);
-                if (!entry.IsThorns && !entry.IsPulse)
+                if (entry.IsHit)
                 {
                     RogueAmbush.OnKillingBlow(state, this, entry.Source, target);
                 }
@@ -282,11 +285,11 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// A Cutpurse that lands the killing blow of a basic attack or a cast steals gold, and so does each Gang Up next to the
-        /// ally that landed it. Thorns, poison and burns are not blows anyone lands.
+        /// ally that landed it. Thorns, poison, burns and splashes are not blows anyone lands.
         /// </summary>
         private void StealOnKill(DamageEntry entry, BattleUnit victim)
         {
-            if (entry.IsThorns || entry.IsPulse)
+            if (!entry.IsHit)
             {
                 return;
             }
@@ -429,27 +432,24 @@ namespace Autobattler.Simulation
                 }
 
                 int overflow = received - Math.Max(restored, 0);
-                if (!ShieldOverflow(entry, overflow) && entry.IsMove)
+                if (entry.IsMove)
                 {
                     ClericGrace.OnMoveOverflow(state, this, entry.Source, entry.Target, overflow);
+                    Quicken(entry);
                 }
             }
 
             heals.Clear();
         }
 
-        /// <summary>Healing past full HP from a move with the overflow rider becomes a shield from the healer; true when it did.</summary>
-        private bool ShieldOverflow(HealEntry entry, int overflow)
+        /// <summary>A move with the Quickening rider hastes the living ally it healed; the haste lands with the tick's statuses.</summary>
+        private void Quicken(HealEntry entry)
         {
             AbilityDefinition ability = entry.Source.Ability;
-            if (overflow > 0 && entry.Target.Hp > 0 && ability != null && ability.Rider == AbilityRider.OverflowShield)
+            if (entry.Target.Hp > 0 && entry.Target.Team == entry.Source.Team && ability != null && ability.Rider == AbilityRider.Quickening)
             {
-                entry.Target.AddShield(overflow, state.Tick, entry.Source);
-                state.Emit(BattleEvent.ShieldApplied(state.Tick, entry.Target.Id, entry.Source.Id, overflow));
-                return true;
+                AddStatus(entry.Source, entry.Target, StatusKind.Haste, SimulationRules.QUICKENING_HASTE_TICKS);
             }
-
-            return false;
         }
 
         /// <summary>Healing a unit receives: halved once while it is poisoned, withered or under a healing cut. Shields are not healing and are never halved.</summary>
@@ -547,7 +547,7 @@ namespace Autobattler.Simulation
         private readonly struct DamageEntry
         {
             public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
-                bool isExecute, bool isPoison, bool isBurn = false)
+                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false)
             {
                 Source = source;
                 Victim = victim;
@@ -561,6 +561,7 @@ namespace Autobattler.Simulation
                 IsExecute = isExecute;
                 IsPoison = isPoison;
                 IsBurn = isBurn;
+                IsSplash = isSplash;
             }
 
             public BattleUnit Source { get; }
@@ -576,8 +577,14 @@ namespace Autobattler.Simulation
             public bool IsPoison { get; }
             public bool IsBurn { get; }
 
+            /// <summary>A Mirrorblade's splash: not a hit.</summary>
+            public bool IsSplash { get; }
+
             /// <summary>A poison or burn pulse: not a hit.</summary>
             public bool IsPulse => IsPoison || IsBurn;
+
+            /// <summary>An attack or move hit: not Thorns, a pulse or a splash.</summary>
+            public bool IsHit => !IsThorns && !IsPulse && !IsSplash;
         }
 
         private readonly struct HealEntry

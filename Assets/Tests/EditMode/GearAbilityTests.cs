@@ -8,9 +8,10 @@ using static Autobattler.Simulation.Tests.TestSupport;
 namespace Autobattler.Simulation.Tests
 {
     /// <summary>
-    /// Ability gear: each of the 12 pieces, each trigger (a cast, a Guard guarding, Thorns hitting back, a kill, an
-    /// adjacent ally falling, first below half HP, gaining a shield, the fight starting), the 2 second cooldown, the GearFired
-    /// and ManaChanged events, and the engine pieces the last five brought: wither, push, arc, burn and haste.
+    /// Ability gear: each of the 13 pieces, each trigger (a cast, a Guard guarding, Thorns hitting back, a kill, an
+    /// adjacent ally falling, first below half HP, gaining a shield, the fight starting, a crit), the 2 second wait after a
+    /// cast and the 5 second wait after a passive, the GearFired and ManaChanged events, and the engine pieces the last six
+    /// brought: wither, push, arc, burn, haste and the Mirrorblade's splash.
     /// </summary>
     public class GearAbilityTests
     {
@@ -30,6 +31,7 @@ namespace Autobattler.Simulation.Tests
         private static readonly GearPiece PRISM = Ability("gear.stormglass_prism.name", GearTrigger.MoveFires, GearEffect.ArcFromTarget, amount: 60);
         private static readonly GearPiece AEGIS = Ability("gear.emberheart_aegis.name", GearTrigger.GainsShield, GearEffect.BurnAdjacentEnemies, amount: 15);
         private static readonly GearPiece BANNER = Ability("gear.war_banner.name", GearTrigger.FightStart, GearEffect.HasteLane, ticks: 80);
+        private static readonly GearPiece MIRRORBLADE = Ability("gear.mirrorblade.name", GearTrigger.LandsCrit, GearEffect.SplashNearTarget, amount: 75);
 
         private static GearPiece Ability(string id, GearTrigger trigger, GearEffect effect, int amount = 0, int mana = 0, int ticks = 0)
         {
@@ -274,11 +276,145 @@ namespace Autobattler.Simulation.Tests
             Assert.That(firedTicks.All(castTicks.Contains), Is.True);
             for (int i = 1; i < firedTicks.Count; i++)
             {
-                Assert.That(firedTicks[i] - firedTicks[i - 1], Is.GreaterThanOrEqualTo(SimulationRules.GEAR_COOLDOWN_TICKS));
+                Assert.That(firedTicks[i] - firedTicks[i - 1], Is.GreaterThanOrEqualTo(SimulationRules.GEAR_CAST_WAIT_TICKS));
             }
 
-            Assert.That(castTicks.Any(tick => tick > firedTicks[0] && tick < firedTicks[0] + SimulationRules.GEAR_COOLDOWN_TICKS), Is.True,
+            Assert.That(castTicks.Any(tick => tick > firedTicks[0] && tick < firedTicks[0] + SimulationRules.GEAR_CAST_WAIT_TICKS), Is.True,
                 "a cast inside the cooldown did not fire it");
+        }
+
+        /// <summary>At each tick, emits the event and checks the gear; the ticks at which the wearer's gear fired.</summary>
+        private static List<int> FiredTicks(BattleState state, PendingEffects pending, int wearer, Func<int, BattleEvent> eventAt, params int[] ticks)
+        {
+            var fired = new List<int>();
+            foreach (int tick in ticks)
+            {
+                state.Tick = tick;
+                int from = state.Events.Count;
+                state.Emit(eventAt(tick));
+                GearTriggers.Check(state, pending, from);
+                if (state.Events.Skip(from).Any(e => e.Type == BattleEventType.GearFired && e.UnitId == wearer))
+                {
+                    fired.Add(tick);
+                }
+            }
+
+            return fired;
+        }
+
+        [Test]
+        public void APieceACastSetsOffWaitsTwoSeconds()
+        {
+            var state = new BattleState(1, TeamOf(Place(Caster(), 3, 1, gear: Gear(SIGIL))), TeamOf(Place(Gatherer(), 3, 4)));
+            int wait = SimulationRules.GEAR_CAST_WAIT_TICKS;
+
+            List<int> fired = FiredTicks(state, new PendingEffects(state), 0, tick => BattleEvent.Cast(tick, 0, 1), 0, wait - 1, wait);
+
+            Assert.That(wait, Is.EqualTo(40));
+            Assert.That(fired, Is.EqualTo(new[] { 0, wait }));
+        }
+
+        [Test]
+        public void APieceItsWearersPassiveSetsOffWaitsFiveSeconds()
+        {
+            var state = new BattleState(1, TeamOf(Place(Thorny(), 3, 2, gear: Gear(SIGIL))), TeamOf(Place(Gatherer(), 3, 3)));
+            int wait = SimulationRules.GEAR_PASSIVE_WAIT_TICKS;
+
+            List<int> fired = FiredTicks(state, new PendingEffects(state), 0,
+                tick => BattleEvent.Damaged(tick, 1, 0, 5, false, DamageType.Physical, isThorns: true), 0, SimulationRules.GEAR_CAST_WAIT_TICKS, wait - 1, wait);
+
+            Assert.That(wait, Is.EqualTo(100));
+            Assert.That(fired, Is.EqualTo(new[] { 0, wait }));
+        }
+
+        [Test]
+        public void LandsCritFiresOnTheWearersCritOnly()
+        {
+            // The wearer 0 and its ally 1 both hit enemy 2; enemy 3 stands next to it.
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1, gear: Gear(MIRRORBLADE)), Place(Gatherer(), 2, 1)),
+                TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 4, 4)));
+            var pending = new PendingEffects(state);
+
+            List<int> plain = FiredTicks(state, pending, 0, tick => BattleEvent.Damaged(tick, 2, 0, 40, false, DamageType.Physical), 0);
+            List<int> allysCrit = FiredTicks(state, pending, 0, tick => BattleEvent.Damaged(tick, 2, 1, 40, true, DamageType.Physical), 1);
+            List<int> ownCrit = FiredTicks(state, pending, 0, tick => BattleEvent.Damaged(tick, 2, 0, 40, true, DamageType.Physical), 2);
+
+            Assert.That(plain, Is.Empty, "not a crit");
+            Assert.That(allysCrit, Is.Empty, "an ally's crit");
+            Assert.That(ownCrit, Is.EqualTo(new[] { 2 }));
+            Assert.That(EventsAt(state, BattleEventType.GearFired).Single().OtherUnitId, Is.EqualTo(3), "the enemy next to the unit it hit");
+        }
+
+        [Test]
+        public void MirrorbladeSplashIsNotAHit()
+        {
+            // From the target 1, unit 2 (Bramble Hide, behind the Guard) and the Guard 3 are both 1 cell away: the splash takes the
+            // lower id. Unit 4 is 2 cells from the target, out of reach.
+            var bramble = new UnitDefinition("Bramble", TestUnits.BIG_HP, 1, attackRange: 6, critEvery: 0, passive: UnitPassive.BrambleHide, passiveAmount: 10);
+            TeamSetup teamB = TeamOf(Place(Gatherer(), 3, 3), Place(bramble, 4, 4), Place(Guard(), 4, 3), Place(Gatherer(), 1, 3));
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1, gear: Gear(MIRRORBLADE))), teamB);
+            var pending = new PendingEffects(state);
+
+            state.Emit(BattleEvent.Damaged(0, 1, 0, 40, true, DamageType.Magic));
+            GearTriggers.Check(state, pending, 0);
+            state.Tick = 1;
+            int afterCrit = state.Events.Count;
+            pending.ApplyAll();
+
+            BattleEvent splash = EventsAt(state, BattleEventType.Damaged, 2).Single();
+            Assert.That(EventsAt(state, BattleEventType.GearFired).Single().OtherUnitId, Is.EqualTo(2));
+            Assert.That(splash.Amount, Is.EqualTo(40 * 75 / 100));
+            Assert.That(splash.DamageType, Is.EqualTo(DamageType.Magic), "the crit's damage type");
+            Assert.That(splash.OtherUnitId, Is.EqualTo(0));
+            Assert.That(splash.IsCrit, Is.False, "no crit");
+            Assert.That(EventsAt(state, BattleEventType.Guarded), Is.Empty, "no Guard");
+            Assert.That(EventsAt(state, BattleEventType.Damaged, 0), Is.Empty, "no Thorns");
+            Assert.That(EventsAt(state, BattleEventType.Damaged, 4), Is.Empty);
+            Assert.That(state.Units[2].Mana, Is.EqualTo(0), "no mana for the victim");
+            Assert.That(state.Units[0].Mana, Is.EqualTo(0), "no mana for the wearer");
+
+            state.Tick = 1 + SimulationRules.GEAR_CAST_WAIT_TICKS;
+            GearTriggers.Check(state, pending, afterCrit);
+            Assert.That(EventsAt(state, BattleEventType.GearFired), Has.Count.EqualTo(1), "the splash sets off no gear");
+        }
+
+        [Test]
+        public void MirrorbladeWithNoEnemyNextToTheTargetDoesNotFireNorStartItsWait()
+        {
+            // Enemy 2 stands 2 cells from the target.
+            var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1, gear: Gear(MIRRORBLADE))), TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 3, 5)));
+            var pending = new PendingEffects(state);
+
+            state.Emit(BattleEvent.Damaged(0, 1, 0, 40, true, DamageType.Physical));
+            GearTriggers.Check(state, pending, 0);
+            Assert.That(EventsAt(state, BattleEventType.GearFired), Is.Empty);
+
+            state.Grid.Move(state.Units[2], new Cell(4, 4));
+            int afterFirstCrit = state.Events.Count;
+            state.Emit(BattleEvent.Damaged(0, 1, 0, 40, true, DamageType.Physical));
+            GearTriggers.Check(state, pending, afterFirstCrit);
+
+            Assert.That(EventsAt(state, BattleEventType.GearFired).Single().OtherUnitId, Is.EqualTo(2), "no wait was started");
+        }
+
+        [Test]
+        public void ARoguesFirstAttackCritSetsOffTheMirrorblade()
+        {
+            // Two Rogues: the Shiv's first attack on the first enemy (tick 10) crits for 150; the second enemy stands next to it.
+            UnitDefinition shiv = TraitUnits.ClassUnit("Shiv", ClassIds.ROGUE, damage: 100, attackRange: 1);
+            TeamSetup rogues = TraitUnits.ClassTeam(ClassIds.ROGUE, 1, Place(shiv, 3, 2, gear: Gear(MIRRORBLADE)));
+            BattleResult result = Fight(rogues, TeamOf(Place(TraitUnits.Idle("First", maxHp: 250), 3, 3), Place(TraitUnits.Idle("Second"), 4, 3)));
+
+            BattleEvent crit = EventsOf(result, BattleEventType.Damaged, 2).First(e => e.OtherUnitId == 0);
+            BattleEvent fired = EventsOf(result, BattleEventType.GearFired, 0).First();
+            BattleEvent splash = EventsOf(result, BattleEventType.Damaged, 3).First(e => e.OtherUnitId == 0);
+
+            Assert.That(crit.IsCrit, Is.True);
+            Assert.That(fired.Tick, Is.EqualTo(crit.Tick));
+            Assert.That(fired.OtherUnitId, Is.EqualTo(3));
+            Assert.That(splash.Tick, Is.EqualTo(crit.Tick + 1));
+            Assert.That(splash.Amount, Is.EqualTo(crit.Amount * 75 / 100));
+            Assert.That(splash.IsCrit, Is.False);
         }
 
         [Test]

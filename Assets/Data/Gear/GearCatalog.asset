@@ -143,3 +143,10 @@ MonoBehaviour:
     amount: 0
     mana: 0
     ticks: 80
+  - nameKey: gear.mirrorblade.name
+    picture: {fileID: 21300000, guid: 8cbd26bddca345f09c5039885fbc1882, type: 3}
+    trigger: 6
+    effect: 12
+    amount: 75
+    mana: 0
+    ticks: 0

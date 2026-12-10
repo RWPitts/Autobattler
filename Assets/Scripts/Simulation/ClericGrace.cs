@@ -3,8 +3,7 @@ namespace Autobattler.Simulation
     /// <summary>
     /// Cleric (2): healing past full HP from a Cleric's move becomes a shield on the healed ally, from the Cleric. (3): the same
     /// overflow also heals the next most-hurt living ally at once, and that heal overflows no further. Aura, lifesteal and gear
-    /// heals are not the move. A move whose overflow rider already shielded (see <see cref="AbilityRider.OverflowShield"/>) gets
-    /// nothing more from here.
+    /// heals are not the move.
     /// </summary>
     internal static class ClericGrace
     {

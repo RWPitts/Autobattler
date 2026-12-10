@@ -19,6 +19,9 @@ namespace Autobattler.Simulation
         GainsShield,
 
         /// <summary>The fight starts; once a fight, landing with tick 0's effects.</summary>
-        FightStart
+        FightStart,
+
+        /// <summary>The wearer lands a crit (a Rogue's first-attack crit included); the piece's target is the unit it hit.</summary>
+        LandsCrit
     }
 }
