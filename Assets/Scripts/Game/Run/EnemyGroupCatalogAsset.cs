@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Run;
 using UnityEngine;
 
@@ -16,12 +17,15 @@ namespace Autobattler
         [SerializeField, Tooltip("Every enemy group of the Act. The order is part of the rules: the same run seed gives the same map only while it stays the same.")]
         private List<EnemyGroupAsset> groups = new List<EnemyGroupAsset>();
 
+        [SerializeField, Tooltip("Authored fights used by the first-run tutorial.")]
+        private List<EnemyGroupAsset> tutorialGroups = new List<EnemyGroupAsset>();
+
         public IReadOnlyList<EnemyGroupAsset> Groups => groups;
 
         public EnemyGroupCatalog BuildCatalog()
         {
             var plain = new List<EnemyGroup>(groups.Count);
-            foreach (EnemyGroupAsset group in groups)
+            foreach (EnemyGroupAsset group in groups.Concat(tutorialGroups))
             {
                 if (group == null)
                 {
@@ -38,7 +42,7 @@ namespace Autobattler
         /// <exception cref="KeyNotFoundException">No group has this id.</exception>
         public EnemyGroupAsset Get(string id)
         {
-            foreach (EnemyGroupAsset group in groups)
+            foreach (EnemyGroupAsset group in groups.Concat(tutorialGroups))
             {
                 if (group != null && group.Id == id)
                 {

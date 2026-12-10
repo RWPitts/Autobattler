@@ -109,7 +109,8 @@ start.new_run,New Run
 start.continue,Continue
 start.save_invalid,Your saved run could not be loaded. You can start a new run.
 start.save_old,Your saved run is from an older version of the game and cannot continue. Start a new run to play.
-confirm.new_run,Start a new run? Your saved run will be lost.
+confirm.new_run.title,Start a new run?
+confirm.new_run,Starting over deletes your saved run.
 confirm.new_run.yes,New Run
 common.cancel,Cancel
 map.stops_to_boss,{0} stops to the boss
@@ -217,11 +218,14 @@ pause.title,Paused
 pause.resume,Resume
 pause.options,Options
 pause.abandon,Abandon run
-pause.quit_to_start,Quit to start screen
+pause.quit_to_start,Return to title
 pause.quit_game,Quit game
-confirm.abandon,"Abandon this run? It ends as a defeat and your save is deleted."
+confirm.abandon.title,Abandon this run?
+confirm.abandon,This ends the run as a defeat and deletes your save.
 confirm.abandon.yes,Abandon run
 options.title,Options
+options.audio,Audio
+options.display,Display
 options.master_volume,Master volume
 options.sfx_volume,Sound effects
 options.volume_value,{0}%
@@ -799,3 +803,15 @@ field_forge.button,Forge
 field_forge.title,Field Forge
 field_forge.subtitle,"Pick two normal pieces to combine into one with both buffs, at the blacksmith's price. The new piece takes the first pick's place."
 field_forge.close,Close
+
+tutorial.gear_tip,Buy gear into the Armory. Drag it onto a unit with a free gear slot to equip it.
+tutorial.hearts,Hearts bring fallen allies back. If you run short you choose who to save.
+tutorial.skip,Skip tutorial
+tutorial.recruit,Claim the highlighted Pyromancer die. Recruits are free and join your bench.
+tutorial.claim,Claim a unit from the dice to add it to your bench.
+tutorial.place,Drag your recruit to a back square near the bottom of your side. That gives it room to attack from range.
+tutorial.fight,Press Fight when ready. Your units move and attack on their own.
+tutorial.position,The red line shows who the enemy attacks first. Move a frontline unit in front of its target and watch the line change.
+tutorial.position_basic,Drag a unit to a different square and watch the lines. They show who each unit attacks first.
+tutorial.position_covered,The red line points to your Shieldbearer. Try another square to see where it goes or press Fight.
+tutorial.hold_tip,Hold a die you want to keep. Rethrow spends gold and rolls only the unheld dice.

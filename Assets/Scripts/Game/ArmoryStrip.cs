@@ -14,6 +14,7 @@ namespace Autobattler
     {
         private const string CHIP_CLASS = "gear-chip";
         private const string DROP_CLASS = "armory--drop";
+        private const string EMPTY_CLASS = "armory--empty";
 
         private readonly PartyContext party;
         private readonly GearPictures pictures;
@@ -71,6 +72,7 @@ namespace Autobattler
             tooltip.Hide();
             list.Clear();
             IReadOnlyList<OwnedGear> pieces = party.State.Armory.Pieces;
+            panel.EnableInClassList(EMPTY_CLASS, pieces.Count == 0);
             emptyLabel.style.display = pieces.Count == 0 ? DisplayStyle.Flex : DisplayStyle.None;
             for (int i = 0; i < pieces.Count; i++)
             {

@@ -24,8 +24,11 @@ namespace Autobattler
         [SerializeField, Tooltip("The scenery behind the board in a normal fight. Empty leaves the camera's plain colour.")]
         private GameObject fightBackdrop;
 
-        [SerializeField, Tooltip("The scenery behind the board in an elite or boss fight. Empty leaves the camera's plain colour.")]
+        [SerializeField, Tooltip("The scenery behind the board in an elite fight, also used by a boss with no dedicated scenery.")]
         private GameObject bigFightBackdrop;
+
+        [SerializeField, Tooltip("The boss arena. Empty uses the elite backdrop.")]
+        private GameObject bossBackdrop;
 
         public UnitCatalogAsset Units => units;
         public EnemyGroupCatalogAsset Groups => groups;
@@ -33,6 +36,7 @@ namespace Autobattler
         public GearCatalogAsset Gear => gear;
         public GameObject FightBackdrop => fightBackdrop;
         public GameObject BigFightBackdrop => bigFightBackdrop;
+        public GameObject BossBackdrop => bossBackdrop;
 
         public RunContent BuildContent()
         {

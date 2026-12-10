@@ -395,7 +395,8 @@ namespace Autobattler
                 victim.ApplyToDisplay(battleEvent);
                 if (!battleEvent.IsPulse)
                 {
-                    victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab);
+                    bool isMajor = isCastHit || battleEvent.IsCrit || battleEvent.IsExecute;
+                    victim.Hit(attacker.Position, landTime, battleEvent.IsBackstab, isMajor);
                 }
 
                 effects.Hit(victim, battleEvent);

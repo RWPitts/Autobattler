@@ -27,6 +27,7 @@ namespace Autobattler
         private const string RANK_CLASS = "rank-holder";
         private const string PROMOTE_CLASS = "promotion-badge";
         private const string CARD_SEE_THROUGH_CLASS = "inspector--see-through";
+        private const string TRAINING_TARGET_CLASS = "training-target";
 
         private readonly PartyContext party;
         private readonly UnitSelection selection;
@@ -39,6 +40,7 @@ namespace Autobattler
         private readonly VisualElement card;
         private readonly List<Row> rows = new List<Row>();
         private Slot? hovered;
+        private Slot? trainingSource;
         private bool pulsing;
 
         /// <summary>The pointer went onto a row (its unit's board slot) or off every row (null).</summary>
@@ -132,10 +134,28 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Fades the unit card while a drag is over the list, so the rows under it can be seen and dropped on; null when the drag ends.</summary>
+        public void ShowTrainingTargets(Slot? source)
+        {
+            trainingSource = source;
+            foreach (Row row in rows)
+            {
+                RefreshTrainingTarget(row.Element, row.Slot);
+            }
+        }
+
+        private void RefreshTrainingTarget(VisualElement element, Slot slot)
+        {
+            bool canTrain = trainingSource.HasValue
+                && party.State.CheckTrain(trainingSource.Value, slot, out _) == PrepResult.Ok;
+            element.EnableInClassList(TRAINING_TARGET_CLASS, canTrain);
+        }
+
+        /// <summary>Fades the card so hovered rows and eligible training targets are visible during a drag.</summary>
         public void FollowDrag(Vector2? panelPoint)
         {
-            card.EnableInClassList(CARD_SEE_THROUGH_CLASS, panelPoint.HasValue && Contains(panelPoint.Value));
+            bool showRows = panelPoint.HasValue && (Contains(panelPoint.Value)
+                || (trainingSource.HasValue && rows.Exists(row => row.Element.ClassListContains(TRAINING_TARGET_CLASS))));
+            card.EnableInClassList(CARD_SEE_THROUGH_CLASS, showRows);
         }
 
         /// <summary>The gear box at <paramref name="index"/> of a unit's row pops.</summary>
@@ -197,6 +217,7 @@ namespace Autobattler
             var element = new VisualElement();
             element.AddToClassList(ROW_CLASS);
             element.EnableInClassList(SELECTED_ROW_CLASS, selection.IsSelected(slot));
+            RefreshTrainingTarget(element, slot);
 
             var portrait = new VisualElement { pickingMode = PickingMode.Ignore };
             portrait.AddToClassList(PORTRAIT_CLASS);

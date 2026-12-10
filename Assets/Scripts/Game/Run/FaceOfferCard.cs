@@ -73,6 +73,7 @@ namespace Autobattler
             button.RemoveFromClassList(EMPTY_CLASS);
             price.text = offer.Price > 0 ? GameText.Format("price.format", offer.Price) : GameText.Get("reward.free");
             price.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
+            action.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
             FaceLook.Show(tile, art, offer.Kind, null);
             name.text = FaceText.KindName(offer.Kind);
             line.text = FaceText.LineOf(offer.Kind, bonuses);

@@ -22,18 +22,10 @@
 /* Start screen */
 
 .start-screen {
-    background-image: url("../../Art/Title/Temp_TitleScreenBackdrop.png");
-    -unity-background-scale-mode: stretch-to-fill;
+    background-color: #201938;
+    background-image: url("../../Art/Title/TitleWide.png");
+    -unity-background-scale-mode: scale-and-crop;
     overflow: hidden;
-}
-
-.start-vignette {
-    position: absolute;
-    left: 0;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba(17, 15, 36, 0.22);
 }
 
 .start-content {
@@ -42,57 +34,27 @@
     top: 0;
     right: 0;
     bottom: 0;
-    flex-direction: row;
+    flex-direction: column;
     align-items: center;
     justify-content: space-between;
-    padding: 62px 64px 58px 112px;
-}
-
-.start-copy {
-    width: 780px;
-    flex-shrink: 0;
-    align-items: center;
-    padding: 40px 48px 44px 48px;
-    background-color: rgba(30, 33, 64, 0.95);
-    border-width: 4px;
-    border-bottom-width: 13px;
-    border-color: var(--ink);
-    border-bottom-color: var(--gold-dark);
-    border-radius: 24px;
-}
-
-.start-stage {
-    position: relative;
-    flex-grow: 1;
-    height: 850px;
-    margin-left: 24px;
+    padding: 44px 32px 42px 32px;
 }
 
 .start-title {
     width: 100%;
-    font-size: 94px;
-    color: var(--gold);
-    -unity-font-definition: var(--font-title);
-    -unity-text-outline-width: 5px;
-    -unity-text-outline-color: var(--ink);
-    -unity-text-align: middle-center;
-}
-
-.start-subtitle {
-    margin-top: 2px;
-    margin-bottom: 30px;
-    font-size: 36px;
-    color: var(--gold);
-    -unity-font-definition: var(--font-strong);
-    -unity-text-align: middle-center;
+    max-width: 610px;
+    height: 205px;
+    background-image: url("../../Art/Title/TitleWordmark.png");
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .menu-button {
-    width: 500px;
-    height: 78px;
-    margin: 7px 0;
+    width: 100%;
+    max-width: 500px;
+    height: 60px;
+    margin: 5px 0;
     padding: 0;
-    font-size: 36px;
+    font-size: 28px;
     color: var(--ink);
     background-color: var(--gold);
     border-width: 3px;
@@ -105,8 +67,8 @@
 }
 
 .menu-button--primary {
-    height: 88px;
-    font-size: 42px;
+    height: 68px;
+    font-size: 34px;
 }
 
 .menu-button:hover {
@@ -118,18 +80,6 @@
     background-color: var(--gold-dark);
     translate: 0 2px;
     border-bottom-width: 3px;
-}
-
-.menu-button--continue {
-    background-color: rgb(110, 210, 120);
-}
-
-.menu-button--continue:hover {
-    background-color: rgb(140, 228, 148);
-}
-
-.menu-button--continue:active {
-    background-color: rgb(80, 170, 92);
 }
 
 .menu-button--quiet {
@@ -147,73 +97,44 @@
 }
 
 .start-secondary-actions {
-    width: 500px;
+    width: 100%;
+    max-width: 500px;
     flex-direction: row;
-    justify-content: space-between;
+    justify-content: center;
 }
 
 .start-secondary-actions .menu-button {
-    width: 242px;
-    height: 64px;
-    font-size: 30px;
+    width: auto;
+    flex-basis: 0;
+    flex-grow: 1;
+    height: 52px;
+    font-size: 25px;
+    background-color: #26223d;
 }
 
-.start-hero {
-    position: absolute;
-    bottom: 175px;
-    width: 310px;
-    height: 360px;
-    -unity-background-scale-mode: scale-to-fit;
+.start-secondary-actions #start-quit {
+    margin-left: 10px;
 }
 
-.start-hero--templar {
-    left: 0;
-    bottom: 135px;
-    width: 320px;
-    height: 390px;
-    background-image: url("../../CharacterPrefabs/Templar_Thumbnail.png");
-}
-
-.start-hero--pyromancer {
-    left: 31%;
-    bottom: 220px;
-    width: 320px;
-    height: 390px;
-    background-image: url("../../CharacterPrefabs/Pyromancer_Thumbnail.png");
-}
-
-.start-hero--nightblade {
-    left: 63%;
-    bottom: 150px;
-    width: 315px;
-    height: 390px;
-    background-image: url("../../CharacterPrefabs/Nightblade_Thumbnail.png");
-}
-
-.start-shard {
-    position: absolute;
-    left: 2%;
-    right: 0;
-    bottom: 86px;
-    height: 175px;
-    background-color: rgba(42, 39, 73, 0.94);
-    border-width: 5px;
-    border-bottom-width: 14px;
-    border-color: var(--ink);
-    border-top-color: var(--gold-dark);
-    border-radius: 86px 62px 18px 18px;
+.start-secondary-actions .menu-button:hover {
+    background-color: var(--button-hover);
 }
 
 .start-message {
-    width: 760px;
-    margin-top: 24px;
-    font-size: 28px;
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    font-size: 22px;
     color: rgb(255, 150, 130);
+    background-color: #201938;
+    border-radius: 8px;
     white-space: normal;
     -unity-text-align: middle-center;
 }
 
 .start-menu {
+    width: 100%;
+    max-width: 410px;
     align-items: center;
 }
 
@@ -242,7 +163,7 @@
     width: 42px;
     height: 42px;
     margin-right: 8px;
-    background-image: url("../../Art/Map/Stop_Boss.png");
+    background-image: url("../../Art/Map/Landmark_Boss.png");
     -unity-background-scale-mode: scale-to-fit;
 }
 
@@ -294,7 +215,7 @@
 .map-canvas {
     position: absolute;
     flex-shrink: 0;
-    background-image: url("../../Art/Map/Realm_Wildwood.png");
+    background-image: url("../../Art/Map/WildwoodRoute.png");
     -unity-background-scale-mode: stretch-to-fill;
 }
 
@@ -335,6 +256,18 @@
 }
 
 /* The boss place: 212x186, ground point (106, 152). */
+.stop-boss-glow {
+    position: absolute;
+    left: -52px;
+    top: 29px;
+    width: 244px;
+    height: 86px;
+    opacity: 0.62;
+    background-image: url("../../Art/Temp/Temp_Glow.png");
+    -unity-background-image-tint-color: rgb(234, 131, 44);
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
 .stop--boss .stop-place {
     left: -36px;
     top: -82px;
@@ -460,37 +393,37 @@
 
 .stop--fight .stop-place,
 .stop--fight .legend-icon {
-    background-image: url("../../Art/Map/Stop_Fight.png");
+    background-image: url("../../Art/Map/Landmark_Fight.png");
 }
 
 .stop--elite .stop-place,
 .stop--elite .legend-icon {
-    background-image: url("../../Art/Map/Stop_Elite.png");
+    background-image: url("../../Art/Map/Landmark_Elite.png");
 }
 
 .stop--event .stop-place,
 .stop--event .legend-icon {
-    background-image: url("../../Art/Map/Stop_Event.png");
+    background-image: url("../../Art/Map/Landmark_Event.png");
 }
 
 .stop--merchant .stop-place,
 .stop--merchant .legend-icon {
-    background-image: url("../../Art/Map/Stop_Merchant.png");
+    background-image: url("../../Art/Map/Landmark_Merchant.png");
 }
 
 .stop--blacksmith .stop-place,
 .stop--blacksmith .legend-icon {
-    background-image: url("../../Art/Map/Temp_Stop_Blacksmith.png");
+    background-image: url("../../Art/Map/Landmark_Blacksmith.png");
 }
 
 .stop--camp .stop-place,
 .stop--camp .legend-icon {
-    background-image: url("../../Art/Map/Stop_Camp.png");
+    background-image: url("../../Art/Map/Landmark_Camp.png");
 }
 
 .stop--boss .stop-place,
 .stop--boss .legend-icon {
-    background-image: url("../../Art/Map/Stop_Boss.png");
+    background-image: url("../../Art/Map/Landmark_Boss.png");
 }
 
 /* Hint under the top bar, in two tones */
@@ -838,6 +771,43 @@
     color: var(--ink);
 }
 
+.stop-panel-heading {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 6px;
+}
+
+.stop-panel-heading .panel-title {
+    margin: 0;
+    flex-shrink: 1;
+    white-space: normal;
+}
+
+.stop-panel-landmark {
+    width: 86px;
+    height: 76px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.stop-panel-landmark--camp {
+    background-image: url("../../Art/Map/Landmark_Camp.png");
+}
+
+.stop-panel-landmark--blacksmith {
+    background-image: url("../../Art/Map/Landmark_Blacksmith.png");
+}
+
+.stop-panel-landmark--merchant {
+    background-image: url("../../Art/Map/Landmark_Merchant.png");
+}
+
+.offer-panel--reward .stop-panel-landmark--merchant {
+    background-image: url("../../Art/Map/Landmark_Elite.png");
+}
+
 /* Event */
 
 .event-card {
@@ -904,20 +874,24 @@
 /* Four options, Rest, Train, Carve and Forge: 4 x 312 + 92. */
 .camp-card {
     width: 1340px;
+    max-width: 96%;
 }
 
 .camp-options {
     flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
     justify-content: center;
 }
 
 .camp-option {
     width: 280px;
-    height: 170px;
-    margin: 0 16px;
-    padding: 12px;
+    height: auto;
+    min-height: 150px;
+    margin: 6px 12px;
+    padding: 14px 16px 17px 16px;
     align-items: center;
-    justify-content: center;
+    justify-content: flex-start;
     background-color: var(--button);
     border-width: 3px;
     border-bottom-width: 7px;
@@ -939,18 +913,27 @@
 }
 
 .camp-option:disabled {
-    opacity: 0.5;
+    opacity: 1;
+    background-color: #e7d6b8;
+    border-color: #b8a184;
+}
+
+.camp-option:disabled .camp-option-title,
+.camp-option:disabled .camp-option-desc {
+    color: #69594f;
 }
 
 .camp-option-title {
-    font-size: 44px;
+    font-size: 38px;
+    white-space: normal;
+    -unity-text-align: middle-center;
     color: var(--cream);
     -unity-font-definition: var(--font-title);
 }
 
 .camp-option-desc {
     margin-top: 8px;
-    font-size: 28px;
+    font-size: 25px;
     color: var(--text-light-2);
     white-space: normal;
     -unity-text-align: middle-center;
@@ -1201,20 +1184,23 @@
 /* Merchant and elite reward */
 
 .offer-panel-card {
-    width: 1120px;
+    max-width: 96%;
     align-items: center;
 }
 
 .offer-cards {
     flex-direction: row;
+    flex-wrap: wrap;
+    max-width: 100%;
     justify-content: center;
-    margin: 20px 0 30px 0;
+    margin: 4px 0 14px 0;
 }
 
 .offer-card {
     width: 230px;
-    height: 280px;
-    margin: 0 14px;
+    height: auto;
+    min-height: 250px;
+    margin: 6px 9px;
     padding: 12px;
 }
 
@@ -1224,14 +1210,25 @@
 }
 
 .offer-card .card-top {
-    height: 78px;
+    height: 58px;
+}
+
+.offer-card .card-name,
+.offer-card .card-class,
+.offer-outcome {
+    white-space: normal;
+}
+
+.offer-outcome {
+    margin: 6px 0 12px 0;
+    font-size: 19px;
+    color: var(--text-ink-2);
+    -unity-text-align: upper-left;
 }
 
 .offer-action {
-    position: absolute;
-    left: 12px;
-    right: 12px;
-    bottom: 12px;
+    margin-top: auto;
+    flex-shrink: 0;
     height: 44px;
     font-size: 28px;
     color: var(--ink);
@@ -1244,10 +1241,17 @@
     -unity-text-align: middle-center;
 }
 
+.offer-action.unaffordable {
+    color: #69594f;
+    background-color: #e5d4b5;
+    border-color: #b8a184;
+}
+
 /* Blacksmith: every owned piece as a button to pick (first and second pick shown apart), Combine, Sacrifice, Leave. */
 
 .blacksmith-panel-card {
     width: 1100px;
+    max-width: 96%;
     align-items: center;
 }
 
@@ -1310,7 +1314,7 @@
 /* Confirm */
 
 .confirm-card {
-    width: 760px;
+    width: 100%;
 }
 
 .confirm-buttons {

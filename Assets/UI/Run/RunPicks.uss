@@ -6,27 +6,27 @@
 }
 
 .pick-art--drillmaster {
-    background-image: url("../../Art/UI/Leaders/Temp_Leader_Drillmaster.png");
+    background-image: url("../../Art/UI/Leaders/Leader_Drillmaster.png");
 }
 
 .pick-art--captain {
-    background-image: url("../../Art/UI/Leaders/Temp_Leader_Captain.png");
+    background-image: url("../../Art/UI/Leaders/Leader_Captain.png");
 }
 
 .pick-art--banner_bearer {
-    background-image: url("../../Art/UI/Leaders/Temp_Leader_BannerBearer.png");
+    background-image: url("../../Art/UI/Leaders/Leader_BannerBearer.png");
 }
 
 .pick-art--twinbinder {
-    background-image: url("../../Art/UI/Leaders/Temp_Leader_Twinbinder.png");
+    background-image: url("../../Art/UI/Leaders/Leader_Twinbinder.png");
 }
 
 .pick-art--quartermaster {
-    background-image: url("../../Art/UI/Leaders/Temp_Leader_Quartermaster.png");
+    background-image: url("../../Art/UI/Leaders/Leader_Quartermaster.png");
 }
 
 .pick-art--treasurer {
-    background-image: url("../../Art/UI/Leaders/Temp_Leader_Treasurer.png");
+    background-image: url("../../Art/UI/Leaders/Leader_Treasurer.png");
 }
 
 .pick-art--reserves_drill {

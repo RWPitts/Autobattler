@@ -20,6 +20,7 @@
                 <ui:Label name="run-hearts-paid" class="run-hearts-paid" />
                 <ui:Label name="run-note" class="run-note" />
             </ui:VisualElement>
+            <ui:Label name="hearts-lesson" class="hearts-lesson" picking-mode="Ignore" />
             <ui:VisualElement name="recap-rows" class="recap-rows" />
             <ui:VisualElement name="result-buttons" class="result-buttons">
                 <ui:Button name="replay-button" class="replay-button" />

@@ -132,16 +132,28 @@
     display: none;
     align-items: center;
     justify-content: center;
-    background-color: var(--backdrop);
 }
 
 .menu-card--confirm {
     display: flex;
     width: 820px;
+    max-width: 94%;
+}
+
+.confirm-title {
+    color: #9b3438;
+    font-size: 50px;
+    margin-bottom: 4px;
+}
+
+.menu-card--confirm .menu-text {
+    font-size: 30px;
+    color: var(--text-ink-2);
 }
 
 .menu-button-row {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
 }
 

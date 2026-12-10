@@ -28,7 +28,7 @@ namespace Autobattler
         private UnitCatalogAsset catalog;
 
         /// <param name="hold">Asks the screen to wait this many seconds before it moves on from the next change, so the feedback can be seen.</param>
-        public OfferPanel(VisualElement root, Toast toast, StopFeedback feedback, Action<float> hold, Color tint)
+        public OfferPanel(VisualElement root, Toast toast, StopFeedback feedback, Action<float> hold, Color tint, GearPictures pictures)
         {
             panel = root.Q("offer-panel");
             title = panel.Q<Label>("offer-title");
@@ -45,7 +45,7 @@ namespace Autobattler
             for (int i = 0; i < cardCount; i++)
             {
                 int index = i;
-                var card = new OfferCard(() => Choose(index));
+                var card = new OfferCard(() => Choose(index), pictures);
                 cards.Add(card);
                 cardRow.Add(card.Element);
             }
@@ -68,6 +68,7 @@ namespace Autobattler
             run = currentRun;
             catalog = unitCatalog;
             bool isReward = run.Phase == RunPhase.EliteReward;
+            panel.EnableInClassList("offer-panel--reward", isReward);
             title.text = GameText.Get(isReward ? "reward.title" : "merchant.title");
             subtitle.text = GameText.Get(isReward ? "reward.subtitle" : "merchant.subtitle");
             leave.text = GameText.Get(isReward ? "reward.skip" : "merchant.leave");

@@ -10,11 +10,13 @@ namespace Autobattler.Run
     public sealed class EnemyGroupCatalog
     {
         private readonly EnemyGroup[] groups;
+        private readonly EnemyGroup[] tutorialGroups;
 
         public EnemyGroupCatalog(IEnumerable<EnemyGroup> groups)
         {
             var ids = new HashSet<string>();
             var list = new List<EnemyGroup>();
+            var tutorials = new List<EnemyGroup>();
             foreach (EnemyGroup group in groups)
             {
                 if (group == null || !ids.Add(group.Id))
@@ -22,10 +24,11 @@ namespace Autobattler.Run
                     throw new ArgumentException("The enemy group catalog has a missing or repeated group.", nameof(groups));
                 }
 
-                list.Add(group);
+                (group.Kind == GroupKind.Tutorial ? tutorials : list).Add(group);
             }
 
             this.groups = list.ToArray();
+            tutorialGroups = tutorials.ToArray();
         }
 
         public IReadOnlyList<EnemyGroup> Groups => groups;
@@ -34,6 +37,14 @@ namespace Autobattler.Run
         public EnemyGroup Find(string id)
         {
             foreach (EnemyGroup group in groups)
+            {
+                if (group.Id == id)
+                {
+                    return group;
+                }
+            }
+
+            foreach (EnemyGroup group in tutorialGroups)
             {
                 if (group.Id == id)
                 {

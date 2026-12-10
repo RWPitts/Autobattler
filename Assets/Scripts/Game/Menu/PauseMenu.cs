@@ -80,7 +80,7 @@ namespace Autobattler
         }
 
         /// <summary>Hides the card while the options are open above it (the menu stays open: the game stays paused), and brings it back.</summary>
-        public void Cover(bool isCovered)
+        public void Cover(bool isCovered, bool focusAbandon = false)
         {
             if (!IsOpen)
             {
@@ -94,7 +94,7 @@ namespace Autobattler
             }
 
             card.Show();
-            MenuContext.FocusLater(options);
+            MenuContext.FocusLater(focusAbandon ? abandon : options);
         }
     }
 }

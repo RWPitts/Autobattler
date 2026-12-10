@@ -17,4 +17,5 @@ MonoBehaviour:
   events: {fileID: 11400000, guid: 3fbb635e755b4084db3f4ed6d3617789, type: 2}
   gear: {fileID: 11400000, guid: b526a98c4fa8b204c82281192acecd21, type: 2}
   fightBackdrop: {fileID: 4798880096217978160, guid: 86f54c39a084ee24f87bcd2f007a9c06, type: 3}
-  bigFightBackdrop: {fileID: 4485343374057390569, guid: 77af8396344f73c419fcb7cd8a27c2e9, type: 3}
+  bigFightBackdrop: {fileID: 4798880096217978160, guid: 0e9086e0f0814772a61707559ec8cca0, type: 3}
+  bossBackdrop: {fileID: 4798880096217978160, guid: cfab71fa61dd4d5586ec2b1c234de57c, type: 3}

@@ -13,6 +13,7 @@ namespace Autobattler
         private readonly VisualElement overlay;
         private readonly MenuLayers layers;
         private readonly Label text;
+        private readonly Label title;
         private readonly Button yes;
         private readonly Button no;
         private Action onYes;
@@ -22,20 +23,27 @@ namespace Autobattler
             this.layers = layers;
             overlay = root.Q("confirm-overlay");
             text = overlay.Q<Label>("confirm-text");
+            title = overlay.Q<Label>("confirm-title");
             yes = overlay.Q<Button>("confirm-yes");
             no = overlay.Q<Button>("confirm-no");
             no.text = GameText.Get("common.cancel");
             yes.clicked += Confirm;
-            no.clicked += Hide;
+            no.clicked += Cancel;
             Hide();
         }
 
         public bool IsOpen => overlay.style.display == DisplayStyle.Flex;
+        public event Action OnCancelled;
 
         /// <summary>Asks the question; <paramref name="confirmed"/> runs only if the player presses the confirming button.</summary>
-        public void Ask(string question, string yesText, Action confirmed)
+        public void Ask(string question, string yesText, Action confirmed, string heading = null)
         {
             text.text = question;
+            if (title != null)
+            {
+                title.text = heading;
+                title.style.display = string.IsNullOrEmpty(heading) ? DisplayStyle.None : DisplayStyle.Flex;
+            }
             yes.text = yesText;
             onYes = confirmed;
             overlay.style.display = DisplayStyle.Flex;
@@ -52,7 +60,13 @@ namespace Autobattler
 
         void IMenuLayer.Close()
         {
+            Cancel();
+        }
+
+        private void Cancel()
+        {
             Hide();
+            OnCancelled?.Invoke();
         }
 
         private void Confirm()

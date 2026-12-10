@@ -2,6 +2,7 @@
     <ui:Style src="OptionsMenu.uss" />
     <ui:VisualElement name="options-card" class="menu-card options-card">
         <ui:Label name="options-title" class="menu-title" picking-mode="Ignore" />
+        <ui:Label name="options-audio-title" class="options-section-title" picking-mode="Ignore" />
         <ui:VisualElement class="options-row" picking-mode="Ignore">
             <ui:Label name="options-master-label" class="options-label" picking-mode="Ignore" />
             <ui:SliderInt name="options-master" class="options-slider" low-value="0" high-value="100" page-size="5" />
@@ -13,9 +14,10 @@
             <ui:Label name="options-sfx-value" class="options-value" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="options-display" class="options-display" picking-mode="Ignore">
+            <ui:Label name="options-display-title" class="options-section-title" picking-mode="Ignore" />
             <ui:VisualElement class="options-row" picking-mode="Ignore">
                 <ui:Label name="options-mode-label" class="options-label" picking-mode="Ignore" />
-                <ui:VisualElement class="options-control" picking-mode="Ignore">
+                <ui:VisualElement class="options-control options-segments" picking-mode="Ignore">
                     <ui:Button name="options-mode-fullscreen" class="menu-toggle" />
                     <ui:Button name="options-mode-borderless" class="menu-toggle" />
                     <ui:Button name="options-mode-windowed" class="menu-toggle" />
@@ -30,6 +32,8 @@
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:Button name="options-back" class="menu-item menu-item--primary" />
+        <ui:VisualElement class="options-footer" picking-mode="Ignore">
+            <ui:Button name="options-back" class="menu-item options-back" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

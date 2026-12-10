@@ -163,10 +163,18 @@ namespace Autobattler.Run
         /// Starts a run: a new map from the seed, <see cref="RunRules.STARTING_HEARTS"/> hearts, the starting gold and the
         /// player standing before floor 1, picking 1 of <see cref="RunRules.LEADER_OFFERS"/> leaders first.
         /// </summary>
-        public static RunState Start(RunContent content, int seed)
+        public static RunState Start(RunContent content, int seed, bool tutorial = false)
         {
-            ActMap map = ActMapGenerator.Generate(seed, content);
-            var prep = new PrepState(content.Units, seed, RunRules.StartingGold(), content.Gear);
+            tutorial = tutorial && OpeningTutorial.IsAvailable(content);
+            ActMap map = ActMapGenerator.Generate(seed, content, tutorial);
+            var prep = new PrepState(content.Units, seed, RunRules.StartingGold(), content.Gear,
+                tutorial ? content.Units.Find(OpeningTutorial.RECRUIT_ID).Class : (UnitClass?)null);
+            if (tutorial)
+            {
+                prep.AcquireUnit(content.Units.Find(OpeningTutorial.STARTER_ID), 1, 0);
+                prep.MoveUnit(Slot.Bench(0), Slot.Board(new Cell(1, SimulationRules.ROWS_PER_TEAM - 1)));
+            }
+
             var run = new RunState(content, seed, map, prep, new SeededRandom(RunSeeds.Rewards(seed)));
             var leaders = (LeaderKind[])Enum.GetValues(typeof(LeaderKind));
             run.leaderOffers = RandomPicks.Draw(leaders, RunRules.LEADER_OFFERS, run.rewardRandom).ToArray();
@@ -1138,7 +1146,13 @@ namespace Autobattler.Run
             position = id;
             path.Add(id);
             FloorReached = Math.Max(FloorReached, id.Floor);
-            switch (Map.Stop(id).Type)
+            MapStop stop = Map.Stop(id);
+            if (stop.GroupId == OpeningTutorial.RECRUIT_GROUP)
+            {
+                Prep.Dice.SetFirstRecruit(content.Units.Find(OpeningTutorial.RECRUIT_ID), Prep.Party.Level);
+            }
+
+            switch (stop.Type)
             {
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;

@@ -194,7 +194,24 @@
 .recap-cell--name {
     width: 300px;
     padding-left: 14px;
+    padding-right: 10px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.recap-name {
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
     -unity-text-align: middle-left;
+}
+
+.recap-portrait {
+    width: 34px;
+    height: 34px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
 }
 
 .recap-cell--number {
@@ -261,11 +278,16 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    flex-wrap: wrap;
+    max-width: 1040px;
     margin-bottom: 14px;
 }
 
 .run-gold {
-    margin-right: 36px;
+    margin-right: 24px;
+    padding: 4px 14px;
+    background-color: rgb(250, 220, 154);
+    border-radius: 10px;
     font-size: 34px;
     color: var(--gold-ink);
     -unity-font-definition: var(--font-title);
@@ -274,7 +296,7 @@
 .run-pickpocket {
     display: none;
     margin-right: 36px;
-    margin-left: -20px;
+    margin-left: -8px;
     font-size: 24px;
     color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);
@@ -293,6 +315,9 @@
 .run-hearts-paid {
     display: none;
     margin-left: 16px;
+    padding: 4px 10px;
+    background-color: rgb(247, 216, 205);
+    border-radius: 10px;
     font-size: 28px;
     color: rgb(196, 52, 72);
     -unity-font-definition: var(--font-strong);
@@ -303,6 +328,16 @@
     font-size: 28px;
     color: rgb(196, 56, 56);
     -unity-font-definition: var(--font-strong);
+}
+
+.hearts-lesson {
+    display: none;
+    max-width: 820px;
+    margin-bottom: 14px;
+    font-size: 24px;
+    color: var(--ink);
+    white-space: normal;
+    -unity-text-align: middle-center;
 }
 
 /* The Fallen screen: the units that fell in a loss, each with Bring back and Let go, then the hearts left and Confirm. */

@@ -69,6 +69,21 @@ namespace Autobattler
         public Color TeamAColor => teamAColor;
         public Color TeamBColor => teamBColor;
 
+        public bool TryGetPortrait(int unitId, out Sprite portrait, out Color tint)
+        {
+            if (unitId >= 0 && unitId < views.Count)
+            {
+                UnitView view = views[unitId];
+                portrait = view.PortraitSprite;
+                tint = view.IconTint;
+                return portrait != null;
+            }
+
+            portrait = null;
+            tint = Color.white;
+            return false;
+        }
+
         /// <summary>True while the fight is paused: its clock, its start delay and its hit-stop stand still (feedback already in the air finishes on its own).</summary>
         public bool IsPaused { get; private set; }
 

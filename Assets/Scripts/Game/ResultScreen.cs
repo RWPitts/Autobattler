@@ -32,6 +32,14 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between the end of the fight and the banner appearing.")]
         private float bannerDelaySeconds = 0.5f;
 
+        [SerializeField, Min(0.01f), Tooltip("Real seconds for earned gold to rise into the result summary.")]
+        private float rewardArrivalSeconds = 0.3f;
+
+        [SerializeField, Min(0f), Tooltip("How far in panel pixels earned gold rises into its resting spot.")]
+        private float rewardRisePixels = 12f;
+
+        private const string HEARTS_LESSON_KEY = "hearts_first_explanation";
+
         [Header("Run hearts")]
         [SerializeField, Tooltip("Plays the sound of the hearts paid for the fallen.")]
         private SoundPlayer sounds;
@@ -56,6 +64,7 @@ namespace Autobattler
         private Label runGold;
         private Label runPickpocket;
         private Label runNote;
+        private Label heartsLesson;
         private HeartsView heartsView;
         private RunFightSummary? runSummary;
         private IVisualElementScheduledItem pendingShow;
@@ -78,6 +87,11 @@ namespace Autobattler
         private void Start()
         {
             VisualElement root = GetComponent<UIDocument>().rootVisualElement;
+            if (RunSession.Current?.Active?.CurrentStop?.Type == StopType.Fight)
+            {
+                root.Insert(0, new ShardEmbers());
+            }
+
             overlay = root.Q("result-overlay");
             banner = root.Q<Label>("result-banner");
             subtitle = root.Q<Label>("result-subtitle");
@@ -86,6 +100,7 @@ namespace Autobattler
             runGold = root.Q<Label>("run-gold");
             runPickpocket = root.Q<Label>("run-pickpocket");
             runNote = root.Q<Label>("run-note");
+            heartsLesson = root.Q<Label>("hearts-lesson");
             runHeartsPaid = root.Q<Label>("run-hearts-paid");
             heartsView = new HeartsView(root.Q("run-hearts"), hearts, new PanelEffects(root.Q("result-effects"), effectLibrary));
 
@@ -138,6 +153,7 @@ namespace Autobattler
         private void ShowRunSummary()
         {
             runRow.style.display = runSummary.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            heartsLesson.style.display = DisplayStyle.None;
             if (!runSummary.HasValue)
             {
                 return;
@@ -145,10 +161,22 @@ namespace Autobattler
 
             RunFightSummary summary = runSummary.Value;
             runGold.text = GameText.Format("result.gold_gained", summary.GoldGained);
+            if (summary.GoldGained > 0)
+            {
+                PanelMotion.RiseIn(runGold, rewardArrivalSeconds, rewardRisePixels);
+            }
+
             runPickpocket.text = GameText.Format("result.pickpocket", summary.PickpocketGold);
             runPickpocket.style.display = summary.PickpocketGold > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             ShowHeartsPaid(summary);
             runNote.text = NoteOf(summary);
+            if (summary.FallenCount > 0 && !PlayerPrefs.HasKey(HEARTS_LESSON_KEY))
+            {
+                heartsLesson.text = GameText.Get("tutorial.hearts");
+                heartsLesson.style.display = DisplayStyle.Flex;
+                PlayerPrefs.SetInt(HEARTS_LESSON_KEY, 1);
+                PlayerPrefs.Save();
+            }
             runNote.style.display = string.IsNullOrEmpty(runNote.text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
@@ -217,6 +245,7 @@ namespace Autobattler
 
             foreach (UnitRecap unit in units)
             {
+                playback.TryGetPortrait(unit.Id, out Sprite portrait, out Color tint);
                 VisualElement row = BuildRow(
                     new[]
                     {
@@ -226,7 +255,9 @@ namespace Autobattler
                         unit.HealingDone.ToString(CultureInfo.InvariantCulture),
                         FormatDeath(unit)
                     },
-                    teamClass);
+                    teamClass,
+                    portrait,
+                    tint);
                 recapRows.Add(row);
             }
         }
@@ -241,16 +272,31 @@ namespace Autobattler
             return string.Format(CultureInfo.InvariantCulture, GameText.Get("recap.seconds_format"), BattleTime.TickToSeconds(unit.DeathTick));
         }
 
-        private static VisualElement BuildRow(string[] cells, string rowClass)
+        private static VisualElement BuildRow(string[] cells, string rowClass, Sprite portrait = null, Color tint = default)
         {
             var row = new VisualElement();
             row.AddToClassList(ROW_CLASS);
             row.AddToClassList(rowClass);
-            for (int i = 0; i < cells.Length; i++)
+            var nameCell = new VisualElement();
+            nameCell.AddToClassList(NAME_CELL_CLASS);
+            if (portrait != null)
+            {
+                var icon = new VisualElement { pickingMode = PickingMode.Ignore };
+                icon.AddToClassList("recap-portrait");
+                UnitIcons.ShowShape(icon, portrait, tint);
+                nameCell.Add(icon);
+            }
+
+            var name = new Label(cells[0]);
+            name.AddToClassList(CELL_CLASS);
+            name.AddToClassList("recap-name");
+            nameCell.Add(name);
+            row.Add(nameCell);
+            for (int i = 1; i < cells.Length; i++)
             {
                 var cell = new Label(cells[i]);
                 cell.AddToClassList(CELL_CLASS);
-                cell.AddToClassList(i == 0 ? NAME_CELL_CLASS : NUMBER_CELL_CLASS);
+                cell.AddToClassList(NUMBER_CELL_CLASS);
                 row.Add(cell);
             }
 

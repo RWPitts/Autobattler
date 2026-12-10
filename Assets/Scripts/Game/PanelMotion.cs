@@ -6,6 +6,28 @@ namespace Autobattler
     /// <summary>The small motions the prep screen plays on one UI element: pop, squash, pulse and shake. Each puts the element back exactly as it was when it ends.</summary>
     public static class PanelMotion
     {
+        /// <summary>Fades an earned reward in as it rises into its resting position.</summary>
+        public static void RiseIn(VisualElement element, float seconds, float pixels, float delaySeconds = 0f)
+        {
+            element.style.opacity = 0f;
+            element.style.translate = new Translate(0f, pixels);
+            PanelTween.Run(
+                element,
+                seconds,
+                progress =>
+                {
+                    float eased = Easing.OutCubic(progress);
+                    element.style.opacity = eased;
+                    element.style.translate = new Translate(0f, pixels * (1f - eased));
+                },
+                () =>
+                {
+                    element.style.opacity = StyleKeyword.Null;
+                    element.style.translate = StyleKeyword.Null;
+                },
+                delaySeconds);
+        }
+
         /// <summary>Grows from nothing to <paramref name="overshoot"/> times its size and settles on full size. It stays invisible until <paramref name="delaySeconds"/> have passed.</summary>
         public static void Pop(VisualElement element, float seconds, float overshoot, float delaySeconds = 0f)
         {

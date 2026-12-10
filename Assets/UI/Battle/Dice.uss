@@ -6,6 +6,38 @@
     align-items: center;
 }
 
+.dice-tray-rim {
+    position: absolute;
+    left: -10px;
+    top: -11px;
+    width: 538px;
+    height: 199px;
+    border-width: 3px;
+    border-top-color: #ad7a40;
+    border-right-color: #68432e;
+    border-bottom-color: #382336;
+    border-left-color: #68432e;
+    border-radius: 20px;
+    background-color: #5c3428;
+}
+
+.dice-tray-felt {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: 6px;
+    bottom: 6px;
+    border-width: 2px;
+    border-color: #b3834b;
+    border-radius: 12px;
+    background-color: #292637;
+}
+
+.die-slot--held .die {
+    border-color: #cc994c;
+    background-color: #f6ddb0;
+}
+
 /* A die and its Hold tag. */
 .die-slot {
     margin: 0 14px 0 0;
@@ -127,6 +159,7 @@
 .die-lock--held:hover {
     color: var(--ink);
     background-color: var(--gold);
+    border-color: #a66c2d;
 }
 
 .die-lock--off {

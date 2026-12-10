@@ -20,6 +20,8 @@ namespace Autobattler
         private readonly AudioMixer mixer;
         private readonly SliderInt master;
         private readonly SliderInt sfx;
+        private readonly VisualElement masterFill;
+        private readonly VisualElement sfxFill;
         private readonly Label masterValue;
         private readonly Label sfxValue;
         private readonly Label resolutionValue;
@@ -39,14 +41,18 @@ namespace Autobattler
             card = new MenuFade(cardElement, context.Feedback, true);
             card.HideNow();
             cardElement.Q<Label>("options-title").text = GameText.Get("options.title");
+            cardElement.Q<Label>("options-audio-title").text = GameText.Get("options.audio");
+            cardElement.Q<Label>("options-display-title").text = GameText.Get("options.display");
 
             cardElement.Q<Label>("options-master-label").text = GameText.Get("options.master_volume");
             master = cardElement.Q<SliderInt>("options-master");
+            masterFill = AddVolumeFill(master);
             masterValue = cardElement.Q<Label>("options-master-value");
             master.RegisterValueChangedCallback(evt => OnVolumeChanged(evt.newValue, true));
 
             cardElement.Q<Label>("options-sfx-label").text = GameText.Get("options.sfx_volume");
             sfx = cardElement.Q<SliderInt>("options-sfx");
+            sfxFill = AddVolumeFill(sfx);
             sfxValue = cardElement.Q<Label>("options-sfx-value");
             sfx.RegisterValueChangedCallback(evt => OnVolumeChanged(evt.newValue, false));
 
@@ -119,6 +125,16 @@ namespace Autobattler
         {
             masterValue.text = GameText.Format("options.volume_value", settings.MasterVolume);
             sfxValue.text = GameText.Format("options.volume_value", settings.SfxVolume);
+            masterFill.style.width = Length.Percent(settings.MasterVolume);
+            sfxFill.style.width = Length.Percent(settings.SfxVolume);
+        }
+
+        private static VisualElement AddVolumeFill(SliderInt slider)
+        {
+            var fill = new VisualElement { pickingMode = PickingMode.Ignore };
+            fill.AddToClassList("options-slider-fill");
+            slider.Q(className: "unity-base-slider__tracker").Add(fill);
+            return fill;
         }
 
         private void ShowDisplay()

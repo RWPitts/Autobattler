@@ -18,10 +18,14 @@ namespace Autobattler
         private readonly Label price;
         private readonly Label name;
         private readonly Label tag;
+        private readonly Label outcome;
         private readonly Label action;
+        private readonly VisualElement picture;
+        private readonly GearPictures pictures;
 
-        public OfferCard(Action clicked)
+        public OfferCard(Action clicked, GearPictures pictures)
         {
+            this.pictures = pictures;
             button = new Button();
             button.AddToClassList("shop-card");
             button.AddToClassList("offer-card");
@@ -30,14 +34,19 @@ namespace Autobattler
             var top = new VisualElement { pickingMode = PickingMode.Ignore };
             top.AddToClassList("card-top");
             price = Label("card-price");
+            picture = new VisualElement { pickingMode = PickingMode.Ignore };
+            picture.AddToClassList("gear-card__picture");
+            top.Add(picture);
             top.Add(price);
             button.Add(top);
 
             name = Label("card-name");
             tag = Label("card-class");
+            outcome = Label("offer-outcome");
             action = Label("offer-action");
             button.Add(name);
             button.Add(tag);
+            button.Add(outcome);
             button.Add(action);
         }
 
@@ -64,8 +73,12 @@ namespace Autobattler
             button.RemoveFromClassList(EMPTY_CLASS);
             price.text = offer.Price > 0 ? GameText.Format("price.format", offer.Price) : GameText.Get("reward.free");
             price.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
+            action.EnableInClassList(UNAFFORDABLE_CLASS, isUnaffordable);
+            pictures.Show(picture, offer.Piece);
             name.text = GameText.Get(offer.Entry.Id);
             tag.text = GearText.Tag(offer.Entry.Kind);
+            var lines = GearText.Lines(offer.Entry.Piece);
+            outcome.text = string.Join("\n", lines.ConvertAll(line => line.Text));
             action.text = actionText;
         }
 

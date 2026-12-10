@@ -48,6 +48,41 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void TutorialOpeningSurvivesReloadAndTeachesAChangeOfTarget()
+        {
+            RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED, tutorial: true));
+            run.MoveTo(run.Choices[0]);
+            Assert.That(run.CurrentGroup.Id, Is.EqualTo(OpeningTutorial.RECRUIT_GROUP));
+            Assert.That(session.TryContinue(out string problem), Is.True, problem);
+
+            run = session.Active;
+            int recruit = System.Array.FindIndex(run.Save().prep.throwCards, id => id == OpeningTutorial.RECRUIT_ID);
+            Assert.That(recruit, Is.GreaterThanOrEqualTo(0));
+            Assert.That(run.Prep.ClaimFace(recruit), Is.EqualTo(PrepResult.Ok));
+            var ranged = Slot.Board(new Simulation.Cell(5, 0));
+            Assert.That(run.Prep.MoveUnit(Slot.Bench(0), ranged), Is.EqualTo(PrepResult.Ok));
+            Assert.That(run.Prep.Roster.BoardCount, Is.EqualTo(2));
+            var allies = run.Prep.BuildTeam(contentAsset.Units.DefinitionOf);
+            var enemy = run.CurrentGroup.BuildTeam(contentAsset.Units.DefinitionOf, 1);
+            Assert.That(Simulation.BattleEngine.Simulate(run.FightSeed, allies, enemy).Winner,
+                Is.EqualTo(Simulation.BattleWinner.TeamA));
+
+            run.ResolveFight(FightOutcome.Win);
+            run.MoveTo(run.Choices[0]);
+            Assert.That(run.CurrentGroup.Id, Is.EqualTo(OpeningTutorial.POSITION_GROUP));
+            enemy = run.CurrentGroup.BuildTeam(contentAsset.Units.DefinitionOf, 2);
+            allies = run.Prep.BuildTeam(contentAsset.Units.DefinitionOf);
+            int target = Simulation.FirstTargets.Of(allies, enemy)[allies.Placements.Count];
+            Assert.That(allies.Placements[target].Cell, Is.EqualTo(ranged.Cell));
+
+            var front = Slot.Board(new Simulation.Cell(5, 2));
+            Assert.That(run.Prep.MoveUnit(Slot.Board(new Simulation.Cell(1, 2)), front), Is.EqualTo(PrepResult.Ok));
+            allies = run.Prep.BuildTeam(contentAsset.Units.DefinitionOf);
+            target = Simulation.FirstTargets.Of(allies, enemy)[allies.Placements.Count];
+            Assert.That(allies.Placements[target].Cell, Is.EqualTo(front.Cell));
+        }
+
+        [Test]
         public void WithoutAFileTheSaveStatusIsNone()
         {
             Assert.AreEqual(SaveStatus.None, session.CheckSave());

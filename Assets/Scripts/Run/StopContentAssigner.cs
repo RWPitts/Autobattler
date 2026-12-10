@@ -10,7 +10,7 @@ namespace Autobattler.Run
     /// </summary>
     internal static class StopContentAssigner
     {
-        public static void Assign(MapBlueprint map, RunContent content, SeededRandom random)
+        public static void Assign(MapBlueprint map, RunContent content, SeededRandom random, bool tutorial = false)
         {
             var deck = new EventDeck(content.Events, random);
             for (int floor = 1; floor <= map.FloorCount; floor++)
@@ -22,7 +22,9 @@ namespace Autobattler.Run
                     switch (stop.Type.Value)
                     {
                         case StopType.Fight:
-                            stop.GroupId = Pick(content.Groups.NormalGroups(RunRules.StageOfFloor(floor)), LinkedGroupIds(map, floor, i), random);
+                            stop.GroupId = tutorial && floor <= 2
+                                ? OpeningTutorial.GroupForFloor(floor)
+                                : Pick(content.Groups.NormalGroups(RunRules.StageOfFloor(floor)), LinkedGroupIds(map, floor, i), random);
                             break;
                         case StopType.Elite:
                             stop.GroupId = Pick(content.Groups.EliteGroups(RunRules.EliteStageOfFloor(floor)), LinkedGroupIds(map, floor, i), random);

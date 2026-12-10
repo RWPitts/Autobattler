@@ -49,7 +49,9 @@
 }
 
 .chip--round {
-    width: 170px;
+    width: 264px;
+    font-size: 24px;
+    white-space: normal;
 }
 
 .chip--gold {
@@ -175,6 +177,11 @@
     left: 1298px;
     top: 98px;
     width: 212px;
+    padding: 10px 12px;
+    background-color: var(--panel-deep);
+    border-width: 3px;
+    border-color: var(--ink);
+    border-radius: 14px;
 }
 
 .threat-box__name {
@@ -218,6 +225,20 @@
     background-color: rgba(120, 225, 150, 0.22);
 }
 
+.training-board-target {
+    position: absolute;
+    border-width: 4px;
+    border-radius: 10px;
+    border-color: rgb(120, 225, 150);
+    background-color: rgba(120, 225, 150, 0.12);
+}
+
+.bench-slot.training-target,
+.unit-row.training-target {
+    border-color: rgb(120, 225, 150);
+    background-color: rgb(227, 246, 210);
+}
+
 /* Bench: an empty slot is a dark well, a slot with a unit is a small cream card with its class band. */
 
 .bench {
@@ -244,7 +265,8 @@
 }
 
 .bench-slot--empty {
-    background-color: rgba(42, 39, 73, 0.75);
+    background-color: rgba(22, 21, 39, 0.62);
+    border-color: rgba(26, 20, 38, 0.7);
 }
 
 .bench-slot--empty .class-band {
@@ -450,7 +472,7 @@
     padding: 0;
     align-items: center;
     justify-content: center;
-    background-color: var(--gold);
+    background-color: var(--button);
     border-width: 3px;
     border-bottom-width: 7px;
     border-color: var(--ink);
@@ -460,26 +482,26 @@
 }
 
 .shop-button:hover {
-    background-color: var(--gold-hi);
+    background-color: var(--button-hover);
     translate: 0 -2px;
 }
 
 .shop-button:active {
-    background-color: var(--gold-dark);
+    background-color: var(--button-press);
     translate: 0 2px;
     border-bottom-width: 3px;
 }
 
 .shop-button-title {
     font-size: 30px;
-    color: var(--ink);
+    color: var(--cream);
     -unity-font-definition: var(--font-title);
 }
 
 .shop-button-sub {
     margin-top: 6px;
     font-size: 28px;
-    color: var(--ink);
+    color: var(--gold);
     -unity-font-definition: var(--font-title);
 }
 
@@ -507,10 +529,13 @@
     font-size: 20px;
 }
 
-/* Can't-afford red, darkened to read on the cream card and the gold button */
-.unaffordable.card-price,
-.unaffordable .shop-button-sub {
+/* Keep the price legible on both the cream card and the purple control. */
+.unaffordable.card-price {
     color: rgb(190, 40, 40);
+}
+
+.unaffordable .shop-button-sub {
+    color: rgb(255, 153, 150);
 }
 
 .release-label {
@@ -1245,7 +1270,7 @@
 }
 
 .gear-shop--frozen .gear-freeze-button {
-    background-color: rgb(128, 190, 240);
+    background-color: rgb(39, 75, 124);
 }
 
 .gear-card__top {
@@ -1299,6 +1324,11 @@
     border-width: 3px;
     border-color: var(--ink);
     border-radius: 12px;
+}
+
+.armory--empty {
+    background-color: rgba(22, 21, 39, 0.62);
+    border-color: rgba(26, 20, 38, 0.7);
 }
 
 .armory--drop {
@@ -1745,4 +1775,36 @@
 
 .field-forge-panel {
     width: 1100px;
+}
+
+.opening-tutorial {
+    display: none;
+    position: absolute;
+    left: 40px;
+    top: 424px;
+    width: 300px;
+    padding: 12px 14px;
+    background-color: var(--panel-deep);
+    border-width: 3px;
+    border-color: var(--gold);
+    border-radius: 12px;
+}
+
+.opening-tutorial__text {
+    color: var(--cream);
+    font-size: 23px;
+    white-space: normal;
+}
+
+.opening-tutorial__skip {
+    align-self: flex-start;
+    margin: 8px 0 0 0;
+    color: var(--text-light-2);
+    background-color: var(--button);
+    font-size: 19px;
+}
+
+.die.opening-tutorial-emphasis,
+.fight-button.opening-tutorial-emphasis {
+    border-color: var(--gold);
 }

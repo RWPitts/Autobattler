@@ -27,3 +27,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: e2856d58fdc0f584d9c5384477c87112, type: 2}
   - {fileID: 11400000, guid: e4dad58a45ea4a788d9737fef66e61e0, type: 2}
   - {fileID: 11400000, guid: 8fc37c0c0e07e4541ac0d7f784946113, type: 2}
+  tutorialGroups:
+  - {fileID: 11400000, guid: 11e30081b50a477ea826510c36be29b1, type: 2}
+  - {fileID: 11400000, guid: bf753e3bf8fb44a0ac71d360e6658a42, type: 2}

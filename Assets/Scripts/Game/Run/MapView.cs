@@ -181,6 +181,7 @@ namespace Autobattler
 
         private readonly VisualElement canvas;
         private readonly MapRoadsLayer roadsLayer;
+        private readonly ShardEmbers embers = new ShardEmbers();
         private readonly Dictionary<StopId, Button> buttons = new Dictionary<StopId, Button>();
         private readonly MapSettings settings;
         private readonly MapLayoutSettings layoutSettings;
@@ -219,6 +220,7 @@ namespace Autobattler
             roads = new MapRoads(run.Map, layout);
             canvas.Clear();
             buttons.Clear();
+            canvas.Add(embers);
             canvas.Add(roadsLayer);
             for (int floor = 1; floor <= run.Map.FloorCount; floor++)
             {
@@ -297,6 +299,7 @@ namespace Autobattler
             if (isBoss)
             {
                 button.AddToClassList(BOSS_CLASS);
+                AddPart(button, "stop-boss-glow");
             }
 
             AddPart(button, PLACE_CLASS);

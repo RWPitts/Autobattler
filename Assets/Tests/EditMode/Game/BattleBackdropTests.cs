@@ -8,6 +8,7 @@ namespace Autobattler.Tests
     {
         private const string FIGHT = "fight";
         private const string BIG_FIGHT = "big fight";
+        private const string BOSS = "boss";
 
         [Test]
         public void ANormalFightGetsTheFightBackdrop()
@@ -20,6 +21,13 @@ namespace Autobattler.Tests
         public void AnEliteOrTheBossGetsTheBigFightBackdrop(StopType stop)
         {
             Assert.AreEqual(BIG_FIGHT, BattleBackdrop.Pick(stop, FIGHT, BIG_FIGHT));
+        }
+
+        [Test]
+        public void DedicatedBossBackdropLeavesTheEliteBackdropInUseForElites()
+        {
+            Assert.AreEqual(BOSS, BattleBackdrop.Pick(StopType.Boss, FIGHT, BIG_FIGHT, BOSS));
+            Assert.AreEqual(BIG_FIGHT, BattleBackdrop.Pick(StopType.Elite, FIGHT, BIG_FIGHT, BOSS));
         }
 
         [Test]

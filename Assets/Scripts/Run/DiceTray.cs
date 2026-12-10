@@ -356,6 +356,42 @@ namespace Autobattler.Run
             ThrowOrClear(partyLevel);
         }
 
+        /// <summary>Places the tutorial recruit on a die that carries its class.</summary>
+        internal void SetFirstRecruit(CatalogEntry recruit, int partyLevel)
+        {
+            baseCards.CopyTo(throwCards, 0);
+            for (int die = 0; die < dice.Length; die++)
+            {
+                for (int face = 0; face < RunRules.DIE_FACES; face++)
+                {
+                    DieFace candidate = dice[die].FaceAt(face);
+                    if (candidate.Kind != FaceKind.Class || candidate.Class != recruit.Class)
+                    {
+                        continue;
+                    }
+
+                    throwFaces[die] = face;
+                    throwClasses[die] = recruit.Class;
+                    throwCards[die] = recruit;
+                    baseCards[die] = recruit;
+                    if (IsTriple)
+                    {
+                        // Keep the scripted recruit at its normal tier by breaking an opening triple.
+                        int other = (die + 1) % dice.Length;
+                        while (ThrownFace(other).Kind == FaceKind.Class && ThrownFace(other).Class == recruit.Class)
+                        {
+                            throwFaces[other] = (throwFaces[other] + 1) % RunRules.DIE_FACES;
+                        }
+
+                        Land(other, partyLevel);
+                        baseCards[other] = throwCards[other];
+                    }
+
+                    return;
+                }
+            }
+        }
+
         /// <summary>Lets go of every held die and throws all 3 again; the rolls left stay the same (a triple's claim).</summary>
         internal void ThrowAll(int partyLevel)
         {

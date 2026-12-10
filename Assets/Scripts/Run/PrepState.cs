@@ -24,14 +24,14 @@ namespace Autobattler.Run
 
         /// <param name="seed">Seeds the class rotation and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
         /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
-        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0, GearCatalog gear = null)
+        public PrepState(UnitCatalog catalog, int seed, int startingGold = 0, GearCatalog gear = null, UnitClass? requiredClass = null)
         {
             gearCatalog = gear ?? GearCatalog.Empty;
             bonuses = new RunBonuses();
             roster = new Roster(bonuses);
             party = new PartyLevel(bonuses);
             random = new SeededRandom(seed);
-            Classes = ClassRotation.Pick(random);
+            Classes = ClassRotation.Pick(random, requiredClass);
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes), OwnedUnitTypes);
             dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
             gearShop = new GearShop(gearCatalog, bonuses);

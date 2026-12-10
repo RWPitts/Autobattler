@@ -1,24 +1,39 @@
 /* The options card (OptionsMenu.uxml): rows of a label and a control. The buttons' look is in Menus.uss. */
 
 .options-card {
-    width: 1120px;
+    width: 960px;
+    max-width: 94%;
+    align-items: stretch;
 }
 
 .options-row {
     flex-direction: row;
     align-items: center;
     width: 100%;
-    height: 84px;
+    min-height: 62px;
+    flex-wrap: wrap;
+}
+
+.options-section-title {
+    align-self: stretch;
+    padding: 8px 4px 6px 4px;
+    border-bottom-width: 2px;
+    border-bottom-color: #dfc89e;
+    font-size: 27px;
+    color: var(--gold-ink);
+    -unity-font-definition: var(--font-title);
 }
 
 .options-display {
     width: 100%;
-    margin-top: 6px;
+    margin-top: 16px;
 }
 
 .options-label {
-    width: 320px;
-    font-size: 34px;
+    width: 26%;
+    min-width: 155px;
+    font-size: 26px;
+    white-space: normal;
     color: var(--text-ink-2);
 }
 
@@ -28,18 +43,57 @@
     flex-grow: 1;
 }
 
+.options-segments {
+    padding: 4px;
+    background-color: var(--cream-2);
+    border-width: 2px;
+    border-color: #c8a97a;
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.options-segments .menu-toggle {
+    min-height: 44px;
+    height: auto;
+    flex-grow: 1;
+    margin: 1px;
+    padding: 4px 12px;
+    font-size: 24px;
+    white-space: normal;
+    color: var(--ink);
+    background-color: var(--cream);
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 8px;
+    translate: 0 0;
+}
+
+.options-segments .menu-toggle:hover {
+    background-color: #f4ddb3;
+}
+
+.options-segments .menu-toggle--selected,
+.options-segments .menu-toggle--selected:hover {
+    background-color: var(--gold);
+    border-color: var(--ink);
+}
+
+.focus-visible .options-segments .menu-toggle:focus {
+    border-color: #563771;
+}
+
 .options-value {
-    width: 110px;
-    font-size: 34px;
+    width: 82px;
+    font-size: 26px;
     color: var(--ink);
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-right;
 }
 
 .options-stepper-value {
-    width: 260px;
+    width: 190px;
     margin: 0 6px 0 0;
-    font-size: 32px;
+    font-size: 26px;
     color: var(--ink);
     -unity-font-definition: var(--font-strong);
     -unity-text-align: middle-center;
@@ -47,6 +101,7 @@
 
 .options-slider {
     flex-grow: 1;
+    min-width: 160px;
     height: 48px;
     margin: 0 24px 0 0;
 }
@@ -66,6 +121,15 @@
     border-width: 2px;
     border-color: var(--ink);
     border-radius: 7px;
+    overflow: hidden;
+}
+
+.options-slider-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background-color: var(--gold);
 }
 
 .options-slider .unity-base-slider__dragger-border {
@@ -89,6 +153,17 @@
     scale: 1.12 1.12;
 }
 
-.options-card .menu-item {
-    margin-top: 22px;
+.options-footer {
+    align-items: flex-end;
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top-width: 2px;
+    border-top-color: #dfc89e;
+}
+
+.options-card .options-back {
+    width: 170px;
+    height: 54px;
+    margin: 0;
+    font-size: 26px;
 }

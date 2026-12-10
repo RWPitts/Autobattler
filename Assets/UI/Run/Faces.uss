@@ -106,12 +106,6 @@
     -unity-text-align: upper-left;
 }
 
-/* The merchant's row may hold gear and face cards together (6 cards): they stay in one row and the panel grows wider
-   for them, since two rows of cards don't fit the panel's height. */
-.offer-panel-card {
-    width: auto;
-    min-width: 1120px;
-}
 
 .blacksmith-gild-note {
     margin-top: -12px;

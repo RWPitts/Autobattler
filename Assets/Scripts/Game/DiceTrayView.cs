@@ -63,6 +63,7 @@ namespace Autobattler
                 faces[i].Button.RegisterCallback<PointerLeaveEvent>(evt => OnFaceHovered?.Invoke(-1));
                 lockButtons[i] = tray.Q<Button>("die-lock-" + i);
                 lockButtons[i].text = GameText.Get("dice.hold");
+                lockButtons[i].tooltip = GameText.Get("tutorial.hold_tip");
                 lockButtons[i].clicked += () => WhenInputOpen(() => commands.ToggleLock(die));
             }
 
@@ -77,6 +78,7 @@ namespace Autobattler
             }
 
             rethrowButton = tray.Q<Button>("rethrow-button");
+            rethrowButton.tooltip = GameText.Get("tutorial.hold_tip");
             rethrowButton.Q<Label>("rethrow-title").text = GameText.Get("dice.rethrow");
             rethrowPrice = rethrowButton.Q<Label>("rethrow-price");
             rethrowButton.clicked += () => WhenInputOpen(() => commands.Rethrow());
@@ -354,6 +356,7 @@ namespace Autobattler
             bool isLocked = dice.IsLocked(die);
             lockButton.EnableInClassList(LOCK_HIDDEN_CLASS, !dice.Shows(die));
             lockButton.EnableInClassList(LOCK_HELD_CLASS, isLocked);
+            lockButton.parent.EnableInClassList("die-slot--held", isLocked);
             lockButton.EnableInClassList(LOCK_OFF_CLASS, !isLocked && !dice.CanLock(die));
         }
 

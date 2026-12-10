@@ -7,7 +7,7 @@ namespace Autobattler.Run
     internal static class ClassRotation
     {
         /// <summary>Six distinct classes, in class order.</summary>
-        public static UnitClass[] Pick(SeededRandom random)
+        public static UnitClass[] Pick(SeededRandom random, UnitClass? required = null)
         {
             var pool = new UnitClass[RunRules.CLASS_COUNT];
             for (int i = 0; i < pool.Length; i++)
@@ -23,6 +23,11 @@ namespace Autobattler.Run
 
             var picked = new UnitClass[RunRules.ROTATION_CLASS_COUNT];
             Array.Copy(pool, picked, picked.Length);
+            if (required.HasValue && Array.IndexOf(picked, required.Value) < 0)
+            {
+                picked[picked.Length - 1] = required.Value;
+            }
+
             Array.Sort(picked);
             return picked;
         }

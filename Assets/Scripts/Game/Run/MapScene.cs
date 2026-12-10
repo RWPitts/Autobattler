@@ -104,7 +104,7 @@ namespace Autobattler
             BuildLegend(root.Q("legend"));
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
-            offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor);
+            offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor, new GearPictures(content.Gear, content.BuildGear()));
             blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor, OpenGild);
             facePlacer = new FacePlacer(root, toast, feedback, Hold);
             leaderPanel = new LeaderPanel(root, feedback, Hold, map.PlayerColor, topBar.Picks);
@@ -147,7 +147,7 @@ namespace Autobattler
         {
             int seed = newRunSeed != 0 ? newRunSeed : Random.Range(1, int.MaxValue);
             Debug.Log("New run seed: " + seed);
-            Bind(session.StartNew(seed));
+            Bind(session.StartNew(seed, !OpeningTutorialView.IsDone(new PlayerPrefsStorage())));
             Route();
         }
 

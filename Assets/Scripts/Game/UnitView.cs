@@ -53,12 +53,23 @@ namespace Autobattler
         private Vector3 visualRestScale;
         private Vector3 visualRestPosition;
         private Sprite portraitSprite;
+        private SpriteRenderer promotionPart;
+        private Sprite promotionSprite;
 
         [SerializeField, Tooltip("Ring at the unit's feet, shown while it is rooted.")]
         private SpriteRenderer rootRing;
 
         [SerializeField, Tooltip("Soft glow behind the body that flares when the unit casts.")]
         private SpriteRenderer glow;
+
+        [SerializeField, Tooltip("Soft ground shadow below the unit. It stays on the ground when the unit leaps.")]
+        private SpriteRenderer contactShadow;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Opacity multiplier for a hovering unit's ground shadow.")]
+        private float floatingShadowOpacity = 0.62f;
+
+        [SerializeField, Min(1f), Tooltip("Horizontal size multiplier for a hovering unit's ground shadow.")]
+        private float floatingShadowWidth = 1.18f;
 
         [SerializeField, Tooltip("The rank badge and bars along the bottom of the unit's cell.")]
         private UnitBars bars;
@@ -111,8 +122,11 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Seconds the white flash takes to fade, at 1x speed.")]
         private float flashSeconds = 0.15f;
 
-        [SerializeField, Range(0f, 1f), Tooltip("How far toward white the body goes at the start of the flash (1 is pure white).")]
+        [SerializeField, Range(0f, 1f), Tooltip("Flash strength on a critical hit, backstab, execute or spell impact.")]
         private float flashStrength = 1f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("Flash strength on routine hits, below the strength of major impacts.")]
+        private float routineFlashStrength = 0.42f;
 
         [SerializeField, Tooltip("The colour the body flashes when a backstab hits it, instead of white.")]
         private Color backstabFlashColor = new Color(1f, 0.25f, 0.45f, 1f);
@@ -186,6 +200,8 @@ namespace Autobattler
         private float rageTintAmount = 0.45f;
 
         private UnitDisplayState state;
+        private Vector3 shadowRestPosition;
+        private Color shadowRestColor;
         private int maxHp;
         private int maxMana;
         private Color teamColor;
@@ -194,6 +210,7 @@ namespace Autobattler
         private Vector3 bodyRestPosition;
         private MaterialPropertyBlock flashBlock;
         private float shownFlash = -1f;
+        private float activeFlashStrength;
         private Color flashColor = Color.white;
         private Color shownFlashColor = Color.white;
         private bool isStunned;
@@ -268,6 +285,19 @@ namespace Autobattler
             spawnFacing = facesLeft ? -1f : 1f;
             body.sprite = sprite;
             this.portraitSprite = portraitSprite;
+            if (contactShadow != null)
+            {
+                shadowRestPosition = contactShadow.transform.localPosition;
+                shadowRestColor = contactShadow.color;
+                if (character.FloatsAboveGround)
+                {
+                    Vector3 scale = contactShadow.transform.localScale;
+                    scale.x *= floatingShadowWidth;
+                    contactShadow.transform.localScale = scale;
+                    shadowRestColor.a *= floatingShadowOpacity;
+                }
+            }
+
             if (character.Prefab != null)
             {
                 GameObject characterObject = Instantiate(character.Prefab, transform);
@@ -287,6 +317,12 @@ namespace Autobattler
                     characterAnimator.fireEvents = false;
                 }
                 characterRenderers = characterObject.GetComponentsInChildren<SpriteRenderer>(true);
+                if (character.PromotionSprite != null)
+                {
+                    promotionPart = System.Array.Find(characterRenderers, renderer => renderer.name == character.PromotionPartName);
+                    promotionSprite = character.PromotionSprite;
+                }
+
                 characterSortingGroups = characterObject.GetComponentsInChildren<SortingGroup>(true);
                 characterBaseColors = new Color[characterRenderers.Length];
                 characterSortingOffsets = new int[characterRenderers.Length];
@@ -386,6 +422,7 @@ namespace Autobattler
             bars.Refresh(state);
             rootRing.enabled = false;
             glow.enabled = false;
+            UpdateContactShadow(0f);
             transform.position = startPosition;
             visualRoot.localScale = bodyRestScale;
             visualRoot.localPosition = bodyRestPosition;
@@ -503,9 +540,10 @@ namespace Autobattler
         }
 
         /// <summary>The flash (white, or the backstab colour) and the small nudge away from <paramref name="attackerPosition"/> when a hit lands.</summary>
-        public void Hit(Vector3 attackerPosition, float startTime, bool isBackstab = false)
+        public void Hit(Vector3 attackerPosition, float startTime, bool isBackstab = false, bool isMajor = false)
         {
             flashColor = isBackstab ? backstabFlashColor : Color.white;
+            activeFlashStrength = isMajor || isBackstab ? flashStrength : routineFlashStrength;
             flash.Begin(startTime, flashSeconds);
             knockbackDirection = -DirectionTo(attackerPosition, Vector3.zero);
             knockback.Begin(startTime, knockbackSeconds);
@@ -592,7 +630,8 @@ namespace Autobattler
             PoseCharacter(now);
             PoseBody(now);
             UpdateGlow(now);
-            SetFlash(flashStrength * flash.FadeOut(now));
+            UpdateContactShadow(now);
+            SetFlash(activeFlashStrength * flash.FadeOut(now));
             UpdateSorting();
             UpdateFade(now);
         }
@@ -612,7 +651,7 @@ namespace Autobattler
             return direction.sqrMagnitude > 0f ? direction.normalized : fallback;
         }
 
-        private Vector3 PositionAt(float now)
+        private Vector3 PositionAt(float now, bool airborne = true)
         {
             if (moveSeconds <= 0f)
             {
@@ -621,8 +660,40 @@ namespace Autobattler
 
             float progress = Mathf.Clamp01((now - moveStart) / moveSeconds);
             Vector3 position = Vector3.Lerp(moveFrom, moveTo, progress);
-            position.y += Mathf.Sin(progress * Mathf.PI) * moveArcHeight;
+            if (airborne)
+            {
+                position.y += Mathf.Sin(progress * Mathf.PI) * moveArcHeight;
+            }
+
             return position;
+        }
+
+        private void UpdateContactShadow(float now)
+        {
+            if (contactShadow == null)
+            {
+                return;
+            }
+
+            float height = PositionAt(now).y - PositionAt(now, airborne: false).y;
+            contactShadow.transform.localPosition = shadowRestPosition + Vector3.down * height;
+            Color color = shadowRestColor;
+            color.a /= 1f + height;
+            if (isDying)
+            {
+                color.a *= 1f - FadeProgress(now);
+            }
+
+            contactShadow.color = color;
+        }
+
+        private void LateUpdate()
+        {
+            // The character clips keyframe the base equipment sprite along with the equipped pose.
+            if (promotionPart != null && promotionPart.sprite != promotionSprite)
+            {
+                promotionPart.sprite = promotionSprite;
+            }
         }
 
         private Vector3 LungeOffsetAt(float now)

@@ -12,26 +12,16 @@
     <ui:Template name="GearDrag" src="../Party/GearDrag.uxml" />
     <ui:VisualElement name="run-root" class="run-root">
         <ui:VisualElement name="start-screen" class="screen start-screen">
-            <ui:VisualElement class="start-vignette" picking-mode="Ignore" />
             <ui:VisualElement class="start-content">
-                <ui:VisualElement class="start-copy">
-                    <ui:Label name="start-title" class="start-title" picking-mode="Ignore" />
-                    <ui:Label name="start-subtitle" class="start-subtitle" picking-mode="Ignore" />
-                    <ui:VisualElement name="start-menu" class="start-menu">
-                        <ui:Button name="start-new" class="menu-button menu-button--primary" />
-                        <ui:Button name="start-continue" class="menu-button menu-button--continue" />
-                        <ui:VisualElement class="start-secondary-actions">
-                            <ui:Button name="start-options" class="menu-button menu-button--quiet" />
-                            <ui:Button name="start-quit" class="menu-button menu-button--quiet" />
-                        </ui:VisualElement>
-                        <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
+                <ui:VisualElement name="start-title" class="start-title" picking-mode="Ignore" />
+                <ui:VisualElement name="start-menu" class="start-menu">
+                    <ui:Label name="start-message" class="start-message" picking-mode="Ignore" />
+                    <ui:Button name="start-continue" class="menu-button menu-button--primary" />
+                    <ui:Button name="start-new" class="menu-button menu-button--primary" />
+                    <ui:VisualElement class="start-secondary-actions">
+                        <ui:Button name="start-options" class="menu-button menu-button--quiet" />
+                        <ui:Button name="start-quit" class="menu-button menu-button--quiet" />
                     </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement class="start-stage" picking-mode="Ignore">
-                    <ui:VisualElement class="start-shard" picking-mode="Ignore" />
-                    <ui:VisualElement class="start-hero start-hero--templar" picking-mode="Ignore" />
-                    <ui:VisualElement class="start-hero start-hero--pyromancer" picking-mode="Ignore" />
-                    <ui:VisualElement class="start-hero start-hero--nightblade" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>
@@ -62,7 +52,10 @@
         </ui:VisualElement>
         <ui:VisualElement name="camp-panel" class="overlay">
             <ui:VisualElement class="panel-card camp-card">
-                <ui:Label name="camp-title" class="panel-title" picking-mode="Ignore" />
+                <ui:VisualElement class="stop-panel-heading" picking-mode="Ignore">
+                    <ui:VisualElement class="stop-panel-landmark stop-panel-landmark--camp" picking-mode="Ignore" />
+                    <ui:Label name="camp-title" class="panel-title" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:Label name="camp-text" class="panel-text" picking-mode="Ignore" />
                 <ui:Label name="camp-left" class="camp-left" picking-mode="Ignore" />
                 <ui:VisualElement class="camp-options">
@@ -105,24 +98,30 @@
         </ui:VisualElement>
         <ui:VisualElement name="offer-panel" class="overlay">
             <ui:VisualElement class="panel-card offer-panel-card">
-                <ui:Label name="offer-title" class="panel-title" picking-mode="Ignore" />
+                <ui:VisualElement class="stop-panel-heading" picking-mode="Ignore">
+                    <ui:VisualElement name="offer-landmark" class="stop-panel-landmark stop-panel-landmark--merchant" picking-mode="Ignore" />
+                    <ui:Label name="offer-title" class="panel-title" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:Label name="offer-subtitle" class="panel-text" picking-mode="Ignore" />
                 <ui:VisualElement name="offer-cards" class="offer-cards" />
                 <ui:Label name="army-title" class="army-title" picking-mode="Ignore" />
                 <ui:VisualElement name="army-strip" class="army-strip" picking-mode="Ignore" />
-                <ui:Button name="offer-leave" class="panel-button" />
+                <ui:Button name="offer-leave" class="panel-button panel-button--quiet" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="blacksmith-panel" class="overlay">
             <ui:VisualElement class="panel-card blacksmith-panel-card">
-                <ui:Label name="blacksmith-title" class="panel-title" picking-mode="Ignore" />
+                <ui:VisualElement class="stop-panel-heading" picking-mode="Ignore">
+                    <ui:VisualElement class="stop-panel-landmark stop-panel-landmark--blacksmith" picking-mode="Ignore" />
+                    <ui:Label name="blacksmith-title" class="panel-title" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:Label name="blacksmith-subtitle" class="panel-text" picking-mode="Ignore" />
                 <ui:ScrollView name="blacksmith-pieces" class="blacksmith-pieces" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
                 <ui:Label name="blacksmith-empty" class="panel-text blacksmith-empty" picking-mode="Ignore" />
                 <ui:VisualElement class="blacksmith-actions">
                     <ui:Button name="blacksmith-combine" class="panel-button" />
-                    <ui:Button name="blacksmith-sacrifice" class="panel-button" />
-                    <ui:Button name="blacksmith-gild" class="panel-button blacksmith-gild" />
+                    <ui:Button name="blacksmith-sacrifice" class="panel-button panel-button--quiet" />
+                    <ui:Button name="blacksmith-gild" class="panel-button panel-button--quiet blacksmith-gild" />
                 </ui:VisualElement>
                 <ui:Label name="blacksmith-gild-note" class="army-title blacksmith-gild-note" picking-mode="Ignore" />
                 <ui:Label name="army-title" class="army-title" picking-mode="Ignore" />
@@ -194,10 +193,11 @@
         </ui:VisualElement>
         <ui:VisualElement name="confirm-overlay" class="overlay overlay--confirm">
             <ui:VisualElement class="panel-card confirm-card">
+                <ui:Label name="confirm-title" class="panel-title" picking-mode="Ignore" />
                 <ui:Label name="confirm-text" class="panel-text panel-text--big" picking-mode="Ignore" />
                 <ui:VisualElement class="confirm-buttons">
-                    <ui:Button name="confirm-yes" class="panel-button" />
                     <ui:Button name="confirm-no" class="panel-button panel-button--quiet" />
+                    <ui:Button name="confirm-yes" class="panel-button" />
                 </ui:VisualElement>
             </ui:VisualElement>
         </ui:VisualElement>

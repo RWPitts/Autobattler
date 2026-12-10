@@ -2,4 +2,46 @@
 
 .pause-card {
     width: 600px;
+    max-width: 94%;
+}
+
+.pause-card .menu-item {
+    width: 100%;
+}
+
+.pause-footer {
+    flex-direction: row;
+    width: 100%;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top-width: 2px;
+    border-top-color: #dfc89e;
+}
+
+.pause-card .pause-footer-item {
+    width: auto;
+    flex-basis: 0;
+    flex-grow: 1;
+    height: auto;
+    min-height: 56px;
+    margin: 0 4px;
+    padding: 7px 10px;
+    font-size: 24px;
+    white-space: normal;
+    color: var(--ink);
+    background-color: var(--cream-2);
+}
+
+.pause-card .pause-abandon {
+    height: 48px;
+    margin: 12px 0 0 0;
+    font-size: 24px;
+    color: #9b3438;
+    background-color: var(--cream);
+    border-color: #c9857d;
+    border-bottom-width: 3px;
+}
+
+.pause-card .pause-abandon:hover {
+    background-color: #f6d7c8;
 }

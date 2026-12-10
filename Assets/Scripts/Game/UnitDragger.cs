@@ -8,8 +8,8 @@ namespace Autobattler
     /// <summary>
     /// Mouse control of the player's units. Pressing a unit on the board or the bench selects it; dragging it moves a
     /// copy of its shape with the pointer and dropping it on a board cell or bench slot moves it there (swapping with a
-    /// unit already there), dropping it on a unit of the same kind trains that unit with it (a label shows the XP and
-    /// rank the training would give before release), and dropping it on the prep row releases it. A unit list row stands
+    /// unit already there), dropping it on an eligible classmate trains that unit (a label previews the XP and rank),
+    /// and dropping it on the prep row releases it. A unit list row stands
     /// for its board unit: dropping a copy on it trains that unit (and clears the selection, so the card leaves the list in
     /// view), and dropping anything else there does nothing.
     /// Everything is worked out from pointer positions on the UI panel, so board cells (drawn in the world) and UI slots
@@ -34,6 +34,7 @@ namespace Autobattler
         private readonly VisualElement ghostIcon;
         private readonly DropCursor cursor;
         private readonly Label trainPreview;
+        private readonly VisualElement boardTrainingTargets;
 
         private bool isPressed;
         private bool isDragging;
@@ -57,6 +58,7 @@ namespace Autobattler
             ghostIcon = ghost.Q("drag-ghost-icon");
             cursor = new DropCursor(root, board, settings);
             trainPreview = root.Q<Label>("train-preview");
+            boardTrainingTargets = root.Q("board-training-targets");
 
             root.RegisterCallback<PointerDownEvent>(OnPointerDown, TrickleDown.TrickleDown);
             root.RegisterCallback<PointerMoveEvent>(OnPointerMove, TrickleDown.TrickleDown);
@@ -152,6 +154,9 @@ namespace Autobattler
             UnitAsset asset = loop.Catalog.Get(unit.Entry.Id);
             UnitIcons.ShowShape(ghostIcon, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
             ghost.style.display = DisplayStyle.Flex;
+            bench.ShowTrainingTargets(source);
+            list.ShowTrainingTargets(source);
+            RefreshTrainingTargets();
 
             if (source.IsBench)
             {
@@ -190,7 +195,9 @@ namespace Autobattler
             Slot? target = TryGetSlotAt(point, out Slot slot) ? slot : (Slot?)null;
             focus.SetDragCell(target.HasValue && !target.Value.IsBench ? target.Value.Cell : (Cell?)null);
             bool isLandingBack = target.HasValue && target.Value.Equals(source);
-            bool isAllowed = target.HasValue && (isLandingBack || loop.State.CheckMove(source, target.Value) == PrepResult.Ok);
+            bool isAllowed = target.HasValue && (isLandingBack
+                || loop.State.CheckTrain(source, target.Value, out _) == PrepResult.Ok
+                || loop.State.CheckMove(source, target.Value) == PrepResult.Ok);
             bench.ShowDropTarget(isLandingBack ? null : target, isAllowed);
             ShowTrainPreview(target, target.HasValue ? SlotRect(target.Value) : default);
 
@@ -253,9 +260,47 @@ namespace Autobattler
             trainPreview.style.display = DisplayStyle.None;
             bench.ShowDropTarget(null);
             bench.ShowLifted(null);
+            bench.ShowTrainingTargets(null);
             list.ShowDropTarget(null);
+            list.ShowTrainingTargets(null);
             list.FollowDrag(null);
+            boardTrainingTargets.Clear();
             boardView.ShowAllUnits();
+        }
+
+        public void Cancel()
+        {
+            isPressed = false;
+            if (isDragging)
+            {
+                EndDrag();
+            }
+        }
+
+        public void RefreshTrainingTargets()
+        {
+            if (!isDragging)
+            {
+                return;
+            }
+
+            boardTrainingTargets.Clear();
+            foreach (Slot slot in list.Slots)
+            {
+                if (loop.State.CheckTrain(source, slot, out _) != PrepResult.Ok)
+                {
+                    continue;
+                }
+
+                Rect rect = board.PanelRectOf(slot.Cell);
+                var marker = new VisualElement { pickingMode = PickingMode.Ignore };
+                marker.AddToClassList("training-board-target");
+                marker.style.left = rect.x;
+                marker.style.top = rect.y;
+                marker.style.width = rect.width;
+                marker.style.height = rect.height;
+                boardTrainingTargets.Add(marker);
+            }
         }
 
         /// <summary>Over a unit list row only training happens: the row is marked green when the dragged unit would train it, red when not, and the training label shows over it.</summary>

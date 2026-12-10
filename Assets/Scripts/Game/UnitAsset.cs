@@ -38,6 +38,18 @@ namespace Autobattler
         [SerializeField, Tooltip("Tick when the character prefab's art looks left (the monster pack's art does); the board then turns it so it still faces its foes.")]
         private bool characterFacesLeft;
 
+        [SerializeField, Tooltip("Uses a wider, fainter ground shadow for a hovering character.")]
+        private bool floatsAboveGround;
+
+        [SerializeField, Tooltip("Name of the animated equipment renderer whose sprite changes on promotion.")]
+        private string promotionPartName;
+
+        [SerializeField, Tooltip("Replacement equipment for the first promotion branch.")]
+        private Sprite firstPromotionSprite;
+
+        [SerializeField, Tooltip("Replacement equipment for the second promotion branch.")]
+        private Sprite secondPromotionSprite;
+
         [SerializeField, Tooltip("The still portrait used in shop cards, bench slots and other UI icons.")]
         private Sprite portraitSprite;
 
@@ -108,7 +120,18 @@ namespace Autobattler
         public string OriginNameKey => origin == UnitOrigin.None ? string.Empty : "origin." + origin.ToString().ToLowerInvariant() + ".name";
         public int Tier => tier;
         public Sprite BodySprite => bodySprite;
-        public CharacterLook Character => new CharacterLook(characterPrefab, characterScale, characterFacesLeft);
+        public CharacterLook Character => CharacterFor(PromotionBranch.None);
+
+        public CharacterLook CharacterFor(PromotionBranch branch)
+        {
+            Sprite promotionSprite = branch switch
+            {
+                PromotionBranch.First => firstPromotionSprite,
+                PromotionBranch.Second => secondPromotionSprite,
+                _ => null
+            };
+            return new CharacterLook(characterPrefab, characterScale, characterFacesLeft, floatsAboveGround, promotionPartName, promotionSprite);
+        }
         public Sprite PortraitSprite => portraitSprite != null ? portraitSprite : bodySprite;
 
         /// <summary>The tint for this unit's UI icon: a character portrait shows in its own colours, a plain shape takes the team colour.</summary>

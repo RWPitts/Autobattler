@@ -66,6 +66,7 @@ namespace Autobattler
             var context = new MenuContext(Layers, backdrop, feedback, sounds);
             confirm = new ConfirmDialog(root, Layers);
             pause = new PauseMenu(root.Q("pause-instance"), context);
+            confirm.OnCancelled += () => pause.Cover(false, focusAbandon: true);
             options = new OptionsMenu(root.Q("options-instance"), context, settings, sounds.Mixer);
 
             pause.OnOpened += () => host?.PauseChanged(true);
@@ -103,7 +104,8 @@ namespace Autobattler
 
         private void AskAbandon()
         {
-            confirm.Ask(GameText.Get("confirm.abandon"), GameText.Get("confirm.abandon.yes"), Abandon);
+            pause.Cover(true);
+            confirm.Ask(GameText.Get("confirm.abandon"), GameText.Get("confirm.abandon.yes"), Abandon, GameText.Get("confirm.abandon.title"));
         }
 
         private void Abandon()

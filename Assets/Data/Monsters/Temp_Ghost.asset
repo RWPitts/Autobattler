@@ -20,6 +20,7 @@ MonoBehaviour:
   characterPrefab: {fileID: 6228291181215614878, guid: 0988b64ef1b99ae4cb4a06088d1ca4f4, type: 3}
   characterScale: 0.34
   characterFacesLeft: 1
+  floatsAboveGround: 1
   portraitSprite: {fileID: 21300000, guid: ae0415b749d284f40b9fddd1b377469d, type: 3}
   maxHp: 620
   attackDamage: 38

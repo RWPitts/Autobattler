@@ -6,5 +6,6 @@ namespace Autobattler.Run
         Normal,
         Elite,
         Boss,
+        Tutorial,
     }
 }

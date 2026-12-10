@@ -82,6 +82,7 @@ namespace Autobattler
         private PromotionPopup popup;
         private PromotionBadges badges;
         private PromotionTeaching teaching;
+        private OpeningTutorialView openingTutorial;
         private DiceComboTips comboTips;
         private TraitsPanel traitsPanel;
         private TraitReach traitReach;
@@ -110,6 +111,7 @@ namespace Autobattler
             badges = new PromotionBadges(root, loop, board, badgePulseSeconds);
             teaching = new PromotionTeaching(new PlayerPrefsStorage());
             comboTips = new DiceComboTips(new PlayerPrefsStorage());
+            openingTutorial = new OpeningTutorialView(root, loop, focus, new PlayerPrefsStorage());
             commands.OnComboClaimed += HandleComboClaimed;
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
@@ -220,6 +222,8 @@ namespace Autobattler
             bool isPrep = loop.Phase == BattlePhase.Prep;
             if (!isPrep)
             {
+                openingTutorial.LeavePrep();
+                dragger.Cancel();
                 popup.Close();
                 fieldForge.Close();
                 gearPick.Hide();
@@ -233,7 +237,8 @@ namespace Autobattler
             inspection.Reset();
             if (isPrep)
             {
-                threatLine.Show(loop.Threat);
+                openingTutorial.BeginPrep();
+                threatLine.Show(loop.Run?.CurrentGroup?.Kind == GroupKind.Tutorial ? null : loop.Threat);
                 diceTray.StartPrep();
                 traitsPanel.Forget();
                 Refresh();
@@ -250,9 +255,11 @@ namespace Autobattler
             bench.Refresh();
             armory.Refresh();
             unitList.Refresh();
+            dragger.RefreshTrainingTargets();
             inspection.Refresh();
             RefreshSelectionMarker();
             RefreshHint();
+            openingTutorial.Refresh();
             badges.Refresh();
             fieldForge.Refresh();
             gearPick.Refresh();

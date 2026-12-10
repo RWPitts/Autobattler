@@ -13,12 +13,14 @@ namespace Autobattler
         private const string SELECTED_CLASS = "bench-slot--selected";
         private const string LIFTED_CLASS = "bench-slot--lifted";
         private const string EMPTY_CLASS = "bench-slot--empty";
+        private const string TRAINING_TARGET_CLASS = "training-target";
 
         private readonly PartyContext party;
         private readonly UnitSelection selection;
         private readonly PlacementSettings settings;
         private readonly VisualElement bench;
         private readonly SlotElements[] slots = new SlotElements[RunRules.BENCH_SLOTS];
+        private Slot? trainingSource;
 
         public BenchView(VisualElement root, PartyContext party, UnitSelection selection, PlacementSettings settings)
         {
@@ -74,6 +76,22 @@ namespace Autobattler
                     root.style.backgroundColor = StyleKeyword.Null;
                 }
             }
+        }
+
+        public void ShowTrainingTargets(Slot? source)
+        {
+            trainingSource = source;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                RefreshTrainingTarget(i);
+            }
+        }
+
+        private void RefreshTrainingTarget(int index)
+        {
+            bool canTrain = trainingSource.HasValue
+                && party.State.CheckTrain(trainingSource.Value, Slot.Bench(index), out _) == PrepResult.Ok;
+            slots[index].Root.EnableInClassList(TRAINING_TARGET_CLASS, canTrain);
         }
 
         /// <summary>Fades the unit on a slot while it is being dragged away, or restores all (null).</summary>
@@ -135,6 +153,7 @@ namespace Autobattler
                 SlotElements elements = slots[i];
                 elements.Root.EnableInClassList(SELECTED_CLASS, selection.IsSelected(slot));
                 elements.Root.EnableInClassList(EMPTY_CLASS, unit == null);
+                RefreshTrainingTarget(i);
                 ClassBand.Show(elements.Root, unit?.Entry.Class);
 
                 if (unit == null)

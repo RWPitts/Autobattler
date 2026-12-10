@@ -6,7 +6,7 @@ namespace Autobattler
 {
     /// <summary>
     /// Mouse control of the bench on the map. Pressing a bench unit selects it; dragging it moves a copy of its shape with
-    /// the pointer, and dropping it on a unit of the same kind (a unit list row or another bench unit) trains that unit
+    /// the pointer, and dropping it on an eligible classmate (a unit list row or another bench unit) trains that unit
     /// with it, with a label showing the XP and rank the training would give before release. Units are not moved between
     /// the bench and the board on the map, and are released with the card's button, so any other drop does nothing.
     /// Pressing anywhere outside the party's views and the unit card clears the selection.
@@ -141,6 +141,8 @@ namespace Autobattler
             UnitIcons.ShowShape(ghostIcon, asset.PortraitSprite, asset.IconTint(party.PlayerColor));
             ghost.style.display = DisplayStyle.Flex;
             bench.ShowLifted(source);
+            bench.ShowTrainingTargets(source);
+            list.ShowTrainingTargets(source);
         }
 
         private void UpdateDrag(Vector2 point)
@@ -202,8 +204,19 @@ namespace Autobattler
             trainPreview.style.display = DisplayStyle.None;
             bench.ShowDropTarget(null);
             bench.ShowLifted(null);
+            bench.ShowTrainingTargets(null);
             list.ShowDropTarget(null);
+            list.ShowTrainingTargets(null);
             list.FollowDrag(null);
+        }
+
+        public void Cancel()
+        {
+            isPressed = false;
+            if (isDragging)
+            {
+                EndDrag();
+            }
         }
 
         /// <summary>The unit a drop at a panel point would train: a unit list row, or another unit on the bench.</summary>

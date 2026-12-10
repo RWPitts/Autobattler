@@ -43,6 +43,8 @@ namespace Autobattler.Tests
         [Test]
         public void EscClosesItWithoutConfirming()
         {
+            int cancelled = 0;
+            dialog.OnCancelled += () => cancelled++;
             dialog.Ask("Sure?", "Yes", () => confirmed++);
 
             Assert.That(layers.Back(), Is.True);
@@ -50,17 +52,21 @@ namespace Autobattler.Tests
             Assert.That(dialog.IsOpen, Is.False);
             Assert.That(layers.IsAnyOpen, Is.False);
             Assert.That(confirmed, Is.EqualTo(0));
+            Assert.That(cancelled, Is.EqualTo(1));
         }
 
         [Test]
         public void HidingItLeavesTheStack()
         {
+            int cancelled = 0;
+            dialog.OnCancelled += () => cancelled++;
             dialog.Ask("Sure?", "Yes", () => confirmed++);
 
             dialog.Hide();
 
             Assert.That(dialog.IsOpen, Is.False);
             Assert.That(layers.IsAnyOpen, Is.False);
+            Assert.That(cancelled, Is.EqualTo(0));
         }
 
         [Test]

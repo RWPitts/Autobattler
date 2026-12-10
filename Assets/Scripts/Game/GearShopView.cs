@@ -33,6 +33,7 @@ namespace Autobattler
             {
                 int index = i;
                 cards[i] = new Card(root.Q<Button>("gear-card-" + i));
+                cards[i].Button.tooltip = GameText.Get("tutorial.gear_tip");
                 cards[i].Button.clicked += () => commands.BuyGear(index);
             }
 

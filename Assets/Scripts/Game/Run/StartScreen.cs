@@ -11,6 +11,7 @@ namespace Autobattler
     public sealed class StartScreen
     {
         private readonly VisualElement screen;
+        private readonly Button newRun;
         private readonly Button continueRun;
         private readonly Label message;
         private readonly ConfirmDialog confirm;
@@ -22,12 +23,12 @@ namespace Autobattler
             this.confirm = confirm;
             this.onNewRun = onNewRun;
             screen = root.Q("start-screen");
-            screen.Q<Label>("start-title").text = GameText.Get("start.title");
-            screen.Q<Label>("start-subtitle").text = GameText.Get("start.subtitle");
+            screen.Q("start-title").tooltip = GameText.Get("start.title");
 
-            Button newRun = screen.Q<Button>("start-new");
+            newRun = screen.Q<Button>("start-new");
             newRun.text = GameText.Get("start.new_run");
             newRun.clicked += StartNewRun;
+            confirm.OnCancelled += () => MenuContext.FocusLater(newRun);
             continueRun = screen.Q<Button>("start-continue");
             continueRun.text = GameText.Get("start.continue");
             continueRun.clicked += () => onContinue();
@@ -46,7 +47,9 @@ namespace Autobattler
         public void Show(SaveStatus saveStatus)
         {
             status = saveStatus;
-            continueRun.style.display = status == SaveStatus.Valid ? DisplayStyle.Flex : DisplayStyle.None;
+            bool canContinue = status == SaveStatus.Valid;
+            continueRun.style.display = canContinue ? DisplayStyle.Flex : DisplayStyle.None;
+            newRun.EnableInClassList("menu-button--quiet", canContinue);
             bool hasProblem = status == SaveStatus.Invalid || status == SaveStatus.OldVersion;
             message.text = status == SaveStatus.OldVersion ? GameText.Get("start.save_old") : status == SaveStatus.Invalid ? GameText.Get("start.save_invalid") : string.Empty;
             message.style.display = hasProblem ? DisplayStyle.Flex : DisplayStyle.None;
@@ -63,7 +66,7 @@ namespace Autobattler
         {
             if (status == SaveStatus.Valid)
             {
-                confirm.Ask(GameText.Get("confirm.new_run"), GameText.Get("confirm.new_run.yes"), () => onNewRun());
+                confirm.Ask(GameText.Get("confirm.new_run"), GameText.Get("confirm.new_run.yes"), onNewRun, GameText.Get("confirm.new_run.title"));
             }
             else
             {

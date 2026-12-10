@@ -11,6 +11,7 @@
     <ui:Template name="UnitCard" src="../Party/UnitCard.uxml" />
     <ui:Template name="GearDrag" src="../Party/GearDrag.uxml" />
     <ui:VisualElement name="prep-root" class="prep-root">
+        <ui:VisualElement name="board-training-targets" class="party-layer" picking-mode="Ignore" />
         <ui:VisualElement name="board-selection" class="board-marker board-marker--selection" picking-mode="Ignore" />
         <ui:VisualElement name="board-cursor" class="board-marker board-marker--cursor" picking-mode="Ignore" />
         <ui:VisualElement name="promotion-badges" class="promotion-badges" picking-mode="Ignore" />
@@ -19,6 +20,10 @@
         <ui:VisualElement name="threat-box" class="threat-box" picking-mode="Ignore">
             <ui:Label name="threat-name" class="threat-box__name" picking-mode="Ignore" />
             <ui:Label name="threat-line" class="threat-box__line" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="opening-tutorial" class="opening-tutorial" picking-mode="Ignore">
+            <ui:Label name="opening-tutorial-text" class="opening-tutorial__text" picking-mode="Ignore" />
+            <ui:Button name="opening-tutorial-skip" class="opening-tutorial__skip" />
         </ui:VisualElement>
         <ui:Label name="hint-label" class="hint-label" picking-mode="Ignore" />
         <ui:Button name="targets-button" class="targets-button" />
@@ -56,6 +61,9 @@
         </ui:Button>
         <ui:VisualElement name="shop-row" class="shop-row">
             <ui:VisualElement name="dice-tray" class="dice-tray">
+                <ui:VisualElement class="dice-tray-rim" picking-mode="Ignore">
+                    <ui:VisualElement class="dice-tray-felt" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:VisualElement name="die-slot-0" class="die-slot">
                     <ui:Button name="die-0" class="die">
                         <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />

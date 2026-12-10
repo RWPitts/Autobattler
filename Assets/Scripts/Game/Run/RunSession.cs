@@ -53,10 +53,10 @@ namespace Autobattler
         }
 
         /// <summary>Starts a new run and saves it at once, so Continue finds the new run and never an older one.</summary>
-        public RunState StartNew(int seed)
+        public RunState StartNew(int seed, bool tutorial = false)
         {
             Detach();
-            Active = RunState.Start(Content(), seed);
+            Active = RunState.Start(Content(), seed, tutorial);
             Attach();
             store.Write(Active.Save());
             return Active;

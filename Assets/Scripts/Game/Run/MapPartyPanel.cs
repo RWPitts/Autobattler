@@ -24,6 +24,7 @@ namespace Autobattler
         private readonly MapUnitCard card;
         private readonly MapUnitViews views;
         private readonly MapPartyFeedback feedback;
+        private readonly MapUnitDragger dragger;
         private bool isVisible;
 
         /// <param name="documentRoot">The root of the map's document: gear is dragged from anywhere on it.</param>
@@ -51,7 +52,7 @@ namespace Autobattler
 
             views = new MapUnitViews(bench, list, settings.Placement);
             new GearDragger(documentRoot, party, selection, commands, new MapUnitTargets(party, list, bench), null, armory, pictures, tooltip, settings.Gear);
-            new MapUnitDragger(screen, party, selection, commands, list, bench, cardElement);
+            dragger = new MapUnitDragger(screen, party, selection, commands, list, bench, cardElement);
 
             var gear = new GearFeedback(party, effects, pictures, armory, views, list, sounds, settings.Gear);
             var train = new TrainEffect(effects, views, sounds, null, screen, settings.Train);
@@ -64,6 +65,7 @@ namespace Autobattler
         /// <summary>Shows this run's party (or none).</summary>
         public void Bind(RunState newRun)
         {
+            dragger.Cancel();
             feedback.Follow(newRun?.Prep);
             selection.Clear();
             Refresh();
@@ -80,6 +82,7 @@ namespace Autobattler
 
             if (!visible)
             {
+                dragger.Cancel();
                 selection.Clear();
                 tooltip.Hide();
                 card.Hide();

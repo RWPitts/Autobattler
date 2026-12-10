@@ -4,8 +4,10 @@
         <ui:Label name="pause-title" class="menu-title" picking-mode="Ignore" />
         <ui:Button name="pause-resume" class="menu-item menu-item--primary" />
         <ui:Button name="pause-options" class="menu-item" />
-        <ui:Button name="pause-abandon" class="menu-item menu-item--danger" />
-        <ui:Button name="pause-quit-start" class="menu-item" />
-        <ui:Button name="pause-quit-game" class="menu-item" />
+        <ui:VisualElement class="pause-footer" picking-mode="Ignore">
+            <ui:Button name="pause-quit-start" class="menu-item pause-footer-item" />
+            <ui:Button name="pause-quit-game" class="menu-item pause-footer-item" />
+        </ui:VisualElement>
+        <ui:Button name="pause-abandon" class="menu-item pause-abandon" />
     </ui:VisualElement>
 </ui:UXML>
