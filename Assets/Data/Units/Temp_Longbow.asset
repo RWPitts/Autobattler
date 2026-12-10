@@ -86,6 +86,37 @@ MonoBehaviour:
       lineKey: ability.line.opening_volley
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.disrupting_volley.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 20
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 14
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 2
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.disrupting_volley
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.dives
   secondPromotion:
     move:
@@ -120,6 +151,31 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.arrow_storm
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.poison_arrows.name
+      targeting: 2
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 2
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.poison_arrows
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.back_line

@@ -137,6 +137,9 @@ namespace Autobattler.Simulation
         /// <summary>True while the mana a kill refilled waits to be spent, so that next cast is the recast and does not recast.</summary>
         public bool IsRecastReady { get; set; }
 
+        /// <summary>True once its HP has dropped below half this fight, for its ability's below-half-HP trigger (once a fight).</summary>
+        public bool HasDroppedBelowHalfHp { get; set; }
+
         /// <summary>The poison on the unit: it pulses every POISON_PULSE_TICKS for POISON_TICKS, and halves the healing it receives meanwhile.</summary>
         public DamageOverTime Poison { get; } = new DamageOverTime(SimulationRules.POISON_TICKS, SimulationRules.POISON_PULSE_TICKS);
 

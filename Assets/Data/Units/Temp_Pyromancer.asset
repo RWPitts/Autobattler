@@ -76,6 +76,31 @@ MonoBehaviour:
       lineKey: ability.line.inferno
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.searing_ward.name
+      targeting: 4
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 200
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 13
+        damageType: 1
+        amount: 0
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 1
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.searing_ward
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.dives
   secondPromotion:
     move:
@@ -110,6 +135,31 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.cinders
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.flush_out.name
+      targeting: 2
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 200
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 10
+        damageType: 0
+        amount: -1
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.flush_out
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.back_line

@@ -25,6 +25,9 @@ namespace Autobattler.Simulation
         AdjacentAllyFalls,
 
         /// <summary>Each time an enemy first stands in its team's back row (see <see cref="BackRowWatch"/>).</summary>
-        EnemyReachesBackRow
+        EnemyReachesBackRow,
+
+        /// <summary>Once a fight, the first time its HP drops below half.</summary>
+        FirstBelowHalfHp
     }
 }

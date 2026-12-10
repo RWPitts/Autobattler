@@ -84,7 +84,7 @@ namespace Autobattler.Run
             return unit.Ability == null;
         }
 
-        /// <summary>Whether the unit's move carries a number move power raises: a damage, heal, shield or poison effect of its cast, or a passive's amount (Thorns, Death Ward).</summary>
+        /// <summary>Whether the unit's move carries a number move power raises: a damage, heal, shield, poison or arc effect of its cast, or a passive's amount (Thorns, Death Ward).</summary>
         private static bool MoveHasAmount(UnitDefinition unit)
         {
             if (unit.Ability == null)
@@ -100,6 +100,7 @@ namespace Autobattler.Run
                     case AbilityEffectKind.Heal:
                     case AbilityEffectKind.Shield:
                     case AbilityEffectKind.Poison:
+                    case AbilityEffectKind.Arc:
                         return true;
                 }
             }

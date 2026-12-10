@@ -70,6 +70,29 @@ MonoBehaviour:
       lineKey: ability.line.overcharge
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.static_field.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      - kind: 10
+        damageType: 0
+        amount: 1
+        radius: 1
+        area: 3
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 1
+      secondTrigger: 0
+      recastOnKill: 0
+      lineKey: ability.line.static_field
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.dives
   secondPromotion:
     move:
@@ -106,6 +129,29 @@ MonoBehaviour:
       trigger: 0
       recastOnKill: 0
       lineKey: ability.line.storm_front
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.chain_lance.name
+      targeting: 6
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      - kind: 15
+        damageType: 1
+        amount: 120
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      lineKey: ability.line.chain_lance
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.set_lane

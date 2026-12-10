@@ -73,6 +73,31 @@ MonoBehaviour:
       lineKey: ability.line.reavers_circle
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.bloodletting.name
+      targeting: 4
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 55
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 16
+        damageType: 0
+        amount: 25
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.bloodletting
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.flanks
   secondPromotion:
     move:
@@ -113,6 +138,31 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.sunder
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.shove.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 55
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 10
+        damageType: 0
+        amount: 1
+        radius: 0
+        area: 2
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.shove
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.wide_wall

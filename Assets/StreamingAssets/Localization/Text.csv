@@ -568,6 +568,56 @@ ability.kill_zone.name,Kill Zone
 ability.line.kill_zone,"{0} physical damage to the nearest enemy in its own lane, at any range, and root every enemy in that lane for {1:0.#} s (with none there, its target's lane)"
 ability.snare_chain.name,Snare Chain
 ability.line.snare_chain,"{0} physical damage to the nearest enemy in its own lane, at any range, and root every enemy in that lane for {1:0.#} s (with none there, its target's lane); if the target falls, it casts once more"
+ability.effect.push,push them {0} cell(s) back
+ability.effect.pull,pull them {0} cell(s) forward
+ability.effect.charm,charm them for {0:0.#} s
+ability.effect.chill,chill them for {0:0.#} s
+ability.effect.burn,"set them Burning: {0} magic damage every second for {1:0.#} s"
+ability.effect.drain_mana,empty their mana
+ability.effect.arc,arc for {0} magic damage to the nearest enemy in the next lane
+ability.effect.lifesteal,heal itself for {0}% of the damage dealt
+ability.shield_bash.name,Shield Bash
+ability.line.shield_bash,"stun the target for {0:0.#} s and push it {1} cell back, and it casts at once the first time an enemy comes next to it"
+ability.rallying_strike.name,Rallying Strike
+ability.line.rallying_strike,"stun every enemy next to it for {0:0.#} s, and shield itself and every ally next to it for {1}"
+ability.static_field.name,Static Field
+ability.line.static_field,"{0} magic damage to every enemy in the target's lane, and push every enemy next to it {1} cell back; it casts at once the first time an enemy comes next to it"
+ability.chain_lance.name,Chain Lance
+ability.line.chain_lance,"{0} magic damage to every enemy in its own lane, at any range (with none there, in its target's lane), then it arcs for {1} magic damage from the last enemy hit to the nearest enemy in the next lane"
+ability.searing_ward.name,Searing Ward
+ability.line.searing_ward,"{0} magic damage to every enemy next to it, and set them Burning: {1} magic damage every second for 3 s; it casts at once the first time an enemy comes next to it"
+ability.flush_out.name,Flush Out
+ability.line.flush_out,"{0} magic damage to the back-most enemy and every enemy next to it, at any range, and pull them {1} cell forward, out of their back line"
+ability.hamstring.name,Hamstring
+ability.line.hamstring,"{0} physical damage and root the target for {1:0.#} s, then chill it for {2:0.#} s once the root ends; it casts at once when an enemy first reaches its back row"
+ability.lane_sweep.name,Lane Sweep
+ability.line.lane_sweep,"{0} physical damage to the nearest enemy in its own lane, at any range, then root every enemy in that lane for {1:0.#} s and push them {2} cell back (with none there, its target's lane)"
+ability.disrupting_volley.name,Disrupting Volley
+ability.line.disrupting_volley,"{0} physical damage to every enemy in the target's row, root them for {1:0.#} s, and empty their mana"
+ability.poison_arrows.name,Poison Arrows
+ability.line.poison_arrows,"{0} physical damage to every enemy in the enemy back row, at any range, and poison them: {1} magic damage every second for 4 s, and half healing"
+ability.silencing_vines.name,Silencing Vines
+ability.line.silencing_vines,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it and every enemy next to it for {1:0.#} s; their mana empties"
+ability.dragging_roots.name,Dragging Roots
+ability.line.dragging_roots,"{0} magic damage, then pull every enemy in the target's row {1} cell forward and root them for {2:0.#} s"
+ability.crippling_leap.name,Crippling Leap
+ability.line.crippling_leap,"leap to the enemy healer (or the enemy backline if there is none), then {1} physical damage, poison it: {2} magic damage every second for 4 s, and half healing; and root it for {3:0.#} s"
+ability.expose.name,Expose
+ability.line.expose,"swap cells with the back-most enemy, then {1} physical damage, and halve its armor and magic resist for {2:0.#} s"
+ability.enfeeble.name,Enfeeble
+ability.line.enfeeble,"halve the armor and magic resist of every enemy in the target's lane for {0:0.#} s, and chill them for {1:0.#} s"
+ability.hex_snare.name,Hex Snare
+ability.line.hex_snare,"halve the target's armor and magic resist for {0:0.#} s and root it for {1:0.#} s, and it casts at once when an enemy first reaches its back row"
+ability.rot.name,Rot
+ability.line.rot,"poison the enemy healer (or the enemy backline if there is none) and the enemies next to it, at any range: {0} magic damage every second for 4 s, and half healing; poisoned enemies are also hexed for {1:0.#} s"
+ability.draining_bolt.name,Draining Bolt
+ability.line.draining_bolt,"{0} magic damage, and poison the target: {1} magic damage every second for 4 s, and half healing; it heals for {2}% of the bolt's damage"
+ability.blood_price.name,Blood Price
+ability.line.blood_price,"{0} magic damage, and it casts at once when an ally next to it falls and the first time it drops below half HP"
+ability.bloodletting.name,Bloodletting
+ability.line.bloodletting,"{0} physical damage to every enemy next to it, and it heals for {1}% of the damage dealt"
+ability.shove.name,Shove
+ability.line.shove,"{0} physical damage to every enemy in the target's row, and push them {1} cell back"
 unit.briar_treant.name,Briar Treant
 unit.guardian_oak.name,Guardian Oak
 unit.elder_oak.name,Elder Oak

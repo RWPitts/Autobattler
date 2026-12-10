@@ -36,8 +36,9 @@ namespace Autobattler
         }
 
         /// <summary>
-        /// One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, 0 for a
-        /// leap or swap; then the shield-break stun's seconds, for a move with that rider.
+        /// One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, a push's
+        /// cells, a lifesteal's percent, a burn's damage per second at the unit's rank, 0 for a leap, swap or mana drain; then
+        /// the shield-break stun's seconds, for a move with that rider.
         /// </summary>
         private static object[] LineArguments(AbilityDefinition ability, int rank)
         {
@@ -56,10 +57,21 @@ namespace Autobattler
                     case AbilityEffectKind.Stun:
                     case AbilityEffectKind.Root:
                     case AbilityEffectKind.Hex:
+                    case AbilityEffectKind.Charm:
+                    case AbilityEffectKind.Chill:
                         arguments[i] = Seconds(effect.Amount);
                         break;
                     case AbilityEffectKind.Summon:
                         arguments[i] = SimulationRules.ScaleByRank(effect.Summoned.MaxHp, rank);
+                        break;
+                    case AbilityEffectKind.Push:
+                        arguments[i] = Math.Abs(effect.Amount);
+                        break;
+                    case AbilityEffectKind.Lifesteal:
+                        arguments[i] = effect.Amount;
+                        break;
+                    case AbilityEffectKind.Burn:
+                        arguments[i] = BurnPerSecond(rank);
                         break;
                     default:
                         arguments[i] = SimulationRules.ScaleByRank(effect.Amount, rank);
@@ -129,6 +141,20 @@ namespace Autobattler
                     return Fill(text("ability.effect.summon"), SimulationRules.ScaleByRank(effect.Summoned.MaxHp, rank));
                 case AbilityEffectKind.Swap:
                     return text("ability.effect.swap");
+                case AbilityEffectKind.Push:
+                    return Fill(text(effect.Amount > 0 ? "ability.effect.push" : "ability.effect.pull"), Math.Abs(effect.Amount));
+                case AbilityEffectKind.Charm:
+                    return Fill(text("ability.effect.charm"), Seconds(effect.Amount));
+                case AbilityEffectKind.Chill:
+                    return Fill(text("ability.effect.chill"), Seconds(effect.Amount));
+                case AbilityEffectKind.Burn:
+                    return Fill(text("ability.effect.burn"), BurnPerSecond(rank), Seconds(SimulationRules.BURN_TICKS));
+                case AbilityEffectKind.DrainMana:
+                    return text("ability.effect.drain_mana");
+                case AbilityEffectKind.Arc:
+                    return Fill(text("ability.effect.arc"), scaled);
+                case AbilityEffectKind.Lifesteal:
+                    return Fill(text("ability.effect.lifesteal"), effect.Amount);
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
             }
@@ -145,6 +171,12 @@ namespace Autobattler
                 default:
                     return effect.Radius > 0 ? "ability.effect.damage_area" : "ability.effect.damage";
             }
+        }
+
+        /// <summary>A move's burn deals the Emberborn pulse once a second, at the caster's rank.</summary>
+        private static int BurnPerSecond(int rank)
+        {
+            return SimulationRules.ScaleByRank(TraitRules.EMBERBORN_BURN_PER_PULSE, rank);
         }
 
         private static float Seconds(int ticks)

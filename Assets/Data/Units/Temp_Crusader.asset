@@ -73,6 +73,31 @@ MonoBehaviour:
       lineKey: ability.line.iron_gate
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.shield_bash.name
+      targeting: 0
+      effects:
+      - kind: 3
+        damageType: 0
+        amount: 30
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 10
+        damageType: 0
+        amount: 1
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 1
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.shield_bash
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.flanks
   secondPromotion:
     move:
@@ -107,6 +132,31 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.quake
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.rallying_strike.name
+      targeting: 4
+      effects:
+      - kind: 3
+        damageType: 0
+        amount: 30
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.rallying_strike
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.tight_group

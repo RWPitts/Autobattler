@@ -74,6 +74,31 @@ MonoBehaviour:
       lineKey: ability.line.epidemic
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.rot.name
+      targeting: 5
+      effects:
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 6
+        damageType: 0
+        amount: 80
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.rot
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.sustains
   secondPromotion:
     move:

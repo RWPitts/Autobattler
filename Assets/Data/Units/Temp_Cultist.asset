@@ -85,6 +85,37 @@ MonoBehaviour:
       lineKey: ability.line.soul_harvest
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.draining_bolt.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 16
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.draining_bolt
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.sustains
   secondPromotion:
     move:
@@ -119,6 +150,24 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.dark_pact
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.blood_price.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      trigger: 5
+      secondTrigger: 7
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.blood_price
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.tight_group

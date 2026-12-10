@@ -147,35 +147,13 @@ namespace Autobattler.Simulation
         /// <summary>The living enemy of the wearer nearest the target, other than the target, within ARC_RANGE of it; ties to the lowest id, null with none.</summary>
         internal static BattleUnit ArcVictim(BattleState state, BattleUnit wearer, BattleUnit target)
         {
-            return NearestEnemyBesides(state, wearer, target, SimulationRules.ARC_RANGE);
+            return NearestEnemy.Besides(state, wearer, target, SimulationRules.ARC_RANGE);
         }
 
         /// <summary>The living enemy of the wearer nearest the target, other than the target, within 1 cell of it; ties to the lowest id, null with none.</summary>
         private static BattleUnit SplashVictim(BattleState state, BattleUnit wearer, BattleUnit target)
         {
-            return NearestEnemyBesides(state, wearer, target, 1);
-        }
-
-        private static BattleUnit NearestEnemyBesides(BattleState state, BattleUnit wearer, BattleUnit target, int range)
-        {
-            BattleUnit nearest = null;
-            int nearestDistance = range + 1;
-            foreach (BattleUnit unit in state.Units)
-            {
-                if (unit == target || !IsLivingEnemy(wearer, unit))
-                {
-                    continue;
-                }
-
-                int distance = BattleGrid.Distance(target.Cell, unit.Cell);
-                if (distance < nearestDistance)
-                {
-                    nearest = unit;
-                    nearestDistance = distance;
-                }
-            }
-
-            return nearest;
+            return NearestEnemy.Besides(state, wearer, target, 1);
         }
 
         private static bool HasAdjacentEnemy(BattleState state, BattleUnit wearer)
@@ -215,12 +193,7 @@ namespace Autobattler.Simulation
 
         private static bool IsAdjacentEnemy(BattleUnit wearer, BattleUnit unit)
         {
-            return IsLivingEnemy(wearer, unit) && BattleGrid.Distance(wearer.Cell, unit.Cell) <= 1;
-        }
-
-        private static bool IsLivingEnemy(BattleUnit wearer, BattleUnit unit)
-        {
-            return unit.Team != wearer.Team && GearTriggers.IsUp(unit);
+            return NearestEnemy.IsLiving(wearer, unit) && BattleGrid.Distance(wearer.Cell, unit.Cell) <= 1;
         }
     }
 }

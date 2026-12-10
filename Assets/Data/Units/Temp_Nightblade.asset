@@ -97,6 +97,41 @@ MonoBehaviour:
       lineKey: ability.line.death_mark
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.crippling_leap.name
+      targeting: 5
+      effects:
+      - kind: 2
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 0
+        damageType: 0
+        amount: 150
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 7
+        damageType: 1
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      lineKey: ability.line.crippling_leap
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.sustains
   secondPromotion:
     move:
@@ -145,6 +180,35 @@ MonoBehaviour:
       trigger: 0
       recastOnKill: 0
       lineKey: ability.line.ambush
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.expose.name
+      targeting: 2
+      effects:
+      - kind: 9
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 0
+        damageType: 0
+        amount: 150
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 6
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      lineKey: ability.line.expose
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.tight_group

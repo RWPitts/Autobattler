@@ -109,6 +109,27 @@ namespace Autobattler.Run
                     case AbilityEffectKind.Swap:
                         parts.Add("swap");
                         break;
+                    case AbilityEffectKind.Push:
+                        parts.Add("push " + effect.Amount + AreaText(effect));
+                        break;
+                    case AbilityEffectKind.Charm:
+                        parts.Add("charm " + effect.Amount + AreaText(effect));
+                        break;
+                    case AbilityEffectKind.Chill:
+                        parts.Add("chill " + effect.Amount + AreaText(effect));
+                        break;
+                    case AbilityEffectKind.Burn:
+                        parts.Add("burn" + AreaText(effect));
+                        break;
+                    case AbilityEffectKind.DrainMana:
+                        parts.Add("drain mana" + AreaText(effect));
+                        break;
+                    case AbilityEffectKind.Arc:
+                        parts.Add("arc " + effect.Amount + " magic");
+                        break;
+                    case AbilityEffectKind.Lifesteal:
+                        parts.Add("lifesteal " + effect.Amount + "%");
+                        break;
                     default:
                         parts.Add("root " + effect.Amount);
                         break;
@@ -126,6 +147,8 @@ namespace Autobattler.Run
                     return " lane";
                 case AbilityArea.Row:
                     return " row";
+                case AbilityArea.AroundCaster:
+                    return " self r" + effect.Radius;
                 default:
                     return effect.Radius > 0 ? " r" + effect.Radius : string.Empty;
             }

@@ -4,7 +4,7 @@ namespace Autobattler.Simulation
     /// Fills a unit's mana outside fighting, so it casts at its next action: its ability's trigger and a recast-on-kill
     /// whose target fell. <see cref="Check"/> runs after the tick's damage has landed, before the dead are removed, so it
     /// follows the positions the tick ended with and sees a target a Death Ward kept up as alive. The fight-start and
-    /// ally-falls triggers have their own entry points.
+    /// ally-falls triggers have their own entry points. A move with two triggers fills on either.
     /// </summary>
     internal static class CastTriggers
     {
@@ -13,7 +13,7 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.Ability != null && unit.Ability.Trigger == AbilityTrigger.FightStart)
+                if (unit.Ability != null && unit.Ability.HasTrigger(AbilityTrigger.FightStart))
                 {
                     unit.FillMana();
                 }
@@ -30,9 +30,8 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
-                AbilityTrigger trigger = unit.Ability.Trigger;
                 bool wasNextToIt = BattleGrid.Distance(unit.Cell, fallen.Cell) <= 1;
-                if (trigger == AbilityTrigger.AllyFalls || (trigger == AbilityTrigger.AdjacentAllyFalls && wasNextToIt))
+                if (unit.Ability.HasTrigger(AbilityTrigger.AllyFalls) || (unit.Ability.HasTrigger(AbilityTrigger.AdjacentAllyFalls) && wasNextToIt))
                 {
                     unit.FillMana();
                 }
@@ -55,23 +54,36 @@ namespace Autobattler.Simulation
 
         private static void CheckTrigger(BattleState state, BattleUnit unit)
         {
-            AbilityTrigger trigger = unit.Ability.Trigger;
-            if (trigger == AbilityTrigger.EnemyReachesBackRow)
+            AbilityDefinition ability = unit.Ability;
+            if (ability.HasTrigger(AbilityTrigger.EnemyReachesBackRow) && unit.BackRowWatch.SeeNewArrivals(state, unit.Team))
             {
-                if (unit.BackRowWatch.SeeNewArrivals(state, unit.Team))
-                {
-                    unit.FillMana();
-                }
-
-                return;
+                unit.FillMana();
             }
 
-            bool isAdjacentTrigger = trigger == AbilityTrigger.FirstEnemyAdjacent || trigger == AbilityTrigger.EachEnemyAdjacent;
-            if (!isAdjacentTrigger || (trigger == AbilityTrigger.FirstEnemyAdjacent && unit.AdjacentEnemiesSeen.Count > 0))
+            if (ability.HasTrigger(AbilityTrigger.FirstBelowHalfHp))
             {
-                return;
+                CheckBelowHalfHp(unit);
             }
 
+            bool eachEnemy = ability.HasTrigger(AbilityTrigger.EachEnemyAdjacent);
+            if (eachEnemy || (ability.HasTrigger(AbilityTrigger.FirstEnemyAdjacent) && unit.AdjacentEnemiesSeen.Count == 0))
+            {
+                CheckAdjacentEnemies(state, unit);
+            }
+        }
+
+        /// <summary>Fills the mana the first time in the fight the unit's HP is below half.</summary>
+        private static void CheckBelowHalfHp(BattleUnit unit)
+        {
+            if (!unit.HasDroppedBelowHalfHp && unit.Hp * 2 < unit.MaxHp)
+            {
+                unit.HasDroppedBelowHalfHp = true;
+                unit.FillMana();
+            }
+        }
+
+        private static void CheckAdjacentEnemies(BattleState state, BattleUnit unit)
+        {
             bool fired = false;
             foreach (BattleUnit enemy in state.Units)
             {

@@ -777,7 +777,7 @@ damage (Smite), a "can't drop below 1 HP" window (Hold On), pull (Dragging Roots
 | Hexer (Hex) | **Enfeeble**: hexed enemies are also Chilled | **Hex Snare**: the hexed target is also rooted for 1.5 s |
 | Longbow (Volley) | **Disrupting Volley**: every enemy hit loses its mana | **Poison Arrows**: enemies hit are poisoned: half healing for 4 s |
 | Marauder (Cleave) | **Bloodletting**: it heals 25% of the damage its cleave deals | **Shove**: every enemy hit is pushed 1 cell back |
-| Plaguebringer (Blight) | **Rot**: poisoned enemies also lose half their armor | **Choking Fog**: poisoned enemies gain no mana while poisoned |
+| Plaguebringer (Blight) | **Rot**: poisoned enemies are also hexed | **Choking Fog**: poisoned enemies gain no mana while poisoned |
 | Pyromancer (Fireball) | **Searing Ward**: every enemy hit by the burst is set Burning | **Flush Out**: enemies hit are pushed 1 cell forward, out of their back line |
 | Trapper (Pinning Shot) | **Hamstring**: after the root ends, the target is Chilled for 4 s | **Lane Sweep**: every enemy in the lane is also pushed 1 cell back |
 | Backstabber (Backstab) | **Mana Cut**: a backstab also empties the target's mana | **Edge Ambush**: every enemy in the edge lane it charges down is Chilled for 3 s |
@@ -1496,7 +1496,8 @@ own yes; balance tests stay `[Explicit]` until QA.
      of 2 options, the pick popup for upgrades and capstones, the card's lines, the Drillmaster and Retrain changes,
      the save (enemy picks by Act moved to 6b).
    - **5j.2 The 48 second level-14 upgrades:** designed (v5.2, item 151, the second upgrades table in
-     "Promotions"); then built in hand-offs grouped by the engine pieces they need, like step 4d.
+     "Promotions"); then built in hand-offs grouped by the engine pieces they need, like step 4d. H1 (21 ability
+     upgrades, the effects kit) done.
    - **5j.3 The 16 class capstones:** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
      ignoring protections).

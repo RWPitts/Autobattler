@@ -21,8 +21,11 @@ namespace Autobattler
         [SerializeField, Tooltip("What the ability does, in order. Leave empty for a passive move.")]
         private List<AbilityEffectEntry> effects = new List<AbilityEffectEntry>();
 
-        [SerializeField, Tooltip("What else fills the mana so it casts at its next action: an enemy first comes next to it, or each new enemy does; the fight starts; an ally falls, or an ally next to it does; an enemy first stands in your back row. Mana from fighting always works too.")]
+        [SerializeField, Tooltip("What else fills the mana so it casts at its next action: an enemy first comes next to it, or each new enemy does; the fight starts; an ally falls, or an ally next to it does; an enemy first stands in your back row; it first drops below half HP. Mana from fighting always works too.")]
         private AbilityTrigger trigger;
+
+        [SerializeField, Tooltip("A second trigger that also fills the mana, on top of the first (FullMana for none): Blood Price keeps Blood Rite's ally-falls trigger and adds the first drop below half HP.")]
+        private AbilityTrigger secondTrigger;
 
         [SerializeField, Tooltip("If the cast's target falls, the mana fills once so it casts again at once; that recast does not recast.")]
         private bool recastOnKill;
@@ -52,7 +55,7 @@ namespace Autobattler
         public AbilityDefinition ToAbility()
         {
             AbilityDefinition ability = BuildAbility(nameKey, targeting, effects);
-            return ability?.WithTrigger(trigger).WithRecastOnKill(recastOnKill).WithRider(rider, riderAmount).WithLineKey(lineKey);
+            return ability?.WithTrigger(trigger).WithSecondTrigger(secondTrigger).WithRecastOnKill(recastOnKill).WithRider(rider, riderAmount).WithLineKey(lineKey);
         }
 
         /// <summary>An ability from Inspector fields, or null when there are no effects. Shared with the unit's base move.</summary>

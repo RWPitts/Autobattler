@@ -1,10 +1,15 @@
+using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace Autobattler.Simulation
 {
     /// <summary>Decides whether a unit can cast this tick and, when it does, queues the ability's effects.</summary>
     internal sealed class AbilitySystem
     {
+        /// <summary>A range no two cells are ever apart: an arc reaches the next lane at any distance.</summary>
+        private const int ANY_DISTANCE = int.MaxValue - 1;
+
         private readonly BattleState state;
         private readonly BattleGrid grid;
         private readonly PendingEffects effects;
@@ -85,12 +90,14 @@ namespace Autobattler.Simulation
             WizardFocus.OnCast(state, caster);
             WarlockCurse.OnCast(state, effects, caster, target);
 
+            int lifesteal = LifestealPercent(caster.Ability);
+            BattleUnit lastHit = target;
             foreach (AbilityEffect effect in caster.Ability.Effects)
             {
                 switch (effect.Kind)
                 {
                     case AbilityEffectKind.Damage:
-                        DealDamage(caster, target, effect);
+                        lastHit = DealDamage(caster, target, effect, lifesteal) ?? lastHit;
                         break;
                     case AbilityEffectKind.Heal:
                         foreach (BattleUnit ally in AlliesReached(caster, target, effect))
@@ -131,7 +138,73 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Summon:
                         effects.AddSummon(caster, effect.Summoned);
                         break;
+                    case AbilityEffectKind.Push:
+                        Push(caster, target, effect);
+                        break;
+                    case AbilityEffectKind.Charm:
+                        AddStatus(caster, target, effect, StatusKind.Charm);
+                        break;
+                    case AbilityEffectKind.Chill:
+                        AddStatus(caster, target, effect, StatusKind.Chill);
+                        break;
+                    case AbilityEffectKind.Burn:
+                        foreach (BattleUnit unit in UnitsReached(caster, target, effect))
+                        {
+                            effects.AddBurn(caster, unit, caster.ScaleByRank(TraitRules.EMBERBORN_BURN_PER_PULSE));
+                        }
+
+                        break;
+                    case AbilityEffectKind.DrainMana:
+                        foreach (BattleUnit unit in UnitsReached(caster, target, effect))
+                        {
+                            effects.AddManaDrain(caster, unit);
+                        }
+
+                        break;
+                    case AbilityEffectKind.Arc:
+                        Arc(caster, lastHit, effect, lifesteal);
+                        break;
                 }
+            }
+        }
+
+        /// <summary>The percent of its hits' damage the move heals its caster: the sum of its lifesteal effects.</summary>
+        private static int LifestealPercent(AbilityDefinition ability)
+        {
+            int percent = 0;
+            foreach (AbilityEffect effect in ability.Effects)
+            {
+                if (effect.Kind == AbilityEffectKind.Lifesteal)
+                {
+                    percent += effect.Amount;
+                }
+            }
+
+            return percent;
+        }
+
+        /// <summary>Pushes (or pulls) every unit the effect reaches; the one farthest along the push moves first, so a stacked lane moves together.</summary>
+        private void Push(BattleUnit caster, BattleUnit target, AbilityEffect effect)
+        {
+            foreach (BattleUnit unit in UnitsReached(caster, target, effect).OrderByDescending(unit => PushProgress(unit, effect.Amount)))
+            {
+                effects.AddPush(caster, unit, effect.Amount);
+            }
+        }
+
+        /// <summary>How far along a push of <paramref name="rows"/> the unit already stands: higher moves first.</summary>
+        private static int PushProgress(BattleUnit unit, int rows)
+        {
+            return unit.Cell.Row * Math.Sign(rows) * (unit.Team == Team.TeamB ? 1 : -1);
+        }
+
+        /// <summary>Hits the living enemy nearest <paramref name="from"/> in a lane next to its lane, at any distance, for the arc's magic damage.</summary>
+        private void Arc(BattleUnit caster, BattleUnit from, AbilityEffect effect, int lifesteal)
+        {
+            BattleUnit victim = NearestEnemy.Besides(state, caster, from, ANY_DISTANCE, unit => Math.Abs(unit.Cell.Column - from.Cell.Column) == 1);
+            if (victim != null)
+            {
+                effects.AddDamage(caster, victim, caster.MoveAmount(effect.Amount), DamageType.Magic, false, lifestealPercent: lifesteal);
             }
         }
 
@@ -271,20 +344,28 @@ namespace Autobattler.Simulation
             return found;
         }
 
-        private void DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect)
+        /// <summary>Queues the damage on every unit it reaches; returns the last one hit (the farthest from the caster, first in unit order on ties), or null for none.</summary>
+        private BattleUnit DealDamage(BattleUnit caster, BattleUnit target, AbilityEffect effect, int lifesteal)
         {
             int damage = caster.MoveAmount(effect.Amount);
+            BattleUnit last = null;
             foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
-                effects.AddDamage(caster, unit, damage, effect.DamageType, false);
+                effects.AddDamage(caster, unit, damage, effect.DamageType, false, lifestealPercent: lifesteal);
+                if (last == null || BattleGrid.Distance(caster.Cell, unit.Cell) > BattleGrid.Distance(caster.Cell, last.Cell))
+                {
+                    last = unit;
+                }
             }
+
+            return last;
         }
 
         private void AddStatus(BattleUnit caster, BattleUnit target, AbilityEffect effect, StatusKind kind)
         {
             foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
-                effects.AddStatus(caster, unit, kind, effect.Amount);
+                effects.AddStatus(caster, unit, kind, effect.Amount, effect.DelayTicks);
             }
         }
 
@@ -299,12 +380,16 @@ namespace Autobattler.Simulation
             return EnemiesHit(caster, target, effect);
         }
 
-        /// <summary>The living enemies an effect reaches around its target, in unit order: its lane, its row, or the cells within its radius.</summary>
+        /// <summary>
+        /// The living enemies an effect reaches, in unit order: the target's lane or row, the cells within its radius of the target,
+        /// or within its radius of the caster.
+        /// </summary>
         private IEnumerable<BattleUnit> EnemiesHit(BattleUnit caster, BattleUnit target, AbilityEffect effect)
         {
+            Cell center = effect.Area == AbilityArea.AroundCaster ? caster.Cell : target.Cell;
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.IsAlive && unit.Team != caster.Team && IsInArea(effect, target.Cell, unit.Cell))
+                if (unit.IsAlive && unit.Team != caster.Team && IsInArea(effect, center, unit.Cell))
                 {
                     yield return unit;
                 }

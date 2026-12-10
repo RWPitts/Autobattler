@@ -95,6 +95,37 @@ MonoBehaviour:
       lineKey: ability.line.bear_trap
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.hamstring.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 12
+        damageType: 0
+        amount: 80
+        radius: 0
+        area: 0
+        delay: 40
+        summonedUnit: {fileID: 0}
+      trigger: 6
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.hamstring
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.dives
   secondPromotion:
     move:
@@ -141,6 +172,37 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.snare_chain
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.lane_sweep.name
+      targeting: 6
+      effects:
+      - kind: 0
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 40
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      - kind: 10
+        damageType: 0
+        amount: 1
+        radius: 0
+        area: 1
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.lane_sweep
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.set_lane

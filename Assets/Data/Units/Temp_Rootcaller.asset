@@ -89,6 +89,37 @@ MonoBehaviour:
       lineKey: ability.line.deep_roots
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.silencing_vines.name
+      targeting: 10
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 60
+        radius: 1
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 14
+        damageType: 0
+        amount: 0
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.silencing_vines
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.bunched
   secondPromotion:
     move:
@@ -135,6 +166,37 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.strangleweed
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.dragging_roots.name
+      targeting: 0
+      effects:
+      - kind: 0
+        damageType: 1
+        amount: 140
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 10
+        damageType: 0
+        amount: -1
+        radius: 0
+        area: 2
+        delay: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 60
+        radius: 0
+        area: 2
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.dragging_roots
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.back_line

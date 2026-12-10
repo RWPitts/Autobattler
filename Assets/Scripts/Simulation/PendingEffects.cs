@@ -6,7 +6,7 @@ namespace Autobattler.Simulation
     /// <summary>
     /// The damage, healing, shields, statuses, poisons and burns queued during a tick. Nothing lands while units are still deciding;
     /// <see cref="ApplyAll"/> first moves units (swaps, then pushes), then lands all damage (the tick's poison and burn pulses
-    /// included), then all healing, then all shields, then all statuses, poisons and burns. Landing damage is where the passives act: a Guard takes its share, a shield takes its
+    /// included), then all healing, then all shields, then all statuses, poisons and burns, then mana drains (a delayed status waits for its tick). Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up, Thorns hit back, a raging attacker heals, the on-hit passives act (see
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
     /// Feyborn unit may ignore the hit and a hit chills (Frostborn) or burns (Emberborn). The class
@@ -24,7 +24,9 @@ namespace Autobattler.Simulation
         private readonly List<DamageOverTimeEntry> burns = new List<DamageOverTimeEntry>();
         private readonly List<SummonEntry> summons = new List<SummonEntry>();
         private readonly List<SwapEntry> swaps = new List<SwapEntry>();
-        private readonly List<SwapEntry> pushes = new List<SwapEntry>();
+        private readonly List<PushEntry> pushes = new List<PushEntry>();
+        private readonly List<StatusEntry> delayedStatuses = new List<StatusEntry>();
+        private readonly List<SwapEntry> manaDrains = new List<SwapEntry>();
 
         public PendingEffects(BattleState state)
         {
@@ -33,13 +35,14 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// Queues a hit; the class traits' changes, crit and mitigation are worked out here. A Blood Frenzy's hit halves the victim's
-        /// armor first.
+        /// armor first. A move with lifesteal heals its caster <paramref name="lifestealPercent"/> of what lands.
         /// </summary>
         public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false,
-            bool isExecute = false, bool halvesArmor = false)
+            bool isExecute = false, bool halvesArmor = false, int lifestealPercent = 0)
         {
             int amount = MitigatedDamage(victim, ClassDamage.Adjust(state, source, victim, baseDamage), type, isCrit, halvesArmor);
-            damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false));
+            damages.Add(new DamageEntry(source, victim, amount, isCrit, type, isBackstab, isBasicAttack, false, source.IsEnraged, isExecute, false,
+                lifestealPercent: lifestealPercent));
         }
 
         /// <summary>
@@ -92,9 +95,17 @@ namespace Autobattler.Simulation
             shields.Add(new ShieldEntry(source, target, amount));
         }
 
-        public void AddStatus(BattleUnit source, BattleUnit target, StatusKind kind, int ticks)
+        /// <summary>Queues a status; with <paramref name="delayTicks"/> it lands with the statuses of that many ticks later instead.</summary>
+        public void AddStatus(BattleUnit source, BattleUnit target, StatusKind kind, int ticks, int delayTicks = 0)
         {
-            statuses.Add(new StatusEntry(source, target, kind, ticks));
+            var entry = new StatusEntry(source, target, kind, ticks, state.Tick + delayTicks);
+            (delayTicks > 0 ? delayedStatuses : statuses).Add(entry);
+        }
+
+        /// <summary>Queues emptying the target's mana; it lands after the tick's damage, so the mana the hit gave goes too.</summary>
+        public void AddManaDrain(BattleUnit source, BattleUnit target)
+        {
+            manaDrains.Add(new SwapEntry(source, target));
         }
 
         /// <summary>Queues a cell swap between the caster and its target; swaps land first, before the tick's damage.</summary>
@@ -103,10 +114,13 @@ namespace Autobattler.Simulation
             swaps.Add(new SwapEntry(source, target));
         }
 
-        /// <summary>Queues a push of the target one row away from the source's side; pushes land right after swaps.</summary>
-        public void AddPush(BattleUnit source, BattleUnit target)
+        /// <summary>
+        /// Queues a push of the target <paramref name="rows"/> rows away from the source's side (a negative number pulls it toward
+        /// it); pushes land right after swaps, in the order queued.
+        /// </summary>
+        public void AddPush(BattleUnit source, BattleUnit target, int rows = 1)
         {
-            pushes.Add(new SwapEntry(source, target));
+            pushes.Add(new PushEntry(target, rows));
         }
 
         public void ApplyAll()
@@ -120,6 +134,7 @@ namespace Autobattler.Simulation
             ApplyStatuses();
             ApplyPoisons();
             ApplyBurns();
+            ApplyManaDrains();
             ApplySummons();
         }
 
@@ -346,13 +361,13 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Each pushed unit still standing moves one row away from its pusher's side (a team B unit to the row behind it, a team A
-        /// unit to the row before it), when that cell is on the board and empty. A charging Raider is not pushed. The move is
-        /// announced like a step.
+        /// Each pushed unit still standing moves its rows away from its pusher's side (back: a team B unit toward higher rows, a
+        /// team A unit toward lower ones; a pull goes the other way), one cell at a time while the next cell is on the board and
+        /// empty. A charging Raider is not pushed. The move is announced like a step.
         /// </summary>
         private void ApplyPushes()
         {
-            foreach (SwapEntry entry in pushes)
+            foreach (PushEntry entry in pushes)
             {
                 BattleUnit target = entry.Target;
                 if (!target.IsAlive || target.Hp <= 0 || target.IsCharging)
@@ -360,9 +375,21 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
+                int step = Math.Sign(entry.Rows) * (target.Team == Team.TeamB ? 1 : -1);
                 Cell from = target.Cell;
-                Cell to = new Cell(from.Column, from.Row + (target.Team == Team.TeamB ? 1 : -1));
-                if (BattleGrid.IsInside(to) && state.Grid.IsFree(to))
+                Cell to = from;
+                for (int i = 0; i < Math.Abs(entry.Rows); i++)
+                {
+                    var next = new Cell(to.Column, to.Row + step);
+                    if (!BattleGrid.IsInside(next) || !state.Grid.IsFree(next))
+                    {
+                        break;
+                    }
+
+                    to = next;
+                }
+
+                if (to != from)
                 {
                     state.Grid.Move(target, to);
                     state.Emit(BattleEvent.Moved(state.Tick, target.Id, from, to, isForced: true));
@@ -412,7 +439,7 @@ namespace Autobattler.Simulation
         private void HealLifestealSource(DamageEntry entry)
         {
             BattleUnit source = entry.Source;
-            int healed = entry.Amount * source.LifestealPercent / 100;
+            int healed = entry.Amount * (source.LifestealPercent + entry.LifestealPercent) / 100;
             if (source.IsAlive && healed > 0)
             {
                 AddHeal(source, source, healed);
@@ -476,6 +503,15 @@ namespace Autobattler.Simulation
 
         private void ApplyStatuses()
         {
+            for (int i = 0; i < delayedStatuses.Count; i++)
+            {
+                if (delayedStatuses[i].DueTick <= state.Tick)
+                {
+                    statuses.Add(delayedStatuses[i]);
+                    delayedStatuses.RemoveAt(i--);
+                }
+            }
+
             foreach (StatusEntry entry in statuses)
             {
                 if (entry.Target.Hp <= 0)
@@ -514,6 +550,20 @@ namespace Autobattler.Simulation
             poisons.Clear();
         }
 
+        /// <summary>Empties each drained unit's mana, when it is still standing.</summary>
+        private void ApplyManaDrains()
+        {
+            foreach (SwapEntry entry in manaDrains)
+            {
+                if (entry.Target.Hp > 0)
+                {
+                    GearEffects.ChangeMana(state, entry.Target, -entry.Target.Mana);
+                }
+            }
+
+            manaDrains.Clear();
+        }
+
         private void ApplyBurns()
         {
             foreach (DamageOverTimeEntry entry in burns)
@@ -547,8 +597,9 @@ namespace Autobattler.Simulation
         private readonly struct DamageEntry
         {
             public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
-                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false)
+                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false, int lifestealPercent = 0)
             {
+                LifestealPercent = lifestealPercent;
                 Source = source;
                 Victim = victim;
                 Amount = amount;
@@ -579,6 +630,9 @@ namespace Autobattler.Simulation
 
             /// <summary>A Mirrorblade's splash: not a hit.</summary>
             public bool IsSplash { get; }
+
+            /// <summary>The share of this damage a move's lifesteal heals its source, in percent; 0 for anything but such a move.</summary>
+            public int LifestealPercent { get; }
 
             /// <summary>A poison or burn pulse: not a hit.</summary>
             public bool IsPulse => IsPoison || IsBurn;
@@ -645,7 +699,20 @@ namespace Autobattler.Simulation
             public UnitDefinition Unit { get; }
         }
 
-        /// <summary>A swap between the source and its target, or a push of the target by the source.</summary>
+        /// <summary>A push of the target by this many rows (negative: a pull).</summary>
+        private readonly struct PushEntry
+        {
+            public PushEntry(BattleUnit target, int rows)
+            {
+                Target = target;
+                Rows = rows;
+            }
+
+            public BattleUnit Target { get; }
+            public int Rows { get; }
+        }
+
+        /// <summary>A swap between the source and its target, or a mana drain of the target by the source.</summary>
         private readonly struct SwapEntry
         {
             public SwapEntry(BattleUnit source, BattleUnit target)
@@ -660,18 +727,22 @@ namespace Autobattler.Simulation
 
         private readonly struct StatusEntry
         {
-            public StatusEntry(BattleUnit source, BattleUnit target, StatusKind kind, int ticks)
+            public StatusEntry(BattleUnit source, BattleUnit target, StatusKind kind, int ticks, int dueTick)
             {
                 Source = source;
                 Target = target;
                 Kind = kind;
                 Ticks = ticks;
+                DueTick = dueTick;
             }
 
             public BattleUnit Source { get; }
             public BattleUnit Target { get; }
             public StatusKind Kind { get; }
             public int Ticks { get; }
+
+            /// <summary>The tick its statuses land with; a delayed status waits for it.</summary>
+            public int DueTick { get; }
         }
     }
 }

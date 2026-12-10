@@ -90,7 +90,16 @@ namespace Autobattler
                 case AbilityEffectKind.Root:
                 case AbilityEffectKind.Hex:
                 case AbilityEffectKind.Poison:
-                    if (effect.Area == AbilityArea.Lane)
+                case AbilityEffectKind.Push:
+                case AbilityEffectKind.Charm:
+                case AbilityEffectKind.Chill:
+                case AbilityEffectKind.Burn:
+                case AbilityEffectKind.DrainMana:
+                    if (effect.Area == AbilityArea.AroundCaster)
+                    {
+                        AddAround(cells, caster.Cell, effect.Radius, null);
+                    }
+                    else if (effect.Area == AbilityArea.Lane)
                     {
                         AddLane(cells, target.Column, opponent);
                     }

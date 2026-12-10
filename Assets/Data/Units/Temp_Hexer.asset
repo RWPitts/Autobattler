@@ -74,6 +74,31 @@ MonoBehaviour:
       lineKey: ability.line.doom
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.enfeeble.name
+      targeting: 0
+      effects:
+      - kind: 6
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 1
+        summonedUnit: {fileID: 0}
+      - kind: 12
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 1
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.enfeeble
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.armored
   secondPromotion:
     move:
@@ -108,6 +133,31 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.witchs_circle
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.hex_snare.name
+      targeting: 0
+      effects:
+      - kind: 6
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 4
+        damageType: 0
+        amount: 30
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 6
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.hex_snare
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.back_line
