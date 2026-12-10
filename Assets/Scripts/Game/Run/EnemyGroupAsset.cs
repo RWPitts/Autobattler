@@ -33,10 +33,10 @@ namespace Autobattler
         public EnemyThreat Threat => threat;
         public EnemyTeam Team => team;
 
-        /// <summary>The group's team as it is on a floor: the units that have joined by then, each at the rank it has there.</summary>
+        /// <summary>The group's team as it is on a floor: the units that have joined by then, cut to the Act's limit, each at the rank it has there.</summary>
         public EnemyTeam TeamOnFloor(int floor)
         {
-            return team.AtFloor(floor, RunRules.FirstFloorOfGroup(kind, stage));
+            return team.AtFloor(floor, RunRules.FirstFloorOfGroup(kind, stage), RunRules.EnemyUnitLimit(kind, RunRules.CURRENT_ACT));
         }
 
         public EnemyGroup ToGroup()

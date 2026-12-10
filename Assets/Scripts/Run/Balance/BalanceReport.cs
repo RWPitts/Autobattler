@@ -234,7 +234,7 @@ namespace Autobattler.Run
         private static void AddEnemyLimits(StringBuilder text, EnemyGroupCatalog groups)
         {
             text.AppendLine().AppendLine("== Enemy limits on every floor of a group's stage: ranks at most the expected rank + " + EnemyLimits.RANK_MARGIN
-                + "; units at most the board size (+" + EnemyLimits.BOSS_AND_ELITE_EXTRA_UNITS + " for elites and the boss) ==");
+                + "; units at most the board size (+" + RunRules.ELITE_BOSS_EXTRA_UNITS + " for elites and the boss) ==");
             text.AppendLine(Pad("floor", 7) + Pad("max rank", 10) + Pad("max units", 11) + "max units (elite, boss)");
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {

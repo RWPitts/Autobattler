@@ -196,7 +196,7 @@ namespace Autobattler.Run.Tests
         public void WiderRanksHoldsOneMoreUnitOnTheBoard()
         {
             PrepState prep = PrepWithBoon(BoonKind.WiderRanks);
-            int size = RunRules.BoardSize(1) + RunRules.WIDER_RANKS_BOARD_BONUS;
+            int size = RunRules.ActBoardSize(RunRules.CURRENT_ACT) + RunRules.WIDER_RANKS_BOARD_BONUS;
             FillBench(prep);
             for (int column = 0; column < size; column++)
             {

@@ -66,11 +66,11 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ThePartyLevelOfAFloorGivesItsBoardSize()
+        public void TheActGivesEveryFloorItsBoardSize()
         {
             foreach (int floor in FLOORS)
             {
-                Assert.That(BalanceEconomy.BoardSizeAtFloor(floor), Is.EqualTo(RunRules.BoardSize(BalanceEconomy.PartyLevelAtFloor(floor))));
+                Assert.That(BalanceEconomy.BoardSizeAtFloor(floor), Is.EqualTo(RunRules.ActBoardSize(RunRules.CURRENT_ACT)));
             }
         }
 

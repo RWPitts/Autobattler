@@ -46,7 +46,7 @@ namespace Autobattler.Run
         /// <summary>The board size at this floor's prep.</summary>
         public static int BoardSizeAtFloor(int floor)
         {
-            return RunRules.BoardSize(PartyLevelAtFloor(floor));
+            return RunRules.ActBoardSize(RunRules.CURRENT_ACT);
         }
 
         /// <summary>The rolls of one prep: more at the first, since the run starts with an empty board.</summary>

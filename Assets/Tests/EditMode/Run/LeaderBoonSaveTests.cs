@@ -80,7 +80,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(loaded.Prep.Bonuses.Leader, Is.EqualTo(LeaderKind.Drillmaster));
             Assert.That(loaded.Prep.Bonuses.Boons, Is.EqualTo(run.Prep.Bonuses.Boons));
-            Assert.That(loaded.Prep.Party.BoardSize, Is.EqualTo(RunRules.BoardSize(1) + RunRules.WIDER_RANKS_BOARD_BONUS));
+            Assert.That(loaded.Prep.Party.BoardSize, Is.EqualTo(RunRules.ActBoardSize(RunRules.CURRENT_ACT) + RunRules.WIDER_RANKS_BOARD_BONUS));
         }
 
         [Test]

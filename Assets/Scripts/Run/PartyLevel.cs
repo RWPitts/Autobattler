@@ -1,6 +1,6 @@
 namespace Autobattler.Run
 {
-    /// <summary>The party's level and XP. The level sets the board size and the dice odds.</summary>
+    /// <summary>The party's level and XP. The level sets the dice odds; the Act sets the board size.</summary>
     public sealed class PartyLevel
     {
         private readonly RunBonuses bonuses;
@@ -15,8 +15,8 @@ namespace Autobattler.Run
         public int Xp { get; private set; }
         public bool IsMax => Level >= RunRules.MAX_PARTY_LEVEL;
 
-        /// <summary>How many units the board holds: the level's size (<see cref="RunRules.BoardSize"/>) plus any boon's bonus.</summary>
-        public int BoardSize => RunRules.BoardSize(Level) + (bonuses?.BoardBonus ?? 0);
+        /// <summary>How many units the board holds: the Act's size (<see cref="RunRules.ActBoardSize"/>) plus any boon's bonus.</summary>
+        public int BoardSize => RunRules.ActBoardSize(RunRules.CURRENT_ACT) + (bonuses?.BoardBonus ?? 0);
 
         /// <summary>The XP needed to reach the next level; 0 at the maximum level.</summary>
         public int XpToNext => RunRules.XpToNext(Level);

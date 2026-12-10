@@ -59,13 +59,14 @@ namespace Autobattler.Run
             return placement.RankAt(floor, FirstFloor);
         }
 
-        /// <summary>The units that have joined by a floor, in the group's order.</summary>
+        /// <summary>The units that have joined by a floor, in the group's order, cut to the first <see cref="RunRules.EnemyUnitLimit"/> of them.</summary>
         public List<EnemyPlacement> PlacementsOn(int floor)
         {
+            int maxUnits = RunRules.EnemyUnitLimit(Kind, RunRules.CURRENT_ACT);
             var present = new List<EnemyPlacement>();
             foreach (EnemyPlacement placement in placements)
             {
-                if (placement.IsPresentOn(floor, FirstFloor))
+                if (present.Count < maxUnits && placement.IsPresentOn(floor, FirstFloor))
                 {
                     present.Add(placement);
                 }

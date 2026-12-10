@@ -28,7 +28,7 @@ namespace Autobattler.Run
             for (int prep = 1; prep <= floor; prep++)
             {
                 int partyLevel = DiceEconomy.PartyLevelAtFloor(prep);
-                int boardSize = RunRules.BoardSize(partyLevel);
+                int boardSize = RunRules.ActBoardSize(RunRules.CURRENT_ACT);
                 for (int roll = 0; roll < DiceEconomy.RollsAtPrep(prep); roll++)
                 {
                     List<CatalogEntry> useful = claims.UsefulFaces(Throw(roller, dice, partyLevel, random), boardSize);

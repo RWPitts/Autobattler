@@ -126,7 +126,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ARestoredPartyLevelStillSetsTheBoardSize()
+        public void ARestoredPartyKeepsItsLevelAndTheActsBoardSize()
         {
             PrepState prep = NewTiered();
             prep.BuyXp();
@@ -135,7 +135,8 @@ namespace Autobattler.Run.Tests
 
             PrepState restored = Restored(prep);
 
-            Assert.That(restored.Party.BoardSize, Is.EqualTo(prep.Party.BoardSize));
+            Assert.That(restored.Party.Level, Is.EqualTo(prep.Party.Level));
+            Assert.That(restored.Party.BoardSize, Is.EqualTo(RunRules.ActBoardSize(RunRules.CURRENT_ACT)));
             Assert.That(restored.Party.XpToNext, Is.EqualTo(prep.Party.XpToNext));
         }
 

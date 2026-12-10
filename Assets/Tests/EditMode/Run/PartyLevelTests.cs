@@ -4,20 +4,67 @@ namespace Autobattler.Run.Tests
 {
     public class PartyLevelTests
     {
-        [TestCase(1, 3, 2, 100, 0, 0)]
-        [TestCase(2, 4, 4, 75, 25, 0)]
-        [TestCase(3, 5, 6, 55, 35, 10)]
-        [TestCase(4, 6, 8, 55, 35, 10)]
-        [TestCase(5, 7, 10, 55, 35, 10)]
-        [TestCase(6, 8, 0, 40, 40, 20)]
-        public void RulesTableMatchesTheDesign(int level, int boardSize, int xpToNext, int odds1, int odds2, int odds3)
+        [TestCase(1, 2, 100, 0, 0)]
+        [TestCase(2, 4, 75, 25, 0)]
+        [TestCase(3, 6, 55, 35, 10)]
+        [TestCase(4, 8, 55, 35, 10)]
+        [TestCase(5, 10, 55, 35, 10)]
+        [TestCase(6, 0, 40, 40, 20)]
+        public void RulesTableMatchesTheDesign(int level, int xpToNext, int odds1, int odds2, int odds3)
         {
-            Assert.That(RunRules.BoardSize(level), Is.EqualTo(boardSize));
             Assert.That(RunRules.XpToNext(level), Is.EqualTo(xpToNext));
             Assert.That(RunRules.DiceOddsPercent(level, 1), Is.EqualTo(odds1));
             Assert.That(RunRules.DiceOddsPercent(level, 2), Is.EqualTo(odds2));
             Assert.That(RunRules.DiceOddsPercent(level, 3), Is.EqualTo(odds3));
             Assert.That(odds1 + odds2 + odds3, Is.EqualTo(RunRules.PERCENT));
+        }
+
+        [TestCase(1, 3)]
+        [TestCase(2, 4)]
+        [TestCase(3, 4)]
+        [TestCase(4, 5)]
+        [TestCase(5, 5)]
+        [TestCase(6, 6)]
+        [TestCase(7, 6)]
+        [TestCase(8, 7)]
+        [TestCase(9, 7)]
+        public void TheBoardSizeComesFromTheAct(int act, int boardSize)
+        {
+            Assert.That(RunRules.ActBoardSize(act), Is.EqualTo(boardSize));
+        }
+
+        [Test]
+        public void TheBoardHoldsThreeInActOneAtEveryPartyLevel()
+        {
+            var party = new PartyLevel();
+            while (true)
+            {
+                Assert.That(party.BoardSize, Is.EqualTo(3), "level " + party.Level);
+                if (party.IsMax)
+                {
+                    break;
+                }
+
+                party.AddXp(party.XpToNext);
+            }
+        }
+
+        [Test]
+        public void WiderRanksHoldsFourInActOneAtEveryPartyLevel()
+        {
+            var bonuses = new RunBonuses();
+            LeaderBoonTestSupport.Take(bonuses, BoonKind.WiderRanks);
+            var party = new PartyLevel(bonuses);
+            while (true)
+            {
+                Assert.That(party.BoardSize, Is.EqualTo(4), "level " + party.Level);
+                if (party.IsMax)
+                {
+                    break;
+                }
+
+                party.AddXp(party.XpToNext);
+            }
         }
 
         [Test]
@@ -67,7 +114,6 @@ namespace Autobattler.Run.Tests
 
             Assert.That(party.Level, Is.EqualTo(2));
             Assert.That(party.Xp, Is.EqualTo(0));
-            Assert.That(party.BoardSize, Is.EqualTo(4));
             Assert.That(party.XpToNext, Is.EqualTo(4));
         }
 
@@ -117,7 +163,6 @@ namespace Autobattler.Run.Tests
 
             Assert.That(party.Level, Is.EqualTo(RunRules.MAX_PARTY_LEVEL));
             Assert.That(party.Xp, Is.EqualTo(0));
-            Assert.That(party.BoardSize, Is.EqualTo(8));
         }
     }
 }

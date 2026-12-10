@@ -4,7 +4,7 @@ using NUnit.Framework;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The limits that keep enemies growing at the player's pace: ranks at most the expected rank + 2, and no more units than a typical board holds (elites and the boss may field 2 more).</summary>
+    /// <summary>The limits that keep enemies growing at the player's pace: ranks at most the expected rank + 2, and no more units than the Act's board holds (elites and the boss field 1 more).</summary>
     public class EnemyLimitsTests
     {
         private static EnemyPlacement Unit(int rank, int column, int joinOffset = 0, int riseEvery = 0)
@@ -28,26 +28,23 @@ namespace Autobattler.Run.Tests
             Assert.That(EnemyLimits.MaxRankOnFloor(floor), Is.EqualTo(expected));
         }
 
-        [TestCase(1, 3)]
-        [TestCase(2, 4)]
-        [TestCase(4, 5)]
-        [TestCase(5, 5)]
-        [TestCase(9, 6)]
-        [TestCase(10, 6)]
-        [TestCase(14, 7)]
-        public void ANormalGroupMayFieldAsManyUnitsAsATypicalBoardHoldsOnTheFloor(int floor, int expected)
+        [TestCase(1)]
+        [TestCase(4)]
+        [TestCase(9)]
+        [TestCase(14)]
+        public void ANormalGroupMayFieldAsManyUnitsAsTheActsBoardHolds(int floor)
         {
-            Assert.That(EnemyLimits.MaxUnitsOnFloor(GroupKind.Normal, floor), Is.EqualTo(expected));
-            Assert.That(BalanceEconomy.BoardSizeAtFloor(floor), Is.EqualTo(expected));
+            Assert.That(EnemyLimits.MaxUnitsOnFloor(GroupKind.Normal, floor), Is.EqualTo(3));
+            Assert.That(BalanceEconomy.BoardSizeAtFloor(floor), Is.EqualTo(3));
         }
 
         [TestCase(GroupKind.Elite)]
         [TestCase(GroupKind.Boss)]
-        public void ElitesAndTheBossMayFieldTwoMore(GroupKind kind)
+        public void ElitesAndTheBossMayFieldOneMore(GroupKind kind)
         {
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
-                Assert.That(EnemyLimits.MaxUnitsOnFloor(kind, floor), Is.EqualTo(EnemyLimits.MaxUnitsOnFloor(GroupKind.Normal, floor) + 2), "floor " + floor);
+                Assert.That(EnemyLimits.MaxUnitsOnFloor(kind, floor), Is.EqualTo(4), "floor " + floor);
             }
         }
 
@@ -61,15 +58,13 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AGroupWithTooManyUnitsOnAFloorNamesThatFloor()
+        public void AGroupWithMoreUnitsThanTheLimitFieldsOnlyTheLimit()
         {
             var group = new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, EnemyThreat.Sustains,
                 new[] { Unit(1, 0), Unit(1, 1), Unit(1, 2), Unit(1, 3) });
 
-            string[] violations = EnemyLimits.Violations(group).ToArray();
-
-            Assert.That(violations.Length, Is.EqualTo(1));
-            Assert.That(violations[0], Does.Contain("floor 1").And.Contain("4 units"));
+            Assert.That(group.PlacementsOn(1).Count, Is.EqualTo(3));
+            Assert.That(EnemyLimits.Violations(group), Is.Empty);
         }
 
         [Test]
@@ -82,15 +77,6 @@ namespace Autobattler.Run.Tests
 
             Assert.That(violations, Is.Not.Empty);
             Assert.That(violations[0], Does.Contain("floor 4").And.Contain("rank 5"));
-        }
-
-        [Test]
-        public void AnEliteMayFieldTwoMoreUnitsThanANormalGroupOnTheSameFloors()
-        {
-            Assert.That(EnemyLimits.Violations(new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, EnemyThreat.Armored,
-                new[] { Unit(2, 0), Unit(2, 1), Unit(2, 2), Unit(2, 3), Unit(2, 4), Unit(2, 5) })), Is.Empty);
-            Assert.That(EnemyLimits.Violations(new EnemyGroup("e", GroupKind.Elite, GroupStage.Early, EnemyThreat.Armored,
-                new[] { Unit(2, 0), Unit(2, 1), Unit(2, 2), Unit(2, 3), Unit(2, 4), Unit(2, 5), Unit(2, 6), new EnemyPlacement("paladin", 2, 0, 1, new Cell(0, SimulationRules.ROWS_PER_TEAM + 1)) })), Is.Not.Empty);
         }
     }
 }

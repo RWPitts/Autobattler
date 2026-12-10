@@ -91,6 +91,22 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void TheTeamTheScreensShowOnAFloorHoldsTheUnitsTheRunRulesField()
+        {
+            foreach (EnemyGroup group in content.Groups.Groups)
+            {
+                EnemyGroupAsset groupAsset = asset.Groups.Get(group.Id);
+                for (int floor = group.FirstFloor; floor <= group.LastFloor; floor++)
+                {
+                    string[] shown = groupAsset.TeamOnFloor(floor).Placements.Select(entry => entry.Unit.NameKey).ToArray();
+                    string[] fielded = group.PlacementsOn(floor).Select(placement => placement.UnitId).ToArray();
+                    Assert.That(shown, Is.EqualTo(fielded), group.Id + " floor " + floor);
+                    Assert.That(shown.Length, Is.LessThanOrEqualTo(RunRules.EnemyUnitLimit(group.Kind, RunRules.CURRENT_ACT)), group.Id + " floor " + floor);
+                }
+            }
+        }
+
+        [Test]
         public void EveryNormalAndEliteGroupGetsWiderOrHigherRankedWithinItsStage()
         {
             foreach (EnemyGroup group in content.Groups.Groups)

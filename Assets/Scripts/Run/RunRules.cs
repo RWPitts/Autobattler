@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Every tuning number of the prep rules (Recruit dice, bench, party level, ranks and training) and of the Act run (hearts, income, map,
+    /// Every tuning number of the prep rules (Recruit dice, bench, board size per Act, party level, ranks and training) and of the Act run (hearts, income, map,
     /// rewards, camps, saves), in one place. Money is whole gold and every chance and share is a whole percent, so the
     /// run code never needs fractions.
     /// </summary>
@@ -81,6 +81,12 @@ namespace Autobattler.Run
         }
 
         public const int MAX_PARTY_LEVEL = 6;
+
+        /// <summary>The Act the run is in. The run has only Act 1 until step 6b records the Act.</summary>
+        public const int CURRENT_ACT = 1;
+
+        /// <summary>The units elites and the boss field beyond the Act's board size.</summary>
+        public const int ELITE_BOSS_EXTRA_UNITS = 1;
 
         // The Act run: hearts, gold and income. Hearts pay for every unit that falls in a fight, won or lost; there is no cap
         // and running out of them never ends the run by itself.
@@ -329,7 +335,8 @@ namespace Autobattler.Run
         public const int SAVE_VERSION = 14;
         public const int MIN_SUPPORTED_SAVE_VERSION = 13;
 
-        private static readonly int[] BOARD_SIZES = { 3, 4, 5, 6, 7, 8 };
+        // How many units the board holds in Acts 1 to 9.
+        private static readonly int[] ACT_BOARD_SIZES = { 3, 4, 4, 5, 5, 6, 6, 7, 7 };
 
         private static readonly int[] XP_TO_NEXT = { 2, 4, 6, 8, 10 };
 
@@ -345,10 +352,17 @@ namespace Autobattler.Run
             { 40, 40, 20 },
         };
 
-        /// <summary>How many units a party level may place on the board (level 1 to 6).</summary>
-        public static int BoardSize(int partyLevel)
+        /// <summary>How many units the player may place on the board in an Act (1 to 9), before any boon's bonus.</summary>
+        public static int ActBoardSize(int act)
         {
-            return BOARD_SIZES[partyLevel - 1];
+            return ACT_BOARD_SIZES[act - 1];
+        }
+
+        /// <summary>The most units an enemy group of this kind fields in an Act: the Act's board size, plus <see cref="ELITE_BOSS_EXTRA_UNITS"/> for elites and the boss.</summary>
+        public static int EnemyUnitLimit(GroupKind kind, int act)
+        {
+            bool fieldsExtra = kind == GroupKind.Elite || kind == GroupKind.Boss;
+            return ActBoardSize(act) + (fieldsExtra ? ELITE_BOSS_EXTRA_UNITS : 0);
         }
 
         /// <summary>The XP a party level needs to reach the next one; 0 at the maximum level.</summary>
