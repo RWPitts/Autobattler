@@ -9,7 +9,7 @@ using UnityEditor;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// The 10 level-14 second upgrades of passive moves (step 5j.2 H3a): each is a new passive on the unit asset that belongs to
+    /// The 18 level-14 second upgrades of passive moves (step 5j.2 H3a and H3b): each is a new passive on the unit asset that belongs to
     /// every family of its branch's passive (so it keeps the branch's rule), has its text, and shows as the second card of the
     /// level-14 pick. The rules themselves are checked in the simulation's PassiveUpgradeRuleTests.
     /// </summary>
@@ -32,7 +32,17 @@ namespace Autobattler.Tests
             new object[] { "Frostcaller", PickOption.Second, UnitPassive.GlacialWall, UnitPassive.ColdSnap, "cold_snap" },
             new object[] { "Sharpshooter", PickOption.First, UnitPassive.Overwatch, UnitPassive.KnockbackShot, "knockback_shot" },
             new object[] { "Sharpshooter", PickOption.Second, UnitPassive.Spotter, UnitPassive.Execute, "execute" },
+            new object[] { "Berserker", PickOption.First, UnitPassive.BloodFrenzy, UnitPassive.RecklessLeap, "reckless_leap" },
+            new object[] { "Berserker", PickOption.Second, UnitPassive.WarCry, UnitPassive.BattleTrance, "battle_trance" },
+            new object[] { "Raider", PickOption.First, UnitPassive.RaidTheCamp, UnitPassive.SilentRaid, "silent_raid" },
+            new object[] { "Raider", PickOption.Second, UnitPassive.Spearhead, UnitPassive.BattleCharge, "battle_charge" },
+            new object[] { "Cutpurse", PickOption.First, UnitPassive.Snatch, UnitPassive.Distract, "distract" },
+            new object[] { "Cutpurse", PickOption.Second, UnitPassive.GangUp, UnitPassive.CutAndRun, "cut_and_run" },
+            new object[] { "Backstabber", PickOption.First, UnitPassive.GuttingStrike, UnitPassive.ManaCut, "mana_cut" },
+            new object[] { "Backstabber", PickOption.Second, UnitPassive.ShadowFlank, UnitPassive.EdgeAmbush, "edge_ambush" },
         };
+
+        private const int UNIT_COUNT = 24;
 
         private static int Level => RunRules.PickLevel(PromotionPick.Upgrade);
 
@@ -77,6 +87,22 @@ namespace Autobattler.Tests
             Assert.AreEqual(Text("passive." + key + ".name"), card.Name);
             Assert.That(card.Name, Does.Not.StartWith("#"), "the name's text exists");
             Assert.That(card.Line, Does.Not.Contain("#").And.Not.Contain("{"), "the line's text exists and every number is filled");
+        }
+
+        [Test]
+        public void EveryUnitOffers2Level14CardsOnBothBranches()
+        {
+            UnitCatalog catalog = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH).BuildCatalog();
+
+            Assert.AreEqual(UNIT_COUNT, catalog.Entries.Count);
+            foreach (CatalogEntry entry in catalog.Entries)
+            {
+                foreach (PickOption branch in new[] { PickOption.First, PickOption.Second })
+                {
+                    Assert.IsTrue(entry.Options.Has(PromotionPick.Upgrade, branch, PickOption.First), entry.Id + " mastery, branch " + branch);
+                    Assert.IsTrue(entry.Options.Has(PromotionPick.Upgrade, branch, PickOption.Second), entry.Id + " second upgrade, branch " + branch);
+                }
+            }
         }
     }
 }

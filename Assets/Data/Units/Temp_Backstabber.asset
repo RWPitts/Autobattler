@@ -57,6 +57,18 @@ MonoBehaviour:
       lineKey: 
       passive: 15
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 64
+      passiveAmount: 0
     hintKey: promotion.hint.sustains
   secondPromotion:
     move:
@@ -80,6 +92,18 @@ MonoBehaviour:
       riderAmount: 0
       lineKey: 
       passive: 17
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: 
+      targeting: 0
+      effects: []
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: 
+      passive: 65
       passiveAmount: 0
     hintKey: promotion.hint.edge
   effects:

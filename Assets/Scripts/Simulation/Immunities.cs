@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield, a Stand Fast), and the gate statuses
+    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield, a Stand Fast, a Battle Trance), and the gate statuses
     /// and pushes pass through. A blocked status or push lands with no event; <see cref="ClearImmuneStatuses"/> ends the
     /// statuses a unit already had when it became immune.
     /// </summary>
@@ -12,7 +12,21 @@ namespace Autobattler.Simulation
         /// <summary>Every effect the unit is immune to at this tick.</summary>
         public static Immunity Of(BattleState state, BattleUnit unit)
         {
-            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit);
+            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit) | BattleTrance(unit);
+        }
+
+        /// <summary>A raging Battle Trance, and each ally raging because its War Cry set it off, can't be stunned or rooted.</summary>
+        private static Immunity BattleTrance(BattleUnit unit)
+        {
+            if (!unit.IsEnraged)
+            {
+                return Immunity.None;
+            }
+
+            bool isTrance = unit.Definition.Passive == UnitPassive.BattleTrance;
+            BattleUnit giver = unit.RageGiver;
+            bool isSetOff = giver != null && giver.Definition.Passive == UnitPassive.BattleTrance && giver.HasOwnRage;
+            return isTrance || isSetOff ? Immunity.Stun | Immunity.Root : Immunity.None;
         }
 
         /// <summary>A Stand Fast can't be stunned, rooted, frozen or pushed while a living ally stands behind it in its lane.</summary>

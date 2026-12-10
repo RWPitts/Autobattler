@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// What a basic attack's passive adds once the attack is queued: a backstab's healing cut and ambush stun, Suppress's root and
+    /// What a basic attack's passive adds once the attack is queued: a backstab's healing cut, mana cut and ambush stun, Suppress's root and
     /// Knockback Shot's push on an enemy in its team's back row, a Piercing Shot's hit on the enemy behind the target, and an
     /// Execute's finishing blow.
     /// </summary>
@@ -50,7 +50,7 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// A Gutting Strike halves the target's healing for a while (a Festering Wound also every enemy next to it); an Ambush
-        /// Strike's first backstab each fight stuns the target.
+        /// Strike's first backstab each fight stuns the target; a Mana Cut's backstab empties the target's mana.
         /// </summary>
         private static void Backstab(BattleState state, PendingEffects pending, BattleUnit attacker, BattleUnit target)
         {
@@ -65,6 +65,11 @@ namespace Autobattler.Simulation
                         unit.CutHealing(state.Tick, SimulationRules.HEALING_CUT_TICKS);
                     }
                 }
+            }
+
+            if (passive == UnitPassive.ManaCut)
+            {
+                pending.AddManaDrain(attacker, target);
             }
 
             if (passive == UnitPassive.AmbushStrike && !attacker.PassiveSpent)

@@ -663,6 +663,22 @@ passive.knockback_shot.name,Knockback Shot
 passive.knockback_shot.line,"Shoots enemies in your back row first and pushes them 1 cell back, then the lowest-HP enemy in range; double damage below 30% HP."
 passive.execute.name,Execute
 passive.execute.line,"Shoots the lowest-HP enemy in its own lane at any range, else the lowest-HP enemy in range; double damage below 30% HP. An enemy in its lane below 15% HP falls when it shoots it."
+passive.reckless_leap.name,Reckless Leap
+passive.reckless_leap.line,"Below half HP, attacks twice as fast, heals 25% of its damage and ignores half the target's armor. When it starts raging, it leaps next to the lowest-HP enemy."
+passive.battle_trance.name,Battle Trance
+passive.battle_trance.line,"Below half HP, attacks twice as fast and heals 25% of its damage. When it starts raging, every ally next to it rages too. While raging, it and those allies can't be stunned or rooted."
+passive.silent_raid.name,Silent Raid
+passive.silent_raid.line,"At the start of the fight it charges down the nearest edge lane, then goes for the enemy healer, else the back line. It is in Stealth while it charges and for 2 s after."
+passive.battle_charge.name,Battle Charge
+passive.battle_charge.line,"At the start of the fight it charges down its own lane and stops before the first enemy there. When it charges, allies in its lane attack 30% faster for 4 s."
+passive.distract.name,Distract
+passive.distract.line,"Steals 1 gold with every killing blow it lands, and its first hit empties the target's mana and charms it for 1.5 s. Only your own Cutpurses pay you."
+passive.cut_and_run.name,Cut and Run
+passive.cut_and_run.line,"Steals 1 gold with every killing blow it or an ally next to it lands, then is in Stealth for 1.5 s. Only your own Cutpurses pay you."
+passive.mana_cut.name,Mana Cut
+passive.mana_cut.line,"Deals double damage to a target that is attacking someone else, and a backstab halves the target's healing for 3 s and empties its mana."
+passive.edge_ambush.name,Edge Ambush
+passive.edge_ambush.line,"At the start of the fight it charges down the nearest edge lane and chills every enemy in it for 3 s, and deals double damage to a target that is attacking someone else."
 unit.briar_treant.name,Briar Treant
 unit.guardian_oak.name,Guardian Oak
 unit.elder_oak.name,Elder Oak

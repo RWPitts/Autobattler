@@ -2,7 +2,7 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// The passives that act as a hit lands (a basic attack or a move; thorns and poison pulses are not hits): a Shatter's
-    /// double damage, whose Thorns answer the hit and what those Thorns add, Entwine's root, Snatch's mana theft, and the Gang Up that steals with an
+    /// double damage, whose Thorns answer the hit and what those Thorns add, Entwine's root, Snatch's mana theft (and Distract's charm), and the Gang Up that steals with an
     /// ally's killing blow. Each answer comes from the live state.
     /// </summary>
     internal static class HitPassives
@@ -86,11 +86,12 @@ namespace Autobattler.Simulation
 
             if (PassiveFamily.Snatches(source.Definition.Passive))
             {
-                Snatch(state, source, victim);
+                Snatch(state, pending, source, victim);
             }
         }
 
-        private static void Snatch(BattleState state, BattleUnit thief, BattleUnit victim)
+        /// <summary>A Distract's first hit also charms the target.</summary>
+        private static void Snatch(BattleState state, PendingEffects pending, BattleUnit thief, BattleUnit victim)
         {
             thief.PassiveHitCount++;
             bool isFirst = thief.PassiveHitCount == 1;
@@ -104,6 +105,11 @@ namespace Autobattler.Simulation
             if (victim.Ability != null)
             {
                 state.Emit(BattleEvent.ManaChanged(state.Tick, victim.Id, victim.Mana));
+            }
+
+            if (isFirst && thief.Definition.Passive == UnitPassive.Distract)
+            {
+                pending.AddStatus(thief, victim, StatusKind.Charm, SimulationRules.DISTRACT_CHARM_TICKS);
             }
         }
 

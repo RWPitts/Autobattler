@@ -35,6 +35,30 @@ namespace Autobattler.Simulation
             unit.Cell = destination;
         }
 
+        /// <summary>The empty cell next to <paramref name="around"/> (diagonals included) nearest to <paramref name="from"/>; null when none is free.</summary>
+        public Cell? FreeCellNextTo(Cell around, Cell from)
+        {
+            Cell? best = null;
+            for (int row = around.Row - 1; row <= around.Row + 1; row++)
+            {
+                for (int column = around.Column - 1; column <= around.Column + 1; column++)
+                {
+                    var cell = new Cell(column, row);
+                    if (!IsInside(cell) || !IsFree(cell))
+                    {
+                        continue;
+                    }
+
+                    if (best == null || Distance(cell, from) < Distance(best.Value, from))
+                    {
+                        best = cell;
+                    }
+                }
+            }
+
+            return best;
+        }
+
         /// <summary>Two units trade cells.</summary>
         public void Swap(BattleUnit a, BattleUnit b)
         {

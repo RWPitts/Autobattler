@@ -183,6 +183,7 @@ namespace Autobattler.Simulation
             {
                 unit.ChargeAnnounced = true;
                 state.Emit(BattleEvent.ChargeStarted(state.Tick, unit.Id, from, FlankCharge.StopCell(unit), unit.ChargeStepTicks));
+                ChargeRiders.OnStarted(state, pending, unit);
             }
         }
 

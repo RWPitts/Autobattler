@@ -114,6 +114,16 @@ namespace Autobattler.Simulation
         public const int ICE_ARMOR_SHIELD_PERCENT = 15;
         public const int EXECUTE_BELOW_PERCENT = 15;
 
+        /// <summary>
+        /// The passive second upgrades, part 2 (step 5j.2): Silent Raid's Stealth after its charge (2 s), Battle Charge's Haste
+        /// (4 s), Distract's charm (1.5 s), Cut and Run's Stealth after a steal (1.5 s) and Edge Ambush's chill (3 s), in ticks.
+        /// </summary>
+        public const int SILENT_RAID_STEALTH_TICKS = 40;
+        public const int BATTLE_CHARGE_HASTE_TICKS = 80;
+        public const int DISTRACT_CHARM_TICKS = 30;
+        public const int CUT_AND_RUN_STEALTH_TICKS = 30;
+        public const int EDGE_AMBUSH_CHILL_TICKS = 60;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

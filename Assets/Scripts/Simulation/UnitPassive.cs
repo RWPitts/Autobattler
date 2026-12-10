@@ -174,6 +174,30 @@ namespace Autobattler.Simulation
         KnockbackShot,
 
         /// <summary>Spotter, and its shot on an enemy in its lane below 15% HP deals that enemy's HP and shield, so it falls unless saved.</summary>
-        Execute
+        Execute,
+
+        /// <summary>Blood Frenzy, and when its rage starts it leaps into an empty cell next to the lowest-HP enemy.</summary>
+        RecklessLeap,
+
+        /// <summary>War Cry, and while raging it and every ally its War Cry set raging can't be stunned or rooted.</summary>
+        BattleTrance,
+
+        /// <summary>Raid the Camp, and it is in Stealth during its charge and for a while after.</summary>
+        SilentRaid,
+
+        /// <summary>Spearhead, and when it charges every ally in its lane is Hasted for a while.</summary>
+        BattleCharge,
+
+        /// <summary>Snatch, and its first hit each fight also charms the target for a while.</summary>
+        Distract,
+
+        /// <summary>Gang Up, and after each steal it is in Stealth for a while.</summary>
+        CutAndRun,
+
+        /// <summary>Gutting Strike, and a backstab also empties the target's mana.</summary>
+        ManaCut,
+
+        /// <summary>Shadow Flank, and when it charges every enemy in the edge lane it charges down is chilled for a while.</summary>
+        EdgeAmbush
     }
 }

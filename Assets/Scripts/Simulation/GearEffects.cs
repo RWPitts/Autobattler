@@ -180,7 +180,8 @@ namespace Autobattler.Simulation
             }
         }
 
-        private static void HasteLane(BattleState state, PendingEffects pending, BattleUnit wearer, int ticks)
+        /// <summary>Hastes every living unit of the wearer's team in its lane, the wearer too (War Banner, Battle Charge).</summary>
+        public static void HasteLane(BattleState state, PendingEffects pending, BattleUnit wearer, int ticks)
         {
             foreach (BattleUnit unit in state.Units)
             {

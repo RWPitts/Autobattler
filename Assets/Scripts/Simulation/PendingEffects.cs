@@ -335,15 +335,25 @@ namespace Autobattler.Simulation
 
             if (PassiveFamily.Pickpockets(entry.Source.Definition.Passive))
             {
-                state.Emit(BattleEvent.Pickpocketed(state.Tick, entry.Source.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
+                Steal(entry.Source, victim);
             }
 
             foreach (BattleUnit thief in state.Units)
             {
                 if (HitPassives.GangsUpWith(thief, entry.Source))
                 {
-                    state.Emit(BattleEvent.Pickpocketed(state.Tick, thief.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
+                    Steal(thief, victim);
                 }
+            }
+        }
+
+        /// <summary>The thief steals gold (told for either team; only a player's pays out); a Cut and Run then slips into Stealth.</summary>
+        private void Steal(BattleUnit thief, BattleUnit victim)
+        {
+            state.Emit(BattleEvent.Pickpocketed(state.Tick, thief.Id, victim.Id, SimulationRules.PICKPOCKET_GOLD));
+            if (thief.Definition.Passive == UnitPassive.CutAndRun)
+            {
+                AddStatus(thief, thief, StatusKind.Stealth, SimulationRules.CUT_AND_RUN_STEALTH_TICKS);
             }
         }
 

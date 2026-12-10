@@ -123,6 +123,12 @@ namespace Autobattler.Simulation
             return FindWeakest(state, unit, WeakestAmong.InRange);
         }
 
+        /// <summary>The enemy with the fewest HP anywhere on the board, ties as for <see cref="FindWeakestInRange"/>; null with none.</summary>
+        public static BattleUnit FindWeakestEnemy(BattleState state, BattleUnit unit)
+        {
+            return FindWeakest(state, unit, WeakestAmong.Anywhere);
+        }
+
         private static bool IsInRange(BattleUnit unit, BattleUnit candidate)
         {
             return BattleGrid.Distance(unit.Cell, candidate.Cell) <= unit.AttackRange;
@@ -133,7 +139,8 @@ namespace Autobattler.Simulation
         {
             InRange,
             InRangeInBackRow,
-            OwnLane
+            OwnLane,
+            Anywhere
         }
 
         private static bool Accepts(BattleUnit unit, BattleUnit candidate, WeakestAmong among)
@@ -144,6 +151,8 @@ namespace Autobattler.Simulation
                     return IsInRange(unit, candidate) && BackRowWatch.IsInBackRow(unit.Team, candidate.Cell);
                 case WeakestAmong.OwnLane:
                     return candidate.Cell.Column == unit.Cell.Column;
+                case WeakestAmong.Anywhere:
+                    return true;
                 default:
                     return IsInRange(unit, candidate);
             }

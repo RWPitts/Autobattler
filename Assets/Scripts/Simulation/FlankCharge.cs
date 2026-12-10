@@ -8,7 +8,8 @@ namespace Autobattler.Simulation
     /// along its row to the edge (stepping forward round a unit that stands in the way) and then forward along the lane. When a step
     /// is taken the charge goes on; when something blocks every step, or the stop cell is reached, it ends and the Raider fights as normal.
     /// The branches: a Spearhead charges down its own lane, a Raid the Camp then goes for the enemy healer (a Sack stuns it on
-    /// reaching it), and a Trample stuns every enemy its charge passes.
+    /// reaching it), and a Trample stuns every enemy its charge passes. What a charge sets off as it starts and ends is in
+    /// <see cref="ChargeRiders"/>.
     /// </summary>
     internal static class FlankCharge
     {
@@ -46,6 +47,7 @@ namespace Autobattler.Simulation
             if (unit.ChargeAnnounced)
             {
                 state.Emit(BattleEvent.ChargeEnded(state.Tick, unit.Id, unit.Cell));
+                ChargeRiders.OnEnded(state, unit);
             }
 
             PickRaidTarget(state, unit);

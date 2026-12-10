@@ -174,10 +174,12 @@ namespace Autobattler
                 case UnitPassive.SnaringThicket:
                 case UnitPassive.WarCry:
                 case UnitPassive.BloodBond:
+                case UnitPassive.BattleTrance:
                 case UnitPassive.MartyrsGrace:
                 case UnitPassive.RetributionWard:
                 case UnitPassive.LastRites:
                 case UnitPassive.GangUp:
+                case UnitPassive.CutAndRun:
                     AddAround(cells, caster.Cell, 1, caster.Team);
                     break;
                 case UnitPassive.BriarWall:
@@ -192,6 +194,7 @@ namespace Autobattler
                     break;
                 case UnitPassive.Backstab:
                 case UnitPassive.GuttingStrike:
+                case UnitPassive.ManaCut:
                 case UnitPassive.Deadeye:
                     AddTarget(cells, target, 0, caster);
                     break;

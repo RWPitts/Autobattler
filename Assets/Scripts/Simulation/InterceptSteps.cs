@@ -35,7 +35,7 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
-                Cell? cell = FreeCellNextTo(state, enemy.Cell, unit.Cell);
+                Cell? cell = state.Grid.FreeCellNextTo(enemy.Cell, unit.Cell);
                 if (cell == null)
                 {
                     continue;
@@ -48,30 +48,6 @@ namespace Autobattler.Simulation
                 unit.PassiveReadyTick = state.Tick + SimulationRules.INTERCEPT_WAIT_TICKS;
                 return;
             }
-        }
-
-        /// <summary>The empty cell next to <paramref name="around"/> (diagonals included) nearest to <paramref name="from"/>; null when none is free.</summary>
-        private static Cell? FreeCellNextTo(BattleState state, Cell around, Cell from)
-        {
-            Cell? best = null;
-            for (int row = around.Row - 1; row <= around.Row + 1; row++)
-            {
-                for (int column = around.Column - 1; column <= around.Column + 1; column++)
-                {
-                    var cell = new Cell(column, row);
-                    if (!BattleGrid.IsInside(cell) || !state.Grid.IsFree(cell))
-                    {
-                        continue;
-                    }
-
-                    if (best == null || BattleGrid.Distance(cell, from) < BattleGrid.Distance(best.Value, from))
-                    {
-                        best = cell;
-                    }
-                }
-            }
-
-            return best;
         }
 
         private static bool IsUp(BattleUnit unit)
