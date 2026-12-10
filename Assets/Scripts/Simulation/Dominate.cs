@@ -69,6 +69,7 @@ namespace Autobattler.Simulation
                 return;
             }
 
+            state.Emit(BattleEvent.CapstoneFired(state.Tick, warlock.Id, target.Id, ClassCapstone.Dominate));
             if (target.IsCharging)
             {
                 FlankCharge.End(state, target);

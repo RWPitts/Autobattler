@@ -178,7 +178,10 @@ namespace Autobattler.Simulation
         /// Chebyshev range in cells it attacks and casts from: the definition's, plus any bonus; with Eagle Eye, the whole board. Melee
         /// is still the definition's range of 1.
         /// </summary>
-        public int AttackRange => Capstone == ClassCapstone.EagleEye ? SimulationRules.EAGLE_EYE_RANGE : Definition.AttackRange + RangeBonus;
+        public int AttackRange => Capstone == ClassCapstone.EagleEye ? SimulationRules.EAGLE_EYE_RANGE : NormalAttackRange;
+
+        /// <summary>The range without Eagle Eye: the unit's own, plus any bonus.</summary>
+        public int NormalAttackRange => Definition.AttackRange + RangeBonus;
 
         /// <summary>The hits it has landed, for a Snatch or Light Fingers.</summary>
         public int PassiveHitCount { get; set; }

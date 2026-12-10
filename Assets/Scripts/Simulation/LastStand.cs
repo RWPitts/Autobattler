@@ -12,12 +12,33 @@ namespace Autobattler.Simulation
         /// <summary>The Paladin that takes the blow aimed at <paramref name="victim"/>, spent by this call; null when none is ready.</summary>
         public static BattleUnit TrySpend(BattleState state, BattleUnit victim)
         {
+            BattleUnit paladin = ReadyFor(state, victim);
+            if (paladin != null)
+            {
+                paladin.CapstoneSpent = true;
+            }
+
+            return paladin;
+        }
+
+        /// <summary>Whether a Paladin would take a killing blow aimed at <paramref name="victim"/>, without spending it.</summary>
+        public static bool IsReady(BattleState state, BattleUnit victim)
+        {
+            return ReadyFor(state, victim) != null;
+        }
+
+        private static BattleUnit ReadyFor(BattleState state, BattleUnit victim)
+        {
+            if (!state.HasCapstone(ClassCapstone.LastStand))
+            {
+                return null;
+            }
+
             foreach (BattleUnit paladin in state.Units)
             {
                 if (paladin.Capstone == ClassCapstone.LastStand && !paladin.CapstoneSpent && paladin != victim && paladin.Team == victim.Team
                     && paladin.IsAlive && paladin.Hp > 0 && BattleGrid.Distance(paladin.Cell, victim.Cell) <= 1)
                 {
-                    paladin.CapstoneSpent = true;
                     return paladin;
                 }
             }
@@ -28,6 +49,7 @@ namespace Autobattler.Simulation
         /// <summary>The Paladin takes the HP the blow would have cost the ally: told as damage on the Paladin, then as a guard of the ally (like a Guard's split).</summary>
         public static void TakeBlow(BattleState state, BattleUnit paladin, BattleUnit ally, BattleUnit source, int amount, bool isCrit, DamageType type)
         {
+            state.Emit(BattleEvent.CapstoneFired(state.Tick, paladin.Id, ally.Id, ClassCapstone.LastStand));
             int absorbed = paladin.AbsorbWithShield(amount);
             int lostHp = Math.Min(amount - absorbed, paladin.Hp - 1);
             paladin.Hp -= lostHp;

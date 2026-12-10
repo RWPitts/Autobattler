@@ -24,8 +24,9 @@ namespace Autobattler.Simulation
                 }
 
                 Cell from = unit.Cell;
+                state.Emit(BattleEvent.CapstoneFired(state.Tick, unit.Id, BattleEvent.NO_UNIT, ClassCapstone.Blink));
                 state.Grid.Move(unit, cell.Value);
-                state.Emit(BattleEvent.Moved(state.Tick, unit.Id, from, cell.Value));
+                state.Emit(BattleEvent.Moved(state.Tick, unit.Id, from, cell.Value, isTeleport: true));
                 unit.CapstoneReadyTick = state.Tick + SimulationRules.BLINK_WAIT_TICKS;
             }
         }

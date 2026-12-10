@@ -28,6 +28,7 @@ namespace Autobattler.Simulation
             if (caster.IsManaFull)
             {
                 caster.IsTwinCastReady = true;
+                state.Emit(BattleEvent.CapstoneFired(state.Tick, caster.Id, BattleEvent.NO_UNIT, ClassCapstone.TwinCast));
                 state.Emit(BattleEvent.ManaChanged(state.Tick, caster.Id, caster.Mana));
             }
         }

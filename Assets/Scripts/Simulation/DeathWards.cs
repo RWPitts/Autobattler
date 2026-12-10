@@ -14,7 +14,7 @@ namespace Autobattler.Simulation
         /// </summary>
         public static BattleUnit TrySpend(BattleState state, BattleUnit victim)
         {
-            if (victim.Definition.Passive == UnitPassive.UndyingRage && victim.IsEnraged && !victim.PassiveSpent)
+            if (IsUndyingRageReady(victim))
             {
                 victim.PassiveSpent = true;
                 return victim;
@@ -22,16 +22,16 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit ward in state.Units)
             {
-                if (IsReadyAlly(ward, victim) && ward != victim && PassiveFamily.WardsNeighbours(ward.Definition.Passive)
-                    && BattleGrid.Distance(ward.Cell, victim.Cell) <= 1 && ward.PassiveSeen.Add(victim.Id))
+                if (IsGraceReady(ward, victim))
                 {
+                    ward.PassiveSeen.Add(victim.Id);
                     return ward;
                 }
             }
 
             foreach (BattleUnit ward in state.Units)
             {
-                if (IsReadyAlly(ward, victim) && PassiveFamily.Wards(ward.Definition.Passive) && !ward.PassiveSpent && Covers(ward, victim))
+                if (IsWardReady(ward, victim))
                 {
                     ward.PassiveSpent = true;
                     return ward;
@@ -39,6 +39,25 @@ namespace Autobattler.Simulation
             }
 
             return null;
+        }
+
+        /// <summary>Whether a save would keep the victim up, without spending it.</summary>
+        public static bool IsReady(BattleState state, BattleUnit victim)
+        {
+            if (IsUndyingRageReady(victim))
+            {
+                return true;
+            }
+
+            foreach (BattleUnit ward in state.Units)
+            {
+                if (IsGraceReady(ward, victim) || IsWardReady(ward, victim))
+                {
+                    return true;
+                }
+            }
+
+            return false;
         }
 
         /// <summary>
@@ -96,6 +115,23 @@ namespace Autobattler.Simulation
 
             saved.FillMana(state.Tick);
             state.Emit(BattleEvent.ManaChanged(state.Tick, saved.Id, saved.Mana));
+        }
+
+        private static bool IsUndyingRageReady(BattleUnit victim)
+        {
+            return victim.Definition.Passive == UnitPassive.UndyingRage && victim.IsEnraged && !victim.PassiveSpent;
+        }
+
+        /// <summary>A Martyr's Grace next to the victim that hasn't saved it yet.</summary>
+        private static bool IsGraceReady(BattleUnit ward, BattleUnit victim)
+        {
+            return IsReadyAlly(ward, victim) && ward != victim && PassiveFamily.WardsNeighbours(ward.Definition.Passive)
+                && BattleGrid.Distance(ward.Cell, victim.Cell) <= 1 && !ward.PassiveSeen.Contains(victim.Id);
+        }
+
+        private static bool IsWardReady(BattleUnit ward, BattleUnit victim)
+        {
+            return IsReadyAlly(ward, victim) && PassiveFamily.Wards(ward.Definition.Passive) && !ward.PassiveSpent && Covers(ward, victim);
         }
 
         private static bool IsReadyAlly(BattleUnit ward, BattleUnit victim)

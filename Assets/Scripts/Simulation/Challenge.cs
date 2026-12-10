@@ -63,12 +63,24 @@ namespace Autobattler.Simulation
             }
         }
 
+        /// <summary>Taunts every enemy in range; a pulse that reaches one is told once, before its first taunt (no immunity blocks a taunt).</summary>
         private static void Taunt(BattleState state, BattleUnit paladin)
         {
+            bool isTold = false;
             foreach (BattleUnit enemy in state.Units)
             {
-                if (enemy.Team != paladin.Team && IsUp(enemy) && !enemy.IsBlocker && BattleGrid.Distance(paladin.Cell, enemy.Cell) <= SimulationRules.CHALLENGE_RANGE
-                    && Immunities.TryApplyNow(state, paladin, enemy, StatusKind.Taunt, SimulationRules.CHALLENGE_TAUNT_TICKS))
+                if (enemy.Team == paladin.Team || !IsUp(enemy) || enemy.IsBlocker || BattleGrid.Distance(paladin.Cell, enemy.Cell) > SimulationRules.CHALLENGE_RANGE)
+                {
+                    continue;
+                }
+
+                if (!isTold)
+                {
+                    state.Emit(BattleEvent.CapstoneFired(state.Tick, paladin.Id, BattleEvent.NO_UNIT, ClassCapstone.Challenge));
+                    isTold = true;
+                }
+
+                if (Immunities.TryApplyNow(state, paladin, enemy, StatusKind.Taunt, SimulationRules.CHALLENGE_TAUNT_TICKS))
                 {
                     enemy.Taunter = paladin;
                     enemy.Target = paladin;

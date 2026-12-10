@@ -8,19 +8,29 @@ namespace Autobattler.Simulation
     internal static class Immunities
     {
         private static readonly StatusKind[] BLOCKABLE = { StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Charm };
+        private const Immunity HALLOWED_GROUND = Immunity.Stun | Immunity.Root | Immunity.Freeze | Immunity.Charm;
 
         /// <summary>Every effect the unit is immune to at this tick.</summary>
         public static Immunity Of(BattleState state, BattleUnit unit)
         {
-            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit) | BattleTrance(unit) | HallowedGround(state, unit);
+            return OwnImmunity(state, unit) | (HallowedClericFor(state, unit) != null ? HALLOWED_GROUND : Immunity.None);
         }
 
-        /// <summary>An ally next to a living Hallowed Ground Cleric (not the Cleric itself) can't be stunned, rooted, frozen or Charmed.</summary>
-        private static Immunity HallowedGround(BattleState state, BattleUnit unit)
+        /// <summary>What the unit is immune to by its own shield, passive or rage, without an aura from an ally.</summary>
+        private static Immunity OwnImmunity(BattleState state, BattleUnit unit)
+        {
+            return ShieldRiders.ImmunityHeld(unit) | StandFast(state, unit) | BattleTrance(unit);
+        }
+
+        /// <summary>
+        /// The living Hallowed Ground Cleric next to the unit (not the unit itself) whose aura keeps it from being stunned, rooted, frozen
+        /// or Charmed; null when none.
+        /// </summary>
+        private static BattleUnit HallowedClericFor(BattleState state, BattleUnit unit)
         {
             if (!state.HasCapstone(ClassCapstone.HallowedGround))
             {
-                return Immunity.None;
+                return null;
             }
 
             foreach (BattleUnit cleric in state.Units)
@@ -28,11 +38,11 @@ namespace Autobattler.Simulation
                 if (cleric.Capstone == ClassCapstone.HallowedGround && cleric != unit && cleric.Team == unit.Team && cleric.IsAlive && cleric.Hp > 0
                     && BattleGrid.Distance(cleric.Cell, unit.Cell) <= 1)
                 {
-                    return Immunity.Stun | Immunity.Root | Immunity.Freeze | Immunity.Charm;
+                    return cleric;
                 }
             }
 
-            return Immunity.None;
+            return null;
         }
 
         /// <summary>A raging Battle Trance, and each ally raging because its War Cry set it off, can't be stunned or rooted.</summary>
@@ -70,10 +80,31 @@ namespace Autobattler.Simulation
             return Immunity.None;
         }
 
+        /// <summary>
+        /// Whether the status is blocked as it is about to land on the unit. A block only a Hallowed Ground's aura gives is told as
+        /// its Cleric's CapstoneFired.
+        /// </summary>
         public static bool BlocksStatus(BattleState state, BattleUnit unit, StatusKind kind)
         {
             Immunity covered = ForStatus(kind);
-            return covered != Immunity.None && (Of(state, unit) & covered) != 0;
+            if (covered == Immunity.None)
+            {
+                return false;
+            }
+
+            if ((OwnImmunity(state, unit) & covered) != 0)
+            {
+                return true;
+            }
+
+            BattleUnit cleric = (HALLOWED_GROUND & covered) != 0 ? HallowedClericFor(state, unit) : null;
+            if (cleric == null)
+            {
+                return false;
+            }
+
+            state.Emit(BattleEvent.CapstoneFired(state.Tick, cleric.Id, unit.Id, ClassCapstone.HallowedGround));
+            return true;
         }
 
         public static bool BlocksPush(BattleState state, BattleUnit unit)

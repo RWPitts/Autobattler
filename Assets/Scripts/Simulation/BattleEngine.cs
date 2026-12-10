@@ -153,6 +153,11 @@ namespace Autobattler.Simulation
                 baseDamage *= SimulationRules.DEADEYE_MULTIPLIER;
             }
 
+            if (attacker.Capstone == ClassCapstone.EagleEye && BattleGrid.Distance(attacker.Cell, target.Cell) > attacker.NormalAttackRange)
+            {
+                state.Emit(BattleEvent.CapstoneFired(state.Tick, attacker.Id, target.Id, ClassCapstone.EagleEye));
+            }
+
             state.Emit(BattleEvent.Attacked(state.Tick, attacker.Id, target.Id));
             pending.AddDamage(attacker, target, baseDamage, definition.AttackDamageType, isCrit, isBackstab, isBasicAttack: true, isExecute: isExecute,
                 halvesArmor: AttackPassives.HalvesArmor(attacker));

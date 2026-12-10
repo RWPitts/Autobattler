@@ -33,6 +33,7 @@ namespace Autobattler.Simulation
                 return null;
             }
 
+            state.Emit(BattleEvent.CapstoneFired(state.Tick, unit.Id, prey.Id, ClassCapstone.ShadowStep));
             Cell from = unit.Cell;
             state.Grid.Move(unit, landing.Value);
             state.Emit(BattleEvent.Moved(state.Tick, unit.Id, from, landing.Value));

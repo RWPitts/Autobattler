@@ -40,6 +40,7 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
+                state.Emit(BattleEvent.CapstoneFired(state.Tick, unit.Id, BattleEvent.NO_UNIT, ClassCapstone.WildGrowth));
                 unit.CapstoneGrown.Add(state.AddSummoned(unit, treant, cell.Value).Id);
                 unit.CapstoneReadyTick = state.Tick + SimulationRules.WILD_GROWTH_TICKS;
             }

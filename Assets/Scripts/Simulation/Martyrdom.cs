@@ -15,11 +15,18 @@ namespace Autobattler.Simulation
             }
 
             int amount = fallen.MaxHp * SimulationRules.MARTYRDOM_HEAL_PERCENT / 100;
+            bool isTold = false;
             foreach (BattleUnit ally in state.Units)
             {
                 if (ally == fallen || ally.Team != fallen.Team || !ally.IsAlive || ally.Hp <= 0)
                 {
                     continue;
+                }
+
+                if (!isTold)
+                {
+                    state.Emit(BattleEvent.CapstoneFired(state.Tick, fallen.Id, BattleEvent.NO_UNIT, ClassCapstone.Martyrdom));
+                    isTold = true;
                 }
 
                 int overflow = pending.HealNow(fallen, ally, amount);

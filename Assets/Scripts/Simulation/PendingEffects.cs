@@ -227,6 +227,10 @@ namespace Autobattler.Simulation
 
             int amount = isHit ? HitPassives.Shatter(state, victim, entry.Amount) : entry.Amount;
             AbilityRider shieldRider = isHit ? ShieldRiders.Held(victim) : AbilityRider.None;
+            if (isHit)
+            {
+                AssassinsEdge.TellSkip(state, entry.Source, victim, amount);
+            }
 
             BattleUnit guard = isHit && !AssassinsEdge.Has(entry.Source) ? PassiveRules.FindGuard(state, victim) : null;
             int guardShare = guard != null ? amount / SimulationRules.GUARD_SHARE_DIVISOR : 0;
@@ -347,10 +351,17 @@ namespace Autobattler.Simulation
                 return;
             }
 
+            bool isTold = false;
             foreach (BattleUnit other in state.Units)
             {
                 if (CurseLink.SharesWith(state, victim, other))
                 {
+                    if (!isTold)
+                    {
+                        state.Emit(BattleEvent.CapstoneFired(state.Tick, warlock.Id, victim.Id, ClassCapstone.CurseLink));
+                        isTold = true;
+                    }
+
                     int amount = MitigatedDamage(other, share, entry.Type, false);
                     damages.Add(new DamageEntry(warlock, other, amount, false, entry.Type, false, false, false, false, false, false, isShared: true));
                 }

@@ -53,6 +53,11 @@ namespace Autobattler.Simulation
                     return;
                 }
 
+                if (i == 0)
+                {
+                    state.Emit(BattleEvent.CapstoneFired(state.Tick, ranger.Id, BattleEvent.NO_UNIT, ClassCapstone.Snares));
+                }
+
                 state.Traps.Add(new SnareTrap(ranger, cell.Value));
                 state.Emit(BattleEvent.TrapSet(state.Tick, ranger.Id, cell.Value));
             }

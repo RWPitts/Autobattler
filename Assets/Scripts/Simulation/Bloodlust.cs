@@ -15,6 +15,7 @@ namespace Autobattler.Simulation
                     && BattleGrid.Distance(unit.Cell, fallen.Cell) <= 1)
                 {
                     unit.CapstoneStacks++;
+                    state.Emit(BattleEvent.CapstoneFired(state.Tick, unit.Id, fallen.Id, ClassCapstone.Bloodlust));
                 }
             }
         }

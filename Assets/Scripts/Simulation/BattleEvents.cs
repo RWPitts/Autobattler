@@ -33,13 +33,15 @@ namespace Autobattler.Simulation
         TrapSprung,
         Regrew,
         Dominated,
-        DominateEnded
+        DominateEnded,
+        CapstoneFired
     }
 
     /// <summary>
     /// One thing that happened in a fight. Which fields are filled depends on the type:
     /// <list type="bullet">
-    /// <item>Moved: UnitId, From, To (also used for a leap's landing). Amount is the ticks a Raider's charge step takes, 0 for any other move. IsForced marks a push or the swapped target of a swap: the unit did not choose to move.</item>
+    /// <item>Moved: UnitId, From, To (also used for a leap's landing). Amount is the ticks a Raider's charge step takes, 0 for any other move. IsForced marks a push or the swapped target of a swap: the unit did not choose to move.
+    /// IsTeleport marks a Blink: the unit vanished and reappeared on To, with no leap between.</item>
     /// <item>Attacked: UnitId attacks OtherUnitId.</item>
     /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
     /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker, IsExecute
@@ -89,6 +91,9 @@ namespace Autobattler.Simulation
     /// statuses or shield. The thornbush is gone (it has no Died event).</item>
     /// <item>Dominated: UnitId fights for OtherUnitId's side (a Dominate Warlock's) for Amount ticks; a refresh is told again.
     /// DominateEnded: UnitId fights for its own team again (a unit that dies ends it with no event).</item>
+    /// <item>CapstoneFired: UnitId's capstone (<see cref="Capstone"/>, stored in Amount) does something; OtherUnitId is the unit it
+    /// acted on (the saved, blocked, dominated, attacked or leapt-at unit, the Cursed unit whose damage was shared, the fallen enemy),
+    /// NO_UNIT when none. It comes right before the events it explains, on the same tick.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -115,6 +120,7 @@ namespace Autobattler.Simulation
             bool isThornbush = false,
             bool isForced = false,
             bool isShared = false,
+            bool isTeleport = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -136,6 +142,7 @@ namespace Autobattler.Simulation
             IsThornbush = isThornbush;
             IsForced = isForced;
             IsShared = isShared;
+            IsTeleport = isTeleport;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -178,15 +185,22 @@ namespace Autobattler.Simulation
         /// <summary>Moved only: a push, or the target's half of a swap. The unit was moved; it did not step there itself.</summary>
         public bool IsForced { get; }
 
+        /// <summary>Moved only: a Blink's teleport, not a step or a leap.</summary>
+        public bool IsTeleport { get; }
+
+        /// <summary>CapstoneFired only: the capstone that fired.</summary>
+        public ClassCapstone Capstone => (ClassCapstone)Amount;
+
         public DamageType DamageType { get; }
         public StatusKind Status { get; }
         public Cell From { get; }
         public Cell To { get; }
         public BattleWinner Winner { get; }
 
-        internal static BattleEvent Moved(int tick, int unitId, Cell fromCell, Cell toCell, int chargeStepTicks = 0, bool isForced = false)
+        internal static BattleEvent Moved(int tick, int unitId, Cell fromCell, Cell toCell, int chargeStepTicks = 0, bool isForced = false, bool isTeleport = false)
         {
-            return new BattleEvent(tick, BattleEventType.Moved, unitId, amount: chargeStepTicks, isForced: isForced, fromCell: fromCell, toCell: toCell);
+            return new BattleEvent(tick, BattleEventType.Moved, unitId, amount: chargeStepTicks, isForced: isForced, isTeleport: isTeleport, fromCell: fromCell,
+                toCell: toCell);
         }
 
         internal static BattleEvent Attacked(int tick, int unitId, int targetId)
@@ -345,6 +359,11 @@ namespace Autobattler.Simulation
         internal static BattleEvent DominateEnded(int tick, int unitId)
         {
             return new BattleEvent(tick, BattleEventType.DominateEnded, unitId);
+        }
+
+        internal static BattleEvent CapstoneFired(int tick, int unitId, int otherUnitId, ClassCapstone capstone)
+        {
+            return new BattleEvent(tick, BattleEventType.CapstoneFired, unitId, otherUnitId, (int)capstone);
         }
     }
 }

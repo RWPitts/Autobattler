@@ -1502,7 +1502,7 @@ own yes; balance tests stay `[Explicit]` until QA.
    - **5j.3 The 16 class capstones (done):** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
      ignoring protections). C1 (capstones in the fight; 10 capstones) done. C2a (Challenge, Snares, Assassin's Edge)
-     done. C2b (Regrowth, Dominate, Curse Link) done.
+     done. C2b (Regrowth, Dominate, Curse Link) done. Then the tells: F1 (capstone events) done; F2 (the looks) next.
 5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
     going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
     Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.

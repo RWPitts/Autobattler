@@ -52,6 +52,7 @@ namespace Autobattler.Simulation
 
         private static void GrowBack(BattleState state, BattleUnit druid, BattleUnit thornbush)
         {
+            state.Emit(BattleEvent.CapstoneFired(state.Tick, druid.Id, thornbush.Id, ClassCapstone.Regrowth));
             druid.CapstoneGrown.Clear();
             Cell cell = thornbush.Cell;
             thornbush.MarkDead();

@@ -13,10 +13,17 @@ namespace Autobattler.Simulation
                 return;
             }
 
+            bool isTold = false;
             foreach (BattleUnit enemy in state.Units)
             {
                 if (enemy != target && enemy.Team != attacker.Team && enemy.IsAlive && enemy.Hp > 0 && BattleGrid.Distance(attacker.Cell, enemy.Cell) <= 1)
                 {
+                    if (!isTold)
+                    {
+                        state.Emit(BattleEvent.CapstoneFired(state.Tick, attacker.Id, target.Id, ClassCapstone.Rampage));
+                        isTold = true;
+                    }
+
                     pending.AddDamage(attacker, enemy, attacker.AttackDamage, attacker.Definition.AttackDamageType, isCrit, isBasicAttack: true, halvesArmor: halvesArmor);
                 }
             }
