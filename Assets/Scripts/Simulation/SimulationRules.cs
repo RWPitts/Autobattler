@@ -138,6 +138,14 @@ namespace Autobattler.Simulation
         public const int WILD_GROWTH_TICKS = 160;
         public const int WILD_GROWTH_MAX_ALIVE = 2;
 
+        /// <summary>
+        /// Challenge's reach in cells and how long its taunt holds (3 s); Snares' traps per Ranger and the root a trap gives (2 s).
+        /// </summary>
+        public const int CHALLENGE_RANGE = 2;
+        public const int CHALLENGE_TAUNT_TICKS = 60;
+        public const int SNARES_TRAP_COUNT = 2;
+        public const int SNARES_ROOT_TICKS = 40;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

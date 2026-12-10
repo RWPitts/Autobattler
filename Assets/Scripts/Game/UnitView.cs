@@ -577,6 +577,7 @@ namespace Autobattler
                 case StatusKind.Stealth:
                 case StatusKind.ManaBlock:
                 case StatusKind.HoldOn:
+                case StatusKind.Taunt:
                     return;
                 default:
                     isRooted = active;

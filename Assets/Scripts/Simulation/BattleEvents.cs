@@ -28,7 +28,9 @@ namespace Autobattler.Simulation
         BurnApplied,
         BurnEnded,
         SuddenDeath,
-        HitIgnored
+        HitIgnored,
+        TrapSet,
+        TrapSprung
     }
 
     /// <summary>
@@ -77,6 +79,9 @@ namespace Autobattler.Simulation
     /// and healing; <see cref="SimulationRules.SuddenDeathPercent"/> of the event's tick is the pulse's share of max HP. It ignores
     /// shields (nothing is absorbed) and is not a hit.</item>
     /// <item>HitIgnored: UnitId, a Feyborn unit, ignores the hit OtherUnitId aimed at it (its first of the fight): no damage, no Guard, nothing the hit would set off.</item>
+    /// <item>TrapSet: UnitId, a Snares Ranger, sets a trap on the cell To at the start of the fight.</item>
+    /// <item>TrapSprung: UnitId, an enemy of the trap's Ranger OtherUnitId, steps on its trap on the cell To; the trap is gone. The root follows
+    /// as a StatusApplied unless UnitId is immune. Both come as the unit arrives, before that move's Moved event.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -303,6 +308,16 @@ namespace Autobattler.Simulation
         internal static BattleEvent HitIgnored(int tick, int unitId, int sourceId)
         {
             return new BattleEvent(tick, BattleEventType.HitIgnored, unitId, sourceId);
+        }
+
+        internal static BattleEvent TrapSet(int tick, int rangerId, Cell cell)
+        {
+            return new BattleEvent(tick, BattleEventType.TrapSet, rangerId, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent TrapSprung(int tick, int unitId, int rangerId, Cell cell)
+        {
+            return new BattleEvent(tick, BattleEventType.TrapSprung, unitId, rangerId, fromCell: cell, toCell: cell);
         }
     }
 }

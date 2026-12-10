@@ -18,6 +18,9 @@ namespace Autobattler.Simulation
 
         private readonly BattleUnit[] occupants = new BattleUnit[SimulationRules.COLUMNS * SimulationRules.ROWS];
 
+        /// <summary>A unit has just been moved onto a cell (a step, a charge, a leap, a push, a teleport); not a swap, a placement or a summon.</summary>
+        public event Action<BattleUnit> OnArrived;
+
         public bool IsFree(Cell cell)
         {
             return occupants[IndexOf(cell)] == null;
@@ -33,6 +36,7 @@ namespace Autobattler.Simulation
             occupants[IndexOf(unit.Cell)] = null;
             occupants[IndexOf(destination)] = unit;
             unit.Cell = destination;
+            OnArrived?.Invoke(unit);
         }
 
         /// <summary>The empty cell next to <paramref name="around"/> (diagonals included) nearest to <paramref name="from"/>; null when none is free.</summary>

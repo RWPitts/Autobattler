@@ -67,6 +67,9 @@ namespace Autobattler.Simulation
         /// <summary>The tick a Twin Cast Rime Burst fires its half-power second burst; -1 when none is waiting.</summary>
         public int TwinBurstTick { get; set; } = -1;
 
+        /// <summary>The Challenge Paladin that taunted it last; it holds while the Taunt status lasts (see <see cref="Challenge"/>). Null while never taunted.</summary>
+        public BattleUnit Taunter { get; set; }
+
         /// <summary>True from a Shadow Step's killing blow until it leaps, after the tick's deaths.</summary>
         public bool IsShadowStepReady { get; set; }
 

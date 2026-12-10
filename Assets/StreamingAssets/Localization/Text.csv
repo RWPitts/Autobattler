@@ -943,3 +943,9 @@ capstone.rampage.name,Rampage
 capstone.rampage.line,Its basic attacks hit every enemy next to it.
 capstone.shadow_step.name,Shadow Step
 capstone.shadow_step.line,"After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue trait makes it crit)."
+capstone.challenge.name,Challenge
+capstone.challenge.line,"At the start of the fight, and each time a shield on it breaks, enemies within 2 cells must attack it for 3 s."
+capstone.snares.name,Snares
+capstone.snares.line,"At the start of the fight it sets a trap on 2 empty cells in front of your line; the first enemy to step on one is rooted for 2 s."
+capstone.assassins_edge.name,Assassin's Edge
+capstone.assassins_edge.line,"Its hits ignore shields and Guard, and an enemy it brings to 0 HP can't be saved (Hold On, Death Ward, Undying Rage, Last Stand)."

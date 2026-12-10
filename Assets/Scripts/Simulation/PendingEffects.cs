@@ -8,7 +8,8 @@ namespace Autobattler.Simulation
     /// <see cref="ApplyAll"/> first moves units (swaps, then pushes), then lands all damage (the tick's poison and burn pulses
     /// included), then all healing, then all shields, then all statuses, poisons and burns, then mana drains (a delayed status waits for its tick). Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up (or a Last Stand take the blow), Thorns hit back, a raging attacker heals, the on-hit passives act (see
-    /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
+    /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. An Assassin's Edge hit skips the Guard,
+    /// the shield and every save (see <see cref="AssassinsEdge"/>), and a broken shield sets off a Challenge (see <see cref="Challenge"/>). The origin traits act there too: a
     /// Feyborn unit may ignore the hit and a hit chills (Frostborn) or burns (Emberborn). The class
     /// traits change a hit's base damage when it is queued (see <see cref="ClassDamage"/>), a Rogue's killing blow stealths it, and
     /// a Cleric's move overflow shields (see <see cref="ClericGrace"/>). A move's heal and the shield a unit holds carry their
@@ -226,7 +227,7 @@ namespace Autobattler.Simulation
             int amount = isHit ? HitPassives.Shatter(state, victim, entry.Amount) : entry.Amount;
             AbilityRider shieldRider = isHit ? ShieldRiders.Held(victim) : AbilityRider.None;
 
-            BattleUnit guard = isHit ? PassiveRules.FindGuard(state, victim) : null;
+            BattleUnit guard = isHit && !AssassinsEdge.Has(entry.Source) ? PassiveRules.FindGuard(state, victim) : null;
             int guardShare = guard != null ? amount / SimulationRules.GUARD_SHARE_DIVISOR : 0;
             if (guardShare > 0)
             {
@@ -265,17 +266,19 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// Hurts one unit: its shield takes what it can, then HP; Hold On turns a fatal blow into 1 HP, else a ready Death Ward (or
-        /// Undying Rage) turns it into 1 HP and a heal.
+        /// Undying Rage) turns it into 1 HP and a heal. An Assassin's Edge hit skips the shield and every save.
         /// </summary>
         private void Hurt(DamageEntry entry, BattleUnit target, int amount)
         {
-            int absorbed = target.AbsorbWithShield(amount);
+            bool isEdge = entry.IsHit && AssassinsEdge.Has(entry.Source);
+            int absorbed = isEdge ? 0 : target.AbsorbWithShield(amount);
             int lostHp = amount - absorbed;
 
             bool wouldFall = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0;
-            bool holdsOn = wouldFall && target.Status.IsActive(StatusKind.HoldOn, state.Tick);
-            BattleUnit ward = wouldFall && !holdsOn ? DeathWards.TrySpend(state, target) : null;
-            BattleUnit lastStand = wouldFall && !holdsOn && ward == null ? LastStand.TrySpend(state, target) : null;
+            bool canBeSaved = wouldFall && !isEdge;
+            bool holdsOn = canBeSaved && target.Status.IsActive(StatusKind.HoldOn, state.Tick);
+            BattleUnit ward = canBeSaved && !holdsOn ? DeathWards.TrySpend(state, target) : null;
+            BattleUnit lastStand = canBeSaved && !holdsOn && ward == null ? LastStand.TrySpend(state, target) : null;
             if (holdsOn || ward != null)
             {
                 lostHp = target.Hp - 1;
@@ -321,6 +324,7 @@ namespace Autobattler.Simulation
             if (absorbed > 0 && target.Shield == 0)
             {
                 StunShieldBreaker(entry, target);
+                Challenge.OnShieldBroken(state, target);
             }
         }
 

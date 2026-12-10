@@ -20,9 +20,9 @@ MonoBehaviour:
       kind: 1
       grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
-      kind: 0
+      nameKey: capstone.challenge.name
+      lineKey: capstone.challenge.line
+      kind: 2
       grownUnit: {fileID: 0}
   - unitClass: 1
     first:
@@ -31,9 +31,9 @@ MonoBehaviour:
       kind: 15
       grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
-      kind: 0
+      nameKey: capstone.assassins_edge.name
+      lineKey: capstone.assassins_edge.line
+      kind: 16
       grownUnit: {fileID: 0}
   - unitClass: 2
     first:
@@ -75,9 +75,9 @@ MonoBehaviour:
       kind: 9
       grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
-      kind: 0
+      nameKey: capstone.snares.name
+      lineKey: capstone.snares.line
+      kind: 10
       grownUnit: {fileID: 0}
   - unitClass: 6
     first:

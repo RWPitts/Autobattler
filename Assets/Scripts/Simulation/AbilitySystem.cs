@@ -293,13 +293,13 @@ namespace Autobattler.Simulation
                 case AbilityTargeting.MostHurtBackRowAndMostHurtAlly:
                     return Targeting.FindMostHurtBackRowAlly(state, caster);
                 case AbilityTargeting.EnemyHealer:
-                    return Targeting.FindHealerEnemy(state, caster);
+                    return Challenge.TaunterOf(state, caster) ?? Targeting.FindHealerEnemy(state, caster);
                 case AbilityTargeting.EnemyAreaCaster:
-                    return Targeting.FindAreaCasterEnemy(state, caster);
+                    return Challenge.TaunterOf(state, caster) ?? Targeting.FindAreaCasterEnemy(state, caster);
                 case AbilityTargeting.EnemyOwnLane:
-                    return Targeting.FindOwnLaneEnemy(state, caster) ?? CurrentTargetInRange(caster);
+                    return Challenge.TaunterOf(state, caster) ?? Targeting.FindOwnLaneEnemy(state, caster) ?? CurrentTargetInRange(caster);
                 default:
-                    return Targeting.FindBacklineEnemy(state, caster);
+                    return Challenge.TaunterOf(state, caster) ?? Targeting.FindBacklineEnemy(state, caster);
             }
         }
 

@@ -32,6 +32,9 @@ namespace Autobattler.Simulation
         public BattleGrid Grid { get; }
         public List<BattleEvent> Events { get; }
 
+        /// <summary>The Snares traps still waiting on the board (see <see cref="SnareTraps"/>).</summary>
+        public List<SnareTrap> Traps { get; } = new List<SnareTrap>();
+
         /// <summary>Seeded for the fight. No Phase 1 rule draws from it; random abilities will.</summary>
         public SeededRandom Random { get; }
 

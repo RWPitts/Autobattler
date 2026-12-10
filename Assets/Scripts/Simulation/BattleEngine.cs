@@ -13,7 +13,8 @@ namespace Autobattler.Simulation
         private static readonly StatusKind[] ALL_STATUS_KINDS =
         {
             StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste, StatusKind.Chill,
-            StatusKind.Charm, StatusKind.SpeedBurst, StatusKind.Curse, StatusKind.Stealth, StatusKind.ManaBlock, StatusKind.HoldOn
+            StatusKind.Charm, StatusKind.SpeedBurst, StatusKind.Curse, StatusKind.Stealth, StatusKind.ManaBlock, StatusKind.HoldOn,
+            StatusKind.Taunt
         };
 
         private readonly BattleState state;
@@ -37,6 +38,8 @@ namespace Autobattler.Simulation
             PaladinVow.CheckFightStart(state, pending);
             WizardFocus.CheckFightStart(state);
             WildGrowth.Arm(state);
+            Challenge.CheckFightStart(state);
+            SnareTraps.Set(state);
         }
 
         /// <summary>Plays a whole fight.</summary>
@@ -213,6 +216,7 @@ namespace Autobattler.Simulation
                     RimeBursts.OnFallen(state, unit);
                     Martyrdom.OnFallen(state, pending, unit);
                     Bloodlust.OnFallen(state, unit);
+                    Challenge.OnFallen(state, unit);
                 }
             }
         }

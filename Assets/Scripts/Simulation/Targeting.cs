@@ -10,10 +10,18 @@ namespace Autobattler.Simulation
     {
         /// <summary>
         /// Keeps the current target while it lives and isn't Stealthed; otherwise takes the nearest enemy. A Deadeye instead takes the
-        /// weakest enemy it can shoot whenever there is one (see <see cref="FindDeadeyeTarget"/>).
+        /// weakest enemy it can shoot whenever there is one (see <see cref="FindDeadeyeTarget"/>). A taunted unit takes its taunter
+        /// before any of that (see <see cref="Challenge"/>).
         /// </summary>
         public static BattleUnit EnsureTarget(BattleState state, BattleUnit unit)
         {
+            BattleUnit taunter = Challenge.TaunterOf(state, unit);
+            if (taunter != null)
+            {
+                unit.Target = taunter;
+                return taunter;
+            }
+
             if (PassiveFamily.HasDeadeye(unit.Definition.Passive))
             {
                 BattleUnit weakest = FindDeadeyeTarget(state, unit);
