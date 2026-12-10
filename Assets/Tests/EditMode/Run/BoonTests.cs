@@ -7,7 +7,7 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>What each of the 18 boons changes.</summary>
+    /// <summary>What each of the 17 boons changes.</summary>
     public class BoonTests
     {
         [Test]
@@ -18,11 +18,12 @@ namespace Autobattler.Run.Tests
             OwnedUnit benched = prep.Roster.Get(Bench(0));
             int before = benched.TotalXp;
 
+            int drill = RunRules.RESERVES_DRILL_BENCH_XP * RunRules.ActXpScale(prep.Act);
             prep.CompleteFight(FightOutcome.Win);
-            Assert.That(benched.TotalXp, Is.EqualTo(before + RunRules.RESERVES_DRILL_BENCH_XP));
+            Assert.That(benched.TotalXp, Is.EqualTo(before + drill));
 
             prep.CompleteFight(FightOutcome.Loss);
-            Assert.That(benched.TotalXp, Is.EqualTo(before + RunRules.RESERVES_DRILL_BENCH_XP));
+            Assert.That(benched.TotalXp, Is.EqualTo(before + drill));
 
             PrepState plain = NewPrep();
             RecruitUnit(plain, UnitId(plain, 0));
@@ -31,15 +32,16 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void MentorTrainingGivesEightXpPlusTheCopysXp()
+        public void MentorTrainingGivesTwiceTheTrainingXpPlusTheCopysEarnedXp()
         {
             PrepState prep = PrepWithBoon(BoonKind.Mentor);
             RecruitUnits(prep, UnitId(prep, 0), 2);
-            int copyXp = prep.Roster.Get(Bench(1)).TotalXp;
+            int copyXp = prep.Roster.Get(Bench(1)).EarnedXp;
 
             Assert.That(prep.CheckTrain(Bench(1), Bench(0), out TrainInfo info), Is.EqualTo(PrepResult.Ok));
 
-            Assert.That(info.XpGained, Is.EqualTo(RunRules.MENTOR_TRAIN_XP + copyXp));
+            Assert.That(RunRules.MENTOR_TRAIN_XP, Is.EqualTo(2 * RunRules.TRAIN_XP));
+            Assert.That(info.XpGained, Is.EqualTo(RunRules.MENTOR_TRAIN_XP * RunRules.ActXpScale(prep.Act) + copyXp));
         }
 
         [Test]
@@ -103,7 +105,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.CampChoicesMade, Is.EqualTo(new[] { CampChoice.Rest }));
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.InvalidChoice));
 
-            Assert.That(run.CampTrain(), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.CampCarve(run.Prep.Classes[0], 1, 2), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Phase, Is.Not.EqualTo(RunPhase.Camp));
             Assert.That(run.CampChoicesMade, Is.Empty);
@@ -116,7 +118,7 @@ namespace Autobattler.Run.Tests
             RunTestPlay.GoTo(run, StopType.Camp);
 
             Assert.That(run.LeaveCamp(), Is.EqualTo(RunResult.InvalidChoice));
-            run.CampTrain();
+            run.CampRest();
             Assert.That(run.LeaveCamp(), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Phase, Is.Not.EqualTo(RunPhase.Camp));
@@ -181,18 +183,6 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void QuickStudyMakesPartyXpCostThreeGold()
-        {
-            PrepState prep = PrepWithBoon(BoonKind.QuickStudy);
-            int gold = prep.Gold;
-
-            Assert.That(prep.BuyXp(), Is.EqualTo(PrepResult.Ok));
-
-            Assert.That(prep.Gold, Is.EqualTo(gold - RunRules.QUICK_STUDY_XP_COST));
-            Assert.That(prep.Bonuses.XpCost, Is.EqualTo(RunRules.QUICK_STUDY_XP_COST));
-        }
-
-        [Test]
         public void WiderRanksHoldsOneMoreUnitOnTheBoard()
         {
             PrepState prep = PrepWithBoon(BoonKind.WiderRanks);
@@ -203,7 +193,7 @@ namespace Autobattler.Run.Tests
                 MoveOk(prep, Bench(column), Board(column, 0));
             }
 
-            Assert.That(prep.Party.BoardSize, Is.EqualTo(size));
+            Assert.That(prep.BoardSize, Is.EqualTo(size));
             Assert.That(prep.MoveUnit(Bench(size), Board(size, 0)), Is.EqualTo(PrepResult.BoardFull));
         }
 
@@ -225,7 +215,7 @@ namespace Autobattler.Run.Tests
             RunContent content = RunTestContent.Create(gift);
             RunState run = StartWithBoon(BoonKind.VeteranRecruits, content, 2);
             RunTestPlay.GoTo(run, StopType.Event);
-            int usual = System.Math.Max(3, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level));
+            int usual = System.Math.Max(3, RunRules.ActStartingLevel(run.Prep.Act));
 
             Assert.That(run.ChooseEvent(0), Is.EqualTo(RunResult.Ok));
 
@@ -233,14 +223,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void OldGuardTakesAHeartOffUnitsOfRankFourAndUp()
+        public void OldGuardTakesAHeartOffUnitsOfLevelTenAndUp()
         {
             var bonuses = new RunBonuses();
             Take(bonuses, BoonKind.OldGuard);
 
-            Assert.That(bonuses.HeartCost(3), Is.EqualTo(RunRules.HeartCost(3)));
-            Assert.That(bonuses.HeartCost(4), Is.EqualTo(RunRules.HeartCost(4) - 1));
-            Assert.That(bonuses.HeartCost(9), Is.EqualTo(RunRules.HeartCost(9) - 1));
+            Assert.That(bonuses.HeartCost(9), Is.EqualTo(RunRules.HeartCost(9)));
+            Assert.That(bonuses.HeartCost(10), Is.EqualTo(RunRules.HeartCost(10) - 1));
+            Assert.That(bonuses.HeartCost(27), Is.EqualTo(RunRules.HeartCost(27) - 1));
         }
 
         [Test]
@@ -249,8 +239,8 @@ namespace Autobattler.Run.Tests
             RunState run = StartWithBoon(BoonKind.OldGuard);
             run.MoveTo(run.Choices[0]);
             Slot fallen = RunTestPlay.BoardSlot(0);
-            RunTestPlay.PlaceUnit(run, fallen, 5);
-            RunTestPlay.PlaceUnit(run, Bench(0), 5);
+            RunTestPlay.PlaceUnit(run, fallen, RunRules.OLD_GUARD_FIRST_RANK);
+            RunTestPlay.PlaceUnit(run, Bench(0), RunRules.OLD_GUARD_FIRST_RANK);
 
             run.ResolveFight(FightOutcome.Loss, new[] { fallen });
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 1));
@@ -524,7 +514,7 @@ namespace Autobattler.Run.Tests
                 Take(prep.Bonuses, BoonKind.SteadyHand);
                 for (int i = 0; i < warmUp; i++)
                 {
-                    prep.Dice.Throw(prep.Party.Level);
+                    prep.Dice.Throw(prep.Act);
                 }
 
                 if (prep.Dice.IsTriple)
@@ -607,9 +597,9 @@ namespace Autobattler.Run.Tests
         public void GildedPathTakesOnlyPlainClassFaces()
         {
             RunState run = AtGildedPathPick();
-            run.Prep.Dice.Place(FaceKind.Gold, 0, run.Prep.Party.Level);
-            run.Prep.Dice.Place(FaceKind.Wild, 1, run.Prep.Party.Level);
-            run.Prep.Dice.Place(FaceKind.Gilded, 2, run.Prep.Party.Level);
+            run.Prep.Dice.Place(FaceKind.Gold, 0, run.Prep.Act);
+            run.Prep.Dice.Place(FaceKind.Wild, 1, run.Prep.Act);
+            run.Prep.Dice.Place(FaceKind.Gilded, 2, run.Prep.Act);
 
             run.ChooseBoon(0);
 

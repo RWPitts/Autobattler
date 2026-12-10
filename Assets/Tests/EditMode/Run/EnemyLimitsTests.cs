@@ -1,10 +1,9 @@
-using System.Linq;
 using Autobattler.Simulation;
 using NUnit.Framework;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The limits that keep enemies growing at the player's pace: ranks at most the expected rank + 2, and no more units than the Act's board holds (elites and the boss field 1 more).</summary>
+    /// <summary>The limits that keep enemies growing at the player's pace: levels at most a spread team's expected level + 2, and no more units than the Act's board holds (elites and the boss field 1 more).</summary>
     public class EnemyLimitsTests
     {
         private static EnemyPlacement Unit(int rank, int column, int joinOffset = 0, int riseEvery = 0)
@@ -13,18 +12,13 @@ namespace Autobattler.Run.Tests
         }
 
         [TestCase(1, 3)]
-        [TestCase(2, 3)]
-        [TestCase(3, 4)]
-        [TestCase(4, 4)]
-        [TestCase(5, 5)]
-        [TestCase(7, 5)]
-        [TestCase(8, 6)]
-        [TestCase(12, 6)]
-        [TestCase(13, 7)]
-        [TestCase(14, 7)]
-        public void TheMostRankAnEnemyMayHaveIsTheRankOfAUnitFieldedAndWinningSinceFloorOnePlusTwo(int floor, int expected)
+        [TestCase(7, 3)]
+        [TestCase(8, 4)]
+        [TestCase(13, 4)]
+        [TestCase(14, 5)]
+        public void TheMostRankAnEnemyMayHaveIsTheExpectedLevelPlusTwo(int floor, int expected)
         {
-            Assert.That(BalanceEconomy.FieldedUnitRankAtFloor(floor) + EnemyLimits.RANK_MARGIN, Is.EqualTo(expected));
+            Assert.That(RunRules.ExpectedLevelAtFloor(floor) + RunRules.ENEMY_LEVEL_MARGIN, Is.EqualTo(expected));
             Assert.That(EnemyLimits.MaxRankOnFloor(floor), Is.EqualTo(expected));
         }
 
@@ -68,15 +62,15 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AUnitThatRisesPastTheRankLimitOnALaterFloorIsReported()
+        public void AnAuthoredRankAboveTheLevelCapIsClampedToIt()
         {
             var group = new EnemyGroup("g", GroupKind.Normal, GroupStage.Early, EnemyThreat.Sustains,
-                new[] { Unit(2, 0, riseEvery: 1), Unit(1, 1) });
+                new[] { Unit(2, 0, riseEvery: 1), Unit(9, 1) });
 
-            string[] violations = EnemyLimits.Violations(group).ToArray();
-
-            Assert.That(violations, Is.Not.Empty);
-            Assert.That(violations[0], Does.Contain("floor 4").And.Contain("rank 5"));
+            Assert.That(group.RankAt(group.Placements[0], 1), Is.EqualTo(2), "below the cap it keeps its authored rank");
+            Assert.That(group.RankAt(group.Placements[0], 4), Is.EqualTo(RunRules.EnemyLevelCap(4)), "it would rise to 5");
+            Assert.That(group.RankAt(group.Placements[1], 1), Is.EqualTo(RunRules.EnemyLevelCap(1)));
+            Assert.That(EnemyLimits.Violations(group), Is.Empty);
         }
     }
 }

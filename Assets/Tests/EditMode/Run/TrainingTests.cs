@@ -4,7 +4,7 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Ranks, XP and training: buying a copy of an owned unit, training a unit with it, and the XP units earn in fights.</summary>
+    /// <summary>Levels (ranks), XP and training: training a unit with a copy of its class, and the XP units earn in won fights.</summary>
     public class TrainingTests
     {
         private static CatalogEntry Entry(PrepState prep, int rotationIndex = 0, int tier = 1)
@@ -30,7 +30,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.TrainUnit(Bench(1), Bench(0)), Is.EqualTo(PrepResult.Ok));
 
             OwnedUnit target = prep.Roster.Get(Bench(0));
-            Assert.That(target.Rank, Is.EqualTo(2), "4 XP is what rank 1 needs");
+            Assert.That(target.Rank, Is.EqualTo(2), "5 XP is what level 1 needs");
             Assert.That(target.Xp, Is.EqualTo(0));
             Assert.That(prep.Roster.Get(Bench(1)), Is.Null);
         }
@@ -40,7 +40,7 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = NewPrep();
             CatalogEntry entry = Entry(prep);
-            for (int i = 0; i < 4; i++)
+            for (int i = 0; i < 5; i++)
             {
                 prep.AcquireUnit(entry, 1, 0);
             }
@@ -48,12 +48,13 @@ namespace Autobattler.Run.Tests
             prep.TrainUnit(Bench(1), Bench(0));
             prep.TrainUnit(Bench(2), Bench(0));
             Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(2));
-            Assert.That(prep.Roster.Get(Bench(0)).Xp, Is.EqualTo(4), "4 XP into a rank that needs 7");
+            Assert.That(prep.Roster.Get(Bench(0)).Xp, Is.EqualTo(5), "5 XP into a level that needs 10");
 
             prep.TrainUnit(Bench(3), Bench(0));
+            prep.TrainUnit(Bench(4), Bench(0));
 
-            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3), "12 XP in all: 4 + 7 = 11 reaches rank 3");
-            Assert.That(prep.Roster.Get(Bench(0)).Xp, Is.EqualTo(1));
+            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3), "20 XP in all: 5 + 10 = 15 reaches level 3");
+            Assert.That(prep.Roster.Get(Bench(0)).Xp, Is.EqualTo(5));
         }
 
         [Test]
@@ -65,47 +66,53 @@ namespace Autobattler.Run.Tests
             prep.AcquireUnit(entry, 1, 0);
             MoveOk(prep, Bench(1), Board(3, 0));
             prep.CompleteFight(FightOutcome.Win);
-            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(3));
+            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(RunRules.WIN_UNIT_XP));
 
             Assert.That(prep.TrainUnit(Board(3, 0), Bench(0)), Is.EqualTo(PrepResult.Ok));
 
             OwnedUnit target = prep.Roster.Get(Bench(0));
-            Assert.That(target.Rank, Is.EqualTo(2), "4 + 3 = 7 XP: rank 2 at 4, with 3 over");
-            Assert.That(target.Xp, Is.EqualTo(3));
+            Assert.That(target.Rank, Is.EqualTo(2), "5 + 1 = 6 XP: level 2 at 5, with 1 over");
+            Assert.That(target.Xp, Is.EqualTo(1));
             Assert.That(prep.Roster.Get(Board(3, 0)), Is.Null);
         }
 
         [Test]
-        public void ARankedCopyHandsOverEverythingItStandsFor()
+        public void ACopysStartingLevelAddsNothingOnlyTheXpItEarnedSinceItJoined()
         {
             PrepState prep = PrepWithTwo(targetRank: 1, copyRank: 3);
+            MoveOk(prep, Bench(1), Board(3, 0));
+            prep.CompleteFight(FightOutcome.Win);
+            prep.CompleteFight(FightOutcome.Win);
+            OwnedUnit copy = prep.Roster.Get(Board(3, 0));
+            Assert.That(copy.JoinRank, Is.EqualTo(3));
+            Assert.That(copy.EarnedXp, Is.EqualTo(2 * RunRules.WIN_UNIT_XP));
 
-            prep.TrainUnit(Bench(1), Bench(0));
+            Assert.That(prep.CheckTrain(Board(3, 0), Bench(0), out TrainInfo preview), Is.EqualTo(PrepResult.Ok));
 
-            // A rank 3 copy is worth the 11 XP it took to reach rank 3, plus the 4 of training: 15 XP, which is rank 3 (11) with 4 over.
-            OwnedUnit target = prep.Roster.Get(Bench(0));
-            Assert.That(target.Rank, Is.EqualTo(3));
-            Assert.That(target.Xp, Is.EqualTo(4));
+            Assert.That(preview.XpGained, Is.EqualTo(RunRules.TRAIN_XP + 2 * RunRules.WIN_UNIT_XP), "not the 15 XP it took to reach level 3");
         }
 
         [Test]
-        public void TheXpToTheNextRankFollowsTheTable()
+        public void TheXpToTheNextLevelIsFiveTimesTheLevel()
         {
-            int[] expected = { 4, 7, 10, 13, 16, 19, 22, 25, 0 };
-            for (int rank = 1; rank <= 9; rank++)
+            for (int rank = 1; rank < SimulationRules.MAX_RANK; rank++)
             {
-                Assert.That(UnitXp.ToNextRank(rank), Is.EqualTo(expected[rank - 1]), "rank " + rank);
+                Assert.That(UnitXp.ToNextRank(rank), Is.EqualTo(5 * rank), "level " + rank);
             }
 
-            Assert.That(UnitXp.ToReachRank(9), Is.EqualTo(116));
+            Assert.That(UnitXp.ToNextRank(SimulationRules.MAX_RANK), Is.EqualTo(0));
+            Assert.That(UnitXp.ToReachRank(3), Is.EqualTo(15));
+            Assert.That(UnitXp.ToReachRank(6), Is.EqualTo(75));
+            Assert.That(UnitXp.ToReachRank(10), Is.EqualTo(225));
+            Assert.That(UnitXp.ToReachRank(12), Is.EqualTo(330));
         }
 
         [Test]
         public void XpAtTheMaximumRankIsNotKept()
         {
-            (int rank, int xp) = UnitXp.Advance(8, 20, 100);
+            (int rank, int xp) = UnitXp.Advance(26, 100, 1000);
 
-            Assert.That(rank, Is.EqualTo(9));
+            Assert.That(rank, Is.EqualTo(SimulationRules.MAX_RANK));
             Assert.That(xp, Is.EqualTo(0));
         }
 
@@ -113,12 +120,13 @@ namespace Autobattler.Run.Tests
         public void RankFollowsTheTotalXp()
         {
             Assert.That(UnitXp.RankFor(0), Is.EqualTo(1));
-            Assert.That(UnitXp.RankFor(3), Is.EqualTo(1));
-            Assert.That(UnitXp.RankFor(4), Is.EqualTo(2));
-            Assert.That(UnitXp.RankFor(10), Is.EqualTo(2));
-            Assert.That(UnitXp.RankFor(11), Is.EqualTo(3));
-            Assert.That(UnitXp.RankFor(116), Is.EqualTo(9));
-            Assert.That(UnitXp.RankFor(500), Is.EqualTo(9));
+            Assert.That(UnitXp.RankFor(4), Is.EqualTo(1));
+            Assert.That(UnitXp.RankFor(5), Is.EqualTo(2));
+            Assert.That(UnitXp.RankFor(14), Is.EqualTo(2));
+            Assert.That(UnitXp.RankFor(15), Is.EqualTo(3));
+            Assert.That(UnitXp.RankFor(330), Is.EqualTo(12));
+            Assert.That(UnitXp.RankFor(UnitXp.ToReachRank(SimulationRules.MAX_RANK)), Is.EqualTo(SimulationRules.MAX_RANK));
+            Assert.That(UnitXp.RankFor(100000), Is.EqualTo(SimulationRules.MAX_RANK));
         }
 
         [Test]
@@ -151,7 +159,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AUnitAtTheMaximumRankCannotBeTrained()
         {
-            PrepState prep = PrepWithTwo(targetRank: 9);
+            PrepState prep = PrepWithTwo(targetRank: SimulationRules.MAX_RANK);
 
             Assert.That(prep.TrainUnit(Bench(1), Bench(0)), Is.EqualTo(PrepResult.MaxRank));
             Assert.That(prep.Roster.Get(Bench(1)), Is.Not.Null, "the copy is not used up");
@@ -166,7 +174,7 @@ namespace Autobattler.Run.Tests
             PrepResult result = prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview);
 
             Assert.That(result, Is.EqualTo(PrepResult.Ok));
-            Assert.That(preview.XpGained, Is.EqualTo(RunRules.TRAIN_XP + 4), "4 for training plus the 4 XP of a rank 2 copy");
+            Assert.That(preview.XpGained, Is.EqualTo(RunRules.TRAIN_XP), "a level 2 copy that earned nothing adds only the training XP");
             Assert.That(preview.RankBefore, Is.EqualTo(1));
             Assert.That(preview.RankAfter, Is.EqualTo(2));
             Assert.That(preview.RankedUp, Is.True);
@@ -196,7 +204,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ARefusedTrainingRaisesNothing()
         {
-            PrepState prep = PrepWithTwo(targetRank: 9);
+            PrepState prep = PrepWithTwo(targetRank: SimulationRules.MAX_RANK);
             bool raised = false;
             prep.OnTrained += _ => raised = true;
 
@@ -232,7 +240,7 @@ namespace Autobattler.Run.Tests
                 prep.TrainUnit(Bench(copy), Bench(0));
             }
 
-            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3), "12 XP");
+            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(3), "15 XP");
             int gold = prep.Gold;
 
             prep.ReleaseUnit(Bench(0));
@@ -253,7 +261,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void EveryUnitOnTheBoardGetsTwoXpFromAFightAndOneMoreForAWin()
+        public void OnlyAWonFightGivesXpAndOnlyToTheBoard()
         {
             PrepState prep = NewPrep();
             CatalogEntry entry = Entry(prep);
@@ -262,29 +270,11 @@ namespace Autobattler.Run.Tests
             MoveOk(prep, Bench(0), Board(3, 0));
 
             prep.CompleteFight(FightOutcome.Loss);
-            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(2));
-            prep.CompleteFight(FightOutcome.Loss);
-            Assert.That(prep.Roster.Get(Board(3, 0)).Rank, Is.EqualTo(2), "4 XP in all reaches rank 2");
-            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(0));
+            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(0), "a loss gives nothing");
             prep.CompleteFight(FightOutcome.Win);
 
-            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(3));
+            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(RunRules.WIN_UNIT_XP * RunRules.ActXpScale(prep.Act)));
             Assert.That(prep.Roster.Get(Bench(1)).Xp, Is.EqualTo(0), "a unit on the bench earns nothing");
-        }
-
-        [Test]
-        public void AFightGivesPartyXpAndUnitXpSeparately()
-        {
-            PrepState prep = NewPrep();
-            prep.AcquireUnit(Entry(prep), 1, 0);
-            MoveOk(prep, Bench(0), Board(3, 0));
-            int partyXp = prep.Party.Xp;
-
-            prep.CompleteFight(FightOutcome.Win);
-
-            Assert.That(prep.Party.Level, Is.EqualTo(2), "the party still gets its 2 XP, which is a level at the start");
-            Assert.That(prep.Party.Xp, Is.EqualTo(partyXp));
-            Assert.That(prep.Roster.Get(Board(3, 0)).Xp, Is.EqualTo(3));
         }
 
         [Test]
@@ -293,11 +283,15 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewPrep();
             prep.AcquireUnit(Entry(prep), 1, 0);
             MoveOk(prep, Bench(0), Board(3, 0));
-            prep.CompleteFight(FightOutcome.Loss);
+            for (int fight = 1; fight < UnitXp.ToNextRank(1); fight++)
+            {
+                prep.CompleteFight(FightOutcome.Win);
+            }
+
             var reports = new System.Collections.Generic.List<(Slot, int)>();
             prep.OnRankedUp += (slot, rank) => reports.Add((slot, rank));
 
-            prep.CompleteFight(FightOutcome.Loss);
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(reports, Is.EqualTo(new[] { (Board(3, 0), 2) }));
         }
@@ -311,7 +305,7 @@ namespace Autobattler.Run.Tests
             bool raised = false;
             prep.OnRankedUp += (_, _) => raised = true;
 
-            prep.CompleteFight(FightOutcome.Loss);
+            prep.CompleteFight(FightOutcome.Win);
 
             Assert.That(raised, Is.False);
         }

@@ -34,6 +34,8 @@ namespace Autobattler.Run
 
                         UnitRank = effect.Amount;
                         break;
+                    case EventEffectKind.Xp:
+                        throw new ArgumentException("No event gives XP until steps 5o and 6 design it.", nameof(effects));
                     case EventEffectKind.RandomGear:
                         GearCount++;
                         break;

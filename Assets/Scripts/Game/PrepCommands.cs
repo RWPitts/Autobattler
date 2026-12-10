@@ -96,17 +96,6 @@ namespace Autobattler
             return result;
         }
 
-        public PrepResult BuyXp()
-        {
-            PrepResult result = Report(State.BuyXp());
-            if (result == PrepResult.Ok)
-            {
-                feedback?.XpBought();
-            }
-
-            return result;
-        }
-
         /// <summary>Puts the Armory piece at <paramref name="armoryIndex"/> on the unit in <paramref name="unit"/>; <paramref name="dropPoint"/> is where its picture was dropped on the panel.</summary>
         public PrepResult EquipGear(int armoryIndex, Slot unit, Vector2 dropPoint)
         {

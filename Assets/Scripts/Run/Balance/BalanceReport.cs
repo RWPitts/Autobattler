@@ -196,19 +196,18 @@ namespace Autobattler.Run
         private static void AddEconomy(StringBuilder text, DiceBoards diceBoards)
         {
             text.AppendLine().AppendLine("== Expected gold and tier points by floor (every earlier floor a won fight; tier points: the mean of the "
-                + BalanceRules.RANDOM_BOARDS + " simulated Dice boards; board size without bought XP) ==");
+                + BalanceRules.RANDOM_BOARDS + " simulated Dice boards; the Act's board size) ==");
             text.AppendLine(Pad("floor", 7) + Pad("gold", 7) + Pad("tier pts", 11) + Pad("board", 7) + Pad("fight xp", 10) + "rank");
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
                 text.AppendLine(Pad(floor.ToString(), 7) + Pad(BalanceEconomy.GoldBeforeFloor(floor).ToString(), 7)
                     + Pad(diceBoards.TierPointsAtFloor(floor).ToString(), 11) + Pad(BalanceEconomy.BoardSizeAtFloor(floor).ToString(), 7)
-                    + Pad(BalanceEconomy.FightXpBeforeFloor(floor).ToString(), 10) + BalanceEconomy.FieldedUnitRankAtFloor(floor));
+                    + Pad(BalanceEconomy.FightXpBeforeFloor(floor).ToString(), 10) + RunRules.ExpectedLevelAtFloor(floor));
             }
 
-            text.AppendLine("rank: a unit fielded since floor 1 that won every fight (" + BalanceRules.WON_FIGHT_UNIT_XP + " XP each, every earlier floor a fight), no training copies. "
-                + "Rank at the Act 1 boss: " + BalanceEconomy.FieldedUnitRankAtFloor(RunRules.BOSS_FLOOR) + " here, "
-                + UnitXp.RankFor(BalanceRules.TYPICAL_PATH_FIGHTS * BalanceRules.WON_FIGHT_UNIT_XP) + " on a typical path of "
-                + BalanceRules.TYPICAL_PATH_FIGHTS + " fights (GDD target: about 4).");
+            text.AppendLine("fight xp: a unit fielded since floor 1 that won every fight (" + BalanceRules.WON_FIGHT_UNIT_XP + " XP each times the Act's scale of "
+                + RunRules.ActXpScale(RunRules.CURRENT_ACT) + ", every earlier floor a fight). rank: a spread team's expected level (from "
+                + RunRules.ActStartingLevel(RunRules.CURRENT_ACT) + " on floor 1 to " + RunRules.ExpectedLevelAtFloor(RunRules.BOSS_FLOOR) + " at the boss).");
         }
 
         private static void AddGroups(StringBuilder text, List<GroupBalance> results)
@@ -233,7 +232,7 @@ namespace Autobattler.Run
 
         private static void AddEnemyLimits(StringBuilder text, EnemyGroupCatalog groups)
         {
-            text.AppendLine().AppendLine("== Enemy limits on every floor of a group's stage: ranks at most the expected rank + " + EnemyLimits.RANK_MARGIN
+            text.AppendLine().AppendLine("== Enemy limits on every floor of a group's stage: ranks at most the expected rank + " + RunRules.ENEMY_LEVEL_MARGIN
                 + "; units at most the board size (+" + RunRules.ELITE_BOSS_EXTRA_UNITS + " for elites and the boss) ==");
             text.AppendLine(Pad("floor", 7) + Pad("max rank", 10) + Pad("max units", 11) + "max units (elite, boss)");
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
@@ -281,18 +280,17 @@ namespace Autobattler.Run
 
         private static void AddDiceEconomy(StringBuilder text)
         {
-            text.AppendLine().AppendLine("== Expected Dice economy by floor (every earlier floor a won fight; " + BalanceRules.RECRUIT_SPEND_PERCENT + "% of the income on recruiting, "
-                + BalanceRules.DICE_XP_SPEND_PERCENT + "% of that on XP, the rest on rethrows) ==");
-            text.AppendLine(Pad("floor", 7) + Pad("gold", 7) + Pad("xp bought", 11) + Pad("level", 7) + Pad("board", 7) + Pad("rethrows", 10) + "claims");
+            text.AppendLine().AppendLine("== Expected Dice economy by floor (every earlier floor a won fight; " + BalanceRules.RECRUIT_SPEND_PERCENT
+                + "% of the income on recruiting, all of it on rethrows) ==");
+            text.AppendLine(Pad("floor", 7) + Pad("gold", 7) + Pad("board", 7) + Pad("rethrows", 10) + "claims");
             for (int floor = 1; floor <= RunRules.BOSS_FLOOR; floor++)
             {
                 text.AppendLine(Pad(floor.ToString(), 7) + Pad(DiceEconomy.GoldBeforeFloor(floor).ToString(), 7)
-                    + Pad(DiceEconomy.XpBoughtBeforeFloor(floor).ToString(), 11) + Pad(DiceEconomy.PartyLevelAtFloor(floor).ToString(), 7)
                     + Pad(DiceEconomy.BoardSizeAtFloor(floor).ToString(), 7) + Pad(DiceEconomy.RethrowsBeforeFloor(floor).ToString(), 10)
                     + DiceEconomy.ClaimsByFloor(floor));
             }
 
-            text.AppendLine("gold, xp bought and rethrows are totals by that floor's prep; claims: every roll so far (" + RunRules.DICE_FIRST_PREP_ROLLS
+            text.AppendLine("gold and rethrows are totals by that floor's prep; claims: every roll so far (" + RunRules.DICE_FIRST_PREP_ROLLS
                 + " at the first prep, then " + RunRules.DICE_ROLLS_PER_PREP + " per prep).");
         }
 

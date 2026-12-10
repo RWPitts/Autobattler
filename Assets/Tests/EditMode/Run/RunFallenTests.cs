@@ -45,11 +45,11 @@ namespace Autobattler.Run.Tests
         }
 
         [TestCase(1, 1)]
-        [TestCase(3, 1)]
-        [TestCase(4, 2)]
-        [TestCase(6, 2)]
-        [TestCase(7, 3)]
-        [TestCase(9, 3)]
+        [TestCase(9, 1)]
+        [TestCase(10, 2)]
+        [TestCase(18, 2)]
+        [TestCase(19, 3)]
+        [TestCase(27, 3)]
         public void AUnitIsWorthHeartsByRank(int rank, int cost)
         {
             Assert.That(RunRules.HeartCost(rank), Is.EqualTo(cost));
@@ -61,7 +61,7 @@ namespace Autobattler.Run.Tests
         {
             RunState run = AtFirstFight();
 
-            Resolve(run, outcome, 2, 1, 4, 7);
+            Resolve(run, outcome, 2, 1, 10, 19);
 
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 1 - 2));
             Assert.That(run.Phase, Is.EqualTo(next));
@@ -79,9 +79,9 @@ namespace Autobattler.Run.Tests
             StopId stop = run.CurrentStop.Id;
             OwnedUnit unit = PlaceUnit(run, BoardSlot(0));
             int gold = run.Prep.Gold;
-            int partyXp = TotalXp(run.Prep.Party);
             int seed = run.FightSeed;
             int lost = run.FightsLost;
+            int hearts = run.Hearts;
 
             Assert.That(run.ResolveFight(FightOutcome.Loss, new[] { BoardSlot(0) }, 5), Is.EqualTo(RunResult.Ok));
 
@@ -89,13 +89,12 @@ namespace Autobattler.Run.Tests
             Assert.That(run.CurrentStop.Id, Is.EqualTo(stop));
             Assert.That(run.Status, Is.EqualTo(RunStatus.InProgress));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold), "no gold, not even what the Cutpurses stole");
-            Assert.That(TotalXp(run.Prep.Party), Is.EqualTo(partyXp), "no party XP");
             Assert.That(unit.TotalXp, Is.EqualTo(0), "no unit XP");
             Assert.That(run.Prep.Dice.RollsLeft, Is.EqualTo(0), "no rolls for the retry");
             Assert.That(run.Offers, Is.Empty);
             Assert.That(run.FightsLost, Is.EqualTo(lost + 1));
             Assert.That(run.FightSeed, Is.Not.EqualTo(seed), "the retry is a new fight");
-            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 1));
+            Assert.That(run.Hearts, Is.EqualTo(hearts - 1));
             Assert.That(run.Prep.Roster.Get(BoardSlot(0)), Is.SameAs(unit));
         }
 
@@ -110,8 +109,8 @@ namespace Autobattler.Run.Tests
             Assert.That(run.ResolveFight(FightOutcome.Win, new[] { BoardSlot(1) }), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Gold - gold, Is.EqualTo(RunRules.FightGold(1, FightOutcome.Win)));
-            Assert.That(survivor.TotalXp, Is.EqualTo(RunRules.FIGHT_UNIT_XP + RunRules.WIN_UNIT_XP));
-            Assert.That(fell.TotalXp, Is.EqualTo(RunRules.FIGHT_UNIT_XP + RunRules.WIN_UNIT_XP));
+            Assert.That(survivor.TotalXp, Is.EqualTo(RunRules.WIN_UNIT_XP * RunRules.ActXpScale(run.Prep.Act)));
+            Assert.That(fell.TotalXp, Is.EqualTo(RunRules.WIN_UNIT_XP * RunRules.ActXpScale(run.Prep.Act)));
             Assert.That(run.Prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_ROLLS_PER_PREP));
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 1));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
@@ -121,12 +120,12 @@ namespace Autobattler.Run.Tests
         public void WhenTheHeartsFallShortEveryFallenUnitWaitsOnTheFallenStep()
         {
             RunState run = AtFirstFight(2);
-            Resolve(run, FightOutcome.Loss, 2, 1, 4, 7);
+            Resolve(run, FightOutcome.Loss, 2, 1, 10, 19);
 
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Fallen));
             Assert.That(run.Fallen.Count, Is.EqualTo(2));
             Assert.That(run.Fallen[0].Slot, Is.EqualTo(BoardSlot(0)));
-            Assert.That(run.Fallen[1].Cost, Is.EqualTo(2), "rank 4 costs 2 hearts");
+            Assert.That(run.Fallen[1].Cost, Is.EqualTo(2), "rank 10 costs 2 hearts");
             Assert.That(run.Prep.Roster.Get(BoardSlot(0)), Is.Null);
             Assert.That(run.Prep.Roster.Get(BoardSlot(1)), Is.Null);
             Assert.That(run.Prep.Roster.Get(BoardSlot(2)), Is.Not.Null);
@@ -160,11 +159,11 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AUnitTooDearToBringBackCanBeLetGo()
         {
-            RunState run = LostWithFallen(2, 2, 7, 1);
+            RunState run = LostWithFallen(2, 2, 19, 1);
             run.BringBack(1);
             run.LetGo(0);
 
-            Assert.That(run.CheckConfirmFallen(), Is.EqualTo(RunResult.Ok), "3 hearts for the rank 7, only 1 left");
+            Assert.That(run.CheckConfirmFallen(), Is.EqualTo(RunResult.Ok), "3 hearts for the rank 19, only 1 left");
         }
 
         [Test]
@@ -185,7 +184,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ChoicesCanChangeUntilTheStepIsConfirmedAndHeartsFollow()
         {
-            RunState run = LostWithFallen(2, 3, 4, 4);
+            RunState run = LostWithFallen(2, 3, 10, 10);
 
             run.BringBack(0);
             Assert.That(run.Hearts, Is.EqualTo(1));
@@ -206,7 +205,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ABringBackThePlayerCannotAffordIsRefusedAndChangesNothing()
         {
-            RunState run = LostWithFallen(2, 1, 4, 1, 1);
+            RunState run = LostWithFallen(2, 1, 10, 1, 1);
             string before = Json(run);
 
             Assert.That(run.CheckBringBack(0), Is.EqualTo(RunResult.NotEnoughHearts));
@@ -230,7 +229,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.ConfirmFallen(), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Roster.Get(BoardSlot(0)), Is.SameAs(unit));
-            Assert.That(unit.TotalXp, Is.EqualTo(RunRules.FIGHT_UNIT_XP + RunRules.WIN_UNIT_XP));
+            Assert.That(unit.TotalXp, Is.EqualTo(RunRules.WIN_UNIT_XP * RunRules.ActXpScale(run.Prep.Act)));
             Assert.That(run.Prep.Roster.Get(BoardSlot(1)), Is.Null);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop), "a win goes on to the map");
             Assert.That(run.Fallen, Is.Empty);
@@ -396,8 +395,8 @@ namespace Autobattler.Run.Tests
         }
 
         [TestCase(1, 1)]
-        [TestCase(4, 2)]
-        [TestCase(7, 3)]
+        [TestCase(10, 2)]
+        [TestCase(19, 3)]
         public void ReleasingAUnitGivesItsHeartsBack(int rank, int hearts)
         {
             RunState run = AtFirstFight();

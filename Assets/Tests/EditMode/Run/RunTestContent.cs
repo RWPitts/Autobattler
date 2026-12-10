@@ -76,7 +76,7 @@ namespace Autobattler.Run.Tests
             return new[]
             {
                 Event("wanderer", Choice("take-gold", EventEffect.Gold(4)), Choice("bargain", EventEffect.Hearts(-1), EventEffect.RandomUnit(3))),
-                Event("altar", Choice("pay", EventEffect.Gold(-3), EventEffect.Xp(4)), Choice("walk-away")),
+                Event("altar", Choice("pay", EventEffect.Gold(-3), EventEffect.Hearts(1)), Choice("walk-away")),
                 Event("spring", Choice("drink", EventEffect.Hearts(1)), Choice("bottle", EventEffect.Gold(-2), EventEffect.Hearts(1))),
                 Event("ghost", Choice("accept", EventEffect.RandomUnit(1)), Choice("decline", EventEffect.Gold(2))),
             };

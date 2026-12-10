@@ -8,10 +8,10 @@ namespace Autobattler.Run
     /// </summary>
     public enum BoonKind
     {
-        /// <summary>Bench units gain <see cref="RunRules.RESERVES_DRILL_BENCH_XP"/> XP after each won fight.</summary>
+        /// <summary>Bench units gain <see cref="RunRules.RESERVES_DRILL_BENCH_XP"/> XP (times the Act's XP scale) after each won fight.</summary>
         ReservesDrill,
 
-        /// <summary>Training gives <see cref="RunRules.MENTOR_TRAIN_XP"/> XP plus the copy's XP.</summary>
+        /// <summary>Training gives <see cref="RunRules.MENTOR_TRAIN_XP"/> XP (times the Act's XP scale) plus the copy's earned XP.</summary>
         Mentor,
 
         /// <summary>The first unit to fall in each fight costs no hearts.</summary>
@@ -29,16 +29,13 @@ namespace Autobattler.Run
         /// <summary>During prep, a promoted unit may switch to its other branch, free, once per prep.</summary>
         Retrain,
 
-        /// <summary>Party XP costs <see cref="RunRules.QUICK_STUDY_XP_COST"/> gold.</summary>
-        QuickStudy,
-
         /// <summary>Picks 2 and 3 only: <see cref="RunRules.WIDER_RANKS_BOARD_BONUS"/> more unit on the board.</summary>
         WiderRanks,
 
-        /// <summary>Picks 2 and 3 only: recruits join <see cref="RunRules.VETERAN_RECRUITS_RANK_BONUS"/> rank higher.</summary>
+        /// <summary>Picks 2 and 3 only: recruits join <see cref="RunRules.VETERAN_RECRUITS_RANK_BONUS"/> levels higher.</summary>
         VeteranRecruits,
 
-        /// <summary>Picks 2 and 3 only: units of rank <see cref="RunRules.OLD_GUARD_FIRST_RANK"/> and up cost 1 heart less when they fall.</summary>
+        /// <summary>Picks 2 and 3 only: units of level <see cref="RunRules.OLD_GUARD_FIRST_RANK"/> and up cost 1 heart less when they fall.</summary>
         OldGuard,
 
         /// <summary>Picks 2 and 3 only: each gear shop piece has a <see cref="RunRules.MASTERWORK_STOCK_PERCENT"/>% chance to be Masterwork, at the normal price.</summary>

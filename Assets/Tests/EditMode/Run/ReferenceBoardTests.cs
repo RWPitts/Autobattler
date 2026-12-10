@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Autobattler.Simulation;
 using NUnit.Framework;
 
 namespace Autobattler.Run.Tests
@@ -32,14 +33,14 @@ namespace Autobattler.Run.Tests
             var entry = new CatalogEntry("x", 1, UnitClass.Rogue);
 
             Assert.That(BoardUnit.Trained(entry, 0, 0).Rank, Is.EqualTo(1));
-            Assert.That(BoardUnit.Trained(entry, 2, 0).Rank, Is.EqualTo(2), "two copies are 8 XP");
-            Assert.That(BoardUnit.Trained(entry, 2, 3).Rank, Is.EqualTo(3), "8 XP and 3 from a fight is 11, rank 3");
+            Assert.That(BoardUnit.Trained(entry, 2, 0).Rank, Is.EqualTo(2), "two copies are 10 XP");
+            Assert.That(BoardUnit.Trained(entry, 2, 5).Rank, Is.EqualTo(3), "10 XP and 5 from fights is 15, rank 3");
             Assert.That(BoardUnit.Trained(entry, 2, 0).Copies, Is.EqualTo(2));
         }
 
         [TestCase(0)]
-        [TestCase(10)]
-        public void AUnitNeedsARankOfOneToNine(int rank)
+        [TestCase(SimulationRules.MAX_RANK + 1)]
+        public void AUnitNeedsARankOfOneToTwentySeven(int rank)
         {
             Assert.Throws<ArgumentOutOfRangeException>(() => new BoardUnit(CATALOG.Entries[0], rank));
         }
@@ -68,9 +69,9 @@ namespace Autobattler.Run.Tests
         {
             ReferenceArchetype archetype = ReferenceArchetype.All[0];
 
-            BoardUnit[] board = archetype.PurchasePath(CATALOG, 3, 12).First(b => b.Length == 3);
+            BoardUnit[] board = archetype.PurchasePath(CATALOG, 3, 15).First(b => b.Length == 3);
 
-            Assert.That(board.All(unit => unit.Rank == 3), Is.True, "12 XP is rank 3");
+            Assert.That(board.All(unit => unit.Rank == 3), Is.True, "15 XP is rank 3");
         }
 
         [Test]

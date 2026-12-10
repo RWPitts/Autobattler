@@ -349,7 +349,7 @@ namespace Autobattler.Tests
                         run.LeaveBlacksmith();
                         break;
                     case RunPhase.Camp:
-                        run.CampTrain();
+                        run.CampRest();
                         break;
                     case RunPhase.Event:
                         TakeAnEventChoice(run);

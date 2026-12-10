@@ -5,7 +5,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// A board an imperfect player might field on a floor: a random class rotation and three uncarved
-    /// dice, thrown on every prep so far at that prep's party level. Each throw claims a random useful face (a copy of a
+    /// dice, thrown on every prep so far with the Act's dice odds. Each throw claims a random useful face (a copy of a
     /// board unit below the top rank, a new unit while the board has room, or on a full board a new unit of a higher
     /// tier than the lowest board unit, which it replaces); a throw with none is rethrown once while the rethrow gold
     /// lasts, else passed. Every unit has the fight XP of the floors before.
@@ -27,15 +27,14 @@ namespace Autobattler.Run
             int rethrows = 0;
             for (int prep = 1; prep <= floor; prep++)
             {
-                int partyLevel = DiceEconomy.PartyLevelAtFloor(prep);
                 int boardSize = RunRules.ActBoardSize(RunRules.CURRENT_ACT);
                 for (int roll = 0; roll < DiceEconomy.RollsAtPrep(prep); roll++)
                 {
-                    List<CatalogEntry> useful = claims.UsefulFaces(Throw(roller, dice, partyLevel, random), boardSize);
+                    List<CatalogEntry> useful = claims.UsefulFaces(Throw(roller, dice, random), boardSize);
                     if (useful.Count == 0 && rethrows < DiceEconomy.RethrowsBeforeFloor(prep))
                     {
                         rethrows++;
-                        useful = claims.UsefulFaces(Throw(roller, dice, partyLevel, random), boardSize);
+                        useful = claims.UsefulFaces(Throw(roller, dice, random), boardSize);
                     }
 
                     if (useful.Count > 0)
@@ -48,12 +47,12 @@ namespace Autobattler.Run
             return claims.Board();
         }
 
-        private static CatalogEntry[] Throw(DiceRoller roller, RecruitDie[] dice, int partyLevel, SeededRandom random)
+        private static CatalogEntry[] Throw(DiceRoller roller, RecruitDie[] dice, SeededRandom random)
         {
             var cards = new CatalogEntry[dice.Length];
             for (int die = 0; die < dice.Length; die++)
             {
-                cards[die] = roller.RollUnit(dice[die].FaceAt(roller.RollFace(random)).Class, partyLevel, random);
+                cards[die] = roller.RollUnit(dice[die].FaceAt(roller.RollFace(random)).Class, RunRules.CURRENT_ACT, random);
             }
 
             return cards;

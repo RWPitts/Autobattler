@@ -33,11 +33,11 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void DrillmasterUnitsPromoteAtRankThreeAndMasterAtRankSix()
+        public void DrillmasterUnitsPromoteAtRankThreeAndMasterAtRankTwelve()
         {
             RunState run = StartWithLeader(LeaderKind.Drillmaster);
-            OwnedUnit recruit = RunTestPlay.PlaceUnit(run, Slot.Bench(0), 3);
-            OwnedUnit veteran = RunTestPlay.PlaceUnit(run, Slot.Bench(1), 6);
+            OwnedUnit recruit = RunTestPlay.PlaceUnit(run, Slot.Bench(0), RunRules.DRILLMASTER_PROMOTION_RANK);
+            OwnedUnit veteran = RunTestPlay.PlaceUnit(run, Slot.Bench(1), RunRules.DRILLMASTER_MASTERY_RANK);
 
             Assert.That(recruit.CanPromote, Is.True);
             Assert.That(run.Prep.PromoteUnit(Slot.Bench(0), PromotionBranch.First), Is.EqualTo(PrepResult.Ok));
@@ -46,7 +46,7 @@ namespace Autobattler.Run.Tests
             Assert.That(veteran.IsMastered, Is.True);
 
             RunState plain = RunTestPlay.StartWithoutLeader(Content, 1);
-            Assert.That(RunTestPlay.PlaceUnit(plain, Slot.Bench(0), 3).CanPromote, Is.False);
+            Assert.That(RunTestPlay.PlaceUnit(plain, Slot.Bench(0), RunRules.DRILLMASTER_PROMOTION_RANK).CanPromote, Is.False);
         }
 
         [Test]
@@ -121,7 +121,7 @@ namespace Autobattler.Run.Tests
             RunBonuses bonuses = StartWithLeader(LeaderKind.Twinbinder).Prep.Bonuses;
             PrepState pair = PrepWithFaces(bonuses, 0, 0, 1);
             PrepState triple = PrepWithFaces(bonuses, 0, 0, 0);
-            int recruitRank = RunRules.RecruitRankAtPartyLevel(1);
+            int recruitRank = RunRules.ActStartingLevel(1);
 
             Assert.That(pair.ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.TWINBINDER_PAIR_RANK_BONUS));
             Assert.That(pair.ClaimRankAt(2), Is.EqualTo(recruitRank));
@@ -208,7 +208,7 @@ namespace Autobattler.Run.Tests
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
             data.throwFaces = new int[RunRules.DICE_COUNT];
             PrepState prep = PrepState.Restore(RunTestSupport.TieredCatalog(), data, null, bonuses);
-            prep.Dice.Throw(prep.Party.Level);
+            prep.Dice.Throw(prep.Act);
             return prep;
         }
 

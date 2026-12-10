@@ -161,7 +161,7 @@ namespace Autobattler.Run.Tests
                 }
             }
 
-            Assert.That(seen.Count, Is.EqualTo(13), "every first-pick boon but Fortune, which needs a Gold face");
+            Assert.That(seen.Count, Is.EqualTo(12), "every first-pick boon but Fortune, which needs a Gold face");
         }
 
         [Test]
@@ -185,7 +185,7 @@ namespace Autobattler.Run.Tests
         public void FortuneIsOfferedOnlyWhileADieHoldsAGoldFace()
         {
             PrepState withGold = RunTestSupport.NewPrep();
-            withGold.Dice.Place(FaceKind.Gold, 0, withGold.Party.Level);
+            withGold.Dice.Place(FaceKind.Gold, 0, withGold.Act);
             bool offeredPlain = false;
             bool offeredWithGold = false;
             for (int seed = 1; seed <= 300; seed++)

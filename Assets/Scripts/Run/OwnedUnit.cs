@@ -15,12 +15,14 @@ namespace Autobattler.Run
         private RunBonuses bonuses;
 
         /// <param name="branch">The promotion branch it already picked (a restored unit), or None.</param>
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, PromotionBranch branch = PromotionBranch.None)
+        /// <param name="joinRank">The rank it joined the party at (a restored unit); its current rank when null.</param>
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, PromotionBranch branch = PromotionBranch.None, int? joinRank = null)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
             Branch = branch;
+            JoinRank = joinRank ?? rank;
         }
 
         public CatalogEntry Entry { get; }
@@ -32,8 +34,14 @@ namespace Autobattler.Run
         /// <summary>The XP this unit needs to reach the next rank; 0 at the maximum rank.</summary>
         public int XpToNext => UnitXp.ToNextRank(Rank);
 
-        /// <summary>All the XP the unit stands for, which a copy hands over when it trains another unit.</summary>
+        /// <summary>All the XP the unit stands for, from rank 1.</summary>
         public int TotalXp => UnitXp.Total(Rank, Xp);
+
+        /// <summary>The rank the unit joined the party at.</summary>
+        public int JoinRank { get; }
+
+        /// <summary>The XP the unit earned since it joined, which a copy hands over when it trains another unit.</summary>
+        public int EarnedXp => TotalXp - UnitXp.ToReachRank(JoinRank);
 
         /// <summary>The promotion branch the unit picked, or None. It stays with the unit through training and falling.</summary>
         public PromotionBranch Branch { get; private set; }

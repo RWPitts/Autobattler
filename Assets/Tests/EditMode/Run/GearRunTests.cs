@@ -24,12 +24,12 @@ namespace Autobattler.Run.Tests
             return run;
         }
 
-        /// <summary>A rank 5 unit wearing the blade and a rank 2 unit with 2 slots wearing the charm fell (3 hearts) with 2 hearts left.</summary>
+        /// <summary>A rank 10 unit wearing the blade and a rank 2 unit with 2 slots wearing the charm fell (3 hearts) with 2 hearts left.</summary>
         private static RunState OnTheFallenStep()
         {
             RunState run = WithHearts(RunTestPlay.StartWithoutLeader(Content, 1), Content, 2);
             run.MoveTo(run.Choices[0]);
-            PlaceUnit(run, BoardSlot(0), 5).Wear(Blade);
+            PlaceUnit(run, BoardSlot(0), 10).Wear(Blade);
             OwnedUnit kept = PlaceUnit(run, BoardSlot(1), 2);
             kept.AddSlot();
             kept.Wear(Charm);

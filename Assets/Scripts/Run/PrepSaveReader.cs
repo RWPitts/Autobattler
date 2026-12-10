@@ -112,16 +112,6 @@ namespace Autobattler.Run
             RunSaveException.Require(data.gold >= 0, "The saved gold is negative.");
         }
 
-        /// <summary>Checks the party level and its XP against the level table, then sets the party.</summary>
-        public static void ReadParty(PartyLevel party, PrepSaveData data)
-        {
-            bool levelFits = data.partyLevel >= 1 && data.partyLevel <= RunRules.MAX_PARTY_LEVEL;
-            RunSaveException.Require(levelFits, "The saved party level does not exist.");
-            bool xpFits = data.partyXp >= 0 && data.partyXp < System.Math.Max(RunRules.XpToNext(data.partyLevel), 1);
-            RunSaveException.Require(xpFits, "The saved party XP does not fit its level.");
-            party.Restore(data.partyLevel, data.partyXp);
-        }
-
         public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, PrepSaveData data)
         {
             RunSaveException.Require(data.units != null, "The save has no units.");
@@ -167,7 +157,8 @@ namespace Autobattler.Run
             CatalogEntry entry = catalog.Find(saved.unitId);
             RunSaveException.Require(entry != null, "A saved unit is not in the catalog: " + saved.unitId + ".");
             bool numbersFit = saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK
-                && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1);
+                && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1)
+                && saved.joinRank >= 1 && saved.joinRank <= saved.rank;
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
             bool branchFits = saved.branch >= (int)PromotionBranch.None && saved.branch <= (int)PromotionBranch.Second
                 && (saved.branch == (int)PromotionBranch.None || saved.rank >= bonuses.PromotionRank);
@@ -175,7 +166,7 @@ namespace Autobattler.Run
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            var unit = new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch);
+            var unit = new OwnedUnit(entry, saved.rank, saved.xp, (PromotionBranch)saved.branch, saved.joinRank);
             unit.FollowBonuses(bonuses);
             RunSaveException.Require(saved.slots >= RunRules.START_SLOTS && saved.slots <= RunRules.MAX_SLOTS, "A saved unit has an impossible number of gear slots.");
             unit.KeepMoreSlots(saved.slots);

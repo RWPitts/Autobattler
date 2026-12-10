@@ -8,7 +8,7 @@ namespace Autobattler.Run
         /// <summary>Hearts gained (positive) or paid (negative).</summary>
         Hearts,
 
-        /// <summary>Party XP gained.</summary>
+        /// <summary>XP. Unused until camps and events get their XP design (steps 5o and 6): a choice refuses it for now.</summary>
         Xp,
 
         /// <summary>A random unit of the run's classes, at the rank in the amount.</summary>

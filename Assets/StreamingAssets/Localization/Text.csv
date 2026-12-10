@@ -52,22 +52,18 @@ continue.button,Continue
 fight.button,FIGHT
 round.label,Round {0}
 gold.label,Gold {0}
-level.label,Level {0}
-level.max,Level {0} (max)
 xp.label,{0}/{1} XP
 xp.max,MAX
 units.label,Units {0}/{1}
 price.format,{0}g
 toggle.on,ON
 toggle.off,OFF
-shop.xp,Party XP
 board.enemy,Enemy team
 board.yours,Your team
 hint.place_unit,Drag a unit from the bench onto the board
 prep.error.not_enough_gold,Not enough gold
 prep.error.bench_full,Bench full
 prep.error.board_full,Board full
-prep.error.max_level,Already at the highest level
 prep.error.max_rank,This unit is already at the highest rank
 prep.error.cannot_train,Only units of the same class can train each other
 prep.error.invalid,That can't be done
@@ -166,9 +162,6 @@ camp.title,Camp
 camp.text,A quiet fire in the ruins. What will you do?
 camp.rest,Rest
 camp.rest_desc,Restore {0} hearts
-camp.train,Train
-camp.train_desc,Gain {0} XP
-camp.xp_gained,+{0} XP
 camp.carve,Carve
 camp.carve_desc,Carve {0} faces of your dice into one class
 camp.carve_pick_class,Choose a class
@@ -766,8 +759,6 @@ boon.field_forge.name,Field Forge
 boon.field_forge.line,"Combine two normal pieces during any prep, at the usual price"
 boon.retrain.name,Retrain
 boon.retrain.line,"Once per prep, a promoted unit may switch to its other branch for free"
-boon.quick_study.name,Quick Study
-boon.quick_study.line,Party XP costs {0} gold
 boon.wider_ranks.name,Wider Ranks
 boon.wider_ranks.line,+{0} unit on the board
 boon.veteran_recruits.name,Veteran Recruits

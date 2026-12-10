@@ -28,9 +28,6 @@ namespace Autobattler
         [SerializeField, Tooltip("The particles of a gold payment or gain.")]
         private Color goldColor = new Color(0.949f, 0.702f, 0.239f, 1f);
 
-        [SerializeField, Tooltip("The particles of XP.")]
-        private Color xpColor = new Color(0.55f, 0.8f, 1f, 1f);
-
         [SerializeField, Tooltip("The particles of hearts gained.")]
         private Color heartColor = new Color(1f, 0.45f, 0.5f, 1f);
 
@@ -115,7 +112,6 @@ namespace Autobattler
         public float BurstSize => burstSize;
         public float BurstSeconds => burstSeconds;
         public Color GoldColor => goldColor;
-        public Color XpColor => xpColor;
         public Color HeartColor => heartColor;
         public Color UnitColor => unitColor;
         public float PopSeconds => popSeconds;
@@ -202,14 +198,6 @@ namespace Autobattler
                 sounds.Play(SoundCue.HeartSpent);
             }
 
-            foreach (EventEffect effect in choice.Effects)
-            {
-                if (effect.Kind == EventEffectKind.Xp)
-                {
-                    XpGained(center, effect.Amount);
-                }
-            }
-
             if (choice.UnitRank > 0 || choice.GearCount > 0)
             {
                 sounds.Play(SoundCue.LevelUp);
@@ -222,14 +210,6 @@ namespace Autobattler
         {
             sounds.Play(SoundCue.HeartGained);
             effects.Burst(center, settings.HeartColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
-        }
-
-        /// <summary>Training at a camp (or an event) gave XP.</summary>
-        public void XpGained(Vector2 center, int amount)
-        {
-            sounds.Play(SoundCue.XpGain);
-            effects.Burst(center, settings.XpColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
-            floatText.Show(center, GameText.Format("camp.xp_gained", amount), settings.XpColor);
         }
 
         /// <summary>Die faces were carved into a class (two at a camp, one on each die for the Banner-Bearer): each takes the class's band and pops, one after the other, with stone chips, a thud and the rank-up chime, and "+2 Rogue" rises.</summary>

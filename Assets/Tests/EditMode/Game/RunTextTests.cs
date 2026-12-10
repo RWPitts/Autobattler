@@ -63,7 +63,7 @@ namespace Autobattler.Tests
                 "common.cancel", "map.stops_to_boss", "map.stops_to_boss_one", "prep.boss_fight", "map.hint.first", "map.hint.next", "map.legend",
                 "preview.title_fight", "preview.title_elite", "preview.title_boss", "merchant.title", "merchant.buy", "merchant.leave",
                 "reward.title", "reward.take", "reward.skip", "reward.free", "army.title",
-                "camp.title", "camp.text", "camp.rest", "camp.rest_desc", "camp.train", "camp.train_desc", "camp.xp_gained",
+                "camp.title", "camp.text", "camp.rest", "camp.rest_desc",
                 "end.victory", "end.defeat", "end.stops_travelled", "end.fights_won", "end.fights_lost", "end.back",
                 "result.gold_gained", "result.fallen_note", "result.hearts_paid", "result.retry", "result.retry_note",
                 "prep.error.not_enough_hearts", "release.hearts", "release.hearts_one", "hearts.gained", "hearts.spent",

@@ -34,7 +34,6 @@ namespace Autobattler
                 case BoonKind.LongRest: return "long_rest";
                 case BoonKind.FieldForge: return "field_forge";
                 case BoonKind.Retrain: return "retrain";
-                case BoonKind.QuickStudy: return "quick_study";
                 case BoonKind.WiderRanks: return "wider_ranks";
                 case BoonKind.VeteranRecruits: return "veteran_recruits";
                 case BoonKind.OldGuard: return "old_guard";
@@ -101,7 +100,6 @@ namespace Autobattler
                 case BoonKind.Mentor: return new object[] { RunRules.MENTOR_TRAIN_XP };
                 case BoonKind.BountyHunter: return new object[] { RunRules.BOUNTY_HUNTER_GOLD, RunRules.BOUNTY_HUNTER_OFFERS };
                 case BoonKind.LongRest: return new object[] { RunRules.LONG_REST_CAMP_CHOICES };
-                case BoonKind.QuickStudy: return new object[] { RunRules.QUICK_STUDY_XP_COST };
                 case BoonKind.WiderRanks: return new object[] { RunRules.WIDER_RANKS_BOARD_BONUS };
                 case BoonKind.VeteranRecruits: return new object[] { RunRules.VETERAN_RECRUITS_RANK_BONUS };
                 case BoonKind.OldGuard: return new object[] { RunRules.OLD_GUARD_FIRST_RANK, RunRules.OLD_GUARD_HEART_DISCOUNT };

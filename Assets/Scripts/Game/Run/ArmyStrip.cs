@@ -43,7 +43,7 @@ namespace Autobattler
                 }
             }
 
-            title.text = GameText.Format("army.title", state.Roster.BoardCount, state.Party.BoardSize, benchCount, RunRules.BENCH_SLOTS);
+            title.text = GameText.Format("army.title", state.Roster.BoardCount, state.BoardSize, benchCount, RunRules.BENCH_SLOTS);
         }
 
         private bool AddSlot(Slot slot, PrepState state, UnitCatalogAsset catalog, Color tint)

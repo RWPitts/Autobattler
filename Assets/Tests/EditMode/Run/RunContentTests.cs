@@ -34,7 +34,7 @@ namespace Autobattler.Run.Tests
         {
             Assert.Throws<ArgumentException>(() => Placement(id: ""));
             Assert.Throws<ArgumentOutOfRangeException>(() => Placement(rank: 0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(rank: 10));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Placement(rank: SimulationRules.MAX_RANK + 1));
             Assert.Throws<ArgumentOutOfRangeException>(() => Placement(riseEvery: -1));
             Assert.Throws<ArgumentOutOfRangeException>(() => Placement(riseStep: 0));
             Assert.Throws<ArgumentOutOfRangeException>(() => Placement(column: 7));
@@ -52,16 +52,16 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AGroupBuildsTeamBWithEachEnemysRankOnTheFloorAndCell()
         {
-            var group = new EnemyGroup("g", GroupKind.Elite, GroupStage.Late, EnemyThreat.DivesBackLine, new[] { Placement("Paladin1", 4, 1, 3), Placement("Ranger1", 7, 5, 5) });
+            var group = new EnemyGroup("g", GroupKind.Elite, GroupStage.Late, EnemyThreat.DivesBackLine, new[] { Placement("Paladin1", 2, 1, 3), Placement("Ranger1", 7, 5, 5) });
 
             TeamSetup team = group.BuildTeam(id => new UnitDefinition(id, 100, 10), 9);
 
             Assert.That(team.Placements.Count, Is.EqualTo(2));
             Assert.That(team.Placements[0].Definition.Name, Is.EqualTo("Paladin1"));
-            Assert.That(team.Placements[0].Rank, Is.EqualTo(4));
+            Assert.That(team.Placements[0].Rank, Is.EqualTo(2));
             Assert.That(team.Placements[0].Cell, Is.EqualTo(new Cell(1, 3)));
             Assert.That(team.Placements[1].Definition.Name, Is.EqualTo("Ranger1"));
-            Assert.That(team.Placements[1].Rank, Is.EqualTo(7));
+            Assert.That(team.Placements[1].Rank, Is.EqualTo(RunRules.EnemyLevelCap(9)), "rank 7 is held to the floor's level cap");
             Assert.That(team.Placements[1].Cell, Is.EqualTo(new Cell(5, 5)));
         }
 
@@ -143,7 +143,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AChoiceSumsItsGoldAndHeartsAndGivesAtMostOneUnit()
         {
-            EventChoice choice = RunTestContent.Choice("c", EventEffect.Gold(-5), EventEffect.Gold(2), EventEffect.Hearts(-1), EventEffect.RandomUnit(3), EventEffect.Xp(2));
+            EventChoice choice = RunTestContent.Choice("c", EventEffect.Gold(-5), EventEffect.Gold(2), EventEffect.Hearts(-1), EventEffect.RandomUnit(3));
 
             Assert.That(choice.GoldChange, Is.EqualTo(-3));
             Assert.That(choice.HeartsChange, Is.EqualTo(-1));
@@ -151,6 +151,12 @@ namespace Autobattler.Run.Tests
             Assert.That(RunTestContent.Choice("none").UnitRank, Is.EqualTo(0));
             Assert.Throws<ArgumentException>(() => RunTestContent.Choice("two", EventEffect.RandomUnit(1), EventEffect.RandomUnit(2)));
             Assert.Throws<ArgumentException>(() => RunTestContent.Choice(""));
+        }
+
+        [Test]
+        public void NoChoiceGivesXpUntilCampsAndEventsDesignIt()
+        {
+            Assert.Throws<ArgumentException>(() => RunTestContent.Choice("study", EventEffect.Gold(-5), EventEffect.Xp(6)));
         }
 
         [Test]
@@ -162,7 +168,7 @@ namespace Autobattler.Run.Tests
             Assert.That(EventEffect.RandomUnit(2).Amount, Is.EqualTo(2));
             Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.Xp(0));
             Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.RandomUnit(0));
-            Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.RandomUnit(10));
+            Assert.Throws<ArgumentOutOfRangeException>(() => EventEffect.RandomUnit(SimulationRules.MAX_RANK + 1));
         }
 
         [Test]

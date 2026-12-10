@@ -111,7 +111,6 @@ namespace Autobattler.Run.Tests
 
             Assert.Throws<ArgumentOutOfRangeException>(() => prep.AcquireUnit(Entry(prep, 0), 1, -1));
             Assert.Throws<ArgumentOutOfRangeException>(() => prep.SpendGold(-1));
-            Assert.Throws<ArgumentOutOfRangeException>(() => prep.AddXp(-1));
         }
 
         [Test]
@@ -128,32 +127,6 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.SpendGold(2), Is.EqualTo(PrepResult.Ok));
             Assert.That(prep.Gold, Is.EqualTo(0));
             Assert.That(changes, Is.EqualTo(2));
-        }
-
-        [Test]
-        public void FreeXpCanLevelThePartyUpAndSaysSo()
-        {
-            PrepState prep = NewPrep();
-            int newLevel = 0;
-            prep.OnLeveledUp += level => newLevel = level;
-
-            prep.AddXp(3);
-
-            Assert.That(prep.Party.Level, Is.EqualTo(2));
-            Assert.That(prep.Party.Xp, Is.EqualTo(1));
-            Assert.That(newLevel, Is.EqualTo(2));
-        }
-
-        [Test]
-        public void FreeXpIsLostAtTheMaximumLevel()
-        {
-            PrepState prep = NewPrep();
-            prep.AddXp(1000);
-
-            prep.AddXp(4);
-
-            Assert.That(prep.Party.Level, Is.EqualTo(RunRules.MAX_PARTY_LEVEL));
-            Assert.That(prep.Party.Xp, Is.EqualTo(0));
         }
     }
 }

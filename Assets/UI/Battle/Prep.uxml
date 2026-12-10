@@ -149,10 +149,6 @@
                     </ui:Button>
                 </ui:VisualElement>
             </ui:VisualElement>
-            <ui:Button name="xp-button" class="shop-button">
-                <ui:Label name="xp-title" class="shop-button-title" picking-mode="Ignore" />
-                <ui:Label name="xp-price" class="shop-button-sub" picking-mode="Ignore" />
-            </ui:Button>
             <ui:Label name="release-label" class="release-label" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="train-preview" class="train-preview" picking-mode="Ignore" />

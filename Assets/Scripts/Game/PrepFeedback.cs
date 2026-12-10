@@ -17,7 +17,6 @@ namespace Autobattler
         private readonly BattleFlow loop;
         private readonly PanelEffects effects;
         private readonly TopBarView topBar;
-        private readonly ShopView shop;
         private readonly DiceTrayView diceTray;
         private readonly BenchView bench;
         private readonly SlotViews views;
@@ -25,16 +24,12 @@ namespace Autobattler
         private readonly PrepFeedbackSettings settings;
         private readonly TrainEffect trainEffect;
         private readonly ReleaseEffect releaseEffect;
-        private readonly LevelUpEffect levelUpEffect;
-
-        private bool isLevelUpPending;
 
         public PrepFeedback(BattleFlow loop, VisualElement root, PanelEffects effects, TopBarView topBar, ShopView shop, DiceTrayView diceTray, BenchView bench, SlotViews views, SoundPlayer sounds, ScreenShake shake, PrepFeedbackSettings settings, GearFeedback gear, GearShopFeedback gearShop)
         {
             this.loop = loop;
             this.effects = effects;
             this.topBar = topBar;
-            this.shop = shop;
             this.diceTray = diceTray;
             this.bench = bench;
             this.views = views;
@@ -42,7 +37,6 @@ namespace Autobattler
             this.settings = settings;
             trainEffect = new TrainEffect(effects, views, sounds, shake, root, settings.Train);
             releaseEffect = new ReleaseEffect(effects, settings.Release);
-            levelUpEffect = new LevelUpEffect(root.Q<Label>("levelup-label"), topBar.XpBar, topBar.UnitsChip, topBar.LevelChip, sounds, settings.LevelUp);
             Dice = new DiceFeedback(loop, effects, diceTray, shop, views, sounds, settings.Dice, topBar.Gold, gear);
             Gear = gear;
             GearShop = gearShop;
@@ -50,7 +44,6 @@ namespace Autobattler
             loop.State.OnUnitJoined += HandleUnitJoined;
             loop.State.OnTrained += HandleTrained;
             loop.State.OnRankedUp += HandleRankedUp;
-            loop.State.OnLeveledUp += HandleLeveledUp;
         }
 
         /// <summary>The juice of the Recruit dice.</summary>
@@ -73,18 +66,11 @@ namespace Autobattler
             loop.State.OnUnitJoined -= HandleUnitJoined;
             loop.State.OnTrained -= HandleTrained;
             loop.State.OnRankedUp -= HandleRankedUp;
-            loop.State.OnLeveledUp -= HandleLeveledUp;
         }
 
-        /// <summary>The prep screen has just appeared: play what happened while it was hidden (a level-up or a new throw after the fight).</summary>
+        /// <summary>The prep screen has just appeared: play what happened while it was hidden (a new throw after the fight).</summary>
         public void PrepShown()
         {
-            if (isLevelUpPending)
-            {
-                isLevelUpPending = false;
-                levelUpEffect.Play();
-            }
-
             Dice.PrepShown();
         }
 
@@ -180,13 +166,6 @@ namespace Autobattler
                 });
         }
 
-        public void XpBought()
-        {
-            sounds.Play(SoundCue.XpGain);
-            topBar.XpBar.Flash();
-            shop.PopButton(shop.XpButton);
-        }
-
         /// <summary>An action was refused: a buzz, and the part of the screen it was about shakes.</summary>
         public void Failed(PrepResult result)
         {
@@ -215,8 +194,6 @@ namespace Autobattler
                     return bench.Element;
                 case PrepResult.BoardFull:
                     return topBar.UnitsChip;
-                case PrepResult.MaxLevel:
-                    return topBar.LevelChip;
                 case PrepResult.NoRollsLeft:
                     return diceTray.RollsElement;
                 default:
@@ -242,17 +219,6 @@ namespace Autobattler
             {
                 loop.ShowRankUp(slot.Cell, rank);
             }
-        }
-
-        private void HandleLeveledUp(int level)
-        {
-            if (loop.Phase != BattlePhase.Prep)
-            {
-                isLevelUpPending = true;
-                return;
-            }
-
-            levelUpEffect.Play();
         }
     }
 }

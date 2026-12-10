@@ -24,12 +24,10 @@ namespace Autobattler.Run.Tests
             return PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)));
         }
 
-        /// <summary>A prep state in a busy state: recruited, trained, fought, moved, a roll passed and levelled.</summary>
+        /// <summary>A prep state in a busy state: recruited, trained, fought, moved and a roll passed.</summary>
         private static PrepState Busy()
         {
             PrepState prep = NewTiered();
-            prep.BuyXp();
-            prep.BuyXp();
             string id = prep.Dice.CardAt(0).Id;
             RecruitUnits(prep, id, 3);
             RecruitUnits(prep, prep.Classes[1] + "1", 1);
@@ -60,8 +58,6 @@ namespace Autobattler.Run.Tests
 
             Assert.That(Json(restored), Is.EqualTo(Json(prep)));
             Assert.That(restored.Gold, Is.EqualTo(prep.Gold));
-            Assert.That(restored.Party.Level, Is.EqualTo(prep.Party.Level));
-            Assert.That(restored.Party.Xp, Is.EqualTo(prep.Party.Xp));
             Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)));
             Assert.That(restored.Classes, Is.EqualTo(prep.Classes));
         }
@@ -80,10 +76,11 @@ namespace Autobattler.Run.Tests
                 Assert.That(back?.Entry.Id, Is.EqualTo(original?.Entry.Id), slot.ToString());
                 Assert.That(back?.Rank, Is.EqualTo(original?.Rank), slot.ToString());
                 Assert.That(back?.Xp, Is.EqualTo(original?.Xp), slot.ToString());
+                Assert.That(back?.JoinRank, Is.EqualTo(original?.JoinRank), slot.ToString());
             }
 
-            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(5), "the trained unit");
-            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(15), "its XP from training and the fight won");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Rank, Is.EqualTo(2), "the trained unit");
+            Assert.That(restored.Roster.Get(Board(4, 1)).Xp, Is.EqualTo(RunRules.WIN_UNIT_XP), "its XP over level 2 from the fight won");
 
             Assert.That(restored.Roster.BoardCount, Is.EqualTo(prep.Roster.BoardCount));
         }
@@ -121,23 +118,35 @@ namespace Autobattler.Run.Tests
             restored.TrainUnit(Bench(1), Board(1, 1));
 
             Assert.That(Json(restored), Is.EqualTo(Json(prep)));
-            Assert.That(restored.Roster.Get(Board(1, 1))?.Rank, Is.EqualTo(3));
-            Assert.That(restored.Roster.Get(Board(1, 1))?.Xp, Is.EqualTo(4), "the fight and training XP survive the restore");
+            Assert.That(restored.Roster.Get(Board(1, 1))?.Rank, Is.EqualTo(2));
+            Assert.That(restored.Roster.Get(Board(1, 1))?.Xp, Is.EqualTo(RunRules.WIN_UNIT_XP), "the fight and training XP survive the restore");
         }
 
         [Test]
-        public void ARestoredPartyKeepsItsLevelAndTheActsBoardSize()
+        public void ARestoredUnitKeepsTheLevelItJoinedAtSoTrainingStillHandsOverOnlyItsEarnedXp()
         {
             PrepState prep = NewTiered();
-            prep.BuyXp();
-            prep.BuyXp();
-            prep.BuyXp();
+            string first = prep.Classes[0] + "1";
+            prep.AcquireUnit(FindFace(prep, first), 3, 0);
+            prep.MoveUnit(Bench(0), Board(1, 1));
+            prep.CompleteFight(FightOutcome.Win);
 
-            PrepState restored = Restored(prep);
+            OwnedUnit back = Restored(prep).Roster.Get(Board(1, 1));
 
-            Assert.That(restored.Party.Level, Is.EqualTo(prep.Party.Level));
-            Assert.That(restored.Party.BoardSize, Is.EqualTo(RunRules.ActBoardSize(RunRules.CURRENT_ACT)));
-            Assert.That(restored.Party.XpToNext, Is.EqualTo(prep.Party.XpToNext));
+            Assert.That(back.JoinRank, Is.EqualTo(3));
+            Assert.That(back.EarnedXp, Is.EqualTo(RunRules.WIN_UNIT_XP));
+            Assert.That(Restored(prep).BoardSize, Is.EqualTo(RunRules.ActBoardSize(RunRules.CURRENT_ACT)));
+        }
+
+        [Test]
+        public void ASavedUnitThatJoinedAboveItsLevelIsRefused()
+        {
+            PrepState prep = NewTiered();
+            RecruitUnits(prep, prep.Classes[0] + "1", 1);
+            PrepSaveData data = prep.Save();
+            data.units[0].joinRank = data.units[0].rank + 1;
+
+            Assert.Throws<RunSaveException>(() => PrepState.Restore(Catalog, data));
         }
 
         [Test]

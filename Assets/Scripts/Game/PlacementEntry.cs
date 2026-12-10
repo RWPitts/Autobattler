@@ -12,7 +12,7 @@ namespace Autobattler
         [SerializeField, Tooltip("The kind of unit placed here.")]
         private UnitAsset unit;
 
-        [SerializeField, Range(1, SimulationRules.MAX_RANK), Tooltip("Rank: 1 to 9. Each rank adds 25% of the unit's rank 1 HP, attack damage and ability amounts. For an enemy group, the rank on the floor the unit joins.")]
+        [SerializeField, Range(1, SimulationRules.MAX_RANK), Tooltip("Rank (the unit's level): 1 to 27. Each one adds 10% of the unit's level 1 HP, attack damage and ability amounts. For an enemy group, the level on the floor the unit joins, never above the Act's expected level + 2.")]
         private int rank = 1;
 
         [SerializeField, Min(0), Tooltip("Enemy groups only: the rank rises every this many floors into the group's stage (0 = it never rises). Ignored by the test battle and the practice loop.")]
@@ -37,11 +37,12 @@ namespace Autobattler
         public int JoinOffset => joinOffset;
         public Cell Cell => new Cell(column, row);
 
-        /// <summary>A copy of this entry with the rank it has on a floor and no further rise, for showing an enemy group on a floor.</summary>
+        /// <summary>A copy of this entry with the rank it has on a floor (never above <see cref="RunRules.EnemyLevelCap"/>) and no further rise, for showing an enemy group on a floor.</summary>
         public PlacementEntry AtFloor(int floor, int firstFloor)
         {
             var copy = (PlacementEntry)MemberwiseClone();
-            copy.rank = EnemyPlacement.RankOnFloor(rank, riseEvery, riseStep, floor, firstFloor + joinOffset);
+            int authored = EnemyPlacement.RankOnFloor(rank, riseEvery, riseStep, floor, firstFloor + joinOffset);
+            copy.rank = Math.Min(authored, RunRules.EnemyLevelCap(floor));
             copy.riseEvery = 0;
             return copy;
         }

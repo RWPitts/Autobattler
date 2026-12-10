@@ -641,7 +641,7 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void EmberheartAegisBurnsEveryEnemyNextToTheWearer()
         {
-            // Enemies 1 and 2 stand next to the wearer, enemy 3 does not. At rank 3, 15 a pulse becomes 22.
+            // Enemies 1 and 2 stand next to the wearer, enemy 3 does not. At rank 3, 15 a pulse becomes 18.
             TeamSetup teamB = TeamOf(Place(Gatherer(), 3, 3), Place(Gatherer(), 4, 3), Place(Gatherer(), 0, 5));
             var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 2, rank: 3, gear: Gear(AEGIS))), teamB);
             var pending = new PendingEffects(state);
@@ -660,7 +660,7 @@ namespace Autobattler.Simulation.Tests
             Assert.That(burns.Select(e => e.UnitId), Is.EqualTo(new[] { 1, 2 }));
             Assert.That(burns.All(e => e.Tick == 1 && e.OtherUnitId == 0 && e.Amount == SimulationRules.BURN_TICKS), Is.True);
             Assert.That(pulses.Select(e => e.UnitId), Is.EqualTo(new[] { 1, 2 }));
-            Assert.That(pulses.All(e => e.Amount == 22 && e.OtherUnitId == 0), Is.True);
+            Assert.That(pulses.All(e => e.Amount == 18 && e.OtherUnitId == 0), Is.True);
         }
 
         [Test]

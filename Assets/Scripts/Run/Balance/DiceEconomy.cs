@@ -2,9 +2,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// What a typical player has for recruiting on a floor: <see cref="BalanceRules.RECRUIT_SPEND_PERCENT"/> of the gold of
-    /// the run so far (every earlier floor a won fight), <see cref="BalanceRules.DICE_XP_SPEND_PERCENT"/> of that spent on
-    /// XP in whole purchases and the rest on rethrows, the party level that XP and the fights give, and the rolls of every
-    /// prep so far.
+    /// the run so far (every earlier floor a won fight), spent on rethrows, and the rolls of every prep so far.
     /// </summary>
     public static class DiceEconomy
     {
@@ -20,27 +18,10 @@ namespace Autobattler.Run
             return gold;
         }
 
-        /// <summary>The XP bought by this floor's prep: whole purchases from the XP share of the gold.</summary>
-        public static int XpBoughtBeforeFloor(int floor)
-        {
-            int xpGold = GoldBeforeFloor(floor) * BalanceRules.DICE_XP_SPEND_PERCENT / RunRules.PERCENT;
-            return xpGold / RunRules.XP_PURCHASE_COST * RunRules.XP_PURCHASE_AMOUNT;
-        }
-
-        /// <summary>The rethrows paid for by this floor's prep: whole rethrows from the gold not set aside for XP.</summary>
+        /// <summary>The rethrows paid for by this floor's prep: whole rethrows from the recruiting gold.</summary>
         public static int RethrowsBeforeFloor(int floor)
         {
-            int gold = GoldBeforeFloor(floor);
-            int rethrowGold = gold - gold * BalanceRules.DICE_XP_SPEND_PERCENT / RunRules.PERCENT;
-            return rethrowGold / RunRules.RETHROW_COST;
-        }
-
-        /// <summary>The party level at this floor's prep: the XP of the fights before it plus the XP bought.</summary>
-        public static int PartyLevelAtFloor(int floor)
-        {
-            var level = new PartyLevel();
-            level.AddXp((floor - 1) * RunRules.FIGHT_XP + XpBoughtBeforeFloor(floor));
-            return level.Level;
+            return GoldBeforeFloor(floor) / RunRules.RETHROW_COST;
         }
 
         /// <summary>The board size at this floor's prep.</summary>

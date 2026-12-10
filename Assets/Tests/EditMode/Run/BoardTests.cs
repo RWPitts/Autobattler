@@ -29,14 +29,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheBoardHoldsAtMostTheActsBoardSizeWhateverThePartyLevel()
+        public void TheBoardHoldsAtMostTheActsBoardSizeAfterAWin()
         {
             PrepState prep = NewPrep();
             BuyDistinct(prep, 5);
             MoveOk(prep, Bench(0), Board(0, 0));
             MoveOk(prep, Bench(1), Board(1, 0));
             MoveOk(prep, Bench(2), Board(2, 0));
-            Assert.That(prep.Party.BoardSize, Is.EqualTo(3));
+            Assert.That(prep.BoardSize, Is.EqualTo(3));
             OwnedUnit fourth = prep.Roster.Get(Bench(3));
             int version = prep.Version;
 
@@ -48,8 +48,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Version, Is.EqualTo(version));
 
             prep.CompleteFight(FightOutcome.Win);
-            Assert.That(prep.Party.Level, Is.EqualTo(2));
-            Assert.That(prep.Party.BoardSize, Is.EqualTo(3));
+            Assert.That(prep.BoardSize, Is.EqualTo(3));
             Assert.That(prep.MoveUnit(Bench(3), Board(3, 0)), Is.EqualTo(PrepResult.BoardFull));
         }
 

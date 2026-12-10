@@ -4,15 +4,15 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The rank and XP arithmetic of owned units, in whole numbers. A unit needs 4 + 3 x (rank - 1) XP to get from its
-    /// rank to the next; XP that overflows carries into the next rank, and nothing is kept at the maximum rank.
+    /// The rank and XP arithmetic of owned units, in whole numbers. A unit needs 5 x its rank (its level) in XP to get
+    /// from its rank to the next; XP that overflows carries into the next rank, and nothing is kept at the maximum rank.
     /// </summary>
     public static class UnitXp
     {
         /// <summary>The XP a unit needs to go from this rank to the next; 0 at the maximum rank.</summary>
         public static int ToNextRank(int rank)
         {
-            return rank >= SimulationRules.MAX_RANK ? 0 : RunRules.RANK_XP_BASE + RunRules.RANK_XP_STEP * (rank - 1);
+            return rank >= SimulationRules.MAX_RANK ? 0 : RunRules.LEVEL_XP_STEP * rank;
         }
 
         /// <summary>The XP it takes to climb from rank 1 to this rank.</summary>

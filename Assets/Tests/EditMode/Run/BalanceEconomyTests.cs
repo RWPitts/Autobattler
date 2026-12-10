@@ -50,15 +50,13 @@ namespace Autobattler.Run.Tests
             Assert.That(BalanceEconomy.MeasuredFloorsOf(boss), Is.EqualTo(new[] { RunRules.BOSS_FLOOR }));
         }
 
-        [TestCase(1, 0, 1)]
-        [TestCase(2, 3, 1)]
-        [TestCase(3, 6, 2)]
-        [TestCase(5, 12, 3)]
-        [TestCase(14, 39, 5)]
-        public void AUnitFieldedAndWinningSinceFloorOneEarnsThreeXpPerFightAndHasTheRankThatBuys(int floor, int xp, int rank)
+        [TestCase(1, 0)]
+        [TestCase(2, 1)]
+        [TestCase(5, 4)]
+        [TestCase(14, 13)]
+        public void AUnitFieldedAndWinningSinceFloorOneEarnsTheWinXpTimesTheActScalePerFight(int floor, int xp)
         {
-            Assert.That(BalanceEconomy.FightXpBeforeFloor(floor), Is.EqualTo(xp));
-            Assert.That(BalanceEconomy.FieldedUnitRankAtFloor(floor), Is.EqualTo(rank));
+            Assert.That(BalanceEconomy.FightXpBeforeFloor(floor), Is.EqualTo(xp * RunRules.ActXpScale(RunRules.CURRENT_ACT)));
         }
 
     }

@@ -7,11 +7,11 @@ namespace Autobattler.Simulation.Tests
     /// <summary>Ability damage and healing scale with the caster's rank like attack damage; durations and the leap do not.</summary>
     public class RankScalingTests
     {
-        // 55 is not a multiple of 4, so ranks 2 and 3 (55 * 1.25 = 68.75, 55 * 1.5 = 82.5) also show the rounding down.
+        // 55 is not a multiple of 10, so ranks 2 and 4 (55 * 1.1 = 60.5, 55 * 1.3 = 71.5) also show the rounding down.
         [TestCase(1, 55)]
-        [TestCase(2, 68)]
-        [TestCase(3, 82)]
-        [TestCase(9, 165)]
+        [TestCase(2, 60)]
+        [TestCase(4, 71)]
+        [TestCase(9, 99)]
         public void SingleTargetAbilityDamageScalesWithRank(int rank, int expectedDamage)
         {
             var smash = new AbilityDefinition("Smash", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Physical, 55));
@@ -42,13 +42,13 @@ namespace Autobattler.Simulation.Tests
             BattleEvent cast = EventsOf(result, BattleEventType.Cast, 0).First();
             var hits = EventsOf(result, BattleEventType.Damaged).Where(e => e.Tick == cast.Tick && e.OtherUnitId == 0).ToList();
             Assert.That(hits.Select(e => e.UnitId), Is.EquivalentTo(new[] { 2, 3, 4 }));
-            Assert.That(hits.Select(e => e.Amount), Has.All.EqualTo(68));
+            Assert.That(hits.Select(e => e.Amount), Has.All.EqualTo(60));
         }
 
         [TestCase(1, 55)]
-        [TestCase(2, 68)]
-        [TestCase(3, 82)]
-        [TestCase(9, 165)]
+        [TestCase(2, 60)]
+        [TestCase(4, 71)]
+        [TestCase(9, 99)]
         public void HealingScalesWithRank(int rank, int expectedHeal)
         {
             // The ally takes 1000 a hit, so there is always far more missing than the heal can restore.
@@ -92,7 +92,7 @@ namespace Autobattler.Simulation.Tests
             var moves = EventsOf(result, BattleEventType.Moved, 0);
             Assert.That(cast.Tick, Is.EqualTo(50), "same timing as a rank 1 diver");
             Assert.That(moves.Select(e => (e.Tick, e.To)), Is.EqualTo(new[] { (50, new Cell(1, 4)) }), "same landing cell");
-            Assert.That(EventsOf(result, BattleEventType.Damaged, 2).First(e => e.Tick == 50 && e.OtherUnitId == 0).Amount, Is.EqualTo(150));
+            Assert.That(EventsOf(result, BattleEventType.Damaged, 2).First(e => e.Tick == 50 && e.OtherUnitId == 0).Amount, Is.EqualTo(132));
         }
     }
 }

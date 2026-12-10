@@ -52,7 +52,7 @@ namespace Autobattler.Run.Tests
                     }
                 }
 
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
             }
 
             Assert.Fail("The dice never showed " + id);
@@ -62,7 +62,7 @@ namespace Autobattler.Run.Tests
         /// <summary>Takes in a unit with this id for free at the party level's recruit rank, as a claim does but without using a roll, and returns the result.</summary>
         public static PrepResult RecruitUnit(PrepState prep, string id)
         {
-            return prep.AcquireUnit(FindFace(prep, id), RunRules.RecruitRankAtPartyLevel(prep.Party.Level), 0);
+            return prep.AcquireUnit(FindFace(prep, id), RunRules.ActStartingLevel(prep.Act), 0);
         }
 
         public static void RecruitUnits(PrepState prep, string id, int count)

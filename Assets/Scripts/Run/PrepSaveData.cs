@@ -3,7 +3,7 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The whole prep state as plain data for a save file: gold, party level and XP, the run's classes, the Recruit
+    /// The whole prep state as plain data for a save file: gold, the run's classes, the Recruit
     /// dice, every unit owned and where it stands, the Armory, the gear shop and the random generator. The
     /// fields are public because the game layer serializes them with Unity's JSON tools, which read fields.
     /// </summary>
@@ -12,8 +12,6 @@ namespace Autobattler.Run
     {
         public int gold;
         public int randomState;
-        public int partyLevel;
-        public int partyXp;
 
         /// <summary>The 6 rotation classes, as <see cref="UnitClass"/> numbers.</summary>
         public int[] classes;
@@ -73,6 +71,9 @@ namespace Autobattler.Run
         public string unitId;
         public int rank;
         public int xp;
+
+        /// <summary>The rank the unit joined the party at (training hands over only the XP earned since).</summary>
+        public int joinRank;
 
         /// <summary>True for a bench slot (<see cref="benchIndex"/>), false for a board cell (<see cref="column"/>, <see cref="row"/>).</summary>
         public bool onBench;

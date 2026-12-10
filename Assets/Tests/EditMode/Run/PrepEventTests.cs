@@ -9,14 +9,12 @@ namespace Autobattler.Run.Tests
     {
         private readonly List<Slot> bought = new List<Slot>();
         private readonly List<TrainInfo> trained = new List<TrainInfo>();
-        private readonly List<int> levelUps = new List<int>();
 
         [SetUp]
         public void ClearLogs()
         {
             bought.Clear();
             trained.Clear();
-            levelUps.Clear();
         }
 
         [Test]
@@ -56,7 +54,7 @@ namespace Autobattler.Run.Tests
             Assert.That(trained[0].Entry.Id, Is.EqualTo(id));
             Assert.That(trained[0].Copy, Is.EqualTo(Bench(1)));
             Assert.That(trained[0].Target, Is.EqualTo(Board(2, 1)));
-            Assert.That(trained[0].XpGained, Is.EqualTo(RunRules.TRAIN_XP + UnitXp.Total(RunRules.RECRUIT_RANK, 0)));
+            Assert.That(trained[0].XpGained, Is.EqualTo(RunRules.TRAIN_XP), "a fresh copy adds nothing but the training XP");
             Assert.That(trained[0].RankedUp, Is.True);
             Assert.That(bought, Is.Empty);
         }
@@ -68,33 +66,9 @@ namespace Autobattler.Run.Tests
             PrepState prep = Listen(NewPrep(gold: 0));
 
             prep.Rethrow();
-            prep.BuyXp();
 
             Assert.That(bought, Is.Empty);
             Assert.That(trained, Is.Empty);
-            Assert.That(levelUps, Is.Empty);
-        }
-
-        [Test]
-        public void BuyingXpReportsEachNewLevelAndOnlyThose()
-        {
-            PrepState prep = Listen(NewPrep());
-
-            prep.BuyXp();
-            prep.BuyXp();
-            prep.BuyXp();
-
-            Assert.That(levelUps, Is.EqualTo(new[] { 2, 3, 4 }));
-        }
-
-        [Test]
-        public void CompletingAFightReportsALevelUp()
-        {
-            PrepState prep = Listen(NewPrep());
-
-            prep.CompleteFight(FightOutcome.Win);
-
-            Assert.That(levelUps, Is.EqualTo(new[] { 2 }));
         }
 
         [Test]
@@ -123,7 +97,6 @@ namespace Autobattler.Run.Tests
         {
             prep.OnUnitJoined += slot => bought.Add(slot);
             prep.OnTrained += info => trained.Add(info);
-            prep.OnLeveledUp += level => levelUps.Add(level);
             return prep;
         }
     }

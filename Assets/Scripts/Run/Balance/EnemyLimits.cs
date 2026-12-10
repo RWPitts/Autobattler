@@ -1,23 +1,19 @@
-using System;
 using System.Collections.Generic;
-using Autobattler.Simulation;
 
 namespace Autobattler.Run
 {
     /// <summary>
-    /// How big and how strong an enemy group may be on a floor, so enemies grow in width and rank at the pace a player
-    /// does. No enemy unit is more than <see cref="RANK_MARGIN"/> ranks above the rank a unit fielded and winning since
-    /// floor 1 has on that floor (the expected-rank line of the balance report). A group never fields more units than
+    /// How big and how strong an enemy group may be on a floor, so enemies grow in width and level at the pace a player
+    /// does. No enemy unit is more than <see cref="RunRules.ENEMY_LEVEL_MARGIN"/> levels above a spread team's level on
+    /// that floor (<see cref="RunRules.ExpectedLevelAtFloor(int)"/>). A group never fields more units than
     /// <see cref="RunRules.EnemyUnitLimit"/>: the Act's board size, a little more for elites and the boss.
     /// </summary>
     public static class EnemyLimits
     {
-        public const int RANK_MARGIN = 2;
-
-        /// <summary>The highest rank an enemy unit may have on a floor.</summary>
+        /// <summary>The highest rank an enemy unit may have on a floor (<see cref="RunRules.EnemyLevelCap"/>).</summary>
         public static int MaxRankOnFloor(int floor)
         {
-            return Math.Min(SimulationRules.MAX_RANK, BalanceEconomy.FieldedUnitRankAtFloor(floor) + RANK_MARGIN);
+            return RunRules.EnemyLevelCap(floor);
         }
 
         /// <summary>The most units a group of this kind may field on a floor.</summary>

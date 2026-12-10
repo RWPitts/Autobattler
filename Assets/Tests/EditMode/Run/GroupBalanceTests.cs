@@ -116,7 +116,7 @@ namespace Autobattler.Run.Tests
             var fights = Fights();
 
             Assert.That(fights.EnemyTeam(group, 1).Placements[0].Rank, Is.EqualTo(1));
-            Assert.That(fights.EnemyTeam(group, 4).Placements[0].Rank, Is.EqualTo(4));
+            Assert.That(fights.EnemyTeam(group, 3).Placements[0].Rank, Is.EqualTo(3));
         }
 
         [Test]
@@ -133,7 +133,7 @@ namespace Autobattler.Run.Tests
             Assert.That(report, Does.Contain("== Units (rank 1) =="));
             Assert.That(report, Does.Contain("== Duels at rank 1").And.Contain("== Duels at rank 4"));
             Assert.That(report, Does.Contain("== Equal tier points").And.Contain("== Same-size, same-rank teams"));
-            Assert.That(report, Does.Contain("Rank at the Act 1 boss"));
+            Assert.That(report, Does.Contain("rank: a spread team's expected level"));
             Assert.That(report, Does.Contain("== Expected gold and tier points by floor").And.Contain("== Enemy groups"));
             Assert.That(report, Does.Contain("one").And.Contain("two"));
             Assert.That(BalanceReport.Build(CATALOG, BalanceTestUnits.Definition, groups), Is.EqualTo(report));

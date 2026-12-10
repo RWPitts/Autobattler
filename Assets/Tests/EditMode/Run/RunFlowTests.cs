@@ -176,33 +176,34 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AWinGivesTwoPartyXpAndANewThrow()
-        {
-            RunState run = NewRun();
-            int throws = 0;
-            run.Prep.OnDiceThrown += () => throws++;
-            run.MoveTo(run.Choices[0]);
-            int xpBefore = TotalXp(run.Prep.Party);
-
-            run.ResolveFight(FightOutcome.Win);
-
-            Assert.That(TotalXp(run.Prep.Party) - xpBefore, Is.EqualTo(RunRules.FIGHT_XP));
-            Assert.That(throws, Is.EqualTo(1));
-        }
-
-        [Test]
-        public void ALossGivesNoPartyXpAndNoThrow()
+        public void AWinGivesTheBoardItsXpAndANewThrow()
         {
             RunState run = NewRun();
             int throws = 0;
             run.Prep.OnDiceThrown += () => throws++;
             run.MoveTo(run.Choices[0]);
             PlaceUnit(run, BoardSlot(0));
-            int xpBefore = TotalXp(run.Prep.Party);
+            int xpBefore = TotalXp(run.Prep);
+
+            run.ResolveFight(FightOutcome.Win);
+
+            Assert.That(TotalXp(run.Prep) - xpBefore, Is.EqualTo(RunRules.WIN_UNIT_XP * RunRules.ActXpScale(run.Prep.Act)));
+            Assert.That(throws, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void ALossGivesNoXpAndNoThrow()
+        {
+            RunState run = NewRun();
+            int throws = 0;
+            run.Prep.OnDiceThrown += () => throws++;
+            run.MoveTo(run.Choices[0]);
+            PlaceUnit(run, BoardSlot(0));
+            int xpBefore = TotalXp(run.Prep);
 
             run.ResolveFight(FightOutcome.Loss);
 
-            Assert.That(TotalXp(run.Prep.Party), Is.EqualTo(xpBefore));
+            Assert.That(TotalXp(run.Prep), Is.EqualTo(xpBefore));
             Assert.That(throws, Is.EqualTo(0));
             Assert.That(run.Prep.Dice.RollsLeft, Is.EqualTo(0));
         }
@@ -228,14 +229,14 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Prep.Gold, Is.EqualTo(10));
         }
 
-        /// <summary>A first fight lost by two rank 4 units (4 hearts) with only 1 heart: both must be let go.</summary>
+        /// <summary>A first fight lost by two rank 10 units (4 hearts) with only 1 heart: both must be let go.</summary>
         private static RunState LostEveryUnitShortOfHearts()
         {
             RunContent content = RunTestContent.Create(QuietEvent());
             RunState run = WithHearts(RunTestPlay.StartWithoutLeader(content, 1), content, 1);
             run.MoveTo(run.Choices[0]);
-            PlaceUnit(run, BoardSlot(0), 4);
-            PlaceUnit(run, BoardSlot(1), 4);
+            PlaceUnit(run, BoardSlot(0), 10);
+            PlaceUnit(run, BoardSlot(1), 10);
             run.ResolveFight(FightOutcome.Loss, new[] { BoardSlot(0), BoardSlot(1) });
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Fallen));
             run.LetGo(0);
@@ -300,10 +301,11 @@ namespace Autobattler.Run.Tests
             GoToBoss(run);
             PlaceUnit(run, BoardSlot(0));
             int gold = run.Prep.Gold;
+            int hearts = run.Hearts;
 
             Assert.That(run.ResolveFight(FightOutcome.Loss), Is.EqualTo(RunResult.Ok));
 
-            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
+            Assert.That(run.Hearts, Is.EqualTo(hearts));
             Assert.That(run.Status, Is.EqualTo(RunStatus.InProgress));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Prep));
             Assert.That(run.CurrentStop.Type, Is.EqualTo(StopType.Boss));
@@ -319,7 +321,8 @@ namespace Autobattler.Run.Tests
             GoTo(run, type);
             PlaceUnit(run, BoardSlot(0));
             int gold = run.Prep.Gold;
-            int partyXp = TotalXp(run.Prep.Party);
+            int xp = TotalXp(run.Prep);
+            int hearts = run.Hearts;
 
             for (int i = 0; i < 6; i++)
             {
@@ -328,9 +331,9 @@ namespace Autobattler.Run.Tests
             }
 
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
-            Assert.That(TotalXp(run.Prep.Party), Is.EqualTo(partyXp));
+            Assert.That(TotalXp(run.Prep), Is.EqualTo(xp));
             Assert.That(run.Offers, Is.Empty);
-            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
+            Assert.That(run.Hearts, Is.EqualTo(hearts));
         }
 
         [Test]
@@ -339,13 +342,14 @@ namespace Autobattler.Run.Tests
             RunState run = NewRun();
             GoToBoss(run);
             PlaceUnit(run, BoardSlot(0));
+            int hearts = run.Hearts;
             run.ResolveFight(FightOutcome.Loss);
             run.ResolveFight(FightOutcome.Loss);
 
             run.ResolveFight(FightOutcome.Win);
 
             Assert.That(run.Status, Is.EqualTo(RunStatus.Won));
-            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS), "losing costs no hearts by itself");
+            Assert.That(run.Hearts, Is.EqualTo(hearts), "losing costs no hearts by itself");
         }
 
         [Test]

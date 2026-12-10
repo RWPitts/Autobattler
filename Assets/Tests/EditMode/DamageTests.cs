@@ -82,9 +82,9 @@ namespace Autobattler.Simulation.Tests
         }
 
         [TestCase(1, 1000, 100)]
-        [TestCase(2, 1250, 125)]
-        [TestCase(3, 1500, 150)]
-        [TestCase(9, 3000, 300)]
+        [TestCase(2, 1100, 110)]
+        [TestCase(3, 1200, 120)]
+        [TestCase(9, 1800, 180)]
         public void RanksScaleHpAndAttackDamage(int rank, int expectedMaxHp, int expectedDamage)
         {
             var scaled = TestUnits.Melee(maxHp: 1000, attackDamage: 100, critEvery: 0, armor: 0);

@@ -3,8 +3,8 @@ using System.Collections.Generic;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// What a typical player has on a floor: the gold of the run so far (every earlier floor a won fight), the board size
-    /// of a player who never buys XP and the ranks fights give.
+    /// What a typical player has on a floor: the gold of the run so far (every earlier floor a won fight), the Act's board
+    /// size and the XP fights give.
     /// </summary>
     public static class BalanceEconomy
     {
@@ -26,16 +26,10 @@ namespace Autobattler.Run
             return RunRules.ActBoardSize(RunRules.CURRENT_ACT);
         }
 
-        /// <summary>The XP a unit fielded for every earlier floor, each a won fight, has earned in fights on this floor.</summary>
+        /// <summary>The XP a unit fielded for every earlier floor, each a won fight, has earned in fights on this floor (scaled by the Act).</summary>
         public static int FightXpBeforeFloor(int floor)
         {
-            return (floor - 1) * BalanceRules.WON_FIGHT_UNIT_XP;
-        }
-
-        /// <summary>The rank of a unit that has been fielded and won since floor 1, on this floor (no training copies).</summary>
-        public static int FieldedUnitRankAtFloor(int floor)
-        {
-            return UnitXp.RankFor(FightXpBeforeFloor(floor));
+            return (floor - 1) * BalanceRules.WON_FIGHT_UNIT_XP * RunRules.ActXpScale(RunRules.CURRENT_ACT);
         }
 
         /// <summary>

@@ -30,11 +30,8 @@ namespace Autobattler.Run
         /// <summary>The rank at which a promoted unit's branch becomes its mastered move.</summary>
         public int MasteryRank => Leader == LeaderKind.Drillmaster ? RunRules.DRILLMASTER_MASTERY_RANK : RunRules.MASTERY_RANK;
 
-        /// <summary>The XP training gives on top of everything the copy stood for.</summary>
+        /// <summary>The XP training gives (times the Act's XP scale) on top of the XP the copy earned since it joined.</summary>
         public int TrainXp => Has(BoonKind.Mentor) ? RunRules.MENTOR_TRAIN_XP : RunRules.TRAIN_XP;
-
-        /// <summary>The gold one purchase of party XP costs.</summary>
-        public int XpCost => Has(BoonKind.QuickStudy) ? RunRules.QUICK_STUDY_XP_COST : RunRules.XP_PURCHASE_COST;
 
         /// <summary>The cards of the prep's gear shop.</summary>
         public int GearShopSize => Leader == LeaderKind.Quartermaster ? RunRules.QUARTERMASTER_GEAR_SHOP_SIZE : RunRules.GEAR_SHOP_SIZE;
@@ -42,7 +39,7 @@ namespace Autobattler.Run
         /// <summary>The chance, in percent, that a gear shop card is the Masterwork version of its piece (0 without Masterwork Stock).</summary>
         public int MasterworkStockPercent => Has(BoonKind.MasterworkStock) ? RunRules.MASTERWORK_STOCK_PERCENT : 0;
 
-        /// <summary>The units the board holds above the party level's size.</summary>
+        /// <summary>The units the board holds above the Act's size.</summary>
         public int BoardBonus => Has(BoonKind.WiderRanks) ? RunRules.WIDER_RANKS_BOARD_BONUS : 0;
 
         /// <summary>The ranks every recruit joins above its usual rank.</summary>
@@ -51,7 +48,7 @@ namespace Autobattler.Run
         /// <summary>The ranks above the recruit rank a die of a pair claims at.</summary>
         public int PairRankBonus => Leader == LeaderKind.Twinbinder ? RunRules.TWINBINDER_PAIR_RANK_BONUS : RunRules.DICE_COMBO_RANK_BONUS;
 
-        /// <summary>The XP every bench unit gains after a won fight.</summary>
+        /// <summary>The XP every bench unit gains after a won fight, before the Act's XP scale.</summary>
         public int BenchXp => Has(BoonKind.ReservesDrill) ? RunRules.RESERVES_DRILL_BENCH_XP : 0;
 
         /// <summary>The gold an elite win pays on top of the fight's pay.</summary>
@@ -88,7 +85,7 @@ namespace Autobattler.Run
         public bool CanRetrain => Has(BoonKind.Retrain);
 
         /// <summary>
-        /// A unit's worth in hearts by its rank (1 to 9): what it costs when it falls, and what releasing it gives back.
+        /// A unit's worth in hearts by its level (1 to 27): what it costs when it falls, and what releasing it gives back.
         /// Old Guard takes a heart off units of <see cref="RunRules.OLD_GUARD_FIRST_RANK"/> and up.
         /// </summary>
         public int HeartCost(int rank)

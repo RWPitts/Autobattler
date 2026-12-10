@@ -23,8 +23,6 @@ namespace Autobattler
                     return "prep.error.bench_full";
                 case PrepResult.BoardFull:
                     return "prep.error.board_full";
-                case PrepResult.MaxLevel:
-                    return "prep.error.max_level";
                 case PrepResult.MaxRank:
                     return "prep.error.max_rank";
                 case PrepResult.NotSameUnit:

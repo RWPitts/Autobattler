@@ -42,11 +42,11 @@ namespace Autobattler.Run.Tests
         public void GildTakesOnlyPlainClassFaces()
         {
             RunState run = AtBlacksmith(RunRules.GILD_COST * 2);
-            int level = run.Prep.Party.Level;
-            run.Prep.Dice.Place(FaceKind.Gold, 0, level);
-            run.Prep.Dice.Place(FaceKind.Wild, 1, level);
-            run.Prep.Dice.Place(FaceKind.Gilded, 2, level);
-            run.Prep.Dice.Place(FaceKind.Echo, 3, level);
+            int act = run.Prep.Act;
+            run.Prep.Dice.Place(FaceKind.Gold, 0, act);
+            run.Prep.Dice.Place(FaceKind.Wild, 1, act);
+            run.Prep.Dice.Place(FaceKind.Gilded, 2, act);
+            run.Prep.Dice.Place(FaceKind.Echo, 3, act);
             var rule = new GildFaceRule(run, null);
 
             Assert.That(rule.Kind, Is.EqualTo(FaceKind.Gilded));
@@ -95,7 +95,7 @@ namespace Autobattler.Run.Tests
             DiceTray dice = run.Prep.Dice;
             for (int face = 0; face < RunRules.GOLD_GEAR_FACES_PER_DIE; face++)
             {
-                dice.Place(FaceKind.Gear, face, run.Prep.Party.Level);
+                dice.Place(FaceKind.Gear, face, run.Prep.Act);
             }
 
             var rule = new RunFacePlaceRule(run);

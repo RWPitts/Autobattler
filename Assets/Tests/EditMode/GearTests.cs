@@ -30,10 +30,10 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void AttackDamageGearRaisesAttackDamageAfterRankScalingRoundingDown()
         {
-            // Rank 2: 100 becomes 125, then +15% is 143.75.
+            // Rank 2: 100 becomes 110, then +15% is 126.5.
             BattleUnit unit = Geared(TestUnits.Melee(attackDamage: 100), 2, Piece(GearStat.AttackDamage, 15));
 
-            Assert.That(unit.AttackDamage, Is.EqualTo(143));
+            Assert.That(unit.AttackDamage, Is.EqualTo(126));
         }
 
         [Test]
@@ -124,10 +124,10 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void MovePowerScalesAfterRankRoundingDown()
         {
-            // Rank 2: 100 becomes 125, then +15% is 143.75.
+            // Rank 2: 100 becomes 110, then +15% is 126.5.
             BattleUnit unit = Geared(TestUnits.Melee(), 2, Piece(GearStat.MovePower, 15));
 
-            Assert.That(unit.MoveAmount(100), Is.EqualTo(143));
+            Assert.That(unit.MoveAmount(100), Is.EqualTo(126));
         }
 
         [Test]

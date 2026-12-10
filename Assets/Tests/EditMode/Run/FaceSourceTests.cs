@@ -213,7 +213,7 @@ namespace Autobattler.Run.Tests
 
             Assert.That(kinds, Is.EquivalentTo(new[] { FaceKind.Gilded, FaceKind.Wild, FaceKind.Gold, FaceKind.Gear, FaceKind.Echo }));
 
-            FaceTestSupport.FillGoldLimit(run.Prep.Dice, run.Prep.Party.Level);
+            FaceTestSupport.FillGoldLimit(run.Prep.Dice, run.Prep.Act);
             kinds.Clear();
             foreach (FaceOffer offer in roller.FaceOffers(run.Prep.Dice, random, 200, 0))
             {
@@ -240,7 +240,7 @@ namespace Autobattler.Run.Tests
         public void GildIsRefusedOnASpecialFaceWithoutGoldOrAwayFromTheBlacksmith()
         {
             RunState run = AtBlacksmith(RunRules.GILD_COST * 2);
-            run.Prep.Dice.Place(FaceKind.Wild, 0, run.Prep.Party.Level);
+            run.Prep.Dice.Place(FaceKind.Wild, 0, run.Prep.Act);
             Assert.That(run.Gild(1), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.CheckGild(0), Is.EqualTo(RunResult.InvalidChoice), "a Wild face");
@@ -280,7 +280,7 @@ namespace Autobattler.Run.Tests
         public void AnEventGoldFaceIsRefusedWhenNoDieHasRoom()
         {
             RunState run = AtEvent(RunTestContent.Event("vault", RunTestContent.Choice("gold", EventEffect.Face(FaceKind.Gold)), RunTestContent.Choice("leave")));
-            FaceTestSupport.FillGoldLimit(run.Prep.Dice, run.Prep.Party.Level);
+            FaceTestSupport.FillGoldLimit(run.Prep.Dice, run.Prep.Act);
 
             Assert.That(run.CheckEventChoice(0), Is.EqualTo(RunResult.InvalidChoice));
             Assert.That(run.CheckEventChoice(1), Is.EqualTo(RunResult.Ok));

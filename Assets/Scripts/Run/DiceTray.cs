@@ -227,7 +227,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>Puts a special face on a tray face for good (<see cref="CanPlace"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
-        internal void Place(FaceKind kind, int face, int partyLevel)
+        internal void Place(FaceKind kind, int face, int act)
         {
             if (!CanPlace(kind, face))
             {
@@ -235,7 +235,7 @@ namespace Autobattler.Run
             }
 
             SetFace(face, DieFace.Of(kind, FaceClass(face)));
-            ThrowOrClear(partyLevel);
+            ThrowOrClear(act);
         }
 
         /// <summary>Whether a carve can turn faces into this class: at least <see cref="RunRules.CARVE_FACES"/> faces are not that class.</summary>
@@ -260,7 +260,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>Turns two faces into Class faces of a class for good (<see cref="CanCarve"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
-        internal void Carve(UnitClass unitClass, int faceA, int faceB, int partyLevel)
+        internal void Carve(UnitClass unitClass, int faceA, int faceB, int act)
         {
             if (!CanCarve(unitClass, faceA, faceB))
             {
@@ -269,7 +269,7 @@ namespace Autobattler.Run
 
             SetFace(faceA, DieFace.Of(unitClass));
             SetFace(faceB, DieFace.Of(unitClass));
-            ThrowOrClear(partyLevel);
+            ThrowOrClear(act);
         }
 
         /// <summary>
@@ -315,7 +315,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>Turns one face on each die into a Class face of a class for good (<see cref="CanCarveOnEachDie"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
-        internal void CarveOnEachDie(UnitClass unitClass, IReadOnlyList<int> faces, int partyLevel)
+        internal void CarveOnEachDie(UnitClass unitClass, IReadOnlyList<int> faces, int act)
         {
             if (!CanCarveOnEachDie(unitClass, faces))
             {
@@ -327,7 +327,7 @@ namespace Autobattler.Run
                 SetFace(face, DieFace.Of(unitClass));
             }
 
-            ThrowOrClear(partyLevel);
+            ThrowOrClear(act);
         }
 
         /// <summary>Whether a tray face (0 to 17) can be carved into a class: any face but one already showing that class (a Class or Gilded face of it).</summary>
@@ -343,21 +343,21 @@ namespace Autobattler.Run
         }
 
         /// <summary>Gives a new prep its rolls and throws the dice when there are any.</summary>
-        internal void StartRolls(int rolls, int partyLevel)
+        internal void StartRolls(int rolls, int act)
         {
             RollsLeft = rolls;
-            ThrowOrClear(partyLevel);
+            ThrowOrClear(act);
         }
 
         /// <summary>Uses up one roll (a claim or a pass), then throws all 3 dice again while rolls are left.</summary>
-        internal void UseRoll(int partyLevel)
+        internal void UseRoll(int act)
         {
             RollsLeft--;
-            ThrowOrClear(partyLevel);
+            ThrowOrClear(act);
         }
 
         /// <summary>Places the tutorial recruit on a die that carries its class.</summary>
-        internal void SetFirstRecruit(CatalogEntry recruit, int partyLevel)
+        internal void SetFirstRecruit(CatalogEntry recruit, int act)
         {
             baseCards.CopyTo(throwCards, 0);
             for (int die = 0; die < dice.Length; die++)
@@ -383,7 +383,7 @@ namespace Autobattler.Run
                             throwFaces[other] = (throwFaces[other] + 1) % RunRules.DIE_FACES;
                         }
 
-                        Land(other, partyLevel);
+                        Land(other, act);
                         baseCards[other] = throwCards[other];
                     }
 
@@ -393,10 +393,10 @@ namespace Autobattler.Run
         }
 
         /// <summary>Lets go of every held die and throws all 3 again; the rolls left stay the same (a triple's claim).</summary>
-        internal void ThrowAll(int partyLevel)
+        internal void ThrowAll(int act)
         {
             Array.Clear(locks, 0, locks.Length);
-            Throw(partyLevel);
+            Throw(act);
         }
 
         /// <summary>Holds a free die or lets go of a held one (<see cref="LockCheck"/> must allow holding).</summary>
@@ -410,7 +410,7 @@ namespace Autobattler.Run
         /// their class after the other dice landed. A throw that comes out a triple shows every unit die's unit one tier
         /// higher, and lets go of the held dice.
         /// </summary>
-        internal void Throw(int partyLevel)
+        internal void Throw(int act)
         {
             for (int die = 0; die < dice.Length; die++)
             {
@@ -424,11 +424,11 @@ namespace Autobattler.Run
             {
                 if (!locks[die] && ThrownFace(die).Kind != FaceKind.Wild)
                 {
-                    Land(die, partyLevel);
+                    Land(die, act);
                 }
             }
 
-            LandWilds(partyLevel);
+            LandWilds(act);
             throwCards.CopyTo(baseCards, 0);
             if (IsTriple)
             {
@@ -479,7 +479,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>What a die shows once it landed on a face that is not Wild.</summary>
-        private void Land(int die, int partyLevel)
+        private void Land(int die, int act)
         {
             DieFace face = ThrownFace(die);
             switch (face.Kind)
@@ -488,10 +488,10 @@ namespace Autobattler.Run
                 case FaceKind.Gilded:
                     int tierBonus = face.Kind == FaceKind.Gilded ? RunRules.GILDED_TIER_BONUS : 0;
                     throwClasses[die] = face.Class;
-                    throwCards[die] = roller.RollUnit(face.Class, partyLevel, random, tierBonus);
+                    throwCards[die] = roller.RollUnit(face.Class, act, random, tierBonus);
                     break;
                 case FaceKind.Echo:
-                    throwCards[die] = Echo(partyLevel);
+                    throwCards[die] = Echo(act);
                     throwClasses[die] = throwCards[die]?.Class ?? default;
                     break;
                 default:
@@ -502,10 +502,10 @@ namespace Autobattler.Run
         }
 
         /// <summary>The unit type of a random owned unit, or with none owned a unit of a random run class at a rolled tier.</summary>
-        private CatalogEntry Echo(int partyLevel)
+        private CatalogEntry Echo(int act)
         {
             IReadOnlyList<CatalogEntry> owned = ownedUnits();
-            return owned.Count > 0 ? owned[random.NextInt(owned.Count)] : roller.RollUnit(roller.RollClass(random), partyLevel, random);
+            return owned.Count > 0 ? owned[random.NextInt(owned.Count)] : roller.RollUnit(roller.RollClass(random), act, random);
         }
 
         /// <summary>
@@ -513,7 +513,7 @@ namespace Autobattler.Run
         /// classes they show at random, else (no other die shows a class) a random run class. A held Wild counts as
         /// showing its class.
         /// </summary>
-        private void LandWilds(int partyLevel)
+        private void LandWilds(int act)
         {
             var wilds = new List<int>();
             var shown = new List<UnitClass>();
@@ -541,7 +541,7 @@ namespace Autobattler.Run
             foreach (int die in wilds)
             {
                 throwClasses[die] = unitClass;
-                throwCards[die] = roller.RollUnit(unitClass, partyLevel, random);
+                throwCards[die] = roller.RollUnit(unitClass, act, random);
             }
         }
 
@@ -619,11 +619,11 @@ namespace Autobattler.Run
             dice[face / RunRules.DIE_FACES].SetFace(face % RunRules.DIE_FACES, dieFace);
         }
 
-        private void ThrowOrClear(int partyLevel)
+        private void ThrowOrClear(int act)
         {
             if (RollsLeft > 0)
             {
-                ThrowAll(partyLevel);
+                ThrowAll(act);
                 return;
             }
 

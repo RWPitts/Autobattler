@@ -57,7 +57,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NewDicePrep();
             Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
             Assert.That(prep.PassRoll(), Is.EqualTo(PrepResult.Ok));
-            prep.Dice.Carve(prep.Classes[1], 0, 8, prep.Party.Level);
+            prep.Dice.Carve(prep.Classes[1], 0, 8, prep.Act);
 
             PrepState loaded = Restored(prep);
 
@@ -114,13 +114,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionTwelveSaveIsRefused()
+        public void AVersionFourteenSaveIsRefused()
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 12;
+            data.version = 14;
 
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(13));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(15));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(15));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
@@ -179,8 +180,8 @@ namespace Autobattler.Run.Tests
         public void SpecialFacesAndAWildsClassComeBack()
         {
             PrepState prep = FaceTestSupport.PrepWithDice(FaceTestSupport.Face(FaceKind.Wild), FaceTestSupport.Face(FaceKind.Gold), FaceTestSupport.Face(FaceKind.Gilded, 2));
-            prep.Dice.Place(FaceKind.Echo, 5, prep.Party.Level);
-            prep.Dice.Place(FaceKind.Gear, 7, prep.Party.Level);
+            prep.Dice.Place(FaceKind.Echo, 5, prep.Act);
+            prep.Dice.Place(FaceKind.Gear, 7, prep.Act);
 
             PrepState loaded = PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)), RunTestContent.Gear());
 

@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Every tuning number of the prep rules (Recruit dice, bench, board size per Act, party level, ranks and training) and of the Act run (hearts, income, map,
+    /// Every tuning number of the prep rules (Recruit dice, bench, board size per Act, unit levels and training) and of the Act run (hearts, income, map,
     /// rewards, camps, saves), in one place. Money is whole gold and every chance and share is a whole percent, so the
     /// run code never needs fractions.
     /// </summary>
@@ -16,74 +16,101 @@ namespace Autobattler.Run
         public const int TIERS = 3;
         public const int PERCENT = 100;
 
-        public const int XP_PURCHASE_COST = 4;
-        public const int XP_PURCHASE_AMOUNT = 4;
-
-        /// <summary>Quick Study: the gold party XP costs instead of <see cref="XP_PURCHASE_COST"/>.</summary>
-        public const int QUICK_STUDY_XP_COST = 3;
-        public const int FIGHT_XP = 2;
-
         public const int BENCH_SLOTS = 8;
 
-        // Unit ranks: XP to the next rank is RANK_XP_BASE + RANK_XP_STEP x (rank - 1). A unit gets FIGHT_UNIT_XP for every
-        // fight it is on the board for, and WIN_UNIT_XP more when the fight is won. Training with a copy gives TRAIN_XP
-        // (plus everything the copy stood for). Releasing a unit gives no XP or gold back (a run gives its hearts back).
-        public const int RANK_XP_BASE = 4;
-        public const int RANK_XP_STEP = 3;
-        public const int FIGHT_UNIT_XP = 2;
+        // Unit levels (the code calls them ranks): XP to the next level is LEVEL_XP_STEP x the current level. Every unit XP
+        // gain is multiplied by the Act's XP scale (ActXpScale). Only a won fight gives XP: WIN_UNIT_XP to every unit on the
+        // board. Training with a copy gives TRAIN_XP plus the XP the copy earned since it joined. Releasing a unit gives no
+        // XP or gold back (a run gives its hearts back).
+        public const int LEVEL_XP_STEP = 5;
         public const int WIN_UNIT_XP = 1;
-        public const int TRAIN_XP = 4;
+        public const int TRAIN_XP = 5;
 
-        /// <summary>Mentor: the XP training gives instead of <see cref="TRAIN_XP"/> (plus the copy's XP as usual).</summary>
-        public const int MENTOR_TRAIN_XP = 8;
+        /// <summary>Mentor: the XP training gives instead of <see cref="TRAIN_XP"/> (plus the copy's earned XP as usual).</summary>
+        public const int MENTOR_TRAIN_XP = 2 * TRAIN_XP;
 
         /// <summary>Reserves Drill: the XP every bench unit gains after a won fight.</summary>
-        public const int RESERVES_DRILL_BENCH_XP = 2;
+        public const int RESERVES_DRILL_BENCH_XP = 1;
 
-        /// <summary>The rank at which a unit may pick one of its 2 promotion branches, which reshapes its own move.</summary>
-        public const int PROMOTION_RANK = 4;
+        /// <summary>The level at which a unit may pick one of its 2 promotion branches, which reshapes its own move.</summary>
+        public const int PROMOTION_RANK = 5;
 
-        /// <summary>The rank at which a promoted unit's branch becomes its mastered move.</summary>
-        public const int MASTERY_RANK = 7;
+        /// <summary>The level at which a promoted unit's branch becomes its mastered move.</summary>
+        public const int MASTERY_RANK = 14;
 
-        /// <summary>Drillmaster: the rank at which units may promote instead of <see cref="PROMOTION_RANK"/>.</summary>
+        /// <summary>Drillmaster: the level at which units may promote instead of <see cref="PROMOTION_RANK"/>.</summary>
         public const int DRILLMASTER_PROMOTION_RANK = 3;
 
-        /// <summary>Drillmaster: the rank at which a promoted unit masters its branch instead of <see cref="MASTERY_RANK"/>.</summary>
-        public const int DRILLMASTER_MASTERY_RANK = 6;
+        /// <summary>Drillmaster: the level at which a promoted unit masters its branch instead of <see cref="MASTERY_RANK"/>.</summary>
+        public const int DRILLMASTER_MASTERY_RANK = 12;
 
-        /// <summary>The minimum rank a recruit joins at.</summary>
-        public const int RECRUIT_RANK = 2;
+        /// <summary>Veteran Recruits: the levels every recruit (a claimed face or a reward unit) joins above its usual level, never past the top level.</summary>
+        public const int VETERAN_RECRUITS_RANK_BONUS = 2;
 
-        /// <summary>Veteran Recruits: the ranks every recruit (a claimed face or a reward unit) joins above its usual rank, never past the top rank.</summary>
-        public const int VETERAN_RECRUITS_RANK_BONUS = 1;
+        /// <summary>The Acts of a run.</summary>
+        public const int ACT_COUNT = 9;
 
-        /// <summary>Starts recruits at rank 2, then gives replacements one rank above the party from level 3 onward.</summary>
-        public static int RecruitRankAtPartyLevel(int partyLevel)
+        /// <summary>The Act the run is in. The run has only Act 1 until step 6b records the Act.</summary>
+        public const int CURRENT_ACT = 1;
+
+        /// <summary>The levels a spread team's level may be exceeded by on an enemy unit (<see cref="ExpectedLevelAtFloor(int)"/>).</summary>
+        public const int ENEMY_LEVEL_MARGIN = 2;
+
+        /// <summary>The level recruits join at in an Act (1 to 9): 1, 4, 7 … 25.</summary>
+        public static int ActStartingLevel(int act)
         {
-            if (partyLevel < 1 || partyLevel > MAX_PARTY_LEVEL)
+            if (act < 1 || act > ACT_COUNT)
             {
-                throw new ArgumentOutOfRangeException(nameof(partyLevel));
+                throw new ArgumentOutOfRangeException(nameof(act));
             }
 
-            return partyLevel < 3 ? RECRUIT_RANK : partyLevel + 1;
+            return 3 * act - 2;
         }
 
-        /// <summary>Preserves an event's authored rank unless campaign progress calls for a stronger recruit.</summary>
-        public static int RewardRecruitRank(int authoredRank, int partyLevel)
+        /// <summary>What every unit XP gain is multiplied by in an Act: its starting level, so a level takes about as many fights in every Act.</summary>
+        public static int ActXpScale(int act)
+        {
+            return ActStartingLevel(act);
+        }
+
+        /// <summary>Keeps an event's authored level unless the Act's starting level is higher.</summary>
+        public static int RewardRecruitRank(int authoredRank, int act)
         {
             if (authoredRank < 1 || authoredRank > SimulationRules.MAX_RANK)
             {
                 throw new ArgumentOutOfRangeException(nameof(authoredRank));
             }
 
-            return Math.Max(authoredRank, RecruitRankAtPartyLevel(partyLevel));
+            return Math.Max(authoredRank, ActStartingLevel(act));
         }
 
-        public const int MAX_PARTY_LEVEL = 6;
+        /// <summary>A spread team's level on a floor of the current Act (<see cref="ExpectedLevelAtFloor(int, int)"/>).</summary>
+        public static int ExpectedLevelAtFloor(int floor)
+        {
+            return ExpectedLevelAtFloor(CURRENT_ACT, floor);
+        }
 
-        /// <summary>The Act the run is in. The run has only Act 1 until step 6b records the Act.</summary>
-        public const int CURRENT_ACT = 1;
+        /// <summary>
+        /// A spread team's level on a floor (1 to the boss floor) of an Act: the Act's starting level on floor 1, rising
+        /// evenly to 3 x the Act at the boss (rounded down between).
+        /// </summary>
+        public static int ExpectedLevelAtFloor(int act, int floor)
+        {
+            if (floor < 1 || floor > BOSS_FLOOR)
+            {
+                throw new ArgumentOutOfRangeException(nameof(floor));
+            }
+
+            int start = ActStartingLevel(act);
+            int rise = 3 * act - start;
+            return start + rise * (floor - 1) / (BOSS_FLOOR - 1);
+        }
+
+        /// <summary>The highest level an enemy unit fights at on a floor of the current Act: <see cref="ExpectedLevelAtFloor(int)"/> plus <see cref="ENEMY_LEVEL_MARGIN"/>.</summary>
+        public static int EnemyLevelCap(int floor)
+        {
+            return Math.Min(ExpectedLevelAtFloor(floor) + ENEMY_LEVEL_MARGIN, SimulationRules.MAX_RANK);
+        }
 
         /// <summary>The units elites and the boss field beyond the Act's board size.</summary>
         public const int ELITE_BOSS_EXTRA_UNITS = 1;
@@ -151,7 +178,6 @@ namespace Autobattler.Run
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
         public const int CAMP_HEARTS = 10;
-        public const int CAMP_XP = 4;
 
         /// <summary>How many of its choices a camp gives.</summary>
         public const int CAMP_CHOICES = 1;
@@ -204,12 +230,12 @@ namespace Autobattler.Run
         /// <summary>The floor after which the third boon pick is due.</summary>
         public const int THIRD_BOON_PICK_FLOOR = 10;
 
-        // A unit's worth in hearts, by rank: 1 for ranks 1 to 3, 2 for ranks 4 to 6, 3 for ranks 7 to 9. A unit that falls costs it,
-        // and releasing a unit gives it back.
-        public const int HEART_COST_RANKS_PER_HEART = 3;
+        // A unit's worth in hearts, by level: 1 for levels 1 to 9, 2 for levels 10 to 18, 3 for levels 19 to 27. A unit that
+        // falls costs it, and releasing a unit gives it back.
+        public const int HEART_COST_RANKS_PER_HEART = 9;
 
-        /// <summary>Old Guard: the lowest rank whose units cost <see cref="OLD_GUARD_HEART_DISCOUNT"/> heart less.</summary>
-        public const int OLD_GUARD_FIRST_RANK = 4;
+        /// <summary>Old Guard: the lowest level whose units cost <see cref="OLD_GUARD_HEART_DISCOUNT"/> heart less.</summary>
+        public const int OLD_GUARD_FIRST_RANK = 10;
 
         /// <summary>Old Guard: the hearts taken off the worth of a unit of <see cref="OLD_GUARD_FIRST_RANK"/> and up.</summary>
         public const int OLD_GUARD_HEART_DISCOUNT = 1;
@@ -314,7 +340,7 @@ namespace Autobattler.Run
         /// <summary>The most gear slots a unit can have (a camp's Forge adds one at a time).</summary>
         public const int MAX_SLOTS = 3;
 
-        /// <summary>Wider Ranks: the units the board holds above the party level's size.</summary>
+        /// <summary>Wider Ranks: the units the board holds above the Act's size.</summary>
         public const int WIDER_RANKS_BOARD_BONUS = 1;
 
         /// <summary>Lucky Pairs: the gold claiming a die of a pair pays on top of what its face gives (not a triple's die).</summary>
@@ -332,23 +358,24 @@ namespace Autobattler.Run
         /// <summary>Steady Hand: the tiers a held unit die rises at each Rethrow it sits through (never past <see cref="TIERS"/>).</summary>
         public const int STEADY_HAND_TIER_STEP = 1;
 
-        public const int SAVE_VERSION = 14;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 13;
+        public const int SAVE_VERSION = 15;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 15;
 
         // How many units the board holds in Acts 1 to 9.
         private static readonly int[] ACT_BOARD_SIZES = { 3, 4, 4, 5, 5, 6, 6, 7, 7 };
 
-        private static readonly int[] XP_TO_NEXT = { 2, 4, 6, 8, 10 };
-
-        // Rows are party levels 1 to 6; columns are the tier 1, 2 and 3 units. Dice faces cost nothing, so the odds climb
-        // slowly: levels 3 to 5 share one row.
+        // Rows are Acts 1 to 9; columns are the tier 1, 2 and 3 units. Dice faces cost nothing, so the odds climb
+        // slowly: Acts 2 and 3, 4 to 6 and 7 to 9 share a row.
         private static readonly int[,] DICE_ODDS_PERCENT =
         {
-            { 100, 0, 0 },
             { 75, 25, 0 },
             { 55, 35, 10 },
             { 55, 35, 10 },
-            { 55, 35, 10 },
+            { 45, 40, 15 },
+            { 45, 40, 15 },
+            { 45, 40, 15 },
+            { 40, 40, 20 },
+            { 40, 40, 20 },
             { 40, 40, 20 },
         };
 
@@ -365,16 +392,10 @@ namespace Autobattler.Run
             return ActBoardSize(act) + (fieldsExtra ? ELITE_BOSS_EXTRA_UNITS : 0);
         }
 
-        /// <summary>The XP a party level needs to reach the next one; 0 at the maximum level.</summary>
-        public static int XpToNext(int partyLevel)
+        /// <summary>The chance, in percent, that a Recruit die face rolls a unit of this tier (1 to 3) in an Act (1 to 9).</summary>
+        public static int DiceOddsPercent(int act, int tier)
         {
-            return partyLevel >= MAX_PARTY_LEVEL ? 0 : XP_TO_NEXT[partyLevel - 1];
-        }
-
-        /// <summary>The chance, in percent, that a Recruit die face rolls a unit of this tier (1 to 3) at a party level.</summary>
-        public static int DiceOddsPercent(int partyLevel, int tier)
-        {
-            return DICE_ODDS_PERCENT[partyLevel - 1, tier - 1];
+            return DICE_ODDS_PERCENT[act - 1, tier - 1];
         }
 
         /// <summary>
@@ -439,7 +460,7 @@ namespace Autobattler.Run
             return price * GEAR_SELL_PERCENT / PERCENT;
         }
 
-        /// <summary>A unit's worth in hearts by its rank (1 to 9): what it costs when it falls, and what releasing it gives back.</summary>
+        /// <summary>A unit's worth in hearts by its level (1 to 27): what it costs when it falls, and what releasing it gives back.</summary>
         public static int HeartCost(int rank)
         {
             return 1 + (rank - 1) / HEART_COST_RANKS_PER_HEART;

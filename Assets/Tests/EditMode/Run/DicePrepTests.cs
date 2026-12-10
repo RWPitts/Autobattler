@@ -79,7 +79,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AClaimIsFreeAndJoinsAtTheRecruitRank()
+        public void AClaimIsFreeAndJoinsAtTheActsStartingLevel()
         {
             PrepState prep = NewDicePrep(gold: 5);
             CatalogEntry shown = prep.Dice.CardAt(1);
@@ -88,22 +88,9 @@ namespace Autobattler.Run.Tests
 
             OwnedUnit unit = prep.Roster.Get(Bench(0));
             Assert.That(unit.Entry, Is.SameAs(shown));
-            Assert.That(unit.Rank, Is.EqualTo(RunRules.RecruitRankAtPartyLevel(prep.Party.Level)));
+            Assert.That(unit.Rank, Is.EqualTo(RunRules.ActStartingLevel(prep.Act)));
             Assert.That(prep.Gold, Is.EqualTo(5));
             Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS - 1));
-        }
-
-        [Test]
-        public void AClaimAtAHighPartyLevelJoinsAboveTheOpeningRank()
-        {
-            PrepState prep = NewDicePrep();
-            prep.AddXp(1000);
-
-            Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
-
-            int recruitRank = RunRules.RecruitRankAtPartyLevel(prep.Party.Level);
-            Assert.That(recruitRank, Is.GreaterThan(RunRules.RECRUIT_RANK));
-            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(recruitRank));
         }
 
         [Test]
@@ -152,7 +139,7 @@ namespace Autobattler.Run.Tests
             CatalogEntry entry = prep.Dice.CardAt(0);
             for (int slot = 0; slot < RunRules.BENCH_SLOTS; slot++)
             {
-                prep.AcquireUnit(entry, RunRules.RECRUIT_RANK, 0);
+                prep.AcquireUnit(entry, RunRules.ActStartingLevel(prep.Act), 0);
             }
 
             Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.BenchFull));
@@ -245,7 +232,7 @@ namespace Autobattler.Run.Tests
             for (int i = 0; i < 200; i++)
             {
                 int face = roller.RollFace(random);
-                CatalogEntry unit = roller.RollUnit(die.FaceAt(face).Class, RunRules.MAX_PARTY_LEVEL, random);
+                CatalogEntry unit = roller.RollUnit(die.FaceAt(face).Class, RunRules.ACT_COUNT, random);
                 Assert.That(unit.Class, Is.EqualTo(die.FaceAt(face).Class));
             }
         }
@@ -266,8 +253,8 @@ namespace Autobattler.Run.Tests
             for (int i = 0; i < 50; i++)
             {
                 Assert.That(roller.RollUnit(onlyPricey, 1, random).Id, Is.EqualTo("Pricey"));
-                Assert.That(roller.RollUnit(onlyCheap, RunRules.MAX_PARTY_LEVEL, random).Id, Is.EqualTo("Cheap"));
-                Assert.That(roller.RollUnit((UnitClass)2, RunRules.MAX_PARTY_LEVEL, random), Is.Null);
+                Assert.That(roller.RollUnit(onlyCheap, RunRules.ACT_COUNT, random).Id, Is.EqualTo("Cheap"));
+                Assert.That(roller.RollUnit((UnitClass)2, RunRules.ACT_COUNT, random), Is.Null);
             }
         }
     }

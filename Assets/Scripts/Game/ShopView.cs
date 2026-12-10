@@ -5,34 +5,24 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The prep row beside the Recruit dice: Buy XP, and the cover that shows while a unit is dragged over the row
+    /// The prep row beside the Recruit dice: the cover that shows while a unit is dragged over the row
     /// ("Release": dropping it there releases the unit) or a piece of gear is ("Sell": dropping it there sells it).
     /// </summary>
     public sealed class ShopView
     {
-        private const string UNAFFORDABLE_CLASS = "unaffordable";
         private const string RELEASE_CLASS = "shop-row--release";
         private const string SELL_CLASS = "shop-row--sell";
 
-        private readonly BattleFlow loop;
         private readonly ShopFeedbackSettings settings;
         private readonly VisualElement row;
         private readonly Label releaseLabel;
-        private readonly Button xpButton;
 
-        public ShopView(VisualElement root, BattleFlow loop, PrepCommands commands, ShopFeedbackSettings settings)
+        public ShopView(VisualElement root, ShopFeedbackSettings settings)
         {
-            this.loop = loop;
             this.settings = settings;
             row = root.Q("shop-row");
             releaseLabel = root.Q<Label>("release-label");
-
-            xpButton = root.Q<Button>("xp-button");
-            xpButton.Q<Label>("xp-title").text = GameText.Get("shop.xp");
-            xpButton.clicked += () => commands.BuyXp();
         }
-
-        public VisualElement XpButton => xpButton;
 
         /// <summary>Whether a panel point is over the prep row, where a dropped unit is released and a dropped piece of gear is sold.</summary>
         public bool Contains(Vector2 panelPoint)
@@ -59,14 +49,6 @@ namespace Autobattler
             {
                 releaseLabel.text = GameText.Format("gear.sell", gold);
             }
-        }
-
-        public void Refresh()
-        {
-            PrepState state = loop.State;
-            int xpCost = state.Bonuses.XpCost;
-            xpButton.Q<Label>("xp-price").text = GameText.Format("price.format", xpCost);
-            xpButton.EnableInClassList(UNAFFORDABLE_CLASS, state.Gold < xpCost || state.Party.IsMax);
         }
 
         /// <summary>Swells one of the row's buttons once.</summary>

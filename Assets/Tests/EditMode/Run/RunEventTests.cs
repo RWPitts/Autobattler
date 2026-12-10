@@ -15,7 +15,7 @@ namespace Autobattler.Run.Tests
                 "shrine",
                 Choice("gold", EventEffect.Gold(4)),
                 Choice("bargain", EventEffect.Hearts(-2), EventEffect.RandomUnit(3)),
-                Choice("pay", EventEffect.Gold(-3), EventEffect.Xp(4)));
+                Choice("pay", EventEffect.Gold(-3), EventEffect.Hearts(1)));
         }
 
         private static bool HasEventStop(ActMap map)
@@ -86,7 +86,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS - 2));
             OwnedUnit unit = run.Prep.Roster.Get(RunTestSupport.Bench(0));
             Assert.That(unit, Is.Not.Null);
-            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(3, RunRules.RecruitRankAtPartyLevel(run.Prep.Party.Level))));
+            Assert.That(unit.Rank, Is.EqualTo(System.Math.Max(3, RunRules.ActStartingLevel(run.Prep.Act))));
             Assert.That(new List<UnitClass>(run.Prep.Classes), Does.Contain(unit.Entry.Class));
         }
 
@@ -116,16 +116,15 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AChoiceThatCostsGoldAndGivesXpDoesBoth()
+        public void AChoiceThatCostsGoldAndGivesHeartsDoesBoth()
         {
             RunState run = AtEvent(Shrine());
             int gold = run.Prep.Gold;
-            int xp = TotalXp(run.Prep.Party);
 
             Assert.That(run.ChooseEvent(2), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Prep.Gold, Is.EqualTo(gold - 3));
-            Assert.That(TotalXp(run.Prep.Party) - xp, Is.EqualTo(4));
+            Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS + 1));
         }
 
         [Test]
@@ -147,13 +146,13 @@ namespace Autobattler.Run.Tests
         {
             RunState run = AtEvent(QuietEvent());
             int gold = run.Prep.Gold;
-            int xp = TotalXp(run.Prep.Party);
+            int xp = TotalXp(run.Prep);
 
             Assert.That(run.ChooseEvent(0), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
             Assert.That(run.Prep.Gold, Is.EqualTo(gold));
-            Assert.That(TotalXp(run.Prep.Party), Is.EqualTo(xp));
+            Assert.That(TotalXp(run.Prep), Is.EqualTo(xp));
             Assert.That(RunTestSupport.BenchCount(run.Prep), Is.EqualTo(0));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
         }
@@ -287,25 +286,11 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ACampCanGiveFourXpInstead()
-        {
-            RunState run = AtCamp(7);
-            int xp = TotalXp(run.Prep.Party);
-
-            Assert.That(run.CampTrain(), Is.EqualTo(RunResult.Ok));
-
-            Assert.That(TotalXp(run.Prep.Party) - xp, Is.EqualTo(4));
-            Assert.That(run.Hearts, Is.EqualTo(7));
-            Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
-        }
-
-        [Test]
         public void ACampOnlyWorksAtACamp()
         {
             RunState run = NewRun();
 
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.WrongPhase));
-            Assert.That(run.CampTrain(), Is.EqualTo(RunResult.WrongPhase));
             Assert.That(run.Hearts, Is.EqualTo(RunRules.STARTING_HEARTS));
         }
 
@@ -316,7 +301,6 @@ namespace Autobattler.Run.Tests
             run.CampRest();
 
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.WrongPhase));
-            Assert.That(run.CampTrain(), Is.EqualTo(RunResult.WrongPhase));
             Assert.That(run.Hearts, Is.EqualTo(2 + RunRules.CAMP_HEARTS));
         }
     }

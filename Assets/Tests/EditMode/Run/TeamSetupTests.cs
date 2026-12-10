@@ -44,10 +44,10 @@ namespace Autobattler.Run.Tests
 
             Assert.That(team.Placements.Count, Is.EqualTo(2));
             Assert.That(team.Placements[0].Definition, Is.SameAs(definitions[a]));
-            Assert.That(team.Placements[0].Rank, Is.EqualTo(3));
+            Assert.That(team.Placements[0].Rank, Is.EqualTo(2), "a recruit at the Act's starting level, trained once");
             Assert.That(team.Placements[0].Cell, Is.EqualTo(new Cell(4, 1)));
             Assert.That(team.Placements[1].Definition, Is.SameAs(definitions[b]));
-            Assert.That(team.Placements[1].Rank, Is.EqualTo(2));
+            Assert.That(team.Placements[1].Rank, Is.EqualTo(1));
             Assert.That(team.Placements[1].Cell, Is.EqualTo(new Cell(2, 2)));
             Assert.That(asked, Is.EqualTo(new[] { a, b }), "benched units are left out");
         }

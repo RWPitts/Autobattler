@@ -1408,12 +1408,19 @@ own yes; balance tests stay `[Explicit]` until QA.
     Act 1), and Act 1's enemy groups trimmed by a rule to 3 units (elites and the boss 4), so today's Act 1 plays 3
     against 3 on the 7-lane grid. Then a play-check with the user: open and tactical, or empty? If empty, a field that
     widens with the Act is designed before 5i.
-5i. **Levels** (v5.0, items 122–127, 130 and 144): ranks become levels 1–27 with the 5 × level curve and +10% per
-    level; flat training XP plus the copy's fight XP; a small fight XP; the Act's XP scale; recruits at the Act's
-    starting level; the board size and dice odds by Act; party level, party XP and the XP button removed; hearts by
-    level; unlock levels as data (each unit lists its picks and the level each opens at); the save (a new version); the
-    Balance Report's expected-level line. Files: `Run/RunRules.cs`, `Run/OwnedUnit.cs`, `PrepState.cs`, `RunState.cs`,
-    the prep and run saves, `Run/Balance/`, `Game/Run/HeartsView.cs`, the top bar. Tests: each rule and the save.
+5i. **Levels** (v5.0, items 122–127, 130 and 144), in 2 hand-offs, each started with its own yes:
+   - **5i.1 Level rules:** ranks become levels 1–27 (the code keeps the name rank) with the 5 × level curve and +10%
+     per level; only a won fight gives XP, 1 to every unit on the board; flat training XP plus the XP the copy earned
+     since it joined (`JoinRank`); the Act's XP scale (its starting level, 3 × Act − 2) on every XP gain; recruits at
+     the Act's starting level; the board size and dice odds by Act; party level, party XP, the XP button, Quick Study
+     and the camp's XP choice removed; no event gives XP until steps 5o and 6 design it (the Scholar left the pool, since
+     gold never buys XP); hearts by level; promotion at level 5 and mastery at 14 (as data per unit in
+     5j.1); enemy levels clamped to the expected level + 2; the save (version 15). Files: `Run/RunRules.cs`,
+     `Run/OwnedUnit.cs`, `PrepState.cs`, `RunState.cs`, the prep and run saves, `Run/Balance/` (compiling and reading
+     sensibly). Tests: each rule and the save.
+   - **5i.2 Level screens:** level badges on units and cards, the XP bar on the card, the top bar without the party
+     level, the text in `Text.csv`, the hearts by level in `Game/Run/HeartsView.cs`, and the Balance Report's
+     expected-level lines.
 5j. **Three promotion picks** (v5.0, item 128), in 3 parts:
    - **5j.1 Rules and screens:** picks at levels 5, 14 and 20 as data, the mastery moved to level 14 as one of 2
      options, the pick popup for upgrades and capstones, the card's lines, enemy picks by Act, the Drillmaster and

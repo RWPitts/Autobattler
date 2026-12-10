@@ -115,11 +115,11 @@ namespace Autobattler
             openingTutorial = new OpeningTutorialView(root, loop, focus, new PlayerPrefsStorage());
             commands.OnComboClaimed += HandleComboClaimed;
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
-            topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Xp, feedbackSettings.Hearts, effects);
+            topBar = new TopBarView(root, loop, feedbackSettings.Gold, feedbackSettings.Hearts, effects);
             var party = new PartyContext(() => loop.State, loop.Catalog, loop.PlayerColor, () => loop.Phase == BattlePhase.Prep);
             var gearPictures = new GearPictures(gearArt, state.Gear);
             gearTooltip = new GearTooltip(documentRoot, state.Gear, () => loop.State.Bonuses);
-            shop = new ShopView(root, loop, commands, feedbackSettings.Shop);
+            shop = new ShopView(root, feedbackSettings.Shop);
             gearShop = new GearShopView(root, loop, commands, gearPictures);
             diceTray = new DiceTrayView(root, loop, commands, feedbackSettings.Dice);
             bench = new BenchView(root, party, selection, feedbackSettings.Placement);
@@ -251,7 +251,6 @@ namespace Autobattler
         private void Refresh()
         {
             topBar.Refresh();
-            shop.Refresh();
             gearShop.Refresh();
             diceTray.Refresh();
             bench.Refresh();

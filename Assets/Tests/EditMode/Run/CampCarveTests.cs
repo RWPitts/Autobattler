@@ -95,7 +95,7 @@ namespace Autobattler.Run.Tests
             {
                 int a = NextOther(run, unitClass, ref face);
                 int b = NextOther(run, unitClass, ref face);
-                run.Prep.Dice.Carve(unitClass, a, b, run.Prep.Party.Level);
+                run.Prep.Dice.Carve(unitClass, a, b, run.Prep.Act);
             }
 
             Assert.That(run.CanCarve(unitClass), Is.False);

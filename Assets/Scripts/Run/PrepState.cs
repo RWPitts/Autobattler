@@ -5,7 +5,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The player's prep screen state: gold, party level, the Recruit dice, bench and board (every unit with its own
+    /// The player's prep screen state: gold, the Recruit dice, bench and board (every unit with its own
     /// rank, XP and gear), the Armory of unworn gear and the gear shop. Every change goes through its methods, which return a
     /// <see cref="PrepResult"/> (nothing changes unless it is Ok). All randomness comes from one seeded generator, so the
     /// same seed and the same actions always give the same throws.
@@ -16,7 +16,6 @@ namespace Autobattler.Run
         private readonly DiceTray dice;
         private readonly RunBonuses bonuses;
         private readonly Roster roster;
-        private readonly PartyLevel party;
         private readonly Armory armory = new Armory();
         private readonly GearCatalog gearCatalog;
         private readonly GearShop gearShop;
@@ -29,11 +28,10 @@ namespace Autobattler.Run
             gearCatalog = gear ?? GearCatalog.Empty;
             bonuses = new RunBonuses();
             roster = new Roster(bonuses);
-            party = new PartyLevel(bonuses);
             random = new SeededRandom(seed);
             Classes = ClassRotation.Pick(random, requiredClass);
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes), OwnedUnitTypes);
-            dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, party.Level);
+            dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, Act);
             gearShop = new GearShop(gearCatalog, bonuses);
             gearShop.Reroll(random);
             Gold = startingGold;
@@ -44,14 +42,12 @@ namespace Autobattler.Run
             gearCatalog = gear;
             this.bonuses = bonuses;
             roster = new Roster(bonuses);
-            party = new PartyLevel(bonuses);
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes), OwnedUnitTypes);
             PrepSaveReader.ReadThrow(dice, catalog, data);
 
-            PrepSaveReader.ReadParty(party, data);
             PrepSaveReader.ReadUnits(roster, catalog, gear, bonuses, data);
             PrepSaveReader.ReadArmory(armory, gear, data);
             gearPick = PrepSaveReader.ReadGearPick(gear, data);
@@ -79,9 +75,6 @@ namespace Autobattler.Run
 
         /// <summary>Raised after <see cref="OnChanged"/> for every unit on the board that ranked up from a fight (<see cref="CompleteFight"/>), with its slot and new rank.</summary>
         public event Action<Slot, int> OnRankedUp;
-
-        /// <summary>Raised after <see cref="OnChanged"/> with the new level whenever the party level goes up.</summary>
-        public event Action<int> OnLeveledUp;
 
         /// <summary>Raised after <see cref="OnChanged"/> when the Recruit dice show a new throw: a rethrow, the next roll after a claim or a pass, the free throw after a triple's claim, or a new prep's first throw.</summary>
         public event Action OnDiceThrown;
@@ -112,7 +105,11 @@ namespace Autobattler.Run
         /// <summary>The 6 classes whose units this run's dice show.</summary>
         public IReadOnlyList<UnitClass> Classes { get; }
 
-        public PartyLevel Party => party;
+        /// <summary>The Act the run is in: it sets the board size, the dice odds, the recruits' level and the XP scale.</summary>
+        public int Act => RunRules.CURRENT_ACT;
+
+        /// <summary>How many units the board holds: the Act's size (<see cref="RunRules.ActBoardSize"/>) plus any boon's bonus.</summary>
+        public int BoardSize => RunRules.ActBoardSize(Act) + bonuses.BoardBonus;
 
         /// <summary>The Recruit dice, the only way prep recruits units.</summary>
         public DiceTray Dice => dice;
@@ -135,7 +132,7 @@ namespace Autobattler.Run
         public IReadOnlyList<OwnedGear> GearPick => gearPick;
 
         /// <summary>
-        /// The rank a die (0 to 2) of the current throw claims at: the recruit rank, plus
+        /// The rank a die (0 to 2) of the current throw claims at: the Act's starting level (<see cref="RunRules.ActStartingLevel"/>), plus
         /// <see cref="RunBonuses.PairRankBonus"/> for a die of a pair or <see cref="RunRules.DICE_COMBO_RANK_BONUS"/> for a
         /// die of a triple, plus <see cref="RunBonuses.RecruitRankBonus"/> (never past the top rank).
         /// </summary>
@@ -143,7 +140,7 @@ namespace Autobattler.Run
         {
             DiceCombo combo = dice.ComboAt(die);
             int comboBonus = combo == DiceCombo.Pair ? bonuses.PairRankBonus : combo == DiceCombo.Triple ? RunRules.DICE_COMBO_RANK_BONUS : 0;
-            int rank = RunRules.RecruitRankAtPartyLevel(party.Level) + comboBonus + bonuses.RecruitRankBonus;
+            int rank = RunRules.ActStartingLevel(Act) + comboBonus + bonuses.RecruitRankBonus;
             return Math.Min(rank, SimulationRules.MAX_RANK);
         }
 
@@ -190,11 +187,11 @@ namespace Autobattler.Run
             int rank = ClaimRankAt(die);
             if (dice.IsTriple)
             {
-                dice.ThrowAll(party.Level);
+                dice.ThrowAll(Act);
             }
             else
             {
-                dice.UseRoll(party.Level);
+                dice.UseRoll(Act);
             }
 
             if (face.Kind == FaceKind.Gear)
@@ -277,7 +274,7 @@ namespace Autobattler.Run
                 dice.RaiseHeldUnits();
             }
 
-            dice.Throw(party.Level);
+            dice.Throw(Act);
             NotifyChanged();
             OnDiceThrown?.Invoke();
             return PrepResult.Ok;
@@ -291,7 +288,7 @@ namespace Autobattler.Run
                 return PrepResult.NoRollsLeft;
             }
 
-            dice.UseRoll(party.Level);
+            dice.UseRoll(Act);
             NotifyChanged();
             OnRollPassed?.Invoke();
             RaiseIfThrown();
@@ -347,10 +344,10 @@ namespace Autobattler.Run
             return PrepResult.Ok;
         }
 
-        /// <summary>Moves a unit; a unit already in the target slot swaps places with it. The board holds at most the party level's board size.</summary>
+        /// <summary>Moves a unit; a unit already in the target slot swaps places with it. The board holds at most <see cref="BoardSize"/> units.</summary>
         public PrepResult MoveUnit(Slot from, Slot to)
         {
-            PrepResult result = roster.Move(from, to, party.BoardSize);
+            PrepResult result = roster.Move(from, to, BoardSize);
             if (result == PrepResult.Ok)
             {
                 NotifyChanged();
@@ -362,13 +359,13 @@ namespace Autobattler.Run
         /// <summary>Whether <see cref="MoveUnit"/> would work, and the reason when it would not (Ok, or what the refusal would be). Changes nothing.</summary>
         public PrepResult CheckMove(Slot from, Slot to)
         {
-            return roster.CheckMove(from, to, party.BoardSize);
+            return roster.CheckMove(from, to, BoardSize);
         }
 
         /// <summary>
         /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/>, a unit of the same
-        /// class in another slot: the target gains <see cref="RunBonuses.TrainXp"/> plus all the XP the copy stood for, and
-        /// the copy is used up.
+        /// class in another slot: the target gains <see cref="RunBonuses.TrainXp"/> times the Act's XP scale plus the XP the
+        /// copy earned since it joined, and the copy is used up.
         /// </summary>
         public PrepResult TrainUnit(Slot copy, Slot target)
         {
@@ -658,57 +655,25 @@ namespace Autobattler.Run
             armory.AddAll(unit.TakeOffAll());
         }
 
-        /// <summary>Pays <see cref="RunBonuses.XpCost"/> gold for <see cref="RunRules.XP_PURCHASE_AMOUNT"/> XP. Refused (and free) at the maximum party level.</summary>
-        public PrepResult BuyXp()
-        {
-            if (party.IsMax)
-            {
-                return PrepResult.MaxLevel;
-            }
-
-            if (Gold < bonuses.XpCost)
-            {
-                return PrepResult.NotEnoughGold;
-            }
-
-            Gold -= bonuses.XpCost;
-            GainXp(RunRules.XP_PURCHASE_AMOUNT);
-            return PrepResult.Ok;
-        }
-
-        /// <summary>Gives free XP (a camp, an event); it may level the party up. Nothing is kept at the maximum level.</summary>
-        public void AddXp(int amount)
-        {
-            if (amount < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(amount));
-            }
-
-            GainXp(amount);
-        }
-
         /// <summary>
-        /// Call after each fight: 2 party XP, 2 XP for every unit on the board (3 for a win) and after a win
-        /// <see cref="RunBonuses.BenchXp"/> for every bench unit, then the next prep's
+        /// Call after each fight: after a win <see cref="RunRules.WIN_UNIT_XP"/> for every unit on the board and
+        /// <see cref="RunBonuses.BenchXp"/> for every bench unit (both times the Act's XP scale), then the next prep's
         /// <see cref="RunBonuses.RollsPerPrep"/> rolls and their first throw, and after a win the gear shop's free
         /// refresh (<see cref="GearShop.RefreshAfterWin"/>). Gold income is separate (<see cref="AddGold"/>), since the practice loop and the real run pay
         /// different amounts.
         /// </summary>
         public void CompleteFight(FightOutcome outcome)
         {
-            int levelBefore = party.Level;
             RetrainUsed = false;
             FreeRethrowUsed = false;
-            party.AddXp(RunRules.FIGHT_XP);
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
-            dice.StartRolls(bonuses.RollsPerPrep, party.Level);
+            dice.StartRolls(bonuses.RollsPerPrep, Act);
             if (outcome == FightOutcome.Win)
             {
                 gearShop.RefreshAfterWin(random);
             }
 
             NotifyChanged();
-            RaiseIfLeveledUp(levelBefore);
             foreach ((Slot slot, int rank) in rankedUp)
             {
                 OnRankedUp?.Invoke(slot, rank);
@@ -722,7 +687,7 @@ namespace Autobattler.Run
         {
             RetrainUsed = false;
             FreeRethrowUsed = false;
-            dice.StartRolls(0, party.Level);
+            dice.StartRolls(0, Act);
             NotifyChanged();
         }
 
@@ -790,12 +755,13 @@ namespace Autobattler.Run
             OnUnitJoined?.Invoke(landed);
         }
 
-        /// <summary>The fight's XP for every unit on the board, and after a win the bench's XP (Reserves Drill); returns the board units that ranked up.</summary>
+        /// <summary>A won fight's XP for every unit on the board and the bench's XP (Reserves Drill), scaled by the Act; nothing for a loss. Returns the board units that ranked up.</summary>
         private List<(Slot Slot, int Rank)> GiveBoardXp(FightOutcome outcome)
         {
             bool isWin = outcome == FightOutcome.Win;
-            int amount = RunRules.FIGHT_UNIT_XP + (isWin ? RunRules.WIN_UNIT_XP : 0);
-            int benchAmount = isWin ? bonuses.BenchXp : 0;
+            int scale = RunRules.ActXpScale(Act);
+            int amount = isWin ? RunRules.WIN_UNIT_XP * scale : 0;
+            int benchAmount = isWin ? bonuses.BenchXp * scale : 0;
             var rankedUp = new List<(Slot, int)>();
             foreach ((Slot slot, OwnedUnit unit) in roster.Occupied())
             {
@@ -810,14 +776,6 @@ namespace Autobattler.Run
             }
 
             return rankedUp;
-        }
-
-        private void GainXp(int amount)
-        {
-            int levelBefore = party.Level;
-            party.AddXp(amount);
-            NotifyChanged();
-            RaiseIfLeveledUp(levelBefore);
         }
 
         private void NotifyChanged()
@@ -877,14 +835,6 @@ namespace Autobattler.Run
             if (dice.RollsLeft > 0)
             {
                 OnDiceThrown?.Invoke();
-            }
-        }
-
-        private void RaiseIfLeveledUp(int levelBefore)
-        {
-            if (party.Level > levelBefore)
-            {
-                OnLeveledUp?.Invoke(party.Level);
             }
         }
     }

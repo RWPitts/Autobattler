@@ -11,7 +11,7 @@ namespace Autobattler.Run.Tests
     {
         private static int RecruitRank(PrepState prep)
         {
-            return RunRules.RecruitRankAtPartyLevel(prep.Party.Level);
+            return RunRules.ActStartingLevel(prep.Act);
         }
 
         private static void Claim(PrepState prep, int die)
@@ -24,7 +24,7 @@ namespace Autobattler.Run.Tests
         {
             for (int attempt = 0; attempt < 1000 && !shown(); attempt++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
             }
 
             Assert.That(shown(), Is.True, "the dice never showed what was wanted");
@@ -169,7 +169,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = PrepWithDice(Face(FaceKind.Gilded, 0), ClassFace(0), ClassFace(1));
 
             Assert.That(prep.Dice.CardAt(0).Class, Is.EqualTo(Classes[0]));
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1 + RunRules.GILDED_TIER_BONUS), "party level 1 rolls tier 1");
+            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1 + RunRules.GILDED_TIER_BONUS), "its die rolled tier 1");
             Assert.That(prep.Dice.CardAt(1).Tier, Is.EqualTo(1));
             Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
             Assert.That(prep.Dice.ComboAt(2), Is.EqualTo(DiceCombo.None));
@@ -222,7 +222,7 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 40; i++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
                 taken.Add(prep.Dice.ThrownClassAt(0));
                 Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
             }
@@ -248,7 +248,7 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 60; i++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
                 Assert.That(prep.Dice.ThrownClassAt(1), Is.EqualTo(prep.Dice.ThrownClassAt(0)));
                 Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
                 Assert.That(prep.Dice.ComboAt(2), Is.EqualTo(DiceCombo.None), "a Wild never matches an Echo");
@@ -267,7 +267,7 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 60; i++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
                 Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.None));
                 Assert.That(prep.Dice.CardAt(0).Class, Is.EqualTo(prep.Dice.ThrownClassAt(0)));
                 taken.Add(prep.Dice.ThrownClassAt(0));
@@ -318,7 +318,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = PrepWithFaces(faces);
             for (int i = 0; i < 50 && prep.Dice.ThrownFace(0).Kind != FaceKind.Wild; i++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
             }
 
             Assert.That(prep.ToggleLock(0), Is.EqualTo(PrepResult.Ok));
@@ -349,7 +349,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.AcquireUnit(owned, 5, 0), Is.EqualTo(PrepResult.Ok));
             prep.AddGear(new OwnedGear(RunTestContent.BLADE));
             Assert.That(prep.EquipGear(0, Bench(0)), Is.EqualTo(PrepResult.Ok));
-            prep.Dice.Throw(prep.Party.Level);
+            prep.Dice.Throw(prep.Act);
 
             Assert.That(prep.Dice.CardAt(0).Id, Is.EqualTo(owned.Id));
             Claim(prep, 0);
@@ -367,7 +367,7 @@ namespace Autobattler.Run.Tests
 
             for (int i = 0; i < 20; i++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
                 Assert.That(Classes, Has.Member(prep.Dice.CardAt(0).Class));
             }
         }
@@ -396,8 +396,8 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
             DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Gold, 0, prep.Party.Level);
-            dice.Place(FaceKind.Gear, 1, prep.Party.Level);
+            dice.Place(FaceKind.Gold, 0, prep.Act);
+            dice.Place(FaceKind.Gear, 1, prep.Act);
 
             Assert.That(dice.CanPlace(FaceKind.Gold, 2), Is.False);
             Assert.That(dice.CanPlace(FaceKind.Gear, 5), Is.False);
@@ -411,7 +411,7 @@ namespace Autobattler.Run.Tests
         public void NoDieWithRoomMeansNoRoomForGoldOrGearButStillForTheOtherKinds()
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
-            FillGoldLimit(prep.Dice, prep.Party.Level);
+            FillGoldLimit(prep.Dice, prep.Act);
 
             Assert.That(prep.Dice.HasRoomFor(FaceKind.Gold), Is.False);
             Assert.That(prep.Dice.HasRoomFor(FaceKind.Gear), Is.False);
@@ -425,10 +425,10 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
             DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Wild, 0, prep.Party.Level);
+            dice.Place(FaceKind.Wild, 0, prep.Act);
 
             Assert.That(dice.CanPlace(FaceKind.Gilded, 0), Is.False, "not on a Wild face");
-            dice.Place(FaceKind.Gilded, 7, prep.Party.Level);
+            dice.Place(FaceKind.Gilded, 7, prep.Act);
 
             Assert.That(dice.FaceOf(7), Is.EqualTo(DieFace.Of(FaceKind.Gilded, Classes[1])));
             Assert.That(dice.CanPlace(FaceKind.Gilded, 7), Is.False, "not on a Gilded face");
@@ -440,8 +440,8 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
             DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Echo, 0, prep.Party.Level);
-            dice.Place(FaceKind.Gold, 0, prep.Party.Level);
+            dice.Place(FaceKind.Echo, 0, prep.Act);
+            dice.Place(FaceKind.Gold, 0, prep.Act);
 
             Assert.That(dice.FaceOf(0).Kind, Is.EqualTo(FaceKind.Gold));
             Assert.That(dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
@@ -453,13 +453,13 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
             DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Gold, 0, prep.Party.Level);
-            dice.Place(FaceKind.Gilded, 6, prep.Party.Level);
+            dice.Place(FaceKind.Gold, 0, prep.Act);
+            dice.Place(FaceKind.Gilded, 6, prep.Act);
 
             Assert.That(dice.IsCarvable(Classes[1], 6), Is.False, "a Gilded face of that class");
             Assert.That(dice.CanCarve(Classes[1], 0, 1), Is.True);
 
-            dice.Carve(Classes[1], 0, 1, prep.Party.Level);
+            dice.Carve(Classes[1], 0, 1, prep.Act);
 
             Assert.That(dice.FaceOf(0), Is.EqualTo(ClassFace(1)));
             Assert.That(dice.Dice[0].GoldOrGearCount(), Is.EqualTo(0));

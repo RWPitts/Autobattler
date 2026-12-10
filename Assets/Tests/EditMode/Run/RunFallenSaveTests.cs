@@ -1,3 +1,4 @@
+using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEngine;
 using static Autobattler.Run.Tests.RunTestPlay;
@@ -19,12 +20,12 @@ namespace Autobattler.Run.Tests
             return OnTheFallenStep(FightOutcome.Loss);
         }
 
-        /// <summary>A rank 5 and a rank 2 unit fell (3 hearts) with 2 hearts left, so the player must choose.</summary>
+        /// <summary>A rank 10 and a rank 2 unit fell (3 hearts) with 2 hearts left, so the player must choose.</summary>
         private static RunState OnTheFallenStep(FightOutcome outcome)
         {
             RunState run = WithHearts(RunTestPlay.StartWithoutLeader(Content, 1), Content, 2);
             run.MoveTo(run.Choices[0]);
-            PlaceUnit(run, BoardSlot(0), 5);
+            PlaceUnit(run, BoardSlot(0), 10);
             PlaceUnit(run, BoardSlot(1), 2);
             PlaceUnit(run, BoardSlot(2), 1);
             PlaceUnit(run, Slot.Bench(4), 3);
@@ -65,7 +66,7 @@ namespace Autobattler.Run.Tests
             Assert.That(loaded.Phase, Is.EqualTo(RunPhase.Fallen));
             Assert.That(loaded.Fallen.Count, Is.EqualTo(2));
             Assert.That(loaded.Fallen[0].Slot, Is.EqualTo(BoardSlot(0)));
-            Assert.That(loaded.Fallen[0].Unit.Rank, Is.EqualTo(5));
+            Assert.That(loaded.Fallen[0].Unit.Rank, Is.EqualTo(10));
             Assert.That(loaded.Fallen[0].Choice, Is.EqualTo(FallenChoice.BringBack));
             Assert.That(loaded.Fallen[1].Choice, Is.EqualTo(FallenChoice.Undecided));
             Assert.That(loaded.Hearts, Is.EqualTo(run.Hearts), "hearts already paid stay paid");
@@ -123,10 +124,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheSaveVersionIsNowFourteen()
+        public void TheSaveVersionIsNowFifteen()
         {
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(14));
-            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(14));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(15));
+            Assert.That(OnTheFallenStep().Save().version, Is.EqualTo(15));
         }
 
         [Test]
@@ -163,7 +164,7 @@ namespace Autobattler.Run.Tests
             AssertRefused(unknownChoice);
 
             RunSaveData impossibleUnit = OnTheFallenStep().Save();
-            impossibleUnit.fallen[0].unit.rank = 12;
+            impossibleUnit.fallen[0].unit.rank = SimulationRules.MAX_RANK + 1;
             AssertRefused(impossibleUnit);
         }
 

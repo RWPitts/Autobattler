@@ -100,8 +100,9 @@ namespace Autobattler.Simulation
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 
-        public const int MAX_RANK = 9;
-        public const int RANK_STEP_PERMILLE = 250;
+        // Rank is the player's level (1 to 27); each one above the first adds 10% of the level 1 amounts.
+        public const int MAX_RANK = 27;
+        public const int RANK_STEP_PERMILLE = 100;
         public const int MAX_CLASSES = 16;
 
         public const int DEFAULT_ATTACK_RANGE = 1;
@@ -119,13 +120,13 @@ namespace Autobattler.Simulation
         /// <summary>Gear never makes a unit crit more often than every this many attacks.</summary>
         public const int MIN_CRIT_EVERY = 2;
 
-        /// <summary>The HP and attack damage multiplier of a rank (1 to 9), in thousandths: 1000 plus 250 for every rank above the first.</summary>
+        /// <summary>The HP and attack damage multiplier of a rank (1 to 27), in thousandths: 1000 plus 100 for every rank above the first.</summary>
         public static int RankMultiplierPermille(int rank)
         {
             return PERMILLE + RANK_STEP_PERMILLE * (rank - 1);
         }
 
-        /// <summary>Scales a rank 1 amount (HP, attack damage, ability damage or healing) to a rank (1 to 9), rounding down.</summary>
+        /// <summary>Scales a rank 1 amount (HP, attack damage, ability damage or healing) to a rank (1 to 27), rounding down.</summary>
         public static int ScaleByRank(int rankOneAmount, int rank)
         {
             return (int)((long)rankOneAmount * RankMultiplierPermille(rank) / PERMILLE);

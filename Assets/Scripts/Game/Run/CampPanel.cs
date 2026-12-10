@@ -22,7 +22,6 @@ namespace Autobattler
         private readonly Dictionary<CampChoice, Button> choiceButtons = new Dictionary<CampChoice, Button>();
         private readonly VisualElement options;
         private readonly Button rest;
-        private readonly Button train;
         private readonly Button carve;
         private readonly Button forge;
         private readonly CarvePicker carvePicker;
@@ -45,13 +44,10 @@ namespace Autobattler
             panel.Q<Label>("camp-title").text = GameText.Get("camp.title");
             text.text = GameText.Get("camp.text");
             rest = panel.Q<Button>("camp-rest");
-            train = panel.Q<Button>("camp-train");
             carve = panel.Q<Button>("camp-carve");
             forge = panel.Q<Button>("camp-forge");
             panel.Q<Label>("camp-rest-title").text = GameText.Get("camp.rest");
             panel.Q<Label>("camp-rest-desc").text = GameText.Format("camp.rest_desc", RunRules.CAMP_HEARTS);
-            panel.Q<Label>("camp-train-title").text = GameText.Get("camp.train");
-            panel.Q<Label>("camp-train-desc").text = GameText.Format("camp.train_desc", RunRules.CAMP_XP);
             panel.Q<Label>("camp-carve-title").text = GameText.Get("camp.carve");
             panel.Q<Label>("camp-carve-desc").text = GameText.Format("camp.carve_desc", RunRules.CARVE_FACES);
             panel.Q<Label>("camp-forge-title").text = GameText.Get("camp.forge");
@@ -61,7 +57,6 @@ namespace Autobattler
             leave.text = GameText.Get("camp.leave");
             leave.clicked += Leave;
             choiceButtons[CampChoice.Rest] = rest;
-            choiceButtons[CampChoice.Train] = train;
             choiceButtons[CampChoice.Carve] = carve;
             choiceButtons[CampChoice.Forge] = forge;
             foreach (Button option in choiceButtons.Values)
@@ -74,7 +69,6 @@ namespace Autobattler
             carvePicker = new CarvePicker(panel.Q("camp-carve-view"), new CampCarveRule(), feedback, hold, ShowOptions);
             forgePicker = new ForgePicker(panel, feedback, hold, ShowOptions);
             rest.clicked += Rest;
-            train.clicked += Train;
             carve.clicked += OpenCarve;
             forge.clicked += OpenForge;
         }
@@ -90,7 +84,6 @@ namespace Autobattler
             }
 
             rest.SetEnabled(IsOpen(CampChoice.Rest));
-            train.SetEnabled(IsOpen(CampChoice.Train));
             carve.SetEnabled(IsOpen(CampChoice.Carve) && run.Prep.Classes.Any(run.CanCarve));
             forge.SetEnabled(IsOpen(CampChoice.Forge) && run.ForgeChoices().Count > 0);
             int choices = run.Prep.Bonuses.CampChoices;
@@ -169,21 +162,6 @@ namespace Autobattler
             if (run.CampRest() == RunResult.Ok)
             {
                 feedback.HeartsGained(area.center);
-            }
-        }
-
-        private void Train()
-        {
-            if (run == null)
-            {
-                return;
-            }
-
-            var area = train.worldBound;
-            hold(feedback.HoldSeconds);
-            if (run.CampTrain() == RunResult.Ok)
-            {
-                feedback.XpGained(area.center, RunRules.CAMP_XP);
             }
         }
     }

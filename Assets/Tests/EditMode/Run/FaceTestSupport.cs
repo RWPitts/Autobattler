@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NUnit.Framework;
 using static Autobattler.Run.Tests.RunTestSupport;
@@ -24,8 +25,8 @@ namespace Autobattler.Run.Tests
         }
 
         /// <summary>
-        /// A first prep (7 rolls, party level 1, test gear) whose dice show the given faces, die by die, thrown (free) until
-        /// they do. A die gets its face on all 6 faces, except Gold and Gear, which the limit keeps to
+        /// A first prep (7 rolls, Act 1, test gear) whose dice show the given faces, die by die, with every Class, Gilded and
+        /// Wild die at its lowest tier, thrown (free) until they do. A die gets its face on all 6 faces, except Gold and Gear, which the limit keeps to
         /// <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/> faces with Echo faces on the rest.
         /// </summary>
         public static PrepState PrepWithDice(DieFace die0, DieFace die1, DieFace die2)
@@ -42,7 +43,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = PrepWithFaces(faces);
             for (int attempt = 0; attempt < 1000 && !Landed(prep, wanted); attempt++)
             {
-                prep.Dice.Throw(prep.Party.Level);
+                prep.Dice.Throw(prep.Act);
             }
 
             Assert.That(Landed(prep, wanted), Is.True, "the dice never showed the wanted faces");
@@ -53,7 +54,7 @@ namespace Autobattler.Run.Tests
         {
             for (int die = 0; die < wanted.Length; die++)
             {
-                if (!prep.Dice.ThrownFace(die).Equals(wanted[die]))
+                if (!prep.Dice.ThrownFace(die).Equals(wanted[die]) || !AtLowestTier(prep, die))
                 {
                     return false;
                 }
@@ -62,7 +63,21 @@ namespace Autobattler.Run.Tests
             return true;
         }
 
-        /// <summary>A first prep (7 rolls, party level 1, test gear) with these 18 tray faces. Freshly thrown.</summary>
+        /// <summary>Whether a Class, Gilded or Wild die rolled tier 1 (Act 1 also rolls tier 2); other dice always pass.</summary>
+        private static bool AtLowestTier(PrepState prep, int die)
+        {
+            FaceKind kind = prep.Dice.ThrownFace(die).Kind;
+            CatalogEntry card = prep.Dice.BaseCardAt(die);
+            if (card == null || (kind != FaceKind.Class && kind != FaceKind.Gilded && kind != FaceKind.Wild))
+            {
+                return true;
+            }
+
+            int lowest = kind == FaceKind.Gilded ? Math.Min(1 + RunRules.GILDED_TIER_BONUS, RunRules.TIERS) : 1;
+            return card.Tier == lowest;
+        }
+
+        /// <summary>A first prep (7 rolls, Act 1, test gear) with these 18 tray faces. Freshly thrown.</summary>
         public static PrepState PrepWithFaces(DieFace[] faces)
         {
             PrepSaveData data = new PrepState(TieredCatalog(), SEED, RICH, RunTestContent.Gear()).Save();
@@ -76,18 +91,18 @@ namespace Autobattler.Run.Tests
             data.throwFaces = new int[RunRules.DICE_COUNT];
             data.throwClasses = new int[RunRules.DICE_COUNT];
             PrepState prep = PrepState.Restore(TieredCatalog(), data, RunTestContent.Gear());
-            prep.Dice.Throw(prep.Party.Level);
+            prep.Dice.Throw(prep.Act);
             return prep;
         }
 
         /// <summary>Puts Gold faces on 2 faces of every die, so no die has room for more Gold or Gear.</summary>
-        public static void FillGoldLimit(DiceTray dice, int partyLevel)
+        public static void FillGoldLimit(DiceTray dice, int act)
         {
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
                 for (int face = 0; face < RunRules.GOLD_GEAR_FACES_PER_DIE; face++)
                 {
-                    dice.Place(FaceKind.Gold, die * RunRules.DIE_FACES + face, partyLevel);
+                    dice.Place(FaceKind.Gold, die * RunRules.DIE_FACES + face, act);
                 }
             }
         }

@@ -33,7 +33,7 @@ namespace Autobattler.Tests
         {
             Assert.AreEqual(24, content.Units.Entries.Count);
             Assert.AreEqual(14, content.Groups.Groups.Count);
-            Assert.AreEqual(5, content.Events.Events.Count);
+            Assert.AreEqual(4, content.Events.Events.Count);
         }
 
         [Test]
@@ -124,7 +124,8 @@ namespace Autobattler.Tests
                 }
 
                 bool widens = group.PlacementsOn(group.LastFloor).Count > group.PlacementsOn(group.FirstFloor).Count;
-                bool rises = group.Placements.Any(placement => group.RankAt(placement, group.LastFloor) > group.RankAt(placement, group.FirstFloor));
+                // As authored: the floor's level cap may still hold a rising rank flat in play.
+                bool rises = group.Placements.Any(placement => placement.RankAt(group.LastFloor, group.FirstFloor) > placement.RankAt(group.FirstFloor, group.FirstFloor));
                 Assert.That(widens || rises, Is.True, group.Id + " never gets harder within its stage");
             }
         }
@@ -161,9 +162,14 @@ namespace Autobattler.Tests
         public void TheEventsOfThePlanExist()
         {
             Assert.IsTrue(AnyChoice(choice => choice.HeartsChange == -2 && choice.UnitRank == 3), "spend 2 hearts, gain a random rank 3 unit");
-            Assert.IsTrue(AnyChoice(choice => choice.GoldChange == -5 && HasXp(choice, 6)), "pay 5 gold for 6 XP");
             Assert.IsTrue(AnyChoice(choice => choice.GoldChange == 6 && choice.UnitRank == 0), "take 6 gold");
             Assert.IsTrue(AnyChoice(choice => choice.UnitRank == 1 && choice.GoldChange == 0), "take a random authored rank 1 unit");
+        }
+
+        [Test]
+        public void NoEventGivesXp()
+        {
+            Assert.IsFalse(AnyChoice(choice => choice.Effects.Any(effect => effect.Kind == EventEffectKind.Xp)), "event XP waits for steps 5o and 6");
         }
 
         [Test]
@@ -209,19 +215,6 @@ namespace Autobattler.Tests
                     }
                 }
             }
-        }
-
-        private static bool HasXp(EventChoice choice, int amount)
-        {
-            foreach (EventEffect effect in choice.Effects)
-            {
-                if (effect.Kind == EventEffectKind.Xp && effect.Amount == amount)
-                {
-                    return true;
-                }
-            }
-
-            return false;
         }
 
         private bool AnyChoice(Func<EventChoice, bool> matches)

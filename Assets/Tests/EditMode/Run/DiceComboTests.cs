@@ -36,7 +36,7 @@ namespace Autobattler.Run.Tests
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
             data.throwFaces = new int[RunRules.DICE_COUNT];
             PrepState prep = PrepState.Restore(catalog ?? TieredCatalog(), data);
-            prep.Dice.Throw(prep.Party.Level);
+            prep.Dice.Throw(prep.Act);
             return prep;
         }
 
@@ -57,7 +57,7 @@ namespace Autobattler.Run.Tests
 
         private static int RecruitRank(PrepState prep)
         {
-            return RunRules.RecruitRankAtPartyLevel(prep.Party.Level);
+            return RunRules.ActStartingLevel(prep.Act);
         }
 
         private static void Lock(PrepState prep, int die)
@@ -189,7 +189,7 @@ namespace Autobattler.Run.Tests
             PrepState prep = NoComboPrep();
             Lock(prep, 0);
 
-            prep.Dice.Carve(prep.Classes[1], 0, 1, prep.Party.Level);
+            prep.Dice.Carve(prep.Classes[1], 0, 1, prep.Act);
 
             Assert.That(prep.Dice.IsLocked(0), Is.False);
         }

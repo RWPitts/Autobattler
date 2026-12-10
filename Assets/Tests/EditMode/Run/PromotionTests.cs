@@ -26,6 +26,12 @@ namespace Autobattler.Run.Tests
             return prep;
         }
 
+        /// <summary>Gives the unit all but one training's XP toward its next rank (a copy that joined at its rank brings no XP of its own).</summary>
+        private static void OneTrainingShortOfTheNextRank(OwnedUnit unit)
+        {
+            unit.AddXp(UnitXp.ToNextRank(unit.Rank) - RunRules.TRAIN_XP * RunRules.ActXpScale(RunRules.CURRENT_ACT));
+        }
+
         [Test]
         public void AUnitAtPromotionRankPicksABranch()
         {
@@ -150,11 +156,12 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TrainingAcrossPromotionRankUnlocksAPick()
         {
-            PrepState prep = PrepWith(3, 3);
+            PrepState prep = PrepWith(RunRules.PROMOTION_RANK - 1, RunRules.PROMOTION_RANK - 1);
+            OneTrainingShortOfTheNextRank(prep.Roster.Get(Bench(0)));
 
             prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview);
 
-            Assert.That(preview.RankAfter, Is.EqualTo(RunRules.PROMOTION_RANK), "4 + 11 XP fills rank 3's 10");
+            Assert.That(preview.RankAfter, Is.EqualTo(RunRules.PROMOTION_RANK));
             Assert.That(preview.UnlocksPromotion, Is.True);
             Assert.That(preview.Masters, Is.False);
         }
@@ -164,6 +171,8 @@ namespace Autobattler.Run.Tests
         {
             PrepState prep = PrepWith(RunRules.MASTERY_RANK - 1, RunRules.PROMOTION_RANK, RunRules.MASTERY_RANK - 1, RunRules.PROMOTION_RANK);
             prep.PromoteUnit(Bench(0), PromotionBranch.First);
+            OneTrainingShortOfTheNextRank(prep.Roster.Get(Bench(0)));
+            OneTrainingShortOfTheNextRank(prep.Roster.Get(Bench(2)));
 
             prep.CheckTrain(Bench(1), Bench(0), out TrainInfo promoted);
             prep.CheckTrain(Bench(3), Bench(2), out TrainInfo unpromoted);
@@ -172,7 +181,7 @@ namespace Autobattler.Run.Tests
             Assert.That(promoted.Masters, Is.True);
             Assert.That(promoted.UnlocksPromotion, Is.False);
             Assert.That(unpromoted.Masters, Is.False, "no branch to master");
-            Assert.That(unpromoted.UnlocksPromotion, Is.False, "it was already past rank 4");
+            Assert.That(unpromoted.UnlocksPromotion, Is.False, "it was already past the promotion level");
         }
 
         [Test]

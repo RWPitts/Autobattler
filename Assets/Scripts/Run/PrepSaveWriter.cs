@@ -11,8 +11,6 @@ namespace Autobattler.Run
             {
                 gold = prep.Gold,
                 randomState = randomState,
-                partyLevel = prep.Party.Level,
-                partyXp = prep.Party.Xp,
                 classes = WriteClasses(prep),
                 units = WriteUnits(prep.Roster),
                 retrainUsed = prep.RetrainUsed,
@@ -98,6 +96,7 @@ namespace Autobattler.Run
                 unitId = unit.Entry.Id,
                 rank = unit.Rank,
                 xp = unit.Xp,
+                joinRank = unit.JoinRank,
                 onBench = slot.IsBench,
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,

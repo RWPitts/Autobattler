@@ -381,14 +381,6 @@ namespace Autobattler.Run.Tests
             negativeGold.prep.gold = -1;
             AssertRefused(negativeGold);
 
-            RunSaveData badLevel = SavedAtFirstPrep();
-            badLevel.prep.partyLevel = 9;
-            AssertRefused(badLevel);
-
-            RunSaveData badXp = SavedAtFirstPrep();
-            badXp.prep.partyXp = 500;
-            AssertRefused(badXp);
-
             RunSaveData repeatedClass = SavedAtFirstPrep();
             repeatedClass.prep.classes = new[] { 0, 0, 1, 2, 3, 4 };
             AssertRefused(repeatedClass);

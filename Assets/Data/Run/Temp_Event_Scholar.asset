@@ -20,7 +20,5 @@ MonoBehaviour:
     effects:
     - kind: 0
       amount: -5
-    - kind: 2
-      amount: 6
   - textKey: event.temp_scholar.choice_1
     effects: []

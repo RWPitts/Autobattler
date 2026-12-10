@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Rolls for the Recruit dice: a face uniformly, then a tier by the party level's dice odds and a unit uniformly
+    /// Rolls for the Recruit dice: a face uniformly, then a tier by the Act's dice odds and a unit uniformly
     /// from the catalog units of the face's class at that tier. A tier the class has no units in falls back to the
     /// nearest stocked tier of that class, cheaper first.
     /// </summary>
@@ -49,16 +49,16 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// A unit of a class at a tier rolled by the party level's dice odds, raised by <paramref name="tierBonus"/> (a
+        /// A unit of a class at a tier rolled by the Act's dice odds, raised by <paramref name="tierBonus"/> (a
         /// Gilded face) up to the top tier; null when the class has no units.
         /// </summary>
-        public CatalogEntry RollUnit(UnitClass unitClass, int partyLevel, SeededRandom random, int tierBonus = 0)
+        public CatalogEntry RollUnit(UnitClass unitClass, int act, SeededRandom random, int tierBonus = 0)
         {
             int roll = random.NextInt(RunRules.PERCENT);
             int tier = 0;
-            while (tier < RunRules.TIERS - 1 && roll >= RunRules.DiceOddsPercent(partyLevel, tier + 1))
+            while (tier < RunRules.TIERS - 1 && roll >= RunRules.DiceOddsPercent(act, tier + 1))
             {
-                roll -= RunRules.DiceOddsPercent(partyLevel, tier + 1);
+                roll -= RunRules.DiceOddsPercent(act, tier + 1);
                 tier++;
             }
 

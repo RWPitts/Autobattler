@@ -273,7 +273,7 @@ namespace Autobattler.Run
                 return PrepResult.MaxRank;
             }
 
-            int gained = bonuses.TrainXp + source.TotalXp;
+            int gained = bonuses.TrainXp * RunRules.ActXpScale(RunRules.CURRENT_ACT) + source.EarnedXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
             PromotionBranch branchAfter = BranchAfterTraining(source, trained);
             bool unlocksPromotion = trained.Rank < bonuses.PromotionRank && rankAfter >= bonuses.PromotionRank && branchAfter == PromotionBranch.None;

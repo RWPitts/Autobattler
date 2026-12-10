@@ -34,7 +34,7 @@ namespace Autobattler.Run.Tests
         }
 
         /// <summary>The boons that change the least for a test that doesn't look at them, quietest first.</summary>
-        private static readonly BoonKind[] QUIET_BOONS = { BoonKind.Retrain, BoonKind.FieldForge, BoonKind.QuickStudy, BoonKind.Mentor };
+        private static readonly BoonKind[] QUIET_BOONS = { BoonKind.Retrain, BoonKind.FieldForge, BoonKind.Mentor };
 
         /// <summary>At a boon pick: takes the quietest boon on offer (<see cref="QUIET_BOONS"/>), rerolling once when none is, else the first card.</summary>
         public static void ChooseQuietBoon(RunState run)
@@ -116,7 +116,7 @@ namespace Autobattler.Run.Tests
                         ChooseFirstOpenEventChoice(run);
                         break;
                     case RunPhase.Camp:
-                        Assert.That(run.CampTrain(), Is.EqualTo(RunResult.Ok));
+                        Assert.That(run.CampChoicesMade.Count == 0 ? run.CampRest() : run.LeaveCamp(), Is.EqualTo(RunResult.Ok));
                         break;
                     default:
                         Assert.Fail("The run is over.");
@@ -196,13 +196,13 @@ namespace Autobattler.Run.Tests
             return Slot.Board(new Cell(column, row));
         }
 
-        /// <summary>Total XP earned: the XP of the levels passed plus the XP held.</summary>
-        public static int TotalXp(PartyLevel party)
+        /// <summary>Every owned unit's total XP (from level 1), added up.</summary>
+        public static int TotalXp(PrepState prep)
         {
-            int total = party.Xp;
-            for (int level = 1; level < party.Level; level++)
+            int total = 0;
+            foreach ((Slot _, OwnedUnit unit) in prep.Roster.Occupied())
             {
-                total += RunRules.XpToNext(level);
+                total += unit.TotalXp;
             }
 
             return total;
@@ -237,6 +237,18 @@ namespace Autobattler.Run.Tests
         /// where in it), take the first offer, buy every offer the gold allows, take the first open event choice,
         /// alternate the two camp choices (a Long Rest camp's second is the other one), and take a boon picked by the salt. It stops when the run ends.
         /// </summary>
+        /// <summary>A camp's first choice: forge the first unit it can at odd camps (rest if none), rest at even ones; then leave.</summary>
+        private static RunResult CampOnce(RunState run, int camp)
+        {
+            if (run.CampChoicesMade.Count > 0)
+            {
+                return run.LeaveCamp();
+            }
+
+            List<Slot> forgeable = run.ForgeChoices();
+            return camp % 2 == 1 && forgeable.Count > 0 ? run.CampForge(forgeable[0]) : run.CampRest();
+        }
+
         public static int PlayActions(RunState run, int actions, int salt = 0)
         {
             FightOutcome[] pattern = { FightOutcome.Win, FightOutcome.Win, FightOutcome.Loss, FightOutcome.Win, FightOutcome.Loss, FightOutcome.Win };
@@ -282,8 +294,8 @@ namespace Autobattler.Run.Tests
                         ChooseFirstOpenEventChoice(run);
                         break;
                     case RunPhase.Camp:
-                        bool rest = run.CampChoicesMade.Count == 0 ? camps++ % 2 == 0 : !run.CampChoicesMade.Contains(CampChoice.Rest);
-                        Assert.That(rest ? run.CampRest() : run.CampTrain(), Is.EqualTo(RunResult.Ok));
+                        camps += run.CampChoicesMade.Count == 0 ? 1 : 0;
+                        Assert.That(CampOnce(run, camps), Is.EqualTo(RunResult.Ok));
                         break;
                     case RunPhase.BoonPick:
                         Assert.That(run.ChooseBoon((played + salt) % run.BoonOffers.Count), Is.EqualTo(RunResult.Ok));

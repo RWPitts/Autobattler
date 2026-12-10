@@ -12,7 +12,6 @@ namespace Autobattler.Run
         InvalidCard,
         EmptyCard,
         EmptySlot,
-        MaxLevel,
         NotSameUnit,
         MaxRank,
 

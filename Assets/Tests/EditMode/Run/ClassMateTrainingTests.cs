@@ -25,6 +25,20 @@ namespace Autobattler.Run.Tests
             return prep;
         }
 
+        /// <summary>Promotes the copy in bench slot 1 and wins it enough fights on the board that training the target (one level below promotion) reaches the promotion level; returns the copy's slot.</summary>
+        private static Slot PromotedCopyWithEnoughEarnedXp(PrepState prep)
+        {
+            prep.PromoteUnit(Bench(1), PromotionBranch.Second);
+            MoveOk(prep, Bench(1), Board(3, 0));
+            int wins = UnitXp.ToNextRank(RunRules.PROMOTION_RANK - 1) - RunRules.TRAIN_XP;
+            for (int fight = 0; fight < wins; fight++)
+            {
+                prep.CompleteFight(FightOutcome.Win);
+            }
+
+            return Board(3, 0);
+        }
+
         [Test]
         public void AClassMateOfAnotherKindTrains()
         {
@@ -35,7 +49,7 @@ namespace Autobattler.Run.Tests
 
             OwnedUnit trained = prep.Roster.Get(Bench(0));
             Assert.That(trained.Entry.Id, Is.EqualTo(UnitId(prep, 0)), "the target keeps its own kind");
-            Assert.That(trained.Rank, Is.EqualTo(2), "4 XP is what rank 1 needs");
+            Assert.That(trained.Rank, Is.EqualTo(2), "5 XP is what level 1 needs");
             Assert.That(prep.Roster.Get(Bench(1)), Is.Null);
         }
 
@@ -54,25 +68,25 @@ namespace Autobattler.Run.Tests
         public void ABranchIsNotPassedAcrossKinds()
         {
             PrepState prep = NewPrep();
-            PrepWith(prep, Kind(prep), 3, ClassMate(prep), RunRules.PROMOTION_RANK);
-            prep.PromoteUnit(Bench(1), PromotionBranch.Second);
+            PrepWith(prep, Kind(prep), RunRules.PROMOTION_RANK - 1, ClassMate(prep), RunRules.PROMOTION_RANK);
+            Slot copy = PromotedCopyWithEnoughEarnedXp(prep);
 
-            prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview);
-            prep.TrainUnit(Bench(1), Bench(0));
+            prep.CheckTrain(copy, Bench(0), out TrainInfo preview);
+            prep.TrainUnit(copy, Bench(0));
 
             Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.None));
-            Assert.That(preview.UnlocksPromotion, Is.True, "it crosses rank 4 with no branch of its own");
+            Assert.That(preview.UnlocksPromotion, Is.True, "it crosses the promotion level with no branch of its own");
         }
 
         [Test]
         public void ABranchIsPassedWithinAKind()
         {
             PrepState prep = NewPrep();
-            PrepWith(prep, Kind(prep), 3, Kind(prep), RunRules.PROMOTION_RANK);
-            prep.PromoteUnit(Bench(1), PromotionBranch.Second);
+            PrepWith(prep, Kind(prep), RunRules.PROMOTION_RANK - 1, Kind(prep), RunRules.PROMOTION_RANK);
+            Slot copy = PromotedCopyWithEnoughEarnedXp(prep);
 
-            prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview);
-            prep.TrainUnit(Bench(1), Bench(0));
+            prep.CheckTrain(copy, Bench(0), out TrainInfo preview);
+            prep.TrainUnit(copy, Bench(0));
 
             Assert.That(prep.Roster.Get(Bench(0)).Branch, Is.EqualTo(PromotionBranch.Second));
             Assert.That(preview.UnlocksPromotion, Is.False, "it arrives with the copy's branch");

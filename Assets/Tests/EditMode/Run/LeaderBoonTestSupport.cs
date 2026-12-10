@@ -60,7 +60,7 @@ namespace Autobattler.Run.Tests
         {
             for (int face = keep; face < DiceTray.FACE_COUNT; face++)
             {
-                run.Prep.Dice.Place(FaceKind.Echo, face, run.Prep.Party.Level);
+                run.Prep.Dice.Place(FaceKind.Echo, face, run.Prep.Act);
             }
         }
 

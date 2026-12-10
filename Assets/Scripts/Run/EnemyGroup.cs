@@ -53,10 +53,10 @@ namespace Autobattler.Run
         /// <summary>The last floor of the group's stage.</summary>
         public int LastFloor => RunRules.LastFloorOfGroup(Kind, Stage);
 
-        /// <summary>The rank of one of the group's units on a floor.</summary>
+        /// <summary>The level of one of the group's units on a floor: its authored rank, never above <see cref="RunRules.EnemyLevelCap"/>.</summary>
         public int RankAt(EnemyPlacement placement, int floor)
         {
-            return placement.RankAt(floor, FirstFloor);
+            return Math.Min(placement.RankAt(floor, FirstFloor), RunRules.EnemyLevelCap(floor));
         }
 
         /// <summary>The units that have joined by a floor, in the group's order, cut to the first <see cref="RunRules.EnemyUnitLimit"/> of them.</summary>

@@ -89,12 +89,12 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AJoinersRankCountsFromTheFloorItJoinsOn()
         {
-            EnemyGroup group = EarlyGroup(Unit("paladin", 1, 0), Unit("wizard", 2, 1, joinOffset: 1, riseEvery: 1, riseStep: 1));
+            EnemyGroup group = EarlyGroup(Unit("paladin", 1, 0), Unit("wizard", 1, 1, joinOffset: 1, riseEvery: 1, riseStep: 1));
             EnemyPlacement joiner = group.Placements[1];
 
-            Assert.That(group.RankAt(joiner, 2), Is.EqualTo(2), "the rank it joins with");
-            Assert.That(group.RankAt(joiner, 3), Is.EqualTo(3));
-            Assert.That(group.RankAt(joiner, 4), Is.EqualTo(4));
+            Assert.That(group.RankAt(joiner, 2), Is.EqualTo(1), "the rank it joins with");
+            Assert.That(group.RankAt(joiner, 3), Is.EqualTo(2));
+            Assert.That(group.RankAt(joiner, 4), Is.EqualTo(3));
         }
 
         [Test]

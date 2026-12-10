@@ -325,7 +325,7 @@ namespace Autobattler.Run
                 return RunResult.InvalidChoice;
             }
 
-            Prep.Dice.CarveOnEachDie(unitClass, faces, Prep.Party.Level);
+            Prep.Dice.CarveOnEachDie(unitClass, faces, Prep.Act);
             Prep.NotifyUnitsChanged();
             Phase = RunPhase.ChooseStop;
             Changed();
@@ -741,7 +741,7 @@ namespace Autobattler.Run
 
             int index = facePlacement.Value;
             facePlacement = null;
-            Prep.Dice.Place(PlacingFaceOf(index), face, Prep.Party.Level);
+            Prep.Dice.Place(PlacingFaceOf(index), face, Prep.Act);
             Prep.NotifyUnitsChanged();
             if (Phase == RunPhase.Event)
             {
@@ -862,7 +862,7 @@ namespace Autobattler.Run
             }
 
             Prep.SpendGold(RunRules.GILD_COST);
-            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Party.Level);
+            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Act);
             Prep.NotifyUnitsChanged();
             Changed();
             return RunResult.Ok;
@@ -943,7 +943,7 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>An event choice's gold and hearts changes, XP, random unit and random gear (its face is placed apart).</summary>
+        /// <summary>An event choice's gold and hearts changes, random unit and random gear (its face is placed apart).</summary>
         private void ApplyEventChoice(EventChoice choice)
         {
             if (choice.GoldChange > 0)
@@ -958,11 +958,7 @@ namespace Autobattler.Run
             Hearts += choice.HeartsChange;
             foreach (EventEffect effect in choice.Effects)
             {
-                if (effect.Kind == EventEffectKind.Xp)
-                {
-                    Prep.AddXp(effect.Amount);
-                }
-                else if (effect.Kind == EventEffectKind.RandomUnit)
+                if (effect.Kind == EventEffectKind.RandomUnit)
                 {
                     GiveRandomUnit(effect.Amount);
                 }
@@ -1001,20 +997,6 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>At a camp: take party XP instead.</summary>
-        public RunResult CampTrain()
-        {
-            RunResult check = CheckCampChoice(CampChoice.Train);
-            if (check != RunResult.Ok)
-            {
-                return check;
-            }
-
-            Prep.AddXp(RunRules.CAMP_XP);
-            EndCampChoice(CampChoice.Train);
-            return RunResult.Ok;
-        }
-
         /// <summary>
         /// At a camp: carve two different faces of the Recruit dice (0 to 17) into one of the run's classes for
         /// good. Neither face may be that class already. It shows from the next prep.
@@ -1032,7 +1014,7 @@ namespace Autobattler.Run
                 return RunResult.InvalidChoice;
             }
 
-            Prep.Dice.Carve(unitClass, faceA, faceB, Prep.Party.Level);
+            Prep.Dice.Carve(unitClass, faceA, faceB, Prep.Act);
             Prep.NotifyUnitsChanged();
             EndCampChoice(CampChoice.Carve);
             return RunResult.Ok;
@@ -1149,7 +1131,7 @@ namespace Autobattler.Run
             MapStop stop = Map.Stop(id);
             if (stop.GroupId == OpeningTutorial.RECRUIT_GROUP)
             {
-                Prep.Dice.SetFirstRecruit(content.Units.Find(OpeningTutorial.RECRUIT_ID), Prep.Party.Level);
+                Prep.Dice.SetFirstRecruit(content.Units.Find(OpeningTutorial.RECRUIT_ID), Prep.Act);
             }
 
             switch (stop.Type)
@@ -1300,7 +1282,7 @@ namespace Autobattler.Run
             CatalogEntry unit = offerRoller.RandomUnit(rewardRandom);
             if (unit != null)
             {
-                int recruitRank = Math.Min(RunRules.RewardRecruitRank(rank, Prep.Party.Level) + Prep.Bonuses.RecruitRankBonus, SimulationRules.MAX_RANK);
+                int recruitRank = Math.Min(RunRules.RewardRecruitRank(rank, Prep.Act) + Prep.Bonuses.RecruitRankBonus, SimulationRules.MAX_RANK);
                 Prep.AcquireUnit(unit, recruitRank, 0);
             }
         }
@@ -1316,7 +1298,7 @@ namespace Autobattler.Run
 
         private void PlaceGildedPathFace(int face)
         {
-            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Party.Level);
+            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Act);
             gildedPathLeft--;
             Prep.NotifyUnitsChanged();
             Changed();

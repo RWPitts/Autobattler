@@ -63,10 +63,6 @@
                         <ui:Label name="camp-rest-title" class="camp-option-title" picking-mode="Ignore" />
                         <ui:Label name="camp-rest-desc" class="camp-option-desc" picking-mode="Ignore" />
                     </ui:Button>
-                    <ui:Button name="camp-train" class="camp-option">
-                        <ui:Label name="camp-train-title" class="camp-option-title" picking-mode="Ignore" />
-                        <ui:Label name="camp-train-desc" class="camp-option-desc" picking-mode="Ignore" />
-                    </ui:Button>
                     <ui:Button name="camp-carve" class="camp-option">
                         <ui:Label name="camp-carve-title" class="camp-option-title" picking-mode="Ignore" />
                         <ui:Label name="camp-carve-desc" class="camp-option-desc" picking-mode="Ignore" />

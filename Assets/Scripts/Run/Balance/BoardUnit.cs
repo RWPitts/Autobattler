@@ -5,7 +5,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// One unit of a reference board: a catalog unit at a rank, and the training copies recruited for it (each is worth
-    /// <see cref="RunRules.TRAIN_XP"/> XP).
+    /// <see cref="RunRules.TRAIN_XP"/> XP times the Act's XP scale; a fresh copy has earned nothing yet).
     /// </summary>
     public readonly struct BoardUnit
     {
@@ -35,10 +35,12 @@ namespace Autobattler.Run
         /// <summary>What the unit stands for: its tier for the unit and again for every training copy.</summary>
         public int TierPoints => Entry.Tier * (1 + Copies);
 
-        /// <summary>A unit that has earned some XP in fights and been trained with copies: its rank follows from all of that XP.</summary>
+        /// <summary>A unit that joined at the Act's starting level, earned some XP in fights and was trained with copies: its rank follows from all of that XP.</summary>
         public static BoardUnit Trained(CatalogEntry entry, int copies, int fightXp)
         {
-            return new BoardUnit(entry, UnitXp.RankFor(fightXp + copies * RunRules.TRAIN_XP), copies);
+            int act = RunRules.CURRENT_ACT;
+            int xp = fightXp + copies * RunRules.TRAIN_XP * RunRules.ActXpScale(act);
+            return new BoardUnit(entry, UnitXp.Advance(RunRules.ActStartingLevel(act), 0, xp).Rank, copies);
         }
     }
 }

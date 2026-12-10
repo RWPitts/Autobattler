@@ -39,8 +39,9 @@ namespace Autobattler.Tests
         public void TrainingIntoPromotionRankSaysItPromotes()
         {
             PrepState prep = PrepWith(RunRules.PROMOTION_RANK - 1, RunRules.PROMOTION_RANK - 1);
+            Slot trained = OneTrainingShortOfTheNextRank(prep);
 
-            prep.CheckTrain(Slot.Bench(1), Slot.Bench(0), out TrainInfo preview);
+            prep.CheckTrain(Slot.Bench(1), trained, out TrainInfo preview);
 
             Assert.AreEqual("promotion.ui.preview_promotes", PromotionCards.TrainNoteKey(preview));
         }
@@ -50,8 +51,9 @@ namespace Autobattler.Tests
         {
             PrepState prep = PrepWith(RunRules.MASTERY_RANK - 1, RunRules.PROMOTION_RANK);
             prep.PromoteUnit(Slot.Bench(0), PromotionBranch.First);
+            Slot trained = OneTrainingShortOfTheNextRank(prep);
 
-            prep.CheckTrain(Slot.Bench(1), Slot.Bench(0), out TrainInfo preview);
+            prep.CheckTrain(Slot.Bench(1), trained, out TrainInfo preview);
 
             Assert.AreEqual("promotion.ui.preview_masters", PromotionCards.TrainNoteKey(preview));
         }
@@ -107,6 +109,24 @@ namespace Autobattler.Tests
             }
 
             return prep;
+        }
+
+        /// <summary>
+        /// Moves the first bench unit onto the board and wins fights until one training is all it needs for its next
+        /// rank (a copy that joined at its rank brings no XP of its own); returns its slot.
+        /// </summary>
+        private static Slot OneTrainingShortOfTheNextRank(PrepState prep)
+        {
+            Slot board = Slot.Board(new Cell(3, 0));
+            Assert.AreEqual(PrepResult.Ok, prep.MoveUnit(Slot.Bench(0), board));
+            int scale = RunRules.ActXpScale(prep.Act);
+            int wins = (UnitXp.ToNextRank(prep.Roster.Get(board).Rank) - RunRules.TRAIN_XP * scale) / (RunRules.WIN_UNIT_XP * scale);
+            for (int fight = 0; fight < wins; fight++)
+            {
+                prep.CompleteFight(FightOutcome.Win);
+            }
+
+            return board;
         }
 
         private sealed class MemoryStorage : ISettingsStorage
