@@ -15,7 +15,7 @@ namespace Autobattler.Simulation
             {
                 if (unit.Ability != null && unit.Ability.HasTrigger(AbilityTrigger.FightStart))
                 {
-                    unit.FillMana();
+                    unit.FillMana(state.Tick);
                 }
             }
         }
@@ -33,7 +33,7 @@ namespace Autobattler.Simulation
                 bool wasNextToIt = BattleGrid.Distance(unit.Cell, fallen.Cell) <= 1;
                 if (unit.Ability.HasTrigger(AbilityTrigger.AllyFalls) || (unit.Ability.HasTrigger(AbilityTrigger.AdjacentAllyFalls) && wasNextToIt))
                 {
-                    unit.FillMana();
+                    unit.FillMana(state.Tick);
                 }
             }
         }
@@ -45,7 +45,7 @@ namespace Autobattler.Simulation
                 if (unit.IsAlive && unit.Hp > 0 && unit.Ability != null)
                 {
                     CheckTrigger(state, unit);
-                    CheckRecast(unit);
+                    CheckRecast(state, unit);
                 }
 
                 unit.RecastWatch = null;
@@ -57,12 +57,12 @@ namespace Autobattler.Simulation
             AbilityDefinition ability = unit.Ability;
             if (ability.HasTrigger(AbilityTrigger.EnemyReachesBackRow) && unit.BackRowWatch.SeeNewArrivals(state, unit.Team))
             {
-                unit.FillMana();
+                unit.FillMana(state.Tick);
             }
 
             if (ability.HasTrigger(AbilityTrigger.FirstBelowHalfHp))
             {
-                CheckBelowHalfHp(unit);
+                CheckBelowHalfHp(state, unit);
             }
 
             bool eachEnemy = ability.HasTrigger(AbilityTrigger.EachEnemyAdjacent);
@@ -73,12 +73,12 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Fills the mana the first time in the fight the unit's HP is below half.</summary>
-        private static void CheckBelowHalfHp(BattleUnit unit)
+        private static void CheckBelowHalfHp(BattleState state, BattleUnit unit)
         {
             if (!unit.HasDroppedBelowHalfHp && unit.Hp * 2 < unit.MaxHp)
             {
                 unit.HasDroppedBelowHalfHp = true;
-                unit.FillMana();
+                unit.FillMana(state.Tick);
             }
         }
 
@@ -95,16 +95,16 @@ namespace Autobattler.Simulation
 
             if (fired)
             {
-                unit.FillMana();
+                unit.FillMana(state.Tick);
             }
         }
 
-        private static void CheckRecast(BattleUnit unit)
+        private static void CheckRecast(BattleState state, BattleUnit unit)
         {
             BattleUnit target = unit.RecastWatch;
             if (target != null && target.Hp <= 0)
             {
-                unit.FillMana();
+                unit.FillMana(state.Tick);
                 unit.IsRecastReady = true;
             }
         }

@@ -124,6 +124,9 @@ namespace Autobattler.Run
                     case AbilityEffectKind.DrainMana:
                         parts.Add("drain mana" + AreaText(effect));
                         break;
+                    case AbilityEffectKind.ManaBlock:
+                        parts.Add("mana block " + effect.Amount + AreaText(effect));
+                        break;
                     case AbilityEffectKind.Arc:
                         parts.Add("arc " + effect.Amount + " magic");
                         break;

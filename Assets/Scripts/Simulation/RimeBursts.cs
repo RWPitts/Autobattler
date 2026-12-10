@@ -73,19 +73,15 @@ namespace Autobattler.Simulation
         private static void Freeze(BattleState state, BattleUnit unit, BattleUnit enemy)
         {
             const int FREEZE = SimulationRules.RIME_BURST_FREEZE_TICKS;
-            enemy.Status.Apply(StatusKind.Freeze, state.Tick, FREEZE);
-            state.Emit(BattleEvent.StatusApplied(state.Tick, enemy.Id, unit.Id, StatusKind.Freeze, FREEZE));
-
-            if (unit.Definition.Passive == UnitPassive.Shatter)
+            bool frozen = Immunities.TryApplyNow(state, unit, enemy, StatusKind.Freeze, FREEZE);
+            if (frozen && unit.Definition.Passive == UnitPassive.Shatter)
             {
                 enemy.ShatterLastTick = state.Tick + FREEZE;
             }
 
             if (unit.Definition.Passive == UnitPassive.Hoarfrost)
             {
-                const int ROOT = FREEZE + SimulationRules.HOARFROST_ROOT_TICKS;
-                enemy.Status.Apply(StatusKind.Root, state.Tick, ROOT);
-                state.Emit(BattleEvent.StatusApplied(state.Tick, enemy.Id, unit.Id, StatusKind.Root, ROOT));
+                Immunities.TryApplyNow(state, unit, enemy, StatusKind.Root, FREEZE + SimulationRules.HOARFROST_ROOT_TICKS);
             }
         }
 

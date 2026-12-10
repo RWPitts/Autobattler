@@ -73,6 +73,25 @@ MonoBehaviour:
       lineKey: ability.line.rally
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.steadfast_line.name
+      targeting: 7
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 3
+      riderAmount: 3
+      lineKey: ability.line.steadfast_line
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.bunched
   secondPromotion:
     move:
@@ -107,6 +126,25 @@ MonoBehaviour:
       rider: 1
       riderAmount: 20
       lineKey: ability.line.retribution
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.spear_wall.name
+      targeting: 8
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 140
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 4
+      riderAmount: 0
+      lineKey: ability.line.spear_wall
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.stacked_lane

@@ -138,6 +138,12 @@ namespace Autobattler.Simulation
         Spotter,
 
         /// <summary>Spotter, and each shot also hits the enemy behind its target in that lane.</summary>
-        PiercingShot
+        PiercingShot,
+
+        /// <summary>A treant's: the first enemy that comes next to it is rooted for a while (Snaring Saplings).</summary>
+        SnaringRoots,
+
+        /// <summary>Guard, and when it falls every ally in its lane heals a share of its own max HP (Heartwood's oak).</summary>
+        Heartwood
     }
 }

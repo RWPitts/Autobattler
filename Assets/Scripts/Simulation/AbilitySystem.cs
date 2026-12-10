@@ -164,6 +164,9 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.Arc:
                         Arc(caster, lastHit, effect, lifesteal);
                         break;
+                    case AbilityEffectKind.ManaBlock:
+                        AddStatus(caster, target, effect, StatusKind.ManaBlock);
+                        break;
                 }
             }
         }

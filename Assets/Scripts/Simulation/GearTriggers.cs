@@ -146,6 +146,7 @@ namespace Autobattler.Simulation
             switch (passive)
             {
                 case UnitPassive.Guard:
+                case UnitPassive.Heartwood:
                 case UnitPassive.Sentinel:
                 case UnitPassive.Warden:
                 case UnitPassive.Bulwark:

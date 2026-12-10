@@ -28,8 +28,7 @@ namespace Autobattler.Simulation
             }
 
             target.ChillsInARow = 0;
-            target.Status.Apply(StatusKind.Freeze, state.Tick, TraitRules.FROSTBORN_FREEZE_TICKS);
-            state.Emit(BattleEvent.StatusApplied(state.Tick, target.Id, chiller.Id, StatusKind.Freeze, TraitRules.FROSTBORN_FREEZE_TICKS));
+            Immunities.TryApplyNow(state, chiller, target, StatusKind.Freeze, TraitRules.FROSTBORN_FREEZE_TICKS);
         }
     }
 }

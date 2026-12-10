@@ -575,6 +575,8 @@ namespace Autobattler
                 case StatusKind.SpeedBurst:
                 case StatusKind.Curse:
                 case StatusKind.Stealth:
+                case StatusKind.ManaBlock:
+                case StatusKind.HoldOn:
                     return;
                 default:
                     isRooted = active;

@@ -73,6 +73,25 @@ MonoBehaviour:
       lineKey: ability.line.second_wind
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.smite.name
+      targeting: 1
+      effects:
+      - kind: 1
+        damageType: 0
+        amount: 160
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 7
+      riderAmount: 0
+      lineKey: ability.line.smite
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.bunched
   secondPromotion:
     move:
@@ -107,6 +126,25 @@ MonoBehaviour:
       rider: 2
       riderAmount: 0
       lineKey: ability.line.quickening
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.hold_on.name
+      targeting: 8
+      effects:
+      - kind: 1
+        damageType: 0
+        amount: 160
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 8
+      riderAmount: 30
+      lineKey: ability.line.hold_on
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.stacked_lane

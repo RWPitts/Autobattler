@@ -75,6 +75,25 @@ MonoBehaviour:
       lineKey: ability.line.briar_treant
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.snaring_saplings.name
+      targeting: 4
+      effects:
+      - kind: 8
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 11400000, guid: 6f0d3e24266441b88039d80f3bd02646, type: 2}
+      trigger: 3
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.snaring_saplings
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.flanks
   secondPromotion:
     move:
@@ -109,6 +128,25 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.elder_oak
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.heartwood.name
+      targeting: 4
+      effects:
+      - kind: 8
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 11400000, guid: a0c827eaa83e494e9644574018c51426, type: 2}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 0
+      riderAmount: 0
+      lineKey: ability.line.heartwood
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.stacked_lane

@@ -1,0 +1,85 @@
+namespace Autobattler.Simulation
+{
+    /// <summary>
+    /// Which effects a unit is immune to right now, from every source (a Steadfast Line shield so far), and the gate statuses
+    /// and pushes pass through. A blocked status or push lands with no event; <see cref="ClearImmuneStatuses"/> ends the
+    /// statuses a unit already had when it became immune.
+    /// </summary>
+    internal static class Immunities
+    {
+        private static readonly StatusKind[] BLOCKABLE = { StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Charm };
+
+        /// <summary>Every effect the unit is immune to at this tick.</summary>
+        public static Immunity Of(BattleState state, BattleUnit unit)
+        {
+            return ShieldRiders.ImmunityHeld(unit);
+        }
+
+        public static bool BlocksStatus(BattleState state, BattleUnit unit, StatusKind kind)
+        {
+            Immunity covered = ForStatus(kind);
+            return covered != Immunity.None && (Of(state, unit) & covered) != 0;
+        }
+
+        public static bool BlocksPush(BattleState state, BattleUnit unit)
+        {
+            return (Of(state, unit) & Immunity.Push) != 0;
+        }
+
+        /// <summary>Applies a status at once (not through the tick's queue), unless the target is immune to it; true if it landed.</summary>
+        public static bool TryApplyNow(BattleState state, BattleUnit source, BattleUnit target, StatusKind kind, int ticks)
+        {
+            if (BlocksStatus(state, target, kind))
+            {
+                return false;
+            }
+
+            target.Status.Apply(kind, state.Tick, ticks);
+            state.Emit(BattleEvent.StatusApplied(state.Tick, target.Id, source.Id, kind, ticks));
+            return true;
+        }
+
+        /// <summary>Ends, with a StatusEnded event, each status a living unit has that it is now immune to.</summary>
+        public static void ClearImmuneStatuses(BattleState state)
+        {
+            foreach (BattleUnit unit in state.Units)
+            {
+                if (!unit.IsAlive || unit.Hp <= 0)
+                {
+                    continue;
+                }
+
+                Immunity immunity = Of(state, unit);
+                if (immunity == Immunity.None)
+                {
+                    continue;
+                }
+
+                foreach (StatusKind kind in BLOCKABLE)
+                {
+                    if ((immunity & ForStatus(kind)) != 0)
+                    {
+                        Cleanse.EndStatus(state, unit, kind);
+                    }
+                }
+            }
+        }
+
+        private static Immunity ForStatus(StatusKind kind)
+        {
+            switch (kind)
+            {
+                case StatusKind.Stun:
+                    return Immunity.Stun;
+                case StatusKind.Root:
+                    return Immunity.Root;
+                case StatusKind.Freeze:
+                    return Immunity.Freeze;
+                case StatusKind.Charm:
+                    return Immunity.Charm;
+                default:
+                    return Immunity.None;
+            }
+        }
+    }
+}

@@ -97,6 +97,10 @@ namespace Autobattler.Simulation
         public const int SHATTER_MULTIPLIER = 2;
         public const int LIGHT_FINGERS_EVERY = 3;
 
+        /// <summary>The level-14 treants (Grove Keeper): a Snaring Roots treant's root, in ticks (2 s), and the percent of its own max HP each ally in a fallen Heartwood oak's lane heals.</summary>
+        public const int SNARING_ROOT_TICKS = 40;
+        public const int HEARTWOOD_HEAL_PERCENT = 20;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

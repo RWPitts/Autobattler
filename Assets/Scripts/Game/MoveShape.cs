@@ -95,6 +95,7 @@ namespace Autobattler
                 case AbilityEffectKind.Chill:
                 case AbilityEffectKind.Burn:
                 case AbilityEffectKind.DrainMana:
+                case AbilityEffectKind.ManaBlock:
                     if (effect.Area == AbilityArea.AroundCaster)
                     {
                         AddAround(cells, caster.Cell, effect.Radius, null);
@@ -136,6 +137,7 @@ namespace Autobattler
             switch (passive)
             {
                 case UnitPassive.Guard:
+                case UnitPassive.Heartwood:
                     AddGuarded(cells, caster, true);
                     break;
                 case UnitPassive.Bulwark:

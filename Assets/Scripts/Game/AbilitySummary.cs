@@ -38,15 +38,15 @@ namespace Autobattler
         /// <summary>
         /// One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, a push's
         /// cells, a lifesteal's percent, a burn's damage per second at the unit's rank, 0 for a leap, swap or mana drain; then
-        /// the shield-break stun's seconds, for a move with that rider.
+        /// the rider's number, for a move whose rider has one (see <see cref="RiderArgument"/>).
         /// </summary>
         private static object[] LineArguments(AbilityDefinition ability, int rank)
         {
-            bool hasRiderNumber = ability.Rider == AbilityRider.ShieldBreakStun;
-            var arguments = new object[ability.Effects.Count + (hasRiderNumber ? 1 : 0)];
-            if (hasRiderNumber)
+            object riderArgument = RiderArgument(ability, rank);
+            var arguments = new object[ability.Effects.Count + (riderArgument != null ? 1 : 0)];
+            if (riderArgument != null)
             {
-                arguments[arguments.Length - 1] = Seconds(ability.RiderAmount);
+                arguments[arguments.Length - 1] = riderArgument;
             }
 
             for (int i = 0; i < ability.Effects.Count; i++)
@@ -59,6 +59,7 @@ namespace Autobattler
                     case AbilityEffectKind.Hex:
                     case AbilityEffectKind.Charm:
                     case AbilityEffectKind.Chill:
+                    case AbilityEffectKind.ManaBlock:
                         arguments[i] = Seconds(effect.Amount);
                         break;
                     case AbilityEffectKind.Summon:
@@ -80,6 +81,25 @@ namespace Autobattler
             }
 
             return arguments;
+        }
+
+        /// <summary>
+        /// The rider's number on a move's line: the seconds of a shield-break stun, a shield's charm or Hold On, or a Spear Wall's
+        /// Thorns damage at the unit's rank; null for a rider with no number.
+        /// </summary>
+        private static object RiderArgument(AbilityDefinition ability, int rank)
+        {
+            switch (ability.Rider)
+            {
+                case AbilityRider.ShieldBreakStun:
+                case AbilityRider.ShieldCharm:
+                case AbilityRider.HoldOn:
+                    return Seconds(ability.RiderAmount);
+                case AbilityRider.ShieldThorns:
+                    return SimulationRules.ScaleByRank(TraitRules.DRUID_THORNBUSH_THORNS, rank);
+                default:
+                    return null;
+            }
         }
 
         /// <summary>The text key of the name of the unit's one move (its ability, or failing that its passive), or null when it has none.</summary>
@@ -155,6 +175,8 @@ namespace Autobattler
                     return Fill(text("ability.effect.arc"), scaled);
                 case AbilityEffectKind.Lifesteal:
                     return Fill(text("ability.effect.lifesteal"), effect.Amount);
+                case AbilityEffectKind.ManaBlock:
+                    return Fill(text("ability.effect.mana_block"), Seconds(effect.Amount));
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
             }

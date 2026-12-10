@@ -11,7 +11,9 @@ namespace Autobattler.Simulation
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. The origin traits act there too: a
     /// Feyborn unit may ignore the hit and a hit chills (Frostborn) or burns (Emberborn). The class
     /// traits change a hit's base damage when it is queued (see <see cref="ClassDamage"/>), a Rogue's killing blow stealths it, and
-    /// a Cleric's move overflow shields (see <see cref="ClericGrace"/>).
+    /// a Cleric's move overflow shields (see <see cref="ClericGrace"/>). A move's heal and the shield a unit holds carry their
+    /// giver's rider (see <see cref="HealRiders"/> and <see cref="ShieldRiders"/>), and an immune unit ignores the statuses and
+    /// pushes it is immune to (see <see cref="Immunities"/>).
     /// </summary>
     internal sealed class PendingEffects
     {
@@ -200,6 +202,7 @@ namespace Autobattler.Simulation
             }
 
             int amount = isHit ? HitPassives.Shatter(state, victim, entry.Amount) : entry.Amount;
+            AbilityRider shieldRider = isHit ? ShieldRiders.Held(victim) : AbilityRider.None;
 
             BattleUnit guard = isHit ? PassiveRules.FindGuard(state, victim) : null;
             int guardShare = guard != null ? amount / SimulationRules.GUARD_SHARE_DIVISOR : 0;
@@ -219,8 +222,9 @@ namespace Autobattler.Simulation
 
             if (isHit)
             {
-                ReturnThorns(entry);
+                ReturnThorns(entry, shieldRider);
                 HitPassives.AfterHit(state, this, entry.Source, victim);
+                ShieldRiders.AfterHit(this, entry.Source, victim, shieldRider);
                 if (amount > 0)
                 {
                     FrostbornChill.OnHit(state, this, entry.Source, victim);
@@ -238,8 +242,8 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Hurts one unit: its shield takes what it can, then HP; a ready Death Ward (or Undying Rage) turns a fatal blow into 1 HP
-        /// and a heal.
+        /// Hurts one unit: its shield takes what it can, then HP; Hold On turns a fatal blow into 1 HP, else a ready Death Ward (or
+        /// Undying Rage) turns it into 1 HP and a heal.
         /// </summary>
         private void Hurt(DamageEntry entry, BattleUnit target, int amount)
         {
@@ -247,8 +251,9 @@ namespace Autobattler.Simulation
             int lostHp = amount - absorbed;
 
             bool wouldFall = lostHp > 0 && target.Hp > 0 && target.Hp - lostHp <= 0;
-            BattleUnit ward = wouldFall ? DeathWards.TrySpend(state, target) : null;
-            if (ward != null)
+            bool holdsOn = wouldFall && target.Status.IsActive(StatusKind.HoldOn, state.Tick);
+            BattleUnit ward = wouldFall && !holdsOn ? DeathWards.TrySpend(state, target) : null;
+            if (holdsOn || ward != null)
             {
                 lostHp = target.Hp - 1;
             }
@@ -257,7 +262,7 @@ namespace Autobattler.Simulation
             target.Hp -= lostHp;
             if (!entry.IsPulse && !entry.IsSplash)
             {
-                target.GainMana(SimulationRules.MANA_PER_HIT);
+                target.GainMana(SimulationRules.MANA_PER_HIT, state.Tick);
             }
 
             state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
@@ -363,14 +368,14 @@ namespace Autobattler.Simulation
         /// <summary>
         /// Each pushed unit still standing moves its rows away from its pusher's side (back: a team B unit toward higher rows, a
         /// team A unit toward lower ones; a pull goes the other way), one cell at a time while the next cell is on the board and
-        /// empty. A charging Raider is not pushed. The move is announced like a step.
+        /// empty. A charging Raider, or a unit immune to pushes, is not pushed. The move is announced like a step.
         /// </summary>
         private void ApplyPushes()
         {
             foreach (PushEntry entry in pushes)
             {
                 BattleUnit target = entry.Target;
-                if (!target.IsAlive || target.Hp <= 0 || target.IsCharging)
+                if (!target.IsAlive || target.Hp <= 0 || target.IsCharging || Immunities.BlocksPush(state, target))
                 {
                     continue;
                 }
@@ -400,13 +405,21 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// A melee attacker whose basic attack hit a unit with Thorns (its own, or a Thicket's next to it) takes the thorns damage: a
-        /// fixed amount, which nothing mitigates. A Bramble Hide's Thorns hit every attacker, ranged attacks and moves included.
+        /// A melee attacker whose basic attack hit a unit with Thorns (its own, a Thicket's next to it, or a Spear Wall shield's it held
+        /// as the hit landed) takes the thorns damage: a fixed amount, which nothing mitigates. A Bramble Hide's Thorns hit every
+        /// attacker, ranged attacks and moves included.
         /// </summary>
-        private void ReturnThorns(DamageEntry entry)
+        private void ReturnThorns(DamageEntry entry, AbilityRider shieldRider)
         {
             BattleUnit thorns = HitPassives.FindThorns(state, entry.Victim);
-            if (thorns == null || thorns.PassiveAmount <= 0)
+            int amount = thorns?.PassiveAmount ?? 0;
+            if (thorns == null && shieldRider == AbilityRider.ShieldThorns && entry.Victim.IsAlive)
+            {
+                thorns = entry.Victim;
+                amount = ShieldRiders.ThornsOf(entry.Victim.ShieldGiver);
+            }
+
+            if (amount <= 0)
             {
                 return;
             }
@@ -414,7 +427,7 @@ namespace Autobattler.Simulation
             bool isMeleeAttack = entry.IsBasicAttack && entry.Source.Definition.AttackRange == 1;
             if (isMeleeAttack || PassiveFamily.ThornsHitEveryAttacker(thorns.Definition.Passive))
             {
-                damages.Add(new DamageEntry(thorns, entry.Source, thorns.PassiveAmount, false, DamageType.Physical, false, false, true, false, false, false));
+                damages.Add(new DamageEntry(thorns, entry.Source, amount, false, DamageType.Physical, false, false, true, false, false, false));
             }
         }
 
@@ -462,21 +475,11 @@ namespace Autobattler.Simulation
                 if (entry.IsMove)
                 {
                     ClericGrace.OnMoveOverflow(state, this, entry.Source, entry.Target, overflow);
-                    Quicken(entry);
+                    HealRiders.OnMoveHeal(state, this, entry.Source, entry.Target, overflow);
                 }
             }
 
             heals.Clear();
-        }
-
-        /// <summary>A move with the Quickening rider hastes the living ally it healed; the haste lands with the tick's statuses.</summary>
-        private void Quicken(HealEntry entry)
-        {
-            AbilityDefinition ability = entry.Source.Ability;
-            if (entry.Target.Hp > 0 && entry.Target.Team == entry.Source.Team && ability != null && ability.Rider == AbilityRider.Quickening)
-            {
-                AddStatus(entry.Source, entry.Target, StatusKind.Haste, SimulationRules.QUICKENING_HASTE_TICKS);
-            }
         }
 
         /// <summary>Healing a unit receives: halved once while it is poisoned, withered or under a healing cut. Shields are not healing and are never halved.</summary>
@@ -496,6 +499,7 @@ namespace Autobattler.Simulation
 
                 entry.Target.AddShield(entry.Amount, state.Tick, entry.Source);
                 state.Emit(BattleEvent.ShieldApplied(state.Tick, entry.Target.Id, entry.Source.Id, entry.Amount));
+                ShieldRiders.OnShieldLanded(state, entry.Source, entry.Target);
             }
 
             shields.Clear();
@@ -514,7 +518,7 @@ namespace Autobattler.Simulation
 
             foreach (StatusEntry entry in statuses)
             {
-                if (entry.Target.Hp <= 0)
+                if (entry.Target.Hp <= 0 || Immunities.BlocksStatus(state, entry.Target, entry.Kind))
                 {
                     continue;
                 }

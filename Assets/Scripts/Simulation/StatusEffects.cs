@@ -45,6 +45,18 @@ namespace Autobattler.Simulation
             lastActiveTicks[index] = Math.Max(lastActiveTicks[index], tick + ticks);
         }
 
+        /// <summary>Clears the status at once (a cleanse or an immunity) and returns true if it was active.</summary>
+        public bool End(StatusKind kind, int tick)
+        {
+            if (!IsActive(kind, tick))
+            {
+                return false;
+            }
+
+            lastActiveTicks[(int)kind] = INACTIVE;
+            return true;
+        }
+
         /// <summary>Clears the status and returns true if it wears off at the end of this tick.</summary>
         public bool EndIfExpired(StatusKind kind, int tick)
         {

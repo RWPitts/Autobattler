@@ -89,7 +89,11 @@ namespace Autobattler.Simulation
         /// <summary>If the cast's target falls, the caster's mana fills once so it casts again; that recast does not recast.</summary>
         public bool RecastOnKill { get; private set; }
 
-        /// <summary>An extra rule the move carries; <see cref="RiderAmount"/> is its number (ticks of stun for <see cref="AbilityRider.ShieldBreakStun"/>).</summary>
+        /// <summary>
+        /// An extra rule the move carries; <see cref="RiderAmount"/> is its number: ticks for <see cref="AbilityRider.ShieldBreakStun"/>,
+        /// <see cref="AbilityRider.ShieldCharm"/> and <see cref="AbilityRider.HoldOn"/>, the <see cref="Immunity"/> set for
+        /// <see cref="AbilityRider.ShieldImmunity"/>.
+        /// </summary>
         public AbilityRider Rider { get; private set; }
 
         public int RiderAmount { get; private set; }
@@ -126,15 +130,21 @@ namespace Autobattler.Simulation
 
         public AbilityDefinition WithRider(AbilityRider rider, int amount)
         {
-            if (rider == AbilityRider.ShieldBreakStun && amount <= 0)
+            if (NeedsAmount(rider) && amount <= 0)
             {
-                throw new ArgumentOutOfRangeException(nameof(amount), "A shield-break stun needs its ticks.");
+                throw new ArgumentOutOfRangeException(nameof(amount), rider + " needs its ticks or immunity set.");
             }
 
             AbilityDefinition copy = Copy();
             copy.Rider = rider;
             copy.RiderAmount = rider == AbilityRider.None ? 0 : amount;
             return copy;
+        }
+
+        /// <summary>True for the riders whose amount is their number: ticks, or an immunity set.</summary>
+        public static bool NeedsAmount(AbilityRider rider)
+        {
+            return rider == AbilityRider.ShieldBreakStun || rider == AbilityRider.ShieldCharm || rider == AbilityRider.HoldOn || rider == AbilityRider.ShieldImmunity;
         }
 
         public AbilityDefinition WithLineKey(string lineKey)
@@ -178,6 +188,7 @@ namespace Autobattler.Simulation
                 case AbilityEffectKind.Chill:
                 case AbilityEffectKind.Burn:
                 case AbilityEffectKind.DrainMana:
+                case AbilityEffectKind.ManaBlock:
                     return true;
                 default:
                     return false;

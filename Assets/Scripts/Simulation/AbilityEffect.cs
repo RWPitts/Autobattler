@@ -20,11 +20,12 @@ namespace Autobattler.Simulation
         Burn,
         DrainMana,
         Arc,
-        Lifesteal
+        Lifesteal,
+        ManaBlock
     }
 
     /// <summary>
-    /// Which enemies an area effect (damage, stun, root, hex, poison, push, charm, chill, burn, mana drain) reaches around the
+    /// Which enemies an area effect (damage, stun, root, hex, poison, push, charm, chill, burn, mana drain, mana block) reaches around the
     /// target it is cast on. New values go at the end: unit assets store the number.
     /// </summary>
     public enum AbilityArea
@@ -61,7 +62,7 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// Damage, healing, shield, poison-pulse or arc strength for those effects, as the rank 1 amount (the caster's rank scales
-        /// it like attack damage); the duration in ticks for stun, root, hex, charm and chill (which ranks do not scale); the
+        /// it like attack damage); the duration in ticks for stun, root, hex, charm, chill and mana block (which ranks do not scale); the
         /// cells of a push (positive pushes back, away from the caster's side; negative pulls forward); the percent of the
         /// move's damage a lifesteal heals. Unused by a leap, swap, summon, burn and mana drain.
         /// </summary>
@@ -213,6 +214,14 @@ namespace Autobattler.Simulation
         {
             RequireAreaRadius(radius, area);
             return new AbilityEffect(AbilityEffectKind.DrainMana, DamageType.Physical, 0, radius, area);
+        }
+
+        /// <summary>Mana-blocks every enemy in its area for this many ticks: it gains no mana meanwhile.</summary>
+        public static AbilityEffect ManaBlock(int ticks, int radius = 0, AbilityArea area = AbilityArea.Radius)
+        {
+            RequirePositive(ticks, nameof(ticks));
+            RequireAreaRadius(radius, area);
+            return new AbilityEffect(AbilityEffectKind.ManaBlock, DamageType.Physical, ticks, radius, area);
         }
 
         /// <summary>Arcs from the last enemy the move's damage reached to the nearest enemy in a lane next to it, for this much magic damage.</summary>

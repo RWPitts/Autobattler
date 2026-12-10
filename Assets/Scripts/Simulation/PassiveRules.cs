@@ -39,7 +39,7 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Whether a guard's passive covers the victim. Guard: it is the nearest living ally in front of the victim in its
+        /// Whether a guard's passive covers the victim. Guard and Heartwood: it is the nearest living ally in front of the victim in its
         /// lane. Sentinel and Warden: the victim stands in their back row. Bulwark: the victim is behind it in its lane, at
         /// any distance. Rampart: that, or one of the 2 cells diagonally behind it.
         /// </summary>
@@ -51,6 +51,7 @@ namespace Autobattler.Simulation
             switch (guard.Definition.Passive)
             {
                 case UnitPassive.Guard:
+                case UnitPassive.Heartwood:
                     return sameLane && guardRank > victimRank && IsNearestInFront(state, guard, victim);
                 case UnitPassive.Sentinel:
                 case UnitPassive.Warden:

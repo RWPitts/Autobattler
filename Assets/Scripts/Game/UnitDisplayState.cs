@@ -5,8 +5,8 @@ namespace Autobattler
 {
     /// <summary>
     /// The HP and mana a unit shows, rebuilt from battle events. The simulation reports damage and healing, but mana
-    /// only when gear sets it, so the other mana rules are repeated here (gain on attacking and on being hit, empty on a
-    /// cast); a test checks that replaying a fight ends on the simulation's own final HP and mana.
+    /// only when gear sets it, so the other mana rules are repeated here (gain on attacking and on being hit, none while
+    /// mana-blocked, empty on a cast); a test checks that replaying a fight ends on the simulation's own final HP and mana.
     /// </summary>
     public sealed class UnitDisplayState
     {
@@ -15,6 +15,7 @@ namespace Autobattler
         private int hp;
         private int shield;
         private int mana;
+        private bool isManaBlocked;
 
         /// <param name="maxMana">The mana needed to cast, or 0 for a unit that never gathers mana.</param>
         public UnitDisplayState(int maxHp, int maxMana)
@@ -69,6 +70,12 @@ namespace Autobattler
                 case BattleEventType.ManaChanged:
                     mana = Math.Min(maxMana, battleEvent.Amount);
                     break;
+                case BattleEventType.StatusApplied when battleEvent.Status == StatusKind.ManaBlock:
+                    isManaBlocked = true;
+                    break;
+                case BattleEventType.StatusEnded when battleEvent.Status == StatusKind.ManaBlock:
+                    isManaBlocked = false;
+                    break;
             }
         }
 
@@ -90,7 +97,7 @@ namespace Autobattler
 
         private void GainMana(int amount)
         {
-            if (maxMana > 0)
+            if (maxMana > 0 && !isManaBlocked)
             {
                 mana = Math.Min(maxMana, mana + amount);
             }

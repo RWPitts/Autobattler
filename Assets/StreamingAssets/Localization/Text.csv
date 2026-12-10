@@ -618,6 +618,31 @@ ability.bloodletting.name,Bloodletting
 ability.line.bloodletting,"{0} physical damage to every enemy next to it, and it heals for {1}% of the damage dealt"
 ability.shove.name,Shove
 ability.line.shove,"{0} physical damage to every enemy in the target's row, and push them {1} cell back"
+ability.effect.mana_block,they gain no mana for {0:0.#} s
+ability.steadfast_line.name,Steadfast Line
+ability.line.steadfast_line,"shield itself and every ally in its row for {0}; while that shield holds, they can't be stunned or rooted"
+ability.spear_wall.name,Spear Wall
+ability.line.spear_wall,"shield itself and every ally in its lane for {0}; while that shield holds, a melee attacker that hits them takes {1} damage"
+ability.blinding_light.name,Blinding Light
+ability.line.blinding_light,"shield 2 allies for {0}: the most-hurt ally in its back row and the most-hurt ally anywhere; the first enemy to hit one while its shield holds is charmed for {1:0.#} s"
+ability.cleansing_halo.name,Cleansing Halo
+ability.line.cleansing_halo,"shield the most-hurt ally and every ally next to it for {0}, and free them of stun, root, freeze and poison"
+ability.smite.name,Smite
+ability.line.smite,"heal the most-hurt ally and every ally next to it for {0}; healing past full HP also hits the enemy nearest that ally as magic damage"
+ability.hold_on.name,Hold On
+ability.line.hold_on,"heal itself and every ally in its lane for {0}; for {1:0.#} s they can't drop below 1 HP"
+ability.choking_fog.name,Choking Fog
+ability.line.choking_fog,"poison every enemy in the target's row: {0} magic damage every second for 4 s, and half healing; they gain no mana for {1:0.#} s"
+ability.snaring_saplings.name,Snaring Saplings
+ability.line.snaring_saplings,"grow a treant with {0} HP in the empty cell in front of it, which roots the first enemy that comes next to it for 2 s; it also does this when the fight starts"
+ability.heartwood.name,Heartwood
+ability.line.heartwood,"grow an oak with {0} HP in the empty cell in front of it, which guards the ally behind it in its lane; when it falls, every ally in its lane heals 20% of its max HP"
+unit.snaring_treant.name,Snaring Treant
+unit.heartwood_oak.name,Heartwood Oak
+passive.snaring_roots.name,Snaring Roots
+passive.snaring_roots.line,The first enemy that comes next to it is rooted for 2 s.
+passive.heartwood.name,Heartwood
+passive.heartwood.line,"Takes half the damage aimed at the ally behind it in its lane. When it falls, every ally in its lane heals 20% of its max HP."
 unit.briar_treant.name,Briar Treant
 unit.guardian_oak.name,Guardian Oak
 unit.elder_oak.name,Elder Oak

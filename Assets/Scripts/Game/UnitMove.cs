@@ -30,10 +30,10 @@ namespace Autobattler
         [SerializeField, Tooltip("If the cast's target falls, the mana fills once so it casts again at once; that recast does not recast.")]
         private bool recastOnKill;
 
-        [SerializeField, Tooltip("An extra rule on top of the effects: a shield it gave that breaks stuns the enemy that broke it, or healing past full HP becomes a shield.")]
+        [SerializeField, Tooltip("An extra rule on top of the effects. ShieldBreakStun: a shield it gave that breaks stuns the enemy that broke it. Quickening: allies it heals attack faster. ShieldImmunity: allies holding its shield are immune to the amount's set. ShieldThorns: they have Thorns. ShieldCharm: the first enemy to hit one is Charmed. ShieldCleanse: allies it shields are cleansed. OverhealSmite: a heal's overhealing hits the enemy nearest the healed ally. HoldOn: allies it heals can't drop below 1 HP for a while.")]
         private AbilityRider rider;
 
-        [SerializeField, Min(0), Tooltip("The rider's number: ticks of stun for ShieldBreakStun (20 ticks is 1 second). Unused by the other riders.")]
+        [SerializeField, Min(0), Tooltip("The rider's number: ticks (20 ticks is 1 second) of ShieldBreakStun's stun, ShieldCharm's charm or HoldOn's window; for ShieldImmunity the immunity set as flags (Stun 1, Root 2, Freeze 4, Charm 8, Push 16, added up). Unused by the other riders.")]
         private int riderAmount;
 
         [SerializeField, Tooltip("Text key of the move's own one-line description in Text.csv, filled with its effects' amounts in order ({0}, {1}, ...). Empty builds the line from the effects.")]

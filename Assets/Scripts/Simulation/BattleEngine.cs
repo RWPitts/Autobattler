@@ -13,7 +13,7 @@ namespace Autobattler.Simulation
         private static readonly StatusKind[] ALL_STATUS_KINDS =
         {
             StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste, StatusKind.Chill,
-            StatusKind.Charm, StatusKind.SpeedBurst, StatusKind.Curse, StatusKind.Stealth
+            StatusKind.Charm, StatusKind.SpeedBurst, StatusKind.Curse, StatusKind.Stealth, StatusKind.ManaBlock, StatusKind.HoldOn
         };
 
         private readonly BattleState state;
@@ -102,8 +102,10 @@ namespace Autobattler.Simulation
             FlankCharge.CheckSteps(state, pending, intents);
             RadiantAura.Pulse(state, pending);
             pending.ApplyAll();
+            Immunities.ClearImmuneStatuses(state);
             SuddenDeath.Pulse(state);
             RimeBursts.Trigger(state);
+            TreantPassives.TriggerSnares(state);
             CastTriggers.Check(state);
             RageRules.Announce(state);
             ResolveDeaths();
@@ -146,7 +148,7 @@ namespace Autobattler.Simulation
                 halvesArmor: AttackPassives.HalvesArmor(attacker));
             AttackPassives.Apply(state, pending, attacker, target, isBackstab, isCrit);
             StormbornSurge.OnBasicAttack(state, pending, attacker, target, baseDamage);
-            attacker.GainMana(SimulationRules.MANA_PER_ATTACK);
+            attacker.GainMana(SimulationRules.MANA_PER_ATTACK, state.Tick);
             attacker.AttackCooldown = attacker.AttackIntervalAt(state.Tick);
         }
 
@@ -200,6 +202,7 @@ namespace Autobattler.Simulation
                     HollowRites.OnFallen(state, pending);
                     WarlockCurse.OnFallen(state, pending, unit);
                     DruidThornbush.OnFallen(state, unit);
+                    TreantPassives.OnFallen(state, pending, unit);
                 }
             }
         }

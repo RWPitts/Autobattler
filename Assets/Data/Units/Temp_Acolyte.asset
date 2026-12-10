@@ -73,6 +73,25 @@ MonoBehaviour:
       lineKey: ability.line.guardian_angel
       passive: 0
       passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.blinding_light.name
+      targeting: 11
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 100
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 5
+      riderAmount: 30
+      lineKey: ability.line.blinding_light
+      passive: 0
+      passiveAmount: 0
     hintKey: promotion.hint.dives
   secondPromotion:
     move:
@@ -107,6 +126,25 @@ MonoBehaviour:
       rider: 0
       riderAmount: 0
       lineKey: ability.line.vigil
+      passive: 0
+      passiveAmount: 0
+    secondUpgrade:
+      nameKey: ability.cleansing_halo.name
+      targeting: 1
+      effects:
+      - kind: 5
+        damageType: 0
+        amount: 100
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      trigger: 0
+      secondTrigger: 0
+      recastOnKill: 0
+      rider: 6
+      riderAmount: 0
+      lineKey: ability.line.cleansing_halo
       passive: 0
       passiveAmount: 0
     hintKey: promotion.hint.tight_group

@@ -47,6 +47,18 @@ namespace Autobattler.Simulation
             return IsActive(tick) && tick > startTick && (tick - startTick) % pulseInterval == 0;
         }
 
+        /// <summary>Clears it at once (a cleanse) and returns true if it was active.</summary>
+        public bool End(int tick)
+        {
+            if (!IsActive(tick))
+            {
+                return false;
+            }
+
+            lastTick = INACTIVE;
+            return true;
+        }
+
         /// <summary>Clears it and returns true if it wears off at the end of this tick.</summary>
         public bool EndIfExpired(int tick)
         {

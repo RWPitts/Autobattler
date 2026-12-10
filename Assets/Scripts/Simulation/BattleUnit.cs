@@ -26,7 +26,7 @@ namespace Autobattler.Simulation
             BaseAttackInterval = Math.Max(1, (int)((long)Definition.AttackInterval * 100 / (100 + gear.Get(GearStat.AttackSpeed))));
             CritEvery = GearedCritEvery(Definition.CritEvery, gear.Get(GearStat.CritSooner));
             AttackCooldown = BaseAttackInterval / 2;
-            GainMana(gear.Get(GearStat.StartingMana));
+            AddMana(gear.Get(GearStat.StartingMana));
         }
 
         private readonly GearBonuses gear;
@@ -83,6 +83,9 @@ namespace Autobattler.Simulation
 
         /// <summary>The unit that gave the shield last; null while it has never had one. A shield's rider (see <see cref="AbilityRider"/>) is its giver's.</summary>
         public BattleUnit ShieldGiver { get; private set; }
+
+        /// <summary>True once the current shield's once-per-shield rider has acted (Blinding Light's charm); a new shield resets it.</summary>
+        public bool ShieldRiderSpent { get; set; }
 
         /// <summary>
         /// True once this unit's once-a-fight passive has been spent (Death Ward, Rime Burst, Undying Rage, Entwine, Ambush
@@ -242,7 +245,16 @@ namespace Autobattler.Simulation
             return gear.RaiseByPercent(ScaleByRank(rankOneAmount), GearStat.MovePower);
         }
 
-        public void GainMana(int amount)
+        /// <summary>Gains mana up to the bar's size; a mana-blocked unit gains none.</summary>
+        public void GainMana(int amount, int tick)
+        {
+            if (!Status.IsActive(StatusKind.ManaBlock, tick))
+            {
+                AddMana(amount);
+            }
+        }
+
+        private void AddMana(int amount)
         {
             if (Ability == null || Definition.MaxMana <= 0)
             {
@@ -306,6 +318,7 @@ namespace Autobattler.Simulation
         public void AddShield(int amount, int tick, BattleUnit giver)
         {
             ShieldGiver = giver;
+            ShieldRiderSpent = false;
             Shield += amount;
             ShieldFadesTick = tick + SimulationRules.SHIELD_TICKS;
         }
@@ -331,10 +344,10 @@ namespace Autobattler.Simulation
             Mana = 0;
         }
 
-        /// <summary>Fills the mana so it casts at its next action. Nothing happens to a unit with no ability or no mana bar.</summary>
-        public void FillMana()
+        /// <summary>Fills the mana so it casts at its next action. Nothing happens to a unit with no ability or no mana bar, or a mana-blocked one.</summary>
+        public void FillMana(int tick)
         {
-            GainMana(Definition.MaxMana);
+            GainMana(Definition.MaxMana, tick);
         }
 
         public void MarkDead()

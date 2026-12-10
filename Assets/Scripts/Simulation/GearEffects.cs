@@ -108,7 +108,7 @@ namespace Autobattler.Simulation
             int before = unit.Mana;
             if (change >= 0)
             {
-                unit.GainMana(change);
+                unit.GainMana(change, state.Tick);
             }
             else
             {
