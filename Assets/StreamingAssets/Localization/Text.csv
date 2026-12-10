@@ -949,3 +949,9 @@ capstone.snares.name,Snares
 capstone.snares.line,"At the start of the fight it sets a trap on 2 empty cells in front of your line; the first enemy to step on one is rooted for 2 s."
 capstone.assassins_edge.name,Assassin's Edge
 capstone.assassins_edge.line,"Its hits ignore shields and Guard, and an enemy it brings to 0 HP can't be saved (Hold On, Death Ward, Undying Rage, Last Stand)."
+capstone.regrowth.name,Regrowth
+capstone.regrowth.line,"When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight."
+capstone.dominate.name,Dominate
+capstone.dominate.line,"Each time its move fires, its target fights for your side for 2 s (bosses 1 s)."
+capstone.curse_link.name,Curse Link
+capstone.curse_link.line,"Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy."

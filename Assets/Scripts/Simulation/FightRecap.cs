@@ -94,6 +94,9 @@ namespace Autobattler.Simulation
                     case BattleEventType.Died:
                         deathTicks[battleEvent.UnitId] = battleEvent.Tick;
                         break;
+                    case BattleEventType.Regrew:
+                        deathTicks[battleEvent.UnitId] = UnitRecap.NOT_DEAD;
+                        break;
                 }
             }
 

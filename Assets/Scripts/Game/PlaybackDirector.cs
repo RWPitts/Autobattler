@@ -154,6 +154,9 @@ namespace Autobattler
                 case BattleEventType.Died:
                     HandleDied(battleEvent, time);
                     break;
+                case BattleEventType.Regrew:
+                    HandleRegrew(battleEvent, time);
+                    break;
                 case BattleEventType.FightEnded:
                     OnFightEnded?.Invoke();
                     break;
@@ -485,6 +488,15 @@ namespace Autobattler
                 view.Die(dieTime);
                 effects.Death(view);
             });
+        }
+
+        /// <summary>A fallen Regrowth Druid grows back where its thornbush stood: the thornbush goes and the Druid grows in its place.</summary>
+        private void HandleRegrew(BattleEvent battleEvent, float time)
+        {
+            UnitView druid = views[battleEvent.UnitId];
+            views[battleEvent.OtherUnitId].Die(time);
+            druid.ApplyToDisplay(battleEvent);
+            druid.Regrow(BoardLayout.CellToWorld(battleEvent.To), time);
         }
 
         private bool IsRanged(int unitId)

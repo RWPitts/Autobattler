@@ -94,6 +94,7 @@ namespace Autobattler.Simulation
             WatchForRecast(caster, target);
             WizardFocus.OnCast(state, caster);
             WarlockCurse.OnCast(state, effects, caster, target);
+            Dominate.OnCast(caster, target);
 
             int lifesteal = LifestealPercent(caster.Ability);
             BattleUnit lastHit = target;

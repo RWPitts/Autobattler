@@ -76,18 +76,19 @@ namespace Autobattler.Simulation
         /// </summary>
         public BattleUnit AddSummoned(BattleUnit summoner, UnitDefinition definition, Cell cell, bool isThornbush = false)
         {
-            var unit = new BattleUnit(Units.Count, summoner.Team, new UnitPlacement(definition, summoner.Rank, cell), summoner) { IsBlocker = isThornbush };
+            var unit = new BattleUnit(Units.Count, summoner.HomeTeam, new UnitPlacement(definition, summoner.Rank, cell), summoner) { IsBlocker = isThornbush };
             Units.Add(unit);
             Grid.Place(unit);
             Emit(BattleEvent.Summoned(Tick, unit.Id, summoner.Id, cell, unit.MaxHp, isThornbush));
             return unit;
         }
 
+        /// <summary>Whether the team has a living unit, counted by home team: a unit a Dominate holds on the other side still counts for its own.</summary>
         public bool HasLivingUnits(Team team)
         {
             foreach (BattleUnit unit in Units)
             {
-                if (unit.IsAlive && unit.Team == team)
+                if (unit.IsAlive && unit.HomeTeam == team)
                 {
                     return true;
                 }

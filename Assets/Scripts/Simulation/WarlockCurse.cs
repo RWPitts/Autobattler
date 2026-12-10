@@ -7,10 +7,10 @@ namespace Autobattler.Simulation
     /// </summary>
     internal static class WarlockCurse
     {
-        /// <summary>The caster has just cast on <paramref name="target"/>.</summary>
+        /// <summary>The caster has just cast on <paramref name="target"/>: a Warlock with the trait, or with Curse Link, Curses its enemy target.</summary>
         public static void OnCast(BattleState state, PendingEffects pending, BattleUnit caster, BattleUnit target)
         {
-            if (target != null && target.Team != caster.Team && state.HasClassTrait(caster, ClassIds.WARLOCK, TraitRules.CLASS_SMALL))
+            if (target != null && target.Team != caster.Team && (state.HasClassTrait(caster, ClassIds.WARLOCK, TraitRules.CLASS_SMALL) || CurseLink.Has(caster)))
             {
                 pending.AddStatus(caster, target, StatusKind.Curse, TraitRules.WARLOCK_CURSE_TICKS);
             }

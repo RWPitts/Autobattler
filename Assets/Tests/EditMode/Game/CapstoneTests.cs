@@ -9,10 +9,10 @@ using UnityEditor;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// The class capstones (step 5j.3): the 10 built on existing engine pieces (C1) and Challenge, Snares and Assassin's Edge, each with
-    /// a new piece (C2a). Each acts in a fight, the picked capstone reaches the fight from the board, and the level-20 pick offers the
-    /// capstones with data. Act 1 never reaches level 20, so the fights
-    /// here place their units by hand.
+    /// The class capstones (step 5j.3): the 10 built on existing engine pieces (C1); Challenge, Snares and Assassin's Edge, each with
+    /// a new piece (C2a); Regrowth, Dominate and Curse Link, which change the fight's rules (C2b). Each acts in a fight, the picked
+    /// capstone reaches the fight from the board, and the level-20 pick offers 2 capstones with data for every class. Act 1 never
+    /// reaches level 20, so the fights here place their units by hand.
     /// </summary>
     public class CapstoneTests
     {
@@ -455,6 +455,268 @@ namespace Autobattler.Tests
             }
         }
 
+        /// <summary>The unit falls and leaves the board, as the end of a tick resolves it, and a Druid's thornbush grows.</summary>
+        private static void Fall(BattleState state, BattleUnit unit)
+        {
+            unit.Hp = 0;
+            unit.MarkDead();
+            state.Grid.Remove(unit);
+            DruidThornbush.OnFallen(state, unit);
+        }
+
+        [TestCase(ClassCapstone.None)]
+        [TestCase(ClassCapstone.AssassinsEdge)]
+        public void RegrowthGrowsTheDruidBackFromItsThornbushAfter5SecondsAtHalfHp(ClassCapstone killerCapstone)
+        {
+            BattleResult result = Fight(
+                new[]
+                {
+                    Place(Unit("Druid", 100, 1, classId: ClassIds.DRUID), 3, 2, ClassCapstone.Regrowth).StartingAtHalfHp(),
+                    Place(Unit("Archer", SOLID, 100, range: 6), 0, 0),
+                },
+                new[] { Place(Unit("Killer", 10, 100), 3, 3, killerCapstone), Place(Unit("Wall", SOLID, 1), 6, 5) });
+
+            int fell = Of(result, BattleEventType.Died, 0).First().Tick;
+            BattleEvent thornbush = result.Events.Single(e => e.Type == BattleEventType.Summoned && e.OtherUnitId == 0);
+            BattleEvent regrew = Of(result, BattleEventType.Regrew, 0).Single();
+
+            Assert.IsTrue(thornbush.IsThornbush, "a lone Druid has no trait, but Regrowth leaves the thornbush");
+            Assert.AreEqual(fell, thornbush.Tick);
+            Assert.AreEqual(new Cell(3, 2), thornbush.To);
+            Assert.AreEqual(fell + SimulationRules.REGROWTH_TICKS, regrew.Tick, "5 s later");
+            Assert.AreEqual(thornbush.UnitId, regrew.OtherUnitId, "it grows back from its thornbush");
+            Assert.AreEqual(new Cell(3, 2), regrew.To, "on the thornbush's cell");
+            Assert.AreEqual(50, regrew.Amount, "at half its max HP");
+            Assert.IsFalse(result.Units[thornbush.UnitId].IsAlive, "the thornbush is gone");
+            Assert.That(Of(result, BattleEventType.Attacked, 0).Any(e => e.Tick > regrew.Tick), "it fights again");
+        }
+
+        [Test]
+        public void RegrowthStopsWhenItsThornbushFallsFirst()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Druid", 100, 1, classId: ClassIds.DRUID), 3, 2, ClassCapstone.Regrowth) },
+                new[] { Place(Unit("Enemy", 100, 1), 3, 5) });
+            BattleUnit druid = state.Units[0];
+
+            Fall(state, druid);
+            Fall(state, state.Units[2]);
+            state.Tick = SimulationRules.REGROWTH_TICKS;
+            Regrowth.Check(state);
+
+            Assert.IsFalse(druid.IsAlive);
+            Assert.That(Of(state, BattleEventType.Regrew), Is.Empty);
+        }
+
+        [Test]
+        public void RegrowthComesBackCleanAndOnlyOnceAFight()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Druid", 100, 1, ability: BOLT, classId: ClassIds.DRUID), 3, 2, ClassCapstone.Regrowth) },
+                new[] { Place(Unit("Enemy", 100, 1), 3, 5) });
+            BattleUnit druid = state.Units[0];
+            druid.Status.Apply(StatusKind.Stun, 0, 1000);
+            druid.AddShield(30, 0, druid);
+            druid.GainMana(10, 0);
+
+            Fall(state, druid);
+            state.Tick = SimulationRules.REGROWTH_TICKS - 1;
+            Regrowth.Check(state);
+            Assert.IsFalse(druid.IsAlive, "not before 5 s");
+
+            state.Tick = SimulationRules.REGROWTH_TICKS;
+            Regrowth.Check(state);
+            Assert.IsTrue(druid.IsAlive);
+            Assert.AreEqual(50, druid.Hp);
+            Assert.AreEqual(new Cell(3, 2), druid.Cell);
+            Assert.IsFalse(state.Grid.IsFree(druid.Cell), "it stands on the board again");
+            Assert.IsFalse(state.Units[2].IsAlive, "the thornbush is gone");
+            Assert.IsFalse(druid.Status.IsActive(StatusKind.Stun, state.Tick + 1), "no statuses");
+            Assert.AreEqual(0, druid.Shield);
+            Assert.AreEqual(0, druid.Mana);
+
+            Fall(state, druid);
+            Assert.AreEqual(1, Of(state, BattleEventType.Summoned).Count(), "once a fight: no second thornbush without the trait");
+        }
+
+        private static readonly AbilityDefinition BOLT = new AbilityDefinition("Bolt", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 1));
+
+        private static BattleResult DominateFight(bool thrallIsBoss)
+        {
+            return Fight(
+                new[] { Place(Unit("Warlock", SOLID, 1, range: 6, ability: BOLT, maxMana: 40, classId: ClassIds.WARLOCK), 3, 0, ClassCapstone.Dominate) },
+                new[]
+                {
+                    new UnitPlacement(Unit("Thrall", SOLID, 1, range: 6), 1, new Cell(3, 4), isBoss: thrallIsBoss),
+                    Place(Unit("Mate", SOLID, 1, range: 6), 6, 5),
+                });
+        }
+
+        [TestCase(false, SimulationRules.DOMINATE_TICKS)]
+        [TestCase(true, SimulationRules.DOMINATE_BOSS_TICKS)]
+        public void DominateMakesItsTargetFightForTheWarlocksSideFor2SecondsOrABoss1(bool thrallIsBoss, int ticks)
+        {
+            BattleResult result = DominateFight(thrallIsBoss);
+
+            BattleEvent dominated = Of(result, BattleEventType.Dominated, 1).First();
+            BattleEvent ended = Of(result, BattleEventType.DominateEnded, 1).First();
+            int cast = Of(result, BattleEventType.Cast, 0).First().Tick;
+
+            Assert.AreEqual(cast, dominated.Tick, "it lands with the cast's statuses");
+            Assert.AreEqual(0, dominated.OtherUnitId);
+            Assert.AreEqual(ticks, dominated.Amount);
+            Assert.AreEqual(dominated.Tick + ticks, ended.Tick);
+            Assert.AreEqual(Team.TeamB, result.Units[1].Team, "it still belongs to its home team");
+        }
+
+        [Test]
+        public void ADominatedUnitAttacksItsOwnTeamThenComesBack()
+        {
+            BattleResult result = DominateFight(false);
+
+            BattleEvent dominated = Of(result, BattleEventType.Dominated, 1).First();
+            int ended = Of(result, BattleEventType.DominateEnded, 1).First().Tick;
+            List<BattleEvent> attacks = Of(result, BattleEventType.Attacked, 1).ToList();
+
+            Assert.That(attacks.Where(e => e.Tick > dominated.Tick && e.Tick <= ended), Is.Not.Empty);
+            Assert.That(attacks.Where(e => e.Tick > dominated.Tick && e.Tick <= ended), Has.All.Matches<BattleEvent>(e => e.OtherUnitId == 2),
+                "while dominated it attacks its own team's Mate");
+            Assert.AreEqual(0, attacks.First(e => e.Tick > ended).OtherUnitId, "then the Warlock again");
+            Assert.That(Of(result, BattleEventType.Attacked, 0).Where(e => e.Tick > dominated.Tick && e.Tick <= ended),
+                Has.All.Matches<BattleEvent>(e => e.OtherUnitId == 2), "the Warlock leaves it alone meanwhile");
+        }
+
+        [Test]
+        public void DominatingAnAlreadyDominatedUnitStartsTheTimeOver()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Warlock", 100, 1), 3, 0, ClassCapstone.Dominate) },
+                new[] { Place(Unit("Thrall", 100, 1), 3, 4), Place(Unit("Mate", 100, 1), 0, 5) });
+            BattleUnit warlock = state.Units[0];
+            BattleUnit thrall = state.Units[1];
+
+            warlock.DominateTarget = thrall;
+            Dominate.Land(state);
+            state.Tick = 30;
+            warlock.DominateTarget = thrall;
+            Dominate.Land(state);
+
+            state.Tick = SimulationRules.DOMINATE_TICKS;
+            Dominate.EndExpired(state);
+            Assert.AreEqual(Team.TeamA, thrall.Team, "the first time no longer ends it");
+
+            state.Tick = 30 + SimulationRules.DOMINATE_TICKS;
+            Dominate.EndExpired(state);
+            Assert.AreEqual(Team.TeamB, thrall.Team);
+            Assert.AreEqual(2, Of(state, BattleEventType.Dominated).Count());
+            Assert.AreEqual(1, Of(state, BattleEventType.DominateEnded).Count());
+        }
+
+        [Test]
+        public void TheFightDoesNotEndWhenATeamsLastUnitIsDominated()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Warlock", 100, 1), 3, 0, ClassCapstone.Dominate) },
+                new[] { Place(Unit("Last", 100, 1), 3, 4) });
+            state.Units[0].DominateTarget = state.Units[1];
+            Dominate.Land(state);
+            Assert.IsTrue(state.HasLivingUnits(Team.TeamB), "it still counts for its home team");
+
+            BattleResult result = Fight(
+                new[] { Place(Unit("Warlock", SOLID, 1, range: 6, ability: BOLT, maxMana: 40), 3, 0, ClassCapstone.Dominate) },
+                new[] { Place(Unit("Last", SOLID, 1, range: 6), 3, 4) });
+            int ended = Of(result, BattleEventType.DominateEnded, 1).First().Tick;
+
+            Assert.That(result.Events.Last().Tick, Is.GreaterThan(ended), "the fight goes on after the Dominate");
+        }
+
+        [Test]
+        public void ADominateFightIsDeterministic()
+        {
+            var first = DominateFight(false).Events.Select(e => (e.Type, e.Tick, e.UnitId, e.OtherUnitId, e.Amount)).ToList();
+            var second = DominateFight(false).Events.Select(e => (e.Type, e.Tick, e.UnitId, e.OtherUnitId, e.Amount)).ToList();
+
+            Assert.That(first.Any(e => e.Type == BattleEventType.Dominated));
+            CollectionAssert.AreEqual(first, second);
+        }
+
+        [TestCase(true)]
+        [TestCase(false)]
+        public void CurseLinksAttacksAndMoveAlwaysCurseTheirTarget(bool hasCapstone)
+        {
+            BattleResult result = Fight(
+                new[]
+                {
+                    Place(Unit("Warlock", SOLID, 1, range: 6, ability: BOLT, maxMana: 10, classId: ClassIds.WARLOCK), 3, 0,
+                        hasCapstone ? ClassCapstone.CurseLink : ClassCapstone.None),
+                },
+                new[] { Place(Unit("Enemy", SOLID, 1), 3, 5) });
+
+            List<int> curses = Of(result, BattleEventType.StatusApplied, 1).Where(e => e.Status == StatusKind.Curse && e.OtherUnitId == 0).Select(e => e.Tick).ToList();
+            int attack = Of(result, BattleEventType.Attacked, 0).First().Tick;
+            int cast = Of(result, BattleEventType.Cast, 0).First().Tick;
+
+            Assert.AreEqual(hasCapstone, curses.Contains(attack), "its basic attack Curses (a lone Warlock has no trait)");
+            Assert.AreEqual(hasCapstone, curses.Contains(cast), "so does its move");
+        }
+
+        private static BattleState CursedState(int curseLinkWarlocks)
+        {
+            var teamA = new List<UnitPlacement> { Place(Unit("Hitter", 100, 1), 0, 0) };
+            for (int i = 0; i < curseLinkWarlocks; i++)
+            {
+                teamA.Add(Place(Unit("Warlock", 100, 1), 2 + i, 0, ClassCapstone.CurseLink));
+            }
+
+            BattleState state = State(teamA.ToArray(),
+                new[]
+                {
+                    Place(Unit("Victim", 1000, 1, ability: BOLT), 0, 5), Place(Unit("Cursed", 1000, 1, ability: BOLT), 2, 5),
+                    Place(Unit("Cursed too", 1000, 1, ability: BOLT), 4, 5), Place(Unit("Free", 1000, 1, ability: BOLT), 6, 5),
+                });
+            for (int i = 0; i < 3; i++)
+            {
+                state.Units[curseLinkWarlocks + 1 + i].Status.Apply(StatusKind.Curse, 0, 100);
+            }
+
+            state.Tick = 1;
+            return state;
+        }
+
+        [Test]
+        public void CurseLinkSharesHalfACursedEnemysDamageWithEveryOtherCursedEnemyOnce()
+        {
+            BattleState state = CursedState(1);
+            BattleUnit victim = state.Units[2];
+            var pending = new PendingEffects(state);
+
+            pending.AddDamage(state.Units[0], victim, 100, DamageType.Magic, false);
+            pending.ApplyAll();
+
+            BattleEvent hit = Of(state, BattleEventType.Damaged).Single(e => e.UnitId == victim.Id);
+            List<BattleEvent> shared = Of(state, BattleEventType.Damaged).Where(e => e.IsShared).ToList();
+
+            Assert.That(shared.Select(e => e.UnitId), Is.EquivalentTo(new[] { 3, 4 }), "every other Cursed enemy, not the free one");
+            Assert.That(shared, Has.All.Matches<BattleEvent>(e => e.Amount == hit.Amount / 2 && e.DamageType == DamageType.Magic && e.OtherUnitId == 1),
+                "half, of the same damage type, from the Warlock");
+            Assert.AreEqual(3, Of(state, BattleEventType.Damaged).Count(), "shared damage is never shared again");
+            Assert.AreEqual(SimulationRules.MANA_PER_HIT, victim.Mana, "the hit gives mana");
+            Assert.AreEqual(0, state.Units[3].Mana, "the share is not a hit: no mana");
+        }
+
+        [Test]
+        public void TwoCurseLinkWarlocksShareAHitOnce()
+        {
+            BattleState state = CursedState(2);
+            var pending = new PendingEffects(state);
+
+            pending.AddDamage(state.Units[0], state.Units[3], 100, DamageType.Physical, false);
+            pending.ApplyAll();
+
+            Assert.AreEqual(1, Of(state, BattleEventType.Damaged).Count(e => e.UnitId == 4));
+            Assert.AreEqual(1, Of(state, BattleEventType.Damaged).Count(e => e.UnitId == 5));
+        }
+
         [Test]
         public void ThePickedCapstoneReachesTheFightFromTheBoard()
         {
@@ -489,11 +751,11 @@ namespace Autobattler.Tests
 
         [TestCase(UnitClass.Paladin, ClassCapstone.LastStand, ClassCapstone.Challenge)]
         [TestCase(UnitClass.Rogue, ClassCapstone.ShadowStep, ClassCapstone.AssassinsEdge)]
-        [TestCase(UnitClass.Druid, ClassCapstone.WildGrowth, ClassCapstone.None)]
+        [TestCase(UnitClass.Druid, ClassCapstone.WildGrowth, ClassCapstone.Regrowth)]
         [TestCase(UnitClass.Wizard, ClassCapstone.TwinCast, ClassCapstone.Blink)]
         [TestCase(UnitClass.Cleric, ClassCapstone.HallowedGround, ClassCapstone.Martyrdom)]
         [TestCase(UnitClass.Ranger, ClassCapstone.EagleEye, ClassCapstone.Snares)]
-        [TestCase(UnitClass.Warlock, ClassCapstone.None, ClassCapstone.None)]
+        [TestCase(UnitClass.Warlock, ClassCapstone.Dominate, ClassCapstone.CurseLink)]
         [TestCase(UnitClass.Barbarian, ClassCapstone.Bloodlust, ClassCapstone.Rampage)]
         public void TheLevel20PickOffersTheClasssBuiltCapstones(UnitClass unitClass, ClassCapstone first, ClassCapstone second)
         {
@@ -502,11 +764,10 @@ namespace Autobattler.Tests
             List<CatalogEntry> entries = catalog.BuildCatalog().Entries.Where(e => e.Class == unitClass).ToList();
             Assert.That(entries, Is.Not.Empty);
 
-            int expectedCards = (first != ClassCapstone.None ? 1 : 0) + (second != ClassCapstone.None ? 1 : 0);
             foreach (CatalogEntry entry in entries)
             {
                 int cards = new[] { PickOption.First, PickOption.Second }.Count(option => entry.Options.Has(PromotionPick.Capstone, PickOption.First, option));
-                Assert.AreEqual(expectedCards, cards, entry.Id);
+                Assert.AreEqual(2, cards, entry.Id);
                 Assert.AreEqual(first, entry.Options.CapstoneOf(PickOption.First).Kind, entry.Id);
                 Assert.AreEqual(second, entry.Options.CapstoneOf(PickOption.Second).Kind, entry.Id);
             }
@@ -514,11 +775,9 @@ namespace Autobattler.Tests
             foreach (PickOption option in new[] { PickOption.First, PickOption.Second })
             {
                 CapstoneCatalogAsset.Capstone capstone = catalog.Capstones.Get(unitClass, option);
-                if (capstone != null)
-                {
-                    Assert.That(table.Get(capstone.NameKey, GameTextTable.FALLBACK_LANGUAGE), Does.Not.StartWith("#"), capstone.NameKey);
-                    Assert.That(table.Get(capstone.LineKey, GameTextTable.FALLBACK_LANGUAGE), Does.Not.StartWith("#"), capstone.LineKey);
-                }
+                Assert.IsNotNull(capstone, option.ToString());
+                Assert.That(table.Get(capstone.NameKey, GameTextTable.FALLBACK_LANGUAGE), Does.Not.StartWith("#"), capstone.NameKey);
+                Assert.That(table.Get(capstone.LineKey, GameTextTable.FALLBACK_LANGUAGE), Does.Not.StartWith("#"), capstone.LineKey);
             }
 
             Assert.AreEqual(first == ClassCapstone.WildGrowth, entries[0].Options.CapstoneOf(PickOption.First).GrownUnit != null, "only Wild Growth grows a unit");

@@ -10,7 +10,7 @@ namespace Autobattler.Simulation
         /// </summary>
         public static bool TryFindCell(BattleGrid grid, BattleUnit summoner, out Cell cell)
         {
-            int forward = summoner.Team == Team.TeamA ? 1 : -1;
+            int forward = summoner.HomeTeam == Team.TeamA ? 1 : -1;
             var front = new Cell(summoner.Cell.Column, summoner.Cell.Row + forward);
 
             cell = default;
@@ -21,13 +21,13 @@ namespace Autobattler.Simulation
                 for (int column = 0; column < SimulationRules.COLUMNS; column++)
                 {
                     var candidate = new Cell(column, row);
-                    if (!BattleGrid.IsInTeamHalf(summoner.Team, candidate) || !grid.IsFree(candidate))
+                    if (!BattleGrid.IsInTeamHalf(summoner.HomeTeam, candidate) || !grid.IsFree(candidate))
                     {
                         continue;
                     }
 
                     int distance = BattleGrid.Distance(front, candidate);
-                    if (!found || distance < bestDistance || (distance == bestDistance && IsBetterTie(summoner.Team, candidate, cell)))
+                    if (!found || distance < bestDistance || (distance == bestDistance && IsBetterTie(summoner.HomeTeam, candidate, cell)))
                     {
                         cell = candidate;
                         bestDistance = distance;

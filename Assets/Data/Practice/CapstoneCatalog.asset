@@ -42,9 +42,9 @@ MonoBehaviour:
       kind: 5
       grownUnit: {fileID: 11400000, guid: fe0b84b5b01b4f0191021aeacfd12f59, type: 2}
     second:
-      nameKey: 
-      lineKey: 
-      kind: 0
+      nameKey: capstone.regrowth.name
+      lineKey: capstone.regrowth.line
+      kind: 6
       grownUnit: {fileID: 0}
   - unitClass: 3
     first:
@@ -81,14 +81,14 @@ MonoBehaviour:
       grownUnit: {fileID: 0}
   - unitClass: 6
     first:
-      nameKey: 
-      lineKey: 
-      kind: 0
+      nameKey: capstone.dominate.name
+      lineKey: capstone.dominate.line
+      kind: 11
       grownUnit: {fileID: 0}
     second:
-      nameKey: 
-      lineKey: 
-      kind: 0
+      nameKey: capstone.curse_link.name
+      lineKey: capstone.curse_link.line
+      kind: 12
       grownUnit: {fileID: 0}
   - unitClass: 7
     first:

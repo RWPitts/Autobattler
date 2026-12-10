@@ -106,6 +106,7 @@ namespace Autobattler.Simulation
             FlankCharge.CheckSteps(state, pending, intents);
             RadiantAura.Pulse(state, pending);
             pending.ApplyAll();
+            Dominate.Land(state);
             Immunities.ClearImmuneStatuses(state);
             SuddenDeath.Pulse(state);
             RimeBursts.Trigger(state);
@@ -115,6 +116,7 @@ namespace Autobattler.Simulation
             Blink.Check(state);
             RageRules.Announce(state);
             ResolveDeaths();
+            Regrowth.Check(state);
             TakeShadowSteps();
             WildGrowth.Grow(state);
             GearTriggers.Check(state, pending, firstEventOfTick);
@@ -156,6 +158,7 @@ namespace Autobattler.Simulation
                 halvesArmor: AttackPassives.HalvesArmor(attacker));
             Rampage.HitNeighbours(state, pending, attacker, target, isCrit, AttackPassives.HalvesArmor(attacker));
             AttackPassives.Apply(state, pending, attacker, target, isBackstab, isCrit);
+            CurseLink.OnAttack(pending, attacker, target);
             StormbornSurge.OnBasicAttack(state, pending, attacker, target, baseDamage);
             attacker.GainMana(SimulationRules.MANA_PER_ATTACK, state.Tick);
             attacker.AttackCooldown = attacker.AttackIntervalAt(state.Tick);
@@ -236,6 +239,7 @@ namespace Autobattler.Simulation
 
         private void FinishTick()
         {
+            Dominate.EndExpired(state);
             foreach (BattleUnit unit in state.Units)
             {
                 if (!unit.IsAlive)
@@ -312,7 +316,7 @@ namespace Autobattler.Simulation
             for (int i = 0; i < finalStates.Length; i++)
             {
                 BattleUnit unit = state.Units[i];
-                finalStates[i] = new UnitFinalState(unit.Id, unit.Team, unit.Definition, unit.Rank, unit.Cell,
+                finalStates[i] = new UnitFinalState(unit.Id, unit.HomeTeam, unit.Definition, unit.Rank, unit.Cell,
                     Math.Max(0, unit.Hp), unit.MaxHp, unit.Mana, unit.IsAlive, unit.Summoner?.Id ?? BattleEvent.NO_UNIT);
             }
 

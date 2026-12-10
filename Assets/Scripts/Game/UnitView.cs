@@ -486,6 +486,25 @@ namespace Autobattler
             grow.Begin(startTime, growSeconds);
         }
 
+        /// <summary>A fallen unit grows back on <paramref name="position"/> (Regrowth): standing again, with its bars, no status tint and its idle pose.</summary>
+        public void Regrow(Vector3 position, float startTime)
+        {
+            isDying = false;
+            isFinished = false;
+            isStunned = false;
+            isFrozen = false;
+            isHexed = false;
+            isPoisoned = false;
+            isRaging = false;
+            isRooted = false;
+            rootRing.enabled = false;
+            bars.gameObject.SetActive(true);
+            bars.Refresh(state);
+            PlayAnimation(IDLE_STATE_ID);
+            RefreshColor();
+            Grow(position, startTime);
+        }
+
         /// <summary>The stretch of one step of a charge.</summary>
         public void Dash(float startTime, float seconds)
         {

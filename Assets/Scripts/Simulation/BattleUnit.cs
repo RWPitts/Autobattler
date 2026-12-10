@@ -9,6 +9,7 @@ namespace Autobattler.Simulation
         public BattleUnit(int id, Team team, UnitPlacement placement, BattleUnit summoner = null)
         {
             Id = id;
+            HomeTeam = team;
             Team = team;
             Summoner = summoner;
             Definition = placement.Definition;
@@ -17,6 +18,7 @@ namespace Autobattler.Simulation
             Ability = Definition.Ability;
             Capstone = placement.Capstone;
             CapstoneUnit = placement.CapstoneUnit;
+            IsBoss = placement.IsBoss;
             gear = new GearBonuses(placement.Gear);
             GearSlots = GearSlot.ListFor(placement.Gear);
 
@@ -34,7 +36,18 @@ namespace Autobattler.Simulation
         private readonly GearBonuses gear;
 
         public int Id { get; }
-        public Team Team { get; }
+
+        /// <summary>The side it was placed on: the fight's end, its result and the units it grows count it here, whatever side it fights for.</summary>
+        public Team HomeTeam { get; }
+
+        /// <summary>The side it fights for now: its home team, or a Dominate Warlock's side for a while (see <see cref="Dominate"/>). Every ally and enemy rule reads this.</summary>
+        public Team Team { get; private set; }
+
+        /// <summary>The last tick a Dominate holds it on another side; -1 while it fights for its home team.</summary>
+        public int DominatedLastTick { get; private set; } = -1;
+
+        /// <summary>True while a Dominate has it fighting for the other side.</summary>
+        public bool IsDominated => Team != HomeTeam;
 
         /// <summary>The unit that grew this one (a treant's Grove Keeper); null for a unit placed before the fight.</summary>
         public BattleUnit Summoner { get; }
@@ -49,16 +62,22 @@ namespace Autobattler.Simulation
         /// <summary>The unit its capstone grows when its own move grows none (Wild Growth's treant); null for none.</summary>
         public UnitDefinition CapstoneUnit { get; }
 
-        /// <summary>True once its once-a-fight capstone has acted (Last Stand).</summary>
+        /// <summary>A boss: a Dominate holds it for less time.</summary>
+        public bool IsBoss { get; }
+
+        /// <summary>The target of this tick's cast that its Dominate takes when the tick's statuses land; null otherwise (see <see cref="Dominate"/>).</summary>
+        public BattleUnit DominateTarget { get; set; }
+
+        /// <summary>True once its once-a-fight capstone has acted (Last Stand, Regrowth).</summary>
         public bool CapstoneSpent { get; set; }
 
-        /// <summary>The first tick its capstone may act again: Blink's wait, Wild Growth's timer.</summary>
+        /// <summary>The first tick its capstone may act again: Blink's wait, Wild Growth's timer, Regrowth's wait on its thornbush.</summary>
         public int CapstoneReadyTick { get; set; }
 
         /// <summary>Bloodlust's count of the enemies that have fallen next to it.</summary>
         public int CapstoneStacks { get; set; }
 
-        /// <summary>The ids of the units its Wild Growth has grown.</summary>
+        /// <summary>The ids of the units its Wild Growth has grown; for a fallen Regrowth Druid, the thornbush it may grow back from.</summary>
         public List<int> CapstoneGrown { get; } = new List<int>();
 
         /// <summary>True while the mana a Twin Cast refilled waits to be spent, so that next cast is the half-power second firing.</summary>
@@ -397,6 +416,37 @@ namespace Autobattler.Simulation
         public void MarkDead()
         {
             IsAlive = false;
+        }
+
+        /// <summary>
+        /// Puts it on <paramref name="side"/> until the end of <paramref name="lastTick"/>, or back home when the side is its home team.
+        /// It drops its target either way and picks a new one by the normal rules.
+        /// </summary>
+        public void SwitchSide(Team side, int lastTick)
+        {
+            Team = side;
+            DominatedLastTick = side == HomeTeam ? -1 : lastTick;
+            Target = null;
+        }
+
+        /// <summary>
+        /// A fallen unit comes back on <paramref name="cell"/> at <paramref name="hp"/>, for its home team, with no mana, statuses, poison,
+        /// burn, shield or target. The grid places it; the caller does that.
+        /// </summary>
+        public void Revive(Cell cell, int hp, int tick)
+        {
+            IsAlive = true;
+            Cell = cell;
+            Hp = hp;
+            Mana = 0;
+            Shield = 0;
+            Target = null;
+            Taunter = null;
+            KilledBy = null;
+            Status.Clear();
+            Poison.End(tick);
+            Burn.End(tick);
+            SwitchSide(HomeTeam, -1);
         }
     }
 }

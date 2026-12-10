@@ -9,7 +9,8 @@ namespace Autobattler.Simulation
     /// included), then all healing, then all shields, then all statuses, poisons and burns, then mana drains (a delayed status waits for its tick). Landing damage is where the passives act: a Guard takes its share, a shield takes its
     /// part, a Death Ward may keep the unit up (or a Last Stand take the blow), Thorns hit back, a raging attacker heals, the on-hit passives act (see
     /// <see cref="HitPassives"/>) and gear with lifesteal heals the unit that dealt the damage. An Assassin's Edge hit skips the Guard,
-    /// the shield and every save (see <see cref="AssassinsEdge"/>), and a broken shield sets off a Challenge (see <see cref="Challenge"/>). The origin traits act there too: a
+    /// the shield and every save (see <see cref="AssassinsEdge"/>), a broken shield sets off a Challenge (see <see cref="Challenge"/>), and a Cursed unit's
+    /// damage is shared with the other Cursed units of its side by a Curse Link (see <see cref="CurseLink"/>). The origin traits act there too: a
     /// Feyborn unit may ignore the hit and a hit chills (Frostborn) or burns (Emberborn). The class
     /// traits change a hit's base damage when it is queued (see <see cref="ClassDamage"/>), a Rogue's killing blow stealths it, and
     /// a Cleric's move overflow shields (see <see cref="ClericGrace"/>). A move's heal and the shield a unit holds carry their
@@ -289,13 +290,17 @@ namespace Autobattler.Simulation
 
             bool wasUp = target.Hp > 0;
             target.Hp -= lostHp;
-            if (!entry.IsPulse && !entry.IsSplash)
+            if (!entry.IsPulse && !entry.IsSplash && !entry.IsShared)
             {
                 target.GainMana(SimulationRules.MANA_PER_HIT, state.Tick);
             }
 
             state.Emit(BattleEvent.Damaged(state.Tick, target.Id, entry.Source.Id, absorbed + lostHp, entry.IsCrit, entry.Type, entry.IsBackstab, absorbed,
-                entry.IsThorns, entry.IsExecute, entry.IsPoison, entry.IsBurn));
+                entry.IsThorns, entry.IsExecute, entry.IsPoison, entry.IsBurn, entry.IsShared));
+            if (wasUp && !entry.IsShared)
+            {
+                ShareThroughCurseLink(entry, target, absorbed + lostHp);
+            }
 
             if (lastStand != null)
             {
@@ -325,6 +330,30 @@ namespace Autobattler.Simulation
             {
                 StunShieldBreaker(entry, target);
                 Challenge.OnShieldBroken(state, target);
+            }
+        }
+
+        /// <summary>
+        /// A Cursed unit took damage: a Curse Link Warlock of the other side sends its share to every other Cursed unit of the victim's
+        /// side, once however many such Warlocks there are. Each share is cut by its receiver's armor or magic resist and lands in the
+        /// same pass; it is not a hit and is never shared again.
+        /// </summary>
+        private void ShareThroughCurseLink(DamageEntry entry, BattleUnit victim, int taken)
+        {
+            int share = taken * SimulationRules.CURSE_LINK_SHARE_PERCENT / 100;
+            BattleUnit warlock = share > 0 ? CurseLink.SharerFor(state, victim) : null;
+            if (warlock == null)
+            {
+                return;
+            }
+
+            foreach (BattleUnit other in state.Units)
+            {
+                if (CurseLink.SharesWith(state, victim, other))
+                {
+                    int amount = MitigatedDamage(other, share, entry.Type, false);
+                    damages.Add(new DamageEntry(warlock, other, amount, false, entry.Type, false, false, false, false, false, false, isShared: true));
+                }
             }
         }
 
@@ -648,8 +677,9 @@ namespace Autobattler.Simulation
         private readonly struct DamageEntry
         {
             public DamageEntry(BattleUnit source, BattleUnit victim, int amount, bool isCrit, DamageType type, bool isBackstab, bool isBasicAttack, bool isThorns, bool sourceWasRaging,
-                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false, int lifestealPercent = 0, bool isFinishing = false)
+                bool isExecute, bool isPoison, bool isBurn = false, bool isSplash = false, int lifestealPercent = 0, bool isFinishing = false, bool isShared = false)
             {
+                IsShared = isShared;
                 LifestealPercent = lifestealPercent;
                 IsFinishing = isFinishing;
                 Source = source;
@@ -683,6 +713,9 @@ namespace Autobattler.Simulation
             /// <summary>A Mirrorblade's splash: not a hit.</summary>
             public bool IsSplash { get; }
 
+            /// <summary>A Curse Link's share of a Cursed unit's damage: not a hit, and never shared again.</summary>
+            public bool IsShared { get; }
+
             /// <summary>The share of this damage a move's lifesteal heals its source, in percent; 0 for anything but such a move.</summary>
             public int LifestealPercent { get; }
 
@@ -692,8 +725,8 @@ namespace Autobattler.Simulation
             /// <summary>A poison or burn pulse: not a hit.</summary>
             public bool IsPulse => IsPoison || IsBurn;
 
-            /// <summary>An attack or move hit: not Thorns, a pulse or a splash.</summary>
-            public bool IsHit => !IsThorns && !IsPulse && !IsSplash;
+            /// <summary>An attack or move hit: not Thorns, a pulse, a splash or a Curse Link's share.</summary>
+            public bool IsHit => !IsThorns && !IsPulse && !IsSplash && !IsShared;
         }
 
         private readonly struct HealEntry

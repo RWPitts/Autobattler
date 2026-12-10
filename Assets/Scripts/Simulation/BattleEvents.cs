@@ -30,7 +30,10 @@ namespace Autobattler.Simulation
         SuddenDeath,
         HitIgnored,
         TrapSet,
-        TrapSprung
+        TrapSprung,
+        Regrew,
+        Dominated,
+        DominateEnded
     }
 
     /// <summary>
@@ -41,7 +44,7 @@ namespace Autobattler.Simulation
     /// <item>Damaged: UnitId takes Amount from OtherUnitId (IsCrit, IsBackstab, DamageType). Absorbed of it went into the
     /// unit's shield, so the HP lost is Amount - Absorbed. IsThorns marks the damage a Thorns unit returns to a melee attacker, IsExecute
     /// the double damage of a Deadeye on a target below 30% HP, IsPoison a poison pulse and IsBurn a burn pulse (neither is a hit: no mana, no Guard,
-    /// no Thorns).</item>
+    /// no Thorns). IsShared marks the half of a Cursed unit's damage a Curse Link passes on: not a hit either.</item>
     /// <item>Cast: UnitId casts its ability on OtherUnitId.</item>
     /// <item>Healed: UnitId is healed for Amount by OtherUnitId (the HP actually restored).</item>
     /// <item>StatusApplied: UnitId gets Status (stun, root, freeze, hex, wither, haste, chill, charm, speed burst, curse or stealth) for Amount ticks from OtherUnitId.</item>
@@ -82,6 +85,10 @@ namespace Autobattler.Simulation
     /// <item>TrapSet: UnitId, a Snares Ranger, sets a trap on the cell To at the start of the fight.</item>
     /// <item>TrapSprung: UnitId, an enemy of the trap's Ranger OtherUnitId, steps on its trap on the cell To; the trap is gone. The root follows
     /// as a StatusApplied unless UnitId is immune. Both come as the unit arrives, before that move's Moved event.</item>
+    /// <item>Regrew: UnitId, a fallen Regrowth Druid, grows back from its thornbush OtherUnitId on the cell To, at Amount HP, with no mana,
+    /// statuses or shield. The thornbush is gone (it has no Died event).</item>
+    /// <item>Dominated: UnitId fights for OtherUnitId's side (a Dominate Warlock's) for Amount ticks; a refresh is told again.
+    /// DominateEnded: UnitId fights for its own team again (a unit that dies ends it with no event).</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -107,6 +114,7 @@ namespace Autobattler.Simulation
             bool isBurn = false,
             bool isThornbush = false,
             bool isForced = false,
+            bool isShared = false,
             Cell fromCell = default,
             Cell toCell = default,
             BattleWinner winner = BattleWinner.Draw)
@@ -127,6 +135,7 @@ namespace Autobattler.Simulation
             IsBurn = isBurn;
             IsThornbush = isThornbush;
             IsForced = isForced;
+            IsShared = isShared;
             From = fromCell;
             To = toCell;
             Winner = winner;
@@ -160,6 +169,9 @@ namespace Autobattler.Simulation
         /// <summary>Damaged only: a poison or burn pulse, which is not a hit (no mana, no Guard, no Thorns).</summary>
         public bool IsPulse => IsPoison || IsBurn;
 
+        /// <summary>Damaged only: a Curse Link's share of another Cursed unit's damage, which is not a hit (no mana, no Guard, no Thorns).</summary>
+        public bool IsShared { get; }
+
         /// <summary>Summoned only: a Druid's thornbush, not its summoner's own summon.</summary>
         public bool IsThornbush { get; }
 
@@ -183,10 +195,10 @@ namespace Autobattler.Simulation
         }
 
         internal static BattleEvent Damaged(int tick, int unitId, int sourceId, int amount, bool isCrit, DamageType damageType, bool isBackstab = false, int absorbed = 0,
-            bool isThorns = false, bool isExecute = false, bool isPoison = false, bool isBurn = false)
+            bool isThorns = false, bool isExecute = false, bool isPoison = false, bool isBurn = false, bool isShared = false)
         {
             return new BattleEvent(tick, BattleEventType.Damaged, unitId, sourceId, amount, isCrit, damageType, isBackstab: isBackstab, absorbed: absorbed,
-                isThorns: isThorns, isExecute: isExecute, isPoison: isPoison, isBurn: isBurn);
+                isThorns: isThorns, isExecute: isExecute, isPoison: isPoison, isBurn: isBurn, isShared: isShared);
         }
 
         internal static BattleEvent Cast(int tick, int unitId, int targetId)
@@ -318,6 +330,21 @@ namespace Autobattler.Simulation
         internal static BattleEvent TrapSprung(int tick, int unitId, int rangerId, Cell cell)
         {
             return new BattleEvent(tick, BattleEventType.TrapSprung, unitId, rangerId, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent Regrew(int tick, int druidId, int thornbushId, Cell cell, int hp)
+        {
+            return new BattleEvent(tick, BattleEventType.Regrew, druidId, thornbushId, hp, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent Dominated(int tick, int unitId, int warlockId, int ticks)
+        {
+            return new BattleEvent(tick, BattleEventType.Dominated, unitId, warlockId, ticks);
+        }
+
+        internal static BattleEvent DominateEnded(int tick, int unitId)
+        {
+            return new BattleEvent(tick, BattleEventType.DominateEnded, unitId);
         }
     }
 }

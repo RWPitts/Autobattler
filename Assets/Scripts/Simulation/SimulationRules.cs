@@ -146,6 +146,17 @@ namespace Autobattler.Simulation
         public const int SNARES_TRAP_COUNT = 2;
         public const int SNARES_ROOT_TICKS = 40;
 
+        /// <summary>
+        /// Regrowth's wait before the Druid grows back from its thornbush (5 s) and the HP it comes back at, in percent of its max HP;
+        /// Dominate's hold on its target (2 s) and on a boss (1 s); Curse Link's share of a Cursed enemy's damage that hits every other
+        /// Cursed enemy, in percent.
+        /// </summary>
+        public const int REGROWTH_TICKS = 100;
+        public const int REGROWTH_HP_PERCENT = 50;
+        public const int DOMINATE_TICKS = 40;
+        public const int DOMINATE_BOSS_TICKS = 20;
+        public const int CURSE_LINK_SHARE_PERCENT = 50;
+
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
 

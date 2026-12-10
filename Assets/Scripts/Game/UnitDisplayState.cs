@@ -34,7 +34,7 @@ namespace Autobattler
 
         public int Mana => mana;
 
-        /// <summary>Applies an event to the unit it names as <c>UnitId</c>: the attacker, victim, caster, healed, shielded or saved unit.</summary>
+        /// <summary>Applies an event to the unit it names as <c>UnitId</c>: the attacker, victim, caster, healed, shielded, saved or regrown unit.</summary>
         public void Apply(BattleEvent battleEvent)
         {
             switch (battleEvent.Type)
@@ -45,7 +45,7 @@ namespace Autobattler
                 case BattleEventType.Damaged:
                     hp -= battleEvent.Amount - battleEvent.Absorbed;
                     shield -= battleEvent.Absorbed;
-                    if (!battleEvent.IsPulse)
+                    if (!battleEvent.IsPulse && !battleEvent.IsShared)
                     {
                         GainMana(SimulationRules.MANA_PER_HIT);
                     }
@@ -60,6 +60,12 @@ namespace Autobattler
                     break;
                 case BattleEventType.ShieldApplied:
                     shield += battleEvent.Amount;
+                    break;
+                case BattleEventType.Regrew:
+                    hp = battleEvent.Amount;
+                    shield = 0;
+                    mana = 0;
+                    isManaBlocked = false;
                     break;
                 case BattleEventType.ShieldEnded:
                     shield -= battleEvent.Amount;

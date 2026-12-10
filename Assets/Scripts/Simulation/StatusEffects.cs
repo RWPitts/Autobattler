@@ -57,6 +57,12 @@ namespace Autobattler.Simulation
             return true;
         }
 
+        /// <summary>Clears every status at once, with no events (a unit coming back to life).</summary>
+        public void Clear()
+        {
+            Array.Fill(lastActiveTicks, INACTIVE);
+        }
+
         /// <summary>Clears the status and returns true if it wears off at the end of this tick.</summary>
         public bool EndIfExpired(StatusKind kind, int tick)
         {

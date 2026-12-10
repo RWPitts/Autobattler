@@ -799,13 +799,13 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
 | Cleric | **Hallowed Ground** | Allies next to it can't be stunned, rooted, frozen or Charmed | Immunity to those effects as an aura: new |
 | Cleric | **Martyrdom** | When it falls, every ally heals to full; overhealing becomes a shield | Death trigger, heal and overheal-to-shield: exist |
 | Druid | **Wild Growth** | Every 8 s it grows a treant in an empty cell next to it (at most 2 alive); a Grove Keeper grows its own move's treant; other Druids grow the plain treant | Summoning a treant: exists; a timer trigger: small, new |
-| Druid | **Regrowth** | When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight | Thornbush: exists; coming back to life: new |
+| Druid | **Regrowth** | When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight. It comes back on the bush's cell with no mana, statuses or shield. Killing the bush first stops it, and with its cell taken there is no bush and no Regrowth; an Assassin's Edge kill doesn't stop it (coming back is not a save) | Thornbush: exists; coming back to life: new |
 | Wizard | **Twin Cast** | Its move fires a second time at half power (Rime Burst: a second freeze at half the duration) | Casting once more: exists; half power: small, new |
 | Wizard | **Blink** | When an enemy comes next to it, it teleports to the empty cell farthest from the enemies (every 4 s at most) | The "enemy comes next to it" trigger and moving to a cell: exist |
 | Ranger | **Eagle Eye** | Its range covers the whole board; its move keeps its own targeting rule | Unlimited range (like Storm Lance): exists |
 | Ranger | **Snares** | At the start of the fight it sets a trap on 2 empty cells in front of your line; the first enemy to step on one is rooted for 2 s. The cells: in the row just ahead of its team's frontmost unit, its own lane and the lane next to it nearer the centre (the lower column from the centre lane); a cell that is taken or off the board gives way to the nearest empty cell in that row (the lower column on ties), and two Snares Rangers never share a cell. Any arrival springs it: a step, a charge, a leap, a push or a teleport (not a swap). An immune enemy still springs it, unrooted. A trap outlives its Ranger | Traps on cells: new |
-| Warlock | **Dominate** | Each time its move fires, its target fights for your side for 2 s (bosses 1 s) | Switching sides for a while: new, the largest piece |
-| Warlock | **Curse Link** | Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy | Curse: exists; sharing damage: new |
+| Warlock | **Dominate** | Each time its move fires, its target fights for your side for 2 s (bosses 1 s). Every ally and enemy rule reads its new side, and it picks a new target at the start and the end; its statuses, shield and buffs stay, and dominated again, the time starts over. It still counts for its home team: a fight never ends because a team's last unit is dominated | Switching sides for a while: new, the largest piece |
+| Warlock | **Curse Link** | Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy, while it stands. The shared damage isn't a hit (like a splash: no Guard, Thorns, mana or on-hit passives), keeps its damage type, is cut by each receiver's armor or magic resist and is never shared again; with 2 Curse Link Warlocks a hit is shared once | Curse: exists; sharing damage: new |
 | Barbarian | **Bloodlust** | Each enemy that falls next to it makes its hits deal 10% more for the rest of the fight | "An enemy falls next to it" trigger and a stacking buff: small, new |
 | Barbarian | **Rampage** | Its basic attacks hit every enemy next to it | Hitting all adjacent enemies (like Whirlwind) on basic attacks: small, new |
 | Rogue | **Shadow Step** | After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue trait makes it crit) | Kill trigger and leap: exist |
@@ -1499,10 +1499,10 @@ own yes; balance tests stay `[Explicit]` until QA.
      "Promotions"); then built in hand-offs grouped by the engine pieces they need, like step 4d. H1 (21 ability
      upgrades, the effects kit) done. H2 (9 shield, heal and treant upgrades; immunity, cleanse, mana block) done.
      H3a (10 passive upgrades) done. H3b (8 passive upgrades) done.
-   - **5j.3 The 16 class capstones:** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
+   - **5j.3 The 16 class capstones (done):** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
      ignoring protections). C1 (capstones in the fight; 10 capstones) done. C2a (Challenge, Snares, Assassin's Edge)
-     done.
+     done. C2b (Regrowth, Dominate, Curse Link) done.
 5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
     going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
     Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.

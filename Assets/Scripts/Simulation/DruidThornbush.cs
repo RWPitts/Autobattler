@@ -10,16 +10,24 @@ namespace Autobattler.Simulation
         /// <summary>The thornbush's name, a text key.</summary>
         public const string NAME = "unit.thornbush.name";
 
-        /// <summary>A unit has just fallen and left the board: a Druid with the trait grows its thornbush at once.</summary>
+        /// <summary>
+        /// A unit has just fallen and left the board: a Druid with the trait grows its thornbush at once, and so does a Regrowth Druid
+        /// without it, which then waits on the thornbush (see <see cref="Regrowth"/>).
+        /// </summary>
         public static void OnFallen(BattleState state, BattleUnit fallen)
         {
-            if (!state.HasClassTrait(fallen, ClassIds.DRUID, TraitRules.CLASS_SMALL) || !state.Grid.IsFree(fallen.Cell))
+            bool regrows = Regrowth.IsReady(fallen);
+            if ((!regrows && !state.HasClassTrait(fallen, ClassIds.DRUID, TraitRules.CLASS_SMALL)) || !state.Grid.IsFree(fallen.Cell))
             {
                 return;
             }
 
             bool hasThorns = state.HasClassTrait(fallen, ClassIds.DRUID, TraitRules.CLASS_FULL);
-            state.AddSummoned(fallen, Thornbush(fallen.Definition, hasThorns), fallen.Cell, isThornbush: true);
+            BattleUnit thornbush = state.AddSummoned(fallen, Thornbush(fallen.Definition, hasThorns), fallen.Cell, isThornbush: true);
+            if (regrows)
+            {
+                Regrowth.Plant(state, fallen, thornbush);
+            }
         }
 
         /// <summary>The thornbush's rank 1 stats; <see cref="BattleState.AddSummoned"/> scales them by the Druid's rank.</summary>

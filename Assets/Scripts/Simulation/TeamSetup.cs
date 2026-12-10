@@ -11,14 +11,15 @@ namespace Autobattler.Simulation
         /// <param name="gear">The gear the unit fights with, at most <see cref="SimulationRules.MAX_GEAR_PIECES"/> pieces; null for none.</param>
         /// <param name="capstone">The level-20 capstone it picked; None for none.</param>
         /// <param name="capstoneUnit">The unit its capstone grows when its own move grows none (Wild Growth's treant); null for none.</param>
+        /// <param name="isBoss">A boss: a Dominate holds it for less time.</param>
         public UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear = null, ClassCapstone capstone = ClassCapstone.None,
-            UnitDefinition capstoneUnit = null)
-            : this(definition, rank, cell, gear, capstone, capstoneUnit, false)
+            UnitDefinition capstoneUnit = null, bool isBoss = false)
+            : this(definition, rank, cell, gear, capstone, capstoneUnit, isBoss, false)
         {
         }
 
         private UnitPlacement(UnitDefinition definition, int rank, Cell cell, IReadOnlyList<GearPiece> gear, ClassCapstone capstone, UnitDefinition capstoneUnit,
-            bool startsAtHalfHp)
+            bool isBoss, bool startsAtHalfHp)
         {
             if (definition == null)
             {
@@ -41,6 +42,7 @@ namespace Autobattler.Simulation
             Gear = gear ?? NO_GEAR;
             Capstone = capstone;
             CapstoneUnit = capstoneUnit;
+            IsBoss = isBoss;
             StartsAtHalfHp = startsAtHalfHp;
         }
 
@@ -51,13 +53,16 @@ namespace Autobattler.Simulation
         public ClassCapstone Capstone { get; }
         public UnitDefinition CapstoneUnit { get; }
 
+        /// <summary>A boss: a Dominate holds it for <see cref="SimulationRules.DOMINATE_BOSS_TICKS"/> instead of the usual time.</summary>
+        public bool IsBoss { get; }
+
         /// <summary>Tests only: the unit starts the fight at half its max HP (rounded down, at least 1). The game always places units at full HP.</summary>
         internal bool StartsAtHalfHp { get; }
 
         /// <summary>Tests only: the same placement starting at half HP, so heals and below-half rules have something to act on from the first tick.</summary>
         internal UnitPlacement StartingAtHalfHp()
         {
-            return new UnitPlacement(Definition, Rank, Cell, Gear, Capstone, CapstoneUnit, true);
+            return new UnitPlacement(Definition, Rank, Cell, Gear, Capstone, CapstoneUnit, IsBoss, true);
         }
     }
 
