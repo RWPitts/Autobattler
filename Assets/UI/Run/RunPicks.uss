@@ -30,75 +30,75 @@
 }
 
 .pick-art--reserves_drill {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_ReservesDrill.png");
+    background-image: url("../../Art/UI/Boons/Boon_ReservesDrill.png");
 }
 
 .pick-art--mentor {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_Mentor.png");
+    background-image: url("../../Art/UI/Boons/Boon_Mentor.png");
 }
 
 .pick-art--field_medic {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_FieldMedic.png");
+    background-image: url("../../Art/UI/Boons/Boon_FieldMedic.png");
 }
 
 .pick-art--bounty_hunter {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_BountyHunter.png");
+    background-image: url("../../Art/UI/Boons/Boon_BountyHunter.png");
 }
 
 .pick-art--long_rest {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_LongRest.png");
+    background-image: url("../../Art/UI/Boons/Boon_LongRest.png");
 }
 
 .pick-art--field_forge {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_FieldForge.png");
+    background-image: url("../../Art/UI/Boons/Boon_FieldForge.png");
 }
 
 .pick-art--retrain {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_Retrain.png");
+    background-image: url("../../Art/UI/Boons/Boon_Retrain.png");
 }
 
 .pick-art--quick_study {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_QuickStudy.png");
+    background-image: url("../../Art/UI/Boons/Boon_QuickStudy.png");
 }
 
 .pick-art--wider_ranks {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_WiderRanks.png");
+    background-image: url("../../Art/UI/Boons/Boon_WiderRanks.png");
 }
 
 .pick-art--veteran_recruits {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_VeteranRecruits.png");
+    background-image: url("../../Art/UI/Boons/Boon_VeteranRecruits.png");
 }
 
 .pick-art--old_guard {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_OldGuard.png");
+    background-image: url("../../Art/UI/Boons/Boon_OldGuard.png");
 }
 
 .pick-art--masterwork_stock {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_MasterworkStock.png");
+    background-image: url("../../Art/UI/Boons/Boon_MasterworkStock.png");
 }
 
 .pick-art--loaded_dice {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_LoadedDice.png");
+    background-image: url("../../Art/UI/Boons/Boon_LoadedDice.png");
 }
 
 .pick-art--lucky_pairs {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_LuckyPairs.png");
+    background-image: url("../../Art/UI/Boons/Boon_LuckyPairs.png");
 }
 
 .pick-art--steady_hand {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_SteadyHand.png");
+    background-image: url("../../Art/UI/Boons/Boon_SteadyHand.png");
 }
 
 .pick-art--extra_roll {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_ExtraRoll.png");
+    background-image: url("../../Art/UI/Boons/Boon_ExtraRoll.png");
 }
 
 .pick-art--gilded_path {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_GildedPath.png");
+    background-image: url("../../Art/UI/Boons/Boon_GildedPath.png");
 }
 
 .pick-art--fortune {
-    background-image: url("../../Art/UI/Boons/Temp_Boon_Fortune.png");
+    background-image: url("../../Art/UI/Boons/Boon_Fortune.png");
 }
 
 .run-picks {
