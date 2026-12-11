@@ -202,8 +202,9 @@
     border-color: var(--ink);
     border-radius: 12px;
     -unity-font-definition: var(--font-title);
-    transition-property: background-color, translate;
-    transition-duration: 0.12s, 0.08s;
+    /* No colour fade: the selected tab must switch at once when the other one is pressed. */
+    transition-property: translate;
+    transition-duration: 0.08s;
 }
 
 .party-tab:hover {
@@ -213,6 +214,26 @@
 
 .party-tab--dice {
     padding-right: 34px;
+}
+
+/* The Dice tab's new-faces badge: the spare faces earned since the tab was last opened. */
+.party-tab__badge {
+    display: none;
+    position: absolute;
+    right: 6px;
+    top: 10px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    font-size: 20px;
+    color: var(--ink);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+    background-color: var(--gold-hi);
+    border-width: 2px;
+    border-bottom-width: 4px;
+    border-color: var(--ink);
+    border-radius: 15px;
 }
 
 .party-tab--selected,
@@ -270,4 +291,29 @@
     position: absolute;
     display: none;
     opacity: 0.85;
+}
+
+/* A drag's feel (DiceTabFeedback): the picked-up face lifts and dims where it sits (its scale is set by code), the
+   faces it can go on glow, and the one under the pointer lights up. */
+.carve-face.face--lifted {
+    opacity: 0.45;
+    translate: 0 -4px;
+    border-bottom-width: 9px;
+}
+
+.carve-face.face--can-drop {
+    background-color: rgb(255, 236, 170);
+    border-color: var(--gold-dark);
+}
+
+/* Grown so its gold edge shows around the ghost held over it. */
+.carve-face.face--drop-hover {
+    background-color: rgb(255, 214, 110);
+    border-color: var(--gold);
+    scale: 1.18 1.18;
+}
+
+/* The replaced face's copy flying to where it ends up, drawn in the effects layer. */
+.carve-face.face-flying {
+    margin: 0;
 }

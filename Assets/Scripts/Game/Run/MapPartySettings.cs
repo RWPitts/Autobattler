@@ -19,6 +19,9 @@ namespace Autobattler
         [SerializeField, Tooltip("How a released unit dissolves.")]
         private ReleaseFeedbackSettings release = new ReleaseFeedbackSettings();
 
+        [SerializeField, Tooltip("How the Dice tab's faces lift, land, fly and refuse, and how its new-faces badge pops.")]
+        private DiceTabFeedbackSettings diceTab = new DiceTabFeedbackSettings();
+
         [SerializeField, Min(0.1f), Tooltip("Real seconds between the swells of the star badge on a unit with a promotion pick open.")]
         private float badgePulseSeconds = 0.6f;
 
@@ -26,6 +29,7 @@ namespace Autobattler
         public GearFeedbackSettings Gear => gear;
         public TrainFeedbackSettings Train => train;
         public ReleaseFeedbackSettings Release => release;
+        public DiceTabFeedbackSettings DiceTab => diceTab;
         public float BadgePulseSeconds => badgePulseSeconds;
     }
 }

@@ -80,6 +80,7 @@ namespace Autobattler
         private MapPartyPanel partyPanel;
         private PartyTabs partyTabs;
         private MapDiceTab diceTab;
+        private readonly NewFacesCount newFaces = new NewFacesCount();
         private bool isArriving;
         private float holdUntil;
 
@@ -115,9 +116,9 @@ namespace Autobattler
             boonPanel = new BoonPanel(root, feedback, Hold, topBar.Picks);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
             partyPanel = new MapPartyPanel(documentRoot, mapScreen, () => run, CanChangeParty, content, map.PlayerColor, toast, effects, sounds, party);
-            diceTab = new MapDiceTab(mapScreen, menus.Layers, () => run, toast, sounds);
+            diceTab = new MapDiceTab(mapScreen, menus.Layers, () => run, toast, sounds, effects, new HoverBox(root.Q("picks-hover")), party.DiceTab);
             diceTab.OnClosed += HandleDiceTabClosed;
-            partyTabs = new PartyTabs(mapScreen, diceTab.Close, OpenDiceTab);
+            partyTabs = new PartyTabs(mapScreen, diceTab.Close, OpenDiceTab, sounds, party.DiceTab);
 
             menus.Attach(this);
             Bind(session.Active);
@@ -146,6 +147,7 @@ namespace Autobattler
             }
 
             run.OnChanged += HandleRunChanged;
+            newFaces.MarkSeen(SpareCount());
             topBar.Bind(run);
             mapView.Build(run);
         }
@@ -202,7 +204,14 @@ namespace Autobattler
             preview.Hide();
             mapView.IsInputOpen = false;
             partyTabs.ShowSelected(true);
+            newFaces.MarkSeen(SpareCount());
+            partyTabs.ShowNewFaces(0);
             diceTab.Open();
+        }
+
+        private int SpareCount()
+        {
+            return run.Prep.Dice.SpareFaces.Count;
         }
 
         /// <summary>Back to Units &amp; Gear: the party's strips come back and stops can be picked again.</summary>
@@ -321,6 +330,7 @@ namespace Autobattler
             partyPanel.SetVisible(!isPanelOpen && !diceTab.IsOpen);
             partyTabs.SetVisible(!isPanelOpen);
             partyTabs.ShowSelected(diceTab.IsOpen);
+            partyTabs.ShowNewFaces(newFaces.Of(SpareCount()));
             if (isPanelOpen)
             {
                 preview.Hide();

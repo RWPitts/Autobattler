@@ -53,7 +53,9 @@
             </ui:VisualElement>
             <ui:VisualElement name="party-tabs" class="party-tabs">
                 <ui:Button name="party-tab-units" class="party-tab" />
-                <ui:Button name="party-tab-dice" class="party-tab party-tab--dice" />
+                <ui:Button name="party-tab-dice" class="party-tab party-tab--dice">
+                    <ui:Label name="party-tab-badge" class="party-tab__badge" picking-mode="Ignore" />
+                </ui:Button>
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="event-panel" class="overlay">

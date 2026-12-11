@@ -359,6 +359,7 @@ dice.callout.triple,Triple!
 dice.rank_bonus,+1 level
 dice.face.gilded.name,Gilded {0}
 dice.face.gilded.line,Shows its class one tier higher
+dice.face.class.line,Shows a unit of its class
 dice.face.wild.name,Wild
 dice.face.wild.line,"Matches any class for pairs and triples, and shows a unit of the class it matches"
 dice.face.gold.name,Gold
