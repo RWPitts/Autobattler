@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.2)
+# Game Design Document: Shattered Realms (v5.3)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -473,6 +473,14 @@ rewritten)
      stuns and roots (shared with Hallowed Ground), cleanse, pull, execute, a mana block, overhealing as damage and a
      short "can't drop below 1 HP" window. The second upgrades table is in section 1, "Promotions".
 
+**v5.3** (2026-12-11: the dice rework's open details, settled for step 5k)
+
+152. **Dice rework details:** a Training face is claimed by dragging its die onto a unit the player owns (with none
+     owned it can only be passed); a Training pair or triple's half-again XP rounds down; Mentor doubles Training faces
+     too; random earned faces (elite cards, the merchant) are Gilded, Wild, Echo or Big Training, equally likely, so
+     Gold and Gear are starting faces only and the plain class face stays the camp's; the Act boss's face pick is built
+     with Act 2 (step 6b), since today the Act 1 boss ends the run.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -544,7 +552,7 @@ and Echo are earned.
 | Class | Start; earned at camps (the player picks the class) | A unit of its class | The unit |
 | Gold | Start (basic) | A coin pile | 4 gold |
 | Gear | Start (basic) | A crate | 1 random normal piece to the Armory |
-| Training | Start (basic) | A scroll | Trains a unit the player owns (the player picks) for the Training XP |
+| Training | Start (basic) | A scroll | Dragged onto a unit the player owns, trains it for the Training XP |
 | Big Training | Earned | A golden scroll | Trains a unit for twice the Training XP |
 | Gilded [class] | Earned (the player picks the class) | Its class one tier higher (tier 3 stays 3) | The unit |
 | Wild | Earned | Matches any class for pairs and triples; shows a unit of the class it matches, alone a random run class | The unit |
@@ -560,7 +568,7 @@ Claiming any face uses up the roll. Faces of one kind pair too; any triple keeps
 - **Gold, Gear, Training and Echo pair only with their own kind** (Big Training counts as Training). Their triple is the
   pair bonus plus keeping the roll, like a unit triple. A Gold pair or triple claim pays 6; a Gear pair or triple claim
   offers a pick of 1 of 2 normal pieces, which waits in prep and is saved; a Training pair or triple trains for half as
-  much again; an Echo pair or triple claim is 1 level higher.
+  much again (rounded down); an Echo pair or triple claim is 1 level higher.
 - **Echo** shows the unit type of a random unit the player owns (board or bench) at the Act's starting level, without
   the original's level, picks or gear.
 - **Gold and Gear together:** a die holds at most 2 of them; the rest wait in the spare faces.
@@ -575,7 +583,8 @@ on the map, never during prep.
   is a random earned face), the merchant (2 at 6 gold each), the blacksmith's Gild (a plain class face on a die
   becomes its Gilded face for 5 gold), events, the Banner-Bearer, and each Act boss win (a pick of 1 of 3 strong faces:
   Wild, Gilded or Echo). About 1–2 come per Act, so by Act 9 most of the 18 faces are the player's own.
-- **Random faces** (elite cards, the merchant) are one of the earned kinds, equally likely.
+- **Random faces** (elite cards, the merchant) are Gilded, Wild, Echo or Big Training, equally likely; Gold and Gear
+  are starting faces only, and the plain class face stays the camp's.
 - **Saved:** each die's faces, the spare faces and an open Gear pick.
 
 **Fight-bonus faces (later).** Earned faces such as **Bulwark** (the front row starts with a shield), **Focus** (units
@@ -1107,7 +1116,7 @@ comes before decisions, never inside combat.
   | Boon | When | Effect |
   |---|---|---|
   | **Reserves Drill** | Any pick | Bench units gain a little XP after each won fight |
-  | **Mentor** | Any pick | Training (a copy or a matching class face) gives twice the training XP |
+  | **Mentor** | Any pick | Training (a copy, a matching class face or a Training face) gives twice the training XP |
   | **Field Medic** | Any pick | The first unit to fall in each fight costs no hearts |
   | **Bounty Hunter** | Any pick | Elite wins pay 4 more gold, and their pick shows 4 cards |
   | **Long Rest** | Any pick | Each camp gives 2 of its 4 choices |
@@ -1517,9 +1526,18 @@ own yes; balance tests stay `[Explicit]` until QA.
      done. C2b (Regrowth, Dominate, Curse Link) done. Then the tells: F1 (capstone events) done; F2 (the looks) in 2
      hand-offs: F2a (callouts, flash, sound and the showcase fight) done; F2b (Blink, Dominate, trap, taunt and curse
      pictures) done; a play-check with the user next.
-5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
-    going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
-    Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.
+5k. **Dice rework** (v5.0, items 131–136, details in item 152), in 2 hand-offs on Sonnet 5.5 high, each started with
+    its own yes:
+   - **5k.1 Starting dice, Training faces and the rising Rethrow:** the random starting faces from the run seed; the
+     Training and Big Training faces, claimed by dragging the die onto a unit; Rethrow at 2, 3, 4 … per prep; `Temp_`
+     face art and `Text.csv` lines; the save (version 17). Tests: the start rules, each Training case, the Rethrow
+     prices and the save.
+   - **5k.2 Spare faces and earned faces:** the spare faces and placing one on a die (the replaced face goes to the
+     spares; its screen is step 5l); Carve replaced by a class face of the player's choice; the Banner-Bearer's 3 spare
+     faces; Gilded by class (merchant, elite and event cards, Gilded Path); merchant, elite and event faces to the
+     spares; the random face kinds; the face placer and the carve removed for one class picker; the save (version 18).
+     Until 5l, spare faces gather but can't be placed. Tests: the spares, each source and the save.
+   - The Act boss's face pick moved to step 6b.
 5l. **The party menu** (v5.0, item 137): the map menu with the Units & Gear tab (today's map actions) and the Dice tab
     (faces moving freely between the dice and the spares), with 3-channel feedback (sight, sound, motion).
 5m. **The Dice Tray** (v5.0, item 138): the tray on the left of prep, the physical throw, the traits strip above the
@@ -1534,7 +1552,7 @@ own yes; balance tests stay `[Explicit]` until QA.
    cores draw on the two monster packs (about 34 types), and this step decides whether monsters get moves of their own
    or keep copying roster moves.
 6b. **Acts 2–9:** the run continues past the Act 1 boss. Each Act gets its own map, cores, elites, events and bosses;
-    8 new units join in Acts 4 and 7; enemy promotion picks by Act (elites and bosses a branch from Act 4, an upgrade
+    8 new units join in Acts 4 and 7; the Act boss's face pick (item 135); enemy promotion picks by Act (elites and bosses a branch from Act 4, an upgrade
     from Act 7, bosses a capstone; which units count as bosses for Dominate's 1 s) and two-threat groups by Act; the save records `act`. Designed in its own planning
     session after step 6, probably a few Acts at a time.
 
