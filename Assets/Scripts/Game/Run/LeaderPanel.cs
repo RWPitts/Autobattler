@@ -7,7 +7,7 @@ namespace Autobattler
 {
     /// <summary>
     /// The leader pick after New Run: the run's 6 classes and 3 leader cards, no reroll. The Captain then offers 3 units to
-    /// start with, and the Banner-Bearer asks for its carve (a class, then one face on each die), both still on this panel.
+    /// start with, and the Banner-Bearer asks for the class of its spare faces, both still on this panel.
     /// Every pick plays its feedback and flies to the top bar.
     /// </summary>
     public sealed class LeaderPanel
@@ -20,7 +20,7 @@ namespace Autobattler
         private readonly VisualElement captainRow;
         private readonly PickCard[] leaderCards = new PickCard[RunRules.LEADER_OFFERS];
         private readonly CaptainCard[] captainCards = new CaptainCard[RunRules.CAPTAIN_OFFERS];
-        private readonly CarvePicker bannerCarve;
+        private readonly ClassPicker bannerClass;
         private readonly RunPicksBar picks;
         private readonly StopFeedback feedback;
         private readonly Action<float> hold;
@@ -55,16 +55,16 @@ namespace Autobattler
                 captainRow.Add(captainCards[i].Element);
             }
 
-            bannerCarve = new CarvePicker(panel.Q("banner-carve-view"), new BannerCarveRule(picks.LeaderSlot), feedback, hold, null);
+            bannerClass = new ClassPicker(panel.Q("banner-class-view"), feedback, hold);
         }
 
-        /// <summary>Shows the step of the leader pick the run is at: the leaders, the Captain's units or the Banner-Bearer's carve.</summary>
+        /// <summary>Shows the step of the leader pick the run is at: the leaders, the Captain's units or the Banner-Bearer's class.</summary>
         public void Show(RunState currentRun, UnitCatalogAsset catalog)
         {
             run = currentRun;
             bool isLeaderStep = run.LeaderOffers.Count > 0;
             bool isCaptainStep = !isLeaderStep && run.CaptainOffers.Count > 0;
-            bool isBannerStep = !isLeaderStep && !isCaptainStep && run.IsBannerCarvePending;
+            bool isBannerStep = !isLeaderStep && !isCaptainStep && run.IsBannerFacesPending;
             SetShown(classRow, isLeaderStep);
             SetShown(leaderRow, isLeaderStep);
             SetShown(captainRow, isCaptainStep);
@@ -84,16 +84,16 @@ namespace Autobattler
             else if (isBannerStep)
             {
                 title.text = GameText.Get("leader.banner_title");
-                subtitle.text = GameText.Format("leader.banner_subtitle", RunRules.BANNER_CARVE_FACES);
+                subtitle.text = GameText.Format("leader.banner_subtitle", RunRules.BANNER_FACES);
             }
 
             if (isBannerStep)
             {
-                bannerCarve.Show(run);
+                bannerClass.Show(run, FaceKind.Class, RunRules.BANNER_FACES, run.BannerFaces, null, PulseLeader);
             }
             else
             {
-                bannerCarve.Hide();
+                bannerClass.Hide();
             }
 
             panel.style.display = DisplayStyle.Flex;
@@ -101,8 +101,14 @@ namespace Autobattler
 
         public void Hide()
         {
-            bannerCarve.Hide();
+            bannerClass.Hide();
             panel.style.display = DisplayStyle.None;
+        }
+
+        /// <summary>The Banner-Bearer's faces are taken: its portrait in the top bar swells.</summary>
+        private void PulseLeader()
+        {
+            feedback.LeaderPulsed(picks.LeaderSlot);
         }
 
         private static void SetShown(VisualElement element, bool isShown)

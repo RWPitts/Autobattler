@@ -72,7 +72,8 @@ namespace Autobattler
         private CampPanel campPanel;
         private OfferPanel offerPanel;
         private BlacksmithPanel blacksmithPanel;
-        private FacePlacer facePlacer;
+        private GildPicker gildPicker;
+        private FaceClassPanel classPanel;
         private LeaderPanel leaderPanel;
         private BoonPanel boonPanel;
         private EndScreen endScreen;
@@ -92,7 +93,7 @@ namespace Autobattler
             var effects = new PanelEffects(root.Q("effects-layer"), effectLibrary);
             var toast = new Toast(root.Q<Label>("toast"), toastSeconds);
             var confirm = new ConfirmDialog(root, menus.Layers);
-            var feedback = new StopFeedback(effects, sounds, stopFeedback);
+            var feedback = new StopFeedback(effects, sounds, stopFeedback, toast);
 
             var heartsView = new HeartsView(root.Q("hearts-chip"), hearts, effects);
             topBar = new RunTopBar(root, gold, heartsView);
@@ -104,9 +105,10 @@ namespace Autobattler
             BuildLegend(root.Q("legend"));
             eventPanel = new EventPanel(root, toast, feedback, Hold);
             campPanel = new CampPanel(root, feedback, Hold);
-            offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor, new GearPictures(content.Gear, content.BuildGear()));
+            classPanel = new FaceClassPanel(root, feedback, Hold);
+            offerPanel = new OfferPanel(root, toast, feedback, Hold, map.PlayerColor, new GearPictures(content.Gear, content.BuildGear()), classPanel);
             blacksmithPanel = new BlacksmithPanel(root, toast, feedback, map.PlayerColor, OpenGild);
-            facePlacer = new FacePlacer(root, toast, feedback, Hold);
+            gildPicker = new GildPicker(root, toast, feedback, Hold);
             leaderPanel = new LeaderPanel(root, feedback, Hold, map.PlayerColor, topBar.Picks);
             boonPanel = new BoonPanel(root, feedback, Hold, topBar.Picks);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
@@ -174,7 +176,7 @@ namespace Autobattler
         /// <summary>The party can be changed while the player picks the next stop, and not during the walk to the chosen one.</summary>
         private bool CanChangeParty()
         {
-            return run != null && run.Phase == RunPhase.ChooseStop && !run.PlacingFace.HasValue && !isArriving;
+            return run != null && run.Phase == RunPhase.ChooseStop && run.GildedPathLeft == 0 && !isArriving;
         }
 
         bool IGameMenuHost.CanPause => run != null && run.Phase != RunPhase.Over;
@@ -274,7 +276,7 @@ namespace Autobattler
 
             topBar.SetVisible(true);
             mapScreen.style.display = DisplayStyle.Flex;
-            bool isPanelOpen = run.Phase != RunPhase.ChooseStop || run.PlacingFace.HasValue;
+            bool isPanelOpen = run.Phase != RunPhase.ChooseStop || run.GildedPathLeft > 0;
             mapScreen.EnableInClassList(PANEL_OPEN_CLASS, isPanelOpen);
             partyPanel.SetVisible(!isPanelOpen);
             if (isPanelOpen)
@@ -282,9 +284,9 @@ namespace Autobattler
                 preview.Hide();
             }
 
-            if (run.PlacingFace.HasValue)
+            if (run.Phase == RunPhase.ChooseStop && run.GildedPathLeft > 0)
             {
-                facePlacer.Show(run, new RunFacePlaceRule(run));
+                classPanel.Show(run, GameText.Format("faces.gilded_path_title", run.GildedPathLeft), run.PickGildedPathClass, null);
                 return;
             }
 
@@ -323,7 +325,8 @@ namespace Autobattler
             campPanel.Hide();
             offerPanel.Hide();
             blacksmithPanel.Hide();
-            facePlacer.Hide();
+            gildPicker.Hide();
+            classPanel.Hide();
             leaderPanel.Hide();
             boonPanel.Hide();
             topBar.SetVisible(false);
@@ -333,16 +336,16 @@ namespace Autobattler
             hintSub.text = string.Empty;
         }
 
-        /// <summary>The blacksmith's Gild: the face placer takes the panel's place until a face is gilded (the run's change routes back) or Back.</summary>
+        /// <summary>The blacksmith's Gild: the Gild picker takes the panel's place until a face is gilded (the run's change routes back) or Back.</summary>
         private void OpenGild()
         {
             blacksmithPanel.Hide();
-            facePlacer.Show(run, new GildFaceRule(run, CloseGild));
+            gildPicker.Show(run, CloseGild);
         }
 
         private void CloseGild()
         {
-            facePlacer.Hide();
+            gildPicker.Hide();
             RequestRoute();
         }
 

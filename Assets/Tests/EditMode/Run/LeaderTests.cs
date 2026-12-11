@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using static Autobattler.Run.Tests.LeaderBoonTestSupport;
@@ -93,28 +94,22 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void BannerBearerCarvesOneFaceOnEachDieAndThrowsTheFirstPrepAgain()
+        public void BannerBearerStartsWithThreeSpareClassFacesOfThePickedClass()
         {
             RunState run = StartWithLeader(LeaderKind.BannerBearer);
             UnitClass unitClass = run.Prep.Classes[2];
-            int[] faces = FirstFacesNotOf(run, unitClass);
+            var other = (UnitClass)Enumerable.Range(0, RunRules.CLASS_COUNT).First(i => !run.Prep.Classes.Contains((UnitClass)i));
 
-            Assert.That(run.IsBannerCarvePending, Is.True);
-            Assert.That(run.CanBannerCarve(unitClass), Is.True);
-            Assert.That(run.BannerCarve(unitClass, new[] { faces[0], faces[0], faces[2] }), Is.EqualTo(RunResult.InvalidChoice));
-            Assert.That(run.BannerCarve(unitClass, new[] { faces[0], faces[1] }), Is.EqualTo(RunResult.InvalidChoice));
+            Assert.That(run.IsBannerFacesPending, Is.True);
+            Assert.That(run.MoveTo(new StopId(1, 0)), Is.EqualTo(RunResult.WrongPhase));
+            Assert.That(run.BannerFaces(other), Is.EqualTo(RunResult.InvalidChoice));
 
-            Assert.That(run.BannerCarve(unitClass, faces), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.BannerFaces(unitClass), Is.EqualTo(RunResult.Ok));
 
-            foreach (int face in faces)
-            {
-                Assert.That(run.Prep.Dice.FaceClass(face), Is.EqualTo(unitClass));
-            }
-
+            Assert.That(run.Prep.Dice.SpareFaces, Is.EqualTo(Enumerable.Repeat(DieFace.Of(unitClass), RunRules.BANNER_FACES)));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
-            Assert.That(run.IsBannerCarvePending, Is.False);
-            Assert.That(run.Prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
-            Assert.That(run.Prep.Dice.Shows(0), Is.True);
+            Assert.That(run.IsBannerFacesPending, Is.False);
+            Assert.That(run.BannerFaces(unitClass), Is.EqualTo(RunResult.WrongPhase));
         }
 
         [Test]
@@ -180,23 +175,6 @@ namespace Autobattler.Run.Tests
         }
 
         /// <summary>The first face on each die that is not of this class.</summary>
-        private static int[] FirstFacesNotOf(RunState run, UnitClass unitClass)
-        {
-            var faces = new int[RunRules.DICE_COUNT];
-            for (int die = 0; die < faces.Length; die++)
-            {
-                int face = die * RunRules.DIE_FACES;
-                while (run.Prep.Dice.FaceClass(face) == unitClass)
-                {
-                    face++;
-                }
-
-                faces[die] = face;
-            }
-
-            return faces;
-        }
-
         /// <summary>A first prep following these bonuses whose dice each show one rotation class (by index) on every face, freshly thrown.</summary>
         private static PrepState PrepWithFaces(RunBonuses bonuses, int die0, int die1, int die2)
         {

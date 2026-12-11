@@ -323,7 +323,7 @@ namespace Autobattler.Run
         private static void AddRandomBoardCheck(StringBuilder text, List<RandomBoardResult> results)
         {
             text.AppendLine().AppendLine("== Imperfect board check: " + BalanceRules.RANDOM_BOARDS + " Dice boards against every group, each in the " + BalanceRules.TRIALS + " trial formations ==");
-            text.AppendLine("(a board is a random class rotation and " + RunRules.DICE_COUNT + " uncarved dice thrown on every prep so far, each throw claiming a random useful face "
+            text.AppendLine("(a board is a random class rotation and " + RunRules.DICE_COUNT + " starting dice thrown on every prep so far, each throw claiming a random useful face "
                 + "(on a full board a new unit of a higher tier than the lowest board unit replaces it), rethrown once while the rethrow gold lasts; "
                 + "every group on a floor meets the same boards)");
             text.AppendLine(Pad("group", 18) + Pad("floor", 6) + Pad("won", 13) + Pad("drawn", 11) + Pad("min win", 9) + Pad("max draw", 10) + "result");

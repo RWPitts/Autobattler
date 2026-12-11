@@ -52,6 +52,14 @@ namespace Autobattler.Run
                 data.diceFaceKinds[face] = (int)dice.FaceOf(face).Kind;
             }
 
+            data.spareFaces = new int[dice.SpareFaces.Count];
+            data.spareFaceKinds = new int[dice.SpareFaces.Count];
+            for (int spare = 0; spare < data.spareFaces.Length; spare++)
+            {
+                data.spareFaces[spare] = (int)dice.SpareFaces[spare].Class;
+                data.spareFaceKinds[spare] = (int)dice.SpareFaces[spare].Kind;
+            }
+
             data.throwCards = new string[RunRules.DICE_COUNT];
             data.throwFaces = new int[RunRules.DICE_COUNT];
             data.throwClasses = new int[RunRules.DICE_COUNT];

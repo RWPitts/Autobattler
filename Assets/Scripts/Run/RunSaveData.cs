@@ -43,15 +43,10 @@ namespace Autobattler.Run
         /// <summary>The gear on offer at an elite reward or the merchant (empty otherwise).</summary>
         public OfferSaveData[] offers;
 
-        /// <summary>The special face cards on offer at an elite reward or the merchant (empty otherwise).</summary>
+        /// <summary>The earned face cards on offer at an elite reward or the merchant (empty otherwise).</summary>
         public FaceOfferSaveData[] faceOffers;
 
-        /// <summary>Whether a face card is being placed: the face offer (elite reward, merchant) or event choice at <see cref="facePlacementIndex"/>.</summary>
-        public bool facePlacementOpen;
-
-        public int facePlacementIndex;
-
-        /// <summary>The Gilded faces Gilded Path still has to place on the map (0 when none). Older saves lack it and read 0.</summary>
+        /// <summary>The Gilded faces Gilded Path still has to give, one per class pick on the map (0 when none).</summary>
         public int gildedPathLeft;
         /// <summary>The units waiting on the Fallen step (empty otherwise), each with the choice made so far.</summary>
         public FallenSaveData[] fallen;
@@ -66,7 +61,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// The catalog ids of the Captain's units while the leader pick waits for one (empty otherwise). A Banner-Bearer's
-        /// pending carve needs nothing more: it is the leader pick phase with that leader.
+        /// pending class needs nothing more: it is the leader pick phase with that leader.
         /// </summary>
         public string[] captainOffers;
 

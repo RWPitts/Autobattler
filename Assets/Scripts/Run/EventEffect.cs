@@ -17,7 +17,7 @@ namespace Autobattler.Run
         /// <summary>Gold or hearts (signed), XP, the rank of the unit, 1 for a piece of gear, or the <see cref="FaceKind"/> number of a face.</summary>
         public int Amount { get; }
 
-        /// <summary>The kind of special face a <see cref="EventEffectKind.Face"/> effect gives.</summary>
+        /// <summary>The kind of earned face a <see cref="EventEffectKind.Face"/> effect gives.</summary>
         public FaceKind FaceKind => (FaceKind)Amount;
 
         public static EventEffect Gold(int amount)
@@ -55,12 +55,12 @@ namespace Autobattler.Run
             return new EventEffect(EventEffectKind.RandomGear, 1);
         }
 
-        /// <summary>A special face to place on the dice (not a plain Class face).</summary>
+        /// <summary>An earned face for the spare faces: Wild, Echo or Big Training (the earned faces that need no class).</summary>
         public static EventEffect Face(FaceKind kind)
         {
-            if (kind == FaceKind.Class || !Enum.IsDefined(typeof(FaceKind), kind))
+            if (kind != FaceKind.Wild && kind != FaceKind.Echo && kind != FaceKind.BigTraining)
             {
-                throw new ArgumentOutOfRangeException(nameof(kind), "An event gives a special face, not a class face.");
+                throw new ArgumentOutOfRangeException(nameof(kind), "An event gives a Wild, Echo or Big Training face.");
             }
 
             return new EventEffect(EventEffectKind.Face, (int)kind);

@@ -32,11 +32,11 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void APendingBannerCarveStaysPending()
+        public void APendingBannerClassStaysPending()
         {
             RunState loaded = RoundTrip(StartWithLeader(LeaderKind.BannerBearer));
 
-            Assert.That(loaded.IsBannerCarvePending, Is.True);
+            Assert.That(loaded.IsBannerFacesPending, Is.True);
             Assert.That(loaded.Prep.Bonuses.Leader, Is.EqualTo(LeaderKind.BannerBearer));
         }
 
@@ -123,19 +123,19 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void GildedPathHalfPlacedGoesOnAfterALoad()
+        public void GildedPathHalfPickedGoesOnAfterALoad()
         {
             RunState run = AtGildedPathPick();
             run.ChooseBoon(0);
-            Assert.That(run.PlaceFace(4), Is.EqualTo(RunResult.Ok));
+            UnitClass first = run.Prep.Classes[0];
+            Assert.That(run.PickGildedPathClass(first), Is.EqualTo(RunResult.Ok));
 
             RunState loaded = RoundTrip(run);
 
             Assert.That(loaded.GildedPathLeft, Is.EqualTo(1));
-            Assert.That(loaded.PlacingFace, Is.EqualTo(FaceKind.Gilded));
-            Assert.That(loaded.Prep.Dice.FaceOf(4).Kind, Is.EqualTo(FaceKind.Gilded));
-            Assert.That(loaded.MoveTo(loaded.Choices[0]), Is.EqualTo(RunResult.FacePlacementOpen));
-            Assert.That(loaded.PlaceFace(9), Is.EqualTo(RunResult.Ok));
+            Assert.That(loaded.Prep.Dice.SpareFaces, Is.EqualTo(new[] { DieFace.Of(FaceKind.Gilded, first) }));
+            Assert.That(loaded.MoveTo(loaded.Choices[0]), Is.EqualTo(RunResult.FacePicksLeft));
+            Assert.That(loaded.PickGildedPathClass(loaded.Prep.Classes[3]), Is.EqualTo(RunResult.Ok));
             Assert.That(loaded.MoveTo(loaded.Choices[0]), Is.EqualTo(RunResult.Ok));
         }
 

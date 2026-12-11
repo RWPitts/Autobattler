@@ -187,8 +187,8 @@ namespace Autobattler
             return result;
         }
 
-        /// <summary>Raised after a claim of a die that was part of a pair or a triple, with that combo.</summary>
-        public event Action<DiceCombo> OnComboClaimed;
+        /// <summary>Raised after a claim of a die that was part of a pair or a triple, with that combo and whether the die was a Training face.</summary>
+        public event Action<DiceCombo, bool> OnComboClaimed;
 
         /// <summary>Claims the unit a Recruit die shows, for free; the claim effect plays from the state's event.</summary>
         public PrepResult Claim(int die)
@@ -197,7 +197,7 @@ namespace Autobattler
             PrepResult result = DiceAction(() => State.ClaimFace(die));
             if (result == PrepResult.Ok && combo != DiceCombo.None)
             {
-                OnComboClaimed?.Invoke(combo);
+                OnComboClaimed?.Invoke(combo, false);
             }
 
             return result;
@@ -210,7 +210,7 @@ namespace Autobattler
             PrepResult result = DiceAction(() => State.ClaimTraining(die, target));
             if (result == PrepResult.Ok && combo != DiceCombo.None)
             {
-                OnComboClaimed?.Invoke(combo);
+                OnComboClaimed?.Invoke(combo, true);
             }
 
             return result;

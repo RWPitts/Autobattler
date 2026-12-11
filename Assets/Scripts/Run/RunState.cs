@@ -19,10 +19,7 @@ namespace Autobattler.Run
         private GearOffer[] offers = Array.Empty<GearOffer>();
         private FaceOffer[] faceOffers = Array.Empty<FaceOffer>();
 
-        /// <summary>The face card being placed: a <see cref="faceOffers"/> index at an elite reward or the merchant, an event choice index at an event; null when none is.</summary>
-        private int? facePlacement;
-
-        /// <summary>The Gilded faces Gilded Path still has to place on the map; while any are left, the player can't move on.</summary>
+        /// <summary>The Gilded faces Gilded Path still has to give, one per class pick on the map; while any are left, the player can't move on.</summary>
         private int gildedPathLeft;
         private List<FallenUnit> fallen = new List<FallenUnit>();
         private StopId? position;
@@ -122,17 +119,10 @@ namespace Autobattler.Run
         /// <summary>At an elite reward or the merchant: the gear on offer. A slot the player has taken is null.</summary>
         public IReadOnlyList<GearOffer> Offers => offers;
 
-        /// <summary>The special face cards on offer at an elite reward or the merchant (empty otherwise); a card already taken is null.</summary>
+        /// <summary>The earned face cards on offer at an elite reward or the merchant (empty otherwise); a card already taken is null.</summary>
         public IReadOnlyList<FaceOffer> FaceOffers => faceOffers;
 
-        /// <summary>
-        /// The kind of the face being placed (<see cref="PlaceFace"/>, or <see cref="CancelFacePlacement"/> for a face card),
-        /// or null when none is. Gilded Path's faces are Gilded, placed on the map right after the boon is taken.
-        /// </summary>
-        public FaceKind? PlacingFace => gildedPathLeft > 0 ? FaceKind.Gilded
-            : facePlacement.HasValue ? PlacingFaceOf(facePlacement.Value) : (FaceKind?)null;
-
-        /// <summary>The Gilded faces Gilded Path still has to place (0 when none): the player picks a Class face for each before moving on.</summary>
+        /// <summary>The Gilded faces Gilded Path still has to give (0 when none): the player picks a class for each (<see cref="PickGildedPathClass"/>) before moving on.</summary>
         public int GildedPathLeft => gildedPathLeft;
 
         /// <summary>At the Fallen step: the units that died, in the order of their slots, each with the choice made so far. Empty in any other phase.</summary>
@@ -147,8 +137,8 @@ namespace Autobattler.Run
         /// <summary>At the leader pick after choosing the Captain: the tier 2 units on offer, each of a different run class. Empty otherwise.</summary>
         public IReadOnlyList<CatalogEntry> CaptainOffers => captainOffers;
 
-        /// <summary>Whether the leader pick waits for the Banner-Bearer's carve (<see cref="BannerCarve"/>).</summary>
-        public bool IsBannerCarvePending => Phase == RunPhase.LeaderPick && Prep.Bonuses.Leader == LeaderKind.BannerBearer;
+        /// <summary>Whether the leader pick waits for the Banner-Bearer's class (<see cref="BannerFaces"/>).</summary>
+        public bool IsBannerFacesPending => Phase == RunPhase.LeaderPick && Prep.Bonuses.Leader == LeaderKind.BannerBearer;
 
         /// <summary>At a boon pick: the boons on offer. Empty otherwise.</summary>
         public IReadOnlyList<BoonKind> BoonOffers => boonOffers;
@@ -222,8 +212,6 @@ namespace Autobattler.Run
                 fallenAfterWin = fallenAfterWin,
                 offers = RunSaveCodec.WriteOffers(offers),
                 faceOffers = RunSaveCodec.WriteFaceOffers(faceOffers),
-                facePlacementOpen = facePlacement.HasValue,
-                facePlacementIndex = facePlacement.GetValueOrDefault(),
                 gildedPathLeft = gildedPathLeft,
                 fallen = RunSaveCodec.WriteFallen(fallen),
                 hasLeader = Prep.Bonuses.Leader.HasValue,
@@ -240,7 +228,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// At the leader pick: takes one of <see cref="LeaderOffers"/> as the run's leader. The Captain then offers its units
-        /// and the Banner-Bearer waits for its carve, both still in the leader pick; any other leader goes to the map.
+        /// and the Banner-Bearer waits for its class, both still in the leader pick; any other leader goes to the map.
         /// </summary>
         public RunResult ChooseLeader(int index)
         {
@@ -302,31 +290,27 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Whether the Banner-Bearer's carve can take this class: one of the run's classes, with a face of another class on every die.</summary>
-        public bool CanBannerCarve(UnitClass unitClass)
-        {
-            return IsRunClass(unitClass) && Prep.Dice.CanTakeCarveOnEachDie(unitClass);
-        }
-
         /// <summary>
-        /// At the leader pick with the Banner-Bearer: carves one face on each die (tray faces 0 to 17, the n-th on die n) into
-        /// one of the run's classes for good, free, then goes to the map. The first prep's dice are thrown again so the new
-        /// faces count from its first roll.
+        /// At the leader pick with the Banner-Bearer: <see cref="RunRules.BANNER_FACES"/> Class faces of one of the run's
+        /// classes go to the spare faces, free, then the run goes to the map.
         /// </summary>
-        public RunResult BannerCarve(UnitClass unitClass, IReadOnlyList<int> faces)
+        public RunResult BannerFaces(UnitClass unitClass)
         {
-            if (!IsBannerCarvePending)
+            if (!IsBannerFacesPending)
             {
                 return RunResult.WrongPhase;
             }
 
-            if (!IsRunClass(unitClass) || !Prep.Dice.CanCarveOnEachDie(unitClass, faces))
+            if (!IsRunClass(unitClass))
             {
                 return RunResult.InvalidChoice;
             }
 
-            Prep.Dice.CarveOnEachDie(unitClass, faces, Prep.Act);
-            Prep.NotifyUnitsChanged();
+            for (int i = 0; i < RunRules.BANNER_FACES; i++)
+            {
+                Prep.Dice.AddSpare(DieFace.Of(unitClass));
+            }
+
             Phase = RunPhase.ChooseStop;
             Changed();
             OnSavePoint?.Invoke();
@@ -355,8 +339,8 @@ namespace Autobattler.Run
 
         /// <summary>
         /// At a boon pick: takes one of <see cref="BoonOffers"/> for the rest of the run, then goes on choosing the next stop.
-        /// Gilded Path first asks for its Gilded faces (<see cref="GildedPathLeft"/>, one per Class face the tray has, up to
-        /// <see cref="RunRules.GILDED_PATH_FACES"/>).
+        /// Gilded Path first asks for the classes of its <see cref="RunRules.GILDED_PATH_FACES"/> Gilded faces
+        /// (<see cref="GildedPathLeft"/>).
         /// </summary>
         public RunResult ChooseBoon(int index)
         {
@@ -374,7 +358,7 @@ namespace Autobattler.Run
             Prep.Bonuses.AddBoon(boon);
             if (boon == BoonKind.GildedPath)
             {
-                gildedPathLeft = Math.Min(RunRules.GILDED_PATH_FACES, Prep.Dice.CountFaces(FaceKind.Class));
+                gildedPathLeft = RunRules.GILDED_PATH_FACES;
             }
 
             boonOffers = Array.Empty<BoonKind>();
@@ -386,7 +370,7 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Moves to one of <see cref="Choices"/>; refused while Gilded Path's faces wait to be placed.</summary>
+        /// <summary>Moves to one of <see cref="Choices"/>; refused while Gilded Path's classes wait to be picked.</summary>
         public RunResult MoveTo(StopId stop)
         {
             if (Phase != RunPhase.ChooseStop)
@@ -396,7 +380,7 @@ namespace Autobattler.Run
 
             if (gildedPathLeft > 0)
             {
-                return RunResult.FacePlacementOpen;
+                return RunResult.FacePicksLeft;
             }
 
             foreach (StopId choice in Choices)
@@ -629,11 +613,6 @@ namespace Autobattler.Run
                 return RunResult.WrongPhase;
             }
 
-            if (facePlacement.HasValue)
-            {
-                return RunResult.FacePlacementOpen;
-            }
-
             if (offerIndex < 0 || offerIndex >= offers.Length)
             {
                 return RunResult.InvalidIndex;
@@ -666,19 +645,15 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Takes a face card from an elite reward or the merchant: the face waits to be placed (<see cref="PlacingFace"/>).
-        /// Nothing is taken or paid until <see cref="PlaceFace"/>; <see cref="CancelFacePlacement"/> goes back to the cards.
+        /// Takes a face card from an elite reward or the merchant: it costs the card's price and the face goes to the spare
+        /// faces at once. A Gilded card needs the class the player picks for it (one of the run's classes); other cards
+        /// ignore it. At an elite reward it ends the reward; at the merchant the player may keep buying.
         /// </summary>
-        public RunResult TakeFaceOffer(int offerIndex)
+        public RunResult TakeFaceOffer(int offerIndex, UnitClass? gildedClass = null)
         {
             if (Phase != RunPhase.EliteReward && Phase != RunPhase.Merchant)
             {
                 return RunResult.WrongPhase;
-            }
-
-            if (facePlacement.HasValue)
-            {
-                return RunResult.FacePlacementOpen;
             }
 
             if (offerIndex < 0 || offerIndex >= faceOffers.Length)
@@ -692,66 +667,20 @@ namespace Autobattler.Run
                 return RunResult.AlreadyTaken;
             }
 
-            if (Prep.Gold < offer.Price)
-            {
-                return RunResult.NotEnoughGold;
-            }
-
-            if (!Prep.Dice.HasRoomFor(offer.Kind))
+            bool isGilded = offer.Kind == FaceKind.Gilded;
+            if (isGilded && (!gildedClass.HasValue || !IsRunClass(gildedClass.Value)))
             {
                 return RunResult.InvalidChoice;
             }
 
-            facePlacement = offerIndex;
-            Changed();
-            return RunResult.Ok;
-        }
-
-        /// <summary>Whether <see cref="PlaceFace"/> would work on a tray face (0 to 17), and the reason when it would not. Changes nothing.</summary>
-        public RunResult CheckPlaceFace(int face)
-        {
-            FaceKind? kind = PlacingFace;
-            if (!kind.HasValue)
+            PrepResult paid = Prep.SpendGold(offer.Price);
+            if (paid != PrepResult.Ok)
             {
-                return RunResult.WrongPhase;
+                return ToRunResult(paid);
             }
 
-            return Prep.Dice.CanPlace(kind.Value, face) ? RunResult.Ok : RunResult.InvalidChoice;
-        }
-
-        /// <summary>
-        /// Puts the face being placed on a tray face (0 to 17) for good (<see cref="DiceTray.CanPlace"/>), which completes
-        /// the take: an elite reward ends, the merchant charges the card's price and stays open, an event's choice applies
-        /// its other effects and the event ends. A Gilded Path face counts down <see cref="GildedPathLeft"/>, and the last
-        /// one saves the run.
-        /// </summary>
-        public RunResult PlaceFace(int face)
-        {
-            RunResult check = CheckPlaceFace(face);
-            if (check != RunResult.Ok)
-            {
-                return check;
-            }
-
-            if (gildedPathLeft > 0)
-            {
-                PlaceGildedPathFace(face);
-                return RunResult.Ok;
-            }
-
-            int index = facePlacement.Value;
-            facePlacement = null;
-            Prep.Dice.Place(PlacingFaceOf(index), face, Prep.Act);
-            Prep.NotifyUnitsChanged();
-            if (Phase == RunPhase.Event)
-            {
-                ApplyEventChoice(CurrentEvent.Choices[index]);
-                Leave();
-                return RunResult.Ok;
-            }
-
-            Prep.SpendGold(faceOffers[index].Price);
-            faceOffers[index] = null;
+            Prep.Dice.AddSpare(DieFace.Of(offer.Kind, isGilded ? gildedClass.Value : default));
+            faceOffers[offerIndex] = null;
             if (Phase == RunPhase.EliteReward)
             {
                 Leave();
@@ -764,16 +693,56 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>Backs out of the face card being placed: back to the cards or the event's choices, with nothing taken or paid. Gilded Path's faces can't be backed out of (the boon is taken).</summary>
-        public RunResult CancelFacePlacement()
+        /// <summary>
+        /// On the map after taking Gilded Path: a Gilded face of one of the run's classes goes to the spare faces, counting
+        /// down <see cref="GildedPathLeft"/>. Each pick saves the run.
+        /// </summary>
+        public RunResult PickGildedPathClass(UnitClass unitClass)
         {
-            if (!facePlacement.HasValue)
+            if (Phase != RunPhase.ChooseStop || gildedPathLeft == 0)
             {
                 return RunResult.WrongPhase;
             }
 
-            facePlacement = null;
+            if (!IsRunClass(unitClass))
+            {
+                return RunResult.InvalidChoice;
+            }
+
+            Prep.Dice.AddSpare(DieFace.Of(FaceKind.Gilded, unitClass));
+            gildedPathLeft--;
             Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="PlaceSpare"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public RunResult CheckPlaceSpare(int spare, int face)
+        {
+            if (Phase != RunPhase.ChooseStop)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            return Prep.Dice.CanPlaceSpare(spare, face) ? RunResult.Ok : RunResult.InvalidChoice;
+        }
+
+        /// <summary>
+        /// On the map: puts a spare face (by its index in <see cref="DiceTray.SpareFaces"/>) on a tray face (0 to 17), and the
+        /// face it replaces goes to the spares (<see cref="DiceTray.PlaceSpare"/>). Free, and saved at once. Never in prep.
+        /// </summary>
+        public RunResult PlaceSpare(int spare, int face)
+        {
+            RunResult check = CheckPlaceSpare(spare, face);
+            if (check != RunResult.Ok)
+            {
+                return check;
+            }
+
+            Prep.Dice.PlaceSpare(spare, face, Prep.Act);
+            Prep.NotifyUnitsChanged();
+            Changed();
+            OnSavePoint?.Invoke();
             return RunResult.Ok;
         }
 
@@ -862,7 +831,7 @@ namespace Autobattler.Run
             }
 
             Prep.SpendGold(RunRules.GILD_COST);
-            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Act);
+            Prep.Dice.Gild(face, Prep.Act);
             Prep.NotifyUnitsChanged();
             Changed();
             return RunResult.Ok;
@@ -880,18 +849,13 @@ namespace Autobattler.Run
             return LeaveWhen(RunPhase.Blacksmith);
         }
 
-        /// <summary>Whether an event choice can be taken: Ok, or why not (it costs hearts or gold the player lacks, gives a unit with a full bench, or gives a face the dice have no room for).</summary>
+        /// <summary>Whether an event choice can be taken: Ok, or why not (it costs hearts or gold the player lacks, or gives a unit with a full bench).</summary>
         public RunResult CheckEventChoice(int choiceIndex)
         {
             EventDefinition current = CurrentEvent;
             if (current == null)
             {
                 return RunResult.WrongPhase;
-            }
-
-            if (facePlacement.HasValue)
-            {
-                return RunResult.FacePlacementOpen;
             }
 
             if (choiceIndex < 0 || choiceIndex >= current.Choices.Count)
@@ -910,18 +874,10 @@ namespace Autobattler.Run
                 return RunResult.NotEnoughGold;
             }
 
-            if (choice.UnitRank > 0 && !Prep.Roster.HasFreeBenchSlot)
-            {
-                return RunResult.BenchFull;
-            }
-
-            return choice.Face.HasValue && !Prep.Dice.HasRoomFor(choice.Face.Value) ? RunResult.InvalidChoice : RunResult.Ok;
+            return choice.UnitRank > 0 && !Prep.Roster.HasFreeBenchSlot ? RunResult.BenchFull : RunResult.Ok;
         }
 
-        /// <summary>
-        /// Takes an event choice: its gold and hearts changes, XP, random unit and random gear, then back to the map. A choice
-        /// that gives a face first opens its placement (<see cref="PlacingFace"/>): the choice applies once the face is placed.
-        /// </summary>
+        /// <summary>Takes an event choice: its gold and hearts changes, random unit, random gear and face (to the spare faces), then back to the map.</summary>
         public RunResult ChooseEvent(int choiceIndex)
         {
             RunResult check = CheckEventChoice(choiceIndex);
@@ -930,20 +886,12 @@ namespace Autobattler.Run
                 return check;
             }
 
-            EventChoice choice = CurrentEvent.Choices[choiceIndex];
-            if (choice.Face.HasValue)
-            {
-                facePlacement = choiceIndex;
-                Changed();
-                return RunResult.Ok;
-            }
-
-            ApplyEventChoice(choice);
+            ApplyEventChoice(CurrentEvent.Choices[choiceIndex]);
             Leave();
             return RunResult.Ok;
         }
 
-        /// <summary>An event choice's gold and hearts changes, random unit and random gear (its face is placed apart).</summary>
+        /// <summary>An event choice's gold and hearts changes, random unit, random gear and face.</summary>
         private void ApplyEventChoice(EventChoice choice)
         {
             if (choice.GoldChange > 0)
@@ -956,6 +904,11 @@ namespace Autobattler.Run
             }
 
             Hearts += choice.HeartsChange;
+            if (choice.Face.HasValue)
+            {
+                Prep.Dice.AddSpare(DieFace.Of(choice.Face.Value));
+            }
+
             foreach (EventEffect effect in choice.Effects)
             {
                 if (effect.Kind == EventEffectKind.RandomUnit)
@@ -997,26 +950,22 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
-        /// <summary>
-        /// At a camp: carve two different faces of the Recruit dice (0 to 17) into one of the run's classes for
-        /// good. Neither face may be that class already. It shows from the next prep.
-        /// </summary>
-        public RunResult CampCarve(UnitClass unitClass, int faceA, int faceB)
+        /// <summary>At a camp: a Class face of one of the run's classes goes to the spare faces.</summary>
+        public RunResult CampClassFace(UnitClass unitClass)
         {
-            RunResult check = CheckCampChoice(CampChoice.Carve);
+            RunResult check = CheckCampChoice(CampChoice.ClassFace);
             if (check != RunResult.Ok)
             {
                 return check;
             }
 
-            if (!IsRunClass(unitClass) || !Prep.Dice.CanCarve(unitClass, faceA, faceB))
+            if (!IsRunClass(unitClass))
             {
                 return RunResult.InvalidChoice;
             }
 
-            Prep.Dice.Carve(unitClass, faceA, faceB, Prep.Act);
-            Prep.NotifyUnitsChanged();
-            EndCampChoice(CampChoice.Carve);
+            Prep.Dice.AddSpare(DieFace.Of(unitClass));
+            EndCampChoice(CampChoice.ClassFace);
             return RunResult.Ok;
         }
 
@@ -1083,12 +1032,6 @@ namespace Autobattler.Run
             return choices;
         }
 
-        /// <summary>Whether a camp can carve faces into this class: one of the run's classes, with at least <see cref="RunRules.CARVE_FACES"/> faces of another class.</summary>
-        public bool CanCarve(UnitClass unitClass)
-        {
-            return IsRunClass(unitClass) && Prep.Dice.CanTakeCarve(unitClass);
-        }
-
         /// <summary>The player gives the run up: it ends as a defeat, the same way losing every unit does. Does nothing once the run is over.</summary>
         public void Abandon()
         {
@@ -1112,12 +1055,11 @@ namespace Autobattler.Run
             path = RunSaveCodec.ReadPath(Map, data);
             offers = RunSaveCodec.ReadOffers(content, data);
             faceOffers = RunSaveCodec.ReadFaceOffers(data);
-            facePlacement = RunSaveCodec.ReadFacePlacement(data, faceOffers, CurrentEvent);
             fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster, Prep.Bonuses);
             leaderOffers = RunPicksCodec.ReadLeaderOffers(data);
             captainOffers = RunPicksCodec.ReadCaptainOffers(content, data);
             boonOffers = RunPicksCodec.ReadBoonOffers(data, Prep.Bonuses, Prep.Dice);
-            gildedPathLeft = RunPicksCodec.ReadGildedPathLeft(data, Prep.Bonuses, Prep.Dice);
+            gildedPathLeft = RunPicksCodec.ReadGildedPathLeft(data, Prep.Bonuses);
             boonRerollUsed = data.boonRerollUsed;
             eliteWon = data.eliteWon;
             campChoices = RunPicksCodec.ReadCampChoices(data, Prep.Bonuses);
@@ -1139,7 +1081,7 @@ namespace Autobattler.Run
                 case StopType.Merchant:
                     Phase = RunPhase.Merchant;
                     offers = offerRoller.MerchantOffers(rewardRandom);
-                    faceOffers = offerRoller.FaceOffers(Prep.Dice, rewardRandom, RunRules.MERCHANT_FACE_OFFERS, RunRules.MERCHANT_FACE_PRICE);
+                    faceOffers = offerRoller.FaceOffers(rewardRandom, RunRules.MERCHANT_FACE_OFFERS, RunRules.MERCHANT_FACE_PRICE);
                     break;
                 case StopType.Event:
                     Phase = RunPhase.Event;
@@ -1258,7 +1200,7 @@ namespace Autobattler.Run
                 }
 
                 offers = offerRoller.EliteOffers(rewardRandom, Prep.Bonuses.EliteGearOfferCount);
-                faceOffers = offerRoller.FaceOffers(Prep.Dice, rewardRandom, RunRules.ELITE_FACE_OFFERS, 0);
+                faceOffers = offerRoller.FaceOffers(rewardRandom, RunRules.ELITE_FACE_OFFERS, 0);
                 Phase = RunPhase.EliteReward;
             }
             else
@@ -1296,18 +1238,6 @@ namespace Autobattler.Run
             }
         }
 
-        private void PlaceGildedPathFace(int face)
-        {
-            Prep.Dice.Place(FaceKind.Gilded, face, Prep.Act);
-            gildedPathLeft--;
-            Prep.NotifyUnitsChanged();
-            Changed();
-            if (gildedPathLeft == 0)
-            {
-                OnSavePoint?.Invoke();
-            }
-        }
-
         private RunResult LeaveWhen(RunPhase phase)
         {
             if (Phase != phase)
@@ -1315,18 +1245,8 @@ namespace Autobattler.Run
                 return RunResult.WrongPhase;
             }
 
-            if (facePlacement.HasValue)
-            {
-                return RunResult.FacePlacementOpen;
-            }
-
             Leave();
             return RunResult.Ok;
-        }
-
-        private FaceKind PlacingFaceOf(int index)
-        {
-            return Phase == RunPhase.Event ? CurrentEvent.Choices[index].Face.Value : faceOffers[index].Kind;
         }
 
         private bool IsRunClass(UnitClass unitClass)
@@ -1375,7 +1295,6 @@ namespace Autobattler.Run
         {
             offers = Array.Empty<GearOffer>();
             faceOffers = Array.Empty<FaceOffer>();
-            facePlacement = null;
             campChoices.Clear();
             if (BoonPicks.IsDue(Prep.Bonuses.Boons.Count, CurrentStop.Id.Floor, eliteWon))
             {
@@ -1392,7 +1311,6 @@ namespace Autobattler.Run
             Phase = RunPhase.Over;
             offers = Array.Empty<GearOffer>();
             faceOffers = Array.Empty<FaceOffer>();
-            facePlacement = null;
             fallen = new List<FallenUnit>();
             fallenAfterWin = false;
             leaderOffers = Array.Empty<LeaderKind>();

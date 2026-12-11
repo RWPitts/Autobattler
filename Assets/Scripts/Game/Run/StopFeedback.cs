@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest, training and carving, placing a special face, and the leader and boon picks.</summary>
+    /// <summary>The lengths, strengths and colours of the feedback of the stop panels: taking or buying a unit, an event's effects, a camp's rest and training, earning and gilding faces, and the leader and boon picks.</summary>
     [Serializable]
     public sealed class StopFeedbackSettings
     {
@@ -52,11 +52,8 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Pixels the floating text rises.")]
         private float floatPixels = 70f;
 
-        [SerializeField, Tooltip("The chips of stone flying off a die face carved at a camp.")]
+        [SerializeField, Tooltip("The chips flying off the pieces given up at the blacksmith's Sacrifice.")]
         private Color chipColor = new Color(0.6f, 0.53f, 0.45f, 1f);
-
-        [SerializeField, Min(0f), Tooltip("Real seconds between the first and the second carved face popping.")]
-        private float carveStaggerSeconds = 0.15f;
 
         [SerializeField, Min(0.05f), Tooltip("Real seconds the two picked pieces take to slide together at the blacksmith's Combine.")]
         private float forgeSlideSeconds = 0.3f;
@@ -100,7 +97,7 @@ namespace Autobattler
         [SerializeField, Min(0.05f), Tooltip("Real seconds the flash over a stamped face takes to fade.")]
         private float stampFlashSeconds = 0.4f;
 
-        [SerializeField, Min(0f), Tooltip("Real seconds a pressed face card (or the Gild button) pops before the face placer opens.")]
+        [SerializeField, Min(0f), Tooltip("Real seconds a pressed Gilded card (or the Gild button) pops before its picker opens.")]
         private float placerOpenSeconds = 0.2f;
 
         [SerializeField, Min(1f), Tooltip("How much bigger that card or button swells as it pops.")]
@@ -121,7 +118,6 @@ namespace Autobattler
         public float FloatSeconds => floatSeconds;
         public float FloatPixels => floatPixels;
         public Color ChipColor => chipColor;
-        public float CarveStaggerSeconds => carveStaggerSeconds;
         public float ForgeSlideSeconds => forgeSlideSeconds;
         public Color SparkColor => sparkColor;
         public float SacrificeFadeSeconds => sacrificeFadeSeconds;
@@ -154,18 +150,21 @@ namespace Autobattler
         private readonly PanelFloatText floatText;
         private readonly SoundPlayer sounds;
         private readonly StopFeedbackSettings settings;
+        private readonly Toast toast;
 
-        public StopFeedback(PanelEffects effects, SoundPlayer sounds, StopFeedbackSettings settings)
+        /// <param name="toast">Says which face was earned.</param>
+        public StopFeedback(PanelEffects effects, SoundPlayer sounds, StopFeedbackSettings settings, Toast toast)
         {
             this.effects = effects;
             this.sounds = sounds;
             this.settings = settings;
+            this.toast = toast;
             floatText = new PanelFloatText(effects, settings.FloatSeconds, settings.FloatPixels);
         }
 
         public float HoldSeconds => settings.HoldSeconds;
 
-        /// <summary>How long the screen waits after a face card or the Gild button is pressed, so its pop shows before the face placer opens.</summary>
+        /// <summary>How long the screen waits after a Gilded card or the Gild button is pressed, so its pop shows before its picker opens.</summary>
         public float PlacerOpenSeconds => settings.PlacerOpenSeconds;
 
         /// <summary>A piece of gear was bought (merchant) or taken (reward): particles from its card and a sound.</summary>
@@ -212,31 +211,29 @@ namespace Autobattler
             effects.Burst(center, settings.HeartColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
         }
 
-        /// <summary>Die faces were carved into a class (two at a camp, one on each die for the Banner-Bearer): each takes the class's band and pops, one after the other, with stone chips, a thud and the rank-up chime, and "+2 Rogue" rises.</summary>
-        public void FacesCarved(IReadOnlyList<VisualElement> carved, UnitClass unitClass)
+        /// <summary>
+        /// Faces went to the spare faces (<paramref name="count"/> of them, all alike): a toast names them, what was pressed
+        /// swells under a burst (gold for a Gilded face), with the coin sound when they were paid for and the pick fanfare
+        /// otherwise, then a thud.
+        /// </summary>
+        public void FacesEarned(DieFace face, int count, VisualElement pressed, bool isPaid)
         {
-            Vector2 between = Vector2.zero;
-            for (int i = 0; i < carved.Count; i++)
-            {
-                ClassBand.Show(carved[i], unitClass);
-                PanelMotion.Pop(carved[i], settings.PopSeconds, settings.PopOvershoot, i * settings.CarveStaggerSeconds);
-                effects.Burst(carved[i].worldBound.center, settings.ChipColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
-                between += carved[i].worldBound.center / carved.Count;
-            }
-
+            string name = FaceText.NameOf(face);
+            toast.Show(count == 1 ? GameText.Format("faces.added", name) : GameText.Format("faces.added_many", count, name));
+            sounds.Play(isPaid ? SoundCue.Coin : SoundCue.LevelUp);
             sounds.Play(SoundCue.Thud);
-            sounds.Play(SoundCue.RankUp);
-            floatText.Show(between, GameText.Format("camp.carved", carved.Count, ClassText.NameOf(unitClass)), settings.ChipColor);
+            PanelMotion.Pulse(pressed, settings.PopSeconds, settings.PopOvershoot);
+            Color color = face.Kind == FaceKind.Gilded ? settings.GoldColor : settings.UnitColor;
+            effects.Burst(pressed.worldBound.center, color, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
         }
 
-        /// <summary>The Banner-Bearer's carve: the faces pop as at a camp, then the leader's portrait in the top bar swells.</summary>
-        public void BannerCarved(IReadOnlyList<VisualElement> carved, UnitClass unitClass, VisualElement leaderSlot)
+        /// <summary>The leader's portrait in the top bar swells, after the Banner-Bearer's faces were earned.</summary>
+        public void LeaderPulsed(VisualElement leaderSlot)
         {
-            FacesCarved(carved, unitClass);
-            PanelMotion.Pulse(leaderSlot, settings.PopSeconds, settings.PopOvershoot, carved.Count * settings.CarveStaggerSeconds);
+            PanelMotion.Pulse(leaderSlot, settings.PopSeconds, settings.PopOvershoot, settings.PopSeconds);
         }
 
-        /// <summary>A face card or the Gild button was pressed: it swells with a click as the face placer opens.</summary>
+        /// <summary>A Gilded card or the Gild button was pressed: it swells with a click as its picker opens.</summary>
         public void PlacerOpening(VisualElement pressed)
         {
             sounds.Play(SoundCue.MenuOpen);
@@ -244,8 +241,8 @@ namespace Autobattler
         }
 
         /// <summary>
-        /// A special face was placed on a die: it stamps onto its tile (starting big, slamming down) under a gold flash, a
-        /// Gilded face with a burst of gold, with the coin sound when it was paid for and the pick fanfare otherwise.
+        /// A face was set on a die (the blacksmith's Gild): it stamps onto its tile (starting big, slamming down) under a gold
+        /// flash, a Gilded face with a burst of gold, with the coin sound when it was paid for and the pick fanfare otherwise.
         /// </summary>
         public void FacePlaced(VisualElement tile, FaceKind kind, bool isPaid)
         {
@@ -265,12 +262,6 @@ namespace Autobattler
                         effects.Burst(area.center, settings.GoldColor, settings.BurstCount, settings.BurstSpeed, settings.BurstSize, settings.BurstSeconds);
                     }
                 });
-        }
-
-        /// <summary>Gilded Path's count went down between its placements: the title swells as it shows the new count.</summary>
-        public void CountedDown(VisualElement title)
-        {
-            PanelMotion.Pulse(title, settings.PopSeconds, settings.PlacerOpenScale);
         }
 
         /// <summary>

@@ -7,7 +7,7 @@ namespace Autobattler
     /// <summary>
     /// The 18 faces of the Recruit dice as tiles to press, die by die: each tile draws its face by kind (a Class face's
     /// band and class name, a Gilded face's band, gold frame and name, or a special face's picture and name). The views
-    /// that use it (a carve, the face placer) decide what a press does and which tiles are greyed or picked.
+    /// that use it (the Gild picker) decide what a press does and which tiles are greyed or picked.
     /// </summary>
     public sealed class DieFaceGrid
     {

@@ -30,10 +30,7 @@ namespace Autobattler.Run
             var goldOrGear = new int[RunRules.DICE_COUNT];
             for (int face = 0; face < faces.Length; face++)
             {
-                RunSaveException.Require(System.Enum.IsDefined(typeof(FaceKind), data.diceFaceKinds[face]), "A saved die face has an unknown kind.");
-                faces[face] = DieFace.Of((FaceKind)data.diceFaceKinds[face], (UnitClass)data.diceFaces[face]);
-                bool inRotation = data.diceFaces[face] >= 0 && data.diceFaces[face] < RunRules.CLASS_COUNT && Contains(classes, faces[face].Class);
-                RunSaveException.Require(!faces[face].HasClass || inRotation, "A saved die face is not one of the run's classes.");
+                faces[face] = ReadFace(data.diceFaceKinds[face], data.diceFaces[face], classes);
                 goldOrGear[face / RunRules.DIE_FACES] += faces[face].IsGoldOrGear ? 1 : 0;
             }
 
@@ -43,6 +40,30 @@ namespace Autobattler.Run
             }
 
             return faces;
+        }
+
+        /// <summary>The spare faces, in order, each checked as a tray face is (any number of them).</summary>
+        public static DieFace[] ReadSpareFaces(PrepSaveData data, IReadOnlyList<UnitClass> classes)
+        {
+            bool whole = data.spareFaces != null && data.spareFaceKinds != null && data.spareFaces.Length == data.spareFaceKinds.Length;
+            RunSaveException.Require(whole, "The saved spare faces are missing or their kinds and classes differ in number.");
+            var faces = new DieFace[data.spareFaces.Length];
+            for (int i = 0; i < faces.Length; i++)
+            {
+                faces[i] = ReadFace(data.spareFaceKinds[i], data.spareFaces[i], classes);
+            }
+
+            return faces;
+        }
+
+        /// <summary>A saved face: a known kind, and for a Class or Gilded face one of the run's rotation classes.</summary>
+        private static DieFace ReadFace(int kind, int unitClass, IReadOnlyList<UnitClass> classes)
+        {
+            RunSaveException.Require(System.Enum.IsDefined(typeof(FaceKind), kind), "A saved die face has an unknown kind.");
+            DieFace face = DieFace.Of((FaceKind)kind, (UnitClass)unitClass);
+            bool inRotation = unitClass >= 0 && unitClass < RunRules.CLASS_COUNT && Contains(classes, face.Class);
+            RunSaveException.Require(!face.HasClass || inRotation, "A saved die face is not one of the run's classes.");
+            return face;
         }
 
         /// <summary>The pieces of an open Gear pick, refusing any that is not a normal piece of the gear catalog.</summary>

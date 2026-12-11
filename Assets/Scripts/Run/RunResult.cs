@@ -28,7 +28,7 @@ namespace Autobattler.Run
         FallenUndecided,
         /// <summary>A unit chosen to be let go could still be brought back with the hearts left, so the Fallen step can't be confirmed.</summary>
         MustBringBack,
-        /// <summary>The choice is not one the action allows (a class or faces a carve can't take).</summary>
+        /// <summary>The choice is not one the action allows (a class that is not one of the run's, or a face a die can't take).</summary>
         InvalidChoice,
         /// <summary>There is no piece of gear at that place (in the Armory or on a unit).</summary>
         InvalidGear,
@@ -39,7 +39,7 @@ namespace Autobattler.Run
         /// <summary>The boon pick's one free reroll is used up.</summary>
         RerollUsed,
 
-        /// <summary>A face card is being placed: place it on a face or cancel first.</summary>
-        FacePlacementOpen,
+        /// <summary>Gilded Path's classes are still to be picked: pick them before moving on.</summary>
+        FacePicksLeft,
     }
 }

@@ -22,10 +22,12 @@ namespace Autobattler.Run
         private readonly UnitClass[] throwClasses = new UnitClass[RunRules.DICE_COUNT];
         private readonly int[] throwFaces = new int[RunRules.DICE_COUNT];
         private readonly bool[] locks = new bool[RunRules.DICE_COUNT];
+        private readonly List<DieFace> spares = new List<DieFace>();
 
         /// <param name="faces">Every face, 0 to 17, die by die.</param>
         /// <param name="ownedUnits">The unit type of every unit the player owns (board and bench), for Echo faces.</param>
-        internal DiceTray(DiceRoller roller, SeededRandom random, IReadOnlyList<DieFace> faces, Func<IReadOnlyList<CatalogEntry>> ownedUnits)
+        /// <param name="spareFaces">The spare faces, in order; none when null.</param>
+        internal DiceTray(DiceRoller roller, SeededRandom random, IReadOnlyList<DieFace> faces, Func<IReadOnlyList<CatalogEntry>> ownedUnits, IReadOnlyList<DieFace> spareFaces = null)
         {
             if (faces.Count != FACE_COUNT)
             {
@@ -35,6 +37,11 @@ namespace Autobattler.Run
             this.roller = roller;
             this.random = random;
             this.ownedUnits = ownedUnits;
+            if (spareFaces != null)
+            {
+                spares.AddRange(spareFaces);
+            }
+
             var dieFaces = new DieFace[RunRules.DIE_FACES];
             for (int die = 0; die < dice.Length; die++)
             {
@@ -51,6 +58,12 @@ namespace Autobattler.Run
         public const int FACE_COUNT = RunRules.DICE_COUNT * RunRules.DIE_FACES;
 
         public IReadOnlyList<RecruitDie> Dice => dice;
+
+        /// <summary>
+        /// The spare faces: every earned face comes here, and a face a spare replaces on a die comes back here. They have
+        /// no limit and change nothing until placed on a die (<see cref="PlaceSpare"/>).
+        /// </summary>
+        public IReadOnlyList<DieFace> SpareFaces => spares;
 
         /// <summary>The rolls left this prep; each claim or pass uses one.</summary>
         public int RollsLeft { get; private set; }
@@ -170,176 +183,65 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// Whether a special face of a kind can go on a tray face (0 to 17), replacing it: any face may be replaced, a
-        /// Gilded face only goes on a Class face (and keeps its class), and a die never holds more than
-        /// <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/> Gold and Gear faces together.
+        /// Whether a spare face (by its index in <see cref="SpareFaces"/>) can go on a tray face (0 to 17), replacing it:
+        /// any face may be replaced, but a die never holds more than <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/> Gold and
+        /// Gear faces together.
         /// </summary>
-        public bool CanPlace(FaceKind kind, int face)
+        public bool CanPlaceSpare(int spare, int face)
         {
-            if (face < 0 || face >= FACE_COUNT || kind == FaceKind.Class)
+            if (spare < 0 || spare >= spares.Count || face < 0 || face >= FACE_COUNT)
             {
                 return false;
             }
 
-            DieFace replaced = FaceOf(face);
-            if (kind == FaceKind.Gilded)
-            {
-                return replaced.Kind == FaceKind.Class;
-            }
-
-            if (kind != FaceKind.Gold && kind != FaceKind.Gear)
+            if (!spares[spare].IsGoldOrGear)
             {
                 return true;
             }
 
-            int goldOrGear = dice[face / RunRules.DIE_FACES].GoldOrGearCount() - (replaced.IsGoldOrGear ? 1 : 0);
+            int goldOrGear = dice[face / RunRules.DIE_FACES].GoldOrGearCount() - (FaceOf(face).IsGoldOrGear ? 1 : 0);
             return goldOrGear < RunRules.GOLD_GEAR_FACES_PER_DIE;
         }
 
         /// <summary>
-        /// Whether the tray has room for a new face of a kind, so a source may offer it: for Gold and Gear a die below its
-        /// limit of <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/>, for Gilded a Class face; the other kinds always fit.
+        /// Puts a spare face on a tray face (<see cref="CanPlaceSpare"/> must hold); the face it replaces takes its place
+        /// among the spares. Any throw left this prep is thrown again, all 3 dice, with the new faces.
         /// </summary>
-        public bool HasRoomFor(FaceKind kind)
+        internal void PlaceSpare(int spare, int face, int act)
         {
-            if (kind == FaceKind.Gold || kind == FaceKind.Gear)
+            if (!CanPlaceSpare(spare, face))
             {
-                foreach (RecruitDie die in dice)
-                {
-                    if (die.GoldOrGearCount() < RunRules.GOLD_GEAR_FACES_PER_DIE)
-                    {
-                        return true;
-                    }
-                }
-
-                return false;
+                throw new ArgumentException("Spare face " + spare + " cannot go on face " + face + ".");
             }
 
-            for (int face = 0; face < FACE_COUNT; face++)
-            {
-                if (CanPlace(kind, face))
-                {
-                    return true;
-                }
-            }
-
-            return false;
-        }
-
-        /// <summary>Puts a special face on a tray face for good (<see cref="CanPlace"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
-        internal void Place(FaceKind kind, int face, int act)
-        {
-            if (!CanPlace(kind, face))
-            {
-                throw new ArgumentException("A " + kind + " face cannot go on face " + face + ".");
-            }
-
-            SetFace(face, DieFace.Of(kind, FaceClass(face)));
+            DieFace replaced = FaceOf(face);
+            SetFace(face, spares[spare]);
+            spares[spare] = replaced;
             ThrowOrClear(act);
         }
 
-        /// <summary>Whether a carve can turn faces into this class: at least <see cref="RunRules.CARVE_FACES"/> faces are not that class.</summary>
-        public bool CanTakeCarve(UnitClass unitClass)
+        /// <summary>Adds a face to the spare faces, last.</summary>
+        internal void AddSpare(DieFace face)
         {
-            int others = 0;
-            for (int face = 0; face < FACE_COUNT; face++)
-            {
-                if (IsCarvable(unitClass, face))
-                {
-                    others++;
-                }
-            }
-
-            return others >= RunRules.CARVE_FACES;
+            spares.Add(face);
         }
 
-        /// <summary>Whether two faces can be carved into a class: two different faces of the tray, neither that class already.</summary>
-        public bool CanCarve(UnitClass unitClass, int faceA, int faceB)
+        /// <summary>Whether a tray face (0 to 17) can be gilded: a plain Class face.</summary>
+        public bool CanGild(int face)
         {
-            return faceA != faceB && IsCarvable(unitClass, faceA) && IsCarvable(unitClass, faceB);
+            return face >= 0 && face < FACE_COUNT && FaceOf(face).Kind == FaceKind.Class;
         }
 
-        /// <summary>Turns two faces into Class faces of a class for good (<see cref="CanCarve"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
-        internal void Carve(UnitClass unitClass, int faceA, int faceB, int act)
+        /// <summary>Turns a plain Class face into the Gilded face of its class for good (<see cref="CanGild"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
+        internal void Gild(int face, int act)
         {
-            if (!CanCarve(unitClass, faceA, faceB))
+            if (!CanGild(face))
             {
-                throw new ArgumentException("Those faces cannot be carved into " + unitClass + ".");
+                throw new ArgumentException("Face " + face + " is not a plain Class face.");
             }
 
-            SetFace(faceA, DieFace.Of(unitClass));
-            SetFace(faceB, DieFace.Of(unitClass));
+            SetFace(face, DieFace.Of(FaceKind.Gilded, FaceClass(face)));
             ThrowOrClear(act);
-        }
-
-        /// <summary>
-        /// Whether one face on each die can be carved into a class (Banner-Bearer): <see cref="RunRules.BANNER_CARVE_FACES"/>
-        /// tray faces (0 to 17), the n-th on die n, none of them that class already.
-        /// </summary>
-        public bool CanCarveOnEachDie(UnitClass unitClass, IReadOnlyList<int> faces)
-        {
-            if (faces == null || faces.Count != RunRules.BANNER_CARVE_FACES)
-            {
-                return false;
-            }
-
-            for (int die = 0; die < faces.Count; die++)
-            {
-                if (!IsCarvable(unitClass, faces[die]) || faces[die] / RunRules.DIE_FACES != die)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>Whether every die still has a face that is not this class, so one face on each can be carved into it.</summary>
-        public bool CanTakeCarveOnEachDie(UnitClass unitClass)
-        {
-            for (int die = 0; die < dice.Length; die++)
-            {
-                bool hasOther = false;
-                for (int face = 0; face < RunRules.DIE_FACES; face++)
-                {
-                    hasOther |= IsCarvable(unitClass, die * RunRules.DIE_FACES + face);
-                }
-
-                if (!hasOther)
-                {
-                    return false;
-                }
-            }
-
-            return true;
-        }
-
-        /// <summary>Turns one face on each die into a Class face of a class for good (<see cref="CanCarveOnEachDie"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
-        internal void CarveOnEachDie(UnitClass unitClass, IReadOnlyList<int> faces, int act)
-        {
-            if (!CanCarveOnEachDie(unitClass, faces))
-            {
-                throw new ArgumentException("Those faces cannot be carved into " + unitClass + ".");
-            }
-
-            foreach (int face in faces)
-            {
-                SetFace(face, DieFace.Of(unitClass));
-            }
-
-            ThrowOrClear(act);
-        }
-
-        /// <summary>Whether a tray face (0 to 17) can be carved into a class: any face but one already showing that class (a Class or Gilded face of it).</summary>
-        public bool IsCarvable(UnitClass unitClass, int face)
-        {
-            if (face < 0 || face >= FACE_COUNT)
-            {
-                return false;
-            }
-
-            DieFace current = FaceOf(face);
-            return !current.HasClass || current.Class != unitClass;
         }
 
         /// <summary>Gives a new prep its rolls and throws the dice when there are any.</summary>

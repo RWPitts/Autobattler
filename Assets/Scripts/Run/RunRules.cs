@@ -207,7 +207,7 @@ namespace Autobattler.Run
         /// <summary>The cards an elite reward shows: <see cref="ELITE_FACE_OFFERS"/> face cards and the rest gear.</summary>
         public const int OFFER_SIZE = 3;
 
-        /// <summary>The special face cards among an elite reward's cards (the rest are gear).</summary>
+        /// <summary>The earned face cards among an elite reward's cards (the rest are gear).</summary>
         public const int ELITE_FACE_OFFERS = 1;
         public const int MIN_EVENT_CHOICES = 2;
         public const int MAX_EVENT_CHOICES = 3;
@@ -333,20 +333,17 @@ namespace Autobattler.Run
         /// <summary>The most Gold and Gear faces, counted together, one die may hold, so recruiting is never cut off.</summary>
         public const int GOLD_GEAR_FACES_PER_DIE = 2;
 
-        /// <summary>The special face cards the merchant sells beside its gear.</summary>
+        /// <summary>The earned face cards the merchant sells beside its gear.</summary>
         public const int MERCHANT_FACE_OFFERS = 2;
 
-        /// <summary>The gold a special face card costs at the merchant.</summary>
+        /// <summary>The gold an earned face card costs at the merchant.</summary>
         public const int MERCHANT_FACE_PRICE = 6;
 
         /// <summary>The gold the blacksmith asks to Gild a plain class face (turn it into a Gilded face of its class).</summary>
         public const int GILD_COST = 5;
 
-        /// <summary>How many faces one carve at a camp turns into the chosen class.</summary>
-        public const int CARVE_FACES = 2;
-
-        /// <summary>Banner-Bearer: the faces of the free carve at the start of the run, one on each die.</summary>
-        public const int BANNER_CARVE_FACES = DICE_COUNT;
+        /// <summary>Banner-Bearer: the spare Class faces, of a class the player picks, the run starts with.</summary>
+        public const int BANNER_FACES = 3;
 
         /// <summary>The gold a normal stat piece of gear costs.</summary>
         public const int NORMAL_GEAR_PRICE = 3;
@@ -402,14 +399,14 @@ namespace Autobattler.Run
         /// <summary>Fortune: the gold a claimed Gold face pays instead of <see cref="GOLD_FACE_GOLD"/> (the combo's gold still on top).</summary>
         public const int FORTUNE_GOLD_FACE_GOLD = 7;
 
-        /// <summary>Gilded Path: the Class faces the player turns into Gilded faces on taking it (fewer when the tray has fewer).</summary>
+        /// <summary>Gilded Path: the Gilded faces, each of a class the player picks, that go to the spare faces on taking it.</summary>
         public const int GILDED_PATH_FACES = 2;
 
         /// <summary>Steady Hand: the tiers a held unit die rises at each Rethrow it sits through (never past <see cref="TIERS"/>).</summary>
         public const int STEADY_HAND_TIER_STEP = 1;
 
-        public const int SAVE_VERSION = 17;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 17;
+        public const int SAVE_VERSION = 18;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 18;
 
         // How many units the board holds in Acts 1 to 9.
         private static readonly int[] ACT_BOARD_SIZES = { 3, 4, 4, 5, 5, 6, 6, 7, 7 };

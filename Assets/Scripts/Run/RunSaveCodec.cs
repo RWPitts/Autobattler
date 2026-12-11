@@ -61,28 +61,11 @@ namespace Autobattler.Run
                     continue;
                 }
 
-                bool special = saved.kind != FaceKind.Class && Enum.IsDefined(typeof(FaceKind), saved.kind);
-                RunSaveException.Require(special && saved.price >= 0, "A saved face offer has an unknown kind or an impossible price.");
+                RunSaveException.Require(OfferRoller.IsFaceCardKind(saved.kind) && saved.price >= 0, "A saved face offer has a kind no card has or an impossible price.");
                 offers[i] = new FaceOffer(saved.kind, saved.price);
             }
 
             return offers;
-        }
-
-        /// <summary>The open face placement: a face offer still on offer at an elite reward or the merchant, or an event choice that gives a face.</summary>
-        public static int? ReadFacePlacement(RunSaveData data, FaceOffer[] faceOffers, EventDefinition current)
-        {
-            if (!data.facePlacementOpen)
-            {
-                return null;
-            }
-
-            int index = data.facePlacementIndex;
-            bool fits = data.phase == RunPhase.Event
-                ? current != null && index >= 0 && index < current.Choices.Count && current.Choices[index].Face.HasValue
-                : (data.phase == RunPhase.EliteReward || data.phase == RunPhase.Merchant) && index >= 0 && index < faceOffers.Length && faceOffers[index] != null;
-            RunSaveException.Require(fits, "The saved face placement does not fit the stop's cards or choices.");
-            return index;
         }
 
         public static FallenSaveData[] WriteFallen(IReadOnlyList<FallenUnit> fallen)

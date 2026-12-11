@@ -1,5 +1,5 @@
 /* Special faces of the Recruit dice: their pictures (face-art--<kind>, from FaceLook), the Gilded gold frame, and where
-   they show: the 18-face grid of a carve or the face placer, the face cards of the merchant and an elite reward, and the
+   they show: the 18-face grid of the Gild picker, the face cards of the merchant and an elite reward, and the
    prep dice. Used by Map.uxml and Prep.uxml. */
 
 .face-art--wild {
@@ -69,13 +69,13 @@
     white-space: normal;
 }
 
-/* The face placer: a carve view of its own over the map, with the face's line and Back and Confirm. */
-.face-placer-card {
+/* A face pick over the map or a stop's panel (the Gild's dice, a Gilded face's class): the face's line, the pick, Back and Confirm. */
+.face-pick-card {
     width: 1120px;
     align-items: center;
 }
 
-.face-placer-view {
+.face-pick-view {
     display: flex;
 }
 

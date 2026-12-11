@@ -45,7 +45,7 @@ namespace Autobattler.Run
             PrepSaveReader.CheckCounters(data);
             random = SeededRandom.FromState(data.randomState);
             Classes = PrepSaveReader.ReadClasses(data);
-            dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes), OwnedUnitTypes);
+            dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes), OwnedUnitTypes, PrepSaveReader.ReadSpareFaces(data, Classes));
             PrepSaveReader.ReadThrow(dice, catalog, data);
 
             PrepSaveReader.ReadUnits(roster, catalog, gear, bonuses, data);

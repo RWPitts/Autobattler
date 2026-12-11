@@ -63,9 +63,9 @@
                         <ui:Label name="camp-rest-title" class="camp-option-title" picking-mode="Ignore" />
                         <ui:Label name="camp-rest-desc" class="camp-option-desc" picking-mode="Ignore" />
                     </ui:Button>
-                    <ui:Button name="camp-carve" class="camp-option">
-                        <ui:Label name="camp-carve-title" class="camp-option-title" picking-mode="Ignore" />
-                        <ui:Label name="camp-carve-desc" class="camp-option-desc" picking-mode="Ignore" />
+                    <ui:Button name="camp-class-face" class="camp-option">
+                        <ui:Label name="camp-class-face-title" class="camp-option-title" picking-mode="Ignore" />
+                        <ui:Label name="camp-class-face-desc" class="camp-option-desc" picking-mode="Ignore" />
                     </ui:Button>
                     <ui:Button name="camp-forge" class="camp-option">
                         <ui:Label name="camp-forge-title" class="camp-option-title" picking-mode="Ignore" />
@@ -73,11 +73,9 @@
                     </ui:Button>
                 </ui:VisualElement>
                 <ui:Button name="camp-leave" class="panel-button panel-button--quiet camp-leave" />
-                <ui:VisualElement name="camp-carve-view" class="carve-view">
+                <ui:VisualElement name="camp-class-view" class="carve-view">
                     <ui:Label name="carve-class-label" class="carve-label" picking-mode="Ignore" />
                     <ui:VisualElement name="carve-classes" class="carve-classes" />
-                    <ui:Label name="carve-faces-label" class="carve-label" picking-mode="Ignore" />
-                    <ui:VisualElement name="carve-dice" class="carve-dice" />
                     <ui:VisualElement class="confirm-buttons">
                         <ui:Button name="carve-back" class="panel-button panel-button--quiet" />
                         <ui:Button name="carve-confirm" class="panel-button carve-confirm" />
@@ -125,16 +123,30 @@
                 <ui:Button name="blacksmith-leave" class="panel-button panel-button--quiet" />
             </ui:VisualElement>
         </ui:VisualElement>
-        <ui:VisualElement name="face-panel" class="overlay">
-            <ui:VisualElement class="panel-card face-placer-card">
-                <ui:Label name="face-placer-title" class="panel-title" picking-mode="Ignore" />
-                <ui:Label name="face-placer-line" class="panel-text" picking-mode="Ignore" />
-                <ui:VisualElement name="face-placer-view" class="carve-view face-placer-view">
-                    <ui:Label name="face-placer-hint" class="carve-label" picking-mode="Ignore" />
-                    <ui:VisualElement name="face-placer-dice" class="carve-dice" />
+        <ui:VisualElement name="gild-panel" class="overlay">
+            <ui:VisualElement class="panel-card face-pick-card">
+                <ui:Label name="gild-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="gild-line" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="gild-view" class="carve-view face-pick-view">
+                    <ui:Label name="gild-hint" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="gild-dice" class="carve-dice" />
                     <ui:VisualElement class="confirm-buttons">
-                        <ui:Button name="face-placer-back" class="panel-button panel-button--quiet" />
-                        <ui:Button name="face-placer-confirm" class="panel-button carve-confirm" />
+                        <ui:Button name="gild-back" class="panel-button panel-button--quiet" />
+                        <ui:Button name="gild-confirm" class="panel-button carve-confirm" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="class-panel" class="overlay">
+            <ui:VisualElement class="panel-card face-pick-card">
+                <ui:Label name="class-panel-title" class="panel-title" picking-mode="Ignore" />
+                <ui:Label name="class-panel-line" class="panel-text" picking-mode="Ignore" />
+                <ui:VisualElement name="class-panel-view" class="carve-view face-pick-view">
+                    <ui:Label name="carve-class-label" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="carve-classes" class="carve-classes" />
+                    <ui:VisualElement class="confirm-buttons">
+                        <ui:Button name="carve-back" class="panel-button panel-button--quiet" />
+                        <ui:Button name="carve-confirm" class="panel-button carve-confirm" />
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
@@ -146,11 +158,9 @@
                 <ui:VisualElement name="leader-classes" class="carve-classes leader-classes" picking-mode="Ignore" />
                 <ui:VisualElement name="leader-cards" class="pick-cards" />
                 <ui:VisualElement name="captain-cards" class="pick-cards" />
-                <ui:VisualElement name="banner-carve-view" class="carve-view">
+                <ui:VisualElement name="banner-class-view" class="carve-view">
                     <ui:Label name="carve-class-label" class="carve-label" picking-mode="Ignore" />
                     <ui:VisualElement name="carve-classes" class="carve-classes" />
-                    <ui:Label name="carve-faces-label" class="carve-label" picking-mode="Ignore" />
-                    <ui:VisualElement name="carve-dice" class="carve-dice" />
                     <ui:VisualElement class="confirm-buttons">
                         <ui:Button name="carve-back" class="panel-button panel-button--quiet" />
                         <ui:Button name="carve-confirm" class="panel-button carve-confirm" />

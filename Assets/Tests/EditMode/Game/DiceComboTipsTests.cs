@@ -35,6 +35,50 @@ namespace Autobattler.Tests
             return prep;
         }
 
+        /// <summary>A prep whose die 0 shows a Training face, die 1 a Big Training face and die 2 a Class face, after a rethrow: a Training pair.</summary>
+        private static PrepState PrepWithTrainingPair()
+        {
+            UnitCatalog catalog = Catalog();
+            PrepSaveData data = new PrepState(catalog, 1, 100).Save();
+            FaceKind[] kinds = { FaceKind.Training, FaceKind.BigTraining, FaceKind.Class };
+            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
+            {
+                int die = face / RunRules.DIE_FACES;
+                data.diceFaceKinds[face] = (int)kinds[die];
+                data.diceFaces[face] = kinds[die] == FaceKind.Class ? data.classes[0] : 0;
+            }
+
+            data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
+            PrepState prep = PrepState.Restore(catalog, data);
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            return prep;
+        }
+
+        [Test]
+        public void ATrainingPairShowsItsOwnTipEvenAfterAUnitPairWasLearned()
+        {
+            var tips = new DiceComboTips(new MemoryStorage());
+            tips.MarkClaimed(DiceCombo.Pair);
+            PrepState trainingPair = PrepWithTrainingPair();
+
+            Assert.That(tips.TipKey(trainingPair.Dice), Is.EqualTo("dice.tip.pair_training"));
+
+            tips.MarkClaimed(DiceCombo.Pair, true);
+
+            Assert.That(tips.TipKey(trainingPair.Dice), Is.Null, "it stays learned");
+        }
+
+        [Test]
+        public void ClaimingATrainingPairDoesNotTeachTheUnitPair()
+        {
+            var tips = new DiceComboTips(new MemoryStorage());
+
+            tips.MarkClaimed(DiceCombo.Pair, true);
+
+            Assert.That(tips.TipKey(PrepWithDie2Class(1).Dice), Is.EqualTo("dice.tip.pair"));
+            Assert.That(GameText.Get("dice.tip.pair_training"), Does.Not.StartWith("#"));
+        }
+
         [Test]
         public void APairShowsItsTipUntilAPairIsClaimed()
         {

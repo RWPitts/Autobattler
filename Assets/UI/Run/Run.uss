@@ -956,7 +956,7 @@
     color: var(--text-light-2);
 }
 
-/* The carve view of a Dice camp: the run's 6 classes, the 18 faces of the Recruit dice (3 dice of 3 x 2 faces), Back and Confirm. */
+/* A pick view (a camp's class face, the Banner-Bearer, a Gilded face's class, the Gild, the Forge): the run's 6 classes, the 18 faces of the Recruit dice (3 dice of 3 x 2 faces) or the units, Back and Confirm. */
 .carve-view {
     display: none;
     align-items: center;

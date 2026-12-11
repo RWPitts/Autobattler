@@ -30,7 +30,7 @@ namespace Autobattler.Run
         /// <summary>Gilding: a plain Class face of the tray (0 to 17) and <see cref="RunRules.GILD_COST"/> gold.</summary>
         public static RunResult CheckGild(PrepState prep, int face)
         {
-            if (!prep.Dice.CanPlace(FaceKind.Gilded, face))
+            if (!prep.Dice.CanGild(face))
             {
                 return RunResult.InvalidChoice;
             }

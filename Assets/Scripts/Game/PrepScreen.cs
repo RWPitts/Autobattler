@@ -215,9 +215,9 @@ namespace Autobattler
         }
 
         /// <summary>A combo was claimed after the screen redrew for the claim, so its tip is taken down here.</summary>
-        private void HandleComboClaimed(DiceCombo combo)
+        private void HandleComboClaimed(DiceCombo combo, bool isTraining)
         {
-            comboTips.MarkClaimed(combo);
+            comboTips.MarkClaimed(combo, isTraining);
             RefreshHint();
         }
 

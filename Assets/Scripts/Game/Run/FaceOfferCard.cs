@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// A special face card on offer at the merchant or an elite reward, beside the gear: a gold edge, the face's picture
+    /// An earned face card on offer at the merchant or an elite reward, beside the gear: a gold edge, the face's picture
     /// (a Gilded card shows the gold frame), its name and line, its price (or Free) and what pressing it does. A card
     /// already taken is shown empty.
     /// </summary>

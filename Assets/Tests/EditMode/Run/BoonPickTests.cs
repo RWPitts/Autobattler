@@ -185,7 +185,7 @@ namespace Autobattler.Run.Tests
         public void FortuneIsOfferedOnlyWhileADieHoldsAGoldFace()
         {
             PrepState withGold = FaceTestSupport.PrepWithFaces(FaceTestSupport.EveryClassFaces());
-            withGold.Dice.Place(FaceKind.Gold, 0, withGold.Act);
+            FaceTestSupport.SetFace(withGold.Dice, 0, DieFace.Of(FaceKind.Gold), withGold.Act);
             bool offeredPlain = false;
             bool offeredWithGold = false;
             for (int seed = 1; seed <= 300; seed++)

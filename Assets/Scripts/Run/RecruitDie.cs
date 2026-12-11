@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// One Recruit die: six faces. A new die has one class face for each of the run's classes; a carve at a camp or a
-    /// special face changes faces for good.
+    /// One Recruit die: six faces. A new die has class faces and one basic face; a spare face placed on it, or the
+    /// blacksmith's Gild, changes a face for good.
     /// </summary>
     public sealed class RecruitDie
     {

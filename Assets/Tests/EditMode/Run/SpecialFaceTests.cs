@@ -392,77 +392,20 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ADieHoldsAtMostTwoGoldAndGearFacesTogether()
+        public void GildingTurnsOnlyAPlainClassFaceIntoTheGildedFaceOfItsClass()
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
             DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Gold, 0, prep.Act);
-            dice.Place(FaceKind.Gear, 1, prep.Act);
+            FaceTestSupport.SetFace(dice, 0, DieFace.Of(FaceKind.Wild), prep.Act);
 
-            Assert.That(dice.CanPlace(FaceKind.Gold, 2), Is.False);
-            Assert.That(dice.CanPlace(FaceKind.Gear, 5), Is.False);
-            Assert.That(dice.CanPlace(FaceKind.Gold, 1), Is.True, "replacing a Gear face keeps the die at the limit");
-            Assert.That(dice.CanPlace(FaceKind.Wild, 2), Is.True);
-            Assert.That(dice.CanPlace(FaceKind.Gold, RunRules.DIE_FACES), Is.True, "another die has room");
-            Assert.That(dice.Dice[0].GoldOrGearCount(), Is.EqualTo(RunRules.GOLD_GEAR_FACES_PER_DIE));
-        }
-
-        [Test]
-        public void NoDieWithRoomMeansNoRoomForGoldOrGearButStillForTheOtherKinds()
-        {
-            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
-            FillGoldLimit(prep.Dice, prep.Act);
-
-            Assert.That(prep.Dice.HasRoomFor(FaceKind.Gold), Is.False);
-            Assert.That(prep.Dice.HasRoomFor(FaceKind.Gear), Is.False);
-            Assert.That(prep.Dice.HasRoomFor(FaceKind.Wild), Is.True);
-            Assert.That(prep.Dice.HasRoomFor(FaceKind.Echo), Is.True);
-            Assert.That(prep.Dice.HasRoomFor(FaceKind.Gilded), Is.True);
-        }
-
-        [Test]
-        public void AGildedFaceGoesOnlyOnAClassFaceAndKeepsItsClass()
-        {
-            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
-            DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Wild, 0, prep.Act);
-
-            Assert.That(dice.CanPlace(FaceKind.Gilded, 0), Is.False, "not on a Wild face");
-            dice.Place(FaceKind.Gilded, 7, prep.Act);
+            Assert.That(dice.CanGild(0), Is.False, "not on a Wild face");
+            dice.Gild(7, prep.Act);
 
             Assert.That(dice.FaceOf(7), Is.EqualTo(DieFace.Of(FaceKind.Gilded, Classes[1])));
-            Assert.That(dice.CanPlace(FaceKind.Gilded, 7), Is.False, "not on a Gilded face");
-            Assert.That(dice.CanPlace(FaceKind.Class, 8), Is.False, "only special faces are placed");
-        }
-
-        [Test]
-        public void AnyFaceMayBeReplacedAndPlacingThrowsTheDiceAgain()
-        {
-            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
-            DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Echo, 0, prep.Act);
-            dice.Place(FaceKind.Gold, 0, prep.Act);
-
-            Assert.That(dice.FaceOf(0).Kind, Is.EqualTo(FaceKind.Gold));
+            Assert.That(dice.CanGild(7), Is.False, "not on a Gilded face");
+            Assert.That(dice.CanGild(DiceTray.FACE_COUNT), Is.False, "not off the tray");
             Assert.That(dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
-            Assert.That(dice.Shows(0) && dice.Shows(1) && dice.Shows(2), Is.True);
-        }
-
-        [Test]
-        public void ACarveMayOverwriteASpecialFaceButNotAFaceOfItsOwnClass()
-        {
-            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
-            DiceTray dice = prep.Dice;
-            dice.Place(FaceKind.Gold, 0, prep.Act);
-            dice.Place(FaceKind.Gilded, 6, prep.Act);
-
-            Assert.That(dice.IsCarvable(Classes[1], 6), Is.False, "a Gilded face of that class");
-            Assert.That(dice.CanCarve(Classes[1], 0, 1), Is.True);
-
-            dice.Carve(Classes[1], 0, 1, prep.Act);
-
-            Assert.That(dice.FaceOf(0), Is.EqualTo(ClassFace(1)));
-            Assert.That(dice.Dice[0].GoldOrGearCount(), Is.EqualTo(0));
+            Assert.That(dice.Shows(0) && dice.Shows(1) && dice.Shows(2), Is.True, "the dice are thrown again");
         }
 
         [Test]

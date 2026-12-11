@@ -50,13 +50,12 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EverySpecialKindHasANameALineAPlacerTitleAndAPictureOrAFrame()
+        public void EverySpecialKindHasANameALineAndAPictureOrAFrame()
         {
             foreach (FaceKind kind in SpecialKinds)
             {
                 Assert.That(FaceText.KindName(kind), Does.Not.StartWith("#"), kind.ToString());
                 Assert.That(FaceText.LineOf(kind, null), Does.Not.StartWith("#"), kind.ToString());
-                Assert.That(GameText.Get("face_placer.title." + kind.ToString().ToLowerInvariant()), Does.Not.StartWith("#"), kind.ToString());
                 Assert.That(FaceLook.ArtClassOf(kind) != null, Is.EqualTo(kind != FaceKind.Gilded), kind.ToString());
             }
 

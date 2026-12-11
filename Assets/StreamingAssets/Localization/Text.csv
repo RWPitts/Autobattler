@@ -162,13 +162,15 @@ camp.title,Camp
 camp.text,A quiet fire in the ruins. What will you do?
 camp.rest,Rest
 camp.rest_desc,Restore {0} hearts
-camp.carve,Carve
-camp.carve_desc,Carve {0} faces of your dice into one class
-camp.carve_pick_class,Choose a class
-camp.carve_pick_faces,Choose {0} faces to carve
-camp.carve_confirm,Carve them
-camp.carve_back,Back
-camp.carved,+{0} {1}
+camp.class_face,Class face
+camp.class_face_desc,Add a class face of your choice to your spare faces
+faces.pick_class,Choose a class
+faces.take,Take it
+faces.back,Back
+faces.added,{0} face added to your spare faces
+faces.added_many,{0} {1} faces added to your spare faces
+faces.gilded_card_title,Choose the class of your Gilded face
+faces.gilded_path_title,Gilded Path: choose the class of a Gilded face ({0} left)
 camp.forge,Forge
 camp.forge_desc,Add a gear slot to one unit (up to {0})
 camp.forge_pick,Choose a unit to get a gear slot
@@ -339,6 +341,7 @@ dice.rolls_used,No rolls left
 dice.no_rolls_retry,No rolls when you retry the boss
 dice.hold,Hold
 dice.tip.pair,Pair! Claim either matching die for +1 level
+dice.tip.pair_training,Pair! Claim either scroll to train for half as much XP again
 dice.tip.triple,"Triple! One tier higher, +1 level, and the claim keeps your roll"
 dice.error.cannot_hold,That die can't be held now
 dice.error.last_free_die,Leave one die free to throw
@@ -364,18 +367,11 @@ dice.face.bigtraining.name,Big Training
 dice.face.bigtraining.line,Drag onto a unit you own to train it for {0} XP
 dice.face.gilded.kind,Gilded
 dice.face.gold.amount,+{0}g
-face_placer.title.gilded,Gild one of your Class faces
-face_placer.title.wild,Place your Wild face
-face_placer.title.gold,Place your Gold face
-face_placer.title.gear,Place your Gear face
-face_placer.title.echo,Place your Echo face
-face_placer.gilded_path,Gilded Path: gild a Class face ({0} left)
-face_placer.gild,Gild a Class face ({0}g)
-face_placer.hint,"Pick the face to replace, then Confirm"
-face_placer.confirm,Confirm
-face_placer.back,Back
-face_placer.error.cannot_place,That face can't go there
-face_card.error.no_room,Your dice have no room for that face
+gild.title,Gild a Class face ({0}g)
+gild.hint,"Pick the Class face to gild, then Confirm"
+gild.confirm,Confirm
+gild.back,Back
+gild.error.cannot_gild,That face can't be gilded
 gear_pick.title,Gear crate
 gear_pick.subtitle,Pick one piece for your Armory
 hint.claim_face,Claim a unit from the dice
@@ -859,7 +855,7 @@ leader.drillmaster.line,"Each promotion pick comes 2 levels early: at levels {0}
 leader.captain.name,Captain
 leader.captain.line,"Start with a tier {0} unit at level {1}, picked from {2} of your classes"
 leader.banner_bearer.name,Banner-Bearer
-leader.banner_bearer.line,"Start with a free carve of {0} faces, one on each die, into a class you choose"
+leader.banner_bearer.line,Start with {0} spare class faces of a class you choose
 leader.twinbinder.name,Twinbinder
 leader.twinbinder.line,A pair's claim is {0} levels above the recruit level
 leader.quartermaster.name,Quartermaster
@@ -897,7 +893,7 @@ boon.steady_hand.line,"A held die rises one tier each Rethrow it sits through, u
 boon.extra_roll.name,Extra Roll
 boon.extra_roll.line,Each prep after the first has {0} rolls
 boon.gilded_path.name,Gilded Path
-boon.gilded_path.line,{0} class faces of your choice become Gilded
+boon.gilded_path.line,"{0} Gilded faces, of classes you choose, go to your spare faces"
 boon.fortune.name,Fortune
 boon.fortune.line,Gold faces pay {0} gold
 leader.pick_title,Choose your leader
@@ -905,9 +901,8 @@ leader.pick_subtitle,Your run's classes. Your leader leads the whole run.
 leader.captain_title,Captain: choose your unit
 leader.captain_subtitle,It joins your party free at level {0}
 leader.captain_class,"{0}, tier {1}"
-leader.banner_title,Banner-Bearer: carve your banner
-leader.banner_subtitle,"Pick a class, then one face on each die to carve into it: {0} faces, free"
-leader.banner_pick_faces,Choose one face on each die
+leader.banner_title,Banner-Bearer: raise your banner
+leader.banner_subtitle,"Pick a class: {0} class faces of it go to your spare faces, free"
 boon.pick_title,Choose a boon
 boon.pick_subtitle,Boon {0} of {1}: it lasts the whole run
 boon.reroll,Reroll (free)

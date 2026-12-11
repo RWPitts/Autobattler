@@ -8,7 +8,7 @@ namespace Autobattler
     /// <summary>
     /// The panel of a blacksmith: every piece the player owns (in the Armory or worn) as a button to pick, two picks at a
     /// time (<see cref="GearPieceGrid"/>); Combine (two normal pieces, for gold) or Sacrifice (any two, free) makes a new
-    /// piece in the first pick's place. Gild opens the face placer to turn a plain Class face Gilded, for gold. A button
+    /// piece in the first pick's place. Gild opens the Gild picker to turn a plain Class face Gilded, for gold. A button
     /// that would be refused is greyed, and pressing it says why. Your army is under the pieces, then Leave.
     /// </summary>
     public sealed class BlacksmithPanel
@@ -29,7 +29,7 @@ namespace Autobattler
         private RunState run;
         private UnitCatalogAsset catalog;
 
-        /// <param name="openGild">Opens the face placer to gild a face (this panel is hidden for it).</param>
+        /// <param name="openGild">Opens the Gild picker to gild a face (this panel is hidden for it).</param>
         public BlacksmithPanel(VisualElement root, Toast toast, StopFeedback feedback, Color tint, Action openGild)
         {
             this.openGild = openGild;
@@ -78,10 +78,10 @@ namespace Autobattler
         {
             combine.EnableInClassList(REFUSED_CLASS, grid.Check(run.CheckCombine) != RunResult.Ok);
             sacrifice.EnableInClassList(REFUSED_CLASS, grid.Check(run.CheckSacrifice) != RunResult.Ok);
-            gild.EnableInClassList(REFUSED_CLASS, GildFaceRule.CheckAny(run) != RunResult.Ok);
+            gild.EnableInClassList(REFUSED_CLASS, GildPicker.CheckAny(run) != RunResult.Ok);
         }
 
-        /// <summary>Opens the face placer to gild a face once the button has popped, or says why no face can be gilded now.</summary>
+        /// <summary>Opens the Gild picker once the button has popped, or says why no face can be gilded now.</summary>
         private void Gild()
         {
             if (run == null)
@@ -89,7 +89,7 @@ namespace Autobattler
                 return;
             }
 
-            RunResult result = GildFaceRule.CheckAny(run);
+            RunResult result = GildPicker.CheckAny(run);
             if (result != RunResult.Ok)
             {
                 toast.Show(result == RunResult.InvalidChoice ? GameText.Get("blacksmith.error.no_class_face") : RunMessages.For(result));

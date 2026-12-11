@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using static Autobattler.Run.Tests.FaceTestSupport;
@@ -105,7 +106,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.CampChoicesMade, Is.EqualTo(new[] { CampChoice.Rest }));
             Assert.That(run.CampRest(), Is.EqualTo(RunResult.InvalidChoice));
 
-            Assert.That(run.CampCarve(run.Prep.Classes[0], 1, 2), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.CampClassFace(run.Prep.Classes[0]), Is.EqualTo(RunResult.Ok));
 
             Assert.That(run.Phase, Is.Not.EqualTo(RunPhase.Camp));
             Assert.That(run.CampChoicesMade, Is.Empty);
@@ -575,67 +576,54 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void GildedPathPlacesTwoGildedFacesBeforeTheRunMovesOn()
+        public void GildedPathGivesTwoGildedFacesOfPickedClassesBeforeTheRunMovesOn()
         {
             RunState run = AtGildedPathPick();
+            UnitClass first = run.Prep.Classes[1];
+            UnitClass second = run.Prep.Classes[4];
+            int saves = 0;
+            run.OnSavePoint += () => saves++;
 
             Assert.That(run.ChooseBoon(0), Is.EqualTo(RunResult.Ok));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.GildedPathLeft, Is.EqualTo(RunRules.GILDED_PATH_FACES));
-            Assert.That(run.PlacingFace, Is.EqualTo(FaceKind.Gilded));
-            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.FacePlacementOpen));
-            Assert.That(run.CancelFacePlacement(), Is.EqualTo(RunResult.WrongPhase));
+            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.FacePicksLeft));
 
-            Assert.That(run.PlaceFace(4), Is.EqualTo(RunResult.Ok));
-            Assert.That(run.Prep.Dice.FaceOf(4).Kind, Is.EqualTo(FaceKind.Gilded));
-            Assert.That(run.PlaceFace(4), Is.EqualTo(RunResult.InvalidChoice));
-            Assert.That(run.PlaceFace(9), Is.EqualTo(RunResult.Ok));
-
-            Assert.That(run.GildedPathLeft, Is.EqualTo(0));
-            Assert.That(run.PlacingFace, Is.Null);
-            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
-        }
-
-        [Test]
-        public void GildedPathTakesOnlyPlainClassFaces()
-        {
-            RunState run = AtGildedPathPick();
-            run.Prep.Dice.Place(FaceKind.Gold, 0, run.Prep.Act);
-            run.Prep.Dice.Place(FaceKind.Wild, 1, run.Prep.Act);
-            run.Prep.Dice.Place(FaceKind.Gilded, 2, run.Prep.Act);
-
-            run.ChooseBoon(0);
-
-            Assert.That(run.CheckPlaceFace(0), Is.EqualTo(RunResult.InvalidChoice));
-            Assert.That(run.CheckPlaceFace(1), Is.EqualTo(RunResult.InvalidChoice));
-            Assert.That(run.CheckPlaceFace(2), Is.EqualTo(RunResult.InvalidChoice));
-            Assert.That(run.CheckPlaceFace(3), Is.EqualTo(RunResult.Ok));
-        }
-
-        [Test]
-        public void GildedPathPlacesOneFaceWhenTheTrayHasOneClassFaceLeft()
-        {
-            RunState run = AtGildedPathPick();
-            KeepClassFaces(run, 1);
-
-            run.ChooseBoon(0);
-
+            Assert.That(run.PickGildedPathClass(first), Is.EqualTo(RunResult.Ok));
             Assert.That(run.GildedPathLeft, Is.EqualTo(1));
-            Assert.That(run.PlaceFace(0), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.PickGildedPathClass(second), Is.EqualTo(RunResult.Ok));
+
+            Assert.That(run.Prep.Dice.SpareFaces, Is.EqualTo(new[] { DieFace.Of(FaceKind.Gilded, first), DieFace.Of(FaceKind.Gilded, second) }));
+            Assert.That(run.GildedPathLeft, Is.EqualTo(0));
+            Assert.That(saves, Is.EqualTo(3), "the boon and each pick save the run");
+            Assert.That(run.PickGildedPathClass(first), Is.EqualTo(RunResult.WrongPhase), "no picks are left");
             Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
         }
 
         [Test]
-        public void GildedPathWithNoClassFacePlacesNothing()
+        public void GildedPathTakesOnlyTheRunsClasses()
+        {
+            RunState run = AtGildedPathPick();
+            run.ChooseBoon(0);
+            var other = (UnitClass)Enumerable.Range(0, RunRules.CLASS_COUNT).First(i => !run.Prep.Classes.Contains((UnitClass)i));
+
+            Assert.That(run.PickGildedPathClass(other), Is.EqualTo(RunResult.InvalidChoice));
+            Assert.That(run.GildedPathLeft, Is.EqualTo(RunRules.GILDED_PATH_FACES));
+            Assert.That(run.Prep.Dice.SpareFaces, Is.Empty);
+        }
+
+        [Test]
+        public void GildedPathGivesBothFacesWhateverTheDiceHold()
         {
             RunState run = AtGildedPathPick();
             KeepClassFaces(run, 0);
+            int spares = run.Prep.Dice.SpareFaces.Count;
 
             run.ChooseBoon(0);
 
-            Assert.That(run.GildedPathLeft, Is.EqualTo(0));
-            Assert.That(run.PlacingFace, Is.Null);
-            Assert.That(run.MoveTo(run.Choices[0]), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.GildedPathLeft, Is.EqualTo(RunRules.GILDED_PATH_FACES), "no Class face on the dice limits it any more");
+            Assert.That(run.PickGildedPathClass(run.Prep.Classes[0]), Is.EqualTo(RunResult.Ok));
+            Assert.That(run.Prep.Dice.SpareFaces.Count, Is.EqualTo(spares + 1));
         }
     }
 }

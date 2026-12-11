@@ -53,7 +53,7 @@ namespace Autobattler.Run
         /// <summary>Every prep after the first has <see cref="RunRules.EXTRA_ROLL_ROLLS_PER_PREP"/> rolls.</summary>
         ExtraRoll,
 
-        /// <summary>On taking it, <see cref="RunRules.GILDED_PATH_FACES"/> Class faces of the player's choice become Gilded faces.</summary>
+        /// <summary>On taking it, <see cref="RunRules.GILDED_PATH_FACES"/> Gilded faces, each of a class the player picks, go to the spare faces.</summary>
         GildedPath,
 
         /// <summary>Gold faces pay <see cref="RunRules.FORTUNE_GOLD_FACE_GOLD"/> gold; offered only while a die holds a Gold face.</summary>

@@ -4,7 +4,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The whole prep state as plain data for a save file: gold, the run's classes, the Recruit
-    /// dice, every unit owned and where it stands, the Armory, the gear shop and the random generator. The
+    /// dice and the spare faces, every unit owned and where it stands, the Armory, the gear shop and the random generator. The
     /// fields are public because the game layer serializes them with Unity's JSON tools, which read fields.
     /// </summary>
     [Serializable]
@@ -23,6 +23,12 @@ namespace Autobattler.Run
 
         /// <summary>The <see cref="FaceKind"/> of each of the 18 tray faces as a number, die by die.</summary>
         public int[] diceFaceKinds;
+
+        /// <summary>The class of each spare face as a <see cref="UnitClass"/> number, in order (0 for a face of a kind without a class).</summary>
+        public int[] spareFaces;
+
+        /// <summary>The <see cref="FaceKind"/> of each spare face as a number, in order.</summary>
+        public int[] spareFaceKinds;
 
         /// <summary>The catalog id each of the 3 dice shows in the current throw, or an empty string for none.</summary>
         public string[] throwCards;

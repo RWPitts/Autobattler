@@ -8,8 +8,8 @@ namespace Autobattler
 {
     /// <summary>
     /// The panel of the merchant and of an elite reward: the gear on offer as cards you press (buy, or take; the piece goes
-    /// to the Armory), then the special face cards (pressing one opens the face placer; nothing is paid until the face is
-    /// placed), your army under them, and Leave (or Skip). A refused card shows its reason.
+    /// to the Armory), then the earned face cards (pressing one adds its face to the spare faces; a Gilded card first asks
+    /// for its class), your army under them, and Leave (or Skip). A refused card shows its reason.
     /// </summary>
     public sealed class OfferPanel
     {
@@ -24,12 +24,15 @@ namespace Autobattler
         private readonly StopFeedback feedback;
         private readonly Action<float> hold;
         private readonly Color tint;
+        private readonly FaceClassPanel classPanel;
         private RunState run;
         private UnitCatalogAsset catalog;
 
         /// <param name="hold">Asks the screen to wait this many seconds before it moves on from the next change, so the feedback can be seen.</param>
-        public OfferPanel(VisualElement root, Toast toast, StopFeedback feedback, Action<float> hold, Color tint, GearPictures pictures)
+        /// <param name="classPanel">Asks for the class of a Gilded card.</param>
+        public OfferPanel(VisualElement root, Toast toast, StopFeedback feedback, Action<float> hold, Color tint, GearPictures pictures, FaceClassPanel classPanel)
         {
+            this.classPanel = classPanel;
             panel = root.Q("offer-panel");
             title = panel.Q<Label>("offer-title");
             subtitle = panel.Q<Label>("offer-subtitle");
@@ -123,7 +126,7 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Opens the placer for a face card (the run's change shows it, once the card has popped); a refusal says why.</summary>
+        /// <summary>Takes a face card: its face goes to the spare faces at once, while a Gilded card first opens the pick of its class (once the card has popped). A refusal says why.</summary>
         private void TakeFace(int index)
         {
             if (run == null || index >= run.FaceOffers.Count || run.FaceOffers[index] == null)
@@ -131,16 +134,44 @@ namespace Autobattler
                 return;
             }
 
-            hold(feedback.PlacerOpenSeconds);
-            RunResult result = run.TakeFaceOffer(index);
-            if (result != RunResult.Ok)
+            FaceOffer offer = run.FaceOffers[index];
+            VisualElement card = faceCards[index].Element;
+            if (run.Prep.Gold < offer.Price)
             {
-                toast.Show(result == RunResult.InvalidChoice ? GameText.Get("face_card.error.no_room") : RunMessages.For(result));
-                feedback.Refused(faceCards[index].Element);
+                toast.Show(RunMessages.For(RunResult.NotEnoughGold));
+                feedback.Refused(card);
                 return;
             }
 
-            feedback.PlacerOpening(faceCards[index].Element);
+            if (offer.Kind == FaceKind.Gilded)
+            {
+                feedback.PlacerOpening(card);
+                card.schedule.Execute(() => OpenGildedClass(index)).StartingIn((long)(feedback.PlacerOpenSeconds * 1000f));
+                return;
+            }
+
+            if (run.Phase == RunPhase.EliteReward)
+            {
+                hold(feedback.HoldSeconds);
+            }
+
+            RunResult result = run.TakeFaceOffer(index);
+            if (result != RunResult.Ok)
+            {
+                toast.Show(RunMessages.For(result));
+                feedback.Refused(card);
+                return;
+            }
+
+            faceCards[index].ShowTaken();
+            feedback.FacesEarned(DieFace.Of(offer.Kind), 1, card, offer.Price > 0);
+        }
+
+        /// <summary>The class pick of a Gilded card over the panel; taking it closes both (the run's change redraws), Back only the pick.</summary>
+        private void OpenGildedClass(int index)
+        {
+            RunState current = run;
+            classPanel.Show(current, GameText.Get("faces.gilded_card_title"), unitClass => current.TakeFaceOffer(index, unitClass), classPanel.Hide);
         }
 
         private void Choose(int index)

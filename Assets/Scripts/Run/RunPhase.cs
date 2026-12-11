@@ -30,7 +30,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// At the start of a run: picking 1 of 3 leaders (<see cref="RunState.ChooseLeader"/>). The Captain's unit and the
-        /// Banner-Bearer's carve are chosen in this phase too, after the leader.
+        /// Banner-Bearer's class are chosen in this phase too, after the leader.
         /// </summary>
         LeaderPick,
 

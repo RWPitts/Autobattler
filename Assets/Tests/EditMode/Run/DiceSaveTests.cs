@@ -6,7 +6,7 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Saving and loading the Recruit dice: the carved and special faces, the throw, the rolls left, this prep's Rethrows and an open Gear pick come back without a new throw, and a save from before version 17 is refused.</summary>
+    /// <summary>Saving and loading the Recruit dice: the tray's faces and the spare faces, the throw, the rolls left, this prep's Rethrows and an open Gear pick come back without a new throw, and a save from before version 18 is refused.</summary>
     public class DiceSaveTests
     {
         private static readonly UnitCatalog Catalog = TieredCatalog();
@@ -57,17 +57,22 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ADiceRunComesBackWithItsCarvedFacesThrowRollsAndClaimedUnit()
+        public void ADiceRunComesBackWithItsPlacedFacesSparesThrowRollsAndClaimedUnit()
         {
             PrepState prep = NewDicePrep();
             Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
             Assert.That(prep.PassRoll(), Is.EqualTo(PrepResult.Ok));
-            prep.Dice.Carve(prep.Classes[1], 0, 8, prep.Act);
+            FaceTestSupport.SetFace(prep.Dice, 0, DieFace.Of(prep.Classes[1]), prep.Act);
+            FaceTestSupport.SetFace(prep.Dice, 8, DieFace.Of(prep.Classes[1]), prep.Act);
+            prep.Dice.AddSpare(DieFace.Of(FaceKind.Gilded, prep.Classes[4]));
+            prep.Dice.AddSpare(DieFace.Of(FaceKind.BigTraining));
 
             PrepState loaded = Restored(prep);
 
             Assert.That(FacesText(loaded.Dice), Is.EqualTo(FacesText(prep.Dice)));
             Assert.That(loaded.Dice.FaceClass(0), Is.EqualTo(prep.Classes[1]));
+            Assert.That(loaded.Dice.SpareFaces, Is.EqualTo(prep.Dice.SpareFaces));
+            Assert.That(loaded.Dice.SpareFaces.Count, Is.EqualTo(4));
             Assert.That(ThrowText(loaded.Dice), Is.EqualTo(ThrowText(prep.Dice)));
             Assert.That(loaded.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS - 2));
             Assert.That(loaded.Roster.Get(Bench(0)).Entry, Is.Not.Null);
@@ -119,14 +124,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionSixteenSaveIsRefused()
+        public void AVersionSeventeenSaveIsRefused()
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 16;
+            data.version = 17;
 
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(17));
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(17));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(18));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(18));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
@@ -157,6 +162,19 @@ namespace Autobattler.Run.Tests
                 prep.diceFaceKinds[prep.throwFaces[0]] = (int)FaceKind.Wild;
                 prep.throwClasses[0] = ClassOutsideRotation(prep);
             });
+            yield return Bad("no spare faces", prep => prep.spareFaces = null);
+            yield return Bad("no spare face kinds", prep => prep.spareFaceKinds = null);
+            yield return Bad("more spare kinds than classes", prep => prep.spareFaceKinds = new[] { (int)FaceKind.Wild });
+            yield return Bad("an unknown spare face kind", prep =>
+            {
+                prep.spareFaces = new[] { 0 };
+                prep.spareFaceKinds = new[] { 99 };
+            });
+            yield return Bad("a spare Class face outside the rotation", prep =>
+            {
+                prep.spareFaces = new[] { ClassOutsideRotation(prep) };
+                prep.spareFaceKinds = new[] { (int)FaceKind.Class };
+            });
             yield return Bad("no Gear pick", prep => prep.gearPickIds = null);
             yield return Bad("a Gear pick with an unknown piece", prep => prep.gearPickIds = new[] { "Nothing" });
             yield return Bad("a Gear pick of an ability piece", prep => prep.gearPickIds = new[] { RunTestContent.CHARM });
@@ -185,8 +203,8 @@ namespace Autobattler.Run.Tests
         public void SpecialFacesAndAWildsClassComeBack()
         {
             PrepState prep = FaceTestSupport.PrepWithDice(FaceTestSupport.Face(FaceKind.Wild), FaceTestSupport.Face(FaceKind.Gold), FaceTestSupport.Face(FaceKind.Gilded, 2));
-            prep.Dice.Place(FaceKind.Echo, 5, prep.Act);
-            prep.Dice.Place(FaceKind.Gear, 7, prep.Act);
+            FaceTestSupport.SetFace(prep.Dice, 5, DieFace.Of(FaceKind.Echo), prep.Act);
+            FaceTestSupport.SetFace(prep.Dice, 7, DieFace.Of(FaceKind.Gear), prep.Act);
 
             PrepState loaded = PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)), RunTestContent.Gear());
 

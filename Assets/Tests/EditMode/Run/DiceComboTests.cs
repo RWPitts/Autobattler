@@ -185,12 +185,12 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ACarveLetsGoOfTheHeldDice()
+        public void APlacedSpareLetsGoOfTheHeldDice()
         {
             PrepState prep = NoComboPrep();
             Lock(prep, 0);
 
-            prep.Dice.Carve(prep.Classes[1], 0, 1, prep.Act);
+            FaceTestSupport.SetFace(prep.Dice, 0, DieFace.Of(prep.Classes[1]), prep.Act);
 
             Assert.That(prep.Dice.IsLocked(0), Is.False);
         }

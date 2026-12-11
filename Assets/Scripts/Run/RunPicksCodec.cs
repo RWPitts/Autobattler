@@ -79,11 +79,11 @@ namespace Autobattler.Run
             return data.boonOffers;
         }
 
-        /// <summary>Gilded Path's faces still to place: only on the map with the boon taken, at most <see cref="RunRules.GILDED_PATH_FACES"/> and no more than the tray's Class faces.</summary>
-        public static int ReadGildedPathLeft(RunSaveData data, RunBonuses bonuses, DiceTray tray)
+        /// <summary>Gilded Path's class picks still to make: only on the map with the boon taken, at most <see cref="RunRules.GILDED_PATH_FACES"/>.</summary>
+        public static int ReadGildedPathLeft(RunSaveData data, RunBonuses bonuses)
         {
             int left = data.gildedPathLeft;
-            bool inRange = left >= 0 && left <= RunRules.GILDED_PATH_FACES && left <= tray.CountFaces(FaceKind.Class);
+            bool inRange = left >= 0 && left <= RunRules.GILDED_PATH_FACES;
             bool fits = left == 0 || (data.phase == RunPhase.ChooseStop && bonuses.Has(BoonKind.GildedPath));
             RunSaveException.Require(inRange && fits, "The saved Gilded Path faces do not fit the run.");
             return left;

@@ -85,7 +85,7 @@ namespace Autobattler
             {
                 case LeaderKind.Drillmaster: return new object[] { RunRules.DrillmasterPickLevel(PromotionPick.Branch), RunRules.DrillmasterPickLevel(PromotionPick.Upgrade), RunRules.DrillmasterPickLevel(PromotionPick.Capstone) };
                 case LeaderKind.Captain: return new object[] { RunRules.CAPTAIN_UNIT_TIER, RunRules.CAPTAIN_UNIT_RANK, RunRules.CAPTAIN_OFFERS };
-                case LeaderKind.BannerBearer: return new object[] { RunRules.BANNER_CARVE_FACES };
+                case LeaderKind.BannerBearer: return new object[] { RunRules.BANNER_FACES };
                 case LeaderKind.Twinbinder: return new object[] { RunRules.TWINBINDER_PAIR_RANK_BONUS };
                 case LeaderKind.Quartermaster: return new object[] { RunRules.QUARTERMASTER_GEAR_SHOP_SIZE };
                 default: return new object[] { RunRules.TREASURER_GOLD_STEP, RunRules.TREASURER_MAX_GOLD };

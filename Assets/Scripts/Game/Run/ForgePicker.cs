@@ -26,7 +26,7 @@ namespace Autobattler
             this.hold = hold;
             root.Q<Label>("forge-label").text = GameText.Get("camp.forge_pick");
             var backButton = root.Q<Button>("forge-back");
-            backButton.text = GameText.Get("camp.carve_back");
+            backButton.text = GameText.Get("faces.back");
             backButton.clicked += back;
         }
 

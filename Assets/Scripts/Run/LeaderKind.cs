@@ -12,7 +12,7 @@ namespace Autobattler.Run
         /// <summary>The run starts with a tier 2 unit at rank 3, picked from 3 offered in the run's classes.</summary>
         Captain,
 
-        /// <summary>The run starts with a free carve of one face on each die into a class the player picks.</summary>
+        /// <summary>The run starts with <see cref="RunRules.BANNER_FACES"/> spare Class faces of a class the player picks.</summary>
         BannerBearer,
 
         /// <summary>A pair's claim is <see cref="RunRules.TWINBINDER_PAIR_RANK_BONUS"/> ranks above the recruit rank.</summary>

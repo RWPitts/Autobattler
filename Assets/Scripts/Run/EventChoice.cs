@@ -68,7 +68,7 @@ namespace Autobattler.Run
         /// <summary>How many random normal pieces of gear the choice gives.</summary>
         public int GearCount { get; }
 
-        /// <summary>The special face the choice gives, placed before the choice's other effects apply; null when it gives none.</summary>
+        /// <summary>The earned face the choice gives to the spare faces; null when it gives none.</summary>
         public FaceKind? Face { get; }
     }
 }

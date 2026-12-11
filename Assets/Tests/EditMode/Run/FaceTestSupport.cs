@@ -138,6 +138,13 @@ namespace Autobattler.Run.Tests
             return loaded;
         }
 
+        /// <summary>Puts a face on a tray face for good, the way the map does: through the spare faces (the replaced face stays there).</summary>
+        public static void SetFace(DiceTray dice, int face, DieFace dieFace, int act)
+        {
+            dice.AddSpare(dieFace);
+            dice.PlaceSpare(dice.SpareFaces.Count - 1, face, act);
+        }
+
         /// <summary>Puts Gold faces on the first faces of every die that are not Gold or Gear yet, until each die holds 2 Gold and Gear faces, so no die has room for more.</summary>
         public static void FillGoldLimit(DiceTray dice, int act)
         {
@@ -147,7 +154,7 @@ namespace Autobattler.Run.Tests
                 {
                     if (!dice.FaceOf(face).IsGoldOrGear)
                     {
-                        dice.Place(FaceKind.Gold, face, act);
+                        SetFace(dice, face, DieFace.Of(FaceKind.Gold), act);
                     }
                 }
             }
