@@ -50,6 +50,10 @@ namespace Autobattler
                     return "dice.error.last_free_die";
                 case PrepResult.GearPickOpen:
                     return "dice.error.gear_pick_open";
+                case PrepResult.DragOntoUnit:
+                    return "dice.hint.drag_training";
+                case PrepResult.NoUnitToTrain:
+                    return "dice.error.no_unit_to_train";
                 default:
                     throw new ArgumentOutOfRangeException(nameof(result), result, "Unknown prep result.");
             }

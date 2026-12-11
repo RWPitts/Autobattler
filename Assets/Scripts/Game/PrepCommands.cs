@@ -203,6 +203,19 @@ namespace Autobattler
             return result;
         }
 
+        /// <summary>Claims a Training die by training the unit in <paramref name="target"/> with it; the training and claim effects play from the state's events.</summary>
+        public PrepResult ClaimTraining(int die, Slot target)
+        {
+            DiceCombo combo = die >= 0 && die < RunRules.DICE_COUNT ? State.Dice.ComboAt(die) : DiceCombo.None;
+            PrepResult result = DiceAction(() => State.ClaimTraining(die, target));
+            if (result == PrepResult.Ok && combo != DiceCombo.None)
+            {
+                OnComboClaimed?.Invoke(combo);
+            }
+
+            return result;
+        }
+
         /// <summary>Holds a Recruit die for the next rethrow, or lets go of it. It throws nothing, so only the Hold tag answers it.</summary>
         public PrepResult ToggleLock(int die)
         {

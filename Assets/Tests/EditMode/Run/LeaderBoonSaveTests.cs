@@ -118,7 +118,7 @@ namespace Autobattler.Run.Tests
 
             RunState loaded = RoundTrip(run);
 
-            Assert.That(loaded.Prep.FreeRethrowUsed, Is.True);
+            Assert.That(loaded.Prep.RethrowsThisPrep, Is.EqualTo(1));
             Assert.That(loaded.Prep.RethrowCost, Is.EqualTo(RunRules.RETHROW_COST));
         }
 

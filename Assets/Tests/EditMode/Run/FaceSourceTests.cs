@@ -33,6 +33,7 @@ namespace Autobattler.Run.Tests
         {
             RunState run = StartWithoutLeader(Content, 1);
             GoTo(run, StopType.Blacksmith);
+            run = FaceTestSupport.WithEveryClassOnEveryDie(run, Content);
             run.Prep.SpendGold(run.Prep.Gold);
             run.Prep.AddGold(gold);
             return run;

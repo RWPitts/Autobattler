@@ -184,7 +184,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void FortuneIsOfferedOnlyWhileADieHoldsAGoldFace()
         {
-            PrepState withGold = RunTestSupport.NewPrep();
+            PrepState withGold = FaceTestSupport.PrepWithFaces(FaceTestSupport.EveryClassFaces());
             withGold.Dice.Place(FaceKind.Gold, 0, withGold.Act);
             bool offeredPlain = false;
             bool offeredWithGold = false;
@@ -209,7 +209,8 @@ namespace Autobattler.Run.Tests
         }
 
         /// <summary>A new tray: Class faces only, so no Gold face for Fortune.</summary>
-        private static readonly DiceTray PlainTray = RunTestSupport.NewPrep().Dice;
+        /// <summary>A tray of Class faces only, so it has no Gold face.</summary>
+        private static readonly DiceTray PlainTray = FaceTestSupport.PrepWithFaces(FaceTestSupport.EveryClassFaces()).Dice;
 
         private static RunState AtFirstPick()
         {

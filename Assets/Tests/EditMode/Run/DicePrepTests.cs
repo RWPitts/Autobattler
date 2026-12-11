@@ -32,17 +32,6 @@ namespace Autobattler.Run.Tests
             }
         }
 
-        [Test]
-        public void ANewTrayHasOneFaceOfEachRunClassOnEveryDie()
-        {
-            PrepState prep = NewDicePrep();
-
-            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
-            {
-                Assert.That(prep.Dice.FaceClass(face), Is.EqualTo(prep.Classes[face % RunRules.DIE_FACES]));
-            }
-        }
-
         [TestCase(FightOutcome.Win)]
         [TestCase(FightOutcome.Loss)]
         public void EveryLaterPrepHasThreeRolls(FightOutcome outcome)
@@ -158,6 +147,28 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Gold, Is.EqualTo(5 - RunRules.RETHROW_COST));
             Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
             Assert.That(thrown, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void EachRethrowOfAPrepCostsOneMoreAndThePriceIsBackToTwoAfterAFightOrALostTry()
+        {
+            PrepState prep = NewDicePrep();
+            foreach (int price in new[] { 2, 3, 4 })
+            {
+                int gold = prep.Gold;
+                Assert.That(prep.RethrowCost, Is.EqualTo(price));
+                Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+                Assert.That(gold - prep.Gold, Is.EqualTo(price));
+            }
+
+            Assert.That(prep.RethrowsThisPrep, Is.EqualTo(3));
+            prep.CompleteFight(FightOutcome.Win);
+            Assert.That(prep.RethrowCost, Is.EqualTo(2));
+
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.RethrowCost, Is.EqualTo(3));
+            prep.CompleteLostTry();
+            Assert.That(prep.RethrowCost, Is.EqualTo(2));
         }
 
         [Test]

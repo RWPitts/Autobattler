@@ -24,13 +24,14 @@ namespace Autobattler.Run.Tests
             return faces;
         }
 
-        /// <summary>A first prep (7 rolls, party level 1) whose tray faces are the given rotation classes, freshly thrown with them.</summary>
+        /// <summary>A first prep (7 rolls, party level 1) whose tray faces are all Class faces of the given rotation classes, freshly thrown with them.</summary>
         private static PrepState PrepWithFaces(int[] rotationIndexOfFace, UnitCatalog catalog = null)
         {
             PrepSaveData data = new PrepState(TieredCatalog(), SEED, RICH).Save();
             for (int face = 0; face < DiceTray.FACE_COUNT; face++)
             {
                 data.diceFaces[face] = data.classes[rotationIndexOfFace[face]];
+                data.diceFaceKinds[face] = (int)FaceKind.Class;
             }
 
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
@@ -242,7 +243,7 @@ namespace Autobattler.Run.Tests
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
                 Assert.That(prep.Dice.ComboAt(die), Is.EqualTo(DiceCombo.Triple));
-                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(2), "party level 1 rolls tier 1 only");
+                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(prep.Dice.BaseCardAt(die).Tier + RunRules.DICE_TRIPLE_TIER_BONUS), "Act 1 rolls tiers 1 and 2 only");
                 Assert.That(prep.Dice.CardAt(die).Class, Is.EqualTo(prep.Classes[0]));
             }
         }
@@ -287,9 +288,9 @@ namespace Autobattler.Run.Tests
             }
 
             PrepState prep = PrepWithFaces(faces);
-            while (prep.Dice.IsTriple)
+            for (int attempt = 0; attempt < 1000 && (prep.Dice.IsTriple || prep.Dice.CardAt(0).Tier != 1 || prep.Dice.CardAt(1).Tier != 1); attempt++)
             {
-                Assert.That(prep.PassRoll(), Is.EqualTo(PrepResult.Ok));
+                prep.Dice.Throw(prep.Act);
             }
 
             Lock(prep, 0);
@@ -305,7 +306,7 @@ namespace Autobattler.Run.Tests
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
                 Assert.That(prep.Dice.IsLocked(die), Is.False);
-                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(2));
+                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(prep.Dice.BaseCardAt(die).Tier + RunRules.DICE_TRIPLE_TIER_BONUS));
             }
         }
 

@@ -8,8 +8,8 @@ namespace Autobattler.Run
     /// The run's 3 Recruit dice, the current throw (the face each die landed on and what it gives), the dice held for a
     /// rethrow and the rolls left this prep. Each roll ends with one claim or a pass; while rolls are left, the dice are
     /// thrown again at once. With no rolls left the throw is empty. Faces are numbered 0 to 17 across the tray, die by
-    /// die. Dice that match make a pair or a triple: unit dice (Class, Gilded and Wild faces) match by class, Gold, Gear
-    /// and Echo faces only their own kind. A triple shows every unit die's unit one tier higher (an Echo's stays).
+    /// die. Dice that match make a pair or a triple: unit dice (Class, Gilded and Wild faces) match by class, Gold, Gear,
+    /// Training and Echo faces only their own kind (Big Training counts as Training). A triple shows every unit die's unit one tier higher (an Echo's stays).
     /// </summary>
     public sealed class DiceTray
     {
@@ -58,7 +58,7 @@ namespace Autobattler.Run
         /// <summary>Whether all 3 dice of the current throw match.</summary>
         public bool IsTriple => ComboAt(0) == DiceCombo.Triple;
 
-        /// <summary>The unit a die (0 to 2) shows in the current throw, or null when there is no throw or the die shows Gold or Gear.</summary>
+        /// <summary>The unit a die (0 to 2) shows in the current throw, or null when there is no throw or the die shows Gold, Gear or Training.</summary>
         public CatalogEntry CardAt(int die)
         {
             return throwCards[die];
@@ -70,10 +70,10 @@ namespace Autobattler.Run
             return baseCards[die];
         }
 
-        /// <summary>Whether a die (0 to 2) shows something to claim in the current throw: a unit, or a Gold or Gear face.</summary>
+        /// <summary>Whether a die (0 to 2) shows something to claim in the current throw: a unit, or a Gold, Gear or Training face.</summary>
         public bool Shows(int die)
         {
-            return RollsLeft > 0 && (throwCards[die] != null || ThrownFace(die).IsGoldOrGear);
+            return RollsLeft > 0 && (throwCards[die] != null || !ThrownFace(die).ShowsUnit);
         }
 
         /// <summary>The face a die (0 to 2) landed on in the current throw.</summary>
@@ -356,7 +356,7 @@ namespace Autobattler.Run
             ThrowOrClear(act);
         }
 
-        /// <summary>Places the tutorial recruit on a die that carries its class.</summary>
+        /// <summary>Places the tutorial recruit on the first die that carries its class (each starting die misses one class, so at least two do).</summary>
         internal void SetFirstRecruit(CatalogEntry recruit, int act)
         {
             baseCards.CopyTo(throwCards, 0);
@@ -545,10 +545,19 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>Gold, Gear and Echo faces match only their own kind; Class, Gilded and Wild faces are unit dice and match by class.</summary>
+        /// <summary>Gold, Gear, Training (Big Training among them) and Echo faces match only their own kind; Class, Gilded and Wild faces are unit dice and match by class.</summary>
         private static FaceKind MatchKind(FaceKind kind)
         {
-            return kind == FaceKind.Gilded || kind == FaceKind.Wild ? FaceKind.Class : kind;
+            switch (kind)
+            {
+                case FaceKind.Gilded:
+                case FaceKind.Wild:
+                    return FaceKind.Class;
+                case FaceKind.BigTraining:
+                    return FaceKind.Training;
+                default:
+                    return kind;
+            }
         }
 
         private bool Matches(int die, int other)

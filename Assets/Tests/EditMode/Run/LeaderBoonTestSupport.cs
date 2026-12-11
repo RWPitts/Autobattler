@@ -52,7 +52,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Phase, Is.EqualTo(RunPhase.BoonPick));
             RunSaveData data = run.Save();
             data.boonOffers = new[] { BoonKind.GildedPath };
-            return RunState.Load(Content, data);
+            return FaceTestSupport.WithEveryClassOnEveryDie(RunState.Load(Content, data), Content);
         }
 
         /// <summary>Puts Echo faces on every tray face but the first <paramref name="keep"/>, so only those stay plain Class faces.</summary>

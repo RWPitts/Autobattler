@@ -67,6 +67,7 @@ namespace Autobattler
         private ArmoryStrip armory;
         private GearTooltip gearTooltip;
         private GearDragger gearDragger;
+        private TrainingDieDragger trainingDragger;
         private DiceTrayView diceTray;
         private BenchView bench;
         private UnitListView unitList;
@@ -131,6 +132,7 @@ namespace Autobattler
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, unitList, shop, boardView, focus, feedbackSettings.Placement);
             var unitTargets = new PrepUnitTargets(party, unitList, bench, board, new DropCursor(root, board, feedbackSettings.Placement));
             gearDragger = new GearDragger(documentRoot, party, selection, commands, unitTargets, shop, armory, gearPictures, gearTooltip, feedbackSettings.Gear);
+            trainingDragger = new TrainingDieDragger(documentRoot, loop, diceTray, commands, unitTargets, feedbackSettings.Gear.SnapBackSeconds);
             clickInspector = new ClickInspector(root.panel.visualTree, loop, playback, board, selection, inspection, () => menus.IsOpen || popup.IsOpen || (fieldForge != null && fieldForge.IsOpen) || (gearPick != null && gearPick.IsOpen));
             hover = new BoardHover(root, loop, board, focus);
             targetLines = new TargetLinesView(root, loop, board, focus, previewSettings.TargetLines);

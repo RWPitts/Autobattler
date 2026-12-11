@@ -90,6 +90,23 @@ namespace Autobattler.Run
             return ActStartingLevel(act);
         }
 
+        /// <summary>
+        /// The XP a claimed Training face gives: <paramref name="trainXp"/> (<see cref="RunBonuses.TrainXp"/>, so Mentor
+        /// doubles it), times <see cref="BIG_TRAINING_XP_FACTOR"/> for Big Training, times the Act's XP scale, and in a pair
+        /// or a triple times <see cref="TRAINING_COMBO_XP_NUMERATOR"/> over <see cref="TRAINING_COMBO_XP_DENOMINATOR"/>, rounded down.
+        /// </summary>
+        public static int TrainingFaceXp(int trainXp, bool isBig, bool inCombo, int act)
+        {
+            int xp = trainXp * (isBig ? BIG_TRAINING_XP_FACTOR : 1) * ActXpScale(act);
+            return inCombo ? xp * TRAINING_COMBO_XP_NUMERATOR / TRAINING_COMBO_XP_DENOMINATOR : xp;
+        }
+
+        /// <summary>The gold a paid Rethrow costs after <paramref name="paidBefore"/> paid ones this prep: <see cref="RETHROW_COST"/>, then <see cref="RETHROW_COST_STEP"/> more each time.</summary>
+        public static int RethrowCost(int paidBefore)
+        {
+            return RETHROW_COST + RETHROW_COST_STEP * paidBefore;
+        }
+
         /// <summary>Keeps an event's authored level unless the Act's starting level is higher.</summary>
         public static int RewardRecruitRank(int authoredRank, int act)
         {
@@ -271,8 +288,11 @@ namespace Autobattler.Run
         /// <summary>The rolls of the first prep, so the first fight starts with a full board.</summary>
         public const int DICE_FIRST_PREP_ROLLS = 7;
 
-        /// <summary>The gold a new throw of the same roll costs.</summary>
+        /// <summary>The gold the first paid Rethrow of a prep costs.</summary>
         public const int RETHROW_COST = 2;
+
+        /// <summary>The gold each further paid Rethrow in the same prep costs more than the last (2, 3, 4 …); the price is back to <see cref="RETHROW_COST"/> in the next prep.</summary>
+        public const int RETHROW_COST_STEP = 1;
 
         /// <summary>The ranks above the recruit rank a die of a pair or a triple claims at.</summary>
         public const int DICE_COMBO_RANK_BONUS = 1;
@@ -283,7 +303,20 @@ namespace Autobattler.Run
         /// <summary>The tiers above its own that every die of a triple shows (never past the top tier).</summary>
         public const int DICE_TRIPLE_TIER_BONUS = 1;
 
-        // Special faces take the place of class faces (see FaceKind).
+        // A new die has DIE_FACES - DIE_BASIC_FACES Class faces and DIE_BASIC_FACES basic faces (Gold, Gear or Training);
+        // the other kinds are earned (see FaceKind).
+
+        /// <summary>The basic faces (Gold, Gear or Training, at random) on each new die; the rest of its faces are Class faces of different run classes.</summary>
+        public const int DIE_BASIC_FACES = 1;
+
+        /// <summary>Big Training: how many times the Training XP a Big Training face gives.</summary>
+        public const int BIG_TRAINING_XP_FACTOR = 2;
+
+        /// <summary>A Training face of a pair or a triple gives its XP times this over <see cref="TRAINING_COMBO_XP_DENOMINATOR"/> (half as much again), rounded down.</summary>
+        public const int TRAINING_COMBO_XP_NUMERATOR = 3;
+
+        /// <summary>See <see cref="TRAINING_COMBO_XP_NUMERATOR"/>.</summary>
+        public const int TRAINING_COMBO_XP_DENOMINATOR = 2;
 
         /// <summary>The tiers above the rolled tier a Gilded face shows (never past the top tier); a triple adds its own bonus on top.</summary>
         public const int GILDED_TIER_BONUS = 1;
@@ -375,8 +408,8 @@ namespace Autobattler.Run
         /// <summary>Steady Hand: the tiers a held unit die rises at each Rethrow it sits through (never past <see cref="TIERS"/>).</summary>
         public const int STEADY_HAND_TIER_STEP = 1;
 
-        public const int SAVE_VERSION = 16;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 16;
+        public const int SAVE_VERSION = 17;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 17;
 
         // How many units the board holds in Acts 1 to 9.
         private static readonly int[] ACT_BOARD_SIZES = { 3, 4, 4, 5, 5, 6, 6, 7, 7 };

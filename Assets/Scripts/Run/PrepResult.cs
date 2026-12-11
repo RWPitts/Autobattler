@@ -47,5 +47,11 @@ namespace Autobattler.Run
 
         /// <summary>A Gear pair or triple can't be claimed while the last one's pick of pieces is still open.</summary>
         GearPickOpen,
+
+        /// <summary>A Training die is claimed by dragging it onto a unit (<see cref="PrepState.ClaimTraining"/>), not by a tap.</summary>
+        DragOntoUnit,
+
+        /// <summary>A Training die needs a unit to train, and the player owns none.</summary>
+        NoUnitToTrain,
     }
 }

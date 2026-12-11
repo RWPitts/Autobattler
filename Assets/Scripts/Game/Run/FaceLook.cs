@@ -6,7 +6,8 @@ namespace Autobattler
 {
     /// <summary>
     /// How a Recruit die face looks, as style classes: a Class face shows its class band, a Gilded face its band and a gold
-    /// frame, and the other kinds a picture (Wild a star, Gold a coin pile, Gear a crate, Echo a ring). Faces.uss draws them.
+    /// frame, and the other kinds a picture (Wild a star, Gold a coin pile, Gear a crate, Echo a ring, Training a scroll,
+    /// Big Training a golden scroll). Faces.uss draws them.
     /// </summary>
     public static class FaceLook
     {

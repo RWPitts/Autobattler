@@ -6,15 +6,20 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Saving and loading the Recruit dice: the carved and special faces, the throw, the rolls left and an open Gear pick come back without a new throw, and a save from before version 13 is refused.</summary>
+    /// <summary>Saving and loading the Recruit dice: the carved and special faces, the throw, the rolls left, this prep's Rethrows and an open Gear pick come back without a new throw, and a save from before version 17 is refused.</summary>
     public class DiceSaveTests
     {
         private static readonly UnitCatalog Catalog = TieredCatalog();
         private static readonly RunContent Content = RunTestContent.Create(RunTestPlay.QuietEvent());
 
+        /// <summary>A first prep whose dice carry every run class (no basic faces), so any face can be carved.</summary>
         private static PrepState NewDicePrep()
         {
-            return new PrepState(Catalog, 11, RICH);
+            PrepSaveData data = new PrepState(Catalog, 11, RICH).Save();
+            FaceTestSupport.PutEveryClassOnEveryDie(data);
+            PrepState prep = PrepState.Restore(Catalog, data);
+            prep.Dice.Throw(prep.Act);
+            return prep;
         }
 
         private static string Json(PrepState prep)
@@ -114,14 +119,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionFifteenSaveIsRefused()
+        public void AVersionSixteenSaveIsRefused()
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 15;
+            data.version = 16;
 
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(16));
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(16));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(17));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(17));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 
@@ -196,6 +201,25 @@ namespace Autobattler.Run.Tests
                 Assert.That(loaded.Dice.ComboAt(die), Is.EqualTo(prep.Dice.ComboAt(die)), "die " + die);
             }
 
+            Assert.That(ThrowText(loaded.Dice), Is.EqualTo(ThrowText(prep.Dice)));
+            Assert.That(Json(loaded), Is.EqualTo(Json(prep)));
+        }
+
+        [Test]
+        public void TrainingFacesAndThisPrepsRethrowsComeBack()
+        {
+            PrepState prep = FaceTestSupport.PrepWithDice(FaceTestSupport.Face(FaceKind.Training), FaceTestSupport.Face(FaceKind.BigTraining), FaceTestSupport.ClassFace(0));
+            Assert.That(prep.ToggleLock(0), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+
+            PrepState loaded = PrepState.Restore(Catalog, JsonUtility.FromJson<PrepSaveData>(Json(prep)), RunTestContent.Gear());
+
+            Assert.That(loaded.RethrowsThisPrep, Is.EqualTo(2));
+            Assert.That(loaded.RethrowCost, Is.EqualTo(RunRules.RETHROW_COST + 2 * RunRules.RETHROW_COST_STEP));
+            Assert.That(loaded.Dice.FaceOf(0).Kind, Is.EqualTo(FaceKind.Training));
+            Assert.That(loaded.Dice.FaceOf(RunRules.DIE_FACES).Kind, Is.EqualTo(FaceKind.BigTraining));
+            Assert.That(loaded.Dice.ThrownFace(0).Kind, Is.EqualTo(FaceKind.Training));
             Assert.That(ThrowText(loaded.Dice), Is.EqualTo(ThrowText(prep.Dice)));
             Assert.That(Json(loaded), Is.EqualTo(Json(prep)));
         }

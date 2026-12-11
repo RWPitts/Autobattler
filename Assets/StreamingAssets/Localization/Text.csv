@@ -343,6 +343,8 @@ dice.tip.triple,"Triple! One tier higher, +1 level, and the claim keeps your rol
 dice.error.cannot_hold,That die can't be held now
 dice.error.last_free_die,Leave one die free to throw
 dice.error.gear_pick_open,Pick a piece from the last Gear crate first
+dice.error.no_unit_to_train,You have no unit to train yet
+dice.hint.drag_training,Drag the scroll onto a unit to train it
 dice.callout.pair,Pair!
 dice.callout.triple,Triple!
 dice.rank_bonus,+1 level
@@ -356,6 +358,10 @@ dice.face.gear.name,Gear
 dice.face.gear.line,"Gives a random normal piece when claimed; a pair or triple offers a pick of 1 of {0}"
 dice.face.echo.name,Echo
 dice.face.echo.line,"A copy of a random unit you own, without its level or gear"
+dice.face.training.name,Training
+dice.face.training.line,Drag onto a unit you own to train it for {0} XP
+dice.face.bigtraining.name,Big Training
+dice.face.bigtraining.line,Drag onto a unit you own to train it for {0} XP
 dice.face.gilded.kind,Gilded
 dice.face.gold.amount,+{0}g
 face_placer.title.gilded,Gild one of your Class faces

@@ -60,7 +60,8 @@ namespace Autobattler.Run.Tests
 
             Assert.That(floors.Select(DiceEconomy.GoldBeforeFloor), Is.EqualTo(new[] { 4, 6, 9, 12, 16, 20 }));
             Assert.That(floors.Select(DiceEconomy.ClaimsByFloor), Is.EqualTo(new[] { 7, 10, 13, 16, 19, 22 }));
-            Assert.That(DiceEconomy.RethrowsBeforeFloor(1), Is.EqualTo(2), "4 gold pay two rethrows");
+            Assert.That(DiceEconomy.RethrowsBeforeFloor(1), Is.EqualTo(1), "4 gold pay one rethrow at 2; the next costs 3");
+            Assert.That(DiceEconomy.RethrowsBeforeFloor(2), Is.EqualTo(2), "the next prep's first is back at 2");
         }
 
         [Test]

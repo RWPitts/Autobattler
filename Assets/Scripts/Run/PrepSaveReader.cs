@@ -21,7 +21,7 @@ namespace Autobattler.Run
             return classes;
         }
 
-        /// <summary>The kind and class of every tray face: a Class or Gilded face of one of the run's rotation classes, or a special face; no die over the Gold and Gear limit.</summary>
+        /// <summary>The kind and class of every tray face: a Class or Gilded face of one of the run's rotation classes, or a face of another kind (Training and Big Training among them, with no class, like Gold); no die over the Gold and Gear limit.</summary>
         public static DieFace[] ReadDiceFaces(PrepSaveData data, IReadOnlyList<UnitClass> classes)
         {
             bool whole = data.diceFaces != null && data.diceFaces.Length == DiceTray.FACE_COUNT && data.diceFaceKinds != null && data.diceFaceKinds.Length == DiceTray.FACE_COUNT;
@@ -90,7 +90,7 @@ namespace Autobattler.Run
             dice.Restore(cards, data.throwFaces, classes, data.rollsLeft);
         }
 
-        /// <summary>A Class or Gilded face shows a unit of its class, a Wild a unit of the class it took, an Echo any unit, and Gold and Gear none.</summary>
+        /// <summary>A Class or Gilded face shows a unit of its class, a Wild a unit of the class it took, an Echo any unit, and Gold, Gear and Training faces none.</summary>
         private static bool CardFitsFace(DieFace face, CatalogEntry card, UnitClass thrownClass)
         {
             switch (face.Kind)
@@ -110,6 +110,7 @@ namespace Autobattler.Run
         public static void CheckCounters(PrepSaveData data)
         {
             RunSaveException.Require(data.gold >= 0, "The saved gold is negative.");
+            RunSaveException.Require(data.rethrowsThisPrep >= 0, "The saved Rethrows of this prep are negative.");
         }
 
         public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, PrepSaveData data)

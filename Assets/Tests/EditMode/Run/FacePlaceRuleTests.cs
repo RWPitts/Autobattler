@@ -19,6 +19,7 @@ namespace Autobattler.Run.Tests
         {
             RunState run = StartWithoutLeader(Content, 1);
             GoTo(run, StopType.Blacksmith);
+            run = FaceTestSupport.WithEveryClassOnEveryDie(run, Content);
             run.Prep.SpendGold(run.Prep.Gold);
             run.Prep.AddGold(gold);
             return run;
@@ -31,8 +32,10 @@ namespace Autobattler.Run.Tests
                 "gold_shrine",
                 RunTestContent.Choice("take", EventEffect.Face(FaceKind.Gold)),
                 RunTestContent.Choice("leave"));
-            RunState run = StartWithoutLeader(RunTestContent.Create(shrine), 2);
+            RunContent content = RunTestContent.Create(shrine);
+            RunState run = StartWithoutLeader(content, 2);
             GoTo(run, StopType.Event);
+            run = FaceTestSupport.WithEveryClassOnEveryDie(run, content);
             Assert.That(run.ChooseEvent(0), Is.EqualTo(RunResult.Ok));
             Assert.That(run.PlacingFace, Is.EqualTo(FaceKind.Gold));
             return run;

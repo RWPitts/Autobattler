@@ -132,8 +132,7 @@ namespace Autobattler.Tests
             RunState run = RunLeaderTestSupport.ChoosePlainLeader(session.StartNew(SEED));
             run.MoveTo(run.Choices[0]);
             run = ContinuedWithOneHeart();
-            run.Prep.ClaimFace(0);
-            run.Prep.ClaimFace(1);
+            ClaimTwoUnits(run.Prep);
             var first = Slot.Board(new Autobattler.Simulation.Cell(0, 0));
             var second = Slot.Board(new Autobattler.Simulation.Cell(1, 0));
             run.Prep.MoveUnit(Slot.Bench(0), first);
@@ -152,6 +151,16 @@ namespace Autobattler.Tests
             Assert.AreEqual(FallenChoice.BringBack, later.Active.Fallen[0].Choice);
             Assert.AreEqual(run.Hearts, later.Active.Hearts);
             Assert.AreEqual(saved, JsonUtility.ToJson(later.Active.Save()));
+        }
+
+        /// <summary>Claims dice that show a unit (passing a throw with none) until the first two bench slots are filled.</summary>
+        private static void ClaimTwoUnits(PrepState prep)
+        {
+            while (prep.Roster.Get(Slot.Bench(1)) == null)
+            {
+                int die = System.Array.FindIndex(new[] { 0, 1, 2 }, each => prep.Dice.CardAt(each) != null);
+                Assert.AreEqual(PrepResult.Ok, die >= 0 ? prep.ClaimFace(die) : prep.PassRoll());
+            }
         }
 
         /// <summary>Rewrites the save with a single heart and continues it, so two units falling is more than the hearts can pay for.</summary>

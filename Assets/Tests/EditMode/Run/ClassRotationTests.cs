@@ -55,9 +55,14 @@ namespace Autobattler.Run.Tests
                 prep.Dice.Throw(prep.Act);
                 for (int die = 0; die < RunRules.DICE_COUNT; die++)
                 {
-                    UnitClass unitClass = prep.Dice.CardAt(die).Class;
-                    Assert.That(rotation, Does.Contain(unitClass));
-                    seen.Add(unitClass);
+                    CatalogEntry card = prep.Dice.CardAt(die);
+                    if (card == null)
+                    {
+                        continue;
+                    }
+
+                    Assert.That(rotation, Does.Contain(card.Class));
+                    seen.Add(card.Class);
                 }
             }
 

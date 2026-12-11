@@ -114,7 +114,7 @@ namespace Autobattler.Run.Tests
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.IsBannerCarvePending, Is.False);
             Assert.That(run.Prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
-            Assert.That(run.Prep.Dice.CardAt(0), Is.Not.Null);
+            Assert.That(run.Prep.Dice.Shows(0), Is.True);
         }
 
         [Test]
@@ -205,6 +205,7 @@ namespace Autobattler.Run.Tests
             for (int face = 0; face < DiceTray.FACE_COUNT; face++)
             {
                 data.diceFaces[face] = data.classes[dieClasses[face / RunRules.DIE_FACES]];
+                data.diceFaceKinds[face] = (int)FaceKind.Class;
             }
 
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };

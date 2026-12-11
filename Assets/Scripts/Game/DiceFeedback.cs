@@ -364,7 +364,7 @@ namespace Autobattler
         private void PlayFaceClaim(int die, Rect area)
         {
             FaceKind? kind = outgoingKinds[die];
-            if (kind == FaceKind.Gold || kind == FaceKind.Gear)
+            if (kind == FaceKind.Gold || kind == FaceKind.Gear || kind == FaceKind.Training || kind == FaceKind.BigTraining)
             {
                 faces.ArtPopped(kind.Value, tray.IconRect(die));
             }

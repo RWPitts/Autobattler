@@ -22,8 +22,11 @@ namespace Autobattler.Run
         /// <summary>Whether the face counts toward a die's limit of Gold and Gear faces.</summary>
         public bool IsGoldOrGear => Kind == FaceKind.Gold || Kind == FaceKind.Gear;
 
-        /// <summary>Whether the face shows a unit when it lands (every kind but Gold and Gear).</summary>
-        public bool ShowsUnit => !IsGoldOrGear;
+        /// <summary>Whether the face is a Training or Big Training face, claimed by dragging its die onto a unit.</summary>
+        public bool IsTraining => Kind == FaceKind.Training || Kind == FaceKind.BigTraining;
+
+        /// <summary>Whether the face shows a unit when it lands (every kind but Gold, Gear, Training and Big Training).</summary>
+        public bool ShowsUnit => !IsGoldOrGear && !IsTraining;
 
         public static DieFace Of(UnitClass unitClass)
         {

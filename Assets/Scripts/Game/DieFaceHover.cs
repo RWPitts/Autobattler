@@ -3,7 +3,7 @@ using Autobattler.Run;
 namespace Autobattler
 {
     /// <summary>
-    /// The hover box over a Recruit die that shows a Gold or Gear face: its name and what it gives. A die with a unit is
+    /// The hover box over a Recruit die that shows a Gold, Gear or Training face: its name and what it gives. A die with a unit is
     /// inspected by the unit inspector instead, so the box stays hidden for it.
     /// </summary>
     public sealed class DieFaceHover
@@ -25,7 +25,7 @@ namespace Autobattler
         public void Refresh()
         {
             DiceTray dice = loop.State.Dice;
-            if (hoveredDie < 0 || loop.Phase != BattlePhase.Prep || dice == null || !dice.Shows(hoveredDie) || !dice.ThrownFace(hoveredDie).IsGoldOrGear)
+            if (hoveredDie < 0 || loop.Phase != BattlePhase.Prep || dice == null || !dice.Shows(hoveredDie) || dice.ThrownFace(hoveredDie).ShowsUnit)
             {
                 box.Hide();
                 return;

@@ -14,7 +14,7 @@ namespace Autobattler.Run.Tests
             RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
             RunTestPlay.GoTo(run, StopType.Camp);
             Assert.That(run.Phase, Is.EqualTo(RunPhase.Camp));
-            return run;
+            return FaceTestSupport.WithEveryClassOnEveryDie(run, Content);
         }
 
         private static UnitClass NotARunClass(RunState run)

@@ -14,6 +14,14 @@
     background-image: url("../../Art/UI/Faces/Temp_Face_Gear.png");
 }
 
+.face-art--training {
+    background-image: url("../../Art/UI/Faces/Temp_Face_Training.png");
+}
+
+.face-art--bigtraining {
+    background-image: url("../../Art/UI/Faces/Temp_Face_BigTraining.png");
+}
+
 .face-art--echo {
     background-image: url("../../Art/UI/Faces/Temp_Face_EchoRing.png");
 }
@@ -29,7 +37,9 @@
 .face-art.face-art--wild,
 .face-art.face-art--gold,
 .face-art.face-art--gear,
-.face-art.face-art--echo {
+.face-art.face-art--echo,
+.face-art.face-art--training,
+.face-art.face-art--bigtraining {
     display: flex;
 }
 

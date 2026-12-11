@@ -275,10 +275,57 @@ namespace Autobattler.Run
 
             int gained = bonuses.TrainXp * RunRules.ActXpScale(RunRules.CURRENT_ACT) + source.EarnedXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
-            PromotionPick nextPick = PicksAfterTraining(source, trained, rankAfter).NextPick(trained.Entry.Options, rankAfter, bonuses.PickLevel);
-            bool unlocksPick = nextPick != PromotionPick.None && trained.Rank < bonuses.PickLevel(nextPick);
+            bool unlocksPick = UnlocksPick(PicksAfterTraining(source, trained, rankAfter), trained, rankAfter);
             info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPick);
             return PrepResult.Ok;
+        }
+
+        /// <summary>Gives the unit in <paramref name="target"/> the XP of a Training die face (<see cref="CheckFaceTraining"/> must allow it).</summary>
+        internal void TrainWithFace(Slot target, int xp)
+        {
+            Get(target).AddXp(xp);
+        }
+
+        /// <summary>
+        /// Whether a Training die face giving <paramref name="xp"/> could train the unit in <paramref name="target"/>: any
+        /// unit the player owns, board or bench, below the top rank. When it could, <paramref name="info"/> says what it
+        /// would do. Changes nothing.
+        /// </summary>
+        internal PrepResult CheckFaceTraining(Slot target, int xp, out TrainInfo info)
+        {
+            info = default;
+            if (IsEmpty)
+            {
+                return PrepResult.NoUnitToTrain;
+            }
+
+            PrepResult check = Validate(target);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            OwnedUnit trained = Get(target);
+            if (trained == null)
+            {
+                return PrepResult.EmptySlot;
+            }
+
+            if (trained.Rank >= SimulationRules.MAX_RANK)
+            {
+                return PrepResult.MaxRank;
+            }
+
+            (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, xp);
+            info = TrainInfo.FromFace(trained.Entry, target, xp, trained.Rank, rankAfter, UnlocksPick(trained.Picks, trained, rankAfter));
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Whether the trained unit crosses the level of a promotion pick it will have open once it reaches <paramref name="rankAfter"/>.</summary>
+        private bool UnlocksPick(UnitPicks picksAfter, OwnedUnit trained, int rankAfter)
+        {
+            PromotionPick nextPick = picksAfter.NextPick(trained.Entry.Options, rankAfter, bonuses.PickLevel);
+            return nextPick != PromotionPick.None && trained.Rank < bonuses.PickLevel(nextPick);
         }
 
         /// <summary>

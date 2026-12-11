@@ -18,10 +18,25 @@ namespace Autobattler.Run
             return gold;
         }
 
-        /// <summary>The rethrows paid for by this floor's prep: whole rethrows from the recruiting gold.</summary>
+        /// <summary>
+        /// The rethrows paid for by this floor's prep when the recruiting gold goes on them as soon as it comes: each prep
+        /// buys while its climbing price (<see cref="RunRules.RethrowCost"/>, back to the start every prep) is affordable.
+        /// </summary>
         public static int RethrowsBeforeFloor(int floor)
         {
-            return GoldBeforeFloor(floor) / RunRules.RETHROW_COST;
+            int rethrows = 0;
+            int spent = 0;
+            for (int prep = 1; prep <= floor; prep++)
+            {
+                int gold = GoldBeforeFloor(prep);
+                for (int paid = 0; spent + RunRules.RethrowCost(paid) <= gold; paid++)
+                {
+                    spent += RunRules.RethrowCost(paid);
+                    rethrows++;
+                }
+            }
+
+            return rethrows;
         }
 
         /// <summary>The board size at this floor's prep.</summary>

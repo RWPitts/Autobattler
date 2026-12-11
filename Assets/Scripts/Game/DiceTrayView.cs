@@ -7,7 +7,8 @@ namespace Autobattler
 {
     /// <summary>
     /// The Recruit dice, in the prep row: 3 dice showing the unit each landed on (click one to claim it, hover one to
-    /// inspect it), or a Gold face's coin pile and gold or a Gear face's crate; a Gilded die has a gold frame and a Wild
+    /// inspect it), or a Gold face's coin pile and gold, a Gear face's crate or a Training face's scroll (dragged onto a
+    /// unit by the <see cref="TrainingDieDragger"/>; a click only says so); a Gilded die has a gold frame and a Wild
     /// or Echo die a small badge over its unit. A Hold toggle sits under each die, pips for the rolls left, Rethrow and
     /// Pass. Dice of a pair or a triple are marked. It also plays the tray's own motions: each die tumbling in, a pip
     /// going out, and a nudge when Fight would waste rolls. While a throw is shown (<see cref="BeginShow"/> to
@@ -98,6 +99,23 @@ namespace Autobattler
 
         public VisualElement RethrowButton => rethrowButton;
 
+        /// <summary>Whether the tray acts on the player's input now: no throw is being shown and the moment after one has passed.</summary>
+        public bool IsInputOpen => !isShowing && Time.realtimeSinceStartup >= inputOpensAt;
+
+        /// <summary>The die (0 to 2) an element belongs to, or -1 when it is not part of a die.</summary>
+        public int DieOf(VisualElement element)
+        {
+            for (int i = 0; i < faces.Length; i++)
+            {
+                if (element != null && (element == faces[i].Button || faces[i].Button.Contains(element)))
+                {
+                    return i;
+                }
+            }
+
+            return -1;
+        }
+
         /// <summary>The rolls-left pips and their line, which shake when a dice action is refused for lack of rolls.</summary>
         public VisualElement RollsElement => rolls;
 
@@ -110,7 +128,7 @@ namespace Autobattler
             return faces[die].Button.worldBound;
         }
 
-        /// <summary>Where a die's picture (its unit, coin pile or crate) is on the panel.</summary>
+        /// <summary>Where a die's picture (its unit, coin pile, crate or scroll) is on the panel.</summary>
         public Rect IconRect(int die)
         {
             return faces[die].Icon.worldBound;
@@ -284,7 +302,7 @@ namespace Autobattler
                 return;
             }
 
-            if (Time.realtimeSinceStartup >= inputOpensAt)
+            if (IsInputOpen)
             {
                 action();
             }
@@ -350,7 +368,7 @@ namespace Autobattler
             die.EnableInClassList(TRIPLE_CLASS, combo == DiceCombo.Triple);
         }
 
-        /// <summary>The Hold toggle shows only under a die that shows something (a unit, Gold or Gear); it is dimmed when the die can't be held now (a click still says why).</summary>
+        /// <summary>The Hold toggle shows only under a die that shows something (a unit, Gold, Gear or Training); it is dimmed when the die can't be held now (a click still says why).</summary>
         private static void ShowLock(Button lockButton, DiceTray dice, int die)
         {
             bool isLocked = dice.IsLocked(die);
@@ -360,15 +378,15 @@ namespace Autobattler
             lockButton.EnableInClassList(LOCK_OFF_CLASS, !isLocked && !dice.CanLock(die));
         }
 
-        /// <summary>Draws what a die (0 to 2) shows: its unit (with a Gilded frame or a Wild or Echo badge), a Gold or Gear face, or nothing.</summary>
+        /// <summary>Draws what a die (0 to 2) shows: its unit (with a Gilded frame or a Wild or Echo badge), a Gold, Gear or Training face, or nothing.</summary>
         private void ShowFace(int die)
         {
             Face face = faces[die];
             CatalogEntry entry = ShownCardAt(die);
             DiceTray dice = loop.State.Dice;
             DieFace thrown = dice.ThrownFace(die);
-            bool isGoldOrGear = dice.Shows(die) && thrown.IsGoldOrGear;
-            face.Button.EnableInClassList(EMPTY_CLASS, entry == null && !isGoldOrGear);
+            bool isBasic = dice.Shows(die) && !thrown.ShowsUnit;
+            face.Button.EnableInClassList(EMPTY_CLASS, entry == null && !isBasic);
             for (int tier = 1; tier <= RunRules.TIERS; tier++)
             {
                 face.Button.EnableInClassList(TIER_CLASS + tier, entry != null && entry.Tier == tier);
@@ -377,10 +395,10 @@ namespace Autobattler
             ClassBand.Show(face.Button, entry?.Class);
             face.Button.EnableInClassList(FaceLook.GILDED_CLASS, entry != null && thrown.Kind == FaceKind.Gilded);
             FaceLook.ShowArt(face.Badge, entry != null ? thrown.Kind : (FaceKind?)null);
-            FaceLook.ShowArt(face.Icon, isGoldOrGear ? thrown.Kind : (FaceKind?)null);
-            if (isGoldOrGear)
+            FaceLook.ShowArt(face.Icon, isBasic ? thrown.Kind : (FaceKind?)null);
+            if (isBasic)
             {
-                ShowGoldOrGear(face, die, thrown);
+                ShowBasicFace(face, die, thrown);
                 return;
             }
 
@@ -395,12 +413,12 @@ namespace Autobattler
             face.Name.text = GameText.Get(entry.Id);
         }
 
-        /// <summary>A Gold face shows its coin pile and the gold it pays (more in a pair or a triple), a Gear face its crate and name.</summary>
-        private void ShowGoldOrGear(Face face, int die, DieFace thrown)
+        /// <summary>A Gold face shows its coin pile and the gold it pays (more in a pair or a triple), a Gear or Training face its picture and name.</summary>
+        private void ShowBasicFace(Face face, int die, DieFace thrown)
         {
             face.Icon.style.backgroundImage = StyleKeyword.Null;
             face.Icon.style.unityBackgroundImageTintColor = StyleKeyword.Null;
-            if (thrown.Kind == FaceKind.Gear)
+            if (thrown.Kind != FaceKind.Gold)
             {
                 face.Name.text = FaceText.NameOf(thrown);
                 return;

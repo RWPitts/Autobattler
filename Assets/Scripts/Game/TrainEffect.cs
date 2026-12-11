@@ -97,7 +97,7 @@ namespace Autobattler
 
     /// <summary>
     /// A training as the player sees it: the copy flies from its slot into the unit it trains (which has already got
-    /// the XP on screen), and when it lands the unit pulses, a flash, a ring and particles go off, a chime plays and a
+    /// the XP on screen; a Training die has no copy, so the unit answers at once), and when it lands the unit pulses, a flash, a ring and particles go off, a chime plays and a
     /// "+N XP" number rises. A training that ranks the unit up also pops the rank badge, plays its own sound and
     /// shakes the screen, with a bigger burst.
     /// </summary>
@@ -127,8 +127,14 @@ namespace Autobattler
         /// <param name="tint">The unit's colour.</param>
         public void Play(TrainInfo training, Sprite sprite, Color tint)
         {
-            Rect from = views.RectOf(training.Copy);
             Rect target = views.RectOf(training.Target);
+            if (!training.HasCopy)
+            {
+                Arrive(training, target);
+                return;
+            }
+
+            Rect from = views.RectOf(training.Copy);
             VisualElement ghost = effects.Ghost(from, sprite, tint);
             Vector2 offset = target.center - from.center;
             PanelTween.Run(

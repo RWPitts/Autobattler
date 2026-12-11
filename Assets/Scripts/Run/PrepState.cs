@@ -21,7 +21,7 @@ namespace Autobattler.Run
         private readonly GearShop gearShop;
         private OwnedGear[] gearPick = Array.Empty<OwnedGear>();
 
-        /// <param name="seed">Seeds the class rotation and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
+        /// <param name="seed">Seeds the class rotation, the starting dice (<see cref="StartingDice"/>) and every dice throw of the run. The first prep gets <see cref="RunRules.DICE_FIRST_PREP_ROLLS"/> rolls.</param>
         /// <param name="gear">The gear the run can hand out; none when null (the practice loop).</param>
         public PrepState(UnitCatalog catalog, int seed, int startingGold = 0, GearCatalog gear = null, UnitClass? requiredClass = null)
         {
@@ -30,7 +30,7 @@ namespace Autobattler.Run
             roster = new Roster(bonuses);
             random = new SeededRandom(seed);
             Classes = ClassRotation.Pick(random, requiredClass);
-            dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingFaces(Classes), OwnedUnitTypes);
+            dice = new DiceTray(new DiceRoller(catalog, Classes), random, StartingDice.Roll(Classes, random), OwnedUnitTypes);
             dice.StartRolls(RunRules.DICE_FIRST_PREP_ROLLS, Act);
             gearShop = new GearShop(gearCatalog, bonuses);
             gearShop.Reroll(random);
@@ -55,7 +55,7 @@ namespace Autobattler.Run
             PrepSaveReader.ReadGearShop(gearShop, data);
             Gold = data.gold;
             RetrainUsed = data.retrainUsed;
-            FreeRethrowUsed = data.freeRethrowUsed;
+            RethrowsThisPrep = data.rethrowsThisPrep;
         }
 
         /// <summary>Raised after every change; <see cref="Version"/> goes up with it.</summary>
@@ -67,7 +67,7 @@ namespace Autobattler.Run
         /// <summary>Raised after <see cref="OnChanged"/> when a unit was released (<see cref="ReleaseUnit"/>), with the unit as it was; a run gives hearts back for it.</summary>
         public event Action<OwnedUnit> OnUnitReleased;
 
-        /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>), so a screen can show what happened.</summary>
+        /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>) or a Training die (<see cref="ClaimTraining"/>), so a screen can show what happened.</summary>
         public event Action<TrainInfo> OnTrained;
 
         /// <summary>Raised after <see cref="OnChanged"/> when a unit picked its promotion branch (<see cref="PromoteUnit"/>), with its slot.</summary>
@@ -96,11 +96,26 @@ namespace Autobattler.Run
         /// <summary>Whether this prep's free branch switch (Retrain, <see cref="RetrainUnit"/>) is used up.</summary>
         public bool RetrainUsed { get; private set; }
 
-        /// <summary>Whether this prep has had a Rethrow, so Loaded Dice's free one is used up.</summary>
-        public bool FreeRethrowUsed { get; private set; }
+        /// <summary>The Rethrows this prep has had, free or paid; back to 0 after each fight or lost try.</summary>
+        public int RethrowsThisPrep { get; private set; }
 
-        /// <summary>The gold the next Rethrow costs: none for this prep's first with Loaded Dice, else <see cref="RunRules.RETHROW_COST"/>.</summary>
-        public int RethrowCost => bonuses.HasFreeRethrow && !FreeRethrowUsed ? 0 : RunRules.RETHROW_COST;
+        /// <summary>
+        /// The gold the next Rethrow costs: none for this prep's first with Loaded Dice, else <see cref="RunRules.RethrowCost"/>
+        /// of the paid Rethrows so far this prep (2, 3, 4 …).
+        /// </summary>
+        public int RethrowCost
+        {
+            get
+            {
+                bool hasFree = bonuses.HasFreeRethrow;
+                if (hasFree && RethrowsThisPrep == 0)
+                {
+                    return 0;
+                }
+
+                return RunRules.RethrowCost(RethrowsThisPrep - (hasFree ? 1 : 0));
+            }
+        }
 
         /// <summary>The 6 classes whose units this run's dice show.</summary>
         public IReadOnlyList<UnitClass> Classes { get; }
@@ -150,27 +165,24 @@ namespace Autobattler.Run
         /// gold (<see cref="RunRules.GOLD_FACE_COMBO_GOLD"/> more in a pair or a triple), and any die of a pair pays
         /// <see cref="RunBonuses.PairClaimGold"/> more (Lucky Pairs). A Gear face gives a random normal
         /// piece to the Armory, or in a pair or a triple opens a <see cref="GearPick"/> of
-        /// <see cref="RunRules.GEAR_PICK_PIECES"/>. A claim uses up a roll, and the dice are thrown again at once while
-        /// rolls are left. A triple's claim keeps the roll: all 3 dice are thrown again for free.
+        /// <see cref="RunRules.GEAR_PICK_PIECES"/>. A Training face is refused: it is claimed by dragging it onto a unit
+        /// (<see cref="ClaimTraining"/>). A claim uses up a roll, and the dice are thrown again at once while rolls are
+        /// left. A triple's claim keeps the roll: all 3 dice are thrown again for free.
         /// </summary>
         public PrepResult ClaimFace(int die)
         {
-            if (die < 0 || die >= RunRules.DICE_COUNT)
+            PrepResult claimable = CheckClaimable(die);
+            if (claimable != PrepResult.Ok)
             {
-                return PrepResult.InvalidCard;
-            }
-
-            if (dice.RollsLeft == 0)
-            {
-                return PrepResult.NoRollsLeft;
-            }
-
-            if (!dice.Shows(die))
-            {
-                return PrepResult.EmptyCard;
+                return claimable;
             }
 
             DieFace face = dice.ThrownFace(die);
+            if (face.IsTraining)
+            {
+                return PrepResult.DragOntoUnit;
+            }
+
             DiceCombo combo = dice.ComboAt(die);
             bool inCombo = combo != DiceCombo.None;
             if (face.ShowsUnit && !roster.HasFreeBenchSlot)
@@ -185,15 +197,7 @@ namespace Autobattler.Run
 
             CatalogEntry card = dice.CardAt(die);
             int rank = ClaimRankAt(die);
-            if (dice.IsTriple)
-            {
-                dice.ThrowAll(Act);
-            }
-            else
-            {
-                dice.UseRoll(Act);
-            }
-
+            UseClaimedRoll();
             if (face.Kind == FaceKind.Gear)
             {
                 ClaimGear(inCombo);
@@ -212,6 +216,58 @@ namespace Autobattler.Run
             OnFaceClaimed?.Invoke(die);
             RaiseIfThrown();
             return PrepResult.Ok;
+        }
+
+        /// <summary>
+        /// Claims a Training or Big Training die (0 to 2) of the current throw by training the unit in
+        /// <paramref name="target"/>, any unit the player owns: it gains <see cref="TrainingXpAt"/>. The claim uses up the
+        /// roll like any other (a triple's keeps it, all 3 dice thrown again).
+        /// </summary>
+        public PrepResult ClaimTraining(int die, Slot target)
+        {
+            PrepResult result = CheckClaimTraining(die, target, out TrainInfo info);
+            if (result != PrepResult.Ok)
+            {
+                return result;
+            }
+
+            UseClaimedRoll();
+            roster.TrainWithFace(target, info.XpGained);
+            NotifyChanged();
+            OnTrained?.Invoke(info);
+            OnFaceClaimed?.Invoke(die);
+            RaiseIfThrown();
+            return PrepResult.Ok;
+        }
+
+        /// <summary>Whether <see cref="ClaimTraining"/> would work and the reason when it would not; when it would, <paramref name="preview"/> says the XP and rank it would give. Changes nothing.</summary>
+        public PrepResult CheckClaimTraining(int die, Slot target, out TrainInfo preview)
+        {
+            preview = default;
+            PrepResult check = CheckClaimable(die);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            if (!dice.ThrownFace(die).IsTraining)
+            {
+                return PrepResult.InvalidCard;
+            }
+
+            return roster.CheckFaceTraining(target, TrainingXpAt(die), out preview);
+        }
+
+        /// <summary>
+        /// The XP a die (0 to 2) showing a Training face gives when claimed (<see cref="RunRules.TrainingFaceXp"/>):
+        /// <see cref="RunBonuses.TrainXp"/>, twice that for Big Training, times the Act's XP scale, and half as much again
+        /// (rounded down) in a pair or a triple.
+        /// </summary>
+        public int TrainingXpAt(int die)
+        {
+            DieFace face = dice.ThrownFace(die);
+            bool inCombo = dice.ComboAt(die) != DiceCombo.None;
+            return RunRules.TrainingFaceXp(bonuses.TrainXp, face.Kind == FaceKind.BigTraining, inCombo, Act);
         }
 
         /// <summary>Takes one piece of the open <see cref="GearPick"/> (0 to its count less 1) into the Armory and closes the pick.</summary>
@@ -268,7 +324,7 @@ namespace Autobattler.Run
             }
 
             Gold -= cost;
-            FreeRethrowUsed = true;
+            RethrowsThisPrep++;
             if (bonuses.RaisesHeldDice)
             {
                 dice.RaiseHeldUnits();
@@ -666,7 +722,7 @@ namespace Autobattler.Run
         public void CompleteFight(FightOutcome outcome)
         {
             RetrainUsed = false;
-            FreeRethrowUsed = false;
+            RethrowsThisPrep = 0;
             List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
             dice.StartRolls(bonuses.RollsPerPrep, Act);
             if (outcome == FightOutcome.Win)
@@ -687,7 +743,7 @@ namespace Autobattler.Run
         public void CompleteLostTry()
         {
             RetrainUsed = false;
-            FreeRethrowUsed = false;
+            RethrowsThisPrep = 0;
             dice.StartRolls(0, Act);
             NotifyChanged();
         }
@@ -785,16 +841,33 @@ namespace Autobattler.Run
             OnChanged?.Invoke();
         }
 
-        /// <summary>A new tray has one class face for each of the run's classes on every die.</summary>
-        private static DieFace[] StartingFaces(IReadOnlyList<UnitClass> classes)
+        /// <summary>Why a die (0 to 2) can't be claimed now, or Ok: it needs rolls left and something shown on it.</summary>
+        private PrepResult CheckClaimable(int die)
         {
-            var faces = new DieFace[DiceTray.FACE_COUNT];
-            for (int face = 0; face < faces.Length; face++)
+            if (die < 0 || die >= RunRules.DICE_COUNT)
             {
-                faces[face] = DieFace.Of(classes[face % RunRules.DIE_FACES]);
+                return PrepResult.InvalidCard;
             }
 
-            return faces;
+            if (dice.RollsLeft == 0)
+            {
+                return PrepResult.NoRollsLeft;
+            }
+
+            return dice.Shows(die) ? PrepResult.Ok : PrepResult.EmptyCard;
+        }
+
+        /// <summary>A claim uses up the roll and the dice are thrown again; a triple's claim keeps the roll and throws all 3 again.</summary>
+        private void UseClaimedRoll()
+        {
+            if (dice.IsTriple)
+            {
+                dice.ThrowAll(Act);
+            }
+            else
+            {
+                dice.UseRoll(Act);
+            }
         }
 
         /// <summary>The unit type of every unit owned, board and bench, for Echo faces.</summary>

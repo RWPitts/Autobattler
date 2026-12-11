@@ -1,6 +1,9 @@
 namespace Autobattler.Run
 {
-    /// <summary>What a Recruit die face shows. Class faces are the plain kind; the rest are special faces that take a class face's place.</summary>
+    /// <summary>
+    /// What a Recruit die face shows. A new die has Class faces and one basic face (Gold, Gear or Training); Gilded, Wild,
+    /// Echo and Big Training are earned. The numbers are saved, so new kinds go at the end.
+    /// </summary>
     public enum FaceKind
     {
         /// <summary>A unit of the face's class.</summary>
@@ -20,5 +23,11 @@ namespace Autobattler.Run
 
         /// <summary>A copy of the unit type of a random unit the player owns, at the recruit rank.</summary>
         Echo,
+
+        /// <summary>A scroll: dragged onto a unit the player owns, it trains that unit for the Training XP.</summary>
+        Training,
+
+        /// <summary>A golden scroll: trains like <see cref="Training"/> for twice the XP, and pairs with it.</summary>
+        BigTraining,
     }
 }

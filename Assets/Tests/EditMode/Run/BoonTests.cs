@@ -355,7 +355,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void LoadedDiceMakesTheFirstRethrowOfEachPrepFree()
+        public void LoadedDiceMakesTheFirstRethrowOfEachPrepFreeThenThePriceClimbsFromTwo()
         {
             PrepState prep = PrepWithBoon(BoonKind.LoadedDice);
             int gold = prep.Gold;
@@ -364,16 +364,19 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
             Assert.That(prep.Gold, Is.EqualTo(gold));
 
-            Assert.That(prep.RethrowCost, Is.EqualTo(RunRules.RETHROW_COST));
+            Assert.That(prep.RethrowCost, Is.EqualTo(2));
             Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
-            Assert.That(prep.Gold, Is.EqualTo(gold - RunRules.RETHROW_COST));
+            Assert.That(prep.Gold, Is.EqualTo(gold - 2));
+            Assert.That(prep.RethrowCost, Is.EqualTo(3));
+            Assert.That(prep.Rethrow(), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.Gold, Is.EqualTo(gold - 5));
 
             prep.CompleteFight(FightOutcome.Win);
             Assert.That(prep.RethrowCost, Is.EqualTo(0));
 
             prep.Rethrow();
             prep.CompleteLostTry();
-            Assert.That(prep.FreeRethrowUsed, Is.False);
+            Assert.That(prep.RethrowsThisPrep, Is.EqualTo(0));
             Assert.That(prep.RethrowCost, Is.EqualTo(0));
         }
 

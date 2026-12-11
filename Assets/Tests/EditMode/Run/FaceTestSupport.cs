@@ -77,6 +77,18 @@ namespace Autobattler.Run.Tests
             return card.Tier == lowest;
         }
 
+        /// <summary>18 Class faces: face n of each die the seed's n-th run class.</summary>
+        public static DieFace[] EveryClassFaces()
+        {
+            var faces = new DieFace[DiceTray.FACE_COUNT];
+            for (int face = 0; face < faces.Length; face++)
+            {
+                faces[face] = ClassFace(face % RunRules.DIE_FACES);
+            }
+
+            return faces;
+        }
+
         /// <summary>A first prep (7 rolls, Act 1, test gear) with these 18 tray faces. Freshly thrown.</summary>
         public static PrepState PrepWithFaces(DieFace[] faces)
         {
@@ -95,14 +107,48 @@ namespace Autobattler.Run.Tests
             return prep;
         }
 
-        /// <summary>Puts Gold faces on 2 faces of every die, so no die has room for more Gold or Gear.</summary>
+        /// <summary>
+        /// The tray of a saved prep as dice were before the random starting dice: every face a Class face, face n of each
+        /// die the run's n-th class. The saved throw is cleared, since it may not fit the new faces.
+        /// </summary>
+        public static void PutEveryClassOnEveryDie(PrepSaveData data)
+        {
+            for (int face = 0; face < DiceTray.FACE_COUNT; face++)
+            {
+                data.diceFaces[face] = data.classes[face % RunRules.DIE_FACES];
+                data.diceFaceKinds[face] = (int)FaceKind.Class;
+            }
+
+            data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
+            data.throwFaces = new int[RunRules.DICE_COUNT];
+            data.throwClasses = new int[RunRules.DICE_COUNT];
+        }
+
+        /// <summary>The run reloaded with <see cref="PutEveryClassOnEveryDie"/>'s tray, thrown again when it has rolls left.</summary>
+        public static RunState WithEveryClassOnEveryDie(RunState run, RunContent content)
+        {
+            RunSaveData data = run.Save();
+            PutEveryClassOnEveryDie(data.prep);
+            RunState loaded = RunState.Load(content, data);
+            if (loaded.Prep.Dice.RollsLeft > 0)
+            {
+                loaded.Prep.Dice.Throw(loaded.Prep.Act);
+            }
+
+            return loaded;
+        }
+
+        /// <summary>Puts Gold faces on the first faces of every die that are not Gold or Gear yet, until each die holds 2 Gold and Gear faces, so no die has room for more.</summary>
         public static void FillGoldLimit(DiceTray dice, int act)
         {
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
-                for (int face = 0; face < RunRules.GOLD_GEAR_FACES_PER_DIE; face++)
+                for (int face = die * RunRules.DIE_FACES; dice.Dice[die].GoldOrGearCount() < RunRules.GOLD_GEAR_FACES_PER_DIE; face++)
                 {
-                    dice.Place(FaceKind.Gold, die * RunRules.DIE_FACES + face, act);
+                    if (!dice.FaceOf(face).IsGoldOrGear)
+                    {
+                        dice.Place(FaceKind.Gold, face, act);
+                    }
                 }
             }
         }
