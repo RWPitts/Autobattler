@@ -815,6 +815,18 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
   bomb; Druid builds walls over time or comes back; Wizard doubles its damage or escapes dives; Ranger reaches any enemy
   or controls the approach; Warlock turns enemies or spreads damage across the Cursed; Barbarian grows from kills or
   punishes crowds; Rogue chains kills or cuts through protection.
+- **The tells** (agreed 2026-12-10, step 5j.3 F2): each time a capstone does something, its unit shows the capstone's
+  name as a callout over it (the title font, gold, held a little longer than a number).
+  - **Big capstones** (rare: Last Stand, Challenge, Martyrdom, Wild Growth, Regrowth, Twin Cast, Blink, Snares,
+    Dominate, Shadow Step): every time, the callout, a gold burst, the `Capstone` library effect, the capstone sound
+    and a small shake. Last Stand and Martyrdom also get a hit-stop.
+  - **Frequent capstones** (Eagle Eye, Bloodlust, Rampage, Curse Link, Assassin's Edge, Hallowed Ground): a small gold
+    glint on the unit every time; the callout and the sound at most once per unit every 4 s of playback.
+  - A tell shows on its tick; Last Stand's and Assassin's Edge's wait for the hit they explain to land.
+  - **The pictures:** Blink teleports (it fades out with a puff and fades in with a puff on its new cell, no leap arc);
+    a Dominated unit wears the Warlock's team colour and a purple hex loop until it ends; a Snares trap shows as a
+    marker on its cell in its Ranger's team colour, for both teams, and snaps with a thud when sprung; a taunted enemy
+    wears a red ring; a Cursed unit is tinted purple.
 
 ### Gear
 
@@ -1502,7 +1514,9 @@ own yes; balance tests stay `[Explicit]` until QA.
    - **5j.3 The 16 class capstones (done):** designed (v5.2, item 150, the capstones table in "Promotions"); then built,
      in hand-offs grouped by the new engine pieces they need (taunt, traps, coming back to life, switching sides,
      ignoring protections). C1 (capstones in the fight; 10 capstones) done. C2a (Challenge, Snares, Assassin's Edge)
-     done. C2b (Regrowth, Dominate, Curse Link) done. Then the tells: F1 (capstone events) done; F2 (the looks) next.
+     done. C2b (Regrowth, Dominate, Curse Link) done. Then the tells: F1 (capstone events) done; F2 (the looks) in 2
+     hand-offs: F2a (callouts, flash, sound and the showcase fight) next, then F2b (Blink, Dominate, trap, taunt and
+     curse pictures) and a play-check with the user.
 5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
     going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
     Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.
