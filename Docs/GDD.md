@@ -1561,13 +1561,14 @@ own yes; balance tests stay `[Explicit]` until QA.
      spares; the random face kinds; the face placer and the carve removed for one class picker; the save (version 18).
      Until 5l, spare faces gather but can't be placed. Tests: the spares, each source and the save.
    - The Act boss's face pick moved to step 6b.
-5l. **The party menu** (v5.0, item 137, details in item 153), in 2 hand-offs on Sonnet 5.5 high, each started with its
+5l. **The party menu (done)** (v5.0, item 137, details in item 153), in 2 hand-offs on Sonnet 5.5 high, each started with its
     own yes:
-   - **5l.1 Rules and screen:** swapping any two die faces (`DiceTray`, `RunState`, saved), the tab bar, the Dice
+   - **5l.1 Rules and screen (done):** swapping any two die faces (`DiceTray`, `RunState`, saved), the tab bar, the Dice
      tab's die nets and spares, dragging faces with a plain ghost and a refusal toast, Esc and the dimmed map, the
      `Text.csv` lines. Tests: the swaps, the Gold and Gear limit, map only and the save.
-   - **5l.2 Feel and play-check:** the 3-channel feedback (lift, glow, squash-pop, burst, the replaced face's flight,
-     the shake, the sounds) on `DiceTabFeedbackSettings`, the new-faces badge, hover lines, then a play-check.
+   - **5l.2 Feel and play-check (done):** the 3-channel feedback (lift, glow, squash-pop, burst, the replaced face's flight,
+     the shake, the sounds) on `DiceTabFeedbackSettings`, the new-faces badge, hover lines; the user's play-check
+     passed.
 5m. **The Dice Tray** (v5.0, item 138): the tray on the left of prep, the physical throw, the traits strip above the
     grid, `Temp_` tray and dice art, the timings on `DiceFeedbackSettings`. Then a play-check with the user.
 5n. **Gear shop and slots** (v5.0, items 129 and 139): 3 cards, the new prices, slots opening at levels 8 and 17, the
