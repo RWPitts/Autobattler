@@ -479,7 +479,8 @@ rewritten)
      owned it can only be passed); a Training pair or triple's half-again XP rounds down; Mentor doubles Training faces
      too; random earned faces (elite cards, the merchant) are Gilded, Wild, Echo or Big Training, equally likely, so
      Gold and Gear are starting faces only and the plain class face stays the camp's; the Act boss's face pick is built
-     with Act 2 (step 6b), since today the Act 1 boss ends the run.
+     with Act 2 (step 6b), since today the Act 1 boss ends the run; an event's face is Wild, Echo or Big Training,
+     since an event has no class pick.
 
 ## 1. Core design pillars and modes
 
@@ -581,7 +582,8 @@ on the map, never during prep.
 
 - **Where earned faces come from:** camps (a class face of the player's choice), elites (one card of the reward pick
   is a random earned face), the merchant (2 at 6 gold each), the blacksmith's Gild (a plain class face on a die
-  becomes its Gilded face for 5 gold), events, the Banner-Bearer, and each Act boss win (a pick of 1 of 3 strong faces:
+  becomes its Gilded face for 5 gold), events (Wild, Echo or Big Training, since an event has no class pick), the
+  Banner-Bearer, and each Act boss win (a pick of 1 of 3 strong faces:
   Wild, Gilded or Echo). About 1–2 come per Act, so by Act 9 most of the 18 faces are the player's own.
 - **Random faces** (elite cards, the merchant) are Gilded, Wild, Echo or Big Training, equally likely; Gold and Gear
   are starting faces only, and the plain class face stays the camp's.
@@ -1526,15 +1528,15 @@ own yes; balance tests stay `[Explicit]` until QA.
      done. C2b (Regrowth, Dominate, Curse Link) done. Then the tells: F1 (capstone events) done; F2 (the looks) in 2
      hand-offs: F2a (callouts, flash, sound and the showcase fight) done; F2b (Blink, Dominate, trap, taunt and curse
      pictures) done; a play-check with the user next.
-5k. **Dice rework** (v5.0, items 131–136, details in item 152), in 2 hand-offs on Sonnet 5.5 high, each started with
+5k. **Dice rework (done)** (v5.0, items 131–136, details in item 152), in 2 hand-offs on Sonnet 5.5 high, each started with
     its own yes:
-   - **5k.1 Starting dice, Training faces and the rising Rethrow:** the random starting faces from the run seed; the
+   - **5k.1 Starting dice, Training faces and the rising Rethrow (done):** the random starting faces from the run seed; the
      Training and Big Training faces, claimed by dragging the die onto a unit; Rethrow at 2, 3, 4 … per prep; `Temp_`
      face art and `Text.csv` lines; the save (version 17). Tests: the start rules, each Training case, the Rethrow
      prices and the save.
-   - **5k.2 Spare faces and earned faces:** the spare faces and placing one on a die (the replaced face goes to the
+   - **5k.2 Spare faces and earned faces (done):** the spare faces and placing one on a die (the replaced face goes to the
      spares; its screen is step 5l); Carve replaced by a class face of the player's choice; the Banner-Bearer's 3 spare
-     faces; Gilded by class (merchant, elite and event cards, Gilded Path); merchant, elite and event faces to the
+     faces; Gilded by class (merchant and elite cards, Gilded Path); merchant, elite and event faces to the
      spares; the random face kinds; the face placer and the carve removed for one class picker; the save (version 18).
      Until 5l, spare faces gather but can't be placed. Tests: the spares, each source and the save.
    - The Act boss's face pick moved to step 6b.
