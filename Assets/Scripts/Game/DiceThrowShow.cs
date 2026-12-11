@@ -7,11 +7,13 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// A Recruit throw played as a show. The free dice tumble in one by one and puff dust as they land; when the last
-    /// one could still make a pair or a triple it tumbles longer; a Wild die's star flashes as it lands. Once all have landed the combo is revealed: the
-    /// matching dice glow and swell under a gold bracket with a "Pair!" or "Triple!" callout and a chime. A triple's
-    /// dice first show their units as thrown, then flip edge-on, turn into the units one tier higher in a burst, hold
-    /// for a hit-stop while the tray shakes, and flip back with a pop. A press anywhere on prep lands every die at once.
+    /// A Recruit throw played as a show. The free dice are thrown into the tray one by one: each clacks and puffs a
+    /// little dust at every wall it hits, and puffs dust as it lands; when the last one could still make a pair or a
+    /// triple it flies longer; a Wild die's star flashes as it lands; the box gives a small shake as the last die lands.
+    /// Once all have landed the combo is revealed: the matching dice glow and swell under a gold bracket with a "Pair!"
+    /// or "Triple!" callout and a chime. A triple's dice first show their units as thrown, then flip edge-on, turn into
+    /// the units one tier higher in a burst, hold for a hit-stop while the box shakes, and flip back with a pop. A press
+    /// anywhere on prep lands every die at once.
     /// </summary>
     public sealed class DiceThrowShow
     {
@@ -56,7 +58,7 @@ namespace Autobattler
             var free = new List<int>();
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
-                if (dice.CardAt(die) != null && !dice.IsLocked(die))
+                if (dice.Shows(die) && !dice.IsLocked(die))
                 {
                     free.Add(die);
                 }
@@ -73,19 +75,26 @@ namespace Autobattler
             {
                 int die = free[i];
                 bool isTeaser = i == free.Count - 1 && dice.CanComplete(die);
-                float seconds = settings.TumbleSeconds + (isTeaser ? settings.TeaserSeconds : 0f);
-                float degrees = isTeaser ? settings.TeaserDegrees : settings.TumbleDegrees;
-                tray.Tumble(die, i * settings.TumbleStaggerSeconds, seconds, degrees, () => Landed(die));
+                float seconds = settings.ThrowSeconds + (isTeaser ? settings.TeaserSeconds : 0f);
+                float spin = settings.ThrowSpinDegrees + (isTeaser ? settings.TeaserDegrees : 0f);
+                tray.Throw(die, i * settings.TumbleStaggerSeconds, seconds, spin, Bounced, () => Landed(die));
             }
         }
 
-        /// <summary>Lands every die still tumbling at once; the reveal follows straight away.</summary>
+        /// <summary>Lands every die still in the air at once; the reveal follows straight away.</summary>
         public void Settle()
         {
             if (IsPlaying && !isRevealing)
             {
                 tray.LandAll();
             }
+        }
+
+        /// <summary>A thrown die hit a wall: a clack and a little dust where it hit.</summary>
+        private void Bounced(Vector2 point)
+        {
+            sounds.Play(SoundCue.DiceClack);
+            effects.Burst(point, settings.DustColor, settings.BounceDustCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
         }
 
         private void Landed(int die)
@@ -100,6 +109,7 @@ namespace Autobattler
             diceToLand--;
             if (diceToLand == 0)
             {
+                PanelMotion.Shake(tray.BoxElement, settings.LandShakeSeconds, settings.LandShakePixels);
                 Reveal();
             }
         }
@@ -201,10 +211,10 @@ namespace Autobattler
             return part;
         }
 
-        /// <summary>The triple's dice turn edge-on, show the raised units in a burst, hold, and turn back with a pop while the tray shakes.</summary>
+        /// <summary>The triple's dice turn edge-on, show the raised units in a burst, hold, and turn back with a pop while the box shakes.</summary>
         private void FlipToRaised()
         {
-            VisualElement trayElement = tray.TrayElement;
+            VisualElement box = tray.BoxElement;
             Run(settings.TripleFlipHalfSeconds, progress => ScaleDice(new Vector3(1f - progress, 1f, 1f)), () =>
             {
                 for (int die = 0; die < RunRules.DICE_COUNT; die++)
@@ -216,7 +226,7 @@ namespace Autobattler
 
                 Run(settings.HitStopSeconds, progress => { }, () =>
                 {
-                    PanelMotion.Shake(trayElement, settings.TripleShakeSeconds, settings.TripleShakePixels);
+                    PanelMotion.Shake(box, settings.TripleShakeSeconds, settings.TripleShakePixels);
                     Run(settings.TripleFlipHalfSeconds, progress =>
                     {
                         float swell = (settings.ComboPulseScale - 1f) * Mathf.Sin(progress * Mathf.PI);

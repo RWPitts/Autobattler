@@ -114,9 +114,9 @@
 
 .board-label {
     position: absolute;
-    top: 714px;
+    top: 706px;
     width: 324px;
-    font-size: 24px;
+    font-size: 21px;
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
     -unity-text-outline-width: 2px;
@@ -1477,7 +1477,8 @@
 }
 
 /* The traits strip: one row of chips above the board (x 640-1510, y 94-148), one per trait on it, each with its
-   colour, name, count and a small chip per breakpoint. Names shorten with "..." so the strip never wraps. */
+   colour, name, count and its next breakpoint. Names shorten with "..." so a line never wraps. With 6 or more traits
+   the chips go in two lines of smaller chips (y 90-150, --two-lines), each line sharing its width evenly. */
 
 .traits-panel {
     position: absolute;
@@ -1512,6 +1513,55 @@
     min-width: 0;
     align-items: center;
     overflow: hidden;
+}
+
+/* The two lines of the strip with many traits: smaller chips, the same box a little taller. */
+.traits-panel--two-lines {
+    top: 90px;
+    height: 60px;
+}
+
+.traits-panel--two-lines .traits-rows {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.traits-line {
+    flex-direction: row;
+    align-items: center;
+    height: 26px;
+    margin: 1px 0;
+}
+
+.traits-panel--two-lines .trait-row {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 24px;
+    margin: 0 3px 0 0;
+    padding: 0 4px;
+    border-radius: 6px;
+}
+
+.traits-panel--two-lines .trait-row__swatch {
+    height: 16px;
+    margin-right: 5px;
+}
+
+.traits-panel--two-lines .trait-row__swatch--origin {
+    width: 10px;
+    height: 10px;
+}
+
+.traits-panel--two-lines .trait-row__name,
+.traits-panel--two-lines .trait-row__count {
+    font-size: 17px;
+}
+
+.traits-panel--two-lines .trait-chip {
+    width: 20px;
+    height: 20px;
+    font-size: 14px;
+    border-radius: 5px;
 }
 
 .trait-row {

@@ -2070,18 +2070,45 @@ MonoBehaviour:
       spentTextColor: {r: 1, g: 0.4, b: 0.45, a: 1}
       gainedTextColor: {r: 1, g: 0.88, b: 0.5, a: 1}
     dice:
-      tumbleSeconds: 0.22
+      throwSeconds: 0.55
+      minBounces: 1
+      maxBounces: 3
+      throwSpinDegrees: 720
+      throwStartSpreadPixels: 140
+      throwHeightScale: 0.35
+      shadowHeightOffset: {x: 26, y: 44}
+      shadowHeightScale: 0.6
+      shadowHeightOpacity: 0.35
+      faceCycleSeconds: 0.06
+      landPopSeconds: 0.12
       tumbleStaggerSeconds: 0.15
       teaserSeconds: 0.35
       teaserDegrees: 300
       tumbleOvershoot: 1.15
-      tumbleDegrees: 120
       inputDelaySeconds: 0.15
+      restPatterns:
+      - firstDie: {x: 100, y: 108}
+        secondDie: {x: 278, y: 322}
+        thirdDie: {x: 456, y: 108}
+      - firstDie: {x: 104, y: 318}
+        secondDie: {x: 276, y: 104}
+        thirdDie: {x: 452, y: 316}
+      - firstDie: {x: 96, y: 100}
+        secondDie: {x: 278, y: 212}
+        thirdDie: {x: 460, y: 324}
+      - firstDie: {x: 96, y: 110}
+        secondDie: {x: 250, y: 320}
+        thirdDie: {x: 458, y: 180}
+      restOffsetPixels: 10
+      restTiltDegrees: 8
       dustColor: {r: 0.96, g: 0.92, b: 0.82, a: 0.8}
       dustCount: 5
       dustSpeed: 180
       dustSize: 10
       dustSeconds: 0.3
+      bounceDustCount: 2
+      landShakeSeconds: 0.12
+      landShakePixels: 3
       claimFlySeconds: 0.25
       claimFlashColor: {r: 1, g: 1, b: 1, a: 0.8}
       claimFlashSeconds: 0.18
@@ -8423,6 +8450,9 @@ MonoBehaviour:
   - cue: 54
     clip: {fileID: 8300000, guid: a736a0a9445b74543a3926c960fc3e4e, type: 3}
     volume: 0.8
+  - cue: 55
+    clip: {fileID: 8300000, guid: 4e91f824a6e64f24ebb9c5d0234cd2a4, type: 3}
+    volume: 0.55
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16

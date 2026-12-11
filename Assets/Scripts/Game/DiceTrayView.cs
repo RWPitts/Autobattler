@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Autobattler.Run;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -13,7 +14,7 @@ namespace Autobattler
     /// hand-placed pattern, picked at random per throw (<see cref="DiceRestPattern"/>); held dice keep their spot.
     /// Under the tray sit a Hold tag per die (in its unit's class colour; a held die also shows a lock badge), pips for
     /// the rolls left, Rethrow and Pass. Dice of a pair or a triple are marked. It also plays the tray's own motions:
-    /// each die tumbling in, a pip going out, and a nudge when Fight would waste rolls. While a throw is shown (<see
+    /// each die's throw (<see cref="DiceThrowPath"/>), a pip going out, and a nudge when Fight would waste rolls. While a throw is shown (<see
     /// cref="BeginShow"/> to <see cref="EndShow"/>) the dice keep the units they showed before a triple raised them and
     /// no combo is marked, and a press on the prep screen asks for the show to settle instead of acting on the tray.
     /// </summary>
@@ -32,16 +33,21 @@ namespace Autobattler
         private const string PIP_CLASS = "die-pip";
         private const string USED_PIP_CLASS = "die-pip--used";
         private const float DIE_SIZE = 140f;
+        private const float FELT_WIDTH = 552f;
+        private const float FELT_HEIGHT = 424f;
         private const int MAX_PIPS = RunRules.DICE_FIRST_PREP_ROLLS > RunRules.DICE_ROLLS_PER_PREP ? RunRules.DICE_FIRST_PREP_ROLLS : RunRules.DICE_ROLLS_PER_PREP;
 
         private readonly BattleFlow loop;
         private readonly DiceFeedbackSettings settings;
         private readonly VisualElement tray;
+        private readonly VisualElement box;
+        private readonly VisualElement felt;
         private readonly Face[] faces = new Face[RunRules.DICE_COUNT];
         private readonly VisualElement[] slots = new VisualElement[RunRules.DICE_COUNT];
         private readonly VisualElement[] shadows = new VisualElement[RunRules.DICE_COUNT];
         private readonly Button[] lockButtons = new Button[RunRules.DICE_COUNT];
-        private readonly IVisualElementScheduledItem[] tumbles = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
+        private readonly Vector2[] restCentres = new Vector2[RunRules.DICE_COUNT];
+        private readonly IVisualElementScheduledItem[] flights = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
         private readonly Action[] landings = new Action[RunRules.DICE_COUNT];
         private readonly bool[] showsBase = new bool[RunRules.DICE_COUNT];
         private readonly VisualElement rolls;
@@ -61,6 +67,8 @@ namespace Autobattler
             this.loop = loop;
             this.settings = settings;
             tray = root.Q("dice-tray");
+            box = tray.Q("dice-box");
+            felt = tray.Q("dice-felt");
             root.RegisterCallback<PointerDownEvent>(HandlePressDuringShow, TrickleDown.TrickleDown);
 
             for (int i = 0; i < faces.Length; i++)
@@ -133,6 +141,9 @@ namespace Autobattler
         /// <summary>The whole tray: dice, pips, Rethrow and Pass.</summary>
         public VisualElement TrayElement => tray;
 
+        /// <summary>The wooden box and its felt, with the dice in it (not the Hold, Rethrow and Pass row under it): what shakes as dice land.</summary>
+        public VisualElement BoxElement => box;
+
         /// <summary>Where a die is on the panel.</summary>
         public Rect DieRect(int die)
         {
@@ -175,7 +186,7 @@ namespace Autobattler
         {
             for (int i = 0; i < faces.Length; i++)
             {
-                StopTumble(i);
+                StopFlight(i);
                 landings[i] = null;
                 showsBase[i] = true;
             }
@@ -193,36 +204,67 @@ namespace Autobattler
             inputOpensAt = Time.realtimeSinceStartup + settings.InputDelaySeconds;
         }
 
-        /// <summary>A die tumbles in: it (and its shadow) grows from nothing while turning <paramref name="degrees"/> back to upright, and <paramref name="landed"/> is called as it lands (or when <see cref="LandAll"/> lands it early).</summary>
-        public void Tumble(int die, float delaySeconds, float seconds, float degrees, Action landed)
+        /// <summary>
+        /// A die is thrown (after <paramref name="delaySeconds"/>): it flies in high from the felt's top-right edge, bounces
+        /// off the walls (<paramref name="bounced"/> gets each contact point on the panel), spinning
+        /// <paramref name="spinDegrees"/> as it slows, and settles on its rest spot with a small pop. It is drawn bigger the
+        /// higher it is, its shadow shrinks, fades and drifts off under it, and its faces flicker by until its last bounce,
+        /// when it shows the face it landed on. <paramref name="landed"/> is called as it lands (or when
+        /// <see cref="LandAll"/> lands it early).
+        /// </summary>
+        public void Throw(int die, float delaySeconds, float seconds, float spinDegrees, Action<Vector2> bounced, Action landed)
         {
-            StopTumble(die);
-            VisualElement element = faces[die].Button;
-            VisualElement shadow = shadows[die];
-            element.style.scale = new Scale(Vector3.zero);
-            shadow.style.scale = new Scale(Vector3.zero);
+            StopFlight(die);
+            var random = new System.Random(UnityEngine.Random.Range(int.MinValue, int.MaxValue));
+            Vector2 feltSize = FeltSize();
+            var start = new Vector2(feltSize.x - (float)random.NextDouble() * settings.ThrowStartSpreadPixels, 0f);
+            int bounceCount = UnityEngine.Random.Range(settings.MinBounces, settings.MaxBounces + 1);
+            var path = new DiceThrowPath(new Rect(Vector2.zero, feltSize), DieSize(die), start, restCentres[die], bounceCount, spinDegrees, random);
+            IReadOnlyList<DiceThrowPath.Bounce> bounces = path.Bounces;
+            float showsThrownFrom = bounces.Count > 0 ? bounces[bounces.Count - 1].Time : 0f;
+            int firstFace = random.Next(RunRules.DIE_FACES);
+            int nextBounce = 0;
+            int shownStep = -1;
+
+            slots[die].style.visibility = Visibility.Hidden;
             landings[die] = landed;
-            tumbles[die] = PanelTween.Run(
-                element,
+            flights[die] = PanelTween.Run(
+                slots[die],
                 seconds,
                 progress =>
                 {
-                    element.style.scale = new Scale(Vector3.one * Easing.Pop(progress, settings.TumbleOvershoot));
-                    shadow.style.scale = element.style.scale;
-                    element.style.rotate = new Rotate(new Angle(degrees * (1f - Easing.OutCubic(progress)), AngleUnit.Degree));
+                    Place(die, path.Sample(progress), LandPop(progress, seconds));
+                    for (; nextBounce < bounces.Count && progress >= bounces[nextBounce].Time; nextBounce++)
+                    {
+                        bounced?.Invoke(felt.LocalToWorld(bounces[nextBounce].Point));
+                    }
+
+                    int step = progress < showsThrownFrom ? firstFace + (int)(progress * seconds / settings.FaceCycleSeconds) : int.MaxValue;
+                    if (step != shownStep)
+                    {
+                        shownStep = step;
+                        if (step == int.MaxValue)
+                        {
+                            ShowFace(die);
+                        }
+                        else
+                        {
+                            ShowFlyingFace(die, step);
+                        }
+                    }
                 },
                 () => Land(die),
                 delaySeconds);
         }
 
-        /// <summary>Every die still tumbling lands at once.</summary>
+        /// <summary>Every die still in the air lands at once.</summary>
         public void LandAll()
         {
             for (int i = 0; i < faces.Length; i++)
             {
                 if (landings[i] != null)
                 {
-                    StopTumble(i);
+                    StopFlight(i);
                     Land(i);
                 }
             }
@@ -338,24 +380,90 @@ namespace Autobattler
             }
         }
 
-        private void StopTumble(int die)
+        private void StopFlight(int die)
         {
-            tumbles[die]?.Pause();
-            tumbles[die] = null;
-            faces[die].Button.style.scale = StyleKeyword.Null;
-            faces[die].Button.style.rotate = StyleKeyword.Null;
-            shadows[die].style.scale = StyleKeyword.Null;
+            flights[die]?.Pause();
+            flights[die] = null;
+            ClearFlight(die);
         }
 
         private void Land(int die)
         {
             Action landed = landings[die];
             landings[die] = null;
-            tumbles[die] = null;
+            flights[die] = null;
+            ClearFlight(die);
+            ShowFace(die);
+            landed?.Invoke();
+        }
+
+        /// <summary>Puts a die back on its rest spot as it lies: upright, its own size, its shadow under it.</summary>
+        private void ClearFlight(int die)
+        {
+            slots[die].style.visibility = StyleKeyword.Null;
+            slots[die].style.translate = StyleKeyword.Null;
             faces[die].Button.style.scale = StyleKeyword.Null;
             faces[die].Button.style.rotate = StyleKeyword.Null;
+            shadows[die].style.translate = StyleKeyword.Null;
             shadows[die].style.scale = StyleKeyword.Null;
-            landed?.Invoke();
+            shadows[die].style.opacity = StyleKeyword.Null;
+        }
+
+        /// <summary>Draws a flying die where its path has it: moved off its rest spot, turned, bigger the higher it is (plus <paramref name="pop"/>), with its shadow shrunk, faded and drifted off by its height.</summary>
+        private void Place(int die, DiceThrowPath.Pose pose, float pop)
+        {
+            VisualElement slot = slots[die];
+            slot.style.visibility = StyleKeyword.Null;
+            Vector2 shift = pose.Position - restCentres[die];
+            slot.style.translate = new Translate(shift.x, shift.y);
+
+            float height = pose.Height;
+            Button element = faces[die].Button;
+            element.style.scale = new Scale(Vector3.one * (1f + settings.ThrowHeightScale * height + pop));
+            element.style.rotate = new Rotate(new Angle(pose.Rotation, AngleUnit.Degree));
+
+            VisualElement shadow = shadows[die];
+            Vector2 drift = settings.ShadowHeightOffset * height;
+            shadow.style.translate = new Translate(drift.x, drift.y);
+            shadow.style.scale = new Scale(Vector3.one * Mathf.Lerp(1f, settings.ShadowHeightScale, height));
+            shadow.style.opacity = Mathf.Lerp(1f, settings.ShadowHeightOpacity, height);
+        }
+
+        /// <summary>The swell of a die settling on its spot: it grows past its size and back over the flight's last moment.</summary>
+        private float LandPop(float progress, float seconds)
+        {
+            float window = Mathf.Min(settings.LandPopSeconds / seconds, 1f);
+            if (window <= 0f || progress < 1f - window)
+            {
+                return 0f;
+            }
+
+            float settle = (progress - (1f - window)) / window;
+            return (settings.TumbleOvershoot - 1f) * Mathf.Sin(settle * Mathf.PI);
+        }
+
+        /// <summary>A flying die shows one of its other faces (<paramref name="step"/> counts through them, skipping the one it will land on): the face's band, picture and name, no unit.</summary>
+        private void ShowFlyingFace(int die, int step)
+        {
+            DiceTray dice = loop.State.Dice;
+            int thrown = dice.ThrownFaceAt(die);
+            int other = step % (RunRules.DIE_FACES - 1);
+            int faceOnDie = other >= thrown ? other + 1 : other;
+            DieFace shown = dice.FaceOf(die * RunRules.DIE_FACES + faceOnDie);
+
+            Face face = faces[die];
+            face.Button.RemoveFromClassList(EMPTY_CLASS);
+            slots[die].RemoveFromClassList(SLOT_EMPTY_CLASS);
+            for (int tier = 1; tier <= RunRules.TIERS; tier++)
+            {
+                face.Button.RemoveFromClassList(TIER_CLASS + tier);
+            }
+
+            FaceLook.Show(face.Button, face.Icon, shown);
+            FaceLook.ShowArt(face.Badge, null);
+            face.Icon.style.backgroundImage = StyleKeyword.Null;
+            face.Icon.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+            face.Name.text = FaceText.NameOf(shown);
         }
 
         private string RollsText(int rollsLeft)
@@ -429,11 +537,21 @@ namespace Autobattler
 
                 Vector2 offset = UnityEngine.Random.insideUnitCircle * settings.RestOffsetPixels;
                 Vector2 centre = patterns[restPattern].SpotOf(i) + offset;
+                restCentres[i] = centre;
                 slots[i].style.left = centre.x - DieSize(i) * 0.5f;
                 slots[i].style.top = centre.y - DieSize(i) * 0.5f;
                 float tilt = UnityEngine.Random.Range(-settings.RestTiltDegrees, settings.RestTiltDegrees);
                 slots[i].style.rotate = new Rotate(new Angle(tilt, AngleUnit.Degree));
             }
+        }
+
+        /// <summary>The felt's size, from its layout (or the USS size before the first layout).</summary>
+        private Vector2 FeltSize()
+        {
+            float width = felt.resolvedStyle.width;
+            float height = felt.resolvedStyle.height;
+            bool isLaidOut = !float.IsNaN(width) && width > 0f && !float.IsNaN(height) && height > 0f;
+            return isLaidOut ? new Vector2(width, height) : new Vector2(FELT_WIDTH, FELT_HEIGHT);
         }
 
         /// <summary>A die's width on the felt, from its laid-out size (or its USS width before the first layout).</summary>

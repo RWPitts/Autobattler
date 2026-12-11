@@ -7,12 +7,15 @@ namespace Autobattler
     /// <summary>
     /// The traits strip above the board on the prep screen (Prep.uxml's traits-panel): one chip per trait on the board
     /// with its colour, name (shortened with "..." when the strip is full), count and its next breakpoint (the top one,
-    /// gold, once all are reached), and the hover box under the chip under the pointer, which lists every breakpoint.
+    /// gold, once all are reached), in one row, or in two rows of a smaller size when there are more than 5 traits, and the hover box under the chip under the pointer, which lists every breakpoint.
     /// When a trait reaches a new breakpoint after a prep change, its chip swells, its breakpoint pops and glows, and a
     /// chime plays.
     /// </summary>
     public sealed class TraitsPanel
     {
+        private const int TWO_LINES_FROM = 6;
+        private const string TWO_LINES_CLASS = "traits-panel--two-lines";
+        private const string LINE_CLASS = "traits-line";
         private const string ROW_CLASS = "trait-row";
         private const string ROW_DIM_CLASS = "trait-row--dim";
         private const string SWATCH_CLASS = "trait-row__swatch";
@@ -105,10 +108,22 @@ namespace Autobattler
         {
             rowsBox.Clear();
             shownRows.Clear();
-            foreach (TraitRow data in rows)
+            bool hasTwoLines = rows.Count >= TWO_LINES_FROM;
+            panel.EnableInClassList(TWO_LINES_CLASS, hasTwoLines);
+            int secondLineFrom = hasTwoLines ? (rows.Count + 1) / 2 : rows.Count;
+            VisualElement line = rowsBox;
+            for (int i = 0; i < rows.Count; i++)
             {
+                if (hasTwoLines && (i == 0 || i == secondLineFrom))
+                {
+                    line = new VisualElement { pickingMode = PickingMode.Ignore };
+                    line.AddToClassList(LINE_CLASS);
+                    rowsBox.Add(line);
+                }
+
+                TraitRow data = rows[i];
                 VisualElement row = BuildRow(data);
-                rowsBox.Add(row);
+                line.Add(row);
                 shownRows[data.Trait] = (data, row);
             }
 

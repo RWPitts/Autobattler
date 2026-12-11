@@ -10,23 +10,50 @@ namespace Autobattler
     [Serializable]
     public sealed class DiceFeedbackSettings
     {
-        [SerializeField, Min(0.01f), Tooltip("Real seconds one die takes to tumble in on a throw.")]
-        private float tumbleSeconds = 0.22f;
+        [SerializeField, Min(0.05f), Tooltip("Real seconds one die flies on a throw: from the tray's top-right edge, off the walls, to its rest spot.")]
+        private float throwSeconds = 0.55f;
+
+        [SerializeField, Min(0), Tooltip("Fewest walls a thrown die bounces off before it settles.")]
+        private int minBounces = 1;
+
+        [SerializeField, Min(0), Tooltip("Most walls a thrown die bounces off before it settles.")]
+        private int maxBounces = 3;
+
+        [SerializeField, Tooltip("How far, in degrees, a thrown die spins in flight (a fifth more or less, either way); it slows to upright as it settles.")]
+        private float throwSpinDegrees = 720f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, along the felt's top edge the dice may enter left of its top-right corner, so they don't all fly in from one spot.")]
+        private float throwStartSpreadPixels = 140f;
+
+        [SerializeField, Min(0f), Tooltip("How much bigger a die is drawn at the top of its throw (0.35 is 35 percent); it shrinks to its size as it comes down.")]
+        private float throwHeightScale = 0.35f;
+
+        [SerializeField, Tooltip("How far, in pixels, a die's shadow lies from it at the top of its throw; it slides back under the die as it comes down.")]
+        private Vector2 shadowHeightOffset = new Vector2(26f, 44f);
+
+        [SerializeField, Min(0f), Tooltip("The size of a die's shadow at the top of its throw (0.6 is 60 percent).")]
+        private float shadowHeightScale = 0.6f;
+
+        [SerializeField, Range(0f, 1f), Tooltip("How see-through a die's shadow is at the top of its throw (0.35 is 35 percent of its full darkness).")]
+        private float shadowHeightOpacity = 0.35f;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds each face shows as a die's faces flicker by in flight; it shows its thrown face after its last bounce.")]
+        private float faceCycleSeconds = 0.06f;
+
+        [SerializeField, Min(0f), Tooltip("Real seconds a die swells as it settles on its spot, at the end of its flight.")]
+        private float landPopSeconds = 0.12f;
 
         [SerializeField, Min(0f), Tooltip("Real seconds between one die landing and the next one landing (they land one by one, in order).")]
         private float tumbleStaggerSeconds = 0.15f;
 
-        [SerializeField, Min(0f), Tooltip("Extra real seconds the last die tumbles when it could still make a pair or a triple: the suspense.")]
+        [SerializeField, Min(0f), Tooltip("Extra real seconds the last die flies when it could still make a pair or a triple: the suspense.")]
         private float teaserSeconds = 0.35f;
 
-        [SerializeField, Tooltip("How far, in degrees, that last die turns while it keeps the player waiting.")]
+        [SerializeField, Tooltip("How much further, in degrees, that last die spins while it keeps the player waiting.")]
         private float teaserDegrees = 300f;
 
         [SerializeField, Min(1f), Tooltip("How far past its size a die swells as it lands (1.15 is 15 percent).")]
         private float tumbleOvershoot = 1.15f;
-
-        [SerializeField, Tooltip("How far, in degrees, a die turns as it tumbles in.")]
-        private float tumbleDegrees = 120f;
 
         [SerializeField, Min(0f), Tooltip("Real seconds after a throw before the tray takes a click, so a double click can't claim twice.")]
         private float inputDelaySeconds = 0.15f;
@@ -54,6 +81,15 @@ namespace Autobattler
 
         [SerializeField, Min(0.05f), Tooltip("Real seconds a speck of dust lives.")]
         private float dustSeconds = 0.3f;
+
+        [SerializeField, Min(0), Tooltip("How many specks of dust puff out where a thrown die hits a wall.")]
+        private int bounceDustCount = 2;
+
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the dice box shakes as the last die of a throw lands.")]
+        private float landShakeSeconds = 0.12f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, the dice box shakes as the last die of a throw lands.")]
+        private float landShakePixels = 3f;
 
         [SerializeField, Min(0.05f), Tooltip("Real seconds a claimed unit takes to fly from its die to the bench.")]
         private float claimFlySeconds = 0.25f;
@@ -193,10 +229,19 @@ namespace Autobattler
         [SerializeField, Min(0), Tooltip("How many sparks fly from the Wild star as it flashes.")]
         private int wildSparkCount = 8;
 
-        public float TumbleSeconds => tumbleSeconds;
+        public float ThrowSeconds => throwSeconds;
+        public int MinBounces => minBounces;
+        public int MaxBounces => Mathf.Max(minBounces, maxBounces);
+        public float ThrowSpinDegrees => throwSpinDegrees;
+        public float ThrowStartSpreadPixels => throwStartSpreadPixels;
+        public float ThrowHeightScale => throwHeightScale;
+        public Vector2 ShadowHeightOffset => shadowHeightOffset;
+        public float ShadowHeightScale => shadowHeightScale;
+        public float ShadowHeightOpacity => shadowHeightOpacity;
+        public float FaceCycleSeconds => faceCycleSeconds;
+        public float LandPopSeconds => landPopSeconds;
         public float TumbleStaggerSeconds => tumbleStaggerSeconds;
         public float TumbleOvershoot => tumbleOvershoot;
-        public float TumbleDegrees => tumbleDegrees;
         public float InputDelaySeconds => inputDelaySeconds;
         public DiceRestPattern[] RestPatterns => restPatterns;
         public float RestOffsetPixels => restOffsetPixels;
@@ -206,6 +251,9 @@ namespace Autobattler
         public float DustSpeed => dustSpeed;
         public float DustSize => dustSize;
         public float DustSeconds => dustSeconds;
+        public int BounceDustCount => bounceDustCount;
+        public float LandShakeSeconds => landShakeSeconds;
+        public float LandShakePixels => landShakePixels;
         public float ClaimFlySeconds => claimFlySeconds;
         public Color ClaimFlashColor => claimFlashColor;
         public float ClaimFlashSeconds => claimFlashSeconds;
@@ -311,7 +359,7 @@ namespace Autobattler
             state.OnDiceThrown -= HandleDiceThrown;
         }
 
-        /// <summary>The prep screen has just appeared: the dice tumble in when they have a throw.</summary>
+        /// <summary>The prep screen has just appeared: the dice are thrown in when they have a throw.</summary>
         public void PrepShown()
         {
             PlayThrow();

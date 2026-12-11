@@ -87,7 +87,10 @@ namespace Autobattler
         TraitChime,
 
         // Capstones: a bright rising chime when a unit's capstone acts.
-        CapstoneFired
+        CapstoneFired,
+
+        // A thrown Recruit die knocking against the tray's wooden wall.
+        DiceClack
     }
 
     /// <summary>
