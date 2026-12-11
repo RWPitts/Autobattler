@@ -93,6 +93,16 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of the gold number a player's Cutpurse earns with a killing blow.")]
         private Color goldColor = new Color(1f, 0.82f, 0.2f, 1f);
 
+        [Header("Callouts")]
+        [SerializeField, Min(1), Tooltip("Font size of a capstone's name called out over its unit, in UI pixels on the 1920 x 1080 reference screen.")]
+        private int calloutFontSize = 40;
+
+        [SerializeField, Tooltip("Colour of a capstone's name called out over its unit.")]
+        private Color calloutColor = new Color(1f, 0.8f, 0.2f, 1f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a callout takes to rise and fade out: longer than a number's, so the name can be read.")]
+        private float calloutSeconds = 1.4f;
+
         private readonly List<ActiveNumber> active = new List<ActiveNumber>();
         private readonly Stack<Label> spare = new Stack<Label>();
         private NumberStack stack;
@@ -160,6 +170,19 @@ namespace Autobattler
             Show(unit, NumberKind.SuddenDeath, amount, false);
         }
 
+        /// <summary>A capstone's name over its unit: in gold, a little bigger than a number and held longer. It never merges.</summary>
+        public void ShowCallout(UnitView unit, string text)
+        {
+            if (layer == null || string.IsNullOrEmpty(text))
+            {
+                return;
+            }
+
+            float now = Time.unscaledTime;
+            ActiveNumber callout = Spawn(unit, text, calloutColor, calloutFontSize, now, calloutSeconds);
+            stack.Extend(callout.Slot, now + calloutSeconds - lifetimeSeconds);
+        }
+
         public void Clear()
         {
             foreach (ActiveNumber number in active)
@@ -191,26 +214,32 @@ namespace Autobattler
                 return;
             }
 
+            int fontSize = isCrit ? critFontSize : kind == NumberKind.Poison ? poisonFontSize : normalFontSize;
+            merge.Number.Display = Spawn(unit, FormatText(kind, merge.Number.Total), ColorFor(kind, isCrit), fontSize, now, lifetimeSeconds);
+        }
+
+        /// <summary>Starts a new label over a unit, on the next free line of its stack, that rises and fades over <paramref name="lifetime"/>.</summary>
+        private ActiveNumber Spawn(UnitView unit, string text, Color color, int fontSize, float now, float lifetime)
+        {
             if (active.Count >= MAX_ACTIVE)
             {
                 Retire(active[0]);
                 active.RemoveAt(0);
             }
 
-            int fontSize = isCrit ? critFontSize : kind == NumberKind.Poison ? poisonFontSize : normalFontSize;
             Label label = spare.Count > 0 ? spare.Pop() : CreateLabel();
-            label.text = FormatText(kind, merge.Number.Total);
-            label.style.color = ColorFor(kind, isCrit);
+            label.text = text;
+            label.style.color = color;
             label.style.fontSize = fontSize;
             label.style.display = DisplayStyle.Flex;
 
             StackSlot slot = stack.Claim(unit, now, lineHeight * fontSize / normalFontSize);
             float sideOffset = Random.Range(-sideSpread, sideSpread);
             Vector3 origin = unit.Position + new Vector3(sideOffset, startHeight + slot.Offset, 0f);
-            var number = new ActiveNumber(label, origin, slot, now, popScale);
-            merge.Number.Display = number;
+            var number = new ActiveNumber(label, origin, slot, now, popScale, lifetime);
             active.Add(number);
             Place(number, now);
+            return number;
         }
 
         private void Update()
@@ -218,7 +247,7 @@ namespace Autobattler
             float now = Time.unscaledTime;
             for (int i = active.Count - 1; i >= 0; i--)
             {
-                if (now - active[i].FadeStartTime >= lifetimeSeconds)
+                if (now - active[i].FadeStartTime >= active[i].Lifetime)
                 {
                     Retire(active[i]);
                     active.RemoveAt(i);
@@ -232,7 +261,7 @@ namespace Autobattler
 
         private void Place(ActiveNumber number, float now)
         {
-            float riseProgress = Mathf.Clamp01((now - number.StartTime) / lifetimeSeconds);
+            float riseProgress = Mathf.Clamp01((now - number.StartTime) / number.Lifetime);
             Vector3 world = number.Origin + new Vector3(0f, NumberStack.RiseFraction(riseProgress) * riseDistance, 0f);
             Vector2 panelPosition = RuntimePanelUtils.CameraTransformWorldToPanel(layer.panel, world, worldCamera);
             number.Label.style.left = panelPosition.x;
@@ -241,7 +270,7 @@ namespace Autobattler
             float pop = Mathf.Lerp(number.PopScale, 1f, Mathf.Clamp01((now - number.PopStartTime) / popSeconds));
             number.Label.style.scale = new Scale(new Vector2(pop, pop));
 
-            float fadeProgress = Mathf.Clamp01((now - number.FadeStartTime) / lifetimeSeconds);
+            float fadeProgress = Mathf.Clamp01((now - number.FadeStartTime) / number.Lifetime);
             const float fadeStart = 0.5f;
             number.Label.style.opacity = fadeProgress < fadeStart ? 1f : 1f - (fadeProgress - fadeStart) / (1f - fadeStart);
         }
@@ -323,7 +352,7 @@ namespace Autobattler
 
         private sealed class ActiveNumber
         {
-            public ActiveNumber(Label label, Vector3 origin, StackSlot slot, float startTime, float popScale)
+            public ActiveNumber(Label label, Vector3 origin, StackSlot slot, float startTime, float popScale, float lifetime)
             {
                 Label = label;
                 Origin = origin;
@@ -332,12 +361,16 @@ namespace Autobattler
                 FadeStartTime = startTime;
                 PopStartTime = startTime;
                 PopScale = popScale;
+                Lifetime = lifetime;
                 IsShowing = true;
             }
 
             public Label Label { get; }
             public Vector3 Origin { get; }
             public StackSlot Slot { get; }
+
+            /// <summary>Real seconds it takes to rise and fade out.</summary>
+            public float Lifetime { get; }
 
             /// <summary>When the number appeared: its rise runs from here and stops once it has risen.</summary>
             public float StartTime { get; }

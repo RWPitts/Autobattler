@@ -52,6 +52,7 @@ namespace Autobattler
         private readonly List<Cell> startCells = new List<Cell>();
         private readonly List<UnitEffects> looks = new List<UnitEffects>();
         private BattleResult result;
+        private CapstoneCatalogAsset capstones;
         private PlaybackDirector director;
         private float delayLeft;
         private float hitStopLeft;
@@ -101,8 +102,9 @@ namespace Autobattler
         /// <summary>
         /// Puts the fight's units on their starting cells and plays it. <paramref name="starts"/> is in unit-id order: team A, then
         /// team B, one for each unit placed before the fight. A unit grown during it (a treant) waits hidden until it appears.
+        /// <paramref name="capstoneNames"/> names the capstones that act in the fight (null: their tells show no name).
         /// </summary>
-        public void Play(BattleResult fightResult, IReadOnlyList<UnitStart> starts)
+        public void Play(BattleResult fightResult, IReadOnlyList<UnitStart> starts, CapstoneCatalogAsset capstoneNames)
         {
             if (starts.Count != PlacedCount(fightResult))
             {
@@ -111,6 +113,7 @@ namespace Autobattler
 
             Stop();
             result = fightResult;
+            capstones = capstoneNames;
             SpawnUnits(starts);
             BeginPlayback();
         }
@@ -221,7 +224,7 @@ namespace Autobattler
 
         private void BeginPlayback()
         {
-            director = new PlaybackDirector(result, views, looks, projectiles, effects, projectileSeconds, actionLeadSeconds);
+            director = new PlaybackDirector(result, views, looks, projectiles, effects, projectileSeconds, actionLeadSeconds, capstones);
             director.OnFightEnded += () => OnFightEnded?.Invoke(result);
             clock = 0f;
             hitStopLeft = 0f;

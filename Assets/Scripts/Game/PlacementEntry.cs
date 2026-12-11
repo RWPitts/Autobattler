@@ -30,12 +30,16 @@ namespace Autobattler
         [SerializeField, Range(0, SimulationRules.ROWS - 1), Tooltip("Board row. Team A owns rows 0 to 2 (left), team B owns rows 3 to 5 (right).")]
         private int row;
 
+        [SerializeField, Tooltip("Test battles only: the level-20 capstone the unit fights with, its class's first or second (None for none). Enemy groups and the practice loop ignore it.")]
+        private PickOption capstone;
+
         public UnitAsset Unit => unit;
         public int Rank => rank;
         public int RiseEvery => riseEvery;
         public int RiseStep => riseStep;
         public int JoinOffset => joinOffset;
         public Cell Cell => new Cell(column, row);
+        public PickOption Capstone => capstone;
 
         /// <summary>A copy of this entry with the rank it has on a floor (never above <see cref="RunRules.EnemyLevelCap"/>) and no further rise, for showing an enemy group on a floor.</summary>
         public PlacementEntry AtFloor(int floor, int firstFloor)
@@ -53,14 +57,22 @@ namespace Autobattler
             return EnemyPlacement.IsPresentOn(joinOffset, floor, firstFloor);
         }
 
-        public UnitPlacement ToPlacement()
+        /// <summary>The unit placed for the simulation. With <paramref name="capstones"/> (test battles), it also fights with its <see cref="Capstone"/>.</summary>
+        public UnitPlacement ToPlacement(CapstoneCatalogAsset capstones = null)
         {
             if (unit == null)
             {
                 throw new InvalidOperationException("A placement has no unit.");
             }
 
-            return new UnitPlacement(unit.ToDefinition(), rank, Cell);
+            CapstoneCatalogAsset.Capstone picked = capstones != null && capstone != PickOption.None ? capstones.Get(unit.UnitClass, capstone) : null;
+            if (picked == null)
+            {
+                return new UnitPlacement(unit.ToDefinition(), rank, Cell);
+            }
+
+            CapstoneRule rule = picked.Rule;
+            return new UnitPlacement(unit.ToDefinition(), rank, Cell, capstone: rule.Kind, capstoneUnit: rule.GrownUnit);
         }
     }
 }

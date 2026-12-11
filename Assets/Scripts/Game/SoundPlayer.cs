@@ -84,7 +84,10 @@ namespace Autobattler
         Anvil,
 
         // Traits: a short chime when a trait reaches a new breakpoint on the prep screen.
-        TraitChime
+        TraitChime,
+
+        // Capstones: a bright rising chime when a unit's capstone acts.
+        CapstoneFired
     }
 
     /// <summary>

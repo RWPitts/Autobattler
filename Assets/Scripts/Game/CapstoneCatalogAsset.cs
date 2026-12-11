@@ -31,6 +31,24 @@ namespace Autobattler
             return null;
         }
 
+        /// <summary>The text key of the name of the capstone with this rule, or null when no capstone with data has it.</summary>
+        public string NameKeyOf(ClassCapstone kind)
+        {
+            foreach (ClassCapstones entry in classes)
+            {
+                foreach (PickOption option in new[] { PickOption.First, PickOption.Second })
+                {
+                    Capstone capstone = entry.Of(option);
+                    if (capstone != null && capstone.HasData && capstone.Kind == kind)
+                    {
+                        return capstone.NameKey;
+                    }
+                }
+            }
+
+            return null;
+        }
+
         /// <summary>Whether a capstone of a class has data.</summary>
         public bool Has(UnitClass unitClass, PickOption option)
         {

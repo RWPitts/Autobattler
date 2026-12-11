@@ -18,7 +18,13 @@ namespace Autobattler
         [SerializeField, Tooltip("Team B, the enemy side, in rows 3 to 5 at the top of the board.")]
         private List<PlacementEntry> teamB = new List<PlacementEntry>();
 
+        [SerializeField, Tooltip("Gives the units their capstone picks. Empty: no unit fights with a capstone.")]
+        private CapstoneCatalogAsset capstones;
+
         public int Seed => seed;
+
+        /// <summary>The capstones the units pick from; null when the setup names none.</summary>
+        public CapstoneCatalogAsset Capstones => capstones;
 
         /// <summary>Every placement in simulation unit-id order: team A's in order, then team B's.</summary>
         public IReadOnlyList<PlacementEntry> GetPlacementsInIdOrder()
@@ -28,12 +34,18 @@ namespace Autobattler
 
         public BattleResult Simulate()
         {
-            return BattleEngine.Simulate(seed, ToTeamSetup(teamA), ToTeamSetup(teamB));
+            return BattleEngine.Simulate(seed, TeamA, TeamB);
         }
 
-        private static TeamSetup ToTeamSetup(List<PlacementEntry> entries)
+        /// <summary>Team A as the simulation places it, with the units' capstones.</summary>
+        public TeamSetup TeamA => ToTeamSetup(teamA);
+
+        /// <summary>Team B as the simulation places it, with the units' capstones.</summary>
+        public TeamSetup TeamB => ToTeamSetup(teamB);
+
+        private TeamSetup ToTeamSetup(List<PlacementEntry> entries)
         {
-            return new TeamSetup(entries.Select(entry => entry.ToPlacement()));
+            return new TeamSetup(entries.Select(entry => entry.ToPlacement(capstones)));
         }
     }
 }

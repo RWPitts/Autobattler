@@ -26,12 +26,19 @@ namespace Autobattler
         private readonly List<ScheduledAction> scheduled = new List<ScheduledAction>();
         private readonly int[] castTicks;
         private readonly int[] rimeBurstTicks;
+        private readonly CapstoneCatalogAsset capstones;
+        private readonly CapstoneTellThrottle calloutThrottle;
+        private readonly Dictionary<int, BattleEvent> tellsWaitingForHit = new Dictionary<int, BattleEvent>();
         private int nextEvent;
         private int suddenDeathTick = -1;
 
-        public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, IReadOnlyList<UnitEffects> looks, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds, float actionLeadSeconds)
+        /// <param name="capstones">Names the capstones that act in the fight; null shows their tells without a name.</param>
+        public PlaybackDirector(BattleResult result, IReadOnlyList<UnitView> views, IReadOnlyList<UnitEffects> looks, ProjectileLauncher projectiles, BattleEffects effects, float projectileSeconds, float actionLeadSeconds,
+            CapstoneCatalogAsset capstones)
         {
             this.result = result;
+            this.capstones = capstones;
+            calloutThrottle = new CapstoneTellThrottle(effects.CapstoneCalloutSeconds);
             this.views = views;
             this.looks = looks;
             this.projectiles = projectiles;
@@ -156,6 +163,9 @@ namespace Autobattler
                     break;
                 case BattleEventType.Regrew:
                     HandleRegrew(battleEvent, time);
+                    break;
+                case BattleEventType.CapstoneFired:
+                    HandleCapstoneFired(battleEvent, time);
                     break;
                 case BattleEventType.FightEnded:
                     OnFightEnded?.Invoke();
@@ -392,9 +402,17 @@ namespace Autobattler
                 Deliver(look.AbilityProjectile, attacker, victim, time);
             }
 
+            bool hasTell = tellsWaitingForHit.TryGetValue(battleEvent.UnitId, out BattleEvent tell) && tell.Tick == battleEvent.Tick;
+            tellsWaitingForHit.Remove(battleEvent.UnitId);
+
             victim.NoteIncomingHit(landTime);
             Schedule(landTime, () =>
             {
+                if (hasTell)
+                {
+                    ShowCapstoneTell(tell, landTime);
+                }
+
                 victim.ApplyToDisplay(battleEvent);
                 if (!battleEvent.IsPulse)
                 {
@@ -442,6 +460,38 @@ namespace Autobattler
                 unit.PulseCast(showTime);
                 effects.Saved(unit, battleEvent.Amount);
             });
+        }
+
+        /// <summary>
+        /// A unit's capstone acted: its tell shows on this tick, except Last Stand's and Assassin's Edge's, which wait for the
+        /// hit they explain (the Damaged right after this event, on the Paladin or on the Rogue's victim) and show as it lands.
+        /// </summary>
+        private void HandleCapstoneFired(BattleEvent battleEvent, float time)
+        {
+            if (CapstoneTells.WaitsForHit(battleEvent.Capstone))
+            {
+                int hitUnit = battleEvent.Capstone == ClassCapstone.LastStand ? battleEvent.UnitId : battleEvent.OtherUnitId;
+                tellsWaitingForHit[hitUnit] = battleEvent;
+                return;
+            }
+
+            ShowCapstoneTell(battleEvent, time);
+        }
+
+        /// <summary>A big capstone's whole tell every time; a frequent one's glint every time, with its name and sound only once per unit per throttle window.</summary>
+        private void ShowCapstoneTell(BattleEvent battleEvent, float time)
+        {
+            ClassCapstone capstone = battleEvent.Capstone;
+            bool isBig = !CapstoneTells.IsFrequent(capstone);
+            bool callsOut = isBig || calloutThrottle.ShouldCallOut(battleEvent.UnitId, time);
+            string name = callsOut ? CapstoneName(capstone) : null;
+            effects.CapstoneFired(views[battleEvent.UnitId], name, isBig, CapstoneTells.StopsTime(capstone));
+        }
+
+        private string CapstoneName(ClassCapstone capstone)
+        {
+            string key = capstones != null ? capstones.NameKeyOf(capstone) : null;
+            return key != null ? GameText.Get(key) : string.Empty;
         }
 
         /// <summary>One unit's share of a sudden-death pulse; the first event of each pulse also starts the pulse's screen-wide look.</summary>

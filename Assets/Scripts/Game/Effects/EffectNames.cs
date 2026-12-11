@@ -69,10 +69,13 @@ namespace Autobattler
         /// <summary>The flash of coins where a Cutpurse lands a killing blow.</summary>
         public const string COIN_FLASH = "coin_flash";
 
+        /// <summary>A gold flash on a unit whose big capstone acts.</summary>
+        public const string CAPSTONE = "capstone";
+
         /// <summary>Not a library entry: as a unit's ability projectile it means no projectile at all (empty keeps the arrow).</summary>
         public const string NO_PROJECTILE = "none";
 
         /// <summary>Every library entry above; the library must hold them all.</summary>
-        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH };
+        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH, CAPSTONE };
     }
 }

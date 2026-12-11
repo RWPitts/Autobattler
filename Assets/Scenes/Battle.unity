@@ -1642,6 +1642,9 @@ MonoBehaviour:
   executeColor: {r: 1, g: 0.5, b: 0.1, a: 1}
   suddenDeathColor: {r: 0.85, g: 0.25, b: 1, a: 1}
   goldColor: {r: 1, g: 0.82, b: 0.2, a: 1}
+  calloutFontSize: 40
+  calloutColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+  calloutSeconds: 1.4
 --- !u!114 &532299832
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8417,6 +8420,9 @@ MonoBehaviour:
   - cue: 53
     clip: {fileID: 8300000, guid: 7e399685108418e4ea7a0ff269538085, type: 3}
     volume: 0.55
+  - cue: 54
+    clip: {fileID: 8300000, guid: a736a0a9445b74543a3926c960fc3e4e, type: 3}
+    volume: 0.8
   output: {fileID: 24300004, guid: 1bd1a35191634015939864eb481332df, type: 2}
   pitchVariation: 0.05
   voiceCount: 16
@@ -8470,6 +8476,7 @@ MonoBehaviour:
   goldPerRound: 5
   catalog: {fileID: 11400000, guid: 7eeb8a1ec9332a30a983694d1b428f3e, type: 2}
   enemies: {fileID: 11400000, guid: 50e86c2c5f2ca9635310f88053fc3fcd, type: 2}
+  showcase: {fileID: 0}
   playback: {fileID: 1911225616}
   results: {fileID: 532299830}
 --- !u!4 &2005932037
@@ -8696,6 +8703,9 @@ MonoBehaviour:
   rankUpPopSeconds: 0.35
   rankUpPopOvershoot: 1.8
   rankUpShakeStrength: 0.04
+  capstoneColor: {r: 1, g: 0.8, b: 0.2, a: 1}
+  capstoneShakeStrength: 0.05
+  capstoneCalloutSeconds: 4
 --- !u!4 &2099426455
 Transform:
   m_ObjectHideFlags: 0

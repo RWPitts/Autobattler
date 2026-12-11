@@ -152,6 +152,16 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a unit ranks up, in world units.")]
         private float rankUpShakeStrength = 0.04f;
 
+        [Header("Capstones")]
+        [SerializeField, Tooltip("Colour of the burst of a big capstone and of the glint of a frequent one.")]
+        private Color capstoneColor = new Color(1f, 0.8f, 0.2f, 1f);
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a big capstone acts, in world units.")]
+        private float capstoneShakeStrength = 0.05f;
+
+        [SerializeField, Min(0f), Tooltip("Playback seconds a unit with a frequent capstone (Eagle Eye, Bloodlust, Rampage, Curse Link, Assassin's Edge, Hallowed Ground) waits between two callouts and sounds. It still glints every time.")]
+        private float capstoneCalloutSeconds = 4f;
+
         private readonly Dictionary<(UnitView, StatusKind), int> statusLoops = new Dictionary<(UnitView, StatusKind), int>();
         private readonly Dictionary<UnitView, int> rageLoops = new Dictionary<UnitView, int>();
 
@@ -352,6 +362,39 @@ namespace Autobattler
             sounds.Play(SoundCue.DeathWard);
             shake.Shake(wardShakeStrength);
             OnHitStop?.Invoke(hitStopSeconds);
+        }
+
+        /// <summary>Playback seconds a unit with a frequent capstone waits between two callouts.</summary>
+        public float CapstoneCalloutSeconds => capstoneCalloutSeconds;
+
+        /// <summary>
+        /// A unit's capstone acted. A big one: a gold burst, the capstone effect and a small shake. A frequent one: a small
+        /// gold glint. With a <paramref name="name"/>, the name is called out over the unit with the capstone sound (null
+        /// when a frequent capstone was called out too recently); <paramref name="stopsTime"/> adds a hit-stop.
+        /// </summary>
+        public void CapstoneFired(UnitView unit, string name, bool isBig, bool stopsTime)
+        {
+            if (isBig)
+            {
+                bursts.Emit(BurstKind.Heal, unit.Position, capstoneColor);
+                player.PlayNow(EffectNames.CAPSTONE, unit.Position);
+                shake.Shake(capstoneShakeStrength);
+            }
+            else
+            {
+                bursts.Emit(BurstKind.StatusApplied, unit.Position, capstoneColor);
+            }
+
+            if (name != null)
+            {
+                numbers.ShowCallout(unit, name);
+                sounds.Play(SoundCue.CapstoneFired);
+            }
+
+            if (stopsTime)
+            {
+                OnHitStop?.Invoke(hitStopSeconds);
+            }
         }
 
         /// <summary>A unit's rage starts: a red burst, a growl, a small shake and a fire aura that follows it until the rage ends.</summary>

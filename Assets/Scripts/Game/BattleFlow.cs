@@ -30,6 +30,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The enemy team of each practice round.")]
         private PracticeEnemies enemies;
 
+        [SerializeField, Tooltip("Play-checks: when set, the Battle scene opened without a run plays this fight at once, and Replay replays it. Leave empty for the practice loop.")]
+        private BattleSetup showcase;
+
         [Header("Scene references")]
         [SerializeField, Tooltip("Plays the fights.")]
         private BattlePlayback playback;
@@ -90,8 +93,31 @@ namespace Autobattler
 
             TeamSetup teamA = State.BuildTeam(Catalog.DefinitionOf);
             BattleResult result = BattleEngine.Simulate(mode.FightSeed, teamA, mode.BuildEnemyTeam());
-            playback.Play(result, UnitStartsOf(teamA, Enemy));
+            playback.Play(result, UnitStartsOf(teamA, Enemy), Catalog.Capstones);
             SetPhase(BattlePhase.Fight);
+        }
+
+        /// <summary>Plays the <see cref="showcase"/> fight: both teams come from the setup, so no prep or shop is involved.</summary>
+        private void StartShowcase()
+        {
+            var starts = new List<UnitStart>();
+            foreach (PlacementEntry placement in showcase.GetPlacementsInIdOrder())
+            {
+                bool isTeamB = placement.Cell.Row >= SimulationRules.ROWS / 2;
+                UnitAsset unit = placement.Unit;
+                starts.Add(new UnitStart(unit.BodySprite, placement.Cell, unit.Effects, unit.SummonedUnit, unit.Character, isTeamB, unit.PortraitSprite));
+            }
+
+            playback.Play(showcase.Simulate(), starts, showcase.Capstones);
+            SetPhase(BattlePhase.Fight);
+        }
+
+        private void Start()
+        {
+            if (showcase != null && !IsRun)
+            {
+                StartShowcase();
+            }
         }
 
         private void Awake()
