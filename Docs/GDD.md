@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.4)
+# Game Design Document: Shattered Realms (v5.5)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -490,6 +490,20 @@ rewritten)
      faces are dragged between spares and dice and between any two die faces (within a die or across dice), every move
      a swap, within the Gold and Gear limit of each die; the Dice tab shows a badge with the spare faces earned since
      it was last opened (not saved).
+
+**v5.5** (2026-12-11: the Dice Tray's layout, settled for step 5m)
+
+154. **Dice Tray details:** the wooden tray fills the empty left of prep (x 24-612, y 160-620 on 1920x1080); the dice
+     shrink to 140 px and rest at spread-out spots (one of about 4 hand-placed patterns with a little random offset and
+     tilt, never overlapping); under the tray sit the 3 Hold tags in a row (each in its die's class colour; a held die
+     also shows a lock badge), the rolls-left pips, Rethrow and Pass; the leader and boons move to the top of the left
+     column. The traits strip is one row of chips above the grid (x 640-1510, y 94-148): swatch, name, count and next
+     breakpoint; names shorten with "..." when the chips don't fit, and hovering a chip shows the full popup under it.
+     To make room the threat box drops 56 px, "Your team" and "Enemy team" go under the grid, "Show targets" goes
+     right of the grid under the threat box, and the bottom row keeps only the gear shop with Reroll and Freeze,
+     centred. In the throw, each free die flies in high from the tray's top-right edge (drawn bigger, its shadow further
+     away), bounces off the walls 1-3 times as it slows, and settles on its rest spot; each bounce clacks and puffs
+     dust.
 
 ## 1. Core design pillars and modes
 
@@ -1298,8 +1312,8 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Gear shop:** 3 normal pieces (5g each), Reroll (3g) and Freeze (keeps this shop through the next refresh). The
   shop refreshes for free after each won fight unless frozen; rerolling clears the freeze. A piece sells for part of
   its price.
-- **Dice Tray (item 138):** the 3 dice are thrown into a wooden tray on the left of the screen, with a lock under each,
-  Rethrow (2g, then 1 more each time in the same prep) and Pass (see "Recruiting by dice"). The bench holds 8 units;
+- **Dice Tray (items 138 and 154):** the 3 dice are thrown into a wooden tray on the left of the screen, with a Hold
+  tag for each in a row under the tray, Rethrow (2g, then 1 more each time in the same prep) and Pass (see "Recruiting by dice"). The bench holds 8 units;
   the Armory holds unequipped gear.
 - **The throw (items 90 and 138):** the dice fly in from the tray's edge, bounce off its walls, tumble and slow down,
   then settle one after another (about 0.15s apart); locked dice stay put while the others are thrown. The last one
@@ -1317,7 +1331,7 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Unit list:** on the right of prep and in the map's party menu, one row per board unit: its level and its 1–3 gear
   slots. Hovering a row shows the unit card over the list. Rows take dropped gear and training copies, so on the map
   the list is where gear and training happen.
-- **Traits strip:** above the grid, each active trait with its count and next breakpoint; hovering one shows which
+- **Traits strip (item 154):** above the grid, each active trait with its count and next breakpoint; hovering one shows which
   units count and what each breakpoint does. A breakpoint this run's class rotation can't reach is greyed.
 
 ### 4.2 Online battle modal / hub (OnlineBattleModal)
@@ -1569,8 +1583,15 @@ own yes; balance tests stay `[Explicit]` until QA.
    - **5l.2 Feel and play-check (done):** the 3-channel feedback (lift, glow, squash-pop, burst, the replaced face's flight,
      the shake, the sounds) on `DiceTabFeedbackSettings`, the new-faces badge, hover lines; the user's play-check
      passed.
-5m. **The Dice Tray** (v5.0, item 138): the tray on the left of prep, the physical throw, the traits strip above the
-    grid, `Temp_` tray and dice art, the timings on `DiceFeedbackSettings`. Then a play-check with the user.
+5m. **The Dice Tray** (v5.0, item 138, details in item 154), in 2 hand-offs on Sonnet 5.5 high, each started with its
+    own yes:
+   - **5m.1 Layout and art:** the tray on the left of prep with the dice at their rest spots, the Hold tags, rolls,
+     Rethrow and Pass under it; the traits strip above the grid; the threat box, board labels, "Show targets", leader
+     and boons and the gear shop row moved; `Temp_DiceTray` and `Temp_DieShadow` art. The in-place tumble still plays.
+   - **5m.2 The physical throw:** `DiceThrowPath` (the flight from the tray's edge, wall bounces, slowing, settling on
+     the rest spot), the shadows, the clack (`SoundCue.DiceClack`, `Temp_`) and dust on each bounce, the last landing's
+     shake, the timings on `DiceFeedbackSettings`. Tests: the path stays inside the walls, ends on its spot, and is the
+     same from the same seed. Then a play-check with the user, which sets the throw's length.
 5n. **Gear shop and slots** (v5.0, items 129 and 139): 3 cards, the new prices, slots opening at levels 8 and 17, the
     camp Forge opening the next slot early.
 5o. **Leaders, boons and camps** (v5.0, items 145–147): the leader changes, one boon pick per Act after floor 5, the
