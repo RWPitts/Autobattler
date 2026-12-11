@@ -106,9 +106,6 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("How far, in pixels, those units drop.")]
         private float dropPixels = 50f;
 
-        [SerializeField, Min(0.01f), Tooltip("Real seconds the old units take to spin away on a rethrow.")]
-        private float spinSeconds = 0.18f;
-
         [SerializeField, Min(0.01f), Tooltip("Real seconds the pip of a used roll swells as it goes out.")]
         private float pipPulseSeconds = 0.25f;
 
@@ -259,7 +256,6 @@ namespace Autobattler
         public float ClaimFlashSeconds => claimFlashSeconds;
         public float DropSeconds => dropSeconds;
         public float DropPixels => dropPixels;
-        public float SpinSeconds => spinSeconds;
         public float PipPulseSeconds => pipPulseSeconds;
         public float PipPulseScale => pipPulseScale;
         public float NudgeSeconds => nudgeSeconds;
@@ -308,8 +304,8 @@ namespace Autobattler
     /// The juice of the Recruit dice. A throw: a shuffle, then the <see cref="DiceThrowShow"/>. A claim: the die
     /// flashes and its unit flies to the bench, landing with a thud; a pair's or triple's unit carries a "+1 rank" tag.
     /// A special face plays its own claim (<see cref="FaceClaimEffects"/>): a Gold face's coins fly to the gold counter, a
-    /// Gear face's piece to the Armory, an Echo face rings. A pass: the units drop away with a soft click. A rethrow: the button pops with a coin sound and the old units
-    /// spin away. A Hold tag pops with a click. A used roll's pip swells as it goes out. Copies of the units showing
+    /// Gear face's piece to the Armory, an Echo face rings. A pass: the units drop away with a soft click. A rethrow: the button pops with a coin sound and the old
+    /// units go as the new throw flies in. A Hold tag pops with a click. A used roll's pip swells as it goes out. Copies of the units showing
     /// (and their combos) are taken just before each dice action, since the state throws again at once.
     /// </summary>
     public sealed class DiceFeedback : IDisposable
@@ -460,8 +456,7 @@ namespace Autobattler
                 return;
             }
 
-            ReleaseHeldCopies();
-            ReleaseOutgoing(Spin);
+            DiscardOutgoing();
             PlayThrow();
         }
 
@@ -544,24 +539,6 @@ namespace Autobattler
                 () => effects.Release(copy));
         }
 
-        private void Spin(VisualElement copy)
-        {
-            PanelTween.Run(
-                copy,
-                settings.SpinSeconds,
-                progress =>
-                {
-                    copy.style.rotate = new Rotate(new Angle(180f * progress, AngleUnit.Degree));
-                    copy.style.scale = new Scale(Vector3.one * (1f - progress));
-                    copy.style.opacity = 1f - progress;
-                },
-                () =>
-                {
-                    copy.style.rotate = StyleKeyword.Null;
-                    effects.Release(copy);
-                });
-        }
-
         /// <summary>Sends every copy still waiting off with <paramref name="leave"/>.</summary>
         private void ReleaseOutgoing(Action<VisualElement> leave)
         {
@@ -579,24 +556,6 @@ namespace Autobattler
             }
 
             outgoing = null;
-        }
-
-        /// <summary>A die still held after the throw kept its unit, so its copy goes without leaving.</summary>
-        private void ReleaseHeldCopies()
-        {
-            if (outgoing == null)
-            {
-                return;
-            }
-
-            for (int die = 0; die < outgoing.Length; die++)
-            {
-                if (outgoing[die] != null && state.Dice.IsLocked(die))
-                {
-                    effects.Release(outgoing[die]);
-                    outgoing[die] = null;
-                }
-            }
         }
 
         private void DiscardOutgoing()

@@ -2114,7 +2114,6 @@ MonoBehaviour:
       claimFlashSeconds: 0.18
       dropSeconds: 0.22
       dropPixels: 50
-      spinSeconds: 0.18
       pipPulseSeconds: 0.25
       pipPulseScale: 1.6
       nudgeSeconds: 0.3

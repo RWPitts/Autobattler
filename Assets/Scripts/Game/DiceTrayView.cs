@@ -50,6 +50,7 @@ namespace Autobattler
         private readonly IVisualElementScheduledItem[] flights = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
         private readonly Action[] landings = new Action[RunRules.DICE_COUNT];
         private readonly bool[] showsBase = new bool[RunRules.DICE_COUNT];
+        private readonly Dictionary<UnitClass, UnitAsset> classPortraits = new Dictionary<UnitClass, UnitAsset>();
         private readonly VisualElement rolls;
         private readonly Label rollsLabel;
         private readonly VisualElement[] pips = new VisualElement[MAX_PIPS];
@@ -442,7 +443,7 @@ namespace Autobattler
             return (settings.TumbleOvershoot - 1f) * Mathf.Sin(settle * Mathf.PI);
         }
 
-        /// <summary>A flying die shows one of its other faces (<paramref name="step"/> counts through them, skipping the one it will land on): the face's band, picture and name, no unit.</summary>
+        /// <summary>A flying die shows one of its other faces (<paramref name="step"/> counts through them, skipping the one it will land on): the face's band and name, and its picture, or for a Class or Gilded face a unit of its class.</summary>
         private void ShowFlyingFace(int die, int step)
         {
             DiceTray dice = loop.State.Dice;
@@ -461,9 +462,37 @@ namespace Autobattler
 
             FaceLook.Show(face.Button, face.Icon, shown);
             FaceLook.ShowArt(face.Badge, null);
-            face.Icon.style.backgroundImage = StyleKeyword.Null;
-            face.Icon.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+            UnitAsset portrait = shown.HasClass ? PortraitOf(shown.Class) : null;
+            if (portrait != null)
+            {
+                UnitIcons.ShowShape(face.Icon, portrait.PortraitSprite, portrait.IconTint(loop.PlayerColor));
+            }
+            else
+            {
+                face.Icon.style.backgroundImage = StyleKeyword.Null;
+                face.Icon.style.unityBackgroundImageTintColor = StyleKeyword.Null;
+            }
+
             face.Name.text = FaceText.NameOf(shown);
+        }
+
+        /// <summary>The unit a class face shows while its die flies: the lowest-tier unit of the class (null when there is none).</summary>
+        private UnitAsset PortraitOf(UnitClass unitClass)
+        {
+            if (!classPortraits.TryGetValue(unitClass, out UnitAsset portrait))
+            {
+                foreach (UnitAsset unit in loop.Catalog.Units)
+                {
+                    if (unit.UnitClass == unitClass && (portrait == null || unit.Tier < portrait.Tier))
+                    {
+                        portrait = unit;
+                    }
+                }
+
+                classPortraits[unitClass] = portrait;
+            }
+
+            return portrait;
         }
 
         private string RollsText(int rollsLeft)
