@@ -1,6 +1,6 @@
-/* The prep half of the battle screen. Laid out for 1920x1080: the board (drawn in the world) fills the middle,
-   the top bar sits above it, the bench and the Armory below it, then the prep row (dice | gear shop, XP), the
-   inspector on its right. Storybook Shards
+/* The prep half of the battle screen. Laid out for 1920x1080: the board (drawn in the world) fills the middle with
+   the traits strip above it, the top bar sits above that, the Dice Tray (Dice.uss) on the left, the unit list on the
+   right, the bench and the Armory below the board, then the prep row (the gear shop). Storybook Shards
    (Docs/ArtDirection.md): dark ink-framed chips on top, cream unit cards with a class band below, gold buttons. */
 
 .prep-root {
@@ -114,9 +114,9 @@
 
 .board-label {
     position: absolute;
-    top: 100px;
+    top: 714px;
     width: 324px;
-    font-size: 30px;
+    font-size: 24px;
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
     -unity-text-outline-width: 2px;
@@ -133,12 +133,12 @@
     color: rgb(120, 168, 255);
 }
 
-/* The enemy group's threat, to the right of the enemy side */
+/* The enemy group's threat, to the right of the enemy side, under the traits strip */
 
 .threat-box {
     position: absolute;
     left: 1298px;
-    top: 98px;
+    top: 154px;
     width: 212px;
     padding: 10px 12px;
     background-color: var(--panel-deep);
@@ -284,8 +284,8 @@
     border-radius: 10px;
 }
 
-/* Prep row: the Recruit dice, the gear shop, Buy XP, and the Release (or Sell) cover while a unit (or a piece of gear)
-   is dragged over it. Width: dice 994 + gear shop 8 + 4 x 152 + 124 + XP 148 = 1882 of the row's 1888 px. */
+/* Prep row: the gear shop with Reroll and Freeze, centred, and the Release (or Sell) cover over the whole row while a
+   unit (or a piece of gear) is dragged over it. Width: gear shop 4 x 152 + 124 = 732 of the row's 1888 px. */
 
 .shop-row {
     position: absolute;
@@ -295,6 +295,7 @@
     height: 168px;
     flex-direction: row;
     align-items: center;
+    justify-content: center;
 }
 
 /* A unit card (the merchant's and an elite reward's offers): cream face, ink frame, a band in the unit's class colour across the top. */
@@ -1031,17 +1032,17 @@
     height: 80px;
 }
 
-/* The "Show targets" toggle, on the left of the board under the "Your team" label: night-blue, gold while on */
+/* The "Show targets" toggle, right of the board under the threat box: night-blue, gold while on */
 
 .targets-button {
     position: absolute;
-    left: 40px;
-    top: 650px;
-    width: 300px;
+    left: 1298px;
+    top: 680px;
+    width: 212px;
     height: 60px;
     margin: 0;
     padding: 0;
-    font-size: 26px;
+    font-size: 21px;
     color: var(--cream);
     background-color: var(--button);
     border-width: 3px;
@@ -1166,7 +1167,6 @@
 .gear-shop {
     flex-direction: row;
     align-items: center;
-    margin-left: 8px;
 }
 
 .gear-card {
@@ -1476,14 +1476,19 @@
     border-radius: 8px;
 }
 
-/* The traits panel: left of the board, one row per trait on it, a chip per breakpoint */
+/* The traits strip: one row of chips above the board (x 640-1510, y 94-148), one per trait on it, each with its
+   colour, name, count and a small chip per breakpoint. Names shorten with "..." so the strip never wraps. */
 
 .traits-panel {
     position: absolute;
-    left: 40px;
-    top: 110px;
-    width: 300px;
-    padding: 8px 10px 10px 10px;
+    left: 640px;
+    top: 94px;
+    width: 870px;
+    height: 54px;
+    padding: 0 6px;
+    flex-direction: row;
+    align-items: center;
+    overflow: hidden;
     display: none;
     background-color: var(--panel-deep);
     border-width: 3px;
@@ -1492,19 +1497,32 @@
 }
 
 .traits-panel__title {
-    margin: 0 0 4px 2px;
+    flex-shrink: 0;
+    margin: 0 8px 0 4px;
     padding: 0;
-    font-size: 22px;
-    color: var(--cream);
+    font-size: 18px;
+    color: var(--text-light-2);
     -unity-font-definition: var(--font-title);
+}
+
+.traits-rows {
+    flex-direction: row;
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    align-items: center;
+    overflow: hidden;
 }
 
 .trait-row {
     flex-direction: row;
+    flex-shrink: 1;
+    min-width: 0;
     align-items: center;
-    height: 32px;
-    margin-top: 2px;
-    padding: 0 4px;
+    height: 38px;
+    margin: 0 4px 0 0;
+    padding: 0 5px;
+    background-color: rgba(255, 255, 255, 0.06);
     border-radius: 8px;
 }
 
@@ -1517,14 +1535,16 @@
 }
 
 .trait-row__swatch {
+    flex-shrink: 0;
     width: 8px;
     height: 22px;
-    margin: 0 8px 0 0;
+    margin: 0 6px 0 0;
     border-width: 0;
     border-radius: 4px;
 }
 
 .trait-row__swatch--origin {
+    flex-shrink: 0;
     width: 12px;
     height: 12px;
     margin-left: -2px;
@@ -1535,17 +1555,21 @@
 }
 
 .trait-row__name {
-    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
     margin: 0;
     padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     font-size: 20px;
     color: var(--cream);
     -unity-font-definition: var(--font-strong);
 }
 
 .trait-row__count {
-    width: 28px;
-    margin: 0 6px 0 0;
+    flex-shrink: 0;
+    margin: 0 2px 0 6px;
     padding: 0;
     font-size: 20px;
     -unity-text-align: middle-right;
@@ -1554,13 +1578,14 @@
 }
 
 .trait-row__chips {
+    flex-shrink: 0;
     flex-direction: row;
 }
 
 .trait-chip {
-    width: 26px;
-    height: 26px;
-    margin: 0 0 0 4px;
+    width: 24px;
+    height: 24px;
+    margin: 0 0 0 3px;
     padding: 0;
     font-size: 16px;
     -unity-text-align: middle-center;
@@ -1600,14 +1625,14 @@
     transition-duration: 0s, 0s;
 }
 
-/* The hover box beside the traits panel: the trait under the pointer explained */
+/* The hover box under a chip of the traits strip: the trait under the pointer explained (placed by TraitHoverBox) */
 
 .trait-hover {
     position: absolute;
-    left: 350px;
-    width: 276px;
+    width: 300px;
+    margin-top: 6px;
     padding: 8px 12px 10px 12px;
-    display: none;
+    visibility: hidden;
     background-color: var(--cream);
     border-width: 3px;
     border-bottom-width: 6px;
@@ -1680,10 +1705,10 @@
     white-space: normal;
 }
 
-/* The leader and boons of a run, in their own row under the top bar (the bar itself is full). */
+/* The leader and boons of a run, at the top of the left column above the Dice Tray (the top bar itself is full). */
 .run-picks--prep {
     position: absolute;
-    left: 360px;
+    left: 24px;
     top: 96px;
 }
 
@@ -1735,12 +1760,13 @@
     width: 1100px;
 }
 
+/* The opening tutorial's lessons: right of the board, its bottom just above "Show targets" (it grows upward). */
 .opening-tutorial {
     display: none;
     position: absolute;
-    left: 40px;
-    top: 424px;
-    width: 300px;
+    left: 1298px;
+    bottom: 412px;
+    width: 212px;
     padding: 12px 14px;
     background-color: var(--panel-deep);
     border-width: 3px;
@@ -1750,7 +1776,7 @@
 
 .opening-tutorial__text {
     color: var(--cream);
-    font-size: 23px;
+    font-size: 20px;
     white-space: normal;
 }
 

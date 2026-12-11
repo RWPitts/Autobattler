@@ -1,10 +1,12 @@
+using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Autobattler
 {
     /// <summary>
-    /// The box beside the traits panel that explains the trait under the pointer: its name and count, the board units
-    /// that count, and each breakpoint's effect (lit when reached, grey with "Out of reach this run" when the run can't).
+    /// The box under the traits strip that explains the trait chip under the pointer: its name and count, the board
+    /// units that count, and each breakpoint's effect (lit when reached, grey with "Out of reach this run" when the run
+    /// can't). It sits under its chip, kept within the strip's width.
     /// </summary>
     public sealed class TraitHoverBox
     {
@@ -15,6 +17,7 @@ namespace Autobattler
 
         private readonly VisualElement box;
         private readonly VisualElement layer;
+        private readonly VisualElement strip;
         private readonly Label nameLabel;
         private readonly Label countingLabel;
         private readonly VisualElement lines;
@@ -22,6 +25,7 @@ namespace Autobattler
         public TraitHoverBox(VisualElement root)
         {
             layer = root;
+            strip = root.Q("traits-panel");
             box = root.Q("trait-hover");
             nameLabel = box.Q<Label>("trait-hover-name");
             countingLabel = box.Q<Label>("trait-hover-counting");
@@ -32,7 +36,7 @@ namespace Autobattler
         /// <summary>The trait shown, or null while the box is hidden.</summary>
         public Trait? Shown { get; private set; }
 
-        /// <summary>Shows a row's trait, level with <paramref name="row"/> (its element on the panel).</summary>
+        /// <summary>Shows a trait under <paramref name="row"/> (its chip on the strip).</summary>
         public void Show(TraitRow data, VisualElement row)
         {
             Shown = data.Trait;
@@ -44,14 +48,19 @@ namespace Autobattler
                 AddLine(data.Trait, i, data.States[i]);
             }
 
-            box.style.top = row.worldBound.y - layer.worldBound.y;
-            box.style.display = DisplayStyle.Flex;
+            Rect chip = row.worldBound;
+            Rect area = strip.worldBound;
+            float left = Mathf.Clamp(chip.x, area.xMin, Mathf.Max(area.xMin, area.xMax - box.resolvedStyle.width));
+            box.style.left = left - layer.worldBound.x;
+            box.style.top = chip.yMax - layer.worldBound.y;
+            box.style.visibility = Visibility.Visible;
         }
 
+        /// <summary>Hides the box; it keeps its layout, so its width is known when it is next placed.</summary>
         public void Hide()
         {
             Shown = null;
-            box.style.display = DisplayStyle.None;
+            box.style.visibility = Visibility.Hidden;
         }
 
         private void AddLine(Trait trait, int index, BreakpointState state)

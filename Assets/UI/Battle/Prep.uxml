@@ -50,53 +50,68 @@
             <ui:Label name="field-forge-button-title" class="field-forge-button__title" picking-mode="Ignore" />
             <ui:Label name="field-forge-button-price" class="field-forge-button__price" picking-mode="Ignore" />
         </ui:Button>
-        <ui:VisualElement name="shop-row" class="shop-row">
-            <ui:VisualElement name="dice-tray" class="dice-tray">
-                <ui:VisualElement class="dice-tray-rim" picking-mode="Ignore">
-                    <ui:VisualElement class="dice-tray-felt" picking-mode="Ignore" />
+        <ui:VisualElement name="dice-tray" class="dice-tray" picking-mode="Ignore">
+            <ui:VisualElement name="dice-box" class="dice-box">
+                <ui:VisualElement name="dice-felt" class="dice-felt" picking-mode="Ignore">
+                    <ui:VisualElement name="die-slot-0" class="die-slot" picking-mode="Ignore">
+                        <ui:VisualElement name="die-shadow" class="die-shadow" picking-mode="Ignore" />
+                        <ui:Button name="die-0" class="die">
+                            <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
+                            <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement name="die-held" class="die-held" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="die-slot-1" class="die-slot" picking-mode="Ignore">
+                        <ui:VisualElement name="die-shadow" class="die-shadow" picking-mode="Ignore" />
+                        <ui:Button name="die-1" class="die">
+                            <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
+                            <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement name="die-held" class="die-held" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="die-slot-2" class="die-slot" picking-mode="Ignore">
+                        <ui:VisualElement name="die-shadow" class="die-shadow" picking-mode="Ignore" />
+                        <ui:Button name="die-2" class="die">
+                            <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
+                            <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
+                            <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement name="die-held" class="die-held" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
-                <ui:VisualElement name="die-slot-0" class="die-slot">
-                    <ui:Button name="die-0" class="die">
-                        <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
-                        <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button name="die-lock-0" class="die-lock" />
-                </ui:VisualElement>
-                <ui:VisualElement name="die-slot-1" class="die-slot">
-                    <ui:Button name="die-1" class="die">
-                        <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
-                        <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button name="die-lock-1" class="die-lock" />
-                </ui:VisualElement>
-                <ui:VisualElement name="die-slot-2" class="die-slot">
-                    <ui:Button name="die-2" class="die">
-                        <ui:VisualElement name="die-band" class="class-band" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-icon" class="die-icon" picking-mode="Ignore" />
-                        <ui:Label name="die-name" class="die-name" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-frame" class="die-frame" picking-mode="Ignore" />
-                        <ui:VisualElement name="die-badge" class="die-badge" picking-mode="Ignore" />
-                    </ui:Button>
-                    <ui:Button name="die-lock-2" class="die-lock" />
-                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="dice-controls" class="dice-controls" picking-mode="Ignore">
+                <ui:Button name="die-lock-0" class="die-lock">
+                    <ui:VisualElement name="die-lock-band" class="class-band die-lock__band" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="die-lock-1" class="die-lock">
+                    <ui:VisualElement name="die-lock-band" class="class-band die-lock__band" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="die-lock-2" class="die-lock">
+                    <ui:VisualElement name="die-lock-band" class="class-band die-lock__band" picking-mode="Ignore" />
+                </ui:Button>
                 <ui:VisualElement name="dice-rolls" class="dice-rolls" picking-mode="Ignore">
                     <ui:VisualElement name="dice-pips" class="dice-pips" picking-mode="Ignore" />
                     <ui:Label name="dice-rolls-label" class="dice-rolls-label" picking-mode="Ignore" />
                 </ui:VisualElement>
-                <ui:Button name="rethrow-button" class="shop-button">
+                <ui:Button name="rethrow-button" class="shop-button dice-button">
                     <ui:Label name="rethrow-title" class="shop-button-title" picking-mode="Ignore" />
                     <ui:Label name="rethrow-price" class="shop-button-sub" picking-mode="Ignore" />
                 </ui:Button>
-                <ui:Button name="pass-button" class="shop-button">
+                <ui:Button name="pass-button" class="shop-button dice-button">
                     <ui:Label name="pass-title" class="shop-button-title" picking-mode="Ignore" />
                 </ui:Button>
             </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="shop-row" class="shop-row">
             <ui:VisualElement name="gear-shop" class="gear-shop">
                 <ui:Button name="gear-card-0" class="gear-card">
                     <ui:VisualElement class="gear-card__top" picking-mode="Ignore">

@@ -31,6 +31,15 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds after a throw before the tray takes a click, so a double click can't claim twice.")]
         private float inputDelaySeconds = 0.15f;
 
+        [SerializeField, Tooltip("Hand-placed spots where the dice come to rest on the tray's felt; each throw picks one at random (a throw with held dice keeps the current one, so they stay put).")]
+        private DiceRestPattern[] restPatterns = DiceRestPattern.Defaults();
+
+        [SerializeField, Min(0f), Tooltip("How far, in pixels, a die may land from its spot, at random each throw (keep the spots this much further apart).")]
+        private float restOffsetPixels = 10f;
+
+        [SerializeField, Min(0f), Tooltip("How far, in degrees, a resting die may be turned either way, at random each throw.")]
+        private float restTiltDegrees = 8f;
+
         [SerializeField, Tooltip("Colour of the dust that puffs out from under a die as it lands.")]
         private Color dustColor = new Color(0.96f, 0.92f, 0.82f, 0.8f);
 
@@ -189,6 +198,9 @@ namespace Autobattler
         public float TumbleOvershoot => tumbleOvershoot;
         public float TumbleDegrees => tumbleDegrees;
         public float InputDelaySeconds => inputDelaySeconds;
+        public DiceRestPattern[] RestPatterns => restPatterns;
+        public float RestOffsetPixels => restOffsetPixels;
+        public float RestTiltDegrees => restTiltDegrees;
         public Color DustColor => dustColor;
         public int DustCount => dustCount;
         public float DustSpeed => dustSpeed;

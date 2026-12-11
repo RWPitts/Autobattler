@@ -6,14 +6,16 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The Recruit dice, in the prep row: 3 dice showing the unit each landed on (click one to claim it, hover one to
-    /// inspect it), or a Gold face's coin pile and gold, a Gear face's crate or a Training face's scroll (dragged onto a
-    /// unit by the <see cref="TrainingDieDragger"/>; a click only says so); a Gilded die has a gold frame and a Wild
-    /// or Echo die a small badge over its unit. A Hold toggle sits under each die, pips for the rolls left, Rethrow and
-    /// Pass. Dice of a pair or a triple are marked. It also plays the tray's own motions: each die tumbling in, a pip
-    /// going out, and a nudge when Fight would waste rolls. While a throw is shown (<see cref="BeginShow"/> to
-    /// <see cref="EndShow"/>) the dice keep the units they showed before a triple raised them and no combo is marked,
-    /// and a press on the prep screen asks for the show to settle instead of acting on the tray.
+    /// The Recruit dice, in the wooden tray on the left of prep: 3 dice showing the unit each landed on (click one to
+    /// claim it, hover one to inspect it), or a Gold face's coin pile and gold, a Gear face's crate or a Training
+    /// face's scroll (dragged onto a unit by the <see cref="TrainingDieDragger"/>; a click only says so); a Gilded die
+    /// has a gold frame and a Wild or Echo die a small badge over its unit. Each die rests on the felt at a spot of a
+    /// hand-placed pattern, picked at random per throw (<see cref="DiceRestPattern"/>); held dice keep their spot.
+    /// Under the tray sit a Hold tag per die (in its unit's class colour; a held die also shows a lock badge), pips for
+    /// the rolls left, Rethrow and Pass. Dice of a pair or a triple are marked. It also plays the tray's own motions:
+    /// each die tumbling in, a pip going out, and a nudge when Fight would waste rolls. While a throw is shown (<see
+    /// cref="BeginShow"/> to <see cref="EndShow"/>) the dice keep the units they showed before a triple raised them and
+    /// no combo is marked, and a press on the prep screen asks for the show to settle instead of acting on the tray.
     /// </summary>
     public sealed class DiceTrayView
     {
@@ -25,14 +27,19 @@ namespace Autobattler
         private const string LOCK_HELD_CLASS = "die-lock--held";
         private const string LOCK_OFF_CLASS = "die-lock--off";
         private const string LOCK_HIDDEN_CLASS = "die-lock--hidden";
+        private const string SLOT_HELD_CLASS = "die-slot--held";
+        private const string SLOT_EMPTY_CLASS = "die-slot--empty";
         private const string PIP_CLASS = "die-pip";
         private const string USED_PIP_CLASS = "die-pip--used";
+        private const float DIE_SIZE = 140f;
         private const int MAX_PIPS = RunRules.DICE_FIRST_PREP_ROLLS > RunRules.DICE_ROLLS_PER_PREP ? RunRules.DICE_FIRST_PREP_ROLLS : RunRules.DICE_ROLLS_PER_PREP;
 
         private readonly BattleFlow loop;
         private readonly DiceFeedbackSettings settings;
         private readonly VisualElement tray;
         private readonly Face[] faces = new Face[RunRules.DICE_COUNT];
+        private readonly VisualElement[] slots = new VisualElement[RunRules.DICE_COUNT];
+        private readonly VisualElement[] shadows = new VisualElement[RunRules.DICE_COUNT];
         private readonly Button[] lockButtons = new Button[RunRules.DICE_COUNT];
         private readonly IVisualElementScheduledItem[] tumbles = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
         private readonly Action[] landings = new Action[RunRules.DICE_COUNT];
@@ -44,6 +51,7 @@ namespace Autobattler
         private readonly Label rethrowPrice;
         private readonly Button passButton;
         private int pipCount;
+        private int restPattern = -1;
         private float inputOpensAt;
         private bool isShowing;
         private bool areCombosShown = true;
@@ -58,6 +66,8 @@ namespace Autobattler
             for (int i = 0; i < faces.Length; i++)
             {
                 int die = i;
+                slots[i] = tray.Q("die-slot-" + i);
+                shadows[i] = slots[i].Q("die-shadow");
                 faces[i] = new Face(tray.Q<Button>("die-" + i));
                 faces[i].Button.clicked += () => WhenInputOpen(() => commands.Claim(die));
                 faces[i].Button.RegisterCallback<PointerEnterEvent>(evt => OnFaceHovered?.Invoke(die));
@@ -89,6 +99,7 @@ namespace Autobattler
             passButton.clicked += () => WhenInputOpen(() => commands.Pass());
 
             root.Q("fight-button").RegisterCallback<PointerEnterEvent>(evt => NudgeIfRollsLeft());
+            Scatter(false);
         }
 
         /// <summary>Raised with the die the pointer is over, and with -1 when it leaves a die.</summary>
@@ -171,6 +182,7 @@ namespace Autobattler
 
             isShowing = true;
             areCombosShown = false;
+            Scatter(true);
             Refresh();
         }
 
@@ -181,12 +193,14 @@ namespace Autobattler
             inputOpensAt = Time.realtimeSinceStartup + settings.InputDelaySeconds;
         }
 
-        /// <summary>A die tumbles in: it grows from nothing while turning <paramref name="degrees"/> back to upright, and <paramref name="landed"/> is called as it lands (or when <see cref="LandAll"/> lands it early).</summary>
+        /// <summary>A die tumbles in: it (and its shadow) grows from nothing while turning <paramref name="degrees"/> back to upright, and <paramref name="landed"/> is called as it lands (or when <see cref="LandAll"/> lands it early).</summary>
         public void Tumble(int die, float delaySeconds, float seconds, float degrees, Action landed)
         {
             StopTumble(die);
             VisualElement element = faces[die].Button;
+            VisualElement shadow = shadows[die];
             element.style.scale = new Scale(Vector3.zero);
+            shadow.style.scale = new Scale(Vector3.zero);
             landings[die] = landed;
             tumbles[die] = PanelTween.Run(
                 element,
@@ -194,6 +208,7 @@ namespace Autobattler
                 progress =>
                 {
                     element.style.scale = new Scale(Vector3.one * Easing.Pop(progress, settings.TumbleOvershoot));
+                    shadow.style.scale = element.style.scale;
                     element.style.rotate = new Rotate(new Angle(degrees * (1f - Easing.OutCubic(progress)), AngleUnit.Degree));
                 },
                 () => Land(die),
@@ -242,7 +257,7 @@ namespace Autobattler
             {
                 ShowFace(i);
                 ShowCombo(faces[i].Button, areCombosShown ? dice.ComboAt(i) : DiceCombo.None);
-                ShowLock(lockButtons[i], dice, i);
+                ShowLock(i);
             }
 
             pipCount = Math.Max(pipCount, dice.RollsLeft);
@@ -329,6 +344,7 @@ namespace Autobattler
             tumbles[die] = null;
             faces[die].Button.style.scale = StyleKeyword.Null;
             faces[die].Button.style.rotate = StyleKeyword.Null;
+            shadows[die].style.scale = StyleKeyword.Null;
         }
 
         private void Land(int die)
@@ -338,6 +354,7 @@ namespace Autobattler
             tumbles[die] = null;
             faces[die].Button.style.scale = StyleKeyword.Null;
             faces[die].Button.style.rotate = StyleKeyword.Null;
+            shadows[die].style.scale = StyleKeyword.Null;
             landed?.Invoke();
         }
 
@@ -368,14 +385,62 @@ namespace Autobattler
             die.EnableInClassList(TRIPLE_CLASS, combo == DiceCombo.Triple);
         }
 
-        /// <summary>The Hold toggle shows only under a die that shows something (a unit, Gold, Gear or Training); it is dimmed when the die can't be held now (a click still says why).</summary>
-        private static void ShowLock(Button lockButton, DiceTray dice, int die)
+        /// <summary>The Hold tag shows only for a die that shows something (a unit, Gold, Gear or Training), in its unit's class colour; it is dimmed when the die can't be held now (a click still says why). A held die shows its lock badge.</summary>
+        private void ShowLock(int die)
         {
+            DiceTray dice = loop.State.Dice;
+            Button lockButton = lockButtons[die];
             bool isLocked = dice.IsLocked(die);
             lockButton.EnableInClassList(LOCK_HIDDEN_CLASS, !dice.Shows(die));
             lockButton.EnableInClassList(LOCK_HELD_CLASS, isLocked);
-            lockButton.parent.EnableInClassList("die-slot--held", isLocked);
             lockButton.EnableInClassList(LOCK_OFF_CLASS, !isLocked && !dice.CanLock(die));
+            ClassBand.Show(lockButton, ShownCardAt(die)?.Class);
+            slots[die].EnableInClassList(SLOT_HELD_CLASS, isLocked);
+        }
+
+        /// <summary>Lays the dice on the felt at the spots of a pattern picked at random, each a little off its spot and turned. With <paramref name="keepHeld"/>, held dice keep their spot, so the pattern stays while any die is held.</summary>
+        private void Scatter(bool keepHeld)
+        {
+            DiceRestPattern[] patterns = settings.RestPatterns;
+            if (patterns == null || patterns.Length == 0)
+            {
+                return;
+            }
+
+            DiceTray dice = loop.State.Dice;
+            bool anyHeld = false;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                anyHeld |= dice != null && dice.IsLocked(i);
+            }
+
+            bool keepsPattern = keepHeld && anyHeld && restPattern >= 0 && restPattern < patterns.Length;
+            if (!keepsPattern)
+            {
+                restPattern = UnityEngine.Random.Range(0, patterns.Length);
+            }
+
+            for (int i = 0; i < slots.Length; i++)
+            {
+                if (keepsPattern && dice.IsLocked(i))
+                {
+                    continue;
+                }
+
+                Vector2 offset = UnityEngine.Random.insideUnitCircle * settings.RestOffsetPixels;
+                Vector2 centre = patterns[restPattern].SpotOf(i) + offset;
+                slots[i].style.left = centre.x - DieSize(i) * 0.5f;
+                slots[i].style.top = centre.y - DieSize(i) * 0.5f;
+                float tilt = UnityEngine.Random.Range(-settings.RestTiltDegrees, settings.RestTiltDegrees);
+                slots[i].style.rotate = new Rotate(new Angle(tilt, AngleUnit.Degree));
+            }
+        }
+
+        /// <summary>A die's width on the felt, from its laid-out size (or its USS width before the first layout).</summary>
+        private float DieSize(int die)
+        {
+            float width = slots[die].resolvedStyle.width;
+            return float.IsNaN(width) || width <= 0f ? DIE_SIZE : width;
         }
 
         /// <summary>Draws what a die (0 to 2) shows: its unit (with a Gilded frame or a Wild or Echo badge), a Gold, Gear or Training face, or nothing.</summary>
@@ -387,6 +452,7 @@ namespace Autobattler
             DieFace thrown = dice.ThrownFace(die);
             bool isBasic = dice.Shows(die) && !thrown.ShowsUnit;
             face.Button.EnableInClassList(EMPTY_CLASS, entry == null && !isBasic);
+            slots[die].EnableInClassList(SLOT_EMPTY_CLASS, entry == null && !isBasic);
             for (int tier = 1; tier <= RunRules.TIERS; tier++)
             {
                 face.Button.EnableInClassList(TIER_CLASS + tier, entry != null && entry.Tier == tier);

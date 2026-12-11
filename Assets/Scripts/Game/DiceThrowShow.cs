@@ -16,6 +16,7 @@ namespace Autobattler
     public sealed class DiceThrowShow
     {
         private const string LINK_CLASS = "dice-link";
+        private const string LINK_PART_CLASS = "dice-link__part";
         private const string PAIR_CALLOUT_CLASS = "dice-callout";
         private const string TRIPLE_CALLOUT_CLASS = "dice-callout--triple";
 
@@ -134,7 +135,7 @@ namespace Autobattler
                 }
             }
 
-            Rect span = Link(matching[0], matching[matching.Count - 1]);
+            Rect span = Link(matching);
             string callout = GameText.Get(isTriple ? "dice.callout.triple" : "dice.callout.pair");
             effects.Callout(new Vector2(span.center.x, span.yMin), callout, isTriple ? TRIPLE_CALLOUT_CLASS : PAIR_CALLOUT_CLASS, settings.CalloutSeconds, settings.CalloutOvershoot, settings.CalloutRisePixels);
 
@@ -148,22 +149,37 @@ namespace Autobattler
             }
         }
 
-        /// <summary>A gold bracket over the tops of the dice from the centre of one to the centre of the other; it stays a moment, then fades. Returns where it is.</summary>
-        private Rect Link(int firstDie, int lastDie)
+        /// <summary>A gold bracket over the dice of a combo: a bar above the highest of them from the leftmost centre to the rightmost, with a leg down to the top of each die; it stays a moment, then fades. Returns where the bar is.</summary>
+        private Rect Link(List<int> linked)
         {
-            Rect first = tray.DieRect(firstDie);
-            Rect last = tray.DieRect(lastDie);
-            float top = Mathf.Min(first.yMin, last.yMin) - settings.LinkRisePixels;
-            var span = new Rect(first.center.x, top, last.center.x - first.center.x, settings.LinkRisePixels);
+            float left = float.MaxValue, right = float.MinValue, highest = float.MaxValue, lowest = float.MinValue;
+            foreach (int die in linked)
+            {
+                Rect area = tray.DieRect(die);
+                left = Mathf.Min(left, area.center.x);
+                right = Mathf.Max(right, area.center.x);
+                highest = Mathf.Min(highest, area.yMin);
+                lowest = Mathf.Max(lowest, area.yMin);
+            }
+
+            float thickness = settings.LinkThickness;
+            float top = highest - settings.LinkRisePixels;
+            var span = new Rect(left, top, right - left, settings.LinkRisePixels);
 
             var link = new VisualElement();
             link.AddToClassList(LINK_CLASS);
             effects.Adopt(link);
-            link.style.left = span.x;
+            link.style.left = span.x - thickness * 0.5f;
             link.style.top = span.y;
-            link.style.width = span.width;
-            link.style.height = span.height;
-            link.style.borderTopWidth = link.style.borderLeftWidth = link.style.borderRightWidth = settings.LinkThickness;
+            link.style.width = span.width + thickness;
+            link.style.height = lowest - top;
+            link.Add(LinkPart(0f, 0f, span.width + thickness, thickness));
+            foreach (int die in linked)
+            {
+                Rect area = tray.DieRect(die);
+                link.Add(LinkPart(area.center.x - left, 0f, thickness, area.yMin - top));
+            }
+
             PanelTween.Run(
                 link,
                 settings.ComboGlowSeconds,
@@ -171,6 +187,18 @@ namespace Autobattler
                 () => effects.Discard(link),
                 settings.LinkSeconds);
             return span;
+        }
+
+        /// <summary>One gold stroke of the combo bracket, placed in the bracket's own box.</summary>
+        private static VisualElement LinkPart(float x, float y, float width, float height)
+        {
+            var part = new VisualElement { pickingMode = PickingMode.Ignore };
+            part.AddToClassList(LINK_PART_CLASS);
+            part.style.left = x;
+            part.style.top = y;
+            part.style.width = width;
+            part.style.height = height;
+            return part;
         }
 
         /// <summary>The triple's dice turn edge-on, show the raised units in a burst, hold, and turn back with a pop while the tray shakes.</summary>

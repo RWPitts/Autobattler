@@ -1,36 +1,53 @@
-/* The Recruit dice, in the prep row: 3 dice (a cream face with a frame tinted by the unit's tier), each with a Hold
-   tag on its bottom edge, the pips of the rolls left, Rethrow and Pass. The gear shop and Buy XP come after them (Prep.uss). Width: 3 x 178 + 164 + 2 x 148 = 994 px. */
+/* The Recruit dice, in a wooden tray on the left of prep (x 24-612, y 160-620 on 1920x1080): 3 dice (a cream face
+   with a frame tinted by the unit's tier) resting at spread-out spots on the felt, each with a soft shadow. Under the
+   tray (y 632-752) a row of the 3 Hold tags, the pips of the rolls left, Rethrow and Pass.
+   Width of that row: 3 x (82 + 6) + 112 + 6 + 2 x 100 + 6 = 588 px. */
 
 .dice-tray {
-    flex-direction: row;
-    align-items: center;
+    position: absolute;
+    left: 24px;
+    top: 160px;
+    width: 588px;
+    height: 592px;
 }
 
-.dice-tray-rim {
+/* The wood rim and felt: one 9-sliced picture (its borders are set in the import). */
+.dice-box {
     position: absolute;
-    left: -10px;
-    top: -11px;
-    width: 538px;
-    height: 199px;
-    border-width: 3px;
-    border-top-color: #ad7a40;
-    border-right-color: #68432e;
-    border-bottom-color: #382336;
-    border-left-color: #68432e;
-    border-radius: 20px;
-    background-color: #5c3428;
+    left: 0;
+    top: 0;
+    width: 588px;
+    height: 460px;
+    background-image: url("../../Art/UI/Dice/Temp_DiceTray.png#Temp_DiceTray");
 }
 
-.dice-tray-felt {
+/* The felt, 552 x 424: the dice's rest spots (DiceRestPattern) count from its top-left corner. */
+.dice-felt {
     position: absolute;
-    left: 6px;
-    right: 6px;
-    top: 6px;
-    bottom: 6px;
-    border-width: 2px;
-    border-color: #b3834b;
-    border-radius: 12px;
-    background-color: #292637;
+    left: 18px;
+    top: 18px;
+    right: 18px;
+    bottom: 18px;
+}
+
+/* A die, its shadow and its lock badge, placed (and tilted) on the felt by DiceTrayView. */
+.die-slot {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+}
+
+.die-shadow {
+    position: absolute;
+    left: 8px;
+    top: 112px;
+    width: 124px;
+    height: 52px;
+    background-image: url("../../Art/UI/Dice/Temp_DieShadow.png");
+}
+
+.die-slot--empty .die-shadow {
+    display: none;
 }
 
 .die-slot--held .die {
@@ -38,25 +55,19 @@
     background-color: #f6ddb0;
 }
 
-/* A die and its Hold tag. */
-.die-slot {
-    margin: 0 14px 0 0;
-    align-items: center;
-}
-
 /* A die: a unit card's cream face and ink frame, square. */
 .die {
-    width: 164px;
-    height: 164px;
+    width: 140px;
+    height: 140px;
     margin: 0;
-    padding: 0 10px 6px 10px;
+    padding: 0 8px 5px 8px;
     align-items: center;
     justify-content: flex-start;
     background-color: var(--cream);
     border-width: 3px;
-    border-bottom-width: 7px;
+    border-bottom-width: 6px;
     border-color: var(--ink);
-    border-radius: 14px;
+    border-radius: 12px;
     transition-property: background-color, translate, border-bottom-width;
     transition-duration: 0.12s, 0.08s, 0.08s;
 }
@@ -73,28 +84,39 @@
 
 .die .class-band {
     align-self: stretch;
+    height: 10px;
+    margin: 0 -8px 3px -8px;
+    border-top-left-radius: 9px;
+    border-top-right-radius: 9px;
 }
 
 .die-icon {
-    width: 76px;
-    height: 76px;
-    margin-top: 6px;
+    width: 64px;
+    height: 64px;
+    margin-top: 5px;
 }
 
 .die-name {
-    font-size: 22px;
+    font-size: 19px;
     color: var(--ink);
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
 }
 
+.die .die-badge {
+    top: 15px;
+    right: 10px;
+    width: 29px;
+    height: 29px;
+}
+
 /* The die's frame and corner dots, tinted by the unit's tier. */
 .die-frame {
     position: absolute;
-    left: 4px;
-    top: 4px;
-    right: 4px;
-    bottom: 4px;
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
     background-image: url("../../Art/UI/Dice/Temp_DieFrame.png");
 }
 
@@ -115,7 +137,7 @@
 .die--empty:active {
     background-color: rgba(42, 39, 73, 0.6);
     border-color: rgba(26, 20, 38, 0.6);
-    border-bottom-width: 7px;
+    border-bottom-width: 6px;
     translate: 0 0;
 }
 
@@ -133,22 +155,67 @@
     background-color: rgb(255, 236, 190);
 }
 
-/* Hold: a small tag over the die's bottom edge; gold while held, dimmed when the die can't be held now. */
-.die-lock {
+/* A held die's lock badge: a gold disc with a padlock on the die's top-right corner. */
+.die-held {
+    display: none;
     position: absolute;
-    bottom: -14px;
-    width: 96px;
-    height: 30px;
-    margin: 0;
-    padding: 0;
-    font-size: 18px;
+    top: -10px;
+    right: -10px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--gold);
+    background-image: url("../../Art/UI/Dice/Temp_DieLock.png");
+    -unity-background-image-tint-color: var(--ink);
+    -unity-background-scale-mode: scale-to-fit;
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 20px;
+}
+
+.die-slot--held .die-held {
+    display: flex;
+}
+
+/* The row under the tray: Hold tags, rolls left, Rethrow and Pass. */
+.dice-controls {
+    position: absolute;
+    left: 0;
+    top: 472px;
+    width: 588px;
+    height: 120px;
+    flex-direction: row;
+    align-items: center;
+}
+
+/* Hold: a tag per die in the die's order, with a band in its unit's class colour; gold while held, dimmed when the
+   die can't be held now, hidden while its die shows nothing. */
+.die-lock {
+    width: 82px;
+    height: 64px;
+    margin: 0 6px 0 0;
+    padding: 8px 0 0 0;
+    overflow: hidden;
+    font-size: 22px;
     color: var(--cream);
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
     background-color: var(--button);
     border-width: 2px;
+    border-bottom-width: 5px;
     border-color: var(--ink);
-    border-radius: 8px;
+    border-radius: 10px;
+}
+
+.die-lock .die-lock__band {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 9px;
+    margin: 0;
+    border-bottom-width: 2px;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
 }
 
 .die-lock:hover {
@@ -172,8 +239,8 @@
 
 /* The rolls left: a pip for each roll of this prep, the used ones dimmed, and a line under them. */
 .dice-rolls {
-    width: 150px;
-    margin-right: 14px;
+    width: 112px;
+    margin-right: 6px;
     flex-direction: column;
     align-items: center;
     justify-content: center;
@@ -200,22 +267,40 @@
 }
 
 .dice-rolls-label {
-    font-size: 22px;
+    font-size: 20px;
     color: var(--cream);
     -unity-font-definition: var(--font-title);
     -unity-text-align: middle-center;
     white-space: normal;
 }
 
-/* The throw as a show, drawn in the effects layer: a gold bracket over the dice of a pair or a triple, the callout
-   above it, and the "+1 rank" tag that rides with a combo's claimed unit to the bench. */
-.dice-link {
-    border-top-width: 4px;
-    border-left-width: 4px;
-    border-right-width: 4px;
-    border-color: var(--gold);
-    border-top-left-radius: 6px;
-    border-top-right-radius: 6px;
+/* Rethrow and Pass: the shop's buttons, sized to the row. */
+.dice-controls .dice-button {
+    width: 100px;
+    height: 110px;
+    margin: 0 6px 0 0;
+}
+
+.dice-controls #pass-button {
+    margin-right: 0;
+}
+
+.dice-controls .dice-button .shop-button-title {
+    font-size: 24px;
+}
+
+.dice-controls .dice-button .shop-button-sub {
+    margin-top: 4px;
+    font-size: 22px;
+}
+
+/* The throw as a show, drawn in the effects layer: a gold bracket over the dice of a pair or a triple (a bar with a
+   leg down to each die), the callout above it, and the "+1 rank" tag that rides with a combo's claimed unit to the
+   bench. */
+.dice-link__part {
+    position: absolute;
+    background-color: var(--gold);
+    border-radius: 2px;
 }
 
 .dice-callout,

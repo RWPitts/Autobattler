@@ -5,9 +5,11 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The traits panel on the prep screen (Prep.uxml's traits-panel): one row per trait on the board with its colour,
-    /// name, count and a chip per breakpoint, and the hover box for the row under the pointer. When a trait reaches a
-    /// new breakpoint after a prep change, its row swells, the new chip pops and glows, and a chime plays.
+    /// The traits strip above the board on the prep screen (Prep.uxml's traits-panel): one chip per trait on the board
+    /// with its colour, name (shortened with "..." when the strip is full), count and its next breakpoint (the top one,
+    /// gold, once all are reached), and the hover box under the chip under the pointer, which lists every breakpoint.
+    /// When a trait reaches a new breakpoint after a prep change, its chip swells, its breakpoint pops and glows, and a
+    /// chime plays.
     /// </summary>
     public sealed class TraitsPanel
     {
@@ -79,7 +81,7 @@ namespace Autobattler
                 lastReached.TryGetValue(row.Trait, out int before);
                 if (primed && celebrate && row.ReachedCount > before)
                 {
-                    Celebrate(shownRows[row.Trait].Row, row.ReachedCount - 1);
+                    Celebrate(shownRows[row.Trait].Row);
                     celebrated = true;
                 }
             }
@@ -137,23 +139,34 @@ namespace Autobattler
 
             var chips = new VisualElement { pickingMode = PickingMode.Ignore };
             chips.AddToClassList(CHIPS_CLASS);
-            for (int i = 0; i < data.States.Count; i++)
-            {
-                Label chip = NewLabel(data.Trait.Breakpoint(i).ToString(), CHIP_CLASS);
-                chip.AddToClassList(chipStateClasses[data.States[i]]);
-                chips.Add(chip);
-            }
-
+            int shown = NextBreakpoint(data);
+            Label chip = NewLabel(data.Trait.Breakpoint(shown).ToString(), CHIP_CLASS);
+            chip.AddToClassList(chipStateClasses[data.States[shown]]);
+            chips.Add(chip);
             row.Add(chips);
             row.RegisterCallback<PointerEnterEvent>(_ => hoverBox.Show(data, row));
             row.RegisterCallback<PointerLeaveEvent>(_ => hoverBox.Hide());
             return row;
         }
 
-        private void Celebrate(VisualElement row, int chipIndex)
+        /// <summary>The breakpoint a trait's chip shows: the first one not reached yet, or the top one once all are reached.</summary>
+        private static int NextBreakpoint(TraitRow data)
+        {
+            for (int i = 0; i < data.States.Count; i++)
+            {
+                if (data.States[i] != BreakpointState.Reached)
+                {
+                    return i;
+                }
+            }
+
+            return data.States.Count - 1;
+        }
+
+        private void Celebrate(VisualElement row)
         {
             PanelMotion.Pulse(row, settings.RowPulseSeconds, settings.RowPulseScale);
-            VisualElement chip = row.Q(className: CHIPS_CLASS)[chipIndex];
+            VisualElement chip = row.Q(className: CHIPS_CLASS)[0];
             chip.AddToClassList(CHIP_GLOW_CLASS);
             PanelMotion.Pop(chip, settings.ChipPopSeconds, settings.ChipPopOvershoot);
             PanelTween.Run(chip, settings.ChipGlowSeconds, _ => { }, () => chip.RemoveFromClassList(CHIP_GLOW_CLASS));
