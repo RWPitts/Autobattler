@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.5)
+# Game Design Document: Shattered Realms (v5.6)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -504,6 +504,11 @@ rewritten)
      centred. In the throw, each free die flies in high from the tray's top-right edge (drawn bigger, its shadow further
      away), bounces off the walls 1-3 times as it slows, and settles on its rest spot; each bounce clacks and puffs
      dust.
+
+**v5.6** (2026-12-11: the fight camera)
+
+155. **Fight camera:** the fight no longer leaves most of the screen empty: the camera eases in on the board when the
+     fight starts and back out when prep returns (see 4.1).
 
 ## 1. Core design pillars and modes
 
@@ -1296,6 +1301,9 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 
 - **One screen:** prep and combat share this screen. During prep, the enemy half shows the team you'll fight next.
   On FIGHT, units fight where they were placed; afterwards they return to their prep spots.
+- **Fight camera:** prep's panels hide during the fight, so the camera eases in (about 0.5 s) to frame just the board
+  with a small margin, fitted to the screen's shape; it stays in through the result and the Fallen step and eases back
+  out to the prep framing when prep shows again. Only the speed buttons stay on screen during the fight.
 - **Board size and dice odds** come from the Act (see "The run across 9 Acts"); the top bar shows the units placed
   out of the board size. There is no party level and no XP button.
 - **First-target preview:** hovering any unit (yours or the enemy's) draws a line to the unit it will attack first.
