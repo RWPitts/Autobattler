@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.3)
+# Game Design Document: Shattered Realms (v5.4)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -482,6 +482,15 @@ rewritten)
      with Act 2 (step 6b), since today the Act 1 boss ends the run; an event's face is Wild, Echo or Big Training,
      since an event has no class pick.
 
+**v5.4** (2026-12-11: the party menu's details, settled for step 5l)
+
+153. **Party menu details:** the menu is a tab bar on the map (Units & Gear, Dice), Units & Gear open by default and
+     unchanged from today's map party; the Dice tab dims the map (no stop can be picked while it is open; clicking the
+     dimmed map or Esc returns to Units & Gear) and shows the 3 dice as unfolded die nets with the spare faces below;
+     faces are dragged between spares and dice and between any two die faces (within a die or across dice), every move
+     a swap, within the Gold and Gear limit of each die; the Dice tab shows a badge with the spare faces earned since
+     it was last opened (not saved).
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -575,10 +584,19 @@ Claiming any face uses up the roll. Faces of one kind pair too; any triple keeps
 - **Gold and Gear together:** a die holds at most 2 of them; the rest wait in the spare faces.
 
 **Spare faces and the Dice tab.** Every earned face goes to the player's spare faces. On the map, the party menu's Dice
-tab (see "The Act map") shows the 3 dice laid flat with all 18 faces, and the spare faces. Dragging a face onto a die
-face places it there, and the face it replaces goes to the spares. Faces move freely, like gear, at no cost, so the
-dice can be retuned before a known enemy; only earned faces exist, so supply is the only limit. The dice change only
-on the map, never during prep.
+tab (see "The Act map") shows the 3 dice laid flat, each as an unfolded die net (a cross of its 6 faces), and below
+them the spare faces in a wrapping row (with none, a line says where faces come from). Hovering a face shows its name
+and what it does when it lands. Every move is a swap, by drag: a spare dropped on a die face takes its place and the
+replaced face goes to the spares (a die face dropped on a spare does the same), and a die face dropped on another die
+face, on the same die or another, swaps the two. A move that would put more than 2 Gold and Gear faces on a die is
+refused. Faces move freely, like gear, at no cost, so the dice can be retuned before a known enemy; only earned faces
+exist, so supply is the only limit. The dice change only on the map, never during prep.
+
+- **Feel (3 channels):** a picked-up face lifts and a ghost follows the pointer, the faces it can go on glow and the one
+  under the pointer lights; a drop lands with a squash-pop and a small burst in the face's colour (the lock click),
+  and the face it replaced flies in an arc to the spares (or the other die face) and pops in (the gear-off clink); a
+  refused drop shakes the die, the ghost glides back, the error sound plays and a toast says why.
+- **New faces:** the Dice tab's badge counts the spare faces earned since the tab was last opened; it is not saved.
 
 - **Where earned faces come from:** camps (a class face of the player's choice), elites (one card of the reward pick
   is a random earned face), the merchant (2 at 6 gold each), the blacksmith's Gild (a plain class face on a die
@@ -977,11 +995,14 @@ All numbers are placeholders until the QA pass (item 72).
   Stops sit loosely along winding roads, so floors never show as rows; the player never sees floor numbers or the word
   "floor" (the top bar shows the stops left to the boss). Floors stay the rules' unit: gold, elite pools and enemy
   levels still follow them.
-- **The party menu:** between stops the player opens one menu on the map, with two tabs:
-  - **Units & Gear:** change gear (equip, unequip and move pieces between units, the bench and the Armory), and train
-    and release units, without waiting for the next prep. It shows the unit list (section 4.1), the bench and the
-    Armory.
-  - **Dice:** the 3 dice laid flat and the spare faces; faces move freely (see "Spare faces and the Dice tab").
+- **The party menu:** between stops a tab bar at the top right of the map, above the unit list, switches the party
+  menu between two tabs:
+  - **Units & Gear** (open by default): change gear (equip, unequip and move pieces between units, the bench and the
+    Armory), and train and release units, without waiting for the next prep. It shows the unit list (section 4.1),
+    the bench and the Armory over the map, where stops are picked as usual.
+  - **Dice:** dims the map and hides the party's strips for the 3 dice laid flat and the spare faces; faces move
+    freely (see "Spare faces and the Dice tab"). No stop can be picked while it is open; clicking the dimmed map or
+    Esc returns to Units & Gear.
   Promotions still wait for prep, where the next enemy is shown, and bringing units back stays on the Fallen screen
   right after a fight.
 - **Stop types:**
@@ -1540,8 +1561,13 @@ own yes; balance tests stay `[Explicit]` until QA.
      spares; the random face kinds; the face placer and the carve removed for one class picker; the save (version 18).
      Until 5l, spare faces gather but can't be placed. Tests: the spares, each source and the save.
    - The Act boss's face pick moved to step 6b.
-5l. **The party menu** (v5.0, item 137): the map menu with the Units & Gear tab (today's map actions) and the Dice tab
-    (faces moving freely between the dice and the spares), with 3-channel feedback (sight, sound, motion).
+5l. **The party menu** (v5.0, item 137, details in item 153), in 2 hand-offs on Sonnet 5.5 high, each started with its
+    own yes:
+   - **5l.1 Rules and screen:** swapping any two die faces (`DiceTray`, `RunState`, saved), the tab bar, the Dice
+     tab's die nets and spares, dragging faces with a plain ghost and a refusal toast, Esc and the dimmed map, the
+     `Text.csv` lines. Tests: the swaps, the Gold and Gear limit, map only and the save.
+   - **5l.2 Feel and play-check:** the 3-channel feedback (lift, glow, squash-pop, burst, the replaced face's flight,
+     the shake, the sounds) on `DiceTabFeedbackSettings`, the new-faces badge, hover lines, then a play-check.
 5m. **The Dice Tray** (v5.0, item 138): the tray on the left of prep, the physical throw, the traits strip above the
     grid, `Temp_` tray and dice art, the timings on `DiceFeedbackSettings`. Then a play-check with the user.
 5n. **Gear shop and slots** (v5.0, items 129 and 139): 3 cards, the new prices, slots opening at levels 8 and 17, the
