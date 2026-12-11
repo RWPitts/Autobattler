@@ -42,6 +42,19 @@
             <ui:Instance template="UnitCard" class="party-layer" picking-mode="Ignore" />
             <ui:Instance template="DragGhost" class="party-layer" picking-mode="Ignore" />
             <ui:Instance template="GearDrag" class="party-layer" picking-mode="Ignore" />
+            <ui:VisualElement name="dice-tab" class="overlay dice-tab">
+                <ui:VisualElement class="panel-card dice-tab-card">
+                    <ui:Label name="dice-tab-hint" class="carve-label" picking-mode="Ignore" />
+                    <ui:VisualElement name="dice-tab-dice" class="dice-tab-dice" picking-mode="Ignore" />
+                    <ui:Label name="dice-tab-spares-title" class="army-title dice-tab-spares-title" picking-mode="Ignore" />
+                    <ui:VisualElement name="dice-tab-spares" class="dice-tab-spares" picking-mode="Ignore" />
+                    <ui:Label name="dice-tab-empty" class="panel-text dice-tab-empty" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="party-tabs" class="party-tabs">
+                <ui:Button name="party-tab-units" class="party-tab" />
+                <ui:Button name="party-tab-dice" class="party-tab party-tab--dice" />
+            </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="event-panel" class="overlay">
             <ui:VisualElement class="panel-card event-card">

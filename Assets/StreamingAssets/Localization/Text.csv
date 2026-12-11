@@ -171,6 +171,12 @@ faces.added,{0} face added to your spare faces
 faces.added_many,{0} {1} faces added to your spare faces
 faces.gilded_card_title,Choose the class of your Gilded face
 faces.gilded_path_title,Gilded Path: choose the class of a Gilded face ({0} left)
+party.tab.units,Units & Gear
+party.tab.dice,Dice
+dice_tab.hint,Drag a face onto another to swap them
+dice_tab.spares,Spare faces
+dice_tab.empty,"No spare faces yet: camps, elites, the merchant and events give them."
+dice_tab.error.gold_gear,A die holds at most {0} Gold and Gear faces
 camp.forge,Forge
 camp.forge_desc,Add a gear slot to one unit (up to {0})
 camp.forge_pick,Choose a unit to get a gear slot

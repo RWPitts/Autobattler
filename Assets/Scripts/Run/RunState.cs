@@ -746,6 +746,36 @@ namespace Autobattler.Run
             return RunResult.Ok;
         }
 
+        /// <summary>Whether <see cref="SwapFaces"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public RunResult CheckSwapFaces(int a, int b)
+        {
+            if (Phase != RunPhase.ChooseStop)
+            {
+                return RunResult.WrongPhase;
+            }
+
+            return Prep.Dice.CanSwapFaces(a, b) ? RunResult.Ok : RunResult.InvalidChoice;
+        }
+
+        /// <summary>
+        /// On the map: swaps two tray faces (0 to 17), on one die or two (<see cref="DiceTray.SwapFaces"/>). Free, and saved
+        /// at once. Never in prep.
+        /// </summary>
+        public RunResult SwapFaces(int a, int b)
+        {
+            RunResult check = CheckSwapFaces(a, b);
+            if (check != RunResult.Ok)
+            {
+                return check;
+            }
+
+            Prep.Dice.SwapFaces(a, b, Prep.Act);
+            Prep.NotifyUnitsChanged();
+            Changed();
+            OnSavePoint?.Invoke();
+            return RunResult.Ok;
+        }
+
         /// <summary>Takes nothing from an elite reward and returns to the map.</summary>
         public RunResult SkipReward()
         {

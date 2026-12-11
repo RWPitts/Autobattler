@@ -220,6 +220,43 @@ namespace Autobattler.Run
             ThrowOrClear(act);
         }
 
+        /// <summary>
+        /// Whether two tray faces (0 to 17), on one die or two, can swap places: two different faces, and each die ends with
+        /// at most <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/> Gold and Gear faces (a swap within one die never changes that).
+        /// </summary>
+        public bool CanSwapFaces(int a, int b)
+        {
+            if (a == b || a < 0 || a >= FACE_COUNT || b < 0 || b >= FACE_COUNT)
+            {
+                return false;
+            }
+
+            int dieA = a / RunRules.DIE_FACES;
+            int dieB = b / RunRules.DIE_FACES;
+            if (dieA == dieB)
+            {
+                return true;
+            }
+
+            int shift = (FaceOf(b).IsGoldOrGear ? 1 : 0) - (FaceOf(a).IsGoldOrGear ? 1 : 0);
+            return dice[dieA].GoldOrGearCount() + shift <= RunRules.GOLD_GEAR_FACES_PER_DIE
+                && dice[dieB].GoldOrGearCount() - shift <= RunRules.GOLD_GEAR_FACES_PER_DIE;
+        }
+
+        /// <summary>Swaps two tray faces (<see cref="CanSwapFaces"/> must hold). Any throw left this prep is thrown again, all 3 dice, with the new faces.</summary>
+        internal void SwapFaces(int a, int b, int act)
+        {
+            if (!CanSwapFaces(a, b))
+            {
+                throw new ArgumentException("Face " + a + " cannot swap with face " + b + ".");
+            }
+
+            DieFace faceA = FaceOf(a);
+            SetFace(a, FaceOf(b));
+            SetFace(b, faceA);
+            ThrowOrClear(act);
+        }
+
         /// <summary>Adds a face to the spare faces, last.</summary>
         internal void AddSpare(DieFace face)
         {

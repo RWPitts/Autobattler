@@ -78,6 +78,8 @@ namespace Autobattler
         private BoonPanel boonPanel;
         private EndScreen endScreen;
         private MapPartyPanel partyPanel;
+        private PartyTabs partyTabs;
+        private MapDiceTab diceTab;
         private bool isArriving;
         private float holdUntil;
 
@@ -113,6 +115,9 @@ namespace Autobattler
             boonPanel = new BoonPanel(root, feedback, Hold, topBar.Picks);
             endScreen = new EndScreen(root, effects, sounds, endFeedback, BackToStart);
             partyPanel = new MapPartyPanel(documentRoot, mapScreen, () => run, CanChangeParty, content, map.PlayerColor, toast, effects, sounds, party);
+            diceTab = new MapDiceTab(mapScreen, menus.Layers, () => run, toast, sounds);
+            diceTab.OnClosed += HandleDiceTabClosed;
+            partyTabs = new PartyTabs(mapScreen, diceTab.Close, OpenDiceTab);
 
             menus.Attach(this);
             Bind(session.Active);
@@ -176,7 +181,36 @@ namespace Autobattler
         /// <summary>The party can be changed while the player picks the next stop, and not during the walk to the chosen one.</summary>
         private bool CanChangeParty()
         {
-            return run != null && run.Phase == RunPhase.ChooseStop && run.GildedPathLeft == 0 && !isArriving;
+            return IsPartyShown() && !isArriving;
+        }
+
+        /// <summary>The party menu shows while the player picks the next stop with no panel over the map.</summary>
+        private bool IsPartyShown()
+        {
+            return run != null && run.Phase == RunPhase.ChooseStop && run.GildedPathLeft == 0;
+        }
+
+        /// <summary>The Dice tab: the map dims, the party's strips step aside and no stop can be picked until it closes.</summary>
+        private void OpenDiceTab()
+        {
+            if (diceTab.IsOpen || !CanChangeParty())
+            {
+                return;
+            }
+
+            partyPanel.SetVisible(false);
+            preview.Hide();
+            mapView.IsInputOpen = false;
+            partyTabs.ShowSelected(true);
+            diceTab.Open();
+        }
+
+        /// <summary>Back to Units &amp; Gear: the party's strips come back and stops can be picked again.</summary>
+        private void HandleDiceTabClosed()
+        {
+            partyTabs.ShowSelected(false);
+            mapView.IsInputOpen = !isArriving;
+            partyPanel.SetVisible(IsPartyShown());
         }
 
         bool IGameMenuHost.CanPause => run != null && run.Phase != RunPhase.Over;
@@ -226,6 +260,7 @@ namespace Autobattler
             topBar.Refresh(run);
             mapView.Refresh();
             partyPanel.Refresh();
+            diceTab.Refresh();
             RequestRoute();
         }
 
@@ -262,6 +297,11 @@ namespace Autobattler
             }
 
             HideAll();
+            if (!IsPartyShown())
+            {
+                diceTab.Close();
+            }
+
             if (run == null)
             {
                 startScreen.Show(session.CheckSave());
@@ -278,7 +318,9 @@ namespace Autobattler
             mapScreen.style.display = DisplayStyle.Flex;
             bool isPanelOpen = run.Phase != RunPhase.ChooseStop || run.GildedPathLeft > 0;
             mapScreen.EnableInClassList(PANEL_OPEN_CLASS, isPanelOpen);
-            partyPanel.SetVisible(!isPanelOpen);
+            partyPanel.SetVisible(!isPanelOpen && !diceTab.IsOpen);
+            partyTabs.SetVisible(!isPanelOpen);
+            partyTabs.ShowSelected(diceTab.IsOpen);
             if (isPanelOpen)
             {
                 preview.Hide();
@@ -331,6 +373,7 @@ namespace Autobattler
             boonPanel.Hide();
             topBar.SetVisible(false);
             partyPanel.SetVisible(false);
+            partyTabs.SetVisible(false);
             mapScreen.style.display = DisplayStyle.None;
             hintMain.text = string.Empty;
             hintSub.text = string.Empty;
