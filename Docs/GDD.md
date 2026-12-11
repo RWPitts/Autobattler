@@ -1589,7 +1589,7 @@ own yes; balance tests stay `[Explicit]` until QA.
      Rethrow and Pass under it; the traits strip above the grid; the threat box, board labels, "Show targets", leader
      and boons and the gear shop row moved; `Temp_DiceTray` and `Temp_DieShadow` art. The in-place tumble still plays.
    - **5m.2 The physical throw:** `DiceThrowPath` (the flight from the tray's edge, wall bounces, slowing, settling on
-     the rest spot), the shadows, the clack (`SoundCue.DiceClack`, `Temp_`) and dust on each bounce, the last landing's
+     the rest spot), the shadows, one roll sound per throw (`SoundCue.DiceRoll`, `Audio/DiceRoll.mp3`), dust on each bounce, the last landing's
      shake, the timings on `DiceFeedbackSettings`. Tests: the path stays inside the walls, ends on its spot, and is the
      same from the same seed. Then a play-check with the user, which sets the throw's length.
 5n. **Gear shop and slots** (v5.0, items 129 and 139): 3 cards, the new prices, slots opening at levels 8 and 17, the

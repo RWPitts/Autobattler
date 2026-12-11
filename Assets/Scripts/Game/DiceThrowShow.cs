@@ -7,8 +7,8 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// A Recruit throw played as a show. The free dice are thrown into the tray one by one: each clacks and puffs a
-    /// little dust at every wall it hits, and puffs dust as it lands; when the last one could still make a pair or a
+    /// A Recruit throw played as a show. One rolling sound plays as the free dice are thrown into the tray one by one:
+    /// each puffs a little dust at every wall it hits, and puffs dust as it lands; when the last one could still make a pair or a
     /// triple it flies longer; a Wild die's star flashes as it lands; the box gives a small shake as the last die lands.
     /// Once all have landed the combo is revealed: the matching dice glow and swell under a gold bracket with a "Pair!"
     /// or "Triple!" callout and a chime. A triple's dice first show their units as thrown, then flip edge-on, turn into
@@ -71,6 +71,7 @@ namespace Autobattler
                 return;
             }
 
+            sounds.Play(SoundCue.DiceRoll);
             for (int i = 0; i < free.Count; i++)
             {
                 int die = free[i];
@@ -90,10 +91,9 @@ namespace Autobattler
             }
         }
 
-        /// <summary>A thrown die hit a wall: a clack and a little dust where it hit.</summary>
+        /// <summary>A thrown die hit a wall: a little dust where it hit.</summary>
         private void Bounced(Vector2 point)
         {
-            sounds.Play(SoundCue.DiceClack);
             effects.Burst(point, settings.DustColor, settings.BounceDustCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
         }
 

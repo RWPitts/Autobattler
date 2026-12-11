@@ -89,8 +89,8 @@ namespace Autobattler
         // Capstones: a bright rising chime when a unit's capstone acts.
         CapstoneFired,
 
-        // A thrown Recruit die knocking against the tray's wooden wall.
-        DiceClack
+        // The Recruit dice rolling into the tray, once per throw.
+        DiceRoll
     }
 
     /// <summary>
