@@ -8641,6 +8641,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2099426455}
   - component: {fileID: 2099426454}
+  - component: {fileID: 2099426456}
   m_Layer: 0
   m_Name: Effects
   m_TagString: Untagged
@@ -8666,6 +8667,7 @@ MonoBehaviour:
   bursts: {fileID: 1172665576}
   rings: {fileID: 1137584290}
   player: {fileID: 812471836}
+  traps: {fileID: 2099426456}
   hitStopSeconds: 0.04
   critShakeStrength: 0.05
   deathShakeStrength: 0.09
@@ -8676,6 +8678,7 @@ MonoBehaviour:
   healColor: {r: 0.4, g: 1, b: 0.5, a: 1}
   stunColor: {r: 1, g: 0.95, b: 0.4, a: 1}
   rootColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  tauntColor: {r: 1, g: 0.2, b: 0.15, a: 1}
   shieldColor: {r: 0.45, g: 0.85, b: 1, a: 1}
   guardColor: {r: 1, g: 0.85, b: 0.45, a: 1}
   wardColor: {r: 1, g: 0.95, b: 0.7, a: 1}
@@ -8706,6 +8709,7 @@ MonoBehaviour:
   capstoneColor: {r: 1, g: 0.8, b: 0.2, a: 1}
   capstoneShakeStrength: 0.05
   capstoneCalloutSeconds: 4
+  trapShakeStrength: 0.03
 --- !u!4 &2099426455
 Transform:
   m_ObjectHideFlags: 0
@@ -8725,6 +8729,23 @@ Transform:
   - {fileID: 1172665573}
   m_Father: {fileID: 1911225617}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2099426456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2099426453}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa89ab29e58a115418d019ea0c1975c3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Autobattler.Game::Autobattler.TrapMarkers
+  trapSprite: {fileID: 21300000, guid: 8cffefbfe21e36644ac8ac3a265e1ba1, type: 3}
+  size: 0.45
+  offset: {x: 0, y: -0.25}
+  opacity: 0.9
+  behindSteps: 4
 --- !u!1 &2106355195
 GameObject:
   m_ObjectHideFlags: 0

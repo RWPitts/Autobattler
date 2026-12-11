@@ -29,6 +29,7 @@ namespace Autobattler
         private readonly CapstoneCatalogAsset capstones;
         private readonly CapstoneTellThrottle calloutThrottle;
         private readonly Dictionary<int, BattleEvent> tellsWaitingForHit = new Dictionary<int, BattleEvent>();
+        private readonly Dictionary<int, Cell> trapsWaitingForArrival = new Dictionary<int, Cell>();
         private int nextEvent;
         private int suddenDeathTick = -1;
 
@@ -167,6 +168,19 @@ namespace Autobattler
                 case BattleEventType.CapstoneFired:
                     HandleCapstoneFired(battleEvent, time);
                     break;
+                case BattleEventType.Dominated:
+                    HandleDominated(battleEvent);
+                    break;
+                case BattleEventType.DominateEnded:
+                    views[battleEvent.UnitId].ShowOwnSide();
+                    effects.DominateEnded(views[battleEvent.UnitId]);
+                    break;
+                case BattleEventType.TrapSet:
+                    effects.TrapSet(battleEvent.To, views[battleEvent.UnitId].TeamColor);
+                    break;
+                case BattleEventType.TrapSprung:
+                    trapsWaitingForArrival[battleEvent.UnitId] = battleEvent.To;
+                    break;
                 case BattleEventType.FightEnded:
                     OnFightEnded?.Invoke();
                     break;
@@ -188,7 +202,10 @@ namespace Autobattler
             }
         }
 
-        /// <summary>A unit turns toward where it steps, charges or leaps; a pushed or swapped unit keeps its facing.</summary>
+        /// <summary>
+        /// A unit turns toward where it steps, charges, leaps or blinks; a pushed or swapped unit keeps its facing. A trap
+        /// it sprang on its new cell snaps shut as it gets there.
+        /// </summary>
         private void HandleMoved(BattleEvent battleEvent, float time)
         {
             UnitView view = views[battleEvent.UnitId];
@@ -196,6 +213,23 @@ namespace Autobattler
             if (!battleEvent.IsForced)
             {
                 view.FaceToward(destination);
+            }
+
+            ShowMove(battleEvent, view, destination, time);
+            if (trapsWaitingForArrival.TryGetValue(battleEvent.UnitId, out Cell trapCell) && trapCell == battleEvent.To)
+            {
+                trapsWaitingForArrival.Remove(battleEvent.UnitId);
+                float arrival = Mathf.Max(time, view.MoveEndsAt);
+                Schedule(arrival, () => effects.TrapSprung(trapCell));
+            }
+        }
+
+        private void ShowMove(BattleEvent battleEvent, UnitView view, Vector3 destination, float time)
+        {
+            if (battleEvent.IsTeleport)
+            {
+                ShowBlink(battleEvent, view, destination, time);
+                return;
             }
 
             int cellsCovered = Math.Max(Math.Abs(battleEvent.To.Column - battleEvent.From.Column), Math.Abs(battleEvent.To.Row - battleEvent.From.Row));
@@ -218,6 +252,28 @@ namespace Autobattler
             {
                 int moveInterval = result.Units[battleEvent.UnitId].Definition.MoveInterval;
                 view.SlideTo(destination, time, BattleTime.TickToSeconds(moveInterval));
+            }
+        }
+
+        /// <summary>A Blink: a puff where the unit shrinks out of sight, and another where it grows back in.</summary>
+        private void ShowBlink(BattleEvent battleEvent, UnitView view, Vector3 destination, float time)
+        {
+            Vector3 origin = BoardLayout.CellToWorld(battleEvent.From);
+            effects.BlinkPuff(view, origin, time);
+            view.BlinkTo(origin, destination, time);
+            float arrival = view.MoveEndsAt;
+            Schedule(arrival, () => effects.BlinkPuff(view, destination, arrival));
+        }
+
+        /// <summary>A unit fights for a Dominate Warlock's side: it takes that side's look, and the first time a burst and a hex aura; a refresh changes nothing.</summary>
+        private void HandleDominated(BattleEvent battleEvent)
+        {
+            UnitView unit = views[battleEvent.UnitId];
+            bool starts = !unit.IsDominated;
+            unit.ShowSideOf(views[battleEvent.OtherUnitId]);
+            if (starts)
+            {
+                effects.DominateStarted(unit);
             }
         }
 
@@ -544,7 +600,10 @@ namespace Autobattler
         private void HandleRegrew(BattleEvent battleEvent, float time)
         {
             UnitView druid = views[battleEvent.UnitId];
-            views[battleEvent.OtherUnitId].Die(time);
+            UnitView thornbush = views[battleEvent.OtherUnitId];
+            thornbush.Die(time);
+            effects.StopLoops(thornbush);
+            effects.StopLoops(druid);
             druid.ApplyToDisplay(battleEvent);
             druid.Regrow(BoardLayout.CellToWorld(battleEvent.To), time);
         }

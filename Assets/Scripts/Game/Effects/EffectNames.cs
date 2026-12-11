@@ -72,10 +72,16 @@ namespace Autobattler
         /// <summary>A gold flash on a unit whose big capstone acts.</summary>
         public const string CAPSTONE = "capstone";
 
+        /// <summary>A red ring that loops at the feet of a taunted unit while the taunt lasts.</summary>
+        public const string TAUNT = "taunt";
+
+        /// <summary>The impact where a Snares trap snaps shut on the unit that stepped on it.</summary>
+        public const string TRAP_SNAP = "hit_impact";
+
         /// <summary>Not a library entry: as a unit's ability projectile it means no projectile at all (empty keeps the arrow).</summary>
         public const string NO_PROJECTILE = "none";
 
         /// <summary>Every library entry above; the library must hold them all.</summary>
-        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH, CAPSTONE };
+        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH, CAPSTONE, TAUNT, TRAP_SNAP };
     }
 }

@@ -167,6 +167,13 @@ namespace Autobattler
         [SerializeField, Min(1f), Tooltip("How much bigger a growing unit gets before it settles to full size (1.15 is 15 percent).")]
         private float growOvershoot = 1.15f;
 
+        [Header("Blink")]
+        [SerializeField, Min(0.01f), Tooltip("Seconds a blinking unit takes to shrink out of sight on the cell it leaves, at 1x speed.")]
+        private float blinkOutSeconds = 0.12f;
+
+        [SerializeField, Min(0.01f), Tooltip("Seconds a blinking unit takes to grow back in on its new cell, at 1x speed.")]
+        private float blinkInSeconds = 0.25f;
+
         [Header("Status")]
         [SerializeField, Tooltip("The colour a stunned unit is tinted toward.")]
         private Color stunColor = new Color(0.5f, 0.5f, 0.5f, 1f);
@@ -192,6 +199,12 @@ namespace Autobattler
         [SerializeField, Range(0f, 1f), Tooltip("How far toward the poison colour a poisoned unit is tinted (1 is fully green).")]
         private float poisonTintAmount = 0.45f;
 
+        [SerializeField, Tooltip("The colour a cursed unit is tinted toward.")]
+        private Color curseColor = new Color(0.55f, 0.2f, 0.75f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward the curse colour a cursed unit is tinted (1 is fully purple).")]
+        private float curseTintAmount = 0.35f;
+
         [Header("Rage")]
         [SerializeField, Tooltip("The colour a raging unit is tinted toward.")]
         private Color rageColor = new Color(1f, 0.25f, 0.2f, 1f);
@@ -205,6 +218,7 @@ namespace Autobattler
         private int maxHp;
         private int maxMana;
         private Color teamColor;
+        private Color homeTeamColor;
         private Vector3 startPosition;
         private Vector3 bodyRestScale;
         private Vector3 bodyRestPosition;
@@ -217,8 +231,10 @@ namespace Autobattler
         private bool isFrozen;
         private bool isHexed;
         private bool isPoisoned;
+        private bool isCursed;
         private bool isRaging;
         private bool isRooted;
+        private bool isDominated;
         private bool isDying;
         private bool isFinished;
         private bool startsHidden;
@@ -229,6 +245,7 @@ namespace Autobattler
         private float moveStart;
         private float moveSeconds;
         private float moveArcHeight;
+        private bool moveSnaps;
 
         private TimedEffect lunge;
         private TimedEffect windUp;
@@ -238,6 +255,7 @@ namespace Autobattler
         private TimedEffect knockback;
         private TimedEffect dash;
         private TimedEffect grow;
+        private TimedEffect blinkOut;
         private Vector3 lungeDirection;
         private Vector3 knockbackDirection;
         private float spawnFacing = 1f;
@@ -266,7 +284,10 @@ namespace Autobattler
         /// <summary>Whether the unit is still standing on the board: not dying and not gone.</summary>
         public bool IsOnField => gameObject.activeInHierarchy && !isDying;
 
-        /// <summary>The playback time the unit's current slide or leap ends.</summary>
+        /// <summary>Whether the unit fights for another side right now (Dominate).</summary>
+        public bool IsDominated => isDominated;
+
+        /// <summary>The playback time the unit's current slide or leap ends, or a blinking unit appears on its new cell.</summary>
         public float MoveEndsAt => moveStart + moveSeconds;
 
         /// <summary>The time the unit lands from a leap; hits it deals before then wait for it.</summary>
@@ -279,6 +300,7 @@ namespace Autobattler
         public void Initialize(Sprite sprite, Color color, int rank, int maxHp, int maxMana, CharacterLook character = default, bool facesLeft = false, Sprite portraitSprite = null)
         {
             teamColor = color;
+            homeTeamColor = color;
             this.maxHp = maxHp;
             this.maxMana = maxMana;
             startPosition = transform.position;
@@ -397,10 +419,13 @@ namespace Autobattler
             isFrozen = false;
             isHexed = false;
             isPoisoned = false;
+            isCursed = false;
             isRaging = false;
             isRooted = false;
             isDying = false;
             isFinished = false;
+            isDominated = false;
+            teamColor = homeTeamColor;
             lunge.Cancel();
             windUp.Cancel();
             pulse.Cancel();
@@ -409,10 +434,12 @@ namespace Autobattler
             knockback.Cancel();
             dash.Cancel();
             grow.Cancel();
+            blinkOut.Cancel();
             AirborneUntil = float.NegativeInfinity;
             HitLandsAt = float.NegativeInfinity;
             moveFrom = moveTo = startPosition;
             moveSeconds = 0f;
+            moveSnaps = false;
             isMoving = false;
             facing = spawnFacing;
             actionTrack.Clear();
@@ -481,6 +508,7 @@ namespace Autobattler
             startPosition = position;
             moveFrom = moveTo = position;
             moveSeconds = 0f;
+            moveSnaps = false;
             transform.position = position;
             gameObject.SetActive(true);
             grow.Begin(startTime, growSeconds);
@@ -495,6 +523,7 @@ namespace Autobattler
             isFrozen = false;
             isHexed = false;
             isPoisoned = false;
+            isCursed = false;
             isRaging = false;
             isRooted = false;
             rootRing.enabled = false;
@@ -529,6 +558,39 @@ namespace Autobattler
             isMoving = true;
             PlayAnimation(WALK_STATE_ID);
             AirborneUntil = startTime + leapSeconds;
+        }
+
+        /// <summary>
+        /// A Blink: the unit shrinks out of sight on <paramref name="origin"/> (the cell it leaves, even when a step there
+        /// has not finished showing), then appears on <paramref name="destination"/> and grows back in. It is never in the
+        /// air; <see cref="MoveEndsAt"/> is the moment it appears.
+        /// </summary>
+        public void BlinkTo(Vector3 origin, Vector3 destination, float startTime)
+        {
+            StartMove(destination, startTime, blinkOutSeconds, 0f);
+            moveFrom = origin;
+            moveSnaps = true;
+            isMoving = false;
+            blinkOut.Begin(startTime, blinkOutSeconds);
+            grow.Begin(startTime + blinkOutSeconds, blinkInSeconds);
+        }
+
+        /// <summary>The unit fights for <paramref name="leader"/>'s side (Dominate): it takes that side's colour and faces that side's enemies.</summary>
+        public void ShowSideOf(UnitView leader)
+        {
+            teamColor = leader.homeTeamColor;
+            facing = leader.spawnFacing;
+            isDominated = true;
+            RefreshColor();
+        }
+
+        /// <summary>The unit fights for its own side again: its own colour, facing its own enemies.</summary>
+        public void ShowOwnSide()
+        {
+            teamColor = homeTeamColor;
+            facing = spawnFacing;
+            isDominated = false;
+            RefreshColor();
         }
 
         /// <summary>The squash that starts every attack, melee or ranged.</summary>
@@ -587,12 +649,14 @@ namespace Autobattler
                 case StatusKind.Hex:
                     isHexed = active;
                     break;
+                case StatusKind.Curse:
+                    isCursed = active;
+                    break;
                 case StatusKind.Wither:
                 case StatusKind.Haste:
                 case StatusKind.Chill:
                 case StatusKind.Charm:
                 case StatusKind.SpeedBurst:
-                case StatusKind.Curse:
                 case StatusKind.Stealth:
                 case StatusKind.ManaBlock:
                 case StatusKind.HoldOn:
@@ -629,6 +693,9 @@ namespace Autobattler
             isDying = true;
             deathStart = startTime;
             isMoving = false;
+            isDominated = false;
+            teamColor = homeTeamColor;
+            RefreshColor();
             PlayAnimation(deadStateId);
             rootRing.enabled = false;
             glow.enabled = false;
@@ -665,6 +732,7 @@ namespace Autobattler
             moveStart = startTime;
             moveSeconds = seconds;
             moveArcHeight = arcHeight;
+            moveSnaps = false;
         }
 
         private Vector3 DirectionTo(Vector3 position, Vector3 fallback)
@@ -681,6 +749,11 @@ namespace Autobattler
             }
 
             float progress = Mathf.Clamp01((now - moveStart) / moveSeconds);
+            if (moveSnaps)
+            {
+                return progress < 1f ? moveFrom : moveTo;
+            }
+
             Vector3 position = Vector3.Lerp(moveFrom, moveTo, progress);
             if (airborne)
             {
@@ -754,9 +827,15 @@ namespace Autobattler
             visualRoot.localPosition = bodyRestPosition + Vector3.down * bottomAnchorShift;
         }
 
-        /// <summary>1 at rest; while the unit grows it rises from a sliver to a little past full size and settles.</summary>
+        /// <summary>1 at rest; a blinking unit shrinks to a sliver; while the unit grows it rises from a sliver to a little past full size and settles.</summary>
         private float GrowthAt(float now)
         {
+            float shrink = blinkOut.Progress(now);
+            if (shrink >= 0f && shrink < 1f)
+            {
+                return Mathf.Lerp(1f, 0.1f, shrink);
+            }
+
             float progress = grow.Progress(now);
             if (progress < 0f)
             {
@@ -868,10 +947,11 @@ namespace Autobattler
             body.color = StatusTinted(teamColor);
         }
 
-        /// <summary><paramref name="color"/> tinted by every status the unit has (poison, hex, rage, freeze, stun).</summary>
+        /// <summary><paramref name="color"/> tinted by every status the unit has (poison, curse, hex, rage, freeze, stun).</summary>
         private Color StatusTinted(Color color)
         {
             color = isPoisoned ? Color.Lerp(color, poisonColor, poisonTintAmount) : color;
+            color = isCursed ? Color.Lerp(color, curseColor, curseTintAmount) : color;
             color = isHexed ? Color.Lerp(color, hexColor, hexTintAmount) : color;
             color = isRaging ? Color.Lerp(color, rageColor, rageTintAmount) : color;
             color = isFrozen ? Color.Lerp(color, freezeColor, freezeTintAmount) : color;

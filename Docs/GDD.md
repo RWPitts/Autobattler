@@ -1516,7 +1516,7 @@ own yes; balance tests stay `[Explicit]` until QA.
      ignoring protections). C1 (capstones in the fight; 10 capstones) done. C2a (Challenge, Snares, Assassin's Edge)
      done. C2b (Regrowth, Dominate, Curse Link) done. Then the tells: F1 (capstone events) done; F2 (the looks) in 2
      hand-offs: F2a (callouts, flash, sound and the showcase fight) done; F2b (Blink, Dominate, trap, taunt and curse
-     pictures) next, then a play-check with the user.
+     pictures) done; a play-check with the user next.
 5k. **Dice rework** (v5.0, items 131–136): the random starting faces, the Training and Big Training faces, earned faces
     going to the spare faces, Carve replaced by a class face of the player's choice, Gilded by class, the rising
     Rethrow, the boss's face pick, the save. Tests: each face, the start rules, the spares and the save.

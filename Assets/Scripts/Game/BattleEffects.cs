@@ -34,6 +34,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Plays the flipbook effects of the effect library: slashes, projectiles, impacts and status loops.")]
         private EffectPlayer player;
 
+        [SerializeField, Tooltip("Shows the Snares traps lying on the board.")]
+        private TrapMarkers traps;
+
         [Header("Crit and death")]
         [SerializeField, Min(0f), Tooltip("Real seconds the fight freezes on a crit and on a death. The same at every speed.")]
         private float hitStopSeconds = 0.04f;
@@ -65,6 +68,9 @@ namespace Autobattler
 
         [SerializeField, Tooltip("Burst colour when a unit is rooted.")]
         private Color rootColor = new Color(1f, 0.6f, 0.2f, 1f);
+
+        [SerializeField, Tooltip("Burst colour when a unit is taunted.")]
+        private Color tauntColor = new Color(1f, 0.2f, 0.15f, 1f);
 
         [Header("Protection")]
         [SerializeField, Tooltip("Burst colour when a unit is shielded, and when its shield takes a whole hit.")]
@@ -162,8 +168,12 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Playback seconds a unit with a frequent capstone (Eagle Eye, Bloodlust, Rampage, Curse Link, Assassin's Edge, Hallowed Ground) waits between two callouts and sounds. It still glints every time.")]
         private float capstoneCalloutSeconds = 4f;
 
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Snares trap snaps shut, in world units.")]
+        private float trapShakeStrength = 0.03f;
+
         private readonly Dictionary<(UnitView, StatusKind), int> statusLoops = new Dictionary<(UnitView, StatusKind), int>();
         private readonly Dictionary<UnitView, int> rageLoops = new Dictionary<UnitView, int>();
+        private readonly Dictionary<UnitView, int> dominateLoops = new Dictionary<UnitView, int>();
 
         /// <summary>Raised with the real seconds the playback clock should stand still.</summary>
         public event Action<float> OnHitStop;
@@ -422,6 +432,53 @@ namespace Autobattler
             }
         }
 
+        /// <summary>A unit starts to fight for a Dominate Warlock's side: a purple burst, the hex sound and a hex aura that follows it until it is free again.</summary>
+        public void DominateStarted(UnitView unit)
+        {
+            bursts.Emit(BurstKind.StatusApplied, unit.Position, hexColor);
+            sounds.Play(SoundCue.HexCast);
+            if (!dominateLoops.ContainsKey(unit))
+            {
+                int handle = player.Follow(EffectNames.HEX, unit);
+                if (handle != EffectPlayer.NO_HANDLE)
+                {
+                    dominateLoops[unit] = handle;
+                }
+            }
+        }
+
+        public void DominateEnded(UnitView unit)
+        {
+            if (dominateLoops.TryGetValue(unit, out int handle))
+            {
+                player.Stop(handle);
+                dominateLoops.Remove(unit);
+            }
+        }
+
+        /// <summary>A Blink: a puff where the unit vanishes, and another where it appears.</summary>
+        public void BlinkPuff(UnitView unit, Vector3 place, float startTime)
+        {
+            player.PlayAt(EffectNames.DASH_DUST, place, place, startTime, unit.TeamColor);
+        }
+
+        /// <summary>A Snares Ranger of team colour <paramref name="teamColor"/> set a trap on <paramref name="cell"/>: its marker lies there until it springs.</summary>
+        public void TrapSet(Cell cell, Color teamColor)
+        {
+            traps.Set(cell, teamColor);
+        }
+
+        /// <summary>A trap on <paramref name="cell"/> snaps shut on the unit that reached it: the marker goes, with an impact, dust, a thud and a small shake.</summary>
+        public void TrapSprung(Cell cell)
+        {
+            traps.Spring(cell);
+            Vector3 place = BoardLayout.CellToWorld(cell);
+            player.PlayNow(EffectNames.TRAP_SNAP, place);
+            bursts.Emit(BurstKind.Hit, place, dustColor);
+            sounds.Play(SoundCue.Thud);
+            shake.Shake(trapShakeStrength);
+        }
+
         /// <summary>A Raider starts its charge: a whoosh and a puff of dust where it leaves from.</summary>
         public void ChargeStarted(UnitView raider)
         {
@@ -520,12 +577,15 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Wither, haste, the trait statuses (chill, charm, speed burst, curse, stealth), mana block, Hold On and taunt have no look yet: they show nothing.</summary>
-        private static bool HasLook(StatusKind kind)
+        /// <summary>
+        /// Whether a status gets a burst, a sound and a loop. Wither, haste, the trait statuses (chill, charm, speed burst,
+        /// stealth), mana block and Hold On have no look yet; a curse only tints the unit (<see cref="UnitView.SetStatus"/>).
+        /// </summary>
+        public static bool HasLook(StatusKind kind)
         {
             return kind != StatusKind.Wither && kind != StatusKind.Haste && kind != StatusKind.Chill && kind != StatusKind.Charm
                 && kind != StatusKind.SpeedBurst && kind != StatusKind.Curse && kind != StatusKind.Stealth && kind != StatusKind.ManaBlock
-                && kind != StatusKind.HoldOn && kind != StatusKind.Taunt;
+                && kind != StatusKind.HoldOn;
         }
 
         private Color StatusColor(StatusKind kind)
@@ -538,6 +598,8 @@ namespace Autobattler
                     return freezeColor;
                 case StatusKind.Hex:
                     return hexColor;
+                case StatusKind.Taunt:
+                    return tauntColor;
                 default:
                     return rootColor;
             }
@@ -553,6 +615,8 @@ namespace Autobattler
                     return EffectNames.FREEZE;
                 case StatusKind.Hex:
                     return EffectNames.HEX;
+                case StatusKind.Taunt:
+                    return EffectNames.TAUNT;
                 default:
                     return EffectNames.ROOT;
             }
@@ -570,16 +634,33 @@ namespace Autobattler
 
         public void Death(UnitView unit)
         {
-            StatusEnded(unit, StatusKind.Stun);
-            StatusEnded(unit, StatusKind.Root);
-            StatusEnded(unit, StatusKind.Freeze);
-            StatusEnded(unit, StatusKind.Hex);
-            RageEnded(unit);
+            StopLoops(unit);
             player.PlayNow(EffectNames.DEATH, unit.Position);
             bursts.Emit(BurstKind.Death, unit.Position, unit.TeamColor);
             sounds.Play(SoundCue.Death);
             shake.Shake(deathShakeStrength);
             OnHitStop?.Invoke(hitStopSeconds);
+        }
+
+        /// <summary>Stops every loop that follows <paramref name="unit"/>: its statuses, rage and Dominate.</summary>
+        public void StopLoops(UnitView unit)
+        {
+            var statuses = new List<StatusKind>();
+            foreach ((UnitView looped, StatusKind kind) in statusLoops.Keys)
+            {
+                if (looped == unit)
+                {
+                    statuses.Add(kind);
+                }
+            }
+
+            foreach (StatusKind kind in statuses)
+            {
+                StatusEnded(unit, kind);
+            }
+
+            RageEnded(unit);
+            DominateEnded(unit);
         }
 
         /// <summary>Drops everything still on screen or sounding, for a replay.</summary>
@@ -593,6 +674,8 @@ namespace Autobattler
             player.Clear();
             statusLoops.Clear();
             rageLoops.Clear();
+            dominateLoops.Clear();
+            traps.Clear();
             suddenDeath.Clear();
         }
     }
