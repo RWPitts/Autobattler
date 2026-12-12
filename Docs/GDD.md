@@ -995,8 +995,11 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
     A **burning cell** shows looping flames on the cell, under the units standing there, inside a ring in the colour of the team
     whose fire it is (so on a cell both sides burn, two rings show); it pops in as the fireball's picture lands, not at the cast, and
     fades when the fire ends. A **Burning unit** (a fire, an Emberborn hit or a gear burn alike) is tinted amber and a small flame
-    loops beside it; the start burst and its sound play only when it wasn't Burning already, never on a refresh, and the red tint and
-    the drifting embers of Rage stay Rage's. **Mend's cleanse** (and Cleansing Halo's) plays a bright star flash with sparkles and a
+    loops beside it, above the bars so both stay readable; the start burst and its sound play only when it wasn't Burning already,
+    never on a refresh, and the red tint and the drifting embers of Rage stay Rage's. A **burn pulse** has its own look, apart from
+    poison's: a small orange number (paler than the Deadeye execute's orange, and never merged with poison's green one), a small ember
+    puff and a quiet whoosh, with no green cloud and no poison sound; absorbed damage shows as for any pulse, and a poison pulse stays
+    exactly as it was. **Mend's cleanse** (and Cleansing Halo's) plays a bright star flash with sparkles and a
     chime on the freed unit. **Cleave's speed** is a wind streak that follows the Marauder while it lasts, with no burst or sound.
     **Pickpocket's mana slow** turns the target's mana bar grey-violet while it lasts, with no burst or sound (every Cutpurse hit
     refreshes it).

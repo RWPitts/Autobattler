@@ -84,6 +84,9 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of a poison pulse's number.")]
         private Color poisonColor = new Color(0.45f, 0.95f, 0.25f, 1f);
 
+        [SerializeField, Tooltip("Colour of a burn pulse's number: a warm orange, paler than the Deadeye execute's.")]
+        private Color burnColor = new Color(1f, 0.62f, 0.25f, 1f);
+
         [SerializeField, Tooltip("Colour of the number of a Deadeye's double damage on a wounded target.")]
         private Color executeColor = new Color(1f, 0.5f, 0.1f, 1f);
 
@@ -146,10 +149,10 @@ namespace Autobattler
             Show(unit, NumberKind.Thorns, amount, false);
         }
 
-        /// <summary>One pulse of a poison.</summary>
-        public void ShowPoison(UnitView unit, int amount)
+        /// <summary>One pulse of a poison or a burn (<see cref="NumberKind.Poison"/> or <see cref="NumberKind.Burn"/>).</summary>
+        public void ShowPulse(UnitView unit, NumberKind kind, int amount)
         {
-            Show(unit, NumberKind.Poison, amount, false);
+            Show(unit, kind, amount, false);
         }
 
         /// <summary>A Deadeye's double damage: as big as a crit's number and never merged, in its own colour.</summary>
@@ -214,7 +217,7 @@ namespace Autobattler
                 return;
             }
 
-            int fontSize = isCrit ? critFontSize : kind == NumberKind.Poison ? poisonFontSize : normalFontSize;
+            int fontSize = isCrit ? critFontSize : kind == NumberKind.Poison || kind == NumberKind.Burn ? poisonFontSize : normalFontSize;
             merge.Number.Display = Spawn(unit, FormatText(kind, merge.Number.Total), ColorFor(kind, isCrit), fontSize, now, lifetimeSeconds);
         }
 
@@ -315,6 +318,11 @@ namespace Autobattler
             if (kind == NumberKind.Poison)
             {
                 return poisonColor;
+            }
+
+            if (kind == NumberKind.Burn)
+            {
+                return burnColor;
             }
 
             if (kind == NumberKind.Execute)

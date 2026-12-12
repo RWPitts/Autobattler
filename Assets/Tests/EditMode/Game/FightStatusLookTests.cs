@@ -126,6 +126,33 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void ABurnPulseShowsTheBurnLookAndAPoisonPulseStillThePoisonOne()
+        {
+            BattleEvent burn = BattleEvent.Damaged(40, 1, 0, 20, false, DamageType.Magic, isBurn: true);
+            BattleEvent poison = BattleEvent.Damaged(40, 1, 0, 20, false, DamageType.Magic, isPoison: true);
+
+            Assert.IsTrue(burn.IsPulse && poison.IsPulse);
+            Assert.AreEqual(NumberKind.Burn, BattleEffects.PulseNumberKind(burn));
+            Assert.AreEqual(NumberKind.Poison, BattleEffects.PulseNumberKind(poison));
+        }
+
+        [Test]
+        public void BurnAndPoisonNumbersOnOneUnitMergeApart()
+        {
+            var merger = new NumberMerger(0.3f, 1f);
+            var unit = new object();
+
+            MergeResult poison = merger.Add(unit, NumberKind.Poison, 10, false, 0f);
+            MergeResult burn = merger.Add(unit, NumberKind.Burn, 20, false, 0.1f);
+            MergeResult burnAgain = merger.Add(unit, NumberKind.Burn, 20, false, 0.2f);
+
+            Assert.IsTrue(burn.IsNew, "a burn does not join the poison's number");
+            Assert.AreEqual(10, poison.Number.Total);
+            Assert.AreSame(burn.Number, burnAgain.Number);
+            Assert.AreEqual(40, burnAgain.Number.Total);
+        }
+
+        [Test]
         public void TheManaSlowAndCleaveSpeedAreQuietStatuses()
         {
             Assert.IsFalse(BattleEffects.HasLook(StatusKind.ManaSlow), "a mana slow only colours the mana bar");

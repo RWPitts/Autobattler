@@ -2,7 +2,7 @@ using System.Collections.Generic;
 
 namespace Autobattler
 {
-    /// <summary>The kinds of number that merge separately: damage, healing, backstabs, shields, thorns, poison and executes.</summary>
+    /// <summary>The kinds of number that merge separately: damage, healing, backstabs, shields, thorns, poison, burn and executes.</summary>
     public enum NumberKind
     {
         Damage,
@@ -22,6 +22,9 @@ namespace Autobattler
 
         /// <summary>One pulse of a poison: a small green number.</summary>
         Poison,
+
+        /// <summary>One pulse of a burn: a small orange number, merged apart from poison's.</summary>
+        Burn,
 
         /// <summary>The double damage of a Deadeye on a hurt target, shown big in its own colour.</summary>
         Execute,

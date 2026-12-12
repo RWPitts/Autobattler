@@ -3265,7 +3265,7 @@ MonoBehaviour:
     framesPerSecond: 25
     size: 0.9
     tint: {r: 1, g: 1, b: 1, a: 1}
-    offset: {x: 0.3, y: 0.02}
+    offset: {x: 0.32, y: 0.22}
     loop: 1
     facing: 0
     behindUnits: 0
@@ -3355,10 +3355,10 @@ MonoBehaviour:
     framesPerSecond: 25
     size: 2
     tint: {r: 1, g: 1, b: 1, a: 1}
-    offset: {x: 0, y: -0.18}
+    offset: {x: 0, y: 0.12}
     loop: 1
     facing: 0
-    behindUnits: 0
+    behindUnits: 1
     anchor: 0
     reach: 0
     teamTint: 0

@@ -144,7 +144,8 @@ namespace Autobattler
             throttle = new SoundThrottle(maxSameSoundStarts, sameSoundWindowSeconds);
         }
 
-        public void Play(SoundCue cue)
+        /// <param name="volumeScale">Multiplies the cue's own volume, for a quieter use of a sound.</param>
+        public void Play(SoundCue cue, float volumeScale = 1f)
         {
             if (!entries.TryGetValue(cue, out SoundEntry entry) || entry.Clip == null || !throttle.TryStart((int)cue, Time.unscaledTime))
             {
@@ -153,7 +154,7 @@ namespace Autobattler
 
             AudioSource voice = PickVoice();
             voice.clip = entry.Clip;
-            voice.volume = entry.Volume;
+            voice.volume = entry.Volume * volumeScale;
             voice.pitch = 1f + Random.Range(-pitchVariation, pitchVariation);
             voice.Play();
         }

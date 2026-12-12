@@ -178,6 +178,12 @@ namespace Autobattler
         [SerializeField, Tooltip("Burst colour of the flash where a cleanse frees a unit of a stun, root, freeze or poison.")]
         private Color cleanseColor = new Color(0.75f, 0.9f, 1f, 1f);
 
+        [SerializeField, Tooltip("Colour of the ember puff on a Burning unit's pulse.")]
+        private Color burnPulseColor = new Color(1f, 0.55f, 0.15f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How loud a burn pulse's whoosh is, as a share of that sound's own volume: burns pulse again and again, so it stays quiet.")]
+        private float burnPulseVolume = 0.3f;
+
         private readonly Dictionary<(UnitView, StatusKind), int> statusLoops = new Dictionary<(UnitView, StatusKind), int>();
         private readonly Dictionary<UnitView, int> burnLoops = new Dictionary<UnitView, int>();
         private CellFireLooks cellFires;
@@ -214,7 +220,7 @@ namespace Autobattler
         {
             if (hit.IsPulse)
             {
-                PoisonPulse(victim, hit);
+                Pulse(victim, hit);
                 return;
             }
 
@@ -285,18 +291,34 @@ namespace Autobattler
             return hit.IsBackstab ? SoundCue.BackstabHit : hit.IsCrit ? SoundCue.CritHit : SoundCue.Hit;
         }
 
-        /// <summary>One pulse of a poison (or, until it gets its own look, a burn): a small green number, a puff and a tick. It is not a hit, so nothing flashes or shakes.</summary>
-        private void PoisonPulse(UnitView victim, BattleEvent pulse)
+        /// <summary>The kind of floating number a poison or burn pulse shows: each merges apart from the other.</summary>
+        public static NumberKind PulseNumberKind(BattleEvent pulse)
+        {
+            return pulse.IsBurn ? NumberKind.Burn : NumberKind.Poison;
+        }
+
+        /// <summary>
+        /// One pulse of a poison (a small green number, a green puff and a tick) or of a burn (a small orange number, an ember puff and a quiet
+        /// whoosh). It is not a hit, so nothing flashes, shakes or stops time.
+        /// </summary>
+        private void Pulse(UnitView victim, BattleEvent pulse)
         {
             int lostHp = pulse.Amount - pulse.Absorbed;
             if (lostHp > 0)
             {
-                numbers.ShowPoison(victim, lostHp);
+                numbers.ShowPulse(victim, PulseNumberKind(pulse), lostHp);
             }
 
             if (pulse.Absorbed > 0)
             {
                 numbers.ShowAbsorbed(victim, pulse.Absorbed);
+            }
+
+            if (pulse.IsBurn)
+            {
+                bursts.Emit(BurstKind.StatusApplied, victim.Position, burnPulseColor);
+                sounds.Play(SoundCue.Swing, burnPulseVolume);
+                return;
             }
 
             bursts.Emit(BurstKind.StatusApplied, victim.Position, poisonColor);
