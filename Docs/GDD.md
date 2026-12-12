@@ -1537,7 +1537,8 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   their own arrows, which leave from the hand and point at their target. A fast attacker's swings run back to back without flashing
   idle in between. A character dies by its own death clip: it falls, then its ghost rises and fades.
 - **Facing:** units are drawn facing right; the enemy side shows them mirrored.
-- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and a level number badge.
+- **Above-unit cluster in fights:** segmented HP bar (every 250 HP), mana bar and a level number badge with a dark
+  outline, so it stands out on fire.
 - **Unit card:** level, an XP bar, its class and origin, the unit's move in one line, and a line per gear piece
   (greyed when the piece does nothing on that unit).
 - **Fallen screen:** after a fight whose fallen units cost more hearts than are left, lists them with their levels and

@@ -85,6 +85,8 @@ MonoBehaviour:
   dashStretch: 0.3
   growSeconds: 0.5
   growOvershoot: 1.15
+  blinkOutSeconds: 0.12
+  blinkInSeconds: 0.25
   stunColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
   stunTintAmount: 0.75
   freezeColor: {r: 0.4, g: 0.85, b: 1, a: 1}
@@ -93,6 +95,10 @@ MonoBehaviour:
   hexTintAmount: 0.5
   poisonColor: {r: 0.4, g: 0.9, b: 0.2, a: 1}
   poisonTintAmount: 0.45
+  curseColor: {r: 0.55, g: 0.2, b: 0.75, a: 1}
+  curseTintAmount: 0.35
+  burnColor: {r: 1, g: 0.72, b: 0.15, a: 1}
+  burnTintAmount: 0.35
   rageColor: {r: 1, g: 0.25, b: 0.2, a: 1}
   rageTintAmount: 0.45
 --- !u!1 &1141913556778603115
@@ -463,6 +469,98 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
   m_BlendShapeWeights: []
+--- !u!1 &5644866706718022376
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4814650781561681660}
+  - component: {fileID: 748887031116465015}
+  m_Layer: 0
+  m_Name: RankOutline
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4814650781561681660
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644866706718022376}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2018831701765314955}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!212 &748887031116465015
+SpriteRenderer:
+  serializedVersion: 3
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5644866706718022376}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 201
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: f501b1d1b09328f4b97482fcd64ec7b9, type: 3}
+  m_Color: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 1, y: 1}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+  m_BlendShapeWeights: []
 --- !u!1 &5985612248770568839
 GameObject:
   m_ObjectHideFlags: 0
@@ -611,6 +709,7 @@ MonoBehaviour:
   manaBack: {fileID: 3872236478805738710}
   manaFill: {fileID: 8339320737511530408}
   rankBack: {fileID: 5572392638966180775}
+  rankOutline: {fileID: 748887031116465015}
   rankDigit: {fileID: 5128043912191120576}
   rankDigits:
   - {fileID: 21300000, guid: f75a0940cfdd4043ac64a15389d03118, type: 3}
@@ -630,11 +729,13 @@ MonoBehaviour:
   edgeInset: 0.02
   tickWidth: 0.02
   rankSize: 0.17
+  rankOutlineWidth: 0.02
   digitFill: 0.7
   twoDigitWidth: 1.45
   digitShapeWidth: 0.6
   digitSpacing: 0.12
   shieldColor: {r: 0.45, g: 0.85, b: 1, a: 1}
+  slowedManaColor: {r: 0.6, g: 0.52, b: 0.72, a: 1}
   hpPerTick: 250
   pipSize: 0.14
   emptyPipColor: {r: 0.16, g: 0.15, b: 0.27, a: 0.9}
@@ -1132,6 +1233,7 @@ Transform:
   m_LocalScale: {x: 0.17, y: 0.17, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4814650781561681660}
   - {fileID: 1430339738939213607}
   m_Father: {fileID: 2691401899816592674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

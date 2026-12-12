@@ -36,6 +36,9 @@ namespace Autobattler
         [SerializeField, Tooltip("The round backing of the rank badge. The digit is its child, so popping the badge pops both.")]
         private SpriteRenderer rankBack;
 
+        [SerializeField, Tooltip("A dark copy of the badge's backing drawn just under it, a little bigger, so the badge stands out on fire and other bright effects. A child of the badge, so it pops with it.")]
+        private SpriteRenderer rankOutline;
+
         [SerializeField, Tooltip("The level's last digit drawn on the badge: its sprite is swapped for the unit's level. A copy draws the first digit of a two-digit level.")]
         private SpriteRenderer rankDigit;
 
@@ -63,6 +66,9 @@ namespace Autobattler
 
         [SerializeField, Min(0.01f), Tooltip("Diameter of the rank badge in world units.")]
         private float rankSize = 0.21f;
+
+        [SerializeField, Min(0f), Tooltip("How far the dark outline reaches past the rank badge on every side, in world units.")]
+        private float rankOutlineWidth = 0.02f;
 
         [SerializeField, Range(0.1f, 1f), Tooltip("How much of the badge's diameter the digit fills.")]
         private float digitFill = 0.75f;
@@ -274,7 +280,7 @@ namespace Autobattler
         private void PlacePips()
         {
             float y = rankBack.transform.localPosition.y;
-            float startX = rankWidth / 2f + gap + pipSize / 2f;
+            float startX = rankWidth / 2f + rankOutlineWidth + gap + pipSize / 2f;
             for (int i = 0; i < pips.Count; i++)
             {
                 pips[i].transform.localPosition = new Vector3(startX + i * (pipSize + gap), y, 0f);
@@ -290,7 +296,9 @@ namespace Autobattler
             rankWidth = rankSize * widthFactor;
             rankBack.transform.localScale = new Vector3(rankWidth, rankSize, 1f);
 
-            // The digits are children of the badge, so their scale and place are relative to the badge's.
+            // The outline and the digits are children of the badge, so their scale and place are relative to the badge's.
+            float outlineGrowth = 2f * rankOutlineWidth;
+            rankOutline.transform.localScale = new Vector3(1f + outlineGrowth / rankWidth, 1f + outlineGrowth / rankSize, 1f);
             var digitScale = new Vector3(digitFill / widthFactor, digitFill, 1f);
             float digitWidth = rankDigits[0].bounds.size.x * digitShapeWidth;
             float offset = isTwoDigits ? digitWidth * digitFill * (1f + digitSpacing) / 2f / widthFactor : 0f;
