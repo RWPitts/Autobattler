@@ -1085,7 +1085,7 @@ namespace Autobattler.Run
             path = RunSaveCodec.ReadPath(Map, data);
             offers = RunSaveCodec.ReadOffers(content, data);
             faceOffers = RunSaveCodec.ReadFaceOffers(data);
-            fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster, Prep.Bonuses);
+            fallen = RunSaveCodec.ReadFallen(content, data, Prep.Roster, Prep.Bonuses, Prep.Classes);
             leaderOffers = RunPicksCodec.ReadLeaderOffers(data);
             captainOffers = RunPicksCodec.ReadCaptainOffers(content, data);
             boonOffers = RunPicksCodec.ReadBoonOffers(data, Prep.Bonuses, Prep.Dice);

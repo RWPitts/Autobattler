@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEngine;
@@ -6,13 +7,17 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The 3 promotion picks: the branch at level 5, its upgrade at 14 and the capstone at 20, in order and only with data; Retrain, training and saves.</summary>
+    /// <summary>The 4 promotion picks: the branch at level 5, its upgrade at 14, the capstone at 20 and Ascension at 23, in order and only with data; Retrain, training and saves.</summary>
     public class PromotionTests
     {
         private static readonly int BRANCH_LEVEL = RunRules.PickLevel(PromotionPick.Branch);
         private static readonly int UPGRADE_LEVEL = RunRules.PickLevel(PromotionPick.Upgrade);
         private static readonly int CAPSTONE_LEVEL = RunRules.PickLevel(PromotionPick.Capstone);
         private static readonly PromotionOptions FIRST_CAPSTONE_ONLY = new PromotionOptions(false, false, true, false);
+
+        private static readonly int ASCENSION_LEVEL = RunRules.PickLevel(PromotionPick.Ascension);
+        private static readonly PromotionOptions EVERY_PICK = new PromotionOptions(false, false, true, false,
+            ascensions: (UnitClass[])System.Enum.GetValues(typeof(UnitClass)));
 
         private static CatalogEntry Entry(PrepState prep)
         {
@@ -450,6 +455,161 @@ namespace Autobattler.Run.Tests
             Assert.Throws<RunSaveException>(() => PrepState.Restore(UniformCatalog(), capstoneTooLow));
             Assert.Throws<RunSaveException>(() => PrepState.Restore(UniformCatalog(), unknownCapstone));
             Assert.Throws<RunSaveException>(() => PrepState.Restore(UniformCatalog(), noBranch));
+        }
+
+        /// <summary>Makes the first 3 picks of the unit, all the first option.</summary>
+        private static void PickUpToTheCapstone(PrepState prep, Slot slot)
+        {
+            PromoteBranchAndUpgrade(prep, slot);
+            Assert.That(prep.PromoteUnit(slot, PickOption.First), Is.EqualTo(PrepResult.Ok));
+        }
+
+        [Test]
+        public void AscensionIsTheFourthPickAtLevel23()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL);
+            OwnedUnit unit = prep.Roster.Get(Bench(0));
+            Assert.That(ASCENSION_LEVEL, Is.EqualTo(23));
+            Assert.That(prep.CheckAscend(Bench(0), prep.AscensionChoices(Bench(0))[0]), Is.EqualTo(PrepResult.NotPromotable), "the capstone comes first");
+            PickUpToTheCapstone(prep, Bench(0));
+            UnitClass chosen = prep.AscensionChoices(Bench(0))[0];
+            var events = new List<string>();
+            prep.OnChanged += () => events.Add("changed");
+            prep.OnPromoted += slot => events.Add("promoted " + slot);
+
+            Assert.That(unit.NextPick, Is.EqualTo(PromotionPick.Ascension));
+            Assert.That(prep.PromoteUnit(Bench(0), PickOption.First), Is.EqualTo(PrepResult.NoSuchOption), "an Ascension takes a class");
+            Assert.That(prep.AscendUnit(Bench(0), chosen), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(unit.Picks.Ascended, Is.EqualTo(chosen));
+            Assert.That(unit.CanPromote, Is.False);
+            Assert.That(events, Is.EqualTo(new[] { "changed", "promoted " + Bench(0) }));
+            Assert.That(prep.AscendUnit(Bench(0), chosen), Is.EqualTo(PrepResult.AlreadyPromoted));
+        }
+
+        [Test]
+        public void NoAscensionBelowLevel23EvenForTheDrillmaster()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL - 1, ASCENSION_LEVEL);
+            prep.Bonuses.SetLeader(LeaderKind.Drillmaster);
+            PickUpToTheCapstone(prep, Bench(0));
+            PickUpToTheCapstone(prep, Bench(1));
+
+            Assert.That(prep.Roster.Get(Bench(0)).NextPick, Is.EqualTo(PromotionPick.None));
+            Assert.That(prep.Roster.Get(Bench(1)).NextPick, Is.EqualTo(PromotionPick.Ascension));
+        }
+
+        [Test]
+        public void AscensionOffersTheRunsOtherClassesOnly()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL);
+            UnitClass own = prep.Roster.Get(Bench(0)).Entry.Class;
+            UnitClass absent = ((UnitClass[])System.Enum.GetValues(typeof(UnitClass))).First(c => c != UnitClass.Monster && !prep.Classes.Contains(c));
+            PickUpToTheCapstone(prep, Bench(0));
+
+            Assert.That(prep.AscensionChoices(Bench(0)), Is.EqualTo(prep.Classes.Where(c => c != own)));
+            Assert.That(prep.AscendUnit(Bench(0), own), Is.EqualTo(PrepResult.NoSuchOption));
+            Assert.That(prep.AscendUnit(Bench(0), absent), Is.EqualTo(PrepResult.NoSuchOption));
+            Assert.That(prep.AscendUnit(Bench(1), own), Is.EqualTo(PrepResult.EmptySlot));
+            Assert.That(prep.AscensionChoices(Bench(1)), Is.Empty);
+            Assert.That(prep.Roster.Get(Bench(0)).Picks.Ascended, Is.Null);
+        }
+
+        [Test]
+        public void AUnitWithNoRuleOnOfferHasNoAscensionPick()
+        {
+            PrepState prep = PrepWithOptions(FIRST_CAPSTONE_ONLY, ASCENSION_LEVEL);
+            PickUpToTheCapstone(prep, Bench(0));
+
+            Assert.That(prep.Roster.Get(Bench(0)).NextPick, Is.EqualTo(PromotionPick.None));
+            Assert.That(prep.AscensionChoices(Bench(0)), Is.Empty);
+        }
+
+        [Test]
+        public void RetrainKeepsTheAscension()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL);
+            prep.Bonuses.AddBoon(BoonKind.Retrain);
+            PickUpToTheCapstone(prep, Bench(0));
+            UnitClass chosen = prep.AscensionChoices(Bench(0))[0];
+            prep.AscendUnit(Bench(0), chosen);
+
+            Assert.That(prep.RetrainUnit(Bench(0)), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(prep.Roster.Get(Bench(0)).Picks, Is.EqualTo(new UnitPicks(PickOption.Second, PickOption.None, PickOption.First, chosen)));
+        }
+
+        [Test]
+        public void TrainingKeepsTheTargetsAscensionAndACopyOfTheSameKindPassesItsOwnOn()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL, ASCENSION_LEVEL, ASCENSION_LEVEL - 1);
+            PickUpToTheCapstone(prep, Bench(0));
+            PickUpToTheCapstone(prep, Bench(1));
+            prep.AscendUnit(Bench(0), prep.AscensionChoices(Bench(0))[0]);
+            prep.AscendUnit(Bench(1), prep.AscensionChoices(Bench(1))[1]);
+            UnitPicks first = prep.Roster.Get(Bench(0)).Picks;
+            UnitPicks second = prep.Roster.Get(Bench(1)).Picks;
+            OneTrainingShortOfTheNextRank(prep.Roster.Get(Bench(2)));
+
+            prep.TrainUnit(Bench(1), Bench(2));
+
+            Assert.That(prep.Roster.Get(Bench(2)).Rank, Is.GreaterThanOrEqualTo(ASCENSION_LEVEL));
+            Assert.That(prep.Roster.Get(Bench(2)).Picks, Is.EqualTo(second));
+
+            prep.TrainUnit(Bench(2), Bench(0));
+
+            Assert.That(prep.Roster.Get(Bench(0)).Picks, Is.EqualTo(first), "the target keeps its own");
+        }
+
+        [Test]
+        public void AnAscensionSurvivesASaveRoundTrip()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL, ASCENSION_LEVEL);
+            PickUpToTheCapstone(prep, Bench(0));
+            UnitClass chosen = prep.AscensionChoices(Bench(0))[0];
+            prep.AscendUnit(Bench(0), chosen);
+            string json = JsonUtility.ToJson(prep.Save());
+
+            PrepState restored = PrepState.Restore(CatalogWith(EVERY_PICK), JsonUtility.FromJson<PrepSaveData>(json));
+
+            Assert.That(restored.Roster.Get(Bench(0)).Picks.Ascended, Is.EqualTo(chosen));
+            Assert.That(restored.Roster.Get(Bench(1)).Picks.Ascended, Is.Null);
+            Assert.That(JsonUtility.ToJson(restored.Save()), Is.EqualTo(json));
+        }
+
+        [Test]
+        public void ASaveWithAnImpossibleAscensionIsRefused()
+        {
+            PrepState prep = PrepWithOptions(EVERY_PICK, ASCENSION_LEVEL, ASCENSION_LEVEL - 1);
+            UnitClass own = prep.Roster.Get(Bench(0)).Entry.Class;
+            UnitClass other = prep.Classes.First(c => c != own);
+            UnitClass absent = ((UnitClass[])System.Enum.GetValues(typeof(UnitClass))).First(c => c != UnitClass.Monster && !prep.Classes.Contains(c));
+            prep.PromoteUnit(Bench(0), PickOption.First);
+            prep.PromoteUnit(Bench(1), PickOption.First);
+
+            void AssertRefused(int level, int ascension, PromotionOptions options, bool keepBranch = true)
+            {
+                PrepSaveData data = prep.Save();
+                UnitSaveData unit = UnitAt(data, level);
+                unit.ascension = ascension;
+                if (!keepBranch)
+                {
+                    unit.branch = (int)PickOption.None;
+                }
+
+                Assert.Throws<RunSaveException>(() => PrepState.Restore(CatalogWith(options), data));
+            }
+
+            PrepSaveData good = prep.Save();
+            UnitAt(good, ASCENSION_LEVEL).ascension = (int)other + 1;
+            Assert.DoesNotThrow(() => PrepState.Restore(CatalogWith(EVERY_PICK), good));
+            AssertRefused(ASCENSION_LEVEL - 1, (int)other + 1, EVERY_PICK);
+            AssertRefused(ASCENSION_LEVEL, (int)other + 1, EVERY_PICK, keepBranch: false);
+            AssertRefused(ASCENSION_LEVEL, (int)own + 1, EVERY_PICK);
+            AssertRefused(ASCENSION_LEVEL, (int)absent + 1, EVERY_PICK);
+            AssertRefused(ASCENSION_LEVEL, (int)other + 1, FIRST_CAPSTONE_ONLY);
+            AssertRefused(ASCENSION_LEVEL, -1, EVERY_PICK);
+            AssertRefused(ASCENSION_LEVEL, RunRules.CLASS_COUNT + 2, EVERY_PICK);
         }
 
         private static UnitSaveData UnitAt(PrepSaveData data, int rank)

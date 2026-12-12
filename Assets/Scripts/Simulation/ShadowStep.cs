@@ -11,7 +11,7 @@ namespace Autobattler.Simulation
         /// <summary>The killer's hit dropped the victim: a Shadow Step leaps once the tick's deaths are resolved.</summary>
         public static void OnKillingBlow(BattleUnit killer, BattleUnit victim)
         {
-            if (killer.Capstone == ClassCapstone.ShadowStep && killer.Team != victim.Team)
+            if (killer.HasCapstone(ClassCapstone.ShadowStep) && killer.Team != victim.Team)
             {
                 killer.IsShadowStepReady = true;
             }

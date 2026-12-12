@@ -11,7 +11,7 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.Capstone != ClassCapstone.Blink || !IsUp(unit) || state.Tick < unit.CapstoneReadyTick || !unit.Status.CanMove(state.Tick)
+                if (!unit.HasCapstone(ClassCapstone.Blink) || !IsUp(unit) || state.Tick < unit.CapstoneReadyTick || !unit.Status.CanMove(state.Tick)
                     || unit.IsCharging || NearestEnemyDistance(state, unit, unit.Cell) > 1)
                 {
                     continue;

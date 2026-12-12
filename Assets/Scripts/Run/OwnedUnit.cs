@@ -25,6 +25,7 @@ namespace Autobattler.Run
             Picks = picks;
             JoinRank = joinRank ?? rank;
             BonusLevels = bonusLevels;
+            OpenSlotsForRank();
         }
 
         public CatalogEntry Entry { get; }
@@ -63,6 +64,24 @@ namespace Autobattler.Run
         /// <summary>The capstone of its class the unit picked, or None.</summary>
         public PickOption Capstone => Picks.Capstone;
 
+        /// <summary>
+        /// Legend: the class's other capstone, on beside <see cref="Capstone"/> from <see cref="RunRules.LEGEND_LEVEL"/> once that
+        /// one is picked, when the other has data; None otherwise. It follows from the level and the pick, so it is never saved.
+        /// </summary>
+        public PickOption LegendCapstone
+        {
+            get
+            {
+                if (Rank < RunRules.LEGEND_LEVEL || Capstone == PickOption.None)
+                {
+                    return PickOption.None;
+                }
+
+                PickOption other = Capstone == PickOption.First ? PickOption.Second : PickOption.First;
+                return Entry.Options.Has(PromotionPick.Capstone, Branch, other) ? other : PickOption.None;
+            }
+        }
+
         /// <summary>The pick the unit may make now (<see cref="UnitPicks.NextPick"/>), or None.</summary>
         public PromotionPick NextPick => Picks.NextPick(Entry.Options, Rank, PickLevel);
 
@@ -78,7 +97,10 @@ namespace Autobattler.Run
             return bonuses?.PickLevel(pick) ?? RunRules.PickLevel(pick);
         }
 
-        /// <summary>How many pieces of gear the unit can wear: <see cref="RunRules.START_SLOTS"/> at first, up to <see cref="RunRules.MAX_SLOTS"/>.</summary>
+        /// <summary>
+        /// How many pieces of gear the unit can wear: at least what its level opens (<see cref="RunRules.SlotsAtLevel"/>), more after a
+        /// camp's Forge, up to <see cref="RunRules.MAX_SLOTS"/>.
+        /// </summary>
         public int Slots { get; private set; } = RunRules.START_SLOTS;
 
         /// <summary>The pieces the unit wears, at most <see cref="Slots"/>.</summary>
@@ -106,7 +128,7 @@ namespace Autobattler.Run
             Slots++;
         }
 
-        /// <summary>Sets the slot count (a restored unit), or keeps the higher of its own and <paramref name="slots"/> (training).</summary>
+        /// <summary>Keeps the higher of its own slot count and <paramref name="slots"/> (a restored unit, training, its level).</summary>
         internal void KeepMoreSlots(int slots)
         {
             if (slots < RunRules.START_SLOTS || slots > RunRules.MAX_SLOTS)
@@ -162,11 +184,17 @@ namespace Autobattler.Run
             Picks = picks;
         }
 
-        /// <summary>Retrain: switches a promoted unit to its other branch and clears the upgrade, so it picks that again; the capstone stays.</summary>
+        /// <summary>Retrain: switches a promoted unit to its other branch and clears the upgrade, so it picks that again; its later picks stay.</summary>
         internal void SwitchBranch()
         {
             PickOption other = Branch == PickOption.First ? PickOption.Second : PickOption.First;
-            Picks = new UnitPicks(other, PickOption.None, Capstone);
+            Picks = new UnitPicks(other, PickOption.None, Capstone, Picks.Ascended);
+        }
+
+        /// <summary>Takes another class's rule at Ascension. The caller checks the rules first.</summary>
+        internal void Ascend(UnitClass unitClass)
+        {
+            Picks = Picks.WithAscension(unitClass);
         }
 
         /// <summary>Gives XP, ranking the unit up as often as it earns; returns how many ranks it gained.</summary>
@@ -174,7 +202,13 @@ namespace Autobattler.Run
         {
             int before = Rank;
             (Rank, Xp) = UnitXp.Advance(Rank, Xp, amount);
+            OpenSlotsForRank();
             return Rank - before;
+        }
+
+        private void OpenSlotsForRank()
+        {
+            KeepMoreSlots(RunRules.SlotsAtLevel(Rank));
         }
     }
 }

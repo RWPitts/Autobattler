@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 
 namespace Autobattler.Run
@@ -48,7 +49,7 @@ namespace Autobattler.Run
             dice = new DiceTray(new DiceRoller(catalog, Classes), random, PrepSaveReader.ReadDiceFaces(data, Classes), OwnedUnitTypes, PrepSaveReader.ReadSpareFaces(data, Classes));
             PrepSaveReader.ReadThrow(dice, catalog, data);
 
-            PrepSaveReader.ReadUnits(roster, catalog, gear, bonuses, data);
+            PrepSaveReader.ReadUnits(roster, catalog, gear, bonuses, Classes, data);
             PrepSaveReader.ReadArmory(armory, gear, data);
             gearPick = PrepSaveReader.ReadGearPick(gear, data);
             gearShop = new GearShop(gear, bonuses);
@@ -70,11 +71,11 @@ namespace Autobattler.Run
         /// <summary>Raised after <see cref="OnChanged"/> when a unit was trained with a copy (<see cref="TrainUnit"/>) or a Training die (<see cref="ClaimTraining"/>), so a screen can show what happened.</summary>
         public event Action<TrainInfo> OnTrained;
 
-        /// <summary>Raised after <see cref="OnChanged"/> when a unit picked its promotion branch (<see cref="PromoteUnit"/>), with its slot.</summary>
+        /// <summary>Raised after <see cref="OnChanged"/> when a unit made a promotion pick (<see cref="PromoteUnit"/>, <see cref="AscendUnit"/>) or switched branch, with its slot.</summary>
         public event Action<Slot> OnPromoted;
 
-        /// <summary>Raised after <see cref="OnChanged"/> for every unit on the board that ranked up from a fight (<see cref="CompleteFight"/>), with its slot and new rank.</summary>
-        public event Action<Slot, int> OnRankedUp;
+        /// <summary>Raised after <see cref="OnChanged"/> for every unit on the board that ranked up from a fight (<see cref="CompleteFight"/>), with its slot, its rank before and its new rank.</summary>
+        public event Action<Slot, int, int> OnRankedUp;
 
         /// <summary>Raised after <see cref="OnChanged"/> when the Recruit dice show a new throw: a rethrow, the next roll after a claim or a pass, the free throw after a triple's claim, or a new prep's first throw.</summary>
         public event Action OnDiceThrown;
@@ -528,6 +529,67 @@ namespace Autobattler.Run
         }
 
         /// <summary>
+        /// The classes whose rule Ascension offers the unit in a slot: those of the run's <see cref="Classes"/> that work on it,
+        /// never its own, whether or not the pick is open yet. None for an empty slot.
+        /// </summary>
+        public IReadOnlyList<UnitClass> AscensionChoices(Slot slot)
+        {
+            var choices = new List<UnitClass>();
+            OwnedUnit unit = Roster.Validate(slot) == PrepResult.Ok ? roster.Get(slot) : null;
+            if (unit == null)
+            {
+                return choices;
+            }
+
+            foreach (UnitClass unitClass in Classes)
+            {
+                if (unit.Entry.CanAscendTo(unitClass))
+                {
+                    choices.Add(unitClass);
+                }
+            }
+
+            return choices;
+        }
+
+        /// <summary>Ascension, the fourth pick: the unit in a slot takes another class's rule for good, any time during prep.</summary>
+        public PrepResult AscendUnit(Slot slot, UnitClass unitClass)
+        {
+            PrepResult result = CheckAscend(slot, unitClass);
+            if (result == PrepResult.Ok)
+            {
+                roster.Get(slot).Ascend(unitClass);
+                NotifyChanged();
+                OnPromoted?.Invoke(slot);
+            }
+
+            return result;
+        }
+
+        /// <summary>Whether <see cref="AscendUnit"/> would work, and the reason when it would not. Changes nothing.</summary>
+        public PrepResult CheckAscend(Slot slot, UnitClass unitClass)
+        {
+            PrepResult check = Roster.Validate(slot);
+            if (check != PrepResult.Ok)
+            {
+                return check;
+            }
+
+            OwnedUnit unit = roster.Get(slot);
+            if (unit == null)
+            {
+                return PrepResult.EmptySlot;
+            }
+
+            if (unit.NextPick != PromotionPick.Ascension)
+            {
+                return unit.Picks.Ascended.HasValue ? PrepResult.AlreadyPromoted : PrepResult.NotPromotable;
+            }
+
+            return AscensionChoices(slot).Contains(unitClass) ? PrepResult.Ok : PrepResult.NoSuchOption;
+        }
+
+        /// <summary>
         /// Retrain: switches a promoted unit in a slot to its other branch, free, and clears its upgrade so that pick opens
         /// again; its capstone stays. Only with the Retrain boon, and once per prep (it is free again after each fight).
         /// </summary>
@@ -760,7 +822,7 @@ namespace Autobattler.Run
         {
             RetrainUsed = false;
             RethrowsThisPrep = 0;
-            List<(Slot Slot, int Rank)> rankedUp = GiveBoardXp(outcome);
+            List<(Slot Slot, int Before, int After)> rankedUp = GiveBoardXp(outcome);
             dice.StartRolls(bonuses.RollsPerPrep, Act);
             if (outcome == FightOutcome.Win)
             {
@@ -768,9 +830,9 @@ namespace Autobattler.Run
             }
 
             NotifyChanged();
-            foreach ((Slot slot, int rank) in rankedUp)
+            foreach ((Slot slot, int before, int after) in rankedUp)
             {
-                OnRankedUp?.Invoke(slot, rank);
+                OnRankedUp?.Invoke(slot, before, after);
             }
 
             RaiseIfThrown();
@@ -850,22 +912,26 @@ namespace Autobattler.Run
         }
 
         /// <summary>A won fight's XP for every unit on the board and the bench's XP (Reserves Drill), scaled by the Act; nothing for a loss. Returns the board units that ranked up.</summary>
-        private List<(Slot Slot, int Rank)> GiveBoardXp(FightOutcome outcome)
+        private List<(Slot Slot, int Before, int After)> GiveBoardXp(FightOutcome outcome)
         {
             bool isWin = outcome == FightOutcome.Win;
             int scale = RunRules.ActXpScale(Act);
             int amount = isWin ? RunRules.WIN_UNIT_XP * scale : 0;
             int benchAmount = isWin ? bonuses.BenchXp * scale : 0;
-            var rankedUp = new List<(Slot, int)>();
+            var rankedUp = new List<(Slot, int, int)>();
             foreach ((Slot slot, OwnedUnit unit) in roster.Occupied())
             {
                 if (slot.IsBench)
                 {
                     unit.AddXp(benchAmount);
                 }
-                else if (unit.AddXp(amount) > 0)
+                else
                 {
-                    rankedUp.Add((slot, unit.Rank));
+                    int before = unit.Rank;
+                    if (unit.AddXp(amount) > 0)
+                    {
+                        rankedUp.Add((slot, before, unit.Rank));
+                    }
                 }
             }
 

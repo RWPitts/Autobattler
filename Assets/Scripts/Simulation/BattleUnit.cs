@@ -17,6 +17,8 @@ namespace Autobattler.Simulation
             Cell = placement.Cell;
             Ability = Definition.Ability;
             Capstone = placement.Capstone;
+            SecondCapstone = placement.SecondCapstone;
+            AscendedClass = placement.AscendedClass;
             CapstoneUnit = placement.CapstoneUnit;
             IsBoss = placement.IsBoss;
             gear = new GearBonuses(placement.Gear);
@@ -59,6 +61,18 @@ namespace Autobattler.Simulation
         /// <summary>The level-20 capstone it fights with; None for a unit without one and for every unit grown in the fight.</summary>
         public ClassCapstone Capstone { get; }
 
+        /// <summary>A Legend's other class capstone, on beside <see cref="Capstone"/>; None for every other unit.</summary>
+        public ClassCapstone SecondCapstone { get; }
+
+        /// <summary>The other class whose rule an ascended unit also has (see <see cref="ClassIds"/>); <see cref="UnitDefinition.NO_CLASS"/> for none.</summary>
+        public int AscendedClass { get; }
+
+        /// <summary>Whether either of its capstones is <paramref name="capstone"/>.</summary>
+        public bool HasCapstone(ClassCapstone capstone)
+        {
+            return Capstone == capstone || SecondCapstone == capstone;
+        }
+
         /// <summary>The unit its capstone grows when its own move grows none (Wild Growth's treant); null for none.</summary>
         public UnitDefinition CapstoneUnit { get; }
 
@@ -71,14 +85,20 @@ namespace Autobattler.Simulation
         /// <summary>True once its once-a-fight capstone has acted (Last Stand, Regrowth).</summary>
         public bool CapstoneSpent { get; set; }
 
-        /// <summary>The first tick its capstone may act again: Blink's wait, Wild Growth's timer, Regrowth's wait on its thornbush.</summary>
+        /// <summary>The first tick its capstone may act again: Blink's wait, Wild Growth's timer.</summary>
         public int CapstoneReadyTick { get; set; }
 
         /// <summary>Bloodlust's count of the enemies that have fallen next to it.</summary>
         public int CapstoneStacks { get; set; }
 
-        /// <summary>The ids of the units its Wild Growth has grown; for a fallen Regrowth Druid, the thornbush it may grow back from.</summary>
+        /// <summary>The ids of the units its Wild Growth has grown.</summary>
         public List<int> CapstoneGrown { get; } = new List<int>();
+
+        /// <summary>The thornbush a fallen Regrowth Druid may grow back from; <see cref="BattleEvent.NO_UNIT"/> while it waits on none.</summary>
+        public int RegrowthBushId { get; set; } = BattleEvent.NO_UNIT;
+
+        /// <summary>The first tick a waiting Regrowth Druid may grow back from its thornbush.</summary>
+        public int RegrowthReadyTick { get; set; }
 
         /// <summary>True while the mana a Twin Cast refilled waits to be spent, so that next cast is the half-power second firing.</summary>
         public bool IsTwinCastReady { get; set; }
@@ -178,7 +198,7 @@ namespace Autobattler.Simulation
         /// Chebyshev range in cells it attacks and casts from: the definition's, plus any bonus; with Eagle Eye, the whole board. Melee
         /// is still the definition's range of 1.
         /// </summary>
-        public int AttackRange => Capstone == ClassCapstone.EagleEye ? SimulationRules.EAGLE_EYE_RANGE : NormalAttackRange;
+        public int AttackRange => HasCapstone(ClassCapstone.EagleEye) ? SimulationRules.EAGLE_EYE_RANGE : NormalAttackRange;
 
         /// <summary>The range without Eagle Eye: the unit's own, plus any bonus.</summary>
         public int NormalAttackRange => Definition.AttackRange + RangeBonus;

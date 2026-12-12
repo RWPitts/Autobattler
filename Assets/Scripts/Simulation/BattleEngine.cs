@@ -154,7 +154,7 @@ namespace Autobattler.Simulation
                 baseDamage *= SimulationRules.DEADEYE_MULTIPLIER;
             }
 
-            if (attacker.Capstone == ClassCapstone.EagleEye && BattleGrid.Distance(attacker.Cell, target.Cell) > attacker.NormalAttackRange)
+            if (attacker.HasCapstone(ClassCapstone.EagleEye) && BattleGrid.Distance(attacker.Cell, target.Cell) > attacker.NormalAttackRange)
             {
                 state.Emit(BattleEvent.CapstoneFired(state.Tick, attacker.Id, target.Id, ClassCapstone.EagleEye));
             }

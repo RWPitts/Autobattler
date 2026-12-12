@@ -13,7 +13,7 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.Capstone == ClassCapstone.WildGrowth)
+                if (unit.HasCapstone(ClassCapstone.WildGrowth))
                 {
                     unit.CapstoneReadyTick = SimulationRules.WILD_GROWTH_TICKS;
                 }
@@ -27,7 +27,7 @@ namespace Autobattler.Simulation
             for (int i = 0; i < count; i++)
             {
                 BattleUnit unit = state.Units[i];
-                if (unit.Capstone != ClassCapstone.WildGrowth || !unit.IsAlive || unit.Hp <= 0 || state.Tick < unit.CapstoneReadyTick
+                if (!unit.HasCapstone(ClassCapstone.WildGrowth) || !unit.IsAlive || unit.Hp <= 0 || state.Tick < unit.CapstoneReadyTick
                     || AliveGrown(state, unit) >= SimulationRules.WILD_GROWTH_MAX_ALIVE)
                 {
                     continue;

@@ -9,7 +9,7 @@ namespace Autobattler.Simulation
     {
         public static void OnFallen(BattleState state, PendingEffects pending, BattleUnit fallen)
         {
-            if (fallen.Capstone != ClassCapstone.Martyrdom)
+            if (!fallen.HasCapstone(ClassCapstone.Martyrdom))
             {
                 return;
             }

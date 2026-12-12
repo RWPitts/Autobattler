@@ -23,7 +23,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.Capstone == ClassCapstone.Snares)
+                if (unit.HasCapstone(ClassCapstone.Snares))
                 {
                     SetTraps(state, unit);
                 }

@@ -115,6 +115,7 @@ namespace Autobattler.Run
                 branch = (int)unit.Branch,
                 upgrade = (int)unit.Upgrade,
                 capstone = (int)unit.Capstone,
+                ascension = unit.Picks.Ascended.HasValue ? (int)unit.Picks.Ascended.Value + 1 : 0,
                 slots = unit.Slots,
                 gearIds = gearIds,
                 gearMasterwork = gearMasterwork,

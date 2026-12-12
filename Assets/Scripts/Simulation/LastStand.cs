@@ -36,7 +36,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit paladin in state.Units)
             {
-                if (paladin.Capstone == ClassCapstone.LastStand && !paladin.CapstoneSpent && paladin != victim && paladin.Team == victim.Team
+                if (paladin.HasCapstone(ClassCapstone.LastStand) && !paladin.CapstoneSpent && paladin != victim && paladin.Team == victim.Team
                     && paladin.IsAlive && paladin.Hp > 0 && BattleGrid.Distance(paladin.Cell, victim.Cell) <= 1)
                 {
                     return paladin;
@@ -55,6 +55,10 @@ namespace Autobattler.Simulation
             paladin.Hp -= lostHp;
             state.Emit(BattleEvent.Damaged(state.Tick, paladin.Id, source.Id, absorbed + lostHp, isCrit, type, absorbed: absorbed));
             state.Emit(BattleEvent.Guarded(state.Tick, paladin.Id, ally.Id, amount));
+            if (absorbed > 0 && paladin.Shield == 0)
+            {
+                Challenge.OnShieldBroken(state, paladin);
+            }
         }
     }
 }

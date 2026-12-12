@@ -19,7 +19,7 @@ namespace Autobattler.Simulation
         /// <summary>After a Twin Cast's first firing, fills its mana for the second.</summary>
         public static void ReadySecondFiring(BattleState state, BattleUnit caster)
         {
-            if (caster.Capstone != ClassCapstone.TwinCast)
+            if (!caster.HasCapstone(ClassCapstone.TwinCast))
             {
                 return;
             }

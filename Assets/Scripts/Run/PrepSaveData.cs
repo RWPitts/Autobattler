@@ -103,6 +103,9 @@ namespace Autobattler.Run
         /// <summary>The capstone of its class (<see cref="PickOption"/>) as a number: 0 none, 1 first, 2 second.</summary>
         public int capstone;
 
+        /// <summary>The class whose rule the unit took at Ascension: 0 none, else the <see cref="UnitClass"/> number plus 1.</summary>
+        public int ascension;
+
         /// <summary>How many gear slots the unit has.</summary>
         public int slots;
 

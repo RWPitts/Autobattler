@@ -12,15 +12,15 @@ namespace Autobattler.Simulation
         /// <summary>Whether the fallen unit is a Regrowth Druid that hasn't used it yet, so its thornbush is the one it grows back from.</summary>
         public static bool IsReady(BattleUnit fallen)
         {
-            return fallen.Capstone == ClassCapstone.Regrowth && !fallen.CapstoneSpent;
+            return fallen.HasCapstone(ClassCapstone.Regrowth) && !fallen.CapstoneSpent;
         }
 
         /// <summary>The Druid's thornbush has grown: Regrowth is spent, and the Druid waits on it.</summary>
         public static void Plant(BattleState state, BattleUnit druid, BattleUnit thornbush)
         {
             druid.CapstoneSpent = true;
-            druid.CapstoneGrown.Add(thornbush.Id);
-            druid.CapstoneReadyTick = state.Tick + SimulationRules.REGROWTH_TICKS;
+            druid.RegrowthBushId = thornbush.Id;
+            druid.RegrowthReadyTick = state.Tick + SimulationRules.REGROWTH_TICKS;
         }
 
         /// <summary>After the tick's deaths: each waiting Druid whose thornbush has fallen stops waiting, and one whose wait is over grows back.</summary>
@@ -33,17 +33,17 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit druid in state.Units)
             {
-                if (druid.Capstone != ClassCapstone.Regrowth || druid.IsAlive || druid.CapstoneGrown.Count == 0)
+                if (!druid.HasCapstone(ClassCapstone.Regrowth) || druid.IsAlive || druid.RegrowthBushId == BattleEvent.NO_UNIT)
                 {
                     continue;
                 }
 
-                BattleUnit thornbush = state.Units[druid.CapstoneGrown[0]];
+                BattleUnit thornbush = state.Units[druid.RegrowthBushId];
                 if (!thornbush.IsAlive)
                 {
-                    druid.CapstoneGrown.Clear();
+                    druid.RegrowthBushId = BattleEvent.NO_UNIT;
                 }
-                else if (state.Tick >= druid.CapstoneReadyTick)
+                else if (state.Tick >= druid.RegrowthReadyTick)
                 {
                     GrowBack(state, druid, thornbush);
                 }
@@ -53,7 +53,7 @@ namespace Autobattler.Simulation
         private static void GrowBack(BattleState state, BattleUnit druid, BattleUnit thornbush)
         {
             state.Emit(BattleEvent.CapstoneFired(state.Tick, druid.Id, thornbush.Id, ClassCapstone.Regrowth));
-            druid.CapstoneGrown.Clear();
+            druid.RegrowthBushId = BattleEvent.NO_UNIT;
             Cell cell = thornbush.Cell;
             thornbush.MarkDead();
             state.Grid.Remove(thornbush);

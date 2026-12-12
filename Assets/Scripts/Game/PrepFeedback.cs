@@ -213,7 +213,7 @@ namespace Autobattler
         }
 
         /// <summary>A unit ranked up from the fight that just ended: its unit on the fight screen shows the new rank with a flourish.</summary>
-        private void HandleRankedUp(Slot slot, int rank)
+        private void HandleRankedUp(Slot slot, int rankBefore, int rank)
         {
             if (loop.Phase != BattlePhase.Prep)
             {

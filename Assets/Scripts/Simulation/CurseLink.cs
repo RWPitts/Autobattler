@@ -11,7 +11,7 @@ namespace Autobattler.Simulation
     {
         public static bool Has(BattleUnit unit)
         {
-            return unit.Capstone == ClassCapstone.CurseLink;
+            return unit.HasCapstone(ClassCapstone.CurseLink);
         }
 
         /// <summary>The attacker has just made a basic attack on <paramref name="target"/>: a Curse Link Warlock Curses its enemy.</summary>

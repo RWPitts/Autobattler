@@ -31,12 +31,24 @@ namespace Autobattler.Run
         /// <summary>Reserves Drill: the XP every bench unit gains after a won fight.</summary>
         public const int RESERVES_DRILL_BENCH_XP = 1;
 
-        // The levels of the 3 promotion picks, in pick order: the branch (one of 2, reshaping the unit's own move), the
-        // branch's upgrade (its mastery or its second upgrade) and the class's capstone (one of 2).
-        private static readonly int[] PICK_LEVELS = { 5, 14, 20 };
+        /// <summary>Ascension: the level of the fourth promotion pick, another class's rule.</summary>
+        public const int ASCENSION_LEVEL = 23;
 
-        // Drillmaster: each pick comes 2 levels early.
-        private static readonly int[] DRILLMASTER_PICK_LEVELS = { 3, 12, 18 };
+        /// <summary>Legend: from this level the class's other capstone is on too. Not a pick.</summary>
+        public const int LEGEND_LEVEL = 26;
+
+        /// <summary>The level from which a unit has at least 2 gear slots.</summary>
+        public const int SECOND_SLOT_LEVEL = 8;
+
+        /// <summary>The level from which a unit has 3 gear slots.</summary>
+        public const int THIRD_SLOT_LEVEL = 17;
+
+        // The levels of the 4 promotion picks, in pick order: the branch (one of 2, reshaping the unit's own move), the
+        // branch's upgrade (its mastery or its second upgrade), the class's capstone (one of 2) and Ascension.
+        private static readonly int[] PICK_LEVELS = { 5, 14, 20, ASCENSION_LEVEL };
+
+        // Drillmaster: each of the first 3 picks comes 2 levels early; Ascension doesn't.
+        private static readonly int[] DRILLMASTER_PICK_LEVELS = { 3, 12, 18, ASCENSION_LEVEL };
 
         /// <summary>Veteran Recruits: the levels every recruit (a claimed face or a reward unit) joins above its usual level, never past the top level.</summary>
         public const int VETERAN_RECRUITS_RANK_BONUS = 2;
@@ -50,13 +62,13 @@ namespace Autobattler.Run
         /// <summary>The levels a spread team's level may be exceeded by on an enemy unit (<see cref="ExpectedLevelAtFloor(int)"/>).</summary>
         public const int ENEMY_LEVEL_MARGIN = 2;
 
-        /// <summary>The level at which a unit may make a promotion pick: 5 for the branch, 14 for its upgrade, 20 for the capstone.</summary>
+        /// <summary>The level at which a unit may make a promotion pick: 5 for the branch, 14 for its upgrade, 20 for the capstone, 23 for Ascension.</summary>
         public static int PickLevel(PromotionPick pick)
         {
             return PICK_LEVELS[PickIndex(pick)];
         }
 
-        /// <summary>Drillmaster: the level of a promotion pick instead of <see cref="PickLevel"/> (3, 12 and 18).</summary>
+        /// <summary>Drillmaster: the level of a promotion pick instead of <see cref="PickLevel"/> (3, 12, 18 and 23).</summary>
         public static int DrillmasterPickLevel(PromotionPick pick)
         {
             return DRILLMASTER_PICK_LEVELS[PickIndex(pick)];
@@ -64,12 +76,23 @@ namespace Autobattler.Run
 
         private static int PickIndex(PromotionPick pick)
         {
-            if (pick < PromotionPick.Branch || pick > PromotionPick.Capstone)
+            if (pick < PromotionPick.Branch || pick > PromotionPick.Ascension)
             {
                 throw new ArgumentOutOfRangeException(nameof(pick));
             }
 
             return (int)pick - (int)PromotionPick.Branch;
+        }
+
+        /// <summary>The gear slots a unit of a level has at least; a camp's Forge opens the next one early.</summary>
+        public static int SlotsAtLevel(int level)
+        {
+            if (level >= THIRD_SLOT_LEVEL)
+            {
+                return MAX_SLOTS;
+            }
+
+            return level >= SECOND_SLOT_LEVEL ? START_SLOTS + 1 : START_SLOTS;
         }
 
         /// <summary>The level recruits join at in an Act (1 to 9): 1, 4, 7 … 25.</summary>
@@ -420,7 +443,7 @@ namespace Autobattler.Run
         /// <summary>Steady Hand: the most bonus levels a held unit die gains.</summary>
         public const int STEADY_HAND_MAX_BONUS_LEVELS = 2;
 
-        public const int SAVE_VERSION = 19;
+        public const int SAVE_VERSION = 20;
         public const int MIN_SUPPORTED_SAVE_VERSION = 19;
 
         // How many units the board holds in Acts 1 to 9.

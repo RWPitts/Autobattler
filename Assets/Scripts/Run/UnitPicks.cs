@@ -3,26 +3,37 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The 3 promotion picks a unit has made: its branch, that branch's upgrade and its capstone, each None until made.
-    /// Picks go in order (<see cref="NextPick"/>); Retrain may clear the upgrade of a unit that keeps its capstone.
+    /// The 4 promotion picks a unit has made: its branch, that branch's upgrade, its capstone (each None until made) and the
+    /// class it ascended into (null until then). Picks go in order (<see cref="NextPick"/>); Retrain may clear the upgrade
+    /// of a unit that keeps its later picks.
     /// </summary>
     public readonly struct UnitPicks
     {
         /// <summary>The picks in the order a unit makes them.</summary>
-        public static readonly PromotionPick[] ORDER = { PromotionPick.Branch, PromotionPick.Upgrade, PromotionPick.Capstone };
+        public static readonly PromotionPick[] ORDER = { PromotionPick.Branch, PromotionPick.Upgrade, PromotionPick.Capstone, PromotionPick.Ascension };
 
-        public UnitPicks(PickOption branch, PickOption upgrade = PickOption.None, PickOption capstone = PickOption.None)
+        public UnitPicks(PickOption branch, PickOption upgrade = PickOption.None, PickOption capstone = PickOption.None, UnitClass? ascended = null)
         {
             Branch = branch;
             Upgrade = upgrade;
             Capstone = capstone;
+            Ascended = ascended;
         }
 
         public PickOption Branch { get; }
         public PickOption Upgrade { get; }
         public PickOption Capstone { get; }
 
-        /// <summary>The option taken at one pick, or None.</summary>
+        /// <summary>The other class whose rule it took at Ascension, or null.</summary>
+        public UnitClass? Ascended { get; }
+
+        /// <summary>Whether the pick has been made.</summary>
+        public bool IsMade(PromotionPick pick)
+        {
+            return pick == PromotionPick.Ascension ? Ascended.HasValue : Of(pick) != PickOption.None;
+        }
+
+        /// <summary>The option taken at one of the first 3 picks, or None; Ascension takes a class (<see cref="Ascended"/>), not an option.</summary>
         public PickOption Of(PromotionPick pick)
         {
             switch (pick)
@@ -34,13 +45,20 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>These picks with one of them set to <paramref name="option"/>.</summary>
+        /// <summary>These picks with one of the first 3 set to <paramref name="option"/>.</summary>
         public UnitPicks With(PromotionPick pick, PickOption option)
         {
             return new UnitPicks(
                 pick == PromotionPick.Branch ? option : Branch,
                 pick == PromotionPick.Upgrade ? option : Upgrade,
-                pick == PromotionPick.Capstone ? option : Capstone);
+                pick == PromotionPick.Capstone ? option : Capstone,
+                Ascended);
+        }
+
+        /// <summary>These picks with the Ascension set to <paramref name="ascended"/>.</summary>
+        public UnitPicks WithAscension(UnitClass? ascended)
+        {
+            return new UnitPicks(Branch, Upgrade, Capstone, ascended);
         }
 
         /// <summary>The picks a unit at <paramref name="rank"/> can hold: each one whose level it has reached, nothing past the first it hasn't.</summary>
@@ -54,7 +72,7 @@ namespace Autobattler.Run
                     break;
                 }
 
-                kept = kept.With(pick, Of(pick));
+                kept = pick == PromotionPick.Ascension ? kept.WithAscension(Ascended) : kept.With(pick, Of(pick));
             }
 
             return kept;
@@ -68,7 +86,7 @@ namespace Autobattler.Run
         {
             foreach (PromotionPick pick in ORDER)
             {
-                if (Of(pick) != PickOption.None)
+                if (IsMade(pick))
                 {
                     continue;
                 }
@@ -80,6 +98,6 @@ namespace Autobattler.Run
             return PromotionPick.None;
         }
 
-        public override string ToString() => Branch + "/" + Upgrade + "/" + Capstone;
+        public override string ToString() => Branch + "/" + Upgrade + "/" + Capstone + "/" + (Ascended?.ToString() ?? "None");
     }
 }

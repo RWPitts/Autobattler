@@ -128,9 +128,9 @@ namespace Autobattler.Run.Tests
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = RunRules.SAVE_VERSION - 1;
+            data.version = RunRules.MIN_SUPPORTED_SAVE_VERSION - 1;
 
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(19));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(20));
             Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(19));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }

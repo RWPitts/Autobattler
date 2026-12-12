@@ -8,7 +8,7 @@ namespace Autobattler.Simulation
     {
         public static void HitNeighbours(BattleState state, PendingEffects pending, BattleUnit attacker, BattleUnit target, bool isCrit, bool halvesArmor)
         {
-            if (attacker.Capstone != ClassCapstone.Rampage)
+            if (!attacker.HasCapstone(ClassCapstone.Rampage))
             {
                 return;
             }

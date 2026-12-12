@@ -35,7 +35,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit cleric in state.Units)
             {
-                if (cleric.Capstone == ClassCapstone.HallowedGround && cleric != unit && cleric.Team == unit.Team && cleric.IsAlive && cleric.Hp > 0
+                if (cleric.HasCapstone(ClassCapstone.HallowedGround) && cleric != unit && cleric.Team == unit.Team && cleric.IsAlive && cleric.Hp > 0
                     && BattleGrid.Distance(cleric.Cell, unit.Cell) <= 1)
                 {
                     return cleric;

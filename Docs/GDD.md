@@ -583,21 +583,22 @@ rewritten)
        Rites) still fills the bar. A mana block still blocks both.
 161. **The milestone ladder to level 26:** the unlocks become 5 branch pick (Act 2), 8 2nd gear slot (Act 3), 11 class rule
      upgrade (Act 4), 14 upgrade pick (Act 5), 17 3rd gear slot (Act 6), 20 class capstone (Act 7), **23 Ascension** (the
-     unit picks one other class's always-on rule, its base rule, from the run's classes; Act 8) and **26 Legend** (the
-     class's other capstone too; Act 9). Only a focused unit reaches 26 before the final boss, and it costs 3 hearts when
+     unit picks one other class's always-on rule, its base rule, from the run's classes; only a rule that works on the unit
+     is offered, 1 to 5 of them, and the Cleric rule fits no other unit for now; Act 8) and **26 Legend** (the class's other
+     capstone too, with no pick; Act 9). Only a focused unit reaches 26 before the final boss, and it costs 3 hearts when
      it falls. Levels in between get a feel beat, not a reward: the level badge pops with the stat gain shown. The Act
      table's "New in this Act" column and the "Full build depth" bullet follow. The Drillmaster stays as written (its
      three picks only).
 162. **The road on the card:** the unit inspector shows the whole ladder from level 1 as locked nodes with their levels;
-     hovering a locked pick shows both its options (see 4.1).
+     on the selected unit's card, hovering a node shows what that level offers (see 4.1).
 163. **Rejected from the outside "persistent squad" proposal:** splitting XP among survivors with kill and survive bonuses
      (flat XP for every unit on the board stays), a level-10 cap, gear that reshapes moves, and dropping the dice or the
      traits for gear-driven builds.
 164. **Held:** moving the rule-breakers (capstone-level effects) earlier, until Acts 1–3 are played; move-to-move hooks
      (Tailwind-style), with the Act 4 and 7 wave design; the first prep's roll count, for a play test.
 165. **Build step 5p** (the roster pivot): tiers out of the code, the class rules, the four second effects, levels 11, 23
-     and 26 and the road on the card, in 4 hand-offs: 5p.1, 5p.2 and 5p.3 come first, then 5n, then 5p.4, then 5o (5o's
-     leaders and boons are built without tiers; 5p.4's ladder needs 5n's slot levels).
+     and 26 and the road on the card, in 4 hand-offs: 5p.1, 5p.2 and 5p.3 come first, then 5p.4, then 5n, then 5o (5o's
+     leaders and boons are built without tiers; 5p.4 also builds the slot levels, taken out of 5n).
 
 ## 1. Core design pillars and modes
 
@@ -874,9 +875,15 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
     stats. Being shared by the class, it works for every unit of the class, and later Acts' units get theirs with
     nothing new. The 16 are in the capstones table below.
   - **Beyond the three picks (v6.0, item 161):** at level 11 the unit's class rule gets its upgrade (see "Traits"). At
-    level 23, **Ascension**, the unit picks one other class's always-on rule (its base rule, from the run's classes), which
-    then works on this unit too. At level 26, **Legend**, it gets the class's other capstone as well. Only a focused unit
-    reaches 26 before the final boss, and it costs 3 hearts when it falls.
+    level 23, **Ascension**, the unit picks one other class's always-on rule (its base rule, never its upgrade, from the
+    run's classes), which then works on this unit too, for good. Only rules that work on the unit are offered, 1 to 5 of
+    them: Paladin, Druid, Barbarian and Rogue work on every unit, Wizard needs a mana bar, Ranger an attack range above 1,
+    Warlock a mana move cast on an enemy, and Cleric a move that heals (only the Priest has one, a Cleric itself, so for
+    now the Cleric rule is never offered). A rule is offered only if it works whichever branch and upgrade the unit has,
+    so the Crusader, Pyromancer and Marauder, each with a branch whose move is cast on itself, never get the Warlock rule.
+    At level 26, **Legend**, the unit gets the class's other capstone as well, with
+    no pick: it is on once the level-20 capstone is picked. Only a focused unit reaches 26 before the final boss, and it
+    costs 3 hearts when it falls. Enemies have neither Ascension nor Legend.
 - A passive stays a passive and an ability an ability. The card still shows one move: the branch's move name and line
   with its upgrade, a hint tag ("Answers dives", "For a stacked lane") and the capstone's line.
 - **Making a pick:** picks are made in order, during prep, whenever a unit has reached a pick's level without making
@@ -1480,8 +1487,10 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   which units count and what each breakpoint does. A breakpoint this run's class rotation can't reach is greyed. Class
   rules are not on the strip: they sit on each unit's card (item 157).
 - **The road on the card (item 162):** the unit inspector shows the whole ladder from level 1 as nodes with their
-  levels: the ones reached are lit and the rest locked (5, 8, 11, 14, 17, 20, 23 and 26). Hovering a locked pick (5, 14,
-  20, 23 or 26) shows both of its options. The class rule and its level-11 upgrade are on the card from the start: the
+  levels: the ones reached are lit and the rest locked (5, 8, 11, 14, 17, 20, 23 and 26). Nodes can be hovered on the
+  selected unit's card only (a hovered card lets the pointer through): 5 and 20 show both options, 14 both upgrades of the
+  unit's branch (all four, by branch, before the branch is picked), 23 the rules on offer and 26 the other capstone (both
+  before the level-20 pick). The class rule and its level-11 upgrade are on the card from the start: the
   rule's line, then the upgrade's line greyed as "Level 11: ..." until the unit reaches level 11. A level between two
   nodes gives no reward: the level badge pops with the stat gain shown.
 - **The card's shape:** one card (372 px wide) for the prep screen, the map and the fight, always fully on the screen.
@@ -1582,7 +1591,7 @@ Assets/
 ## 6. Build order
 
 Steps 1 to 5.9, 5b, 5c, 5d.1, 5d.2 and 5e are built, plus step 7's opening tutorial (v5.1). v5.0 (the 9-Act run) adds steps 5h to 5o and changes 5f, 6
-and 6b. The order from here: 5p.1, 5p.2, 5p.3, 5n, 5p.4, 5o, 6, 6b, 5f, 7, 8: 5o's leaders and boons should be built without tiers, and 5p.4's ladder needs 5n's slot levels. Each hand-off starts with its
+and 6b. The order from here: 5p.1, 5p.2, 5p.3, 5p.4, 5n, 5o, 6, 6b, 5f, 7, 8: 5o's leaders and boons should be built without tiers. Each hand-off starts with its
 own yes; balance tests stay `[Explicit]` until QA.
 
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
@@ -1752,14 +1761,14 @@ own yes; balance tests stay `[Explicit]` until QA.
      the rest spot), the shadows, one roll sound per throw (`SoundCue.DiceRoll`, `Audio/DiceRoll.mp3`), dust on each bounce, the last landing's
      shake, the timings on `DiceFeedbackSettings`. Tests: the path stays inside the walls, ends on its spot, and is the
      same from the same seed. Then a play-check with the user, which sets the throw's length.
-5n. **Gear shop and slots** (v5.0, items 129 and 139): 3 cards, the new prices, slots opening at levels 8 and 17, the
-    camp Forge opening the next slot early.
+5n. **Gear shop** (v5.0, items 129 and 139): 3 cards and the new prices. It comes after 5p.4, which took over the
+    gear slots opening at levels 8 and 17 (with the camp Forge opening the next slot early).
 5o. **Leaders, boons and camps** (v5.0, items 145–147): the leader changes, one boon pick per Act after floor 5, the
     reworded boons, Quick Study removed, the camp's 4 choices; about 9 new boons designed with the user first, then
     built.
-5p. **The roster pivot** (v6.0, items 156–165), in 4 hand-offs, built in the order 5p.1, 5p.2, 5p.3, 5n, 5p.4, 5o and all before 6, on Sonnet 5.5 high, each started with
+5p. **The roster pivot** (v6.0, items 156–165), in 4 hand-offs, built in the order 5p.1, 5p.2, 5p.3, 5p.4, 5n, 5o and all before 6, on Sonnet 5.5 high, each started with
     its own yes; balance tests stay `[Explicit]` until QA:
-   - **5p.1 No tiers, the new roster and the dice** (2 hand-offs: A, the rules, data, save, report and tests, and B, the screens and feel (the triple pop, the bonus tag, the training line and the six Captain cards), are both built; the user's play-check is still to come): tiers come out of the roughly 31 scripts that use them (unit data,
+   - **5p.1 No tiers, the new roster and the dice** (2 hand-offs: A, the rules, data, save, report and tests, and B, the screens and feel (the triple pop, the bonus tag, the training line and the six Captain cards), are both built; accepted by the user on 2026-12-12 without a play-check): tiers come out of the roughly 31 scripts that use them (unit data,
      the dice roller and `DiceTray`, `ClassRotation`, the odds in `RunRules`, `Run/Balance/`, the unit assets and the
      inspector); each unit gets a first Act (1, 4 or 7) and the pools by Act (8 → 16 → 24); a class face shows a unit of
      its class from the current Act's pool; pairs, triples and Gilded give bonus levels or a training bonus (item 158);
@@ -1787,15 +1796,20 @@ own yes; balance tests stay `[Explicit]` until QA.
        the Pickpocket's mana slow (status `ManaSlow`), the Fireball, Cleave and Mend moves with all their branches, and
        the burn fix (a new burn on a Burning unit keeps the pulse rhythm, so an Emberborn attacker faster than 20 ticks
        burns again). Tests: one per effect.
-     - **B (built, the user's play-check is still to come):** the fight visuals and sounds, in the bullet "The second effects' looks"
+     - **B (built, accepted by the user on 2026-12-12 without a play-check):** the fight visuals and sounds, in the bullet "The second effects' looks"
        under the capstone pictures. One new event ends the list, `Cleansed` (the freed unit and who cleansed it), told when a Mend or
        Cleansing Halo cleanse really removes something, so a status that only runs out has no flash. Five new library entries
        (`cell_fire`, `cell_fire_edge`, `burning`, `cleanse`, `cleave_wind`) and five bought sheets in `Art/VFX`. The status events now also
        feed the unit's shown mana, so a Mana block and a Mana slow show on the mana bar as the rules say.
-   - **5p.4 Levels 11, 23 and 26 and the road on the card:** the level 11 node on the ladder and its badge pop (the
-     class rule's upgrade itself is built in 5p.2 A), Ascension at 23, Legend at
-     26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes
-     (in the card's scrolling part), with both options shown on hovering a locked pick (items 161–162); the save. Then a play-check with the user.
+   - **5p.4 Levels 11, 23 and 26 and the road on the card** (items 161–162), in two hand-offs:
+     - **A (built):** the rules, save, tests and text. Ascension at 23 (`ClassRuleFit` picks the rules that work on the
+       unit), Legend at 26, the gear slots at levels 8 and 17 (taken out of 5n; a forged slot isn't added on top), and the
+       ladder's 8 milestones with their state (`UnitLadder`). Save version 20; a version 19 save loads with no Ascension
+       and the slots its units' levels give. Levels above about 5 can't be reached in Act 1, so this is proved by tests.
+     - **B (to come):** the road on the card (in its scrolling part, with the hovers in 4.1), the Ascension popup's cards,
+       the card's lines for the ascended rule and Legend's capstone, the level 11 node's badge pop (the class rule's upgrade
+       itself is built in 5p.2 A), the level badge's pop with the stat gain, and the capstone callouts' throttle counting
+       each capstone apart. Then a play-check with the user.
 6. **Act 1 content and balance:** the 10-floor map, the threat cores and the rules that grow groups from them, elites
    with random affixes, 12+ events, and 2–3 possible Act 1 bosses, each with a twist. Enemies are monsters, so the
    cores draw on the two monster packs (about 34 types), and this step decides whether monsters get moves of their own

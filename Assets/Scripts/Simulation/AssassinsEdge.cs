@@ -9,7 +9,7 @@ namespace Autobattler.Simulation
     {
         public static bool Has(BattleUnit source)
         {
-            return source != null && source.Capstone == ClassCapstone.AssassinsEdge;
+            return source != null && source.HasCapstone(ClassCapstone.AssassinsEdge);
         }
 
         /// <summary>The source's hit of <paramref name="amount"/> on the victim is about to land: an Assassin's Edge that skips something tells it.</summary>

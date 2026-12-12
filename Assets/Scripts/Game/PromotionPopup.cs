@@ -45,12 +45,12 @@ namespace Autobattler
 
         public bool IsOpen { get; private set; }
 
-        /// <summary>Opens the choice for the unit in <paramref name="unitSlot"/>; does nothing when that unit has no pick open.</summary>
+        /// <summary>Opens the choice for the unit in <paramref name="unitSlot"/>; does nothing when that unit has no pick open, or only an Ascension (no cards for it yet).</summary>
         public void Open(Slot unitSlot)
         {
             OwnedUnit unit = loop.State.Roster.Get(unitSlot);
             PromotionPick pick = unit?.NextPick ?? PromotionPick.None;
-            if (pick == PromotionPick.None)
+            if (pick == PromotionPick.None || pick == PromotionPick.Ascension)
             {
                 return;
             }

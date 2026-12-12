@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
@@ -12,6 +13,14 @@ namespace Autobattler
     [CreateAssetMenu(fileName = "UnitCatalog", menuName = "Autobattler/Unit Catalog")]
     public sealed class UnitCatalogAsset : ScriptableObject
     {
+        /// <summary>Every form a unit's move can take: the base move, both branches and each of their upgrades.</summary>
+        private static readonly MoveForm[] MOVE_FORMS =
+        {
+            MoveForm.Base,
+            new MoveForm(PickOption.First), new MoveForm(PickOption.First, PickOption.First), new MoveForm(PickOption.First, PickOption.Second),
+            new MoveForm(PickOption.Second), new MoveForm(PickOption.Second, PickOption.First), new MoveForm(PickOption.Second, PickOption.Second),
+        };
+
         [SerializeField, Tooltip("Every unit the shop can sell, in a fixed order. The order is part of the shop's rules: the same run seed gives the same shops only while it stays the same.")]
         private List<UnitAsset> units = new List<UnitAsset>();
 
@@ -44,7 +53,10 @@ namespace Autobattler
             return new UnitCatalog(entries);
         }
 
-        /// <summary>Which promotion options of a unit have data (its branches' second upgrades and its class's capstones), and what its capstones do in the fight.</summary>
+        /// <summary>
+        /// Which promotion options of a unit exist (its branches' second upgrades, its class's capstones and the other classes'
+        /// rules that work on it), and what its capstones do in the fight.
+        /// </summary>
         private PromotionOptions OptionsOf(UnitAsset unit)
         {
             CapstoneCatalogAsset.Capstone first = capstones != null ? capstones.Get(unit.UnitClass, PickOption.First) : null;
@@ -55,7 +67,27 @@ namespace Autobattler
                 first != null,
                 second != null,
                 first?.Rule ?? default,
-                second?.Rule ?? default);
+                second?.Rule ?? default,
+                AscensionsOf(unit));
+        }
+
+        /// <summary>
+        /// The other classes whose rule works on the unit in every form of its move, so no branch, upgrade or Retrain leaves an
+        /// ascended rule doing nothing.
+        /// </summary>
+        private static List<UnitClass> AscensionsOf(UnitAsset unit)
+        {
+            UnitDefinition[] forms = MOVE_FORMS.Select(form => unit.ToDefinition(form)).ToArray();
+            var ascensions = new List<UnitClass>();
+            for (int classId = 0; classId < RunRules.CLASS_COUNT; classId++)
+            {
+                if (classId != (int)unit.UnitClass && forms.All(form => ClassRuleFit.Works(form, classId)))
+                {
+                    ascensions.Add((UnitClass)classId);
+                }
+            }
+
+            return ascensions;
         }
 
         /// <summary>The unit with this catalog id.</summary>

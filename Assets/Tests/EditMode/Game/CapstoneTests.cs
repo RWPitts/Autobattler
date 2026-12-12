@@ -687,6 +687,200 @@ namespace Autobattler.Tests
             Assert.AreEqual(1, Of(state, BattleEventType.Damaged).Count(e => e.UnitId == 5));
         }
 
+        /// <summary>The capstones the unit's events tell of.</summary>
+        private static IEnumerable<ClassCapstone> FiredBy(IEnumerable<BattleEvent> events, int unitId)
+        {
+            return events.Where(e => e.Type == BattleEventType.CapstoneFired && e.UnitId == unitId).Select(e => e.Capstone).Distinct();
+        }
+
+        [Test]
+        public void ALegendPaladinsLastStandTauntsAgainWhenItBreaksItsShield()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Paladin", SOLID, 1), 3, 2, ClassCapstone.LastStand, second: ClassCapstone.Challenge), Place(Unit("Ally", 10, 1), 3, 1) },
+                new[] { Place(Unit("Near", SOLID, 1), 3, 4) });
+            BattleUnit paladin = state.Units[0];
+            BattleUnit near = state.Units[2];
+            var pending = new PendingEffects(state);
+            Challenge.CheckFightStart(state);
+            state.Tick = 30;
+            paladin.AddShield(5, state.Tick, paladin);
+
+            pending.AddDamage(near, state.Units[1], 100, DamageType.Physical, false);
+            pending.ApplyAll();
+
+            Assert.That(FiredBy(state.Events, 0), Is.EquivalentTo(new[] { ClassCapstone.Challenge, ClassCapstone.LastStand }));
+            Assert.AreEqual(0, paladin.Shield);
+            Assert.IsTrue(near.Status.IsActive(StatusKind.Taunt, state.Tick + SimulationRules.CHALLENGE_TAUNT_TICKS), "the broken shield taunts again");
+        }
+
+        [Test]
+        public void ALegendRogueHasShadowStepAndAssassinsEdge()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Rogue", SOLID, 1000), 3, 2, ClassCapstone.ShadowStep, second: ClassCapstone.AssassinsEdge) },
+                new[] { Place(Unit("Weak", 10, 1), 3, 3), Place(Unit("Prey", 2000, 1), 1, 5) });
+            BattleUnit rogue = state.Units[0];
+            BattleUnit weak = state.Units[1];
+            weak.AddShield(5, 0, weak);
+            var pending = new PendingEffects(state);
+
+            pending.AddDamage(rogue, weak, 100, DamageType.Physical, false, isBasicAttack: true);
+            pending.ApplyAll();
+            weak.MarkDead();
+            state.Grid.Remove(weak);
+            ShadowStep.TryLeap(state, rogue);
+
+            Assert.That(FiredBy(state.Events, 0), Is.EquivalentTo(new[] { ClassCapstone.ShadowStep, ClassCapstone.AssassinsEdge }));
+        }
+
+        [TestCase(false)]
+        [TestCase(true)]
+        public void ALegendDruidsRegrowthLeavesWildGrowthsTreantAlone(bool treantFallsWhileItWaits)
+        {
+            BattleState state = State(
+                new[]
+                {
+                    Place(Unit("Druid", 100, 1, classId: ClassIds.DRUID), 3, 1, ClassCapstone.WildGrowth, Unit("Treant", 100, 1),
+                        ClassCapstone.Regrowth),
+                },
+                new[] { Place(Unit("Enemy", 100, 1), 3, 5) });
+            BattleUnit druid = state.Units[0];
+            WildGrowth.Arm(state);
+            state.Tick = SimulationRules.WILD_GROWTH_TICKS;
+            WildGrowth.Grow(state);
+            BattleUnit treant = state.Units[2];
+            int nextTreant = druid.CapstoneReadyTick;
+
+            Fall(state, druid);
+            BattleUnit thornbush = state.Units[3];
+            if (treantFallsWhileItWaits)
+            {
+                Fall(state, treant);
+            }
+
+            state.Tick += SimulationRules.REGROWTH_TICKS;
+            Regrowth.Check(state);
+
+            Assert.IsTrue(druid.IsAlive);
+            Assert.AreEqual(thornbush.Id, Of(state, BattleEventType.Regrew).Single().OtherUnitId, "from the thornbush, not the treant");
+            Assert.AreEqual(!treantFallsWhileItWaits, treant.IsAlive);
+            Assert.That(druid.CapstoneGrown, Is.EqualTo(new[] { treant.Id }), "its treant count carries on");
+            Assert.AreEqual(nextTreant, druid.CapstoneReadyTick, "and so does the timer");
+
+            state.Tick = nextTreant;
+            WildGrowth.Grow(state);
+            Assert.That(druid.CapstoneGrown.Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void ALegendWizardHasTwinCastAndBlink()
+        {
+            var bolt = new AbilityDefinition("Bolt", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 1));
+            BattleResult result = Fight(
+                new[]
+                {
+                    Place(Unit("Wizard", SOLID, 1, range: 6, ability: bolt, maxMana: SimulationRules.MANA_PER_ATTACK), 3, 2, ClassCapstone.TwinCast,
+                        second: ClassCapstone.Blink),
+                },
+                new[] { Place(Unit("Diver", SOLID, 1), 3, 3) });
+
+            Assert.That(FiredBy(result.Events, 0), Is.SupersetOf(new[] { ClassCapstone.TwinCast, ClassCapstone.Blink }));
+        }
+
+        [Test]
+        public void ALegendClericHasHallowedGroundAndMartyrdom()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Cleric", 100, 1), 3, 1, ClassCapstone.HallowedGround, second: ClassCapstone.Martyrdom), Place(Unit("Near", 100, 1), 3, 2) },
+                new[] { Place(Unit("Enemy", 100, 1), 3, 4) });
+            var pending = new PendingEffects(state);
+
+            Immunities.TryApplyNow(state, state.Units[2], state.Units[1], StatusKind.Stun, 20);
+            state.Units[0].Hp = 0;
+            state.Units[0].MarkDead();
+            Martyrdom.OnFallen(state, pending, state.Units[0]);
+
+            Assert.That(FiredBy(state.Events, 0), Is.EquivalentTo(new[] { ClassCapstone.HallowedGround, ClassCapstone.Martyrdom }));
+        }
+
+        [Test]
+        public void ALegendRangerHasEagleEyeAndSnares()
+        {
+            BattleResult result = Fight(
+                new[] { Place(Unit("Ranger", SOLID, 1, range: 3), 0, 0, ClassCapstone.EagleEye, second: ClassCapstone.Snares) },
+                new[] { Place(Unit("Far shooter", SOLID, 1, range: 6), 6, 5) });
+
+            Assert.That(FiredBy(result.Events, 0), Is.SupersetOf(new[] { ClassCapstone.EagleEye, ClassCapstone.Snares }));
+        }
+
+        [Test]
+        public void ALegendWarlockHasDominateAndCurseLink()
+        {
+            BattleState state = State(
+                new[] { Place(Unit("Warlock", 100, 1), 3, 0, ClassCapstone.Dominate, second: ClassCapstone.CurseLink) },
+                new[] { Place(Unit("First", 100, 1), 3, 4), Place(Unit("Second", 100, 1), 0, 5) });
+            var pending = new PendingEffects(state);
+            state.Units[1].Status.Apply(StatusKind.Curse, 0, 100);
+            state.Units[2].Status.Apply(StatusKind.Curse, 0, 100);
+
+            pending.AddDamage(state.Units[0], state.Units[1], 20, DamageType.Physical, false);
+            pending.ApplyAll();
+            state.Units[0].DominateTarget = state.Units[2];
+            Dominate.Land(state);
+
+            Assert.That(FiredBy(state.Events, 0), Is.EquivalentTo(new[] { ClassCapstone.Dominate, ClassCapstone.CurseLink }));
+        }
+
+        [Test]
+        public void ALegendBarbarianHasBloodlustAndRampage()
+        {
+            BattleResult result = Fight(
+                new[] { Place(Unit("Barbarian", SOLID, 100), 3, 2, ClassCapstone.Bloodlust, second: ClassCapstone.Rampage) },
+                new[] { Place(Unit("Weak", 50, 1), 3, 3), Place(Unit("Weak", 50, 1), 2, 3), Place(Unit("Wall", SOLID, 1, range: 6), 3, 5) });
+
+            Assert.That(FiredBy(result.Events, 0), Is.SupersetOf(new[] { ClassCapstone.Bloodlust, ClassCapstone.Rampage }));
+        }
+
+        [Test]
+        public void ALegendBringsBothCapstonesAndItsAscendedClassFromTheBoard()
+        {
+            UnitDefinition treant = Unit("Treant", 100, 1);
+            var options = new PromotionOptions(false, false, true, true, new CapstoneRule(ClassCapstone.TwinCast), new CapstoneRule(ClassCapstone.WildGrowth, treant),
+                new[] { UnitClass.Paladin });
+            var entries = new List<CatalogEntry>();
+            for (int i = 0; i < RunRules.CLASS_COUNT; i++)
+            {
+                var unitClass = (UnitClass)i;
+                entries.Add(new CatalogEntry(unitClass.ToString(), 1, unitClass, options));
+            }
+
+            var catalog = new UnitCatalog(entries);
+            PrepState prep = null;
+            for (int seed = 1; prep == null || !prep.Classes.Contains(UnitClass.Paladin); seed++)
+            {
+                prep = new PrepState(catalog, seed, 0);
+            }
+
+            CatalogEntry entry = catalog.Entries.First(e => prep.Classes.Contains(e.Class) && e.Class != UnitClass.Paladin);
+
+            prep.AcquireUnit(entry, RunRules.LEGEND_LEVEL, 0);
+            for (int pick = 0; pick < 3; pick++)
+            {
+                Assert.AreEqual(PrepResult.Ok, prep.PromoteUnit(Slot.Bench(0), PickOption.First));
+            }
+
+            Assert.AreEqual(PrepResult.Ok, prep.AscendUnit(Slot.Bench(0), UnitClass.Paladin));
+            prep.MoveUnit(Slot.Bench(0), Slot.Board(new Cell(0, 0)));
+
+            UnitPlacement placement = prep.BuildTeam((id, form) => Unit(id, 100, 1)).Placements[0];
+
+            Assert.AreEqual(ClassCapstone.TwinCast, placement.Capstone);
+            Assert.AreEqual(ClassCapstone.WildGrowth, placement.SecondCapstone);
+            Assert.AreSame(treant, placement.CapstoneUnit, "the second capstone's treant");
+            Assert.AreEqual(ClassIds.PALADIN, placement.AscendedClass);
+        }
+
         [Test]
         public void ThePickedCapstoneReachesTheFightFromTheBoard()
         {

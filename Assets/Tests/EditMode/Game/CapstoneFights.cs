@@ -18,9 +18,11 @@ namespace Autobattler.Tests
                 classId: classId, moveInterval: moveInterval);
         }
 
-        public static UnitPlacement Place(UnitDefinition unit, int column, int row, ClassCapstone capstone = ClassCapstone.None, UnitDefinition capstoneUnit = null)
+        /// <param name="second">A Legend's other capstone.</param>
+        public static UnitPlacement Place(UnitDefinition unit, int column, int row, ClassCapstone capstone = ClassCapstone.None, UnitDefinition capstoneUnit = null,
+            ClassCapstone second = ClassCapstone.None)
         {
-            return new UnitPlacement(unit, 1, new Cell(column, row), capstone: capstone, capstoneUnit: capstoneUnit);
+            return new UnitPlacement(unit, 1, new Cell(column, row), capstone: capstone, capstoneUnit: capstoneUnit, secondCapstone: second);
         }
 
         public static BattleResult Fight(IEnumerable<UnitPlacement> teamA, IEnumerable<UnitPlacement> teamB)

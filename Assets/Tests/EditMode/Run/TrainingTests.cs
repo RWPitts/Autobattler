@@ -289,7 +289,7 @@ namespace Autobattler.Run.Tests
             }
 
             var reports = new System.Collections.Generic.List<(Slot, int)>();
-            prep.OnRankedUp += (slot, rank) => reports.Add((slot, rank));
+            prep.OnRankedUp += (slot, _, rank) => reports.Add((slot, rank));
 
             prep.CompleteFight(FightOutcome.Win);
 
@@ -303,7 +303,7 @@ namespace Autobattler.Run.Tests
             prep.AcquireUnit(Entry(prep), 1, 0);
             MoveOk(prep, Bench(0), Board(3, 0));
             bool raised = false;
-            prep.OnRankedUp += (_, _) => raised = true;
+            prep.OnRankedUp += (_, _, _) => raised = true;
 
             prep.CompleteFight(FightOutcome.Win);
 

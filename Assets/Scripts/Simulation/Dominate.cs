@@ -13,7 +13,7 @@ namespace Autobattler.Simulation
         /// <summary>The caster has just cast on <paramref name="target"/>: a Dominate Warlock's enemy target waits for the tick's statuses.</summary>
         public static void OnCast(BattleUnit caster, BattleUnit target)
         {
-            if (caster.Capstone == ClassCapstone.Dominate && target != null && target.Team != caster.Team)
+            if (caster.HasCapstone(ClassCapstone.Dominate) && target != null && target.Team != caster.Team)
             {
                 caster.DominateTarget = target;
             }

@@ -1,4 +1,5 @@
 using System;
+using System.Linq;
 
 namespace Autobattler.Run
 {
@@ -31,6 +32,12 @@ namespace Autobattler.Run
 
         public UnitClass Class { get; }
         public PromotionOptions Options { get; }
+
+        /// <summary>Whether Ascension may offer the unit this class's rule: never its own.</summary>
+        public bool CanAscendTo(UnitClass unitClass)
+        {
+            return unitClass != Class && Options.Ascensions.Contains(unitClass);
+        }
 
         /// <summary>Whether the unit is in the pool of an Act: the one rule every draw uses (dice, Captain, events, the Balance Report).</summary>
         public bool IsInPool(int act)

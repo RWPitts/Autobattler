@@ -1,9 +1,13 @@
+using System;
+using System.Collections.Generic;
+
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Which options of its 3 promotion picks one kind of unit has data for. Both branches always do, and so does the
-    /// first upgrade (the branch's mastery). The second upgrade of each branch and the class's 2 capstones only count
-    /// once their data exists, so a pick with no option is never offered. It also holds what each capstone does in the fight.
+    /// Which options of its 4 promotion picks one kind of unit has. Both branches always exist, and so does the first upgrade
+    /// (the branch's mastery). The second upgrade of each branch and the class's 2 capstones only count once their data
+    /// exists, and Ascension offers only the classes whose rule works on the unit, so a pick with no option is never
+    /// offered. It also holds what each capstone does in the fight.
     /// </summary>
     public sealed class PromotionOptions
     {
@@ -16,11 +20,13 @@ namespace Autobattler.Run
         private readonly bool hasSecondCapstone;
         private readonly CapstoneRule firstCapstone;
         private readonly CapstoneRule secondCapstone;
+        private readonly UnitClass[] ascensions;
 
         /// <param name="firstCapstone">What the class's first capstone does in the fight; default for nothing.</param>
         /// <param name="secondCapstone">What the class's second capstone does in the fight; default for nothing.</param>
+        /// <param name="ascensions">The other classes whose rule works on the unit, which Ascension offers; none when null.</param>
         public PromotionOptions(bool firstBranchHasSecondUpgrade, bool secondBranchHasSecondUpgrade, bool hasFirstCapstone, bool hasSecondCapstone,
-            CapstoneRule firstCapstone = default, CapstoneRule secondCapstone = default)
+            CapstoneRule firstCapstone = default, CapstoneRule secondCapstone = default, IReadOnlyList<UnitClass> ascensions = null)
         {
             this.firstBranchHasSecondUpgrade = firstBranchHasSecondUpgrade;
             this.secondBranchHasSecondUpgrade = secondBranchHasSecondUpgrade;
@@ -28,7 +34,11 @@ namespace Autobattler.Run
             this.hasSecondCapstone = hasSecondCapstone;
             this.firstCapstone = firstCapstone;
             this.secondCapstone = secondCapstone;
+            this.ascensions = ascensions != null ? new List<UnitClass>(ascensions).ToArray() : Array.Empty<UnitClass>();
         }
+
+        /// <summary>The classes Ascension may offer the unit, in class order; a run offers those of them in its rotation.</summary>
+        public IReadOnlyList<UnitClass> Ascensions => ascensions;
 
         /// <summary>What the capstone taken at <paramref name="option"/> does in the fight; default (None) for no capstone.</summary>
         public CapstoneRule CapstoneOf(PickOption option)
@@ -57,9 +67,14 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>Whether a pick has at least one option with data; for the upgrade, of the given branch.</summary>
+        /// <summary>Whether a pick has at least one option; for the upgrade, of the given branch.</summary>
         public bool HasAny(PromotionPick pick, PickOption branch)
         {
+            if (pick == PromotionPick.Ascension)
+            {
+                return ascensions.Length > 0;
+            }
+
             return Has(pick, branch, PickOption.First) || Has(pick, branch, PickOption.Second);
         }
 

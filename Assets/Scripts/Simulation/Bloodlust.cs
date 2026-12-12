@@ -11,7 +11,7 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.Capstone == ClassCapstone.Bloodlust && unit.Team != fallen.Team && unit.IsAlive && unit.Hp > 0
+                if (unit.HasCapstone(ClassCapstone.Bloodlust) && unit.Team != fallen.Team && unit.IsAlive && unit.Hp > 0
                     && BattleGrid.Distance(unit.Cell, fallen.Cell) <= 1)
                 {
                     unit.CapstoneStacks++;
@@ -23,7 +23,7 @@ namespace Autobattler.Simulation
         /// <summary>The percent the source's hits gain from Bloodlust.</summary>
         public static int DealtPercent(BattleUnit source)
         {
-            return source.Capstone == ClassCapstone.Bloodlust ? source.CapstoneStacks * SimulationRules.BLOODLUST_PERCENT_PER_FALL : 0;
+            return source.HasCapstone(ClassCapstone.Bloodlust) ? source.CapstoneStacks * SimulationRules.BLOODLUST_PERCENT_PER_FALL : 0;
         }
     }
 }

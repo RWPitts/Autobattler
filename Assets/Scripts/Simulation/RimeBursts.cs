@@ -58,7 +58,7 @@ namespace Autobattler.Simulation
                 }
             }
 
-            if (powerPercent == 100 && unit.Capstone == ClassCapstone.TwinCast)
+            if (powerPercent == 100 && unit.HasCapstone(ClassCapstone.TwinCast))
             {
                 unit.TwinBurstTick = state.Tick + SimulationRules.RIME_BURST_FREEZE_TICKS;
                 state.Emit(BattleEvent.CapstoneFired(state.Tick, unit.Id, BattleEvent.NO_UNIT, ClassCapstone.TwinCast));

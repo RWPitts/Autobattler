@@ -80,7 +80,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>Reads the units waiting on the Fallen step: board units with a known choice, none in a slot another unit holds, and there are some exactly when the phase is Fallen.</summary>
-        public static List<FallenUnit> ReadFallen(RunContent content, RunSaveData data, Roster roster, RunBonuses bonuses)
+        public static List<FallenUnit> ReadFallen(RunContent content, RunSaveData data, Roster roster, RunBonuses bonuses, IReadOnlyList<UnitClass> classes)
         {
             RunSaveException.Require(data.fallen != null, "The save has no list of fallen units.");
             RunSaveException.Require((data.fallen.Length > 0) == (data.phase == RunPhase.Fallen), "The saved fallen units do not fit the phase.");
@@ -88,7 +88,7 @@ namespace Autobattler.Run
             foreach (FallenSaveData saved in data.fallen)
             {
                 RunSaveException.Require(saved != null, "A saved fallen unit is missing.");
-                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, content.Gear, bonuses, saved.unit);
+                (Slot slot, OwnedUnit unit) = PrepSaveReader.ReadUnit(content.Units, content.Gear, bonuses, classes, saved.unit);
                 RunSaveException.Require(!slot.IsBench, "A saved fallen unit does not come from the board.");
                 RunSaveException.Require(Enum.IsDefined(typeof(FallenChoice), saved.choice), "A saved fallen unit has an unknown choice.");
                 RunSaveException.Require(roster.Get(slot) == null, "A saved fallen unit's slot is taken.");

@@ -55,17 +55,18 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// Whether the unit has the class's rule (see <see cref="ClassIds"/>): every unit of the class has it, on both teams, each for
-        /// itself. A unit grown in the fight never has one, even with a class of its own (a treant is a Druid). A Dominated unit keeps it.
+        /// itself, and so does a unit ascended into the class. A unit grown in the fight never has one, even with a class of its own
+        /// (a treant is a Druid). A Dominated unit keeps it.
         /// </summary>
         public bool HasClassRule(BattleUnit unit, int classId)
         {
-            return unit.Summoner == null && unit.Definition.ClassId == classId;
+            return unit.Summoner == null && (unit.Definition.ClassId == classId || unit.AscendedClass == classId);
         }
 
-        /// <summary>Whether the unit has the class's upgrade: the rule, and a level of <see cref="TraitRules.CLASS_UPGRADE_LEVEL"/> or more.</summary>
+        /// <summary>Whether the unit has the class's upgrade: its own class, and a level of <see cref="TraitRules.CLASS_UPGRADE_LEVEL"/> or more. An ascended class never brings it.</summary>
         public bool HasClassUpgrade(BattleUnit unit, int classId)
         {
-            return HasClassRule(unit, classId) && unit.Rank >= TraitRules.CLASS_UPGRADE_LEVEL;
+            return HasClassRule(unit, classId) && unit.Definition.ClassId == classId && unit.Rank >= TraitRules.CLASS_UPGRADE_LEVEL;
         }
 
         /// <summary>Whether any unit placed before the fight has the capstone, so a capstone no unit has costs nothing to check.</summary>
@@ -123,6 +124,7 @@ namespace Autobattler.Simulation
 
                 var unit = new BattleUnit(id, team, placement);
                 capstones.Add(placement.Capstone);
+                capstones.Add(placement.SecondCapstone);
                 Units.Add(unit);
                 Grid.Place(unit);
                 id++;

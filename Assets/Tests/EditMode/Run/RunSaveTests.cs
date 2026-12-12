@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using NUnit.Framework;
 using UnityEngine;
 using static Autobattler.Run.Tests.RunTestPlay;
@@ -286,6 +287,26 @@ namespace Autobattler.Run.Tests
             AssertRefused(data);
             data.version = 0;
             AssertRefused(data);
+        }
+
+        [Test]
+        public void ASaveOfVersion19LoadsWithNoAscensionAndTheSlotsItsLevelsGive()
+        {
+            RunState run = RunTestPlay.StartWithoutLeader(Content, 1);
+            run.MoveTo(run.Choices[0]);
+            run.Prep.AcquireUnit(Content.Units.Entries.First(e => run.Prep.Classes.Contains(e.Class)), RunRules.THIRD_SLOT_LEVEL, 0);
+            string json = Json(run)
+                .Replace("\"version\":" + RunRules.SAVE_VERSION, "\"version\":19")
+                .Replace(",\"ascension\":0", "")
+                .Replace(",\"slots\":3", ",\"slots\":1");
+            Assert.That(json, Does.Not.Contain("ascension"));
+            Assert.That(json, Does.Contain("\"slots\":1"));
+
+            RunState loaded = LoadFromJson(Content, json);
+
+            OwnedUnit unit = loaded.Prep.Roster.Occupied().Select(occupied => occupied.Unit).Single(u => u.Rank == RunRules.THIRD_SLOT_LEVEL);
+            Assert.That(unit.Picks.Ascended, Is.Null);
+            Assert.That(unit.Slots, Is.EqualTo(RunRules.MAX_SLOTS));
         }
 
         [Test]

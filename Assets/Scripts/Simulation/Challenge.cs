@@ -17,7 +17,7 @@ namespace Autobattler.Simulation
 
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit.Capstone == ClassCapstone.Challenge)
+                if (unit.HasCapstone(ClassCapstone.Challenge))
                 {
                     Taunt(state, unit);
                 }
@@ -27,7 +27,7 @@ namespace Autobattler.Simulation
         /// <summary>A shield on the unit has just broken (it went from above 0 to 0 while taking damage): a Challenge Paladin taunts again.</summary>
         public static void OnShieldBroken(BattleState state, BattleUnit unit)
         {
-            if (unit.Capstone == ClassCapstone.Challenge && IsUp(unit))
+            if (unit.HasCapstone(ClassCapstone.Challenge) && IsUp(unit))
             {
                 Taunt(state, unit);
             }
@@ -49,7 +49,7 @@ namespace Autobattler.Simulation
         /// <summary>Ends, with its StatusEnded event, the taunt of every unit the fallen Paladin taunted.</summary>
         public static void OnFallen(BattleState state, BattleUnit fallen)
         {
-            if (fallen.Capstone != ClassCapstone.Challenge)
+            if (!fallen.HasCapstone(ClassCapstone.Challenge))
             {
                 return;
             }

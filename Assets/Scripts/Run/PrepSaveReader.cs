@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Autobattler.Simulation;
 
 namespace Autobattler.Run
@@ -138,12 +139,12 @@ namespace Autobattler.Run
             RunSaveException.Require(data.rethrowsThisPrep >= 0, "The saved Rethrows of this prep are negative.");
         }
 
-        public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, PrepSaveData data)
+        public static void ReadUnits(Roster roster, UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, IReadOnlyList<UnitClass> classes, PrepSaveData data)
         {
             RunSaveException.Require(data.units != null, "The save has no units.");
             foreach (UnitSaveData saved in data.units)
             {
-                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, gear, bonuses, saved);
+                (Slot slot, OwnedUnit unit) = ReadUnit(catalog, gear, bonuses, classes, saved);
                 RunSaveException.Require(roster.Get(slot) == null, "Two saved units share a slot.");
                 roster.Place(slot, unit);
             }
@@ -177,7 +178,7 @@ namespace Autobattler.Run
         }
 
         /// <summary>One saved unit with its slot and gear, refusing a unit the catalogs or the rules (with the run's leader and boons) could not have produced.</summary>
-        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, UnitSaveData saved)
+        public static (Slot Slot, OwnedUnit Unit) ReadUnit(UnitCatalog catalog, GearCatalog gear, RunBonuses bonuses, IReadOnlyList<UnitClass> classes, UnitSaveData saved)
         {
             RunSaveException.Require(saved != null, "A saved unit is missing.");
             CatalogEntry entry = catalog.Find(saved.unitId);
@@ -187,7 +188,7 @@ namespace Autobattler.Run
                 && saved.joinRank >= 1 && saved.joinRank <= saved.rank
                 && saved.bonusLevels >= 0;
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
-            UnitPicks picks = ReadPicks(bonuses, saved);
+            UnitPicks picks = ReadPicks(entry, bonuses, classes, saved);
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
@@ -207,9 +208,10 @@ namespace Autobattler.Run
 
         /// <summary>
         /// A saved unit's promotion picks, refusing an unknown option or a pick it could not have made: each needs its
-        /// level reached, and the upgrade and capstone need a branch (Retrain may have cleared the upgrade under a capstone).
+        /// level reached, and every pick after the branch needs a branch (Retrain may have cleared the upgrade under a capstone).
+        /// An Ascension must also be a rule of the run's classes that works on the unit, never its own class's.
         /// </summary>
-        private static UnitPicks ReadPicks(RunBonuses bonuses, UnitSaveData saved)
+        private static UnitPicks ReadPicks(CatalogEntry entry, RunBonuses bonuses, IReadOnlyList<UnitClass> classes, UnitSaveData saved)
         {
             var picks = new UnitPicks((PickOption)saved.branch, (PickOption)saved.upgrade, (PickOption)saved.capstone);
             foreach (PromotionPick pick in UnitPicks.ORDER)
@@ -220,7 +222,16 @@ namespace Autobattler.Run
                 RunSaveException.Require(fits, "A saved unit has a promotion pick it could not have made.");
             }
 
-            return picks;
+            if (saved.ascension == 0)
+            {
+                return picks;
+            }
+
+            var ascended = (UnitClass)(saved.ascension - 1);
+            bool canAscend = saved.rank >= bonuses.PickLevel(PromotionPick.Ascension) && picks.Branch != PickOption.None
+                && classes.Contains(ascended) && entry.CanAscendTo(ascended);
+            RunSaveException.Require(canAscend, "A saved unit has an Ascension it could not have made.");
+            return picks.WithAscension(ascended);
         }
 
         /// <summary>
