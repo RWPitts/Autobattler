@@ -31,7 +31,7 @@ namespace Autobattler.Simulation
         {
             if (giver.Ability != null && giver.Ability.Rider == AbilityRider.ShieldCleanse)
             {
-                Cleanse.Apply(state, target);
+                Cleanse.Apply(state, giver, target);
             }
         }
 

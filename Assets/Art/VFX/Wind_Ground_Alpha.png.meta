@@ -1,0 +1,2055 @@
+fileFormatVersion: 2
+guid: f40670fdd0ff48d4a818abd89cd43652
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6154328803369503828
+    second: Wind_Ground_Alpha_0
+  - first:
+      213: 480839827858684089
+    second: Wind_Ground_Alpha_1
+  - first:
+      213: -2168887182427418918
+    second: Wind_Ground_Alpha_2
+  - first:
+      213: -2609707670488879454
+    second: Wind_Ground_Alpha_3
+  - first:
+      213: 7025815820287369696
+    second: Wind_Ground_Alpha_4
+  - first:
+      213: -5920021050193238265
+    second: Wind_Ground_Alpha_5
+  - first:
+      213: -4668640637481923814
+    second: Wind_Ground_Alpha_6
+  - first:
+      213: -5135128434445721490
+    second: Wind_Ground_Alpha_7
+  - first:
+      213: -3017010523691785564
+    second: Wind_Ground_Alpha_8
+  - first:
+      213: 2291154616334026003
+    second: Wind_Ground_Alpha_9
+  - first:
+      213: 3562136410495557758
+    second: Wind_Ground_Alpha_10
+  - first:
+      213: 5531249723049418378
+    second: Wind_Ground_Alpha_11
+  - first:
+      213: -4734294803072151803
+    second: Wind_Ground_Alpha_12
+  - first:
+      213: -1473058946717710896
+    second: Wind_Ground_Alpha_13
+  - first:
+      213: -2364921040221166674
+    second: Wind_Ground_Alpha_14
+  - first:
+      213: -8377840034724266421
+    second: Wind_Ground_Alpha_15
+  - first:
+      213: -7826853439924171363
+    second: Wind_Ground_Alpha_16
+  - first:
+      213: 8776388190882743591
+    second: Wind_Ground_Alpha_17
+  - first:
+      213: 7575928640799128248
+    second: Wind_Ground_Alpha_18
+  - first:
+      213: -3678819869517893217
+    second: Wind_Ground_Alpha_19
+  - first:
+      213: -289013367231438681
+    second: Wind_Ground_Alpha_20
+  - first:
+      213: 215545098089647421
+    second: Wind_Ground_Alpha_21
+  - first:
+      213: -7095840500532165613
+    second: Wind_Ground_Alpha_22
+  - first:
+      213: -6771090493417789136
+    second: Wind_Ground_Alpha_23
+  - first:
+      213: 5743586391971281642
+    second: Wind_Ground_Alpha_24
+  - first:
+      213: -1359486857606592553
+    second: Wind_Ground_Alpha_25
+  - first:
+      213: -8390561229363463343
+    second: Wind_Ground_Alpha_26
+  - first:
+      213: -2607038042531350267
+    second: Wind_Ground_Alpha_27
+  - first:
+      213: 8927311587398544474
+    second: Wind_Ground_Alpha_28
+  - first:
+      213: -8894716444458657231
+    second: Wind_Ground_Alpha_29
+  - first:
+      213: -5069256465125956044
+    second: Wind_Ground_Alpha_30
+  - first:
+      213: 6806681022188420887
+    second: Wind_Ground_Alpha_31
+  - first:
+      213: -8423376216706785828
+    second: Wind_Ground_Alpha_32
+  - first:
+      213: -1692476668769117628
+    second: Wind_Ground_Alpha_33
+  - first:
+      213: -8445996725885074482
+    second: Wind_Ground_Alpha_34
+  - first:
+      213: -1888535592801117563
+    second: Wind_Ground_Alpha_35
+  - first:
+      213: -6129073464629276894
+    second: Wind_Ground_Alpha_36
+  - first:
+      213: 7561016730604298833
+    second: Wind_Ground_Alpha_37
+  - first:
+      213: 2155230864486014433
+    second: Wind_Ground_Alpha_38
+  - first:
+      213: -2636620637216312780
+    second: Wind_Ground_Alpha_39
+  - first:
+      213: -909849499508503889
+    second: Wind_Ground_Alpha_40
+  - first:
+      213: -3636550053085019433
+    second: Wind_Ground_Alpha_41
+  - first:
+      213: -1951825613301288151
+    second: Wind_Ground_Alpha_42
+  - first:
+      213: 1200509280971651234
+    second: Wind_Ground_Alpha_43
+  - first:
+      213: 317331166009003316
+    second: Wind_Ground_Alpha_44
+  - first:
+      213: -1201298124313540016
+    second: Wind_Ground_Alpha_45
+  - first:
+      213: -1597139144401642411
+    second: Wind_Ground_Alpha_46
+  - first:
+      213: -4255017601761672242
+    second: Wind_Ground_Alpha_47
+  - first:
+      213: 954956994381834901
+    second: Wind_Ground_Alpha_48
+  - first:
+      213: -2334342780172385270
+    second: Wind_Ground_Alpha_49
+  - first:
+      213: 8317502386783518453
+    second: Wind_Ground_Alpha_50
+  - first:
+      213: 3522606363687980010
+    second: Wind_Ground_Alpha_51
+  - first:
+      213: -1107029133688640592
+    second: Wind_Ground_Alpha_52
+  - first:
+      213: -726058087344582323
+    second: Wind_Ground_Alpha_53
+  - first:
+      213: 7643791211521921437
+    second: Wind_Ground_Alpha_54
+  - first:
+      213: 2619014763546679084
+    second: Wind_Ground_Alpha_55
+  - first:
+      213: 5466571809723439644
+    second: Wind_Ground_Alpha_56
+  - first:
+      213: -2956727786977367876
+    second: Wind_Ground_Alpha_57
+  - first:
+      213: 8207355541981384519
+    second: Wind_Ground_Alpha_58
+  - first:
+      213: -2806524487749259319
+    second: Wind_Ground_Alpha_59
+  - first:
+      213: 596903721218929050
+    second: Wind_Ground_Alpha_60
+  - first:
+      213: 4318517165332147543
+    second: Wind_Ground_Alpha_61
+  - first:
+      213: -2626822660206037036
+    second: Wind_Ground_Alpha_62
+  - first:
+      213: 7722245679061859858
+    second: Wind_Ground_Alpha_63
+  - first:
+      213: 9098663945138608663
+    second: Wind_Ground_Alpha_64
+  - first:
+      213: 4525913643744042940
+    second: Wind_Ground_Alpha_65
+  - first:
+      213: 5449256673098073199
+    second: Wind_Ground_Alpha_66
+  - first:
+      213: 1589564045276306176
+    second: Wind_Ground_Alpha_67
+  - first:
+      213: -5046147953230701218
+    second: Wind_Ground_Alpha_68
+  - first:
+      213: 8079690502086663903
+    second: Wind_Ground_Alpha_69
+  - first:
+      213: 6178905876330166648
+    second: Wind_Ground_Alpha_70
+  - first:
+      213: 1297160850691754721
+    second: Wind_Ground_Alpha_71
+  - first:
+      213: 1536614649003881557
+    second: Wind_Ground_Alpha_72
+  - first:
+      213: -1002978917906109594
+    second: Wind_Ground_Alpha_73
+  - first:
+      213: -7290771917907348359
+    second: Wind_Ground_Alpha_74
+  - first:
+      213: 664468861228409883
+    second: Wind_Ground_Alpha_75
+  - first:
+      213: 1926189193230987422
+    second: Wind_Ground_Alpha_76
+  - first:
+      213: 4084950430331022923
+    second: Wind_Ground_Alpha_77
+  - first:
+      213: 4973720819705080360
+    second: Wind_Ground_Alpha_78
+  - first:
+      213: -5076954611477095921
+    second: Wind_Ground_Alpha_79
+  - first:
+      213: 531552340535634729
+    second: Wind_Ground_Alpha_80
+  - first:
+      213: -3818051822825170477
+    second: Wind_Ground_Alpha_81
+  - first:
+      213: 8279310983481562677
+    second: Wind_Ground_Alpha_82
+  - first:
+      213: -8473029466990353872
+    second: Wind_Ground_Alpha_83
+  - first:
+      213: 3098206961373633947
+    second: Wind_Ground_Alpha_84
+  - first:
+      213: 1316133102299470971
+    second: Wind_Ground_Alpha_85
+  - first:
+      213: -5606628086615267988
+    second: Wind_Ground_Alpha_86
+  - first:
+      213: -5260458354809116239
+    second: Wind_Ground_Alpha_87
+  - first:
+      213: -8600611845084728066
+    second: Wind_Ground_Alpha_88
+  - first:
+      213: 1688659113251778140
+    second: Wind_Ground_Alpha_89
+  - first:
+      213: -4556682407232202915
+    second: Wind_Ground_Alpha_90
+  - first:
+      213: -86797945612319016
+    second: Wind_Ground_Alpha_91
+  - first:
+      213: -664008688279744535
+    second: Wind_Ground_Alpha_92
+  - first:
+      213: 3914695101059247379
+    second: Wind_Ground_Alpha_93
+  - first:
+      213: 6286628745257008806
+    second: Wind_Ground_Alpha_94
+  - first:
+      213: 8056256245885020585
+    second: Wind_Ground_Alpha_95
+  - first:
+      213: 7807413333572564433
+    second: Wind_Ground_Alpha_96
+  - first:
+      213: 2914898629650440415
+    second: Wind_Ground_Alpha_97
+  - first:
+      213: 191820581379538338
+    second: Wind_Ground_Alpha_98
+  - first:
+      213: 4104373433907573645
+    second: Wind_Ground_Alpha_99
+  - first:
+      213: -4259451048824923810
+    second: Wind_Ground_Alpha_100
+  - first:
+      213: -3777758863840875110
+    second: Wind_Ground_Alpha_101
+  - first:
+      213: -9210167988431089276
+    second: Wind_Ground_Alpha_102
+  - first:
+      213: 8806254244431925642
+    second: Wind_Ground_Alpha_103
+  - first:
+      213: -8202500708215534087
+    second: Wind_Ground_Alpha_104
+  - first:
+      213: 5396625237250040046
+    second: Wind_Ground_Alpha_105
+  - first:
+      213: -5681818040813050930
+    second: Wind_Ground_Alpha_106
+  - first:
+      213: -7750485772334115036
+    second: Wind_Ground_Alpha_107
+  - first:
+      213: -5377510123879411708
+    second: Wind_Ground_Alpha_108
+  - first:
+      213: -1954059255477505364
+    second: Wind_Ground_Alpha_109
+  - first:
+      213: -6271389628367863885
+    second: Wind_Ground_Alpha_110
+  - first:
+      213: 5830646877668859384
+    second: Wind_Ground_Alpha_111
+  - first:
+      213: -575466678254917284
+    second: Wind_Ground_Alpha_112
+  - first:
+      213: -8139995888634650217
+    second: Wind_Ground_Alpha_113
+  - first:
+      213: 3320677529271706021
+    second: Wind_Ground_Alpha_114
+  - first:
+      213: -4680435851326307217
+    second: Wind_Ground_Alpha_115
+  - first:
+      213: 4575577445034610040
+    second: Wind_Ground_Alpha_116
+  - first:
+      213: 9097817377373714498
+    second: Wind_Ground_Alpha_117
+  - first:
+      213: 3950977229389282369
+    second: Wind_Ground_Alpha_118
+  - first:
+      213: -3989477453483801186
+    second: Wind_Ground_Alpha_119
+  - first:
+      213: -5576123105321599412
+    second: Wind_Ground_Alpha_120
+  - first:
+      213: 6701402175873147787
+    second: Wind_Ground_Alpha_121
+  - first:
+      213: 4905614430826882895
+    second: Wind_Ground_Alpha_122
+  - first:
+      213: 4103406595999666327
+    second: Wind_Ground_Alpha_123
+  - first:
+      213: -692833892729767723
+    second: Wind_Ground_Alpha_124
+  - first:
+      213: -6078926834906041876
+    second: Wind_Ground_Alpha_125
+  - first:
+      213: -4420142332360842807
+    second: Wind_Ground_Alpha_126
+  - first:
+      213: 2651524588647693785
+    second: Wind_Ground_Alpha_127
+  - first:
+      213: -6056822202673340845
+    second: Wind_Ground_Alpha_128
+  - first:
+      213: 1914600762027300363
+    second: Wind_Ground_Alpha_129
+  - first:
+      213: 6857256555548785093
+    second: Wind_Ground_Alpha_130
+  - first:
+      213: -8838072837004382098
+    second: Wind_Ground_Alpha_131
+  - first:
+      213: 8864636614425205467
+    second: Wind_Ground_Alpha_132
+  - first:
+      213: -2900363153761955486
+    second: Wind_Ground_Alpha_133
+  - first:
+      213: 1452770090051611591
+    second: Wind_Ground_Alpha_134
+  - first:
+      213: 8237598467237865989
+    second: Wind_Ground_Alpha_135
+  - first:
+      213: -3690118028840635373
+    second: Wind_Ground_Alpha_136
+  - first:
+      213: 8334239221214617795
+    second: Wind_Ground_Alpha_137
+  - first:
+      213: 1282059469781186103
+    second: Wind_Ground_Alpha_138
+  - first:
+      213: 7532791581122655922
+    second: Wind_Ground_Alpha_139
+  - first:
+      213: -2643698620942970434
+    second: Wind_Ground_Alpha_140
+  - first:
+      213: -7342534640356658776
+    second: Wind_Ground_Alpha_141
+  - first:
+      213: -6300436543662730610
+    second: Wind_Ground_Alpha_142
+  - first:
+      213: 9036273042624929234
+    second: Wind_Ground_Alpha_143
+  - first:
+      213: -758943959505798173
+    second: Wind_Ground_Alpha_144
+  - first:
+      213: 1423953656993984389
+    second: Wind_Ground_Alpha_145
+  - first:
+      213: -6297972896203228201
+    second: Wind_Ground_Alpha_146
+  - first:
+      213: 7111624742791584744
+    second: Wind_Ground_Alpha_147
+  - first:
+      213: -8844955323152303634
+    second: Wind_Ground_Alpha_148
+  - first:
+      213: 7764196321709443339
+    second: Wind_Ground_Alpha_149
+  - first:
+      213: 4615382604144531936
+    second: Wind_Ground_Alpha_150
+  - first:
+      213: 7504277095202092650
+    second: Wind_Ground_Alpha_151
+  - first:
+      213: -3092483942046423088
+    second: Wind_Ground_Alpha_152
+  - first:
+      213: 3613107839020688289
+    second: Wind_Ground_Alpha_153
+  - first:
+      213: -2367460981088537209
+    second: Wind_Ground_Alpha_154
+  - first:
+      213: 2016480925693142276
+    second: Wind_Ground_Alpha_155
+  - first:
+      213: -6227315344139634397
+    second: Wind_Ground_Alpha_156
+  - first:
+      213: -3606109113335166638
+    second: Wind_Ground_Alpha_157
+  - first:
+      213: 2072929167996520786
+    second: Wind_Ground_Alpha_158
+  - first:
+      213: 5611113273509701513
+    second: Wind_Ground_Alpha_159
+  - first:
+      213: -5384583484368940488
+    second: Wind_Ground_Alpha_160
+  - first:
+      213: -3112531869293821784
+    second: Wind_Ground_Alpha_161
+  - first:
+      213: -3215222538945873628
+    second: Wind_Ground_Alpha_162
+  - first:
+      213: 4596856495203092233
+    second: Wind_Ground_Alpha_163
+  - first:
+      213: -5907548602696865371
+    second: Wind_Ground_Alpha_164
+  - first:
+      213: -940332716801806711
+    second: Wind_Ground_Alpha_165
+  - first:
+      213: -3879155584119348274
+    second: Wind_Ground_Alpha_166
+  - first:
+      213: 8703178092160104871
+    second: Wind_Ground_Alpha_167
+  - first:
+      213: 4372988136444689702
+    second: Wind_Ground_Alpha_168
+  - first:
+      213: 252889108084869508
+    second: Wind_Ground_Alpha_169
+  - first:
+      213: -3551575025842767067
+    second: Wind_Ground_Alpha_170
+  - first:
+      213: -3324720257567771562
+    second: Wind_Ground_Alpha_171
+  - first:
+      213: 5696454506312396899
+    second: Wind_Ground_Alpha_172
+  - first:
+      213: 3429567431056567584
+    second: Wind_Ground_Alpha_173
+  - first:
+      213: 932187048067955881
+    second: Wind_Ground_Alpha_174
+  - first:
+      213: 5569464936006901401
+    second: Wind_Ground_Alpha_175
+  - first:
+      213: -7814105112880483196
+    second: Wind_Ground_Alpha_176
+  - first:
+      213: -986364184663463117
+    second: Wind_Ground_Alpha_177
+  - first:
+      213: -3988898197788386799
+    second: Wind_Ground_Alpha_178
+  - first:
+      213: -6038307668449426420
+    second: Wind_Ground_Alpha_179
+  - first:
+      213: -6475048752777569454
+    second: Wind_Ground_Alpha_180
+  - first:
+      213: -3853588617767028358
+    second: Wind_Ground_Alpha_181
+  - first:
+      213: 7592942579920074223
+    second: Wind_Ground_Alpha_182
+  - first:
+      213: -4015202755020666607
+    second: Wind_Ground_Alpha_183
+  - first:
+      213: -538156876036330741
+    second: Wind_Ground_Alpha_184
+  - first:
+      213: -1297929527281418817
+    second: Wind_Ground_Alpha_185
+  - first:
+      213: 5657997247561937677
+    second: Wind_Ground_Alpha_186
+  - first:
+      213: -1348809747353757839
+    second: Wind_Ground_Alpha_187
+  - first:
+      213: -6336460992998592215
+    second: Wind_Ground_Alpha_188
+  - first:
+      213: 2921652554935164805
+    second: Wind_Ground_Alpha_189
+  - first:
+      213: -1161956261448551599
+    second: Wind_Ground_Alpha_190
+  - first:
+      213: -6343415151191815932
+    second: Wind_Ground_Alpha_191
+  - first:
+      213: 7234592084250399085
+    second: Wind_Ground_Alpha_192
+  - first:
+      213: 7865942856862009857
+    second: Wind_Ground_Alpha_193
+  - first:
+      213: -631699062748717567
+    second: Wind_Ground_Alpha_194
+  - first:
+      213: -2094557069437367802
+    second: Wind_Ground_Alpha_195
+  - first:
+      213: -5751542679305140792
+    second: Wind_Ground_Alpha_196
+  - first:
+      213: 5307906645644344042
+    second: Wind_Ground_Alpha_197
+  - first:
+      213: 2475628279845092488
+    second: Wind_Ground_Alpha_198
+  - first:
+      213: -6132641562539361413
+    second: Wind_Ground_Alpha_199
+  - first:
+      213: 7763011953422643390
+    second: Wind_Ground_Alpha_200
+  - first:
+      213: -6575721470873949510
+    second: Wind_Ground_Alpha_201
+  - first:
+      213: -5342402787325804190
+    second: Wind_Ground_Alpha_202
+  - first:
+      213: -5239684443910952919
+    second: Wind_Ground_Alpha_203
+  - first:
+      213: -7010098407586830997
+    second: Wind_Ground_Alpha_204
+  - first:
+      213: -960454321252313557
+    second: Wind_Ground_Alpha_205
+  - first:
+      213: 6777497568429155181
+    second: Wind_Ground_Alpha_206
+  - first:
+      213: -8391044294236252271
+    second: Wind_Ground_Alpha_207
+  - first:
+      213: 5007231562068359242
+    second: Wind_Ground_Alpha_208
+  - first:
+      213: -5966886663090644784
+    second: Wind_Ground_Alpha_209
+  - first:
+      213: -4843153739513324218
+    second: Wind_Ground_Alpha_210
+  - first:
+      213: -6564272248237559203
+    second: Wind_Ground_Alpha_211
+  - first:
+      213: 3722243972019828237
+    second: Wind_Ground_Alpha_212
+  - first:
+      213: -2572259959663834181
+    second: Wind_Ground_Alpha_213
+  - first:
+      213: -519235297520215081
+    second: Wind_Ground_Alpha_214
+  - first:
+      213: -6113580170203442940
+    second: Wind_Ground_Alpha_215
+  - first:
+      213: -4742177190214255373
+    second: Wind_Ground_Alpha_216
+  - first:
+      213: -8903922699465417230
+    second: Wind_Ground_Alpha_217
+  - first:
+      213: -7568124160462163941
+    second: Wind_Ground_Alpha_218
+  - first:
+      213: 7725606364721221656
+    second: Wind_Ground_Alpha_219
+  - first:
+      213: 2699088897841831876
+    second: Wind_Ground_Alpha_220
+  - first:
+      213: 4883742636018083099
+    second: Wind_Ground_Alpha_221
+  - first:
+      213: -6335304174066887137
+    second: Wind_Ground_Alpha_222
+  - first:
+      213: -7241046340827209131
+    second: Wind_Ground_Alpha_223
+  - first:
+      213: 5885845628147944772
+    second: Wind_Ground_Alpha_224
+  - first:
+      213: 4640695411830632244
+    second: Wind_Ground_Alpha_225
+  - first:
+      213: -4105499066281722066
+    second: Wind_Ground_Alpha_226
+  - first:
+      213: 181027260835840605
+    second: Wind_Ground_Alpha_227
+  - first:
+      213: -3290728548984706270
+    second: Wind_Ground_Alpha_228
+  - first:
+      213: -3674199343609949386
+    second: Wind_Ground_Alpha_229
+  - first:
+      213: -7280845553796491579
+    second: Wind_Ground_Alpha_230
+  - first:
+      213: 7048425286785078804
+    second: Wind_Ground_Alpha_231
+  - first:
+      213: 1601138450397326644
+    second: Wind_Ground_Alpha_232
+  - first:
+      213: -2145830605568748680
+    second: Wind_Ground_Alpha_233
+  - first:
+      213: 3344428940460630076
+    second: Wind_Ground_Alpha_234
+  - first:
+      213: -482402444343939381
+    second: Wind_Ground_Alpha_235
+  - first:
+      213: -4656338881414055808
+    second: Wind_Ground_Alpha_236
+  - first:
+      213: 3527624567827164804
+    second: Wind_Ground_Alpha_237
+  - first:
+      213: 1289734753569673914
+    second: Wind_Ground_Alpha_238
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 128
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b952fa8552c650f4690839b19fe7c908
+      internalID: -1852005715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_01
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b64fbc3a871277942bd9e4abb2ab10cb
+      internalID: 66300526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_02
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6a7e01ecbbe6bc146a7df44829e97bb5
+      internalID: -32319335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_03
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76941e915c676e74dbe1af9e2ed2e695
+      internalID: 1008236413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_04
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f7bcebff8aac3f246ae65ae30bd1838a
+      internalID: -811796651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_05
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2bbc7525d9292943a9a960165d271f6
+      internalID: 422221653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_06
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 124daa090033154478071e9283b2e175
+      internalID: -84310322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_07
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 896
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1d83da30bf8d324baca380209d5187c
+      internalID: 87126413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33d648c9aa468d44097b37605b087eaf
+      internalID: 1630216896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_09
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1fab2ebd2b3c4584d9fdd84f3caf70e3
+      internalID: -1793390971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c2feb96e6dd386b4998b95d39b4a860a
+      internalID: 3562136410495557758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 805347725ccebc049a47784ee8ced763
+      internalID: 5531249723049418378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7ea6d19b4155d9c4186ffa95cd1d7d53
+      internalID: -4734294803072151803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8c1800e5bfad64c459f5c1123e078acf
+      internalID: -1473058946717710896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4b5e958e48e1984419c216de399a0389
+      internalID: -2364921040221166674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 768
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5462906833ce2b4b8c9bfffe9f36d85
+      internalID: -8377840034724266421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1d22d0c51d8ebdb459a0209ab6cfcb97
+      internalID: -7826853439924171363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9d61ec43a9c0c14b9df545a6e6d367b
+      internalID: 8776388190882743591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6c81642e2fd0f6047bc0b7ae99034657
+      internalID: 7575928640799128248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6d4a42196764d7746b2b72c65efd629f
+      internalID: -3678819869517893217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 697d5c78e284c2e48995b71523d0e41b
+      internalID: -289013367231438681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34e0a40858a98fd41a437bd32170f075
+      internalID: 215545098089647421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9778a1d750b7978498701880fc0f81eb
+      internalID: -7095840500532165613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 640
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 62f1dbf8bfa2b834bb0934bad06dd3af
+      internalID: -6771090493417789136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a782302a50c73384ca46721a5619a9db
+      internalID: 5743586391971281642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72a88f8107425c0478e847f21892138e
+      internalID: -1359486857606592553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c758e01f4aaa9d847996b71e17bf8751
+      internalID: -8390561229363463343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dbc60250d755a61419e5961080a76998
+      internalID: -2607038042531350267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 90adf8ff5b2c9a940982e86d3bf5cc16
+      internalID: 8927311587398544474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9642be7c6b16b664f95bf2f2bf3a163a
+      internalID: -8894716444458657231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c46464f3666070249871a8a713b54b71
+      internalID: -5069256465125956044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 512
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3109f02c1029b2468e70c108e2bff93
+      internalID: 6806681022188420887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aa544f73db6fe4544aff9801ef26385c
+      internalID: -8423376216706785828
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 834fc297a5ba5a240a0c5a2c989bfd07
+      internalID: -1692476668769117628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdcfd994f46b903449f6b161096b86af
+      internalID: -8445996725885074482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fe2ab26147c00c84783c9be87f78a27c
+      internalID: -1888535592801117563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: be31e2916941c8d4c8411030d4c2beed
+      internalID: -6129073464629276894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ea3be2204aaffb643a3b5a719654a252
+      internalID: 7561016730604298833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f46feb59fe16a5e4c97bb18cfa9660ba
+      internalID: 2155230864486014433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 384
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51092c45f6c18bf4aa9cd845d64cbf47
+      internalID: -2636620637216312780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aae6e124716b8e742a60ba97b1f32a12
+      internalID: -909849499508503889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5b0360eae5e14a468d53893a6a08db9
+      internalID: -3636550053085019433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a626f34f54707a34ebe81045f90ad92b
+      internalID: -1951825613301288151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e3b816f6abfcfe34fa7e249d98533b9c
+      internalID: 1200509280971651234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0220129140df5a54d800da9516900206
+      internalID: 317331166009003316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_45
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7d9716a2c98c806409ff2b19fb11500a
+      internalID: -1201298124313540016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_46
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e85bca09fcb846749ae26e9957f27e67
+      internalID: -1597139144401642411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_47
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 256
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 36ee51b67ab7da040b52dc59a5c361bf
+      internalID: -4255017601761672242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2f9d403a49236f4d8276f9cf37e6061
+      internalID: 954956994381834901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_49
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a904f3e429b9c0946a248a7a6b18219c
+      internalID: -2334342780172385270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_50
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49ec2163c12280743ace8c65215279bb
+      internalID: 8317502386783518453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_51
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: de6284e80c7cd0547bd1dcdf19ce7327
+      internalID: 3522606363687980010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Wind_Ground_Alpha_52
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 128
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b91d0621a74029a46897c3006da78416
+      internalID: -1107029133688640592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: d0da17294ebd7a9429107b2992bc8c7a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Wind_Ground_Alpha_00: -1852005715
+      Wind_Ground_Alpha_01: 66300526
+      Wind_Ground_Alpha_02: -32319335
+      Wind_Ground_Alpha_03: 1008236413
+      Wind_Ground_Alpha_04: -811796651
+      Wind_Ground_Alpha_05: 422221653
+      Wind_Ground_Alpha_06: -84310322
+      Wind_Ground_Alpha_07: 87126413
+      Wind_Ground_Alpha_08: 1630216896
+      Wind_Ground_Alpha_09: -1793390971
+      Wind_Ground_Alpha_10: 3562136410495557758
+      Wind_Ground_Alpha_11: 5531249723049418378
+      Wind_Ground_Alpha_12: -4734294803072151803
+      Wind_Ground_Alpha_13: -1473058946717710896
+      Wind_Ground_Alpha_14: -2364921040221166674
+      Wind_Ground_Alpha_15: -8377840034724266421
+      Wind_Ground_Alpha_16: -7826853439924171363
+      Wind_Ground_Alpha_17: 8776388190882743591
+      Wind_Ground_Alpha_18: 7575928640799128248
+      Wind_Ground_Alpha_19: -3678819869517893217
+      Wind_Ground_Alpha_20: -289013367231438681
+      Wind_Ground_Alpha_21: 215545098089647421
+      Wind_Ground_Alpha_22: -7095840500532165613
+      Wind_Ground_Alpha_23: -6771090493417789136
+      Wind_Ground_Alpha_24: 5743586391971281642
+      Wind_Ground_Alpha_25: -1359486857606592553
+      Wind_Ground_Alpha_26: -8390561229363463343
+      Wind_Ground_Alpha_27: -2607038042531350267
+      Wind_Ground_Alpha_28: 8927311587398544474
+      Wind_Ground_Alpha_29: -8894716444458657231
+      Wind_Ground_Alpha_30: -5069256465125956044
+      Wind_Ground_Alpha_31: 6806681022188420887
+      Wind_Ground_Alpha_32: -8423376216706785828
+      Wind_Ground_Alpha_33: -1692476668769117628
+      Wind_Ground_Alpha_34: -8445996725885074482
+      Wind_Ground_Alpha_35: -1888535592801117563
+      Wind_Ground_Alpha_36: -6129073464629276894
+      Wind_Ground_Alpha_37: 7561016730604298833
+      Wind_Ground_Alpha_38: 2155230864486014433
+      Wind_Ground_Alpha_39: -2636620637216312780
+      Wind_Ground_Alpha_40: -909849499508503889
+      Wind_Ground_Alpha_41: -3636550053085019433
+      Wind_Ground_Alpha_42: -1951825613301288151
+      Wind_Ground_Alpha_43: 1200509280971651234
+      Wind_Ground_Alpha_44: 317331166009003316
+      Wind_Ground_Alpha_45: -1201298124313540016
+      Wind_Ground_Alpha_46: -1597139144401642411
+      Wind_Ground_Alpha_47: -4255017601761672242
+      Wind_Ground_Alpha_48: 954956994381834901
+      Wind_Ground_Alpha_49: -2334342780172385270
+      Wind_Ground_Alpha_50: 8317502386783518453
+      Wind_Ground_Alpha_51: 3522606363687980010
+      Wind_Ground_Alpha_52: -1107029133688640592
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

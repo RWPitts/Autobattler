@@ -4,7 +4,7 @@ using Autobattler.Simulation;
 namespace Autobattler
 {
     /// <summary>
-    /// The HP and mana a unit shows, rebuilt from battle events. The simulation reports damage and healing, but mana
+    /// The HP, mana and mana slow a unit shows, rebuilt from battle events. The simulation reports damage and healing, but mana
     /// only when gear sets it, so the other mana rules are repeated here (gain on attacking and on being hit, none while
     /// mana-blocked, half while mana-slowed, empty on a cast); a test checks that replaying a fight ends on the simulation's own final HP and mana.
     /// </summary>
@@ -34,6 +34,9 @@ namespace Autobattler
         public int Shield => Math.Max(0, shield);
 
         public int Mana => mana;
+
+        /// <summary>Whether the unit gains only half its mana now (a Cutpurse's Pickpocket slow): the mana bar shows it.</summary>
+        public bool IsManaSlowed => isManaSlowed;
 
         /// <summary>Applies an event to the unit it names as <c>UnitId</c>: the attacker, victim, caster, healed, shielded, saved or regrown unit.</summary>
         public void Apply(BattleEvent battleEvent)

@@ -1,0 +1,1650 @@
+fileFormatVersion: 2
+guid: 97b57b2c8313bf3489f0de933017a904
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -9102628029290422753
+    second: Bonfire_v5_Loop_0
+  - first:
+      213: 1852978184321888144
+    second: Bonfire_v5_Loop_1
+  - first:
+      213: 6870299374471113059
+    second: Bonfire_v5_Loop_2
+  - first:
+      213: -4024904506471944562
+    second: Bonfire_v5_Loop_3
+  - first:
+      213: -41144532934648058
+    second: Bonfire_v5_Loop_4
+  - first:
+      213: 3453565745350307718
+    second: Bonfire_v5_Loop_5
+  - first:
+      213: -2737910295401818254
+    second: Bonfire_v5_Loop_6
+  - first:
+      213: -6292344671177272617
+    second: Bonfire_v5_Loop_7
+  - first:
+      213: 4351842750767243998
+    second: Bonfire_v5_Loop_8
+  - first:
+      213: -1005617988652836447
+    second: Bonfire_v5_Loop_9
+  - first:
+      213: 7569277322425804971
+    second: Bonfire_v5_Loop_10
+  - first:
+      213: 8603884979496728729
+    second: Bonfire_v5_Loop_11
+  - first:
+      213: 6265960918537292410
+    second: Bonfire_v5_Loop_12
+  - first:
+      213: -982883500550679740
+    second: Bonfire_v5_Loop_13
+  - first:
+      213: -4455696040981235273
+    second: Bonfire_v5_Loop_14
+  - first:
+      213: -3952600724399342760
+    second: Bonfire_v5_Loop_15
+  - first:
+      213: -6064768977132418950
+    second: Bonfire_v5_Loop_16
+  - first:
+      213: 1582865291499472868
+    second: Bonfire_v5_Loop_17
+  - first:
+      213: 7782964172384163581
+    second: Bonfire_v5_Loop_18
+  - first:
+      213: 2226794182434294345
+    second: Bonfire_v5_Loop_19
+  - first:
+      213: 7788307496349302477
+    second: Bonfire_v5_Loop_20
+  - first:
+      213: -7180602028508074229
+    second: Bonfire_v5_Loop_21
+  - first:
+      213: 6767890056361520188
+    second: Bonfire_v5_Loop_22
+  - first:
+      213: -7957341181424398864
+    second: Bonfire_v5_Loop_23
+  - first:
+      213: 8084917274764526302
+    second: Bonfire_v5_Loop_24
+  - first:
+      213: 4224365191951713332
+    second: Bonfire_v5_Loop_25
+  - first:
+      213: 5506091921138727475
+    second: Bonfire_v5_Loop_26
+  - first:
+      213: 5236818845613080288
+    second: Bonfire_v5_Loop_27
+  - first:
+      213: -4019310604387210759
+    second: Bonfire_v5_Loop_28
+  - first:
+      213: -5526437102052407577
+    second: Bonfire_v5_Loop_29
+  - first:
+      213: 1849351116397013928
+    second: Bonfire_v5_Loop_30
+  - first:
+      213: -7396343859016702222
+    second: Bonfire_v5_Loop_31
+  - first:
+      213: -1903855854816340813
+    second: Bonfire_v5_Loop_32
+  - first:
+      213: -7566415685221092194
+    second: Bonfire_v5_Loop_33
+  - first:
+      213: -7244885005780490127
+    second: Bonfire_v5_Loop_34
+  - first:
+      213: -779125060141489366
+    second: Bonfire_v5_Loop_35
+  - first:
+      213: 5516927940134095794
+    second: Bonfire_v5_Loop_36
+  - first:
+      213: 6289185151982512968
+    second: Bonfire_v5_Loop_37
+  - first:
+      213: 4483282145120495255
+    second: Bonfire_v5_Loop_38
+  - first:
+      213: -7041050876651512214
+    second: Bonfire_v5_Loop_39
+  - first:
+      213: 7575626628006803317
+    second: Bonfire_v5_Loop_40
+  - first:
+      213: -1554417658260380408
+    second: Bonfire_v5_Loop_41
+  - first:
+      213: 1943565412349928899
+    second: Bonfire_v5_Loop_42
+  - first:
+      213: 7880411895021247131
+    second: Bonfire_v5_Loop_43
+  - first:
+      213: 8895367157384184979
+    second: Bonfire_v5_Loop_44
+  - first:
+      213: 6944407418358538371
+    second: Bonfire_v5_Loop_45
+  - first:
+      213: 4041662186758754595
+    second: Bonfire_v5_Loop_46
+  - first:
+      213: 331851486727083499
+    second: Bonfire_v5_Loop_47
+  - first:
+      213: 5604199068156235899
+    second: Bonfire_v5_Loop_48
+  - first:
+      213: -3258580742070664958
+    second: Bonfire_v5_Loop_49
+  - first:
+      213: -5381476797341260315
+    second: Bonfire_v5_Loop_50
+  - first:
+      213: 7952991230447067796
+    second: Bonfire_v5_Loop_51
+  - first:
+      213: 6892147111049478075
+    second: Bonfire_v5_Loop_52
+  - first:
+      213: 1485926069025080790
+    second: Bonfire_v5_Loop_53
+  - first:
+      213: -8504370525172265704
+    second: Bonfire_v5_Loop_54
+  - first:
+      213: 2320969394861532041
+    second: Bonfire_v5_Loop_55
+  - first:
+      213: -9119043727396333495
+    second: Bonfire_v5_Loop_56
+  - first:
+      213: -4201655926157446101
+    second: Bonfire_v5_Loop_57
+  - first:
+      213: 8349033992227803775
+    second: Bonfire_v5_Loop_58
+  - first:
+      213: 8101540986887366450
+    second: Bonfire_v5_Loop_59
+  - first:
+      213: 8825412804391456707
+    second: Bonfire_v5_Loop_60
+  - first:
+      213: -8943135104013556712
+    second: Bonfire_v5_Loop_61
+  - first:
+      213: -679009608246310856
+    second: Bonfire_v5_Loop_62
+  - first:
+      213: 501952500971873303
+    second: Bonfire_v5_Loop_63
+  - first:
+      213: 2993355546827536107
+    second: Bonfire_v5_Loop_64
+  - first:
+      213: 6431130765936204582
+    second: Bonfire_v5_Loop_65
+  - first:
+      213: -435791803925098708
+    second: Bonfire_v5_Loop_66
+  - first:
+      213: 8728259963219133652
+    second: Bonfire_v5_Loop_67
+  - first:
+      213: 270351302026488686
+    second: Bonfire_v5_Loop_68
+  - first:
+      213: 2906692142916036349
+    second: Bonfire_v5_Loop_69
+  - first:
+      213: 7908820515824458067
+    second: Bonfire_v5_Loop_70
+  - first:
+      213: -816679286421349026
+    second: Bonfire_v5_Loop_71
+  - first:
+      213: 3460341957873717284
+    second: Bonfire_v5_Loop_72
+  - first:
+      213: -4425412349524185928
+    second: Bonfire_v5_Loop_73
+  - first:
+      213: -9205011053574045184
+    second: Bonfire_v5_Loop_74
+  - first:
+      213: 969270918817931742
+    second: Bonfire_v5_Loop_75
+  - first:
+      213: -4938265302335171750
+    second: Bonfire_v5_Loop_76
+  - first:
+      213: 2105028488003851396
+    second: Bonfire_v5_Loop_77
+  - first:
+      213: 6817871576978445409
+    second: Bonfire_v5_Loop_78
+  - first:
+      213: 5856241504219865460
+    second: Bonfire_v5_Loop_79
+  - first:
+      213: -4387543413346238271
+    second: Bonfire_v5_Loop_80
+  - first:
+      213: 4986323556001155912
+    second: Bonfire_v5_Loop_81
+  - first:
+      213: -2973405599949014332
+    second: Bonfire_v5_Loop_82
+  - first:
+      213: 285336046777753098
+    second: Bonfire_v5_Loop_83
+  - first:
+      213: 2634853851031297791
+    second: Bonfire_v5_Loop_84
+  - first:
+      213: -6727211138783117922
+    second: Bonfire_v5_Loop_85
+  - first:
+      213: 1555375035781292710
+    second: Bonfire_v5_Loop_86
+  - first:
+      213: 6386189324270557290
+    second: Bonfire_v5_Loop_87
+  - first:
+      213: -838273328352434977
+    second: Bonfire_v5_Loop_88
+  - first:
+      213: 8928882033371208753
+    second: Bonfire_v5_Loop_89
+  - first:
+      213: 9087421735538988729
+    second: Bonfire_v5_Loop_90
+  - first:
+      213: 2071845642110734715
+    second: Bonfire_v5_Loop_91
+  - first:
+      213: -608807016835061495
+    second: Bonfire_v5_Loop_92
+  - first:
+      213: -8728492309556265826
+    second: Bonfire_v5_Loop_93
+  - first:
+      213: 6940183164532420534
+    second: Bonfire_v5_Loop_94
+  - first:
+      213: 2088553413909383288
+    second: Bonfire_v5_Loop_95
+  - first:
+      213: 7131924001515792776
+    second: Bonfire_v5_Loop_96
+  - first:
+      213: 5664452653415532123
+    second: Bonfire_v5_Loop_97
+  - first:
+      213: -2571375136538830114
+    second: Bonfire_v5_Loop_98
+  - first:
+      213: 7353559673927075928
+    second: Bonfire_v5_Loop_99
+  - first:
+      213: -7908620928211954635
+    second: Bonfire_v5_Loop_100
+  - first:
+      213: 4655960104649540010
+    second: Bonfire_v5_Loop_101
+  - first:
+      213: -8384828859300339420
+    second: Bonfire_v5_Loop_102
+  - first:
+      213: 6704441673517551168
+    second: Bonfire_v5_Loop_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 114196dd0f72eb34fa5f227be899f227
+      internalID: -1222868704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b36ca8daba7df5943b65310294515ae2
+      internalID: -1353382462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab879dde5885d7b4783dfaacd94a087d
+      internalID: -1831251583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: defa34a232063994ebe7e042c9414ddb
+      internalID: 99834608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_04
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4adfcdb94eb61134ca4ef8b2a5b87991
+      internalID: 1385016822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_05
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98e2c80797782c34084becbe30be8cf4
+      internalID: 878585199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_06
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72177a10f256d4e4ab66df271f84dd68
+      internalID: -1309787881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_07
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1792
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b20f18677e3770842abd651e80928b1c
+      internalID: -2059820150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 87aed5ddb6577344e923a641504beac9
+      internalID: 1221385392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_09
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 65171e1f70cd41543a186a1317c04ab7
+      internalID: -973417953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d846767fb8d549a4d921b626f892d253
+      internalID: 7569277322425804971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ae52fadd6211f14faa42ef1edf4f352
+      internalID: 8603884979496728729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_12
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 246e65c5b5e67934d85b82a7f49daa82
+      internalID: 6265960918537292410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_13
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0a8111cbcdaeaa42a1e59da30f92b84
+      internalID: -982883500550679740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_14
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5149e0d384f2bf2468b93657af9481f9
+      internalID: -4455696040981235273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_15
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1536
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2bb3dc5106dee864ba0aac4a286d90eb
+      internalID: -3952600724399342760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ec918a1db80aa0745bda4338849a4e0b
+      internalID: -6064768977132418950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_17
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41ddacac99cea1144b07e3eb358182d4
+      internalID: 1582865291499472868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4bd23aa84c760047932ff1804b03756
+      internalID: 7782964172384163581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_19
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1acd34b4886dcd4bb5bf3203fe4d78b
+      internalID: 2226794182434294345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_20
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a6f89b2ca90d59648b665d09b4089cf9
+      internalID: 7788307496349302477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_21
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34cb448a1520861418007df583a9e03e
+      internalID: -7180602028508074229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_22
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5894e32e675dc44782b561d3f9c3190
+      internalID: 6767890056361520188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_23
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1280
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d81a2aa2694506a4fb388bdceb74f7f2
+      internalID: -7957341181424398864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3c25fa68a6dab724aa8d13cc9af50cc9
+      internalID: 8084917274764526302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_25
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc6cc81bad3dbe14a81cc9ef79af957f
+      internalID: 4224365191951713332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_26
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dac932dbc55593b4883604603a6a431d
+      internalID: 5506091921138727475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_27
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9529594a5c8a6cd4ab5d0e8d1f03b37c
+      internalID: 5236818845613080288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_28
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1c8bad6617e92304a96aa9f18592f8ea
+      internalID: -4019310604387210759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_29
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f5e54e3bef1e3004d9937e42a4b13f47
+      internalID: -5526437102052407577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_30
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b60c8d0204a16ae4e88c853ede0f21be
+      internalID: 1849351116397013928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_31
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 1024
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd92b57449906004d99b63d64017b04c
+      internalID: -7396343859016702222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61b2761216e6ef54ba016b1ae2cfe038
+      internalID: -1903855854816340813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_33
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2d7f34952745a214e95716a6916e4d04
+      internalID: -7566415685221092194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_34
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b10852edc52d24040a3dbcea452a4e7d
+      internalID: -7244885005780490127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_35
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34f4359768e26134fb2c222da1c8ad2e
+      internalID: -779125060141489366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_36
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bfcbaadaec2b87b489b0c66937349cac
+      internalID: 5516927940134095794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_37
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1e325df038d7544ba55adf659c68b15
+      internalID: 6289185151982512968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_38
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71b1991315b45b8429c9dc12a52693c2
+      internalID: 4483282145120495255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_39
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e25e16cb52039224684789804d48315a
+      internalID: -7041050876651512214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc9d648c1bf2db4dac33cafaec3d16b
+      internalID: 7575626628006803317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_41
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fdb0eeadbe9e0294c898d64f60a079c7
+      internalID: -1554417658260380408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_42
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 91f389b4fefea094a85d2ef6cbaff5a2
+      internalID: 1943565412349928899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_43
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bd889fe4f487eb459dd234ad35c61b5
+      internalID: 7880411895021247131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_44
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 681efc9117deddd4482f7a2969b697d6
+      internalID: 8895367157384184979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_45
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faa7487616e03a34daba07dfe7e6e9e2
+      internalID: 6944407418358538371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_46
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e053d7e5f1180034fb7869b66399ebd8
+      internalID: 4041662186758754595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_47
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1667cfb4e6d4872498afba2478f72f13
+      internalID: 331851486727083499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 295bd2da2ef015541873c458705b9e24
+      internalID: 5604199068156235899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_49
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7691aa2c7779d4546a80a8324778c27e
+      internalID: -3258580742070664958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_50
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1315cdbb35b71704086e7088754c6c04
+      internalID: -5381476797341260315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_51
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e2b2d97a18d7e1438913b82b0a1212b
+      internalID: 7952991230447067796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bonfire_v5_Loop_52
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edf0ed49ba311c1419a10b683efc23d1
+      internalID: 6892147111049478075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 286a56ffe6b7a7f468094ef3519482b4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bonfire_v5_Loop_00: -1222868704
+      Bonfire_v5_Loop_01: -1353382462
+      Bonfire_v5_Loop_02: -1831251583
+      Bonfire_v5_Loop_03: 99834608
+      Bonfire_v5_Loop_04: 1385016822
+      Bonfire_v5_Loop_05: 878585199
+      Bonfire_v5_Loop_06: -1309787881
+      Bonfire_v5_Loop_07: -2059820150
+      Bonfire_v5_Loop_08: 1221385392
+      Bonfire_v5_Loop_09: -973417953
+      Bonfire_v5_Loop_10: 7569277322425804971
+      Bonfire_v5_Loop_11: 8603884979496728729
+      Bonfire_v5_Loop_12: 6265960918537292410
+      Bonfire_v5_Loop_13: -982883500550679740
+      Bonfire_v5_Loop_14: -4455696040981235273
+      Bonfire_v5_Loop_15: -3952600724399342760
+      Bonfire_v5_Loop_16: -6064768977132418950
+      Bonfire_v5_Loop_17: 1582865291499472868
+      Bonfire_v5_Loop_18: 7782964172384163581
+      Bonfire_v5_Loop_19: 2226794182434294345
+      Bonfire_v5_Loop_20: 7788307496349302477
+      Bonfire_v5_Loop_21: -7180602028508074229
+      Bonfire_v5_Loop_22: 6767890056361520188
+      Bonfire_v5_Loop_23: -7957341181424398864
+      Bonfire_v5_Loop_24: 8084917274764526302
+      Bonfire_v5_Loop_25: 4224365191951713332
+      Bonfire_v5_Loop_26: 5506091921138727475
+      Bonfire_v5_Loop_27: 5236818845613080288
+      Bonfire_v5_Loop_28: -4019310604387210759
+      Bonfire_v5_Loop_29: -5526437102052407577
+      Bonfire_v5_Loop_30: 1849351116397013928
+      Bonfire_v5_Loop_31: -7396343859016702222
+      Bonfire_v5_Loop_32: -1903855854816340813
+      Bonfire_v5_Loop_33: -7566415685221092194
+      Bonfire_v5_Loop_34: -7244885005780490127
+      Bonfire_v5_Loop_35: -779125060141489366
+      Bonfire_v5_Loop_36: 5516927940134095794
+      Bonfire_v5_Loop_37: 6289185151982512968
+      Bonfire_v5_Loop_38: 4483282145120495255
+      Bonfire_v5_Loop_39: -7041050876651512214
+      Bonfire_v5_Loop_40: 7575626628006803317
+      Bonfire_v5_Loop_41: -1554417658260380408
+      Bonfire_v5_Loop_42: 1943565412349928899
+      Bonfire_v5_Loop_43: 7880411895021247131
+      Bonfire_v5_Loop_44: 8895367157384184979
+      Bonfire_v5_Loop_45: 6944407418358538371
+      Bonfire_v5_Loop_46: 4041662186758754595
+      Bonfire_v5_Loop_47: 331851486727083499
+      Bonfire_v5_Loop_48: 5604199068156235899
+      Bonfire_v5_Loop_49: -3258580742070664958
+      Bonfire_v5_Loop_50: -5381476797341260315
+      Bonfire_v5_Loop_51: 7952991230447067796
+      Bonfire_v5_Loop_52: 6892147111049478075
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

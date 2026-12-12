@@ -36,7 +36,8 @@ namespace Autobattler.Simulation
         DominateEnded,
         CapstoneFired,
         CellFireLit,
-        CellFireEnded
+        CellFireEnded,
+        Cleansed
     }
 
     /// <summary>
@@ -100,6 +101,9 @@ namespace Autobattler.Simulation
     /// cast; lighting a cell that already burns for that side refreshes it, so it is told again. It comes after the tick's damage. An enemy that
     /// stands on it (or steps on it) and isn't Burning starts Burning: a BurnApplied from UnitId. It outlives UnitId. CellFireEnded: the
     /// fire UnitId lit on the cell To burns out (the fire of the other side on the same cell, if any, burns on).</item>
+    /// <item>Cleansed: a cleanse (Mend's, or Cleansing Halo's) from OtherUnitId freed UnitId of at least one effect (stun, root, freeze or poison, each
+    /// with its own ended event just before this one). Told once per cleanse that removed something; a cleanse that finds nothing to remove, and a
+    /// status that simply runs out, have no Cleansed event.</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -375,6 +379,11 @@ namespace Autobattler.Simulation
         internal static BattleEvent CellFireEnded(int tick, int unitId, Cell cell)
         {
             return new BattleEvent(tick, BattleEventType.CellFireEnded, unitId, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent Cleansed(int tick, int unitId, int sourceId)
+        {
+            return new BattleEvent(tick, BattleEventType.Cleansed, unitId, sourceId);
         }
 
         internal static BattleEvent CapstoneFired(int tick, int unitId, int otherUnitId, ClassCapstone capstone)

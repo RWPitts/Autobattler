@@ -25,6 +25,7 @@ namespace Autobattler
         private readonly float projectileSeconds;
         private readonly List<ScheduledAction> scheduled = new List<ScheduledAction>();
         private readonly int[] castTicks;
+        private readonly float[] castLandTimes;
         private readonly int[] rimeBurstTicks;
         private readonly CapstoneCatalogAsset capstones;
         private readonly CapstoneTellThrottle calloutThrottle;
@@ -54,6 +55,7 @@ namespace Autobattler
 
             castTicks = new int[views.Count];
             Array.Fill(castTicks, -1);
+            castLandTimes = new float[views.Count];
             rimeBurstTicks = new int[views.Count];
             Array.Fill(rimeBurstTicks, -1);
         }
@@ -111,6 +113,7 @@ namespace Autobattler
                     break;
                 case BattleEventType.StatusEnded:
                     views[battleEvent.UnitId].SetStatus(battleEvent.Status, false);
+                    views[battleEvent.UnitId].ApplyToDisplay(battleEvent);
                     effects.StatusEnded(views[battleEvent.UnitId], battleEvent.Status);
                     break;
                 case BattleEventType.ShieldApplied:
@@ -181,10 +184,59 @@ namespace Autobattler
                 case BattleEventType.TrapSprung:
                     trapsWaitingForArrival[battleEvent.UnitId] = battleEvent.To;
                     break;
+                case BattleEventType.BurnApplied:
+                    HandleBurnApplied(battleEvent, time);
+                    break;
+                case BattleEventType.BurnEnded:
+                    HandleBurnEnded(battleEvent, time);
+                    break;
+                case BattleEventType.CellFireLit:
+                    HandleCellFireLit(battleEvent, time);
+                    break;
+                case BattleEventType.CellFireEnded:
+                    Schedule(time, () => effects.CellFires.End(battleEvent.To, battleEvent.UnitId));
+                    break;
+                case BattleEventType.Cleansed:
+                    effects.Cleansed(views[battleEvent.UnitId]);
+                    break;
                 case BattleEventType.FightEnded:
                     OnFightEnded?.Invoke();
                     break;
             }
+        }
+
+        /// <summary>
+        /// A unit starts Burning: it is tinted and a flame follows it once the hit that lit the fire under it has landed (a burn from a
+        /// refresh, a gear piece or an Emberborn has no hit waiting, so it shows at once).
+        /// </summary>
+        private void HandleBurnApplied(BattleEvent battleEvent, float time)
+        {
+            UnitView burned = views[battleEvent.UnitId];
+            float showTime = Mathf.Max(time, burned.HitLandsAt);
+            Schedule(showTime, () =>
+            {
+                burned.SetBurning(true);
+                effects.BurnApplied(burned);
+            });
+        }
+
+        private void HandleBurnEnded(BattleEvent battleEvent, float time)
+        {
+            UnitView burned = views[battleEvent.UnitId];
+            Schedule(time, () =>
+            {
+                burned.SetBurning(false);
+                effects.BurnEnded(burned);
+            });
+        }
+
+        /// <summary>A cell is set alight: its fire shows in the lighter's team colour as the move's picture lands (a Fireball's shown impact), not before.</summary>
+        private void HandleCellFireLit(BattleEvent battleEvent, float time)
+        {
+            Color teamColor = views[battleEvent.UnitId].TeamColor;
+            bool litByThisCast = castTicks[battleEvent.UnitId] == battleEvent.Tick;
+            float showTime = litByThisCast ? Mathf.Max(time, castLandTimes[battleEvent.UnitId]) : time;
+            Schedule(showTime, () => effects.CellFires.Light(battleEvent.To, teamColor, battleEvent.UnitId));
         }
 
         /// <summary>A unit turns to face each target as its attack or cast wind-up starts, so it never swings or shoots away from it.</summary>
@@ -343,6 +395,7 @@ namespace Autobattler
             caster.PulseCast(time);
             effects.Cast();
             castTicks[battleEvent.UnitId] = battleEvent.Tick;
+            castLandTimes[battleEvent.UnitId] = time;
 
             UnitEffects look = looks[battleEvent.UnitId];
             effects.PlayEffect(look.AbilityCast, caster.Position, caster.Position, time, caster.TeamColor);
@@ -381,6 +434,7 @@ namespace Autobattler
             int areaRadius = isStrike ? LargestAreaRadius(ability) : 0;
             float areaScale = areaRadius > 0 ? (areaRadius * 2 + 1) / 3f : 1f;
             float landTime = time + (firesAtTarget ? projectileSeconds : 0f);
+            castLandTimes[battleEvent.UnitId] = landTime;
             Schedule(landTime, () =>
             {
                 bool shown = effects.PlayEffect(look.AbilityImpact, target.Position, caster.Position, landTime, caster.TeamColor, areaScale);
@@ -575,6 +629,7 @@ namespace Autobattler
         {
             UnitView target = views[battleEvent.UnitId];
             target.SetStatus(battleEvent.Status, true);
+            target.ApplyToDisplay(battleEvent);
             effects.StatusApplied(target, battleEvent.Status);
 
             bool isFirstFreezeOfBurst = battleEvent.Status == StatusKind.Freeze && rimeBurstTicks[battleEvent.OtherUnitId] != battleEvent.Tick;

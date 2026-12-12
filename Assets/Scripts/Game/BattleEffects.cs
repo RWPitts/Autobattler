@@ -171,7 +171,16 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a Snares trap snaps shut, in world units.")]
         private float trapShakeStrength = 0.03f;
 
+        [Header("Fire, cleanse and speed")]
+        [SerializeField, Tooltip("Burst colour when a unit starts Burning.")]
+        private Color burnColor = new Color(1f, 0.55f, 0.1f, 1f);
+
+        [SerializeField, Tooltip("Burst colour of the flash where a cleanse frees a unit of a stun, root, freeze or poison.")]
+        private Color cleanseColor = new Color(0.75f, 0.9f, 1f, 1f);
+
         private readonly Dictionary<(UnitView, StatusKind), int> statusLoops = new Dictionary<(UnitView, StatusKind), int>();
+        private readonly Dictionary<UnitView, int> burnLoops = new Dictionary<UnitView, int>();
+        private CellFireLooks cellFires;
         private readonly Dictionary<UnitView, int> rageLoops = new Dictionary<UnitView, int>();
         private readonly Dictionary<UnitView, int> dominateLoops = new Dictionary<UnitView, int>();
 
@@ -456,6 +465,38 @@ namespace Autobattler
             }
         }
 
+        /// <summary>The fires burning on the board (the Fireball family's second effect).</summary>
+        public CellFireLooks CellFires => cellFires ??= new CellFireLooks(player);
+
+        /// <summary>A unit is Burning: a small flame follows it until the burn ends. The burst and the sound come only when it was not Burning already (an Emberborn's hits refresh the burn all the time).</summary>
+        public void BurnApplied(UnitView unit)
+        {
+            if (burnLoops.ContainsKey(unit))
+            {
+                return;
+            }
+
+            burnLoops[unit] = player.Follow(EffectNames.BURNING, unit);
+            bursts.Emit(BurstKind.StatusApplied, unit.Position, burnColor);
+            sounds.Play(SoundCue.StatusApplied);
+        }
+
+        public void BurnEnded(UnitView unit)
+        {
+            if (burnLoops.Remove(unit, out int handle))
+            {
+                player.Stop(handle);
+            }
+        }
+
+        /// <summary>A cleanse freed a unit of a stun, root, freeze or poison: a bright flash, sparkles and a chime. The status looks end on their own events.</summary>
+        public void Cleansed(UnitView unit)
+        {
+            player.PlayNow(EffectNames.CLEANSE, unit.Position);
+            bursts.Emit(BurstKind.Heal, unit.Position, cleanseColor);
+            sounds.Play(SoundCue.TraitChime);
+        }
+
         /// <summary>A Blink: a puff where the unit vanishes, and another where it appears.</summary>
         public void BlinkPuff(UnitView unit, Vector3 place, float startTime)
         {
@@ -556,6 +597,12 @@ namespace Autobattler
 
         public void StatusApplied(UnitView target, StatusKind kind)
         {
+            if (kind == StatusKind.CleaveSpeed)
+            {
+                FollowStatus(target, kind);
+                return;
+            }
+
             if (!HasLook(kind))
             {
                 return;
@@ -567,6 +614,12 @@ namespace Autobattler
                 sounds.Play(kind == StatusKind.Hex ? SoundCue.HexCast : SoundCue.StatusApplied);
             }
 
+            FollowStatus(target, kind);
+        }
+
+        /// <summary>Starts the status's loop on the unit unless it already has one (a refresh changes nothing).</summary>
+        private void FollowStatus(UnitView target, StatusKind kind)
+        {
             if (!statusLoops.ContainsKey((target, kind)))
             {
                 int handle = player.Follow(StatusLoopName(kind), target);
@@ -579,7 +632,8 @@ namespace Autobattler
 
         /// <summary>
         /// Whether a status gets a burst, a sound and a loop. Wither, haste, the trait statuses (chill, charm, speed burst,
-        /// stealth), mana block, Hold On, mana slow and Cleave speed have no look yet; a curse only tints the unit (<see cref="UnitView.SetStatus"/>).
+        /// stealth), mana block, Hold On and mana slow have no look yet; a curse only tints the unit (<see cref="UnitView.SetStatus"/>). Cleave speed's
+        /// wind streak is quiet (no burst, no sound), so it is not listed here either; a mana slow only colours the mana bar (<see cref="UnitBars"/>).
         /// </summary>
         public static bool HasLook(StatusKind kind)
         {
@@ -617,6 +671,8 @@ namespace Autobattler
                     return EffectNames.HEX;
                 case StatusKind.Taunt:
                     return EffectNames.TAUNT;
+                case StatusKind.CleaveSpeed:
+                    return EffectNames.CLEAVE_WIND;
                 default:
                     return EffectNames.ROOT;
             }
@@ -642,7 +698,7 @@ namespace Autobattler
             OnHitStop?.Invoke(hitStopSeconds);
         }
 
-        /// <summary>Stops every loop that follows <paramref name="unit"/>: its statuses, rage and Dominate.</summary>
+        /// <summary>Stops every loop that follows <paramref name="unit"/>: its statuses, burn, rage and Dominate.</summary>
         public void StopLoops(UnitView unit)
         {
             var statuses = new List<StatusKind>();
@@ -659,6 +715,7 @@ namespace Autobattler
                 StatusEnded(unit, kind);
             }
 
+            BurnEnded(unit);
             RageEnded(unit);
             DominateEnded(unit);
         }
@@ -675,6 +732,8 @@ namespace Autobattler
             statusLoops.Clear();
             rageLoops.Clear();
             dominateLoops.Clear();
+            burnLoops.Clear();
+            CellFires.Clear();
             traps.Clear();
             suddenDeath.Clear();
         }

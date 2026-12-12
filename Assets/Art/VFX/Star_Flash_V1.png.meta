@@ -1,0 +1,553 @@
+fileFormatVersion: 2
+guid: 698a246d9cfbd1046b4418258a6bd5fe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 362992021509954399
+    second: Star_Flash_V1_0
+  - first:
+      213: 1134827743798074595
+    second: Star_Flash_V1_1
+  - first:
+      213: -6679232115004681117
+    second: Star_Flash_V1_2
+  - first:
+      213: -4539238569560716616
+    second: Star_Flash_V1_3
+  - first:
+      213: 146970160502530497
+    second: Star_Flash_V1_4
+  - first:
+      213: -5675545046111214347
+    second: Star_Flash_V1_5
+  - first:
+      213: 5188537089284496896
+    second: Star_Flash_V1_6
+  - first:
+      213: 4451791573693311082
+    second: Star_Flash_V1_7
+  - first:
+      213: -4746685124872151120
+    second: Star_Flash_V1_8
+  - first:
+      213: 8798743498139614526
+    second: Star_Flash_V1_9
+  - first:
+      213: -5929533941964216472
+    second: Star_Flash_V1_10
+  - first:
+      213: 843054305896788203
+    second: Star_Flash_V1_11
+  - first:
+      213: -5471420760434111815
+    second: Star_Flash_V1_12
+  - first:
+      213: 6559829276630459812
+    second: Star_Flash_V1_13
+  - first:
+      213: -7151315159239831835
+    second: Star_Flash_V1_14
+  - first:
+      213: -481617163723071603
+    second: Star_Flash_V1_15
+  - first:
+      213: -431455170144262304
+    second: Star_Flash_V1_16
+  - first:
+      213: -617181709292388588
+    second: Star_Flash_V1_17
+  - first:
+      213: -8292955248271452901
+    second: Star_Flash_V1_18
+  - first:
+      213: 5868644504562419364
+    second: Star_Flash_V1_19
+  - first:
+      213: 6736292085637503390
+    second: Star_Flash_V1_20
+  - first:
+      213: 3585096350692690417
+    second: Star_Flash_V1_21
+  - first:
+      213: -5748981346008133594
+    second: Star_Flash_V1_22
+  - first:
+      213: -2511474224256086796
+    second: Star_Flash_V1_23
+  - first:
+      213: -5710882941438652474
+    second: Star_Flash_V1_24
+  - first:
+      213: 9056356233434982211
+    second: Star_Flash_V1_25
+  - first:
+      213: -4660041430120246205
+    second: Star_Flash_V1_26
+  - first:
+      213: -2243390654459779687
+    second: Star_Flash_V1_27
+  - first:
+      213: 6780415802467568943
+    second: Star_Flash_V1_28
+  - first:
+      213: -4782897334695013161
+    second: Star_Flash_V1_29
+  - first:
+      213: -6528832514854097955
+    second: Star_Flash_V1_30
+  - first:
+      213: -5735650792203248118
+    second: Star_Flash_V1_31
+  - first:
+      213: 6473435337526587410
+    second: Star_Flash_V1_32
+  - first:
+      213: 904999644073068530
+    second: Star_Flash_V1_33
+  - first:
+      213: 1905176650658956694
+    second: Star_Flash_V1_34
+  - first:
+      213: -6714865664746405185
+    second: Star_Flash_V1_35
+  - first:
+      213: 8832637015139807585
+    second: Star_Flash_V1_36
+  - first:
+      213: -8304671259762150140
+    second: Star_Flash_V1_37
+  - first:
+      213: -8910610404406228301
+    second: Star_Flash_V1_38
+  - first:
+      213: 6077734811100347647
+    second: Star_Flash_V1_39
+  - first:
+      213: -8904173793031444062
+    second: Star_Flash_V1_40
+  - first:
+      213: 2421339243656937419
+    second: Star_Flash_V1_41
+  - first:
+      213: -8656102515363793133
+    second: Star_Flash_V1_42
+  - first:
+      213: -5512593649010828785
+    second: Star_Flash_V1_43
+  - first:
+      213: 4775481647739330913
+    second: Star_Flash_V1_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Star_Flash_V1_00
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 83d0f8d8b7251f2499b837ccf28935e6
+      internalID: 466034665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_01
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bf06b1c5cacd884e8886000c93bfd6e
+      internalID: -536682981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_02
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2016fc0538d368a4ca60c6cc3d5e6d16
+      internalID: -1402037114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_03
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a5610ce59fb44af4db5a8bd7467817bb
+      internalID: 260077134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_04
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1ba8f809e0994df46b5990bce17b1438
+      internalID: -1703320077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_05
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5e8fd3add02a9e049aa3e19260f30e9a
+      internalID: 1313210647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_06
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5467d7bec5b80724b9d18ccd6603de4c
+      internalID: 524457564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_07
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3ff5ea171e86fc947af97d9dab0939b5
+      internalID: 777058175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_08
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2733a9c5d14ae8f41bd1fbc75d7ea066
+      internalID: -1399201593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_09
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b71231dc9366c9449bcd05fdfcc135cb
+      internalID: -907603900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_10
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1b1bf9feea476f4dab667796eb8b532
+      internalID: -5929533941964216472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_11
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec10835653dac24991be13ab0e93189
+      internalID: 843054305896788203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Star_Flash_V1_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 256
+        height: 256
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bee884779a5a7654b99ab922c27e5591
+      internalID: -5471420760434111815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 82bba5604a7807747bf43aa9ac7037cb
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Star_Flash_V1_00: 466034665
+      Star_Flash_V1_01: -536682981
+      Star_Flash_V1_02: -1402037114
+      Star_Flash_V1_03: 260077134
+      Star_Flash_V1_04: -1703320077
+      Star_Flash_V1_05: 1313210647
+      Star_Flash_V1_06: 524457564
+      Star_Flash_V1_07: 777058175
+      Star_Flash_V1_08: -1399201593
+      Star_Flash_V1_09: -907603900
+      Star_Flash_V1_10: -5929533941964216472
+      Star_Flash_V1_11: 843054305896788203
+      Star_Flash_V1_12: -5471420760434111815
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

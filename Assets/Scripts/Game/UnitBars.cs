@@ -78,6 +78,10 @@ namespace Autobattler
         [SerializeField, Tooltip("Colour of the shield segment drawn on the HP bar: it follows the HP fill, and covers the end of the bar when HP is full.")]
         private Color shieldColor = new Color(0.45f, 0.85f, 1f, 1f);
 
+        [Header("Mana slow")]
+        [SerializeField, Tooltip("Colour of the mana bar's fill while the unit's mana is slowed (a Cutpurse's Pickpocket): a grey-violet in place of the bar's own colour.")]
+        private Color slowedManaColor = new Color(0.6f, 0.52f, 0.72f, 1f);
+
         [Header("Tuning")]
         [SerializeField, Min(1), Tooltip("An HP tick mark is drawn every this many HP, so a bigger unit shows more segments.")]
         private int hpPerTick = 250;
@@ -109,6 +113,8 @@ namespace Autobattler
         private SpriteRenderer tensDigit;
         private float rankWidth;
         private bool hasMana;
+        private Color manaRestColor;
+        private bool hasManaRestColor;
 
         /// <summary>Lays the bars out for a unit. A <paramref name="maxMana"/> of 0 hides the mana bar.</summary>
         public void Initialize(int rank, int maxHp, int maxMana)
@@ -166,6 +172,13 @@ namespace Autobattler
             if (hasMana)
             {
                 SetFill(manaFill, manaBack.transform.localPosition.y, manaBarHeight, state.ManaFraction());
+                if (!hasManaRestColor)
+                {
+                    manaRestColor = manaFill.color;
+                    hasManaRestColor = true;
+                }
+
+                manaFill.color = state.IsManaSlowed ? slowedManaColor : manaRestColor;
             }
         }
 

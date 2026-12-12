@@ -81,7 +81,24 @@ namespace Autobattler
             return handle;
         }
 
-        /// <summary>Ends a loop started with <see cref="Follow"/> at the next <see cref="Advance"/>.</summary>
+        /// <summary>
+        /// Starts a loop that stays on <paramref name="place"/> (the ground under a burning cell) until <see cref="Stop"/>, pulled toward
+        /// <paramref name="teamColor"/> as far as its entry's team tint says. Returns a handle to stop it with, or <see cref="NO_HANDLE"/>.
+        /// </summary>
+        public int Loop(string effectName, Vector3 place, Color teamColor)
+        {
+            if (!TryTake(effectName, out EffectEntry entry))
+            {
+                return NO_HANDLE;
+            }
+
+            int handle = nextHandle++;
+            Color tint = entry.Tint * Color.Lerp(Color.white, teamColor, entry.TeamTint);
+            Add(new Playing(entry, place, place, place, now, 0f, 1f, tint, null, handle));
+            return handle;
+        }
+
+        /// <summary>Ends a loop started with <see cref="Follow"/> or <see cref="Loop"/> at the next <see cref="Advance"/>.</summary>
         public void Stop(int handle)
         {
             foreach (Playing effect in playing)

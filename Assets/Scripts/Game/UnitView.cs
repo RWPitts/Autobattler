@@ -205,6 +205,13 @@ namespace Autobattler
         [SerializeField, Range(0f, 1f), Tooltip("How far toward the curse colour a cursed unit is tinted (1 is fully purple).")]
         private float curseTintAmount = 0.35f;
 
+        [Header("Burning")]
+        [SerializeField, Tooltip("The colour a Burning unit is tinted toward: amber, so it reads apart from a raging unit's red.")]
+        private Color burnColor = new Color(1f, 0.72f, 0.15f, 1f);
+
+        [SerializeField, Range(0f, 1f), Tooltip("How far toward the burn colour a Burning unit is tinted (1 is fully orange).")]
+        private float burnTintAmount = 0.35f;
+
         [Header("Rage")]
         [SerializeField, Tooltip("The colour a raging unit is tinted toward.")]
         private Color rageColor = new Color(1f, 0.25f, 0.2f, 1f);
@@ -233,6 +240,7 @@ namespace Autobattler
         private bool isPoisoned;
         private bool isCursed;
         private bool isRaging;
+        private bool isBurning;
         private bool isRooted;
         private bool isDominated;
         private bool isDying;
@@ -421,6 +429,7 @@ namespace Autobattler
             isPoisoned = false;
             isCursed = false;
             isRaging = false;
+            isBurning = false;
             isRooted = false;
             isDying = false;
             isFinished = false;
@@ -525,6 +534,7 @@ namespace Autobattler
             isPoisoned = false;
             isCursed = false;
             isRaging = false;
+            isBurning = false;
             isRooted = false;
             rootRing.enabled = false;
             bars.gameObject.SetActive(true);
@@ -677,6 +687,13 @@ namespace Autobattler
         public void SetPoison(bool active)
         {
             isPoisoned = active;
+            RefreshColor();
+        }
+
+        /// <summary>A Burning unit is tinted orange until the burn ends.</summary>
+        public void SetBurning(bool active)
+        {
+            isBurning = active;
             RefreshColor();
         }
 
@@ -949,12 +966,13 @@ namespace Autobattler
             body.color = StatusTinted(teamColor);
         }
 
-        /// <summary><paramref name="color"/> tinted by every status the unit has (poison, curse, hex, rage, freeze, stun).</summary>
+        /// <summary><paramref name="color"/> tinted by every status the unit has (poison, curse, hex, burn, rage, freeze, stun).</summary>
         private Color StatusTinted(Color color)
         {
             color = isPoisoned ? Color.Lerp(color, poisonColor, poisonTintAmount) : color;
             color = isCursed ? Color.Lerp(color, curseColor, curseTintAmount) : color;
             color = isHexed ? Color.Lerp(color, hexColor, hexTintAmount) : color;
+            color = isBurning ? Color.Lerp(color, burnColor, burnTintAmount) : color;
             color = isRaging ? Color.Lerp(color, rageColor, rageTintAmount) : color;
             color = isFrozen ? Color.Lerp(color, freezeColor, freezeTintAmount) : color;
             return isStunned ? Color.Lerp(color, stunColor, stunTintAmount) : color;

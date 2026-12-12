@@ -991,6 +991,15 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
     a Dominated unit wears the Warlock's team colour and a purple hex loop until it ends; a Snares trap shows as a
     marker on its cell in its Ranger's team colour, for both teams, and snaps with a thud when sprung; a taunted enemy
     wears a red ring; a Cursed unit is tinted purple.
+  - **The second effects' looks (5p.3 B):** secondary to hits, casts and deaths, so none of them shakes the screen or stops time.
+    A **burning cell** shows looping flames on the cell, under the units standing there, inside a ring in the colour of the team
+    whose fire it is (so on a cell both sides burn, two rings show); it pops in as the fireball's picture lands, not at the cast, and
+    fades when the fire ends. A **Burning unit** (a fire, an Emberborn hit or a gear burn alike) is tinted amber and a small flame
+    loops beside it; the start burst and its sound play only when it wasn't Burning already, never on a refresh, and the red tint and
+    the drifting embers of Rage stay Rage's. **Mend's cleanse** (and Cleansing Halo's) plays a bright star flash with sparkles and a
+    chime on the freed unit. **Cleave's speed** is a wind streak that follows the Marauder while it lasts, with no burst or sound.
+    **Pickpocket's mana slow** turns the target's mana bar grey-violet while it lasts, with no burst or sound (every Cutpurse hit
+    refreshes it).
 
 ### Gear
 
@@ -1774,9 +1783,11 @@ own yes; balance tests stay `[Explicit]` until QA.
        the Pickpocket's mana slow (status `ManaSlow`), the Fireball, Cleave and Mend moves with all their branches, and
        the burn fix (a new burn on a Burning unit keeps the pulse rhythm, so an Emberborn attacker faster than 20 ticks
        burns again). Tests: one per effect.
-     - **B (to do):** the fight visuals and sounds: looping flames on a burning cell edged in the caster's team colour, a
-       flame and an orange tint on a Burning unit (it has no look today), a flash when Mend cleanses, a wind streak for
-       Cleave's speed and a grey-violet mana bar while slowed; then a play-check with the user.
+     - **B (built, the user's play-check is still to come):** the fight visuals and sounds, in the bullet "The second effects' looks"
+       under the capstone pictures. One new event ends the list, `Cleansed` (the freed unit and who cleansed it), told when a Mend or
+       Cleansing Halo cleanse really removes something, so a status that only runs out has no flash. Five new library entries
+       (`cell_fire`, `cell_fire_edge`, `burning`, `cleanse`, `cleave_wind`) and five bought sheets in `Art/VFX`. The status events now also
+       feed the unit's shown mana, so a Mana block and a Mana slow show on the mana bar as the rules say.
    - **5p.4 Levels 11, 23 and 26 and the road on the card:** the level 11 node on the ladder and its badge pop (the
      class rule's upgrade itself is built in 5p.2 A), Ascension at 23, Legend at
      26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes

@@ -78,10 +78,25 @@ namespace Autobattler
         /// <summary>The impact where a Snares trap snaps shut on the unit that stepped on it.</summary>
         public const string TRAP_SNAP = "hit_impact";
 
+        /// <summary>Loops on the ground of a burning cell (the Fireball family's second effect), under the units standing there.</summary>
+        public const string CELL_FIRE = "cell_fire";
+
+        /// <summary>Loops under <see cref="CELL_FIRE"/>: a ring pulled toward the colour of the team whose fire it is.</summary>
+        public const string CELL_FIRE_EDGE = "cell_fire_edge";
+
+        /// <summary>A small flame that loops on a Burning unit while the burn lasts.</summary>
+        public const string BURNING = "burning";
+
+        /// <summary>The flash where a cleanse frees a unit of a stun, root, freeze or poison.</summary>
+        public const string CLEANSE = "cleanse";
+
+        /// <summary>A wind streak that loops behind a Marauder while its Cleave speed lasts.</summary>
+        public const string CLEAVE_WIND = "cleave_wind";
+
         /// <summary>Not a library entry: as a unit's ability projectile it means no projectile at all (empty keeps the arrow).</summary>
         public const string NO_PROJECTILE = "none";
 
         /// <summary>Every library entry above; the library must hold them all.</summary>
-        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH, CAPSTONE, TAUNT, TRAP_SNAP };
+        public static readonly string[] Required = { STUN, ROOT, DEATH, RANK_UP, TRAIN, HEAL, HEART_BUFF, HEARTS, SHIELD_ON, SHIELD_OFF, GUARD, DEATH_WARD, THORNS, RAGE, FREEZE, RIME_BURST, HEX, POISON_PULSE, EXECUTE, DASH_DUST, TREANT_GROW, COIN_FLASH, CAPSTONE, TAUNT, TRAP_SNAP, CELL_FIRE, CELL_FIRE_EDGE, BURNING, CLEANSE, CLEAVE_WIND };
     }
 }

@@ -575,7 +575,7 @@ namespace Autobattler.Simulation
             {
                 if (entry.Target.Hp > 0)
                 {
-                    Cleanse.RemoveOne(state, entry.Target);
+                    Cleanse.RemoveOne(state, entry.Source, entry.Target);
                 }
             }
 

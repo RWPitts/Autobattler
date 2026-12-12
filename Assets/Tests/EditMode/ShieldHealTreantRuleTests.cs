@@ -111,7 +111,7 @@ namespace Autobattler.Simulation.Tests
             }
 
             unit.Poison.Start(state.Units[1], 10, 0);
-            Cleanse.Apply(state, unit);
+            Cleanse.Apply(state, state.Units[1], unit);
 
             Assert.IsFalse(unit.Status.CannotAct(0) || !unit.Status.CanMove(0), "no stun, freeze or root");
             Assert.IsTrue(unit.Status.IsHexed(0), "a hex stays");
@@ -119,6 +119,49 @@ namespace Autobattler.Simulation.Tests
             Assert.IsFalse(unit.IsHealingCut(0), "the poison's half healing goes with it");
             Assert.AreEqual(3, state.Events.Count(e => e.Type == BattleEventType.StatusEnded));
             Assert.AreEqual(1, state.Events.Count(e => e.Type == BattleEventType.PoisonEnded));
+            BattleEvent cleansed = state.Events.Single(e => e.Type == BattleEventType.Cleansed);
+            Assert.AreEqual(unit.Id, cleansed.UnitId, "one Cleansed event for the freed unit");
+            Assert.AreEqual(state.Units[1].Id, cleansed.OtherUnitId, "and the unit that cleansed it");
+        }
+
+        [Test]
+        public void ACleanseWithNothingToRemoveTellsNothing()
+        {
+            var state = new BattleState(1, TeamOf(Place(TestUnits.Turret(), 3, 1)), TeamOf(Place(TestUnits.Turret(), 3, 4)));
+            BattleUnit unit = state.Units[0];
+            unit.Status.Apply(StatusKind.Hex, 0, 100);
+
+            Cleanse.Apply(state, state.Units[1], unit);
+            bool removed = Cleanse.RemoveOne(state, state.Units[1], unit);
+
+            Assert.IsFalse(removed, "a hex is not cleansed");
+            Assert.IsEmpty(state.Events.Where(e => e.Type == BattleEventType.Cleansed));
+        }
+
+        [Test]
+        public void MendsCleanseTellsOneCleansedEventPerEffectItRemoves()
+        {
+            var state = new BattleState(1, TeamOf(Place(TestUnits.Turret(), 3, 1)), TeamOf(Place(TestUnits.Turret(), 3, 4)));
+            BattleUnit unit = state.Units[0];
+            unit.Status.Apply(StatusKind.Stun, 0, 100);
+            unit.Status.Apply(StatusKind.Root, 0, 100);
+
+            Assert.IsTrue(Cleanse.RemoveOne(state, state.Units[1], unit));
+            Assert.AreEqual(1, state.Events.Count(e => e.Type == BattleEventType.Cleansed), "the stun went, the root stays");
+            Assert.IsTrue(Cleanse.RemoveOne(state, state.Units[1], unit));
+            Assert.AreEqual(2, state.Events.Count(e => e.Type == BattleEventType.Cleansed));
+            Assert.IsFalse(Cleanse.RemoveOne(state, state.Units[1], unit));
+            Assert.AreEqual(2, state.Events.Count(e => e.Type == BattleEventType.Cleansed), "nothing left, nothing told");
+        }
+
+        [Test]
+        public void AStatusThatRunsOutIsNotACleanse()
+        {
+            UnitDefinition stunner = QuickCaster(AbilityEffect.Stun(20));
+            BattleResult result = Fight(TeamOf(Place(TestUnits.Turret(), 3, 2)), TeamOf(Place(stunner, 3, 3)));
+
+            Assert.That(EventsOf(result, BattleEventType.StatusEnded, 0).Any(e => e.Status == StatusKind.Stun), "the stun wore off");
+            Assert.IsEmpty(result.Events.Where(e => e.Type == BattleEventType.Cleansed));
         }
 
         [Test]
@@ -132,6 +175,9 @@ namespace Autobattler.Simulation.Tests
             int shield = TickOf(result, BattleEventType.ShieldApplied, 1);
             Assert.AreEqual(shield, EventsOf(result, BattleEventType.StatusEnded, 1).Single(e => e.Status == StatusKind.Stun).Tick);
             Assert.AreEqual(shield, TickOf(result, BattleEventType.PoisonEnded, 1));
+            BattleEvent cleansed = EventsOf(result, BattleEventType.Cleansed, 1).First();
+            Assert.AreEqual(shield, cleansed.Tick, "told as the shield lands");
+            Assert.AreEqual(0, cleansed.OtherUnitId, "by the Halo's giver");
         }
 
         [Test]
