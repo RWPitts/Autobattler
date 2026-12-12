@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.crab.name
   unitClass: 8
   origin: 0
-  tier: 1
+  firstAct: 1
   bodySprite: {fileID: 21300000, guid: a906fc43877c2c34aaaa7aecef2b9b6d, type: 3}
   characterPrefab: {fileID: 995725256631147197, guid: 5cba3ff1836608b498f5f06bae5e8698, type: 3}
   characterScale: 0.4

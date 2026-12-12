@@ -39,7 +39,7 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EachNewUnitHasItsMoveClassAndPrice()
+        public void EachNewUnitHasItsMoveClassAndFirstAct()
         {
             Assert.That(Unit("raider").Passive, Is.EqualTo(UnitPassive.Flank));
             Assert.That(Unit("cutpurse").Passive, Is.EqualTo(UnitPassive.Pickpocket));
@@ -47,9 +47,9 @@ namespace Autobattler.Tests
             Assert.That(Unit("grove_keeper").Ability.Targeting, Is.EqualTo(AbilityTargeting.Self));
             Assert.That(Unit("grove_keeper").Ability.Effects[0].Kind, Is.EqualTo(AbilityEffectKind.Summon));
 
-            Assert.That(catalog.Get("unit.raider.name").Tier, Is.EqualTo(2));
-            Assert.That(catalog.Get("unit.cutpurse.name").Tier, Is.EqualTo(1));
-            Assert.That(catalog.Get("unit.grove_keeper.name").Tier, Is.EqualTo(3));
+            Assert.That(catalog.Get("unit.raider.name").FirstAct, Is.EqualTo(7));
+            Assert.That(catalog.Get("unit.cutpurse.name").FirstAct, Is.EqualTo(1));
+            Assert.That(catalog.Get("unit.grove_keeper.name").FirstAct, Is.EqualTo(7));
             Assert.That((UnitClass)Unit("raider").ClassId, Is.EqualTo(UnitClass.Barbarian));
             Assert.That((UnitClass)Unit("cutpurse").ClassId, Is.EqualTo(UnitClass.Rogue));
             Assert.That((UnitClass)Unit("grove_keeper").ClassId, Is.EqualTo(UnitClass.Druid));

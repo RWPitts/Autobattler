@@ -7,9 +7,9 @@ namespace Autobattler.Run.Tests
     /// <summary>Levels (ranks), XP and training: training a unit with a copy of its class, and the XP units earn in won fights.</summary>
     public class TrainingTests
     {
-        private static CatalogEntry Entry(PrepState prep, int rotationIndex = 0, int tier = 1)
+        private static CatalogEntry Entry(PrepState prep, int rotationIndex = 0, int firstAct = 1)
         {
-            return new CatalogEntry(UnitId(prep, rotationIndex), tier, prep.Classes[rotationIndex]);
+            return new CatalogEntry(UnitId(prep, rotationIndex), firstAct, prep.Classes[rotationIndex]);
         }
 
         /// <summary>Two units of the same kind on the bench: slot 0 (the one to train) and slot 1 (the copy).</summary>
@@ -228,8 +228,8 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ATrainedUnitReleasesForNothingAndTheCopiesAreGone()
         {
-            PrepState prep = NewPrep(tier: 3);
-            CatalogEntry entry = Entry(prep, 0, 3);
+            PrepState prep = NewPrep();
+            CatalogEntry entry = Entry(prep, 0);
             for (int i = 0; i < 4; i++)
             {
                 prep.AcquireUnit(entry, 1, 0);

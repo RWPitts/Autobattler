@@ -13,7 +13,6 @@ namespace Autobattler.Run
         public const int CLASS_COUNT = 8;
         public const int ROTATION_CLASS_COUNT = 6;
 
-        public const int TIERS = 3;
         public const int PERCENT = 100;
 
         public const int BENCH_SLOTS = 8;
@@ -99,6 +98,16 @@ namespace Autobattler.Run
         {
             int xp = trainXp * (isBig ? BIG_TRAINING_XP_FACTOR : 1) * ActXpScale(act);
             return inCombo ? xp * TRAINING_COMBO_XP_NUMERATOR / TRAINING_COMBO_XP_DENOMINATOR : xp;
+        }
+
+        /// <summary>
+        /// The flat XP a copy gives when it trains a unit: <paramref name="trainXp"/> (<see cref="RunBonuses.TrainXp"/>) times the
+        /// Act's XP scale, and <see cref="TRAINING_BONUS_PERCENT_PER_LEVEL"/> percent more for each of the claim's
+        /// <paramref name="bonusLevels"/>, rounded down. The XP the copy earned in fights is added by the caller, without the bonus.
+        /// </summary>
+        public static int CopyTrainingXp(int trainXp, int bonusLevels, int act)
+        {
+            return trainXp * ActXpScale(act) * (PERCENT + TRAINING_BONUS_PERCENT_PER_LEVEL * bonusLevels) / PERCENT;
         }
 
         /// <summary>The gold a paid Rethrow costs after <paramref name="paidBefore"/> paid ones this prep: <see cref="RETHROW_COST"/>, then <see cref="RETHROW_COST_STEP"/> more each time.</summary>
@@ -230,13 +239,7 @@ namespace Autobattler.Run
         /// <summary>The leaders a new run offers.</summary>
         public const int LEADER_OFFERS = 3;
 
-        /// <summary>Captain: the units offered at the start, each of a different run class.</summary>
-        public const int CAPTAIN_OFFERS = 3;
-
-        /// <summary>Captain: the tier of the units offered.</summary>
-        public const int CAPTAIN_UNIT_TIER = 2;
-
-        /// <summary>Captain: the rank the picked unit joins at.</summary>
+        /// <summary>Captain: the level the picked unit joins at (the offer is one unit of each of the run's classes, <see cref="ROTATION_CLASS_COUNT"/> in all).</summary>
         public const int CAPTAIN_UNIT_RANK = 3;
 
         /// <summary>Treasurer: after a won fight, 1 gold for every this many gold held (before the fight's pay).</summary>
@@ -294,14 +297,26 @@ namespace Autobattler.Run
         /// <summary>The gold each further paid Rethrow in the same prep costs more than the last (2, 3, 4 …); the price is back to <see cref="RETHROW_COST"/> in the next prep.</summary>
         public const int RETHROW_COST_STEP = 1;
 
-        /// <summary>The ranks above the recruit rank a die of a pair or a triple claims at.</summary>
-        public const int DICE_COMBO_RANK_BONUS = 1;
+        // Every claim bonus is a count of bonus levels. Fielded, each is +1 level above the Act's starting level; used to
+        // train, each is +TRAINING_BONUS_PERCENT_PER_LEVEL percent on the copy's flat training XP. They add up.
 
-        /// <summary>Twinbinder: the ranks above the recruit rank a die of a pair claims at (a triple's stays <see cref="DICE_COMBO_RANK_BONUS"/>).</summary>
-        public const int TWINBINDER_PAIR_RANK_BONUS = 2;
+        /// <summary>The bonus levels a die of a pair claims with.</summary>
+        public const int PAIR_BONUS_LEVELS = 1;
 
-        /// <summary>The tiers above its own that every die of a triple shows (never past the top tier).</summary>
-        public const int DICE_TRIPLE_TIER_BONUS = 1;
+        /// <summary>The bonus levels a die of a triple claims with.</summary>
+        public const int TRIPLE_BONUS_LEVELS = 2;
+
+        /// <summary>The bonus levels a Gilded die adds, on top of its pair or triple.</summary>
+        public const int GILDED_BONUS_LEVELS = 2;
+
+        /// <summary>The bonus levels an Echo die of a pair or a triple claims with (instead of a pair's or a triple's).</summary>
+        public const int ECHO_COMBO_BONUS_LEVELS = 1;
+
+        /// <summary>Twinbinder: the bonus levels a die of a pair (an Echo pair too) claims with instead of <see cref="PAIR_BONUS_LEVELS"/>; a triple's stay as they are.</summary>
+        public const int TWINBINDER_PAIR_BONUS_LEVELS = 2;
+
+        /// <summary>The percent of the flat training XP each bonus level adds when the claim trains a unit.</summary>
+        public const int TRAINING_BONUS_PERCENT_PER_LEVEL = 50;
 
         // A new die has DIE_FACES - DIE_BASIC_FACES Class faces and DIE_BASIC_FACES basic faces (Gold, Gear or Training);
         // the other kinds are earned (see FaceKind).
@@ -317,9 +332,6 @@ namespace Autobattler.Run
 
         /// <summary>See <see cref="TRAINING_COMBO_XP_NUMERATOR"/>.</summary>
         public const int TRAINING_COMBO_XP_DENOMINATOR = 2;
-
-        /// <summary>The tiers above the rolled tier a Gilded face shows (never past the top tier); a triple adds its own bonus on top.</summary>
-        public const int GILDED_TIER_BONUS = 1;
 
         /// <summary>The gold a claimed Gold face pays.</summary>
         public const int GOLD_FACE_GOLD = 4;
@@ -402,29 +414,17 @@ namespace Autobattler.Run
         /// <summary>Gilded Path: the Gilded faces, each of a class the player picks, that go to the spare faces on taking it.</summary>
         public const int GILDED_PATH_FACES = 2;
 
-        /// <summary>Steady Hand: the tiers a held unit die rises at each Rethrow it sits through (never past <see cref="TIERS"/>).</summary>
-        public const int STEADY_HAND_TIER_STEP = 1;
+        /// <summary>Steady Hand: the bonus levels a held unit die gains at each Rethrow it sits through, up to <see cref="STEADY_HAND_MAX_BONUS_LEVELS"/>.</summary>
+        public const int STEADY_HAND_BONUS_PER_RETHROW = 1;
 
-        public const int SAVE_VERSION = 18;
-        public const int MIN_SUPPORTED_SAVE_VERSION = 18;
+        /// <summary>Steady Hand: the most bonus levels a held unit die gains.</summary>
+        public const int STEADY_HAND_MAX_BONUS_LEVELS = 2;
+
+        public const int SAVE_VERSION = 19;
+        public const int MIN_SUPPORTED_SAVE_VERSION = 19;
 
         // How many units the board holds in Acts 1 to 9.
         private static readonly int[] ACT_BOARD_SIZES = { 3, 4, 4, 5, 5, 6, 6, 7, 7 };
-
-        // Rows are Acts 1 to 9; columns are the tier 1, 2 and 3 units. Dice faces cost nothing, so the odds climb
-        // slowly: Acts 2 and 3, 4 to 6 and 7 to 9 share a row.
-        private static readonly int[,] DICE_ODDS_PERCENT =
-        {
-            { 75, 25, 0 },
-            { 55, 35, 10 },
-            { 55, 35, 10 },
-            { 45, 40, 15 },
-            { 45, 40, 15 },
-            { 45, 40, 15 },
-            { 40, 40, 20 },
-            { 40, 40, 20 },
-            { 40, 40, 20 },
-        };
 
         /// <summary>How many units the player may place on the board in an Act (1 to 9), before any boon's bonus.</summary>
         public static int ActBoardSize(int act)
@@ -437,12 +437,6 @@ namespace Autobattler.Run
         {
             bool fieldsExtra = kind == GroupKind.Elite || kind == GroupKind.Boss;
             return ActBoardSize(act) + (fieldsExtra ? ELITE_BOSS_EXTRA_UNITS : 0);
-        }
-
-        /// <summary>The chance, in percent, that a Recruit die face rolls a unit of this tier (1 to 3) in an Act (1 to 9).</summary>
-        public static int DiceOddsPercent(int act, int tier)
-        {
-            return DICE_ODDS_PERCENT[act - 1, tier - 1];
         }
 
         /// <summary>

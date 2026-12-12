@@ -6,11 +6,11 @@ namespace Autobattler.Run.Tests
     public class CatalogTests
     {
         [TestCase(0)]
-        [TestCase(4)]
+        [TestCase(RunRules.ACT_COUNT + 1)]
         [TestCase(-1)]
-        public void PriceMustBeOneToThreeGold(int price)
+        public void TheFirstActMustBeAnActOfTheRun(int firstAct)
         {
-            Assert.Throws<ArgumentOutOfRangeException>(() => new CatalogEntry("a", price, UnitClass.Rogue));
+            Assert.Throws<ArgumentOutOfRangeException>(() => new CatalogEntry("a", firstAct, UnitClass.Rogue));
         }
 
         [TestCase("")]

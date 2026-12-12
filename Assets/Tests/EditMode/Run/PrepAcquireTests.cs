@@ -8,9 +8,9 @@ namespace Autobattler.Run.Tests
     /// <summary>The prep state's actions for units and gold that do not come from the shop: acquiring a unit, spending gold, free XP.</summary>
     public class PrepAcquireTests
     {
-        private static CatalogEntry Entry(PrepState prep, int rotationIndex, int tier = 1)
+        private static CatalogEntry Entry(PrepState prep, int rotationIndex, int firstAct = 1)
         {
-            return new CatalogEntry(UnitId(prep, rotationIndex), tier, prep.Classes[rotationIndex]);
+            return new CatalogEntry(UnitId(prep, rotationIndex), firstAct, prep.Classes[rotationIndex]);
         }
 
         [Test]

@@ -47,7 +47,7 @@ namespace Autobattler.Run
         /// <summary>Claiming a die of a pair (not a triple) pays <see cref="RunRules.LUCKY_PAIRS_GOLD"/> gold more, whatever its face.</summary>
         LuckyPairs,
 
-        /// <summary>At each Rethrow, every held die showing a unit from a Class, Gilded or Wild face rises <see cref="RunRules.STEADY_HAND_TIER_STEP"/> tier, up to <see cref="RunRules.TIERS"/>.</summary>
+        /// <summary>At each Rethrow, every held die showing a unit from a Class, Gilded or Wild face gains <see cref="RunRules.STEADY_HAND_BONUS_PER_RETHROW"/> bonus level, up to <see cref="RunRules.STEADY_HAND_MAX_BONUS_LEVELS"/>.</summary>
         SteadyHand,
 
         /// <summary>Every prep after the first has <see cref="RunRules.EXTRA_ROLL_ROLLS_PER_PREP"/> rolls.</summary>

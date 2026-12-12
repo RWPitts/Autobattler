@@ -63,11 +63,13 @@ namespace Autobattler.Run
             data.throwCards = new string[RunRules.DICE_COUNT];
             data.throwFaces = new int[RunRules.DICE_COUNT];
             data.throwClasses = new int[RunRules.DICE_COUNT];
+            data.throwSteadyLevels = new int[RunRules.DICE_COUNT];
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
                 data.throwCards[die] = dice.CardAt(die)?.Id ?? string.Empty;
                 data.throwFaces[die] = dice.ThrownFaceAt(die);
                 data.throwClasses[die] = (int)dice.ThrownClassAt(die);
+                data.throwSteadyLevels[die] = dice.SteadyLevelsAt(die);
             }
 
             data.rollsLeft = dice.RollsLeft;
@@ -105,6 +107,7 @@ namespace Autobattler.Run
                 rank = unit.Rank,
                 xp = unit.Xp,
                 joinRank = unit.JoinRank,
+                bonusLevels = unit.BonusLevels,
                 onBench = slot.IsBench,
                 benchIndex = slot.IsBench ? slot.BenchIndex : 0,
                 column = slot.IsBench ? 0 : slot.Cell.Column,

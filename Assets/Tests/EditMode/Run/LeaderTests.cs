@@ -66,22 +66,21 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void CaptainOffersThreeTierTwoUnitsOfDifferentRunClassesAndGivesOneAtRankThree()
+        public void CaptainOffersOneActPoolUnitOfEachRunClassAndGivesOneAtLevelThree()
         {
             RunState run = StartWithLeader(LeaderKind.Captain);
 
             Assert.That(run.Phase, Is.EqualTo(RunPhase.LeaderPick));
-            Assert.That(run.CaptainOffers.Count, Is.EqualTo(RunRules.CAPTAIN_OFFERS));
+            Assert.That(run.CaptainOffers.Count, Is.EqualTo(RunRules.ROTATION_CLASS_COUNT));
             var classes = new List<UnitClass>();
             foreach (CatalogEntry offer in run.CaptainOffers)
             {
-                Assert.That(offer.Tier, Is.EqualTo(RunRules.CAPTAIN_UNIT_TIER));
-                Assert.That(run.Prep.Classes, Does.Contain(offer.Class));
+                Assert.That(offer.IsInPool(run.Prep.Act), Is.True);
                 classes.Add(offer.Class);
             }
 
-            Assert.That(classes, Is.Unique);
-            Assert.That(run.ChooseCaptainUnit(RunRules.CAPTAIN_OFFERS), Is.EqualTo(RunResult.InvalidIndex));
+            Assert.That(classes, Is.EqualTo(run.Prep.Classes), "one unit per run class, in class order");
+            Assert.That(run.ChooseCaptainUnit(RunRules.ROTATION_CLASS_COUNT), Is.EqualTo(RunResult.InvalidIndex));
 
             CatalogEntry picked = run.CaptainOffers[1];
             Assert.That(run.ChooseCaptainUnit(1), Is.EqualTo(RunResult.Ok));
@@ -89,6 +88,7 @@ namespace Autobattler.Run.Tests
             OwnedUnit unit = run.Prep.Roster.Get(Slot.Bench(0));
             Assert.That(unit.Entry, Is.SameAs(picked));
             Assert.That(unit.Rank, Is.EqualTo(RunRules.CAPTAIN_UNIT_RANK));
+            Assert.That(unit.BonusLevels, Is.EqualTo(0));
             Assert.That(run.Phase, Is.EqualTo(RunPhase.ChooseStop));
             Assert.That(run.CaptainOffers, Is.Empty);
         }
@@ -113,17 +113,18 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TwinbinderPairsClaimTwoRanksUpAndTriplesStayAtOne()
+        public void TwinbinderPairsClaimTwoLevelsUpAndTriplesStayAtTwo()
         {
             RunBonuses bonuses = StartWithLeader(LeaderKind.Twinbinder).Prep.Bonuses;
             PrepState pair = PrepWithFaces(bonuses, 0, 0, 1);
             PrepState triple = PrepWithFaces(bonuses, 0, 0, 0);
             int recruitRank = RunRules.ActStartingLevel(1);
 
-            Assert.That(pair.ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.TWINBINDER_PAIR_RANK_BONUS));
+            Assert.That(pair.ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.TWINBINDER_PAIR_BONUS_LEVELS));
+            Assert.That(pair.BonusLevelsAt(0), Is.EqualTo(RunRules.TWINBINDER_PAIR_BONUS_LEVELS));
             Assert.That(pair.ClaimRankAt(2), Is.EqualTo(recruitRank));
-            Assert.That(triple.ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.DICE_COMBO_RANK_BONUS));
-            Assert.That(PrepWithFaces(new RunBonuses(), 0, 0, 1).ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.DICE_COMBO_RANK_BONUS));
+            Assert.That(triple.ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.TRIPLE_BONUS_LEVELS));
+            Assert.That(PrepWithFaces(new RunBonuses(), 0, 0, 1).ClaimRankAt(0), Is.EqualTo(recruitRank + RunRules.PAIR_BONUS_LEVELS));
         }
 
         [Test]
@@ -178,7 +179,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A first prep following these bonuses whose dice each show one rotation class (by index) on every face, freshly thrown.</summary>
         private static PrepState PrepWithFaces(RunBonuses bonuses, int die0, int die1, int die2)
         {
-            PrepSaveData data = new PrepState(RunTestSupport.TieredCatalog(), 3, RunTestSupport.RICH).Save();
+            PrepSaveData data = new PrepState(RunTestSupport.WaveCatalog(), 3, RunTestSupport.RICH).Save();
             int[] dieClasses = { die0, die1, die2 };
             for (int face = 0; face < DiceTray.FACE_COUNT; face++)
             {
@@ -188,7 +189,7 @@ namespace Autobattler.Run.Tests
 
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
             data.throwFaces = new int[RunRules.DICE_COUNT];
-            PrepState prep = PrepState.Restore(RunTestSupport.TieredCatalog(), data, null, bonuses);
+            PrepState prep = PrepState.Restore(RunTestSupport.WaveCatalog(), data, null, bonuses);
             prep.Dice.Throw(prep.Act);
             return prep;
         }

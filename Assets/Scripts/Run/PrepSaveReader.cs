@@ -89,6 +89,7 @@ namespace Autobattler.Run
             RunSaveException.Require(data.throwCards != null && data.throwCards.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " cards.");
             RunSaveException.Require(data.throwFaces != null && data.throwFaces.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " faces.");
             RunSaveException.Require(data.throwClasses != null && data.throwClasses.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " classes.");
+            RunSaveException.Require(data.throwSteadyLevels != null && data.throwSteadyLevels.Length == RunRules.DICE_COUNT, "The saved throw does not have " + RunRules.DICE_COUNT + " Steady Hand levels.");
             var cards = new CatalogEntry[RunRules.DICE_COUNT];
             var classes = new UnitClass[RunRules.DICE_COUNT];
             for (int die = 0; die < cards.Length; die++)
@@ -97,8 +98,11 @@ namespace Autobattler.Run
                 RunSaveException.Require(face >= 0 && face < RunRules.DIE_FACES, "A saved die landed on a face it does not have.");
                 RunSaveException.Require(data.throwClasses[die] >= 0 && data.throwClasses[die] < RunRules.CLASS_COUNT, "A saved die shows an unknown class.");
                 classes[die] = (UnitClass)data.throwClasses[die];
+                bool levelsFit = data.throwSteadyLevels[die] >= 0 && data.throwSteadyLevels[die] <= RunRules.STEADY_HAND_MAX_BONUS_LEVELS;
+                RunSaveException.Require(levelsFit, "A saved die has impossible Steady Hand levels.");
                 if (string.IsNullOrEmpty(data.throwCards[die]))
                 {
+                    RunSaveException.Require(data.throwSteadyLevels[die] == 0, "A saved die with no unit has Steady Hand levels.");
                     continue;
                 }
 
@@ -108,7 +112,7 @@ namespace Autobattler.Run
                 RunSaveException.Require(CardFitsFace(dice.Dice[die].FaceAt(face), cards[die], classes[die]), "A saved die shows a unit its face could not show.");
             }
 
-            dice.Restore(cards, data.throwFaces, classes, data.rollsLeft);
+            dice.Restore(cards, data.throwFaces, classes, data.throwSteadyLevels, data.rollsLeft);
         }
 
         /// <summary>A Class or Gilded face shows a unit of its class, a Wild a unit of the class it took, an Echo any unit, and Gold, Gear and Training faces none.</summary>
@@ -180,13 +184,14 @@ namespace Autobattler.Run
             RunSaveException.Require(entry != null, "A saved unit is not in the catalog: " + saved.unitId + ".");
             bool numbersFit = saved.rank >= 1 && saved.rank <= SimulationRules.MAX_RANK
                 && saved.xp >= 0 && saved.xp < System.Math.Max(UnitXp.ToNextRank(saved.rank), 1)
-                && saved.joinRank >= 1 && saved.joinRank <= saved.rank;
+                && saved.joinRank >= 1 && saved.joinRank <= saved.rank
+                && saved.bonusLevels >= 0;
             RunSaveException.Require(numbersFit, "A saved unit has impossible numbers.");
             UnitPicks picks = ReadPicks(bonuses, saved);
 
             Slot slot = saved.onBench ? Slot.Bench(saved.benchIndex) : Slot.Board(new Cell(saved.column, saved.row));
             RunSaveException.Require(Roster.Validate(slot) == PrepResult.Ok, "A saved unit stands in a slot that does not exist.");
-            var unit = new OwnedUnit(entry, saved.rank, saved.xp, picks, saved.joinRank);
+            var unit = new OwnedUnit(entry, saved.rank, saved.xp, picks, saved.joinRank, saved.bonusLevels);
             unit.FollowBonuses(bonuses);
             RunSaveException.Require(saved.slots >= RunRules.START_SLOTS && saved.slots <= RunRules.MAX_SLOTS, "A saved unit has an impossible number of gear slots.");
             unit.KeepMoreSlots(saved.slots);

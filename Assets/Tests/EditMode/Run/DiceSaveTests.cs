@@ -9,7 +9,7 @@ namespace Autobattler.Run.Tests
     /// <summary>Saving and loading the Recruit dice: the tray's faces and the spare faces, the throw, the rolls left, this prep's Rethrows and an open Gear pick come back without a new throw, and a save from before version 18 is refused.</summary>
     public class DiceSaveTests
     {
-        private static readonly UnitCatalog Catalog = TieredCatalog();
+        private static readonly UnitCatalog Catalog = WaveCatalog();
         private static readonly RunContent Content = RunTestContent.Create(RunTestPlay.QuietEvent());
 
         /// <summary>A first prep whose dice carry every run class (no basic faces), so any face can be carved.</summary>
@@ -124,14 +124,14 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AVersionSeventeenSaveIsRefused()
+        public void AnOlderSaveIsRefused()
         {
             RunState run = RunTestPlay.StartWithoutLeader(Content, 3);
             RunSaveData data = run.Save();
-            data.version = 17;
+            data.version = RunRules.SAVE_VERSION - 1;
 
-            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(18));
-            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(18));
+            Assert.That(RunRules.SAVE_VERSION, Is.EqualTo(19));
+            Assert.That(RunRules.MIN_SUPPORTED_SAVE_VERSION, Is.EqualTo(19));
             Assert.Throws<RunSaveException>(() => RunState.Load(Content, data));
         }
 

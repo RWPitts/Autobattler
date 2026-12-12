@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.bat.name
   unitClass: 8
   origin: 0
-  tier: 2
+  firstAct: 1
   bodySprite: {fileID: 21300000, guid: d30fe4946dc374047868505a3d0c49c0, type: 3}
   characterPrefab: {fileID: 4248380182268442837, guid: 00905adb4ac771b49845393f1de2b943, type: 3}
   characterScale: 0.34

@@ -42,11 +42,11 @@ namespace Autobattler.Run
         /// <summary>The units the board holds above the Act's size.</summary>
         public int BoardBonus => Has(BoonKind.WiderRanks) ? RunRules.WIDER_RANKS_BOARD_BONUS : 0;
 
-        /// <summary>The ranks every recruit joins above its usual rank.</summary>
+        /// <summary>The levels every recruit joins above its usual level (levels only: it has no training form).</summary>
         public int RecruitRankBonus => Has(BoonKind.VeteranRecruits) ? RunRules.VETERAN_RECRUITS_RANK_BONUS : 0;
 
-        /// <summary>The ranks above the recruit rank a die of a pair claims at.</summary>
-        public int PairRankBonus => Leader == LeaderKind.Twinbinder ? RunRules.TWINBINDER_PAIR_RANK_BONUS : RunRules.DICE_COMBO_RANK_BONUS;
+        /// <summary>The bonus levels a die of a pair claims with (Twinbinder's are more); a triple's never change.</summary>
+        public int PairBonusLevels => Leader == LeaderKind.Twinbinder ? RunRules.TWINBINDER_PAIR_BONUS_LEVELS : RunRules.PAIR_BONUS_LEVELS;
 
         /// <summary>The XP every bench unit gains after a won fight, before the Act's XP scale.</summary>
         public int BenchXp => Has(BoonKind.ReservesDrill) ? RunRules.RESERVES_DRILL_BENCH_XP : 0;
@@ -72,7 +72,7 @@ namespace Autobattler.Run
         /// <summary>Whether the first Rethrow of each prep is free (Loaded Dice).</summary>
         public bool HasFreeRethrow => Has(BoonKind.LoadedDice);
 
-        /// <summary>Whether held unit dice rise a tier at each Rethrow (Steady Hand).</summary>
+        /// <summary>Whether held unit dice gain a bonus level at each Rethrow (Steady Hand).</summary>
         public bool RaisesHeldDice => Has(BoonKind.SteadyHand);
 
         /// <summary>Whether the first unit to fall in each fight costs no hearts (Field Medic).</summary>

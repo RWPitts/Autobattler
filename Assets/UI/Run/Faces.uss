@@ -121,7 +121,7 @@
     margin-top: -12px;
 }
 
-/* Prep dice: a Gilded die gets the gold frame inside its tier frame; a Wild or Echo die a small badge over its unit. */
+/* Prep dice: a Gilded die gets the gold frame inside its wooden frame; a Wild or Echo die a small badge over its unit. */
 .die.face--gilded {
     background-color: rgb(255, 238, 196);
 }

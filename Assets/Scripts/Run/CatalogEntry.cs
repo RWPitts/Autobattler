@@ -2,31 +2,40 @@ using System;
 
 namespace Autobattler.Run
 {
-    /// <summary>One kind of unit the dice can show: its catalog id, tier (1 to 3), class, and which promotion options it has data for.</summary>
+    /// <summary>One kind of unit the dice can show: its catalog id, the Act it first joins the pool in (1 to 9), class, and which promotion options it has data for.</summary>
     public sealed class CatalogEntry
     {
         /// <param name="options">Which promotion options have data; null for <see cref="PromotionOptions.Default"/>.</param>
-        public CatalogEntry(string id, int tier, UnitClass unitClass, PromotionOptions options = null)
+        public CatalogEntry(string id, int firstAct, UnitClass unitClass, PromotionOptions options = null)
         {
             if (string.IsNullOrEmpty(id))
             {
                 throw new ArgumentException("A catalog entry needs an id.", nameof(id));
             }
 
-            if (tier < 1 || tier > RunRules.TIERS)
+            if (firstAct < 1 || firstAct > RunRules.ACT_COUNT)
             {
-                throw new ArgumentOutOfRangeException(nameof(tier));
+                throw new ArgumentOutOfRangeException(nameof(firstAct));
             }
 
             Id = id;
-            Tier = tier;
+            FirstAct = firstAct;
             Class = unitClass;
             Options = options ?? PromotionOptions.Default;
         }
 
         public string Id { get; }
-        public int Tier { get; }
+
+        /// <summary>The first Act (1 to 9) whose pool has this unit; it stays in the pool of every later Act.</summary>
+        public int FirstAct { get; }
+
         public UnitClass Class { get; }
         public PromotionOptions Options { get; }
+
+        /// <summary>Whether the unit is in the pool of an Act: the one rule every draw uses (dice, Captain, events, the Balance Report).</summary>
+        public bool IsInPool(int act)
+        {
+            return FirstAct <= act;
+        }
     }
 }

@@ -5,7 +5,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The simulated <see cref="DiceBoard"/>s of every floor: <see cref="BalanceRules.RANDOM_BOARDS"/> per floor from fixed
-    /// seeds, built once. The imperfect board check fights with them, and their mean tier points are the tier points a
+    /// seeds, built once. The imperfect board check fights with them, and their mean claims are the claims a
     /// player is expected to have on the floor.
     /// </summary>
     public sealed class DiceBoards
@@ -38,8 +38,8 @@ namespace Autobattler.Run
             return boards;
         }
 
-        /// <summary>The mean tier points of the floor's boards, rounded to the nearest point.</summary>
-        public int TierPointsAtFloor(int floor)
+        /// <summary>The mean claims of the floor's boards, rounded to the nearest point.</summary>
+        public int ClaimsAtFloor(int floor)
         {
             IReadOnlyList<BoardUnit[]> boards = BoardsOn(floor);
             int total = 0;
@@ -47,7 +47,7 @@ namespace Autobattler.Run
             {
                 foreach (BoardUnit unit in board)
                 {
-                    total += unit.TierPoints;
+                    total += unit.Claims;
                 }
             }
 

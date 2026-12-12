@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.elder_oak.name
   unitClass: 2
   origin: 0
-  cost: 1
+  firstAct: 1
   bodySprite: {fileID: 21300000, guid: 2c7c4f7e6a9e4d6a8b87f5b9407ddd33, type: 3}
   maxHp: 520
   attackDamage: 12

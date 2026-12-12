@@ -84,9 +84,9 @@ namespace Autobattler
             switch (leader)
             {
                 case LeaderKind.Drillmaster: return new object[] { RunRules.DrillmasterPickLevel(PromotionPick.Branch), RunRules.DrillmasterPickLevel(PromotionPick.Upgrade), RunRules.DrillmasterPickLevel(PromotionPick.Capstone) };
-                case LeaderKind.Captain: return new object[] { RunRules.CAPTAIN_UNIT_TIER, RunRules.CAPTAIN_UNIT_RANK, RunRules.CAPTAIN_OFFERS };
+                case LeaderKind.Captain: return new object[] { RunRules.CAPTAIN_UNIT_RANK };
                 case LeaderKind.BannerBearer: return new object[] { RunRules.BANNER_FACES };
-                case LeaderKind.Twinbinder: return new object[] { RunRules.TWINBINDER_PAIR_RANK_BONUS };
+                case LeaderKind.Twinbinder: return new object[] { RunRules.TWINBINDER_PAIR_BONUS_LEVELS, RunRules.TWINBINDER_PAIR_BONUS_LEVELS * RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL };
                 case LeaderKind.Quartermaster: return new object[] { RunRules.QUARTERMASTER_GEAR_SHOP_SIZE };
                 default: return new object[] { RunRules.TREASURER_GOLD_STEP, RunRules.TREASURER_MAX_GOLD };
             }
@@ -105,7 +105,7 @@ namespace Autobattler
                 case BoonKind.OldGuard: return new object[] { RunRules.OLD_GUARD_FIRST_RANK, RunRules.OLD_GUARD_HEART_DISCOUNT };
                 case BoonKind.MasterworkStock: return new object[] { RunRules.MASTERWORK_STOCK_PERCENT };
                 case BoonKind.LuckyPairs: return new object[] { RunRules.LUCKY_PAIRS_GOLD };
-                case BoonKind.SteadyHand: return new object[] { RunRules.TIERS };
+                case BoonKind.SteadyHand: return new object[] { RunRules.STEADY_HAND_BONUS_PER_RETHROW, RunRules.STEADY_HAND_BONUS_PER_RETHROW * RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL, RunRules.STEADY_HAND_MAX_BONUS_LEVELS };
                 case BoonKind.ExtraRoll: return new object[] { RunRules.EXTRA_ROLL_ROLLS_PER_PREP };
                 case BoonKind.GildedPath: return new object[] { RunRules.GILDED_PATH_FACES };
                 case BoonKind.Fortune: return new object[] { RunRules.FORTUNE_GOLD_FACE_GOLD };

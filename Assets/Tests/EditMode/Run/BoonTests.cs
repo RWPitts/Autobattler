@@ -11,6 +11,11 @@ namespace Autobattler.Run.Tests
     /// <summary>What each of the 17 boons changes.</summary>
     public class BoonTests
     {
+        private static int RecruitRank(PrepState prep)
+        {
+            return RunRules.ActStartingLevel(prep.Act);
+        }
+
         [Test]
         public void ReservesDrillGivesBenchUnitsXpAfterAWinOnly()
         {
@@ -454,23 +459,56 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void SteadyHandRaisesAHeldClassDieATierEachRethrowUpToTheTop()
+        public void SteadyHandGivesAHeldClassDieABonusLevelEachRethrowUpToTheCap()
         {
             PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
             Take(prep.Bonuses, BoonKind.SteadyHand);
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1));
+            CatalogEntry held = prep.Dice.CardAt(0);
+            Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(0));
             Assert.That(prep.ToggleLock(0), Is.EqualTo(PrepResult.Ok));
 
             prep.Rethrow();
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(2));
-            Assert.That(prep.Dice.CardAt(0).Class, Is.EqualTo(Classes[0]));
+            Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(RunRules.STEADY_HAND_BONUS_PER_RETHROW));
+            Assert.That(prep.ClaimRankAt(0), Is.EqualTo(RecruitRank(prep) + RunRules.STEADY_HAND_BONUS_PER_RETHROW));
 
             prep.Rethrow();
-            CatalogEntry top = prep.Dice.CardAt(0);
-            Assert.That(top.Tier, Is.EqualTo(RunRules.TIERS));
+            Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(RunRules.STEADY_HAND_MAX_BONUS_LEVELS));
 
             prep.Rethrow();
-            Assert.That(prep.Dice.CardAt(0), Is.SameAs(top));
+            Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(RunRules.STEADY_HAND_MAX_BONUS_LEVELS), "the cap holds");
+            Assert.That(prep.Dice.CardAt(0), Is.SameAs(held), "the unit never changes");
+        }
+
+        [Test]
+        public void SteadyHandsBonusIsKeptByTheClaimInBothForms()
+        {
+            PrepState fielded = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
+            Take(fielded.Bonuses, BoonKind.SteadyHand);
+            fielded.ToggleLock(0);
+            fielded.Rethrow();
+            fielded.Rethrow();
+
+            Assert.That(fielded.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
+            OwnedUnit unit = fielded.Roster.Get(Bench(0));
+            Assert.That(unit.BonusLevels, Is.EqualTo(RunRules.STEADY_HAND_MAX_BONUS_LEVELS));
+            Assert.That(unit.Rank, Is.EqualTo(RecruitRank(fielded) + RunRules.STEADY_HAND_MAX_BONUS_LEVELS));
+            Assert.That(fielded.Dice.SteadyLevelsAt(0), Is.EqualTo(0), "the next throw starts clean");
+        }
+
+        [Test]
+        public void SteadyHandsBonusResetsWhenTheDieIsThrownAgain()
+        {
+            PrepState prep = PrepWithDice(ClassFace(0), ClassFace(1), ClassFace(2));
+            Take(prep.Bonuses, BoonKind.SteadyHand);
+            prep.ToggleLock(0);
+            prep.Rethrow();
+            Assert.That(prep.Dice.SteadyLevelsAt(0), Is.EqualTo(1));
+
+            prep.ToggleLock(0);
+            prep.Rethrow();
+
+            Assert.That(prep.Dice.SteadyLevelsAt(0), Is.EqualTo(0));
+            Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(0));
         }
 
         [Test]
@@ -500,10 +538,12 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Dice.ThrownFace(0).Kind, Is.EqualTo(kind));
             Assert.That(prep.Dice.CardAt(0), Is.Null);
             Assert.That(prep.Dice.CardAt(1), Is.SameAs(echo));
+            Assert.That(prep.Dice.SteadyLevelsAt(0), Is.EqualTo(0));
+            Assert.That(prep.Dice.SteadyLevelsAt(1), Is.EqualTo(0));
         }
 
         [Test]
-        public void SteadyHandStacksWithATriple()
+        public void SteadyHandKeepsItsLevelsWhenARethrowMakesATriple()
         {
             var faces = new DieFace[DiceTray.FACE_COUNT];
             for (int face = 0; face < faces.Length; face++)
@@ -528,16 +568,16 @@ namespace Autobattler.Run.Tests
 
                 prep.ToggleLock(0);
                 prep.ToggleLock(1);
-                Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1));
                 prep.Rethrow();
                 if (!prep.Dice.IsTriple)
                 {
                     continue;
                 }
 
-                Assert.That(prep.Dice.BaseCardAt(0).Tier, Is.EqualTo(2));
-                Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(RunRules.TIERS));
-                Assert.That(prep.Dice.CardAt(1).Tier, Is.EqualTo(RunRules.TIERS));
+                Assert.That(prep.Dice.IsLocked(0) || prep.Dice.IsLocked(1), Is.False, "the triple lets go of the holds");
+                Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS + RunRules.STEADY_HAND_BONUS_PER_RETHROW));
+                Assert.That(prep.BonusLevelsAt(1), Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS + RunRules.STEADY_HAND_BONUS_PER_RETHROW));
+                Assert.That(prep.BonusLevelsAt(2), Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS), "the die that was thrown has none");
                 return;
             }
 

@@ -65,7 +65,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void TheFloorsBoardsAreTheSameEveryTimeAndGiveTheExpectedTierPoints()
+        public void TheFloorsBoardsAreTheSameEveryTimeAndGiveTheExpectedClaims()
         {
             var first = new DiceBoards(CATALOG);
             var second = new DiceBoards(CATALOG);
@@ -73,56 +73,58 @@ namespace Autobattler.Run.Tests
             Assert.That(first.BoardsOn(4).Count, Is.EqualTo(BalanceRules.RANDOM_BOARDS));
             Assert.That(first.BoardsOn(4).Select(Describe), Is.EqualTo(second.BoardsOn(4).Select(Describe)));
             Assert.That(first.BoardsOn(4).Select(board => board.Length), Is.All.InRange(1, DiceEconomy.BoardSizeAtFloor(4)));
-            int total = first.BoardsOn(4).Sum(board => board.Sum(unit => unit.TierPoints));
-            Assert.That(first.TierPointsAtFloor(4), Is.EqualTo((total + BalanceRules.RANDOM_BOARDS / 2) / BalanceRules.RANDOM_BOARDS));
-            Assert.That(first.TierPointsAtFloor(10), Is.GreaterThan(first.TierPointsAtFloor(1)));
+            int total = first.BoardsOn(4).Sum(board => board.Sum(unit => unit.Claims));
+            Assert.That(first.ClaimsAtFloor(4), Is.EqualTo((total + BalanceRules.RANDOM_BOARDS / 2) / BalanceRules.RANDOM_BOARDS));
+            Assert.That(first.ClaimsAtFloor(10), Is.GreaterThan(first.ClaimsAtFloor(1)));
         }
 
         [Test]
-        public void OnAFullBoardABetterNewUnitReplacesTheCheapestUnitWithTheFewestCopies()
+        public void ABoardUnitIsWorthOneClaimAndOneForEveryTrainingCopy()
         {
-            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Tier == 1).ToArray();
-            CatalogEntry better = CATALOG.Entries.First(entry => entry.Tier == 2);
-            DiceClaims claims = FullBoardOf(cheap);
+            CatalogEntry entry = CATALOG.Entries[0];
 
-            Assert.That(claims.UsefulFaces(new[] { better }, 3), Has.Member(better));
+            Assert.That(new BoardUnit(entry, 1).Claims, Is.EqualTo(1));
+            Assert.That(new BoardUnit(entry, 1, copies: 3).Claims, Is.EqualTo(4));
+        }
 
-            claims.Claim(better, 3);
+        [Test]
+        public void OnAFullBoardOnlyCopiesOfBoardUnitsAreUsefulAndNothingIsReplaced()
+        {
+            CatalogEntry[] units = CATALOG.Entries.Take(4).ToArray();
+            DiceClaims claims = FullBoardOf(units);
+
+            Assert.That(claims.UsefulFaces(new[] { units[3] }, 3), Is.Empty, "a new unit has no room");
+            Assert.That(claims.UsefulFaces(new[] { units[2] }, 3), Is.EqualTo(new[] { units[2] }), "a copy of a board unit below the top rank");
+
+            claims.Claim(units[2]);
             BoardUnit[] board = claims.Board();
 
-            Assert.That(board.Length, Is.EqualTo(3));
-            Assert.That(board.Select(unit => unit.Entry), Has.Member(better));
-            Assert.That(board.Select(unit => unit.Entry), Has.Member(cheap[0]), "the unit with a copy stays");
-            Assert.That(board.Select(unit => unit.Entry), Has.No.Member(cheap[1]), "the earliest claimed unit with no copies goes");
+            Assert.That(board.Select(unit => unit.Entry), Is.EqualTo(units.Take(3)));
+            Assert.That(board.Sum(unit => unit.Claims), Is.EqualTo(5), "2 + 1 + 1 claims, and one more copy");
         }
 
         [Test]
-        public void OnAFullBoardANewUnitNoHigherTierThanTheLowestIsNotUseful()
+        public void ADiceBoardDrawsOnlyFromTheActsPool()
         {
-            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Tier == 1).ToArray();
-            DiceClaims claims = FullBoardOf(cheap);
-            CatalogEntry otherCheap = new CatalogEntry("peasant", 1, UnitClass.Barbarian);
+            var catalog = new UnitCatalog(CATALOG.Entries.Select((entry, index) => new CatalogEntry(entry.Id, index % 2 == 0 ? 1 : 4, entry.Class)).ToList());
 
-            Assert.That(claims.UsefulFaces(new[] { otherCheap }, 3), Is.Empty);
-        }
-
-        [Test]
-        public void OnAFullBoardACopyOfABoardUnitBelowTheTopRankIsUseful()
-        {
-            CatalogEntry[] cheap = CATALOG.Entries.Where(entry => entry.Tier == 1).ToArray();
-            DiceClaims claims = FullBoardOf(cheap);
-
-            Assert.That(claims.UsefulFaces(new[] { cheap[2] }, 3), Is.EqualTo(new[] { cheap[2] }));
+            for (int seed = 0; seed < SEEDS; seed++)
+            {
+                foreach (BoardUnit unit in DiceBoard.Build(catalog, 7, new SeededRandom(seed)))
+                {
+                    Assert.That(unit.Entry.IsInPool(RunRules.CURRENT_ACT), Is.True, "seed " + seed);
+                }
+            }
         }
 
         /// <summary>A size-3 board of the first three given units, the first of them with one copy.</summary>
         private static DiceClaims FullBoardOf(CatalogEntry[] units)
         {
             var claims = new DiceClaims(0);
-            claims.Claim(units[0], 3);
-            claims.Claim(units[0], 3);
-            claims.Claim(units[1], 3);
-            claims.Claim(units[2], 3);
+            claims.Claim(units[0]);
+            claims.Claim(units[0]);
+            claims.Claim(units[1]);
+            claims.Claim(units[2]);
             return claims;
         }
 

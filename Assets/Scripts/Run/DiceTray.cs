@@ -9,7 +9,8 @@ namespace Autobattler.Run
     /// rethrow and the rolls left this prep. Each roll ends with one claim or a pass; while rolls are left, the dice are
     /// thrown again at once. With no rolls left the throw is empty. Faces are numbered 0 to 17 across the tray, die by
     /// die. Dice that match make a pair or a triple: unit dice (Class, Gilded and Wild faces) match by class, Gold, Gear,
-    /// Training and Echo faces only their own kind (Big Training counts as Training). A triple shows every unit die's unit one tier higher (an Echo's stays).
+    /// Training and Echo faces only their own kind (Big Training counts as Training). Steady Hand adds bonus levels to a held unit die at each Rethrow
+    /// (<see cref="SteadyLevelsAt"/>); every other claim bonus follows from the faces and is the prep state's to add up.
     /// </summary>
     public sealed class DiceTray
     {
@@ -18,10 +19,10 @@ namespace Autobattler.Run
         private readonly Func<IReadOnlyList<CatalogEntry>> ownedUnits;
         private readonly RecruitDie[] dice = new RecruitDie[RunRules.DICE_COUNT];
         private readonly CatalogEntry[] throwCards = new CatalogEntry[RunRules.DICE_COUNT];
-        private readonly CatalogEntry[] baseCards = new CatalogEntry[RunRules.DICE_COUNT];
         private readonly UnitClass[] throwClasses = new UnitClass[RunRules.DICE_COUNT];
         private readonly int[] throwFaces = new int[RunRules.DICE_COUNT];
         private readonly bool[] locks = new bool[RunRules.DICE_COUNT];
+        private readonly int[] steadyLevels = new int[RunRules.DICE_COUNT];
         private readonly List<DieFace> spares = new List<DieFace>();
 
         /// <param name="faces">Every face, 0 to 17, die by die.</param>
@@ -77,10 +78,13 @@ namespace Autobattler.Run
             return throwCards[die];
         }
 
-        /// <summary>The unit a die (0 to 2) showed before a triple raised it a tier; the same as <see cref="CardAt"/> without a triple.</summary>
-        public CatalogEntry BaseCardAt(int die)
+        /// <summary>
+        /// The bonus levels Steady Hand gave the die (0 to 2) in the current throw: 0 up to <see cref="RunRules.STEADY_HAND_MAX_BONUS_LEVELS"/>.
+        /// They belong to the die as it landed: a Rethrow that completes a triple keeps them, and throwing the die again resets them.
+        /// </summary>
+        public int SteadyLevelsAt(int die)
         {
-            return baseCards[die];
+            return steadyLevels[die];
         }
 
         /// <summary>Whether a die (0 to 2) shows something to claim in the current throw: a unit, or a Gold, Gear or Training face.</summary>
@@ -298,7 +302,6 @@ namespace Autobattler.Run
         /// <summary>Places the tutorial recruit on the first die that carries its class (each starting die misses one class, so at least two do).</summary>
         internal void SetFirstRecruit(CatalogEntry recruit, int act)
         {
-            baseCards.CopyTo(throwCards, 0);
             for (int die = 0; die < dice.Length; die++)
             {
                 for (int face = 0; face < RunRules.DIE_FACES; face++)
@@ -312,10 +315,9 @@ namespace Autobattler.Run
                     throwFaces[die] = face;
                     throwClasses[die] = recruit.Class;
                     throwCards[die] = recruit;
-                    baseCards[die] = recruit;
                     if (IsTriple)
                     {
-                        // Keep the scripted recruit at its normal tier by breaking an opening triple.
+                        // Keep the scripted recruit without a triple's bonus levels by breaking an opening triple.
                         int other = (die + 1) % dice.Length;
                         while (ThrownFace(other).Kind == FaceKind.Class && ThrownFace(other).Class == recruit.Class)
                         {
@@ -323,7 +325,6 @@ namespace Autobattler.Run
                         }
 
                         Land(other, act);
-                        baseCards[other] = throwCards[other];
                     }
 
                     return;
@@ -346,8 +347,8 @@ namespace Autobattler.Run
 
         /// <summary>
         /// New faces on the dice that are not held, then what they show; the rolls left stay the same. Wild faces take
-        /// their class after the other dice landed. A throw that comes out a triple shows every unit die's unit one tier
-        /// higher, and lets go of the held dice.
+        /// their class after the other dice landed. A die that is thrown loses its Steady Hand levels; a throw that comes
+        /// out a triple lets go of the held dice (they keep their levels).
         /// </summary>
         internal void Throw(int act)
         {
@@ -356,6 +357,7 @@ namespace Autobattler.Run
                 if (!locks[die])
                 {
                     throwFaces[die] = roller.RollFace(random);
+                    steadyLevels[die] = 0;
                 }
             }
 
@@ -368,27 +370,25 @@ namespace Autobattler.Run
             }
 
             LandWilds(act);
-            throwCards.CopyTo(baseCards, 0);
             if (IsTriple)
             {
-                UpgradeTriple();
+                Array.Clear(locks, 0, locks.Length);
             }
         }
 
         /// <summary>
-        /// Steady Hand, before a rethrow: every held die showing a unit from a Class, Gilded or Wild face shows a unit of its
-        /// class <see cref="RunRules.STEADY_HAND_TIER_STEP"/> tier higher. A unit already at the top tier stays as it is,
-        /// and so do Echo, Gold and Gear dice.
+        /// Steady Hand, before a rethrow: every held die showing a unit from a Class, Gilded or Wild face gains
+        /// <see cref="RunRules.STEADY_HAND_BONUS_PER_RETHROW"/> bonus level, up to <see cref="RunRules.STEADY_HAND_MAX_BONUS_LEVELS"/>.
+        /// Echo, Gold, Gear and Training dice gain none.
         /// </summary>
-        internal void RaiseHeldUnits()
+        internal void GrowHeldBonuses()
         {
             for (int die = 0; die < dice.Length; die++)
             {
                 bool isUnitDie = MatchKind(ThrownFace(die).Kind) == FaceKind.Class && throwCards[die] != null;
-                if (locks[die] && isUnitDie && throwCards[die].Tier < RunRules.TIERS)
+                if (locks[die] && isUnitDie)
                 {
-                    int tier = Math.Min(throwCards[die].Tier + RunRules.STEADY_HAND_TIER_STEP, RunRules.TIERS);
-                    throwCards[die] = roller.DrawAtTier(throwClasses[die], tier, random);
+                    steadyLevels[die] = Math.Min(steadyLevels[die] + RunRules.STEADY_HAND_BONUS_PER_RETHROW, RunRules.STEADY_HAND_MAX_BONUS_LEVELS);
                 }
             }
         }
@@ -407,12 +407,13 @@ namespace Autobattler.Run
 
         /// <summary>Sets the throw and the rolls left straight from a save, without throwing; no die is held.</summary>
         /// <param name="classes">The class each die's unit shows (a Wild's taken class).</param>
-        internal void Restore(CatalogEntry[] cards, int[] faces, UnitClass[] classes, int rollsLeft)
+        /// <param name="steady">The Steady Hand levels each die landed with (a save after a Rethrow may carry them).</param>
+        internal void Restore(CatalogEntry[] cards, int[] faces, UnitClass[] classes, int[] steady, int rollsLeft)
         {
             cards.CopyTo(throwCards, 0);
-            cards.CopyTo(baseCards, 0);
             faces.CopyTo(throwFaces, 0);
             classes.CopyTo(throwClasses, 0);
+            steady.CopyTo(steadyLevels, 0);
             RollsLeft = rollsLeft;
             Array.Clear(locks, 0, locks.Length);
         }
@@ -425,9 +426,8 @@ namespace Autobattler.Run
             {
                 case FaceKind.Class:
                 case FaceKind.Gilded:
-                    int tierBonus = face.Kind == FaceKind.Gilded ? RunRules.GILDED_TIER_BONUS : 0;
                     throwClasses[die] = face.Class;
-                    throwCards[die] = roller.RollUnit(face.Class, act, random, tierBonus);
+                    throwCards[die] = roller.RollUnit(face.Class, act, random);
                     break;
                 case FaceKind.Echo:
                     throwCards[die] = Echo(act);
@@ -440,7 +440,7 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>The unit type of a random owned unit, or with none owned a unit of a random run class at a rolled tier.</summary>
+        /// <summary>The unit type of a random owned unit, or with none owned a unit of a random run class from the Act's pool.</summary>
         private CatalogEntry Echo(int act)
         {
             IReadOnlyList<CatalogEntry> owned = ownedUnits();
@@ -548,20 +548,6 @@ namespace Autobattler.Run
             return locked;
         }
 
-        /// <summary>Every unit die of a triple shows a unit one tier higher (a Gilded face's on top of its own); Echo, Gold and Gear dice stay as they are.</summary>
-        private void UpgradeTriple()
-        {
-            Array.Clear(locks, 0, locks.Length);
-            for (int die = 0; die < dice.Length; die++)
-            {
-                if (MatchKind(ThrownFace(die).Kind) == FaceKind.Class)
-                {
-                    int tier = Math.Min(throwCards[die].Tier + RunRules.DICE_TRIPLE_TIER_BONUS, RunRules.TIERS);
-                    throwCards[die] = roller.DrawAtTier(throwClasses[die], tier, random);
-                }
-            }
-        }
-
         private void SetFace(int face, DieFace dieFace)
         {
             dice[face / RunRules.DIE_FACES].SetFace(face % RunRules.DIE_FACES, dieFace);
@@ -577,7 +563,7 @@ namespace Autobattler.Run
 
             Array.Clear(locks, 0, locks.Length);
             Array.Clear(throwCards, 0, throwCards.Length);
-            Array.Clear(baseCards, 0, baseCards.Length);
+            Array.Clear(steadyLevels, 0, steadyLevels.Length);
             Array.Clear(throwClasses, 0, throwClasses.Length);
             Array.Clear(throwFaces, 0, throwFaces.Length);
         }

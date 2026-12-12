@@ -105,7 +105,7 @@ namespace Autobattler
                 CatalogEntry face = diceTray.ShownCardAt(hoveredFace);
                 if (face != null)
                 {
-                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.ClaimRankAt(hoveredFace), loop.State.Bonuses.TrainXp);
+                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.ClaimRankAt(hoveredFace), loop.State.CopyTrainingXpAt(hoveredFace));
                 }
             }
 

@@ -10,21 +10,19 @@ namespace Autobattler.Run.Tests
     {
         private static readonly UnitCatalog CATALOG = BalanceTestUnits.Catalog();
 
-        private static int TierPoints(IEnumerable<BoardUnit> board)
+        private static int Claims(IEnumerable<BoardUnit> board)
         {
-            return board.Sum(unit => unit.TierPoints);
+            return board.Sum(unit => unit.Claims);
         }
 
-        [TestCase(1)]
-        [TestCase(2)]
-        [TestCase(3)]
-        public void AUnitIsWorthItsTierAndAgainForEveryTrainingCopy(int tier)
+        [Test]
+        public void AUnitIsWorthOneClaimAndAgainForEveryTrainingCopy()
         {
-            var entry = new CatalogEntry("x", tier, UnitClass.Rogue);
+            var entry = new CatalogEntry("x", 1, UnitClass.Rogue);
 
-            Assert.That(new BoardUnit(entry, 1).TierPoints, Is.EqualTo(tier));
-            Assert.That(new BoardUnit(entry, 2, 1).TierPoints, Is.EqualTo(tier * 2));
-            Assert.That(new BoardUnit(entry, 3, 4).TierPoints, Is.EqualTo(tier * 5));
+            Assert.That(new BoardUnit(entry, 1).Claims, Is.EqualTo(1));
+            Assert.That(new BoardUnit(entry, 2, 1).Claims, Is.EqualTo(2));
+            Assert.That(new BoardUnit(entry, 3, 4).Claims, Is.EqualTo(5));
         }
 
         [Test]
@@ -59,7 +57,7 @@ namespace Autobattler.Run.Tests
                 Assert.That(path[path.Count - 1].All(unit => unit.Copies > 0), Is.True, archetype.Name);
                 for (int i = 1; i < path.Count; i++)
                 {
-                    Assert.That(TierPoints(path[i]), Is.GreaterThan(TierPoints(path[i - 1])), archetype.Name + " step " + i);
+                    Assert.That(Claims(path[i]), Is.GreaterThan(Claims(path[i - 1])), archetype.Name + " step " + i);
                 }
             }
         }

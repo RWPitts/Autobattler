@@ -9,13 +9,13 @@ namespace Autobattler.Run
         /// <summary>Each promotion pick comes 2 levels early (<see cref="RunRules.DrillmasterPickLevel"/>).</summary>
         Drillmaster,
 
-        /// <summary>The run starts with a tier 2 unit at rank 3, picked from 3 offered in the run's classes.</summary>
+        /// <summary>The run starts with a unit at level 3, picked from one offered for each of the run's classes.</summary>
         Captain,
 
         /// <summary>The run starts with <see cref="RunRules.BANNER_FACES"/> spare Class faces of a class the player picks.</summary>
         BannerBearer,
 
-        /// <summary>A pair's claim is <see cref="RunRules.TWINBINDER_PAIR_RANK_BONUS"/> ranks above the recruit rank.</summary>
+        /// <summary>A pair's claim carries <see cref="RunRules.TWINBINDER_PAIR_BONUS_LEVELS"/> bonus levels (levels or training XP) instead of one; a triple's are as usual.</summary>
         Twinbinder,
 
         /// <summary>The gear shop shows <see cref="RunRules.QUARTERMASTER_GEAR_SHOP_SIZE"/> pieces, and normal and combined pieces sell for their full price.</summary>

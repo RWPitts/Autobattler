@@ -52,9 +52,9 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void TheRootcallerCostsTwoGold()
+        public void TheRootcallerJoinsInActOne()
         {
-            Assert.That(catalog.Get("unit.rootcaller.name").Tier, Is.EqualTo(2));
+            Assert.That(catalog.Get("unit.rootcaller.name").FirstAct, Is.EqualTo(1));
         }
 
         [Test]

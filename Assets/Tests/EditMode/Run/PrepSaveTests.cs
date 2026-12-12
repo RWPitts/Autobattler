@@ -7,9 +7,9 @@ namespace Autobattler.Run.Tests
     /// <summary>Saving and restoring a prep state: everything that decides what the player can do next must come back, and the dice's random numbers must continue.</summary>
     public class PrepSaveTests
     {
-        private static readonly UnitCatalog Catalog = TieredCatalog();
+        private static readonly UnitCatalog Catalog = WaveCatalog();
 
-        private static PrepState NewTiered(int seed = 11, int gold = RICH)
+        private static PrepState NewWaves(int seed = 11, int gold = RICH)
         {
             return new PrepState(Catalog, seed, gold);
         }
@@ -27,7 +27,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A prep state in a busy state: recruited, trained, fought, moved and a roll passed.</summary>
         private static PrepState Busy()
         {
-            PrepState prep = NewTiered();
+            PrepState prep = NewWaves();
             string id = prep.Dice.CardAt(0).Id;
             RecruitUnits(prep, id, 3);
             RecruitUnits(prep, prep.Classes[1] + "1", 1);
@@ -44,7 +44,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void AFreshPrepStateComesBackIdentical()
         {
-            PrepState prep = NewTiered();
+            PrepState prep = NewWaves();
 
             Assert.That(Json(Restored(prep)), Is.EqualTo(Json(prep)));
         }
@@ -107,7 +107,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ATrainingAfterARestoreGivesTheSameResultAsInTheOriginal()
         {
-            PrepState prep = NewTiered();
+            PrepState prep = NewWaves();
             string first = prep.Classes[0] + "1";
             RecruitUnits(prep, first, 2);
             prep.MoveUnit(Bench(0), Board(1, 1));
@@ -125,7 +125,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ARestoredUnitKeepsTheLevelItJoinedAtSoTrainingStillHandsOverOnlyItsEarnedXp()
         {
-            PrepState prep = NewTiered();
+            PrepState prep = NewWaves();
             string first = prep.Classes[0] + "1";
             prep.AcquireUnit(FindFace(prep, first), 3, 0);
             prep.MoveUnit(Bench(0), Board(1, 1));
@@ -141,7 +141,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ASavedUnitThatJoinedAboveItsLevelIsRefused()
         {
-            PrepState prep = NewTiered();
+            PrepState prep = NewWaves();
             RecruitUnits(prep, prep.Classes[0] + "1", 1);
             PrepSaveData data = prep.Save();
             data.units[0].joinRank = data.units[0].rank + 1;
@@ -158,7 +158,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ASavedThrowOrUnitFromAnotherCatalogIsRefused()
         {
-            PrepSaveData data = NewTiered().Save();
+            PrepSaveData data = NewWaves().Save();
             var smaller = new UnitCatalog(new[] { new CatalogEntry("Only", 1, UnitClass.Paladin) });
 
             Assert.Throws<RunSaveException>(() => PrepState.Restore(smaller, data));

@@ -120,7 +120,7 @@ namespace Autobattler.Run
         /// <summary>The 6 classes whose units this run's dice show.</summary>
         public IReadOnlyList<UnitClass> Classes { get; }
 
-        /// <summary>The Act the run is in: it sets the board size, the dice odds, the recruits' level and the XP scale.</summary>
+        /// <summary>The Act the run is in: it sets the board size, the unit pool, the recruits' level and the XP scale.</summary>
         public int Act => RunRules.CURRENT_ACT;
 
         /// <summary>How many units the board holds: the Act's size (<see cref="RunRules.ActBoardSize"/>) plus any boon's bonus.</summary>
@@ -147,15 +147,42 @@ namespace Autobattler.Run
         public IReadOnlyList<OwnedGear> GearPick => gearPick;
 
         /// <summary>
+        /// The bonus levels the claim of a die (0 to 2) in the current throw carries, 0 for a die that shows no unit. Fielded,
+        /// each is +1 level (<see cref="ClaimRankAt"/>); used to train, each is +<see cref="RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL"/>
+        /// percent of the copy's flat training XP (<see cref="RunRules.CopyTrainingXp"/>). They add up: a pair
+        /// (<see cref="RunBonuses.PairBonusLevels"/>) or a triple (<see cref="RunRules.TRIPLE_BONUS_LEVELS"/>; an Echo's is
+        /// <see cref="RunRules.ECHO_COMBO_BONUS_LEVELS"/>), <see cref="RunRules.GILDED_BONUS_LEVELS"/> on a Gilded face, and the
+        /// levels Steady Hand gave the die (<see cref="DiceTray.SteadyLevelsAt"/>).
+        /// </summary>
+        public int BonusLevelsAt(int die)
+        {
+            if (!dice.Shows(die) || !dice.ThrownFace(die).ShowsUnit)
+            {
+                return 0;
+            }
+
+            DieFace face = dice.ThrownFace(die);
+            int levels = dice.SteadyLevelsAt(die);
+            switch (dice.ComboAt(die))
+            {
+                case DiceCombo.Pair:
+                    levels += bonuses.PairBonusLevels;
+                    break;
+                case DiceCombo.Triple:
+                    levels += face.Kind == FaceKind.Echo ? RunRules.ECHO_COMBO_BONUS_LEVELS : RunRules.TRIPLE_BONUS_LEVELS;
+                    break;
+            }
+
+            return levels + (face.Kind == FaceKind.Gilded ? RunRules.GILDED_BONUS_LEVELS : 0);
+        }
+
+        /// <summary>
         /// The rank a die (0 to 2) of the current throw claims at: the Act's starting level (<see cref="RunRules.ActStartingLevel"/>), plus
-        /// <see cref="RunBonuses.PairRankBonus"/> for a die of a pair or <see cref="RunRules.DICE_COMBO_RANK_BONUS"/> for a
-        /// die of a triple, plus <see cref="RunBonuses.RecruitRankBonus"/> (never past the top rank).
+        /// <see cref="BonusLevelsAt"/>, plus <see cref="RunBonuses.RecruitRankBonus"/> (never past the top rank).
         /// </summary>
         public int ClaimRankAt(int die)
         {
-            DiceCombo combo = dice.ComboAt(die);
-            int comboBonus = combo == DiceCombo.Pair ? bonuses.PairRankBonus : combo == DiceCombo.Triple ? RunRules.DICE_COMBO_RANK_BONUS : 0;
-            int rank = RunRules.ActStartingLevel(Act) + comboBonus + bonuses.RecruitRankBonus;
+            int rank = RunRules.ActStartingLevel(Act) + BonusLevelsAt(die) + bonuses.RecruitRankBonus;
             return Math.Min(rank, SimulationRules.MAX_RANK);
         }
 
@@ -197,6 +224,7 @@ namespace Autobattler.Run
 
             CatalogEntry card = dice.CardAt(die);
             int rank = ClaimRankAt(die);
+            int bonusLevels = BonusLevelsAt(die);
             UseClaimedRoll();
             if (face.Kind == FaceKind.Gear)
             {
@@ -204,7 +232,7 @@ namespace Autobattler.Run
             }
             else if (face.Kind != FaceKind.Gold)
             {
-                TakeIn(new OwnedUnit(card, rank));
+                TakeIn(new OwnedUnit(card, rank, bonusLevels: bonusLevels));
             }
 
             int gold = ClaimGold(face.Kind, combo);
@@ -270,6 +298,15 @@ namespace Autobattler.Run
             return RunRules.TrainingFaceXp(bonuses.TrainXp, face.Kind == FaceKind.BigTraining, inCombo, Act);
         }
 
+        /// <summary>
+        /// The XP a unit gets when a copy claimed with the die (0 to 2) as it shows now trains it: the flat training XP raised by
+        /// the die's bonus levels (<see cref="RunRules.CopyTrainingXp"/>); the XP the copy earns in fights comes on top later.
+        /// </summary>
+        public int CopyTrainingXpAt(int die)
+        {
+            return RunRules.CopyTrainingXp(bonuses.TrainXp, BonusLevelsAt(die), Act);
+        }
+
         /// <summary>Takes one piece of the open <see cref="GearPick"/> (0 to its count less 1) into the Armory and closes the pick.</summary>
         public PrepResult ChooseGearPick(int index)
         {
@@ -308,7 +345,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Pays <see cref="RethrowCost"/> gold for a new throw of the same roll: the held dice keep their faces and units
-        /// (with Steady Hand their units rise a tier first), the rest are thrown again. The rolls left stay the same.
+        /// (with Steady Hand they gain a bonus level first), the rest are thrown again. The rolls left stay the same.
         /// </summary>
         public PrepResult Rethrow()
         {
@@ -327,7 +364,7 @@ namespace Autobattler.Run
             RethrowsThisPrep++;
             if (bonuses.RaisesHeldDice)
             {
-                dice.RaiseHeldUnits();
+                dice.GrowHeldBonuses();
             }
 
             dice.Throw(Act);
@@ -420,8 +457,8 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/>, a unit of the same
-        /// class in another slot: the target gains <see cref="RunBonuses.TrainXp"/> times the Act's XP scale plus the XP the
-        /// copy earned since it joined, and the copy is used up.
+        /// class in another slot: the target gains <see cref="RunBonuses.TrainXp"/> times the Act's XP scale, raised by the copy's
+        /// bonus levels (<see cref="RunRules.CopyTrainingXp"/>), plus the XP the copy earned since it joined, and the copy is used up.
         /// </summary>
         public PrepResult TrainUnit(Slot copy, Slot target)
         {

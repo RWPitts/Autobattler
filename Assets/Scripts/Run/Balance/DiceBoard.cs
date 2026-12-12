@@ -5,10 +5,9 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// A board an imperfect player might field on a floor: a random class rotation and its random starting dice
-    /// (<see cref="StartingDice"/>), thrown on every prep so far with the Act's dice odds. Each throw claims a random
-    /// useful face (a copy of a board unit below the top rank, a new unit while the board has room, or on a full board a
-    /// new unit of a higher tier than the lowest board unit, which it replaces); a basic face (Gold, Gear, Training) is
-    /// never useful here. A throw with none is rethrown once while the recruiting gold pays the prep's climbing Rethrow
+    /// (<see cref="StartingDice"/>), thrown on every prep so far with the Act's unit pool. Each throw claims a random
+    /// useful face (a copy of a board unit below the top rank, or a new unit while the board has room; on a full board
+    /// only copies are useful); a basic face (Gold, Gear, Training) is never useful here. A throw with none is rethrown once while the recruiting gold pays the prep's climbing Rethrow
     /// price, else passed. Every unit has the fight XP of the floors before.
     /// </summary>
     public static class DiceBoard
@@ -44,7 +43,7 @@ namespace Autobattler.Run
 
                     if (useful.Count > 0)
                     {
-                        claims.Claim(useful[random.NextInt(useful.Count)], boardSize);
+                        claims.Claim(useful[random.NextInt(useful.Count)]);
                     }
                 }
             }

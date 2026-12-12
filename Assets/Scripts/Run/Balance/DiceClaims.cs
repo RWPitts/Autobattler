@@ -5,8 +5,8 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// The units a Dice board check has claimed so far and how many training copies each has. A face is worth claiming
-    /// when it is a copy of a board unit below the top rank, a new unit while the board has room, or, on a full board,
-    /// a new unit of a higher tier than the lowest board unit, which it replaces (released with its copies).
+    /// when it is a copy of a board unit below the top rank, or a new unit while the board has room. On a full board only
+    /// copies are useful: nothing is replaced.
     /// </summary>
     public sealed class DiceClaims
     {
@@ -35,21 +35,14 @@ namespace Autobattler.Run
             return useful;
         }
 
-        /// <summary>Claims the card: a copy trains its board unit, and a new unit on a full board replaces the cheapest one.</summary>
-        public void Claim(CatalogEntry card, int boardSize)
+        /// <summary>Claims the card (<see cref="UsefulFaces"/> found it useful): a copy trains its board unit, anything else joins the board.</summary>
+        public void Claim(CatalogEntry card)
         {
             int index = entries.IndexOf(card);
             if (index >= 0)
             {
                 copies[index]++;
                 return;
-            }
-
-            if (entries.Count >= boardSize)
-            {
-                int dropped = CheapestIndex();
-                entries.RemoveAt(dropped);
-                copies.RemoveAt(dropped);
             }
 
             entries.Add(card);
@@ -75,24 +68,7 @@ namespace Autobattler.Run
                 return BoardUnit.Trained(card, copies[index], fightXp).Rank < SimulationRules.MAX_RANK;
             }
 
-            return entries.Count < boardSize || card.Tier > entries[CheapestIndex()].Tier;
-        }
-
-        /// <summary>The cheapest board unit; on a tie the one with the fewest copies, then the earliest claimed.</summary>
-        private int CheapestIndex()
-        {
-            int cheapest = 0;
-            for (int i = 1; i < entries.Count; i++)
-            {
-                bool isCheaper = entries[i].Tier < entries[cheapest].Tier
-                    || (entries[i].Tier == entries[cheapest].Tier && copies[i] < copies[cheapest]);
-                if (isCheaper)
-                {
-                    cheapest = i;
-                }
-            }
-
-            return cheapest;
+            return entries.Count < boardSize;
         }
     }
 }

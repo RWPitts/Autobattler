@@ -58,23 +58,6 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.BoardSize, Is.EqualTo(RunRules.ActBoardSize(RunRules.CURRENT_ACT) + RunRules.WIDER_RANKS_BOARD_BONUS));
         }
 
-        [TestCase(1, 75, 25, 0)]
-        [TestCase(2, 55, 35, 10)]
-        [TestCase(3, 55, 35, 10)]
-        [TestCase(4, 45, 40, 15)]
-        [TestCase(5, 45, 40, 15)]
-        [TestCase(6, 45, 40, 15)]
-        [TestCase(7, 40, 40, 20)]
-        [TestCase(8, 40, 40, 20)]
-        [TestCase(9, 40, 40, 20)]
-        public void TheDiceOddsComeFromTheAct(int act, int odds1, int odds2, int odds3)
-        {
-            Assert.That(RunRules.DiceOddsPercent(act, 1), Is.EqualTo(odds1));
-            Assert.That(RunRules.DiceOddsPercent(act, 2), Is.EqualTo(odds2));
-            Assert.That(RunRules.DiceOddsPercent(act, 3), Is.EqualTo(odds3));
-            Assert.That(odds1 + odds2 + odds3, Is.EqualTo(RunRules.PERCENT));
-        }
-
         [TestCase(1, 1)]
         [TestCase(9, 1)]
         [TestCase(10, 2)]

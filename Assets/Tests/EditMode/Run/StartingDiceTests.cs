@@ -20,7 +20,7 @@ namespace Autobattler.Run.Tests
         {
             for (int seed = 1; seed <= 50; seed++)
             {
-                PrepState prep = new PrepState(TieredCatalog(), seed);
+                PrepState prep = new PrepState(WaveCatalog(), seed);
                 var missing = new HashSet<UnitClass>();
                 for (int die = 0; die < RunRules.DICE_COUNT; die++)
                 {
@@ -41,10 +41,10 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TheSameSeedGivesTheSameDiceAndOtherSeedsUsuallyOthers()
         {
-            List<DieFace> first = FacesOf(new PrepState(TieredCatalog(), 7));
+            List<DieFace> first = FacesOf(new PrepState(WaveCatalog(), 7));
 
-            Assert.That(FacesOf(new PrepState(TieredCatalog(), 7)), Is.EqualTo(first));
-            int different = Enumerable.Range(8, 20).Count(seed => !FacesOf(new PrepState(TieredCatalog(), seed)).SequenceEqual(first));
+            Assert.That(FacesOf(new PrepState(WaveCatalog(), 7)), Is.EqualTo(first));
+            int different = Enumerable.Range(8, 20).Count(seed => !FacesOf(new PrepState(WaveCatalog(), seed)).SequenceEqual(first));
             Assert.That(different, Is.GreaterThanOrEqualTo(18));
         }
 
@@ -54,7 +54,7 @@ namespace Autobattler.Run.Tests
             var kinds = new HashSet<FaceKind>();
             for (int seed = 1; seed <= 30; seed++)
             {
-                kinds.UnionWith(FacesOf(new PrepState(TieredCatalog(), seed)).Select(face => face.Kind).Where(BasicKinds.Contains));
+                kinds.UnionWith(FacesOf(new PrepState(WaveCatalog(), seed)).Select(face => face.Kind).Where(BasicKinds.Contains));
             }
 
             Assert.That(kinds, Is.EquivalentTo(BasicKinds));

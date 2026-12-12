@@ -106,10 +106,10 @@ namespace Autobattler
         }
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>
-        /// <param name="trainXp">The XP training gives on top of the copy's (<see cref="RunBonuses.TrainXp"/>).</param>
+        /// <param name="trainXp">The XP training with the copy gives, the die's bonus levels included (<see cref="PrepState.CopyTrainingXpAt"/>).</param>
         public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int rank, int trainXp)
         {
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, rank, trainXp));
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, trainXp));
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>
@@ -124,10 +124,10 @@ namespace Autobattler
             return new InspectorSubject(definition, rank, sprite, tint, GameText.Get(isEnemy ? "inspector.enemy" : "inspector.yours"), isEnemy, false);
         }
 
-        /// <summary>What training an owned class-mate with a new unit at <paramref name="rank"/> would give, or null when the player owns none.</summary>
-        private static string TrainHint(UnitClass unitClass, bool isOwned, int rank, int trainXp)
+        /// <summary>What training an owned class-mate with the new unit would give, or null when the player owns none.</summary>
+        private static string TrainHint(UnitClass unitClass, bool isOwned, int trainXp)
         {
-            return isOwned ? GameText.Format("inspector.train_hint", trainXp + UnitXp.ToReachRank(rank), ClassText.NameOf(unitClass)) : null;
+            return isOwned ? GameText.Format("inspector.train_hint", trainXp, ClassText.NameOf(unitClass)) : null;
         }
     }
 }

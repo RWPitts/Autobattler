@@ -10,7 +10,7 @@ namespace Autobattler.Run.Tests
     {
         private static Slot AddUnit(PrepState prep)
         {
-            CatalogEntry entry = TieredCatalog().Entries.First(unit => unit.Class == Classes[0]);
+            CatalogEntry entry = WaveCatalog().Entries.First(unit => unit.Class == Classes[0]);
             Assert.That(prep.AcquireUnit(entry, RunRules.ActStartingLevel(prep.Act), 0), Is.EqualTo(PrepResult.Ok));
             return Bench(BenchCount(prep) - 1);
         }

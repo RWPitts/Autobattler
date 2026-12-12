@@ -39,6 +39,9 @@ namespace Autobattler.Run
         /// <summary>The class each of the 3 dice's units shows in the current throw as a <see cref="UnitClass"/> number (a Wild's taken class).</summary>
         public int[] throwClasses;
 
+        /// <summary>The Steady Hand bonus levels each of the 3 dice landed with (0 to <see cref="RunRules.STEADY_HAND_MAX_BONUS_LEVELS"/>); a save taken after a Rethrow can carry them.</summary>
+        public int[] throwSteadyLevels;
+
         /// <summary>The rolls left this prep.</summary>
         public int rollsLeft;
 
@@ -80,6 +83,9 @@ namespace Autobattler.Run
 
         /// <summary>The rank the unit joined the party at (training hands over only the XP earned since).</summary>
         public int joinRank;
+
+        /// <summary>The bonus levels of the claim the unit came from (<see cref="OwnedUnit.BonusLevels"/>); a copy's training XP rises with them.</summary>
+        public int bonusLevels;
 
         /// <summary>True for a bench slot (<see cref="benchIndex"/>), false for a board cell (<see cref="column"/>, <see cref="row"/>).</summary>
         public bool onBench;

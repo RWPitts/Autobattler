@@ -85,7 +85,7 @@ namespace Autobattler.Run.Tests
                 new GearPiece(RunTestContent.BLADE, GearKind.Normal, new GearBuff(GearStat.AttackDamage, 10)),
                 new GearPiece(RunTestContent.BLADE, GearKind.Masterwork, new GearBuff(GearStat.AttackDamage, 20)),
             });
-            var content = new RunContent(RunTestContent.TieredUnits(), RunTestContent.Groups(), new EventCatalog(new[] { QuietEvent() }), gear);
+            var content = new RunContent(RunTestContent.WaveUnits(), RunTestContent.Groups(), new EventCatalog(new[] { QuietEvent() }), gear);
 
             RunState run = AtEliteReward(1, content);
 

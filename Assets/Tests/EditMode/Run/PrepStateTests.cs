@@ -10,7 +10,7 @@ namespace Autobattler.Run.Tests
         /// <summary>Plays a fixed list of actions and writes down the state (rotation, dice, gold, units) after each.</summary>
         private static List<string> Play(int seed)
         {
-            var prep = new PrepState(TieredCatalog(), seed, 500);
+            var prep = new PrepState(WaveCatalog(), seed, 500);
             var log = new List<string>();
             void Note()
             {

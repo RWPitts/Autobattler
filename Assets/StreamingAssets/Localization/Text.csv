@@ -135,7 +135,7 @@ blacksmith.combine,Combine ({0}g)
 blacksmith.sacrifice,Sacrifice
 blacksmith.leave,Leave
 blacksmith.gild,Gild ({0}g)
-blacksmith.gild_subtitle,"Gild a plain Class face: it shows its class one tier higher, for good."
+blacksmith.gild_subtitle,"Gild a plain Class face for good: its claims get +{0} levels, or +{1}% XP when used to train."
 blacksmith.error.no_class_face,No plain Class face is left to gild
 blacksmith.armory,In the Armory
 blacksmith.worn_by,Worn by {0}
@@ -346,9 +346,9 @@ dice.rolls_left_one,1 roll left
 dice.rolls_used,No rolls left
 dice.no_rolls_retry,No rolls when you retry the boss
 dice.hold,Hold
-dice.tip.pair,Pair! Claim either matching die for +1 level
+dice.tip.pair,"Pair! Claim either matching die: +1 level, or +50% XP when used to train"
 dice.tip.pair_training,Pair! Claim either scroll to train for half as much XP again
-dice.tip.triple,"Triple! One tier higher, +1 level, and the claim keeps your roll"
+dice.tip.triple,"Triple! Claim any matching die: +2 levels, or +100% XP when used to train, and the claim keeps your roll"
 dice.error.cannot_hold,That die can't be held now
 dice.error.last_free_die,Leave one die free to throw
 dice.error.gear_pick_open,Pick a piece from the last Gear crate first
@@ -358,7 +358,7 @@ dice.callout.pair,Pair!
 dice.callout.triple,Triple!
 dice.rank_bonus,+1 level
 dice.face.gilded.name,Gilded {0}
-dice.face.gilded.line,Shows its class one tier higher
+dice.face.gilded.line,"Shows its class; its claim gets +{0} levels, or +{1}% XP when used to train"
 dice.face.class.line,Shows a unit of its class
 dice.face.wild.name,Wild
 dice.face.wild.line,"Matches any class for pairs and triples, and shows a unit of the class it matches"
@@ -860,11 +860,11 @@ trait.name_join,"{0}, {1}"
 leader.drillmaster.name,Drillmaster
 leader.drillmaster.line,"Each promotion pick comes 2 levels early: at levels {0}, {1} and {2}"
 leader.captain.name,Captain
-leader.captain.line,"Start with a tier {0} unit at level {1}, picked from {2} of your classes"
+leader.captain.line,"Start with a unit at level {0}, picked from one for each of your classes"
 leader.banner_bearer.name,Banner-Bearer
 leader.banner_bearer.line,Start with {0} spare class faces of a class you choose
 leader.twinbinder.name,Twinbinder
-leader.twinbinder.line,A pair's claim is {0} levels above the recruit level
+leader.twinbinder.line,"A pair gives +{0} levels, or +{1}% XP when used to train"
 leader.quartermaster.name,Quartermaster
 leader.quartermaster.line,"The gear shop shows {0} pieces, and normal and combined pieces sell for full price"
 leader.treasurer.name,Treasurer
@@ -896,7 +896,7 @@ boon.loaded_dice.line,The first Rethrow each prep is free
 boon.lucky_pairs.name,Lucky Pairs
 boon.lucky_pairs.line,Claiming a die of a pair also pays {0} gold
 boon.steady_hand.name,Steady Hand
-boon.steady_hand.line,"A held die rises one tier each Rethrow it sits through, up to tier {0}"
+boon.steady_hand.line,"A held die gains +{0} level, or +{1}% XP when used to train, at each Rethrow it sits through, up to +{2} levels"
 boon.extra_roll.name,Extra Roll
 boon.extra_roll.line,Each prep after the first has {0} rolls
 boon.gilded_path.name,Gilded Path
@@ -907,7 +907,6 @@ leader.pick_title,Choose your leader
 leader.pick_subtitle,Your run's classes. Your leader leads the whole run.
 leader.captain_title,Captain: choose your unit
 leader.captain_subtitle,It joins your party free at level {0}
-leader.captain_class,"{0}, tier {1}"
 leader.banner_title,Banner-Bearer: raise your banner
 leader.banner_subtitle,"Pick a class: {0} class faces of it go to your spare faces, free"
 boon.pick_title,Choose a boon

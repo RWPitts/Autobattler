@@ -7,12 +7,13 @@ namespace Autobattler.Run
     /// <summary>
     /// Draws what rewards hand out. Elites and the merchant offer higher-end gear, Masterwork and ability pieces, never
     /// plain normal ones: an elite's 3 free pieces (at least one of each) and the merchant's 2 Masterwork and 2 ability
-    /// pieces. Both also offer earned face cards. Events give a random unit of the run's classes or a random normal
-    /// piece. The pieces of an offer differ whenever the catalog has enough.
+    /// pieces. Both also offer earned face cards. Events give a random unit of the run's classes from the Act's pool or a
+    /// random normal piece. The pieces of an offer differ whenever the catalog has enough.
     /// </summary>
     internal sealed class OfferRoller
     {
         private readonly List<CatalogEntry> units = new List<CatalogEntry>();
+        private readonly List<UnitClass> classes;
         private readonly List<GearCatalogEntry> normal;
         private readonly List<GearCatalogEntry> masterwork;
         private readonly List<GearCatalogEntry> ability;
@@ -22,10 +23,10 @@ namespace Autobattler.Run
 
         public OfferRoller(UnitCatalog catalog, IEnumerable<UnitClass> classes, GearCatalog gear)
         {
-            var rotation = new HashSet<UnitClass>(classes);
+            this.classes = new List<UnitClass>(classes);
             foreach (CatalogEntry entry in catalog.Entries)
             {
-                if (rotation.Contains(entry.Class))
+                if (this.classes.Contains(entry.Class))
                 {
                     units.Add(entry);
                 }
@@ -65,36 +66,29 @@ namespace Autobattler.Run
         }
 
         /// <summary>
-        /// The Captain's offer: <see cref="RunRules.CAPTAIN_OFFERS"/> units of <see cref="RunRules.CAPTAIN_UNIT_TIER"/>, each of a
-        /// different run class (fewer when fewer classes have such a unit).
+        /// The Captain's offer: one unit of each of the run's classes (<see cref="RunRules.ROTATION_CLASS_COUNT"/>), in class
+        /// order, drawn from the Act's pool (a class with no unit in it offers none).
         /// </summary>
-        public CatalogEntry[] CaptainOffers(SeededRandom random)
+        public CatalogEntry[] CaptainOffers(SeededRandom random, int act)
         {
-            var classes = new List<UnitClass>();
-            foreach (CatalogEntry unit in units)
+            var offers = new List<CatalogEntry>();
+            foreach (UnitClass unitClass in classes)
             {
-                if (unit.Tier == RunRules.CAPTAIN_UNIT_TIER && !classes.Contains(unit.Class))
+                List<CatalogEntry> ofClass = units.FindAll(unit => unit.Class == unitClass && unit.IsInPool(act));
+                if (ofClass.Count > 0)
                 {
-                    classes.Add(unit.Class);
+                    offers.Add(ofClass[random.NextInt(ofClass.Count)]);
                 }
             }
 
-            List<UnitClass> picked = RandomPicks.Draw(classes, Math.Min(RunRules.CAPTAIN_OFFERS, classes.Count), random);
-            var offers = new CatalogEntry[picked.Count];
-            for (int i = 0; i < offers.Length; i++)
-            {
-                UnitClass unitClass = picked[i];
-                List<CatalogEntry> ofClass = units.FindAll(unit => unit.Tier == RunRules.CAPTAIN_UNIT_TIER && unit.Class == unitClass);
-                offers[i] = ofClass[random.NextInt(ofClass.Count)];
-            }
-
-            return offers;
+            return offers.ToArray();
         }
 
-        /// <summary>One unit of the run's classes at any tier, or null when there are none.</summary>
-        public CatalogEntry RandomUnit(SeededRandom random)
+        /// <summary>One unit of the run's classes from the Act's pool, or null when there are none.</summary>
+        public CatalogEntry RandomUnit(SeededRandom random, int act)
         {
-            return units.Count == 0 ? null : units[random.NextInt(units.Count)];
+            List<CatalogEntry> pool = units.FindAll(unit => unit.IsInPool(act));
+            return pool.Count == 0 ? null : pool[random.NextInt(pool.Count)];
         }
 
         /// <summary>Whether a face card can be of this kind: Gilded, Wild, Echo or Big Training.</summary>

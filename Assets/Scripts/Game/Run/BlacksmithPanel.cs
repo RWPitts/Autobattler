@@ -46,7 +46,7 @@ namespace Autobattler
             gild = panel.Q<Button>("blacksmith-gild");
             gild.text = GameText.Format("blacksmith.gild", RunRules.GILD_COST);
             gild.clicked += Gild;
-            panel.Q<Label>("blacksmith-gild-note").text = GameText.Get("blacksmith.gild_subtitle");
+            panel.Q<Label>("blacksmith-gild-note").text = GameText.Format("blacksmith.gild_subtitle", RunRules.GILDED_BONUS_LEVELS, RunRules.GILDED_BONUS_LEVELS * RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL);
             var leave = panel.Q<Button>("blacksmith-leave");
             leave.text = GameText.Get("blacksmith.leave");
             leave.clicked += Leave;

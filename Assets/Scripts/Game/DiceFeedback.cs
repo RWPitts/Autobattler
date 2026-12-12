@@ -145,10 +145,10 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("How far, in pixels, the callout rises while it fades.")]
         private float calloutRisePixels = 30f;
 
-        [SerializeField, Min(0.01f), Tooltip("Real seconds a triple's die takes to turn edge-on (and again to turn back) as it shows the unit one tier higher.")]
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a triple's die takes to turn edge-on (and again to turn back) in the triple's flip.")]
         private float tripleFlipHalfSeconds = 0.12f;
 
-        [SerializeField, Tooltip("Colour of the burst from each die of a triple as it turns to the higher tier.")]
+        [SerializeField, Tooltip("Colour of the burst from each die of a triple as it flips.")]
         private Color tripleBurstColor = new Color(1f, 0.84f, 0.35f, 1f);
 
         [SerializeField, Min(0), Tooltip("How many sparks burst from each die of a triple.")]

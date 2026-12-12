@@ -33,7 +33,7 @@ namespace Autobattler.Tests
                 Assert.IsTrue(result.IsBeatable, result.Group.Id + ": no reference board beats it");
                 Assert.IsTrue(
                     result.IsInBand,
-                    result.Group.Id + ": " + result.RatioPercent + "% (" + result.Win.TierPoints + " of " + result.ExpectedTierPoints + " tier points), band "
+                    result.Group.Id + ": " + result.RatioPercent + "% (" + result.Win.Claims + " of " + result.ExpectedClaims + " claims), band "
                         + result.Band.MinPercent + "-" + result.Band.MaxPercent + "%");
             }
         }
@@ -48,20 +48,20 @@ namespace Autobattler.Tests
             Assert.That(formationResults.Count, Is.EqualTo(4 * 2 * 4), "4 stages, 2 floors, 4 formations");
             foreach (FormationResult result in formationResults)
             {
-                Assert.IsTrue(result.Passes, result.Formation + " beats every group of the " + result.Stage + " on floor " + result.Floor + " (tier points " + result.ExpectedTierPoints + ")");
+                Assert.IsTrue(result.Passes, result.Formation + " beats every group of the " + result.Stage + " on floor " + result.Floor + " (claims " + result.ExpectedClaims + ")");
             }
         }
 
         [Test]
-        public void TheTierPointsANormalGroupAsksForRiseFromEarlyToMidToLateToTheBoss()
+        public void TheClaimsANormalGroupAsksForRiseFromEarlyToMidToLateToTheBoss()
         {
-            Assert.Less(MostTierPoints(BalanceTier.Early), LeastTierPoints(BalanceTier.Mid), "Early to Mid");
-            Assert.Less(MostTierPoints(BalanceTier.Mid), LeastTierPoints(BalanceTier.Late), "Mid to Late");
-            Assert.Less(MostTierPoints(BalanceTier.Late), LeastTierPoints(BalanceTier.Boss), "Late to Boss");
+            Assert.Less(MostClaims(BalanceTier.Early), LeastClaims(BalanceTier.Mid), "Early to Mid");
+            Assert.Less(MostClaims(BalanceTier.Mid), LeastClaims(BalanceTier.Late), "Mid to Late");
+            Assert.Less(MostClaims(BalanceTier.Late), LeastClaims(BalanceTier.Boss), "Late to Boss");
         }
 
         [Test]
-        public void TheLateElitesAskForMoreTierPointsThanTheEarlyElites()
+        public void TheLateElitesAskForMoreClaimsThanTheEarlyElites()
         {
             int mostEarly = 0;
             int leastLate = int.MaxValue;
@@ -74,39 +74,39 @@ namespace Autobattler.Tests
 
                 if (result.Group.Stage == GroupStage.Early)
                 {
-                    mostEarly = System.Math.Max(mostEarly, result.Win.TierPoints);
+                    mostEarly = System.Math.Max(mostEarly, result.Win.Claims);
                 }
                 else
                 {
-                    leastLate = System.Math.Min(leastLate, result.Win.TierPoints);
+                    leastLate = System.Math.Min(leastLate, result.Win.Claims);
                 }
             }
 
             Assert.Less(mostEarly, leastLate);
         }
 
-        private int MostTierPoints(BalanceTier tier)
+        private int MostClaims(BalanceTier tier)
         {
             int most = 0;
             foreach (GroupBalance result in results)
             {
                 if (result.Band.Tier == tier)
                 {
-                    most = System.Math.Max(most, result.Win.TierPoints);
+                    most = System.Math.Max(most, result.Win.Claims);
                 }
             }
 
             return most;
         }
 
-        private int LeastTierPoints(BalanceTier tier)
+        private int LeastClaims(BalanceTier tier)
         {
             int least = int.MaxValue;
             foreach (GroupBalance result in results)
             {
                 if (result.Band.Tier == tier)
                 {
-                    least = System.Math.Min(least, result.Win.TierPoints);
+                    least = System.Math.Min(least, result.Win.Claims);
                 }
             }
 

@@ -3,18 +3,18 @@ using Autobattler.Simulation;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Eight small units for the balance tests: one per class, with the game's prices, and stats that grow with the price.</summary>
+    /// <summary>Eight small units for the balance tests: one per class, all in the Act 1 pool, with stats that grow with their strength (what a unit's price used to be).</summary>
     internal static class BalanceTestUnits
     {
         public static UnitCatalog Catalog()
         {
             return new UnitCatalog(new[]
             {
-                new CatalogEntry("paladin", 2, UnitClass.Paladin),
-                new CatalogEntry("rogue", 2, UnitClass.Rogue),
-                new CatalogEntry("druid", 3, UnitClass.Druid),
-                new CatalogEntry("wizard", 3, UnitClass.Wizard),
-                new CatalogEntry("cleric", 2, UnitClass.Cleric),
+                new CatalogEntry("paladin", 1, UnitClass.Paladin),
+                new CatalogEntry("rogue", 1, UnitClass.Rogue),
+                new CatalogEntry("druid", 1, UnitClass.Druid),
+                new CatalogEntry("wizard", 1, UnitClass.Wizard),
+                new CatalogEntry("cleric", 1, UnitClass.Cleric),
                 new CatalogEntry("ranger", 1, UnitClass.Ranger),
                 new CatalogEntry("warlock", 1, UnitClass.Warlock),
                 new CatalogEntry("barbarian", 1, UnitClass.Barbarian),
@@ -27,7 +27,25 @@ namespace Autobattler.Run.Tests
             CatalogEntry entry = Catalog().Find(id);
             bool isMelee = entry.Class == UnitClass.Paladin || entry.Class == UnitClass.Rogue || entry.Class == UnitClass.Barbarian;
             int range = isMelee ? 1 : entry.Class == UnitClass.Ranger ? 4 : 3;
-            return new UnitDefinition(id, 200 + 150 * entry.Tier, 10 + 8 * entry.Tier, attackRange: range, classId: (int)entry.Class);
+            int strength = Strength(entry.Class);
+            return new UnitDefinition(id, 200 + 150 * strength, 10 + 8 * strength, attackRange: range, classId: (int)entry.Class);
+        }
+
+        /// <summary>1 to 3: how strong a class's test unit is (the game's old prices).</summary>
+        private static int Strength(UnitClass unitClass)
+        {
+            switch (unitClass)
+            {
+                case UnitClass.Paladin:
+                case UnitClass.Rogue:
+                case UnitClass.Cleric:
+                    return 2;
+                case UnitClass.Druid:
+                case UnitClass.Wizard:
+                    return 3;
+                default:
+                    return 1;
+            }
         }
 
         /// <summary>An enemy group of the given units (id, rank) standing in the enemy half, front row first. Their ranks never rise.</summary>

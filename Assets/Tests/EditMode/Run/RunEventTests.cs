@@ -158,10 +158,10 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ARandomUnitComesFromTheRunsClassesWhateverItsPrice()
+        public void ARandomUnitComesFromTheRunsClassesAndTheActsPool()
         {
             EventDefinition gift = Event("gift", Choice("take", EventEffect.RandomUnit(1)), Choice("leave"));
-            var prices = new HashSet<int>();
+            var classes = new HashSet<UnitClass>();
 
             for (int seed = 1; seed <= 60; seed++)
             {
@@ -175,10 +175,11 @@ namespace Autobattler.Run.Tests
                 run.ChooseEvent(0);
                 CatalogEntry entry = run.Prep.Roster.Get(RunTestSupport.Bench(0)).Entry;
                 Assert.That(new List<UnitClass>(run.Prep.Classes), Does.Contain(entry.Class), "seed " + seed);
-                prices.Add(entry.Tier);
+                Assert.That(entry.IsInPool(run.Prep.Act), Is.True, "seed " + seed);
+                classes.Add(entry.Class);
             }
 
-            Assert.That(prices.Count, Is.EqualTo(3), "units of every tier were given");
+            Assert.That(classes.Count, Is.GreaterThan(2), "units of several run classes were given");
         }
 
         [Test]

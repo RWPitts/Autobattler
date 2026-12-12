@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 
 namespace Autobattler
 {
-    /// <summary>One unit the Captain offers: its portrait at its rank, name, class and tier, and its move in one line. Pressing it takes the unit.</summary>
+    /// <summary>One unit the Captain offers: its portrait at its rank, name, class and its move in one line. Pressing it takes the unit.</summary>
     public sealed class CaptainCard
     {
         private readonly Button button;
@@ -51,7 +51,7 @@ namespace Autobattler
             UnitIcons.ShowRank(rank, RunRules.CAPTAIN_UNIT_RANK);
             ClassBand.Show(button, unit.Class);
             name.text = GameText.Get(asset.NameKey);
-            classLine.text = GameText.Format("leader.captain_class", ClassText.NameOf(unit.Class), unit.Tier);
+            classLine.text = ClassText.NameOf(unit.Class);
             move.text = AbilitySummary.Build(asset.ToDefinition(), RunRules.CAPTAIN_UNIT_RANK, GameText.Get);
             button.style.display = DisplayStyle.Flex;
         }

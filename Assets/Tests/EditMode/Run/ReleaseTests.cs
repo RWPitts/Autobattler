@@ -8,7 +8,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ReleasingAClaimedUnitGivesNothingAndEmptiesTheSlot()
         {
-            PrepState prep = NewPrep(tier: 3, gold: 10);
+            PrepState prep = NewPrep(gold: 10);
             Assert.That(prep.ClaimFace(0), Is.EqualTo(PrepResult.Ok));
             int version = prep.Version;
 
@@ -22,7 +22,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ABoardUnitCanBeReleased()
         {
-            PrepState prep = NewPrep(tier: 2, gold: 10);
+            PrepState prep = NewPrep(gold: 10);
             prep.ClaimFace(0);
             MoveOk(prep, Bench(0), Board(3, 1));
             Assert.That(prep.Roster.BoardCount, Is.EqualTo(1));

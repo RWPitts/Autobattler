@@ -1,5 +1,5 @@
 /* The Recruit dice, in a wooden tray on the left of prep (x 24-612, y 160-620 on 1920x1080): 3 dice (a cream face
-   with a frame tinted by the unit's tier) resting at spread-out spots on the felt, each with a soft shadow. Under the
+   with a wooden frame) resting at spread-out spots on the felt, each with a soft shadow. Under the
    tray (y 632-752) a row of the 3 Hold tags, the pips of the rolls left, Rethrow and Pass.
    Width of that row: 3 x (82 + 6) + 112 + 6 + 2 x 100 + 6 = 588 px. */
 
@@ -110,7 +110,7 @@
     height: 29px;
 }
 
-/* The die's frame and corner dots, tinted by the unit's tier. */
+/* The die's frame and corner dots, in one wooden tint. */
 .die-frame {
     position: absolute;
     left: 3px;
@@ -118,18 +118,7 @@
     right: 3px;
     bottom: 3px;
     background-image: url("../../Art/UI/Dice/Temp_DieFrame.png");
-}
-
-.die--tier-1 .die-frame {
     -unity-background-image-tint-color: rgb(150, 110, 80);
-}
-
-.die--tier-2 .die-frame {
-    -unity-background-image-tint-color: rgb(70, 150, 215);
-}
-
-.die--tier-3 .die-frame {
-    -unity-background-image-tint-color: rgb(230, 160, 40);
 }
 
 .die--empty,

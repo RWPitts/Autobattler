@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.rootcaller.name
   unitClass: 2
   origin: 2
-  cost: 2
+  firstAct: 1
   bodySprite: {fileID: 21300000, guid: 6d19e1e934d8ab2518d1c758ca68326f, type: 3}
   characterPrefab: {fileID: 3488816363031403522, guid: 4a2f7efe64612e44daabd12731e54ac6, type: 3}
   portraitSprite: {fileID: 21300000, guid: a8c6024955c061b479813d3f9758f9ad, type: 3}

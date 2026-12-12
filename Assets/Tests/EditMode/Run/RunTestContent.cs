@@ -6,14 +6,17 @@ namespace Autobattler.Run.Tests
     /// <summary>The content of a test run, built in code: units, enemy groups by stage, elite and boss groups, and four events.</summary>
     internal static class RunTestContent
     {
-        /// <summary>Every class has a 1, a 2 and a 3 gold unit (ids such as Paladin1, Paladin2, Paladin3).</summary>
-        public static UnitCatalog TieredUnits()
+        /// <summary>The Acts a class's test units join the pool in: 1, 2 and 3.</summary>
+        public const int WAVES = 3;
+
+        /// <summary>Every class has a unit for each of the first <see cref="WAVES"/> Acts (ids such as Paladin1, Paladin2, Paladin3: the number is the first Act).</summary>
+        public static UnitCatalog WaveUnits()
         {
             var entries = new List<CatalogEntry>();
             for (int i = 0; i < RunRules.CLASS_COUNT; i++)
             {
                 var unitClass = (UnitClass)i;
-                for (int price = 1; price <= RunRules.TIERS; price++)
+                for (int price = 1; price <= WAVES; price++)
                 {
                     entries.Add(new CatalogEntry(unitClass + price.ToString(), price, unitClass));
                 }
@@ -25,7 +28,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A run's content with the given events (the four default ones when none are given).</summary>
         public static RunContent Create(params EventDefinition[] events)
         {
-            return new RunContent(TieredUnits(), Groups(), new EventCatalog(events.Length > 0 ? events : DefaultEvents()), Gear());
+            return new RunContent(WaveUnits(), Groups(), new EventCatalog(events.Length > 0 ? events : DefaultEvents()), Gear());
         }
 
         public const string BLADE = "gear.test.blade";

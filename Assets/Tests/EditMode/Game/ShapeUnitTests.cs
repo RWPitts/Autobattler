@@ -35,18 +35,18 @@ namespace Autobattler.Tests
             return AbilitySummary.Build(Unit(name), rank, key => table.Get(key, "en"));
         }
 
-        [TestCase("frostcaller", UnitClass.Wizard, 1)]
-        [TestCase("stormcaller", UnitClass.Wizard, 2)]
-        [TestCase("longbow", UnitClass.Ranger, 2)]
-        [TestCase("sharpshooter", UnitClass.Ranger, 3)]
-        [TestCase("hexer", UnitClass.Warlock, 2)]
-        [TestCase("plaguebringer", UnitClass.Warlock, 3)]
-        public void EachUnitHasItsClassAndTier(string name, UnitClass unitClass, int tier)
+        [TestCase("frostcaller", UnitClass.Wizard, 4)]
+        [TestCase("stormcaller", UnitClass.Wizard, 7)]
+        [TestCase("longbow", UnitClass.Ranger, 7)]
+        [TestCase("sharpshooter", UnitClass.Ranger, 1)]
+        [TestCase("hexer", UnitClass.Warlock, 1)]
+        [TestCase("plaguebringer", UnitClass.Warlock, 7)]
+        public void EachUnitHasItsClassAndFirstAct(string name, UnitClass unitClass, int firstAct)
         {
             UnitAsset entry = catalog.Get("unit." + name + ".name");
 
             Assert.That(entry.UnitClass, Is.EqualTo(unitClass));
-            Assert.That(entry.Tier, Is.EqualTo(tier));
+            Assert.That(entry.FirstAct, Is.EqualTo(firstAct));
             Assert.That(table.Get("unit." + name + ".name", "en"), Is.Not.StartWith("#"), "the unit has a name in Text.csv");
         }
 
@@ -113,7 +113,7 @@ namespace Autobattler.Tests
                 Assert.IsTrue(library.Contains(name), name);
             }
 
-            Assert.That(catalog.Get("unit.stormcaller.name").Tier, Is.EqualTo(2));
+            Assert.That(catalog.Get("unit.stormcaller.name").FirstAct, Is.EqualTo(7));
         }
 
         [Test]

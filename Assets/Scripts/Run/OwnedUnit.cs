@@ -16,13 +16,15 @@ namespace Autobattler.Run
 
         /// <param name="picks">The promotion picks it already made (a restored unit), or none.</param>
         /// <param name="joinRank">The rank it joined the party at (a restored unit); its current rank when null.</param>
-        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, UnitPicks picks = default, int? joinRank = null)
+        /// <param name="bonusLevels">The bonus levels of the claim it came from (<see cref="PrepState.BonusLevelsAt"/>); 0 for an event or Captain unit.</param>
+        internal OwnedUnit(CatalogEntry entry, int rank, int xp = 0, UnitPicks picks = default, int? joinRank = null, int bonusLevels = 0)
         {
             Entry = entry;
             Rank = rank;
             Xp = xp;
             Picks = picks;
             JoinRank = joinRank ?? rank;
+            BonusLevels = bonusLevels;
         }
 
         public CatalogEntry Entry { get; }
@@ -39,6 +41,12 @@ namespace Autobattler.Run
 
         /// <summary>The rank the unit joined the party at.</summary>
         public int JoinRank { get; }
+
+        /// <summary>
+        /// The bonus levels of the claim the unit came from, kept apart from its rank: when it is used as a copy to train another
+        /// unit, each adds +<see cref="RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL"/> percent to the flat training XP. 0 for an event or Captain unit.
+        /// </summary>
+        public int BonusLevels { get; }
 
         /// <summary>The XP the unit earned since it joined, which a copy hands over when it trains another unit.</summary>
         public int EarnedXp => TotalXp - UnitXp.ToReachRank(JoinRank);

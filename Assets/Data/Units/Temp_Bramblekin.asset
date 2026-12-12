@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.bramblekin.name
   unitClass: 2
   origin: 6
-  cost: 1
+  firstAct: 4
   bodySprite: {fileID: 21300000, guid: 6d19e1e934d8ab2518d1c758ca68326f, type: 3}
   characterPrefab: {fileID: 6680895276447185075, guid: fa8f376b38c98fd428a0ad7b33d5dd84, type: 3}
   portraitSprite: {fileID: 21300000, guid: 405b3643f0b607f49b234b3d24eb47f1, type: 3}

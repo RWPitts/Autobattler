@@ -545,8 +545,8 @@ rewritten)
      Training and Big Training, Wild, Echo, Gold and Gear faces are unchanged. "Tier 3 stays 3" and "Gilded and a
      triple stack: +1 tier" go.
 159. **Run rules without tiers:** Steady Hand: a locked die gains +1 level per Rethrow it sits through, up to +2 (as a
-     training copy, +50% training XP per level). Captain: the run starts with a unit of a class the player picks from the
-     run's classes, at level 3. Twinbinder follows the pair's two forms. The Balance Report's reference boards use levels
+     training copy, +50% training XP per level). Captain: the run starts with a unit at level 3, picked from 6 offered, one
+     unit of each of the run's 6 classes from the Act's pool. Twinbinder follows the pair's two forms. The Balance Report's reference boards use levels
      only, with no unit tier points: the difficulty bands, the imperfect board check (boards are claimed from the Act's
      pool) and the formation check. Team Power Value never used tiers: its per-unit power stays level, gear and the
      unit's base. The first prep's 7 rolls are kept for now and checked in a play test.
@@ -572,7 +572,8 @@ rewritten)
 164. **Held:** moving the rule-breakers (capstone-level effects) earlier, until Acts 1–3 are played; move-to-move hooks
      (Tailwind-style), with the Act 4 and 7 wave design; the first prep's roll count, for a play test.
 165. **Build step 5p** (the roster pivot): tiers out of the code, the class rules, the four second effects, levels 11, 23
-     and 26 and the road on the card, in 4 hand-offs after step 5o.
+     and 26 and the road on the card, in 4 hand-offs: 5p.1, 5p.2 and 5p.3 come first, then 5n, then 5p.4, then 5o (5o's
+     leaders and boons are built without tiers; 5p.4's ladder needs 5n's slot levels).
 
 ## 1. Core design pillars and modes
 
@@ -631,7 +632,7 @@ roll is one claim or one Pass, and the dice are thrown again after each while ro
 the same roll, so it keeps the rolls, and throws only the dice that aren't locked (Hold: a lock under each die, free,
 at least one die unlocked, cleared on every new throw). Rethrow costs 2 gold, and each further Rethrow in the same prep
 1 more (2, 3, 4 …); the price is back to 2 in the next prep. Matching faces pay out, and every bonus has two forms:
-**bonus levels** when the claim is fielded, or a **training bonus** when it is used to train (its starting level still
+**bonus levels** when the claim is fielded, or a **training bonus** when it is used to train, which raises the flat training XP only, not the XP the copy earned in fights (its starting level still
 adds nothing). A **pair** gives +1 level, or trains for half as much again (+50%); a **triple** gives +2 levels, or
 trains for twice as much (+100%), and doesn't use up the roll. Claims at level 5 or higher arrive without their picks,
 with the badge, like any recruit. Faces are classes, so the new class-mates of later Acts join the dice by themselves.
@@ -666,7 +667,7 @@ Claiming any face uses up the roll. Faces of one kind pair too; any triple keeps
 - **Gold, Gear, Training and Echo pair only with their own kind** (Big Training counts as Training). Their triple is the
   pair bonus plus keeping the roll, like a unit triple. A Gold pair or triple claim pays 6; a Gear pair or triple claim
   offers a pick of 1 of 2 normal pieces, which waits in prep and is saved; a Training pair or triple trains for half as
-  much again (rounded down); an Echo pair or triple claim is 1 level higher.
+  much again (rounded down); an Echo pair or triple claim is +1 level, or +50% training XP.
 - **Echo** shows the unit type of a random unit the player owns (board or bench) at the Act's starting level, without
   the original's level, picks or gear.
 - **Gold and Gear together:** a die holds at most 2 of them; the rest wait in the spare faces.
@@ -801,8 +802,8 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
     Act 5's, 27 at Act 9's); a focused unit runs ahead of that.
 - **Training:** every unit you claim or get from an event goes on the bench as its own unit. Dragging it onto another
   unit of the same class (any kind) trains that unit: it gains the training XP (a flat amount, times the Act's XP
-  scale) plus the XP the copy earned in fights, and the copy is used up. A pair or triple claim adds its training bonus to that XP (+50% or +100%, see "Recruiting by
-  dice"). The copy's starting level adds nothing: copies
+  scale) plus the XP the copy earned in fights, and the copy is used up. A pair or triple claim adds its training bonus to the flat training XP only (+50% or +100%, see
+  "Recruiting by dice"), never to the XP the copy earned in fights. The copy's starting level adds nothing: copies
   that carried all the XP behind their rank let every unit reach rank 9 in Act 1. The trained unit keeps the higher
   slot count of the two, and the copy's gear returns to the Armory. The player chooses which unit gets trained, and
   whether to train at all. A die showing a class you own says so on hover ("You own a Ranger: trains it for +N XP").
@@ -829,8 +830,6 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
 - **Recruits** (dice claims, Echo copies and event units) join at the Act's starting level, 3 × Act − 2 (1 in Act 1,
   10 in Act 4, 19 in Act 7). A pair or triple claim adds bonus levels or a training bonus (see "Recruiting by dice"), so
   each Act's new units can be fielded. Event rewards keep their authored level when it is higher.
-- **Releasing** a unit frees its spot and returns no gold, since every recruit is free, but gives back its heart cost
-  (1–3 hearts by level, see "Hearts and retries"). Its gear returns to the Armory.
 - **Releasing** a unit frees its spot and returns no gold, since every recruit is free, but gives back its heart cost
   (1–3 hearts by level, see "Hearts and retries"). Its gear returns to the Armory.
 
@@ -1240,7 +1239,7 @@ comes before decisions, never inside combat.
   | Leader | Passive | The run it pushes |
   |---|---|---|
   | **Drillmaster** | Each promotion pick comes 2 levels early: at levels 3, 12 and 18 | Early promotions |
-  | **Captain** | The run starts with a unit of a class the player picks from the run's classes, at level 3 | Building around one unit from the start |
+  | **Captain** | The run starts with a unit at level 3, picked from one unit of each of the run's 6 classes | Building around one unit from the start |
   | **Banner-Bearer** | The run starts with 3 spare class faces of a class the player picks | Committing to a class |
   | **Twinbinder** | A pair's claim is +2 levels instead of +1, or +100% training XP instead of +50% | Locking dice and chasing pairs |
   | **Quartermaster** | The gear shop shows 4 pieces instead of 3, and normal and combined pieces sell for their full price (Masterwork and ability pieces still sell for half, so a shop Masterwork from Masterwork Stock can't be sold for profit) | Swapping gear freely |
@@ -1535,7 +1534,7 @@ Assets/
 ## 6. Build order
 
 Steps 1 to 5.9, 5b, 5c, 5d.1, 5d.2 and 5e are built, plus step 7's opening tutorial (v5.1). v5.0 (the 9-Act run) adds steps 5h to 5o and changes 5f, 6
-and 6b. The order from here: 5h (the small-board test), 5g, 5i to 5o, 5p, 6, 6b, 5f, 7, 8. Each hand-off starts with its
+and 6b. The order from here: 5p.1, 5p.2, 5p.3, 5n, 5p.4, 5o, 6, 6b, 5f, 7, 8: 5o's leaders and boons should be built without tiers, and 5p.4's ladder needs 5n's slot levels. Each hand-off starts with its
 own yes; balance tests stay `[Explicit]` until QA.
 
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
@@ -1710,9 +1709,9 @@ own yes; balance tests stay `[Explicit]` until QA.
 5o. **Leaders, boons and camps** (v5.0, items 145–147): the leader changes, one boon pick per Act after floor 5, the
     reworded boons, Quick Study removed, the camp's 4 choices; about 9 new boons designed with the user first, then
     built.
-5p. **The roster pivot** (v6.0, items 156–165), after 5o and before 6, in 4 hand-offs on Sonnet 5.5 high, each started with
+5p. **The roster pivot** (v6.0, items 156–165), in 4 hand-offs, built in the order 5p.1, 5p.2, 5p.3, 5n, 5p.4, 5o and all before 6, on Sonnet 5.5 high, each started with
     its own yes; balance tests stay `[Explicit]` until QA:
-   - **5p.1 No tiers, the new roster and the dice:** tiers come out of the roughly 31 scripts that use them (unit data,
+   - **5p.1 No tiers, the new roster and the dice** (2 hand-offs: A, the rules, data, save, report and tests, is done; B, the screens, the feel and a play-check, is next): tiers come out of the roughly 31 scripts that use them (unit data,
      the dice roller and `DiceTray`, `ClassRotation`, the odds in `RunRules`, `Run/Balance/`, the unit assets and the
      inspector); each unit gets a first Act (1, 4 or 7) and the pools by Act (8 → 16 → 24); a class face shows a unit of
      its class from the current Act's pool; pairs, triples and Gilded give bonus levels or a training bonus (item 158);

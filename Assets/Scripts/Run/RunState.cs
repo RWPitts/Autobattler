@@ -134,7 +134,7 @@ namespace Autobattler.Run
         /// <summary>At the leader pick, before a leader is chosen: the <see cref="RunRules.LEADER_OFFERS"/> leaders on offer. Empty otherwise.</summary>
         public IReadOnlyList<LeaderKind> LeaderOffers => leaderOffers;
 
-        /// <summary>At the leader pick after choosing the Captain: the tier 2 units on offer, each of a different run class. Empty otherwise.</summary>
+        /// <summary>At the leader pick after choosing the Captain: one unit of each run class on offer. Empty otherwise.</summary>
         public IReadOnlyList<CatalogEntry> CaptainOffers => captainOffers;
 
         /// <summary>Whether the leader pick waits for the Banner-Bearer's class (<see cref="BannerFaces"/>).</summary>
@@ -251,7 +251,7 @@ namespace Autobattler.Run
             }
             else if (leader == LeaderKind.Captain)
             {
-                captainOffers = offerRoller.CaptainOffers(rewardRandom);
+                captainOffers = offerRoller.CaptainOffers(rewardRandom, Prep.Act);
             }
 
             if (captainOffers.Length == 0 && leader != LeaderKind.BannerBearer)
@@ -1251,7 +1251,7 @@ namespace Autobattler.Run
 
         private void GiveRandomUnit(int rank)
         {
-            CatalogEntry unit = offerRoller.RandomUnit(rewardRandom);
+            CatalogEntry unit = offerRoller.RandomUnit(rewardRandom, Prep.Act);
             if (unit != null)
             {
                 int recruitRank = Math.Min(RunRules.RewardRecruitRank(rank, Prep.Act) + Prep.Bonuses.RecruitRankBonus, SimulationRules.MAX_RANK);

@@ -21,7 +21,6 @@ namespace Autobattler
     public sealed class DiceTrayView
     {
         private const string EMPTY_CLASS = "die--empty";
-        private const string TIER_CLASS = "die--tier-";
         private const string OFF_CLASS = "unaffordable";
         private const string PAIR_CLASS = "die--pair";
         private const string TRIPLE_CLASS = "die--triple";
@@ -49,7 +48,6 @@ namespace Autobattler
         private readonly Vector2[] restCentres = new Vector2[RunRules.DICE_COUNT];
         private readonly IVisualElementScheduledItem[] flights = new IVisualElementScheduledItem[RunRules.DICE_COUNT];
         private readonly Action[] landings = new Action[RunRules.DICE_COUNT];
-        private readonly bool[] showsBase = new bool[RunRules.DICE_COUNT];
         private readonly Dictionary<UnitClass, UnitAsset> classPortraits = new Dictionary<UnitClass, UnitAsset>();
         private readonly VisualElement rolls;
         private readonly Label rollsLabel;
@@ -175,21 +173,19 @@ namespace Autobattler
             return lockButtons[die];
         }
 
-        /// <summary>The unit a die (0 to 2) shows right now: during a triple's show, the unit before it was raised.</summary>
+        /// <summary>The unit a die (0 to 2) shows right now.</summary>
         public CatalogEntry ShownCardAt(int die)
         {
-            DiceTray dice = loop.State.Dice;
-            return showsBase[die] ? dice.BaseCardAt(die) : dice.CardAt(die);
+            return loop.State.Dice.CardAt(die);
         }
 
-        /// <summary>A throw starts to be shown: the dice show their units before any triple raised them, no combo is marked and the tray takes no click until <see cref="EndShow"/>.</summary>
+        /// <summary>A throw starts to be shown: no combo is marked and the tray takes no click until <see cref="EndShow"/>.</summary>
         public void BeginShow()
         {
             for (int i = 0; i < faces.Length; i++)
             {
                 StopFlight(i);
                 landings[i] = null;
-                showsBase[i] = true;
             }
 
             isShowing = true;
@@ -276,13 +272,6 @@ namespace Autobattler
         {
             areCombosShown = true;
             Refresh();
-        }
-
-        /// <summary>A die (0 to 2) shows its unit as the throw left it: one tier higher on a triple.</summary>
-        public void ShowRaised(int die)
-        {
-            showsBase[die] = false;
-            ShowFace(die);
         }
 
         /// <summary>A new prep is showing: the pips count its rolls from here.</summary>
@@ -455,11 +444,6 @@ namespace Autobattler
             Face face = faces[die];
             face.Button.RemoveFromClassList(EMPTY_CLASS);
             slots[die].RemoveFromClassList(SLOT_EMPTY_CLASS);
-            for (int tier = 1; tier <= RunRules.TIERS; tier++)
-            {
-                face.Button.RemoveFromClassList(TIER_CLASS + tier);
-            }
-
             FaceLook.Show(face.Button, face.Icon, shown);
             FaceLook.ShowArt(face.Badge, null);
             UnitAsset portrait = shown.HasClass ? PortraitOf(shown.Class) : null;
@@ -476,16 +460,17 @@ namespace Autobattler
             face.Name.text = FaceText.NameOf(shown);
         }
 
-        /// <summary>The unit a class face shows while its die flies: the lowest-tier unit of the class (null when there is none).</summary>
+        /// <summary>The unit a class face shows while its die flies: the first unit of the class in the current Act's pool (null when there is none).</summary>
         private UnitAsset PortraitOf(UnitClass unitClass)
         {
             if (!classPortraits.TryGetValue(unitClass, out UnitAsset portrait))
             {
                 foreach (UnitAsset unit in loop.Catalog.Units)
                 {
-                    if (unit.UnitClass == unitClass && (portrait == null || unit.Tier < portrait.Tier))
+                    if (unit.UnitClass == unitClass && unit.FirstAct <= loop.State.Act)
                     {
                         portrait = unit;
+                        break;
                     }
                 }
 
@@ -600,11 +585,6 @@ namespace Autobattler
             bool isBasic = dice.Shows(die) && !thrown.ShowsUnit;
             face.Button.EnableInClassList(EMPTY_CLASS, entry == null && !isBasic);
             slots[die].EnableInClassList(SLOT_EMPTY_CLASS, entry == null && !isBasic);
-            for (int tier = 1; tier <= RunRules.TIERS; tier++)
-            {
-                face.Button.EnableInClassList(TIER_CLASS + tier, entry != null && entry.Tier == tier);
-            }
-
             ClassBand.Show(face.Button, entry?.Class);
             face.Button.EnableInClassList(FaceLook.GILDED_CLASS, entry != null && thrown.Kind == FaceKind.Gilded);
             FaceLook.ShowArt(face.Badge, entry != null ? thrown.Kind : (FaceKind?)null);

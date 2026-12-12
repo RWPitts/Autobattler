@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.fairy.name
   unitClass: 8
   origin: 0
-  tier: 2
+  firstAct: 1
   bodySprite: {fileID: 21300000, guid: 4b523a80304dbf6489b09fe884549fbc, type: 3}
   characterPrefab: {fileID: 4195631268075205251, guid: c686bbc9cdf77a641ac3a6d1788e20ec, type: 3}
   characterScale: 0.35

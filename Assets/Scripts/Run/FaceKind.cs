@@ -9,7 +9,7 @@ namespace Autobattler.Run
         /// <summary>A unit of the face's class.</summary>
         Class,
 
-        /// <summary>A unit of the face's class, one tier higher (never past the top tier).</summary>
+        /// <summary>A unit of the face's class, claimed with <see cref="RunRules.GILDED_BONUS_LEVELS"/> bonus levels.</summary>
         Gilded,
 
         /// <summary>Takes the class of the other dice when it lands, after them, and shows a unit of that class.</summary>

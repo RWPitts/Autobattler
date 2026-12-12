@@ -11,8 +11,8 @@ namespace Autobattler
     /// each puffs a little dust at every wall it hits, and puffs dust as it lands; when the last one could still make a pair or a
     /// triple it flies longer; a Wild die's star flashes as it lands; the box gives a small shake as the last die lands.
     /// Once all have landed the combo is revealed: the matching dice glow and swell under a gold bracket with a "Pair!"
-    /// or "Triple!" callout and a chime. A triple's dice first show their units as thrown, then flip edge-on, turn into
-    /// the units one tier higher in a burst, hold for a hit-stop while the box shakes, and flip back with a pop. A press
+    /// or "Triple!" callout and a chime. A triple's dice then flip edge-on, burst, hold for a hit-stop while the box
+    /// shakes, and flip back with a pop. A press
     /// anywhere on prep lands every die at once.
     /// </summary>
     public sealed class DiceThrowShow
@@ -151,7 +151,7 @@ namespace Autobattler
 
             if (isTriple)
             {
-                FlipToRaised();
+                FlipTriple();
             }
             else
             {
@@ -211,15 +211,14 @@ namespace Autobattler
             return part;
         }
 
-        /// <summary>The triple's dice turn edge-on, show the raised units in a burst, hold, and turn back with a pop while the box shakes.</summary>
-        private void FlipToRaised()
+        /// <summary>The triple's dice turn edge-on, burst, hold, and turn back with a pop while the box shakes.</summary>
+        private void FlipTriple()
         {
             VisualElement box = tray.BoxElement;
             Run(settings.TripleFlipHalfSeconds, progress => ScaleDice(new Vector3(1f - progress, 1f, 1f)), () =>
             {
                 for (int die = 0; die < RunRules.DICE_COUNT; die++)
                 {
-                    tray.ShowRaised(die);
                     Rect area = tray.DieRect(die);
                     effects.Burst(area.center, settings.TripleBurstColor, settings.TripleBurstCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
                 }

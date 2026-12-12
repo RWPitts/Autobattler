@@ -9,28 +9,28 @@ namespace Autobattler.Run.Tests
         /// <summary>Enough gold that a test can rethrow as often as it likes.</summary>
         public const int RICH = 100000;
 
-        /// <summary>One unit per class, all at the same tier, named after the class (so every face the dice show has that tier).</summary>
-        public static UnitCatalog UniformCatalog(int tier = 1)
+        /// <summary>One unit per class, all joining the pool in the same Act, named after the class (so every face the dice show is that unit).</summary>
+        public static UnitCatalog UniformCatalog(int firstAct = 1)
         {
             var entries = new List<CatalogEntry>();
             for (int i = 0; i < RunRules.CLASS_COUNT; i++)
             {
                 var unitClass = (UnitClass)i;
-                entries.Add(new CatalogEntry(unitClass.ToString(), tier, unitClass));
+                entries.Add(new CatalogEntry(unitClass.ToString(), firstAct, unitClass));
             }
 
             return new UnitCatalog(entries);
         }
 
-        /// <summary>Every class has a tier 1, 2 and 3 unit (ids such as Paladin1, Paladin2, Paladin3).</summary>
-        public static UnitCatalog TieredCatalog()
+        /// <summary>Every class has a unit for Acts 1, 2 and 3 (ids such as Paladin1, Paladin2, Paladin3: the number is the first Act).</summary>
+        public static UnitCatalog WaveCatalog()
         {
-            return RunTestContent.TieredUnits();
+            return RunTestContent.WaveUnits();
         }
 
-        public static PrepState NewPrep(int tier = 1, int seed = 1, int gold = RICH)
+        public static PrepState NewPrep(int firstAct = 1, int seed = 1, int gold = RICH)
         {
-            return new PrepState(UniformCatalog(tier), seed, gold);
+            return new PrepState(UniformCatalog(firstAct), seed, gold);
         }
 
         /// <summary>The id of the unit of the run's n-th class (0 to 5) in a uniform catalog.</summary>

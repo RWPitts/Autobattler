@@ -51,12 +51,13 @@ namespace Autobattler.Run
         {
             RunSaveException.Require(data.captainOffers != null, "The save has no list of offered Captain's units.");
             bool isOpen = data.phase == RunPhase.LeaderPick && data.hasLeader && data.leader == LeaderKind.Captain;
-            RunSaveException.Require((data.captainOffers.Length > 0) == isOpen && data.captainOffers.Length <= RunRules.CAPTAIN_OFFERS, "The saved Captain's units do not fit the phase.");
+            RunSaveException.Require((data.captainOffers.Length > 0) == isOpen && data.captainOffers.Length <= RunRules.ROTATION_CLASS_COUNT, "The saved Captain's units do not fit the phase.");
             var offers = new CatalogEntry[data.captainOffers.Length];
             for (int i = 0; i < offers.Length; i++)
             {
                 offers[i] = content.Units.Find(data.captainOffers[i]);
                 RunSaveException.Require(offers[i] != null, "A saved Captain's unit is not in the catalog: " + data.captainOffers[i] + ".");
+                RunSaveException.Require(offers[i].IsInPool(RunRules.CURRENT_ACT), "A saved Captain's unit is not in the Act's pool: " + data.captainOffers[i] + ".");
             }
 
             return offers;

@@ -2,12 +2,11 @@ using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace Autobattler
 {
     /// <summary>
-    /// One kind of unit as data: its name, class, origin, tier, rank-1 stats, move, 2 promotion branches and body
+    /// One kind of unit as data: its name, class, origin, first Act, rank-1 stats, move, 2 promotion branches and body
     /// sprite. <see cref="ToDefinition(MoveForm)"/> turns it into what the simulation fights with.
     /// </summary>
     [CreateAssetMenu(fileName = "Unit", menuName = "Autobattler/Unit")]
@@ -23,8 +22,8 @@ namespace Autobattler
         [SerializeField, Tooltip("The unit's origin, for the origin traits. None for monsters and summons.")]
         private UnitOrigin origin;
 
-        [SerializeField, FormerlySerializedAs("cost"), Range(1, RunRules.TIERS), Tooltip("Unit tier (1 to 3): sets its strength and its dice odds.")]
-        private int tier = 1;
+        [SerializeField, Range(1, RunRules.ACT_COUNT), Tooltip("The first Act (1 to 9) whose unit pool has this unit; it stays in the pool of every later Act. Monsters and summons stay at 1.")]
+        private int firstAct = 1;
 
         [SerializeField, Tooltip("The sprite drawn for the unit. Temp_ shapes stand in until real art arrives.")]
         private Sprite bodySprite;
@@ -118,7 +117,7 @@ namespace Autobattler
 
         /// <summary>Text key of the origin's name in Text.csv; empty for none.</summary>
         public string OriginNameKey => origin == UnitOrigin.None ? string.Empty : "origin." + origin.ToString().ToLowerInvariant() + ".name";
-        public int Tier => tier;
+        public int FirstAct => firstAct;
         public Sprite BodySprite => bodySprite;
         public CharacterLook Character => CharacterFor(PickOption.None);
 

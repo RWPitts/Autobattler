@@ -82,7 +82,7 @@ namespace Autobattler.Run.Tests
         public void AGoldFaceCanBeClaimedWithAFullBench()
         {
             PrepState prep = PrepWithDice(Face(FaceKind.Gold), ClassFace(0), ClassFace(1));
-            CatalogEntry unit = TieredCatalog().Find(Classes[0] + "1");
+            CatalogEntry unit = WaveCatalog().Find(Classes[0] + "1");
             while (prep.Roster.HasFreeBenchSlot)
             {
                 Assert.That(prep.AcquireUnit(unit, 1, 0), Is.EqualTo(PrepResult.Ok));
@@ -164,32 +164,28 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AGildedFaceShowsItsClassOneTierHigherAndPairsWithItsClass()
+        public void AGildedFaceShowsItsClassAndPairsWithItsClass()
         {
             PrepState prep = PrepWithDice(Face(FaceKind.Gilded, 0), ClassFace(0), ClassFace(1));
 
             Assert.That(prep.Dice.CardAt(0).Class, Is.EqualTo(Classes[0]));
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1 + RunRules.GILDED_TIER_BONUS), "its die rolled tier 1");
-            Assert.That(prep.Dice.CardAt(1).Tier, Is.EqualTo(1));
+            Assert.That(prep.Dice.CardAt(0), Is.SameAs(prep.Dice.CardAt(1)), "Act 1 has one unit per class");
             Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
             Assert.That(prep.Dice.ComboAt(2), Is.EqualTo(DiceCombo.None));
         }
 
         [Test]
-        public void AGildedFaceAndATripleStackUpToTheTopTier()
+        public void AGildedFaceStacksItsBonusLevelsWithAPairAndATriple()
         {
-            PrepState prep = PrepWithDice(Face(FaceKind.Gilded, 0), ClassFace(0), ClassFace(0));
+            PrepState pair = PrepWithDice(Face(FaceKind.Gilded, 0), ClassFace(0), ClassFace(1));
+            Assert.That(pair.BonusLevelsAt(0), Is.EqualTo(RunRules.PAIR_BONUS_LEVELS + RunRules.GILDED_BONUS_LEVELS));
+            Assert.That(pair.BonusLevelsAt(1), Is.EqualTo(RunRules.PAIR_BONUS_LEVELS));
 
-            Assert.That(prep.Dice.IsTriple, Is.True);
-            Assert.That(prep.Dice.BaseCardAt(0).Tier, Is.EqualTo(2));
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(RunRules.TIERS));
-            Assert.That(prep.Dice.CardAt(1).Tier, Is.EqualTo(2));
-
-            PrepState allGilded = PrepWithDice(Face(FaceKind.Gilded, 0), Face(FaceKind.Gilded, 0), Face(FaceKind.Gilded, 0));
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(allGilded.Dice.CardAt(die).Tier, Is.EqualTo(RunRules.TIERS), "never past the top tier");
-            }
+            PrepState triple = PrepWithDice(Face(FaceKind.Gilded, 0), ClassFace(0), ClassFace(0));
+            Assert.That(triple.Dice.IsTriple, Is.True);
+            Assert.That(triple.BonusLevelsAt(0), Is.EqualTo(4));
+            Assert.That(triple.BonusLevelsAt(1), Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS));
+            Assert.That(triple.BonusLevelsAt(2), Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS));
         }
 
         [Test]
@@ -200,7 +196,7 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Dice.IsTriple, Is.True);
             Assert.That(prep.Dice.ThrownClassAt(0), Is.EqualTo(Classes[2]));
             Assert.That(prep.Dice.CardAt(0).Class, Is.EqualTo(Classes[2]));
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(2), "a triple's tier bonus");
+            Assert.That(prep.BonusLevelsAt(0), Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS));
         }
 
         [Test]
@@ -345,7 +341,7 @@ namespace Autobattler.Run.Tests
         public void AnEchoShowsTheUnitTypeOfAnOwnedUnitAndJoinsAtTheRecruitRankWithoutItsGear()
         {
             PrepState prep = PrepWithDice(Face(FaceKind.Echo), ClassFace(0), ClassFace(1));
-            CatalogEntry owned = TieredCatalog().Find(Classes[2] + "3");
+            CatalogEntry owned = WaveCatalog().Find(Classes[2] + "3");
             Assert.That(prep.AcquireUnit(owned, 5, 0), Is.EqualTo(PrepResult.Ok));
             prep.AddGear(new OwnedGear(RunTestContent.BLADE));
             Assert.That(prep.EquipGear(0, Bench(0)), Is.EqualTo(PrepResult.Ok));
@@ -373,20 +369,16 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void AnEchoPairClaimsOneRankHigherAndAnEchoTripleKeepsItsTierAndTheRoll()
+        public void AnEchoPairClaimsOneLevelHigherAndAnEchoTripleOneLevelAndKeepsTheRoll()
         {
             PrepState pair = PrepWithDice(Face(FaceKind.Echo), Face(FaceKind.Echo), ClassFace(0));
             Assert.That(pair.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
-            Assert.That(pair.ClaimRankAt(0), Is.EqualTo(RecruitRank(pair) + pair.Bonuses.PairRankBonus));
+            Assert.That(pair.ClaimRankAt(0), Is.EqualTo(RecruitRank(pair) + pair.Bonuses.PairBonusLevels));
 
             PrepState triple = PrepWithDice(Face(FaceKind.Echo), Face(FaceKind.Echo), Face(FaceKind.Echo));
             Assert.That(triple.Dice.IsTriple, Is.True);
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(triple.Dice.CardAt(die), Is.SameAs(triple.Dice.BaseCardAt(die)), "an Echo triple changes no tier");
-            }
-
-            Assert.That(triple.ClaimRankAt(0), Is.EqualTo(RecruitRank(triple) + RunRules.DICE_COMBO_RANK_BONUS));
+            Assert.That(triple.BonusLevelsAt(0), Is.EqualTo(RunRules.ECHO_COMBO_BONUS_LEVELS));
+            Assert.That(triple.ClaimRankAt(0), Is.EqualTo(RecruitRank(triple) + RunRules.ECHO_COMBO_BONUS_LEVELS));
             Claim(triple, 0);
             Assert.That(triple.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
         }

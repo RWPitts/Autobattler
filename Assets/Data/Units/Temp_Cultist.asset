@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.cultist.name
   unitClass: 6
   origin: 3
-  cost: 1
+  firstAct: 4
   bodySprite: {fileID: 21300000, guid: 59165a3daa4028f504e5f5ab6a45ab1d, type: 3}
   characterPrefab: {fileID: 9033569892020851328, guid: 0506b7356e5b6cb43b9dec695f571d84, type: 3}
   portraitSprite: {fileID: 21300000, guid: 4601344e3e50b824191ed0b681d58b5b, type: 3}

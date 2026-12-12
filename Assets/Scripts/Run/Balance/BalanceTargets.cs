@@ -3,8 +3,8 @@ using System;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// The targets of the enemy groups: the bands of the ratio of the cheapest winning board's tier points to the
-    /// expected tier points, and the win and draw shares the Dice boards must reach against them (the imperfect board check).
+    /// The targets of the enemy groups: the bands of the ratio of the cheapest winning board's claims to the
+    /// expected claims, and the win and draw shares the Dice boards must reach against them (the imperfect board check).
     /// </summary>
     public static class BalanceTargets
     {

@@ -10,9 +10,9 @@ namespace Autobattler.Run.Tests
     {
         private static readonly RunContent Content = RunTestContent.Create(RunTestPlay.QuietEvent());
 
-        private static PrepState NewDicePrep(int tier = 1, int gold = RICH)
+        private static PrepState NewDicePrep(int firstAct = 1, int gold = RICH)
         {
-            return new PrepState(UniformCatalog(tier), 1, gold);
+            return new PrepState(UniformCatalog(firstAct), 1, gold);
         }
 
         private static RunState NewDiceRun()
@@ -99,7 +99,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void TheLastRollLeavesTheThrowEmpty()
         {
-            PrepState prep = NewDicePrep();
+            PrepState prep = FaceTestSupport.PrepWithFaces(FaceTestSupport.EveryClassFaces());
             int thrown = 0;
             prep.OnDiceThrown += () => thrown++;
 
@@ -236,7 +236,7 @@ namespace Autobattler.Run.Tests
         public void ADieRollsOnlyUnitsOfTheClassItLandedOn()
         {
             var classes = new[] { (UnitClass)0, (UnitClass)1, (UnitClass)2, (UnitClass)3, (UnitClass)4, (UnitClass)5 };
-            var roller = new DiceRoller(TieredCatalog(), classes);
+            var roller = new DiceRoller(WaveCatalog(), classes);
             var die = new RecruitDie(System.Array.ConvertAll(classes, DieFace.Of));
             var random = new SeededRandom(5);
 
@@ -249,24 +249,30 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void ADieFallsBackToTheNearestStockedTierOfItsClass()
+        public void ADieRollsOnlyUnitsInTheActsPoolAndEachOneComesUp()
         {
-            UnitClass onlyPricey = (UnitClass)0;
-            UnitClass onlyCheap = (UnitClass)1;
+            UnitClass twoWaves = (UnitClass)0;
+            UnitClass laterOnly = (UnitClass)1;
             var catalog = new UnitCatalog(new List<CatalogEntry>
             {
-                new CatalogEntry("Pricey", 3, onlyPricey),
-                new CatalogEntry("Cheap", 1, onlyCheap),
+                new CatalogEntry("First", 1, twoWaves),
+                new CatalogEntry("Second", 4, twoWaves),
+                new CatalogEntry("Later", 7, laterOnly),
             });
-            var roller = new DiceRoller(catalog, new[] { onlyPricey, onlyCheap, (UnitClass)2 });
+            var roller = new DiceRoller(catalog, new[] { twoWaves, laterOnly, (UnitClass)2 });
             var random = new SeededRandom(5);
+            var seenInAct4 = new HashSet<string>();
 
-            for (int i = 0; i < 50; i++)
+            for (int i = 0; i < 200; i++)
             {
-                Assert.That(roller.RollUnit(onlyPricey, 1, random).Id, Is.EqualTo("Pricey"));
-                Assert.That(roller.RollUnit(onlyCheap, RunRules.ACT_COUNT, random).Id, Is.EqualTo("Cheap"));
+                Assert.That(roller.RollUnit(twoWaves, 1, random).Id, Is.EqualTo("First"));
+                Assert.That(roller.RollUnit(laterOnly, 6, random), Is.Null);
+                Assert.That(roller.RollUnit(laterOnly, 7, random).Id, Is.EqualTo("Later"));
                 Assert.That(roller.RollUnit((UnitClass)2, RunRules.ACT_COUNT, random), Is.Null);
+                seenInAct4.Add(roller.RollUnit(twoWaves, 4, random).Id);
             }
+
+            Assert.That(seenInAct4, Is.EquivalentTo(new[] { "First", "Second" }));
         }
     }
 }

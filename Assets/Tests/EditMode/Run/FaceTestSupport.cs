@@ -11,7 +11,7 @@ namespace Autobattler.Run.Tests
         public const int SEED = 3;
 
         /// <summary>The run classes of a prep made with <see cref="SEED"/>.</summary>
-        public static IReadOnlyList<UnitClass> Classes { get; } = new PrepState(TieredCatalog(), SEED).Classes;
+        public static IReadOnlyList<UnitClass> Classes { get; } = new PrepState(WaveCatalog(), SEED).Classes;
 
         /// <summary>A Class face of the seed's n-th run class (0 to 5).</summary>
         public static DieFace ClassFace(int rotationIndex)
@@ -25,8 +25,7 @@ namespace Autobattler.Run.Tests
         }
 
         /// <summary>
-        /// A first prep (7 rolls, Act 1, test gear) whose dice show the given faces, die by die, with every Class, Gilded and
-        /// Wild die at its lowest tier, thrown (free) until they do. A die gets its face on all 6 faces, except Gold and Gear, which the limit keeps to
+        /// A first prep (7 rolls, Act 1, test gear) whose dice show the given faces, die by die, thrown (free) until they do. A die gets its face on all 6 faces, except Gold and Gear, which the limit keeps to
         /// <see cref="RunRules.GOLD_GEAR_FACES_PER_DIE"/> faces with Echo faces on the rest.
         /// </summary>
         public static PrepState PrepWithDice(DieFace die0, DieFace die1, DieFace die2)
@@ -54,27 +53,13 @@ namespace Autobattler.Run.Tests
         {
             for (int die = 0; die < wanted.Length; die++)
             {
-                if (!prep.Dice.ThrownFace(die).Equals(wanted[die]) || !AtLowestTier(prep, die))
+                if (!prep.Dice.ThrownFace(die).Equals(wanted[die]))
                 {
                     return false;
                 }
             }
 
             return true;
-        }
-
-        /// <summary>Whether a Class, Gilded or Wild die rolled tier 1 (Act 1 also rolls tier 2); other dice always pass.</summary>
-        private static bool AtLowestTier(PrepState prep, int die)
-        {
-            FaceKind kind = prep.Dice.ThrownFace(die).Kind;
-            CatalogEntry card = prep.Dice.BaseCardAt(die);
-            if (card == null || (kind != FaceKind.Class && kind != FaceKind.Gilded && kind != FaceKind.Wild))
-            {
-                return true;
-            }
-
-            int lowest = kind == FaceKind.Gilded ? Math.Min(1 + RunRules.GILDED_TIER_BONUS, RunRules.TIERS) : 1;
-            return card.Tier == lowest;
         }
 
         /// <summary>18 Class faces: face n of each die the seed's n-th run class.</summary>
@@ -92,7 +77,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A first prep (7 rolls, Act 1, test gear) with these 18 tray faces. Freshly thrown.</summary>
         public static PrepState PrepWithFaces(DieFace[] faces)
         {
-            PrepSaveData data = new PrepState(TieredCatalog(), SEED, RICH, RunTestContent.Gear()).Save();
+            PrepSaveData data = new PrepState(WaveCatalog(), SEED, RICH, RunTestContent.Gear()).Save();
             for (int face = 0; face < DiceTray.FACE_COUNT; face++)
             {
                 data.diceFaces[face] = (int)faces[face].Class;
@@ -102,7 +87,7 @@ namespace Autobattler.Run.Tests
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
             data.throwFaces = new int[RunRules.DICE_COUNT];
             data.throwClasses = new int[RunRules.DICE_COUNT];
-            PrepState prep = PrepState.Restore(TieredCatalog(), data, RunTestContent.Gear());
+            PrepState prep = PrepState.Restore(WaveCatalog(), data, RunTestContent.Gear());
             prep.Dice.Throw(prep.Act);
             return prep;
         }

@@ -19,7 +19,7 @@ namespace Autobattler
         private readonly VisualElement leaderRow;
         private readonly VisualElement captainRow;
         private readonly PickCard[] leaderCards = new PickCard[RunRules.LEADER_OFFERS];
-        private readonly CaptainCard[] captainCards = new CaptainCard[RunRules.CAPTAIN_OFFERS];
+        private readonly CaptainCard[] captainCards = new CaptainCard[RunRules.ROTATION_CLASS_COUNT];
         private readonly ClassPicker bannerClass;
         private readonly RunPicksBar picks;
         private readonly StopFeedback feedback;

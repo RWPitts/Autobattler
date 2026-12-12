@@ -15,7 +15,7 @@ MonoBehaviour:
   nameKey: unit.snake.name
   unitClass: 8
   origin: 0
-  tier: 1
+  firstAct: 1
   bodySprite: {fileID: 21300000, guid: 413d4b750e02a464a8bb845a37178435, type: 3}
   characterPrefab: {fileID: 8390513609176091436, guid: e5d33013ef139df4d80ca3f7bf1badd7, type: 3}
   characterScale: 0.45

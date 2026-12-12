@@ -109,7 +109,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ARunNeedsEveryPoolItDrawsFrom()
         {
-            UnitCatalog units = RunTestContent.TieredUnits();
+            UnitCatalog units = RunTestContent.WaveUnits();
             var events = new EventCatalog(RunTestContent.DefaultEvents());
             var all = new List<EnemyGroup>(RunTestContent.Groups().Groups);
             var withoutBoss = all.FindAll(g => g.Kind != GroupKind.Boss);

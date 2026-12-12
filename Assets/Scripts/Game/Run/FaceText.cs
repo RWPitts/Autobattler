@@ -38,6 +38,8 @@ namespace Autobattler
                     return GameText.Format("dice.face.gold.line", gold, gold + RunRules.GOLD_FACE_COMBO_GOLD);
                 case FaceKind.Gear:
                     return GameText.Format("dice.face.gear.line", RunRules.GEAR_PICK_PIECES);
+                case FaceKind.Gilded:
+                    return GameText.Format("dice.face.gilded.line", RunRules.GILDED_BONUS_LEVELS, RunRules.GILDED_BONUS_LEVELS * RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL);
                 case FaceKind.Training:
                 case FaceKind.BigTraining:
                     int trainXp = bonuses?.TrainXp ?? RunRules.TRAIN_XP;

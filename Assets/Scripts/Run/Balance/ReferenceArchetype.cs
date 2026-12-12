@@ -4,7 +4,7 @@ namespace Autobattler.Run
 {
     /// <summary>
     /// A way of building a board: classes in the order a player recruits them (the first is the front line). A board is built
-    /// from the first catalog unit of each class, and <see cref="PurchasePath"/> lists the boards it grows through as tier points
+    /// from the first unit of each class in the Act's pool, and <see cref="PurchasePath"/> lists the boards it grows through as claims
     /// is added: first one more unit at a time until the board is full, then one training copy per unit, round after round.
     /// </summary>
     public sealed class ReferenceArchetype
@@ -17,9 +17,9 @@ namespace Autobattler.Run
             new ReferenceArchetype("Front line + damage", UnitClass.Paladin, UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Rogue, UnitClass.Warlock, UnitClass.Cleric),
             new ReferenceArchetype("Caster-heavy", UnitClass.Paladin, UnitClass.Wizard, UnitClass.Warlock, UnitClass.Druid, UnitClass.Cleric, UnitClass.Ranger),
             new ReferenceArchetype("Mixed", UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Cleric, UnitClass.Rogue, UnitClass.Wizard, UnitClass.Paladin),
-            new ReferenceArchetype("1-gold core", UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Warlock, UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Warlock),
+            new ReferenceArchetype("Damage trio", UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Warlock, UnitClass.Barbarian, UnitClass.Ranger, UnitClass.Warlock),
             new ReferenceArchetype("Bruisers", UnitClass.Barbarian, UnitClass.Paladin, UnitClass.Barbarian, UnitClass.Rogue, UnitClass.Barbarian, UnitClass.Ranger),
-            new ReferenceArchetype("2 and 3 gold", UnitClass.Paladin, UnitClass.Rogue, UnitClass.Wizard, UnitClass.Druid, UnitClass.Cleric, UnitClass.Paladin),
+            new ReferenceArchetype("Paladin, Rogue and Wizard", UnitClass.Paladin, UnitClass.Rogue, UnitClass.Wizard, UnitClass.Druid, UnitClass.Cleric, UnitClass.Paladin),
         };
 
         private readonly UnitClass[] classes;
@@ -43,7 +43,7 @@ namespace Autobattler.Run
             var entries = new List<CatalogEntry>();
             foreach (UnitClass unitClass in classes)
             {
-                CatalogEntry entry = FirstOfClass(catalog, unitClass);
+                CatalogEntry entry = FirstInPool(catalog, unitClass);
                 if (entry != null && entries.Count < boardSize)
                 {
                     entries.Add(entry);
@@ -66,13 +66,13 @@ namespace Autobattler.Run
             }
         }
 
-        /// <summary>The strongest board on the purchase path worth at most <paramref name="tierPoints"/>: the board a player who put them all into this archetype has. Null when even the first board is worth more.</summary>
-        public BoardUnit[] BoardWithin(UnitCatalog catalog, int boardSize, int fightXp, int tierPoints)
+        /// <summary>The strongest board on the purchase path worth at most <paramref name="claims"/>: the board a player who put them all into this archetype has. Null when even the first board is worth more.</summary>
+        public BoardUnit[] BoardWithin(UnitCatalog catalog, int boardSize, int fightXp, int claims)
         {
             BoardUnit[] best = null;
             foreach (BoardUnit[] board in PurchasePath(catalog, boardSize, fightXp))
             {
-                if (new ReferenceWin(this, board).TierPoints > tierPoints)
+                if (new ReferenceWin(this, board).Claims > claims)
                 {
                     break;
                 }
@@ -83,11 +83,11 @@ namespace Autobattler.Run
             return best;
         }
 
-        private static CatalogEntry FirstOfClass(UnitCatalog catalog, UnitClass unitClass)
+        private static CatalogEntry FirstInPool(UnitCatalog catalog, UnitClass unitClass)
         {
             foreach (CatalogEntry entry in catalog.Entries)
             {
-                if (entry.Class == unitClass)
+                if (entry.Class == unitClass && entry.IsInPool(RunRules.CURRENT_ACT))
                 {
                     return entry;
                 }

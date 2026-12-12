@@ -6,7 +6,7 @@ using static Autobattler.Run.Tests.RunTestSupport;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>Dice that pay: holding dice for a rethrow, pairs claiming a rank higher, and triples one tier higher that keep the roll.</summary>
+    /// <summary>Dice that pay: holding dice for a rethrow, pairs and triples claiming with bonus levels, and triples that keep the roll.</summary>
     public class DiceComboTests
     {
         private const int SEED = 3;
@@ -27,7 +27,7 @@ namespace Autobattler.Run.Tests
         /// <summary>A first prep (7 rolls, party level 1) whose tray faces are all Class faces of the given rotation classes, freshly thrown with them.</summary>
         private static PrepState PrepWithFaces(int[] rotationIndexOfFace, UnitCatalog catalog = null)
         {
-            PrepSaveData data = new PrepState(TieredCatalog(), SEED, RICH).Save();
+            PrepSaveData data = new PrepState(WaveCatalog(), SEED, RICH).Save();
             for (int face = 0; face < DiceTray.FACE_COUNT; face++)
             {
                 data.diceFaces[face] = data.classes[rotationIndexOfFace[face]];
@@ -36,7 +36,7 @@ namespace Autobattler.Run.Tests
 
             data.throwCards = new[] { string.Empty, string.Empty, string.Empty };
             data.throwFaces = new int[RunRules.DICE_COUNT];
-            PrepState prep = PrepState.Restore(catalog ?? TieredCatalog(), data);
+            PrepState prep = PrepState.Restore(catalog ?? WaveCatalog(), data);
             prep.Dice.Throw(prep.Act);
             return prep;
         }
@@ -108,7 +108,7 @@ namespace Autobattler.Run.Tests
         [Test]
         public void ADieWithoutAUnitCannotBeHeld()
         {
-            var classes = new PrepState(TieredCatalog(), SEED).Classes;
+            var classes = new PrepState(WaveCatalog(), SEED).Classes;
             var catalog = new UnitCatalog(new List<CatalogEntry> { new CatalogEntry("Only", 1, classes[1]) });
             PrepState prep = PrepWithFaces(DieClasses(0, 1, 1), catalog);
             Assert.That(prep.Dice.CardAt(0), Is.Null);
@@ -219,7 +219,7 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
-        public void APairClaimsOneRankHigherAndTheOddDieTheRecruitRank()
+        public void APairClaimsOneLevelHigherAndTheOddDieTheRecruitLevel()
         {
             PrepState prep = PairPrep();
             Assert.That(prep.Dice.ComboAt(0), Is.EqualTo(DiceCombo.Pair));
@@ -230,37 +230,15 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.ClaimFace(1), Is.EqualTo(PrepResult.Ok));
             Assert.That(prep.ClaimFace(2), Is.EqualTo(PrepResult.Ok));
 
-            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(recruitRank + RunRules.DICE_COMBO_RANK_BONUS));
+            Assert.That(prep.Roster.Get(Bench(0)).Rank, Is.EqualTo(recruitRank + RunRules.PAIR_BONUS_LEVELS));
+            Assert.That(prep.Roster.Get(Bench(0)).BonusLevels, Is.EqualTo(RunRules.PAIR_BONUS_LEVELS));
             Assert.That(prep.Roster.Get(Bench(1)).Rank, Is.EqualTo(recruitRank));
+            Assert.That(prep.Roster.Get(Bench(1)).BonusLevels, Is.EqualTo(0));
             Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS - 2), "a pair's claim uses its roll");
         }
 
         [Test]
-        public void ATripleShowsEveryUnitOneTierHigher()
-        {
-            PrepState prep = TriplePrep();
-
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(prep.Dice.ComboAt(die), Is.EqualTo(DiceCombo.Triple));
-                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(prep.Dice.BaseCardAt(die).Tier + RunRules.DICE_TRIPLE_TIER_BONUS), "Act 1 rolls tiers 1 and 2 only");
-                Assert.That(prep.Dice.CardAt(die).Class, Is.EqualTo(prep.Classes[0]));
-            }
-        }
-
-        [Test]
-        public void ATripleOfTopTierUnitsStaysAtTheTopTier()
-        {
-            PrepState prep = TriplePrep(UniformCatalog(RunRules.TIERS));
-
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(RunRules.TIERS));
-            }
-        }
-
-        [Test]
-        public void ATripleClaimJoinsOneRankHigherKeepsTheRollAndThrowsAllAgain()
+        public void ATripleClaimJoinsTwoLevelsHigherKeepsTheRollAndThrowsAllAgain()
         {
             PrepState prep = TriplePrep();
             CatalogEntry claimed = prep.Dice.CardAt(1);
@@ -272,13 +250,14 @@ namespace Autobattler.Run.Tests
 
             OwnedUnit unit = prep.Roster.Get(Bench(0));
             Assert.That(unit.Entry, Is.SameAs(claimed));
-            Assert.That(unit.Rank, Is.EqualTo(RecruitRank(prep) + RunRules.DICE_COMBO_RANK_BONUS));
+            Assert.That(unit.Rank, Is.EqualTo(RecruitRank(prep) + RunRules.TRIPLE_BONUS_LEVELS));
+            Assert.That(unit.BonusLevels, Is.EqualTo(RunRules.TRIPLE_BONUS_LEVELS));
             Assert.That(prep.Dice.RollsLeft, Is.EqualTo(RunRules.DICE_FIRST_PREP_ROLLS));
             Assert.That(events, Is.EqualTo(new[] { "claimed 1", "thrown" }));
         }
 
         [Test]
-        public void ARethrowThatMakesATripleUpgradesTheHeldDiceAndLetsGoOfThem()
+        public void ARethrowThatMakesATripleLetsGoOfTheHeldDice()
         {
             // Dice 0 and 1 always show class 0; die 2 shows class 0 on half its faces.
             int[] faces = DieClasses(0, 0, 1);
@@ -288,14 +267,13 @@ namespace Autobattler.Run.Tests
             }
 
             PrepState prep = PrepWithFaces(faces);
-            for (int attempt = 0; attempt < 1000 && (prep.Dice.IsTriple || prep.Dice.CardAt(0).Tier != 1 || prep.Dice.CardAt(1).Tier != 1); attempt++)
+            for (int attempt = 0; attempt < 1000 && prep.Dice.IsTriple; attempt++)
             {
                 prep.Dice.Throw(prep.Act);
             }
 
             Lock(prep, 0);
             Lock(prep, 1);
-            Assert.That(prep.Dice.CardAt(0).Tier, Is.EqualTo(1));
 
             for (int rethrow = 0; rethrow < 50 && !prep.Dice.IsTriple; rethrow++)
             {
@@ -306,7 +284,6 @@ namespace Autobattler.Run.Tests
             for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
                 Assert.That(prep.Dice.IsLocked(die), Is.False);
-                Assert.That(prep.Dice.CardAt(die).Tier, Is.EqualTo(prep.Dice.BaseCardAt(die).Tier + RunRules.DICE_TRIPLE_TIER_BONUS));
             }
         }
 
@@ -317,7 +294,7 @@ namespace Autobattler.Run.Tests
             Lock(prep, 0);
             string json = JsonUtility.ToJson(prep.Save());
 
-            PrepState restored = PrepState.Restore(TieredCatalog(), JsonUtility.FromJson<PrepSaveData>(json));
+            PrepState restored = PrepState.Restore(WaveCatalog(), JsonUtility.FromJson<PrepSaveData>(json));
 
             Assert.That(restored.Dice.IsLocked(0), Is.False);
             Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)));
@@ -329,44 +306,10 @@ namespace Autobattler.Run.Tests
             PrepState prep = TriplePrep();
             string json = JsonUtility.ToJson(prep.Save());
 
-            PrepState restored = PrepState.Restore(TieredCatalog(), JsonUtility.FromJson<PrepSaveData>(json));
+            PrepState restored = PrepState.Restore(WaveCatalog(), JsonUtility.FromJson<PrepSaveData>(json));
 
             Assert.That(restored.Dice.IsTriple, Is.True);
             Assert.That(DiceText(restored), Is.EqualTo(DiceText(prep)));
-        }
-
-        [Test]
-        public void WithoutATripleTheBaseUnitIsTheUnitShown()
-        {
-            PrepState prep = PairPrep();
-
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(prep.Dice.BaseCardAt(die), Is.SameAs(prep.Dice.CardAt(die)));
-            }
-        }
-
-        [Test]
-        public void ATriplesBaseUnitsAreOneTierLowerOfTheSameClass()
-        {
-            PrepState prep = TriplePrep();
-
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(prep.Dice.BaseCardAt(die).Class, Is.EqualTo(prep.Dice.CardAt(die).Class));
-                Assert.That(prep.Dice.BaseCardAt(die).Tier, Is.EqualTo(prep.Dice.CardAt(die).Tier - 1));
-            }
-        }
-
-        [Test]
-        public void ATripleOfTopTierUnitsHasTopTierBaseUnits()
-        {
-            PrepState prep = TriplePrep(UniformCatalog(RunRules.TIERS));
-
-            for (int die = 0; die < RunRules.DICE_COUNT; die++)
-            {
-                Assert.That(prep.Dice.BaseCardAt(die).Tier, Is.EqualTo(RunRules.TIERS));
-            }
         }
 
         [Test]

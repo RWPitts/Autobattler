@@ -4,13 +4,12 @@ using Autobattler.Simulation;
 namespace Autobattler.Run
 {
     /// <summary>
-    /// Rolls for the Recruit dice: a face uniformly, then a tier by the Act's dice odds and a unit uniformly
-    /// from the catalog units of the face's class at that tier. A tier the class has no units in falls back to the
-    /// nearest stocked tier of that class, cheaper first.
+    /// Rolls for the Recruit dice: a face uniformly, then a unit uniformly from the catalog units of the face's class in
+    /// the Act's pool (<see cref="CatalogEntry.IsInPool"/>).
     /// </summary>
     internal sealed class DiceRoller
     {
-        private readonly Dictionary<UnitClass, List<CatalogEntry>[]> unitsByClass = new Dictionary<UnitClass, List<CatalogEntry>[]>();
+        private readonly Dictionary<UnitClass, List<CatalogEntry>> unitsByClass = new Dictionary<UnitClass, List<CatalogEntry>>();
         private readonly List<UnitClass> classes;
 
         public DiceRoller(UnitCatalog catalog, IEnumerable<UnitClass> classes)
@@ -18,20 +17,14 @@ namespace Autobattler.Run
             this.classes = new List<UnitClass>(classes);
             foreach (UnitClass unitClass in this.classes)
             {
-                var tiers = new List<CatalogEntry>[RunRules.TIERS];
-                for (int tier = 0; tier < tiers.Length; tier++)
-                {
-                    tiers[tier] = new List<CatalogEntry>();
-                }
-
-                unitsByClass[unitClass] = tiers;
+                unitsByClass[unitClass] = new List<CatalogEntry>();
             }
 
             foreach (CatalogEntry entry in catalog.Entries)
             {
-                if (unitsByClass.TryGetValue(entry.Class, out List<CatalogEntry>[] tiers))
+                if (unitsByClass.TryGetValue(entry.Class, out List<CatalogEntry> units))
                 {
-                    tiers[entry.Tier - 1].Add(entry);
+                    units.Add(entry);
                 }
             }
         }
@@ -48,50 +41,31 @@ namespace Autobattler.Run
             return classes[random.NextInt(classes.Count)];
         }
 
-        /// <summary>
-        /// A unit of a class at a tier rolled by the Act's dice odds, raised by <paramref name="tierBonus"/> (a
-        /// Gilded face) up to the top tier; null when the class has no units.
-        /// </summary>
-        public CatalogEntry RollUnit(UnitClass unitClass, int act, SeededRandom random, int tierBonus = 0)
+        /// <summary>A unit of a class from the Act's pool, each equally likely; null when the class has none.</summary>
+        public CatalogEntry RollUnit(UnitClass unitClass, int act, SeededRandom random)
         {
-            int roll = random.NextInt(RunRules.PERCENT);
-            int tier = 0;
-            while (tier < RunRules.TIERS - 1 && roll >= RunRules.DiceOddsPercent(act, tier + 1))
-            {
-                roll -= RunRules.DiceOddsPercent(act, tier + 1);
-                tier++;
-            }
-
-            return DrawAtTier(unitClass, System.Math.Min(tier + 1 + tierBonus, RunRules.TIERS), random);
-        }
-
-        /// <summary>A unit of a class at a tier (1 to 3), or at the nearest stocked tier; null when the class has no units.</summary>
-        public CatalogEntry DrawAtTier(UnitClass unitClass, int tier, SeededRandom random)
-        {
-            if (!unitsByClass.TryGetValue(unitClass, out List<CatalogEntry>[] tiers))
+            if (!unitsByClass.TryGetValue(unitClass, out List<CatalogEntry> units))
             {
                 return null;
             }
 
-            List<CatalogEntry> units = NearestStockedTier(tiers, tier - 1);
-            return units == null ? null : units[random.NextInt(units.Count)];
-        }
-
-        private static List<CatalogEntry> NearestStockedTier(List<CatalogEntry>[] tiers, int tier)
-        {
-            for (int cheaper = tier; cheaper >= 0; cheaper--)
+            int inPool = 0;
+            foreach (CatalogEntry unit in units)
             {
-                if (tiers[cheaper].Count > 0)
-                {
-                    return tiers[cheaper];
-                }
+                inPool += unit.IsInPool(act) ? 1 : 0;
             }
 
-            for (int pricier = tier + 1; pricier < tiers.Length; pricier++)
+            if (inPool == 0)
             {
-                if (tiers[pricier].Count > 0)
+                return null;
+            }
+
+            int pick = random.NextInt(inPool);
+            foreach (CatalogEntry unit in units)
+            {
+                if (unit.IsInPool(act) && pick-- == 0)
                 {
-                    return tiers[pricier];
+                    return unit;
                 }
             }
 

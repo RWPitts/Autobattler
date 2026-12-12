@@ -32,8 +32,8 @@ namespace Autobattler.Run
         /// <summary>The training copies recruited for the unit on top of the unit itself.</summary>
         public int Copies { get; }
 
-        /// <summary>What the unit stands for: its tier for the unit and again for every training copy.</summary>
-        public int TierPoints => Entry.Tier * (1 + Copies);
+        /// <summary>The claims the unit took: one for the unit and one for every training copy.</summary>
+        public int Claims => 1 + Copies;
 
         /// <summary>A unit that joined at the Act's starting level, earned some XP in fights and was trained with copies: its rank follows from all of that XP.</summary>
         public static BoardUnit Trained(CatalogEntry entry, int copies, int fightXp)

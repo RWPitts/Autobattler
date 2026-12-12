@@ -219,7 +219,7 @@ namespace Autobattler.Run
 
         /// <summary>
         /// Trains the unit in <paramref name="target"/> with the copy in <paramref name="copy"/> (any unit of the same
-        /// class in another slot): the target gains the training XP plus everything the copy stood for, and the copy is
+        /// class in another slot): the target gains the training XP (raised by the copy's bonus levels) plus the XP the copy earned in fights, and the copy is
         /// used up. The target keeps its own promotion branch; one of the same kind with none takes the copy's. It keeps the
         /// higher gear slot count of the two (the copy's gear is the prep state's to put away).
         /// </summary>
@@ -273,7 +273,7 @@ namespace Autobattler.Run
                 return PrepResult.MaxRank;
             }
 
-            int gained = bonuses.TrainXp * RunRules.ActXpScale(RunRules.CURRENT_ACT) + source.EarnedXp;
+            int gained = RunRules.CopyTrainingXp(bonuses.TrainXp, source.BonusLevels, RunRules.CURRENT_ACT) + source.EarnedXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
             bool unlocksPick = UnlocksPick(PicksAfterTraining(source, trained, rankAfter), trained, rankAfter);
             info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPick);
