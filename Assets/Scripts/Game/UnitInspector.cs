@@ -7,14 +7,17 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The small panel on the right that describes a unit at its level ("Level N"): stats, its ability (its move) in one line, an XP bar for a unit the player owns, its gear during prep, and a note.
+    /// The small panel on the right that describes a unit at its level ("Level N"): stats, its ability (its move) in one line, its class rule and level-11 upgrade, an XP bar for a unit the player owns, its gear during prep, and a note.
     /// It shows whatever <see cref="InspectionController"/> hands it, and offers a Release button only for the player's own
     /// selected unit.
     /// </summary>
     public sealed class UnitInspector
     {
         private const string ENEMY_NOTE_CLASS = "inspector-note--enemy";
+        private const string UPGRADE_OFF_CLASS = "inspector-rule-upgrade--off";
         private const float ROW_GAP = 6f;
+        private const float SIDE_GAP = 12f;
+        private const float SCREEN_MARGIN = 8f;
 
         private readonly VisualElement panel;
         private readonly VisualElement icon;
@@ -32,6 +35,10 @@ namespace Autobattler
         private readonly Label magicResistValue;
         private readonly Label abilityNameLabel;
         private readonly Label abilityLabel;
+        private readonly VisualElement ruleBlock;
+        private readonly Label ruleTitleLabel;
+        private readonly Label ruleBaseLabel;
+        private readonly Label ruleUpgradeLabel;
         private readonly Label noteLabel;
         private readonly Label hintLabel;
         private readonly Label capstoneLabel;
@@ -40,6 +47,7 @@ namespace Autobattler
         private readonly Button retrainButton;
         private readonly VisualElement gearRow;
         private readonly InspectorGear gear;
+        private Rect? anchorRow;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
         /// <param name="openPromotion">Opens the promotion choice for a unit, from the Promote button.</param>
@@ -90,6 +98,10 @@ namespace Autobattler
             magicResistValue = panel.Q<Label>("inspector-magic-resist");
             abilityNameLabel = panel.Q<Label>("inspector-ability-name");
             abilityLabel = panel.Q<Label>("inspector-ability");
+            ruleBlock = panel.Q("inspector-rule");
+            ruleTitleLabel = panel.Q<Label>("inspector-rule-title");
+            ruleBaseLabel = panel.Q<Label>("inspector-rule-base");
+            ruleUpgradeLabel = panel.Q<Label>("inspector-rule-upgrade");
             noteLabel = panel.Q<Label>("inspector-note");
             hintLabel = panel.Q<Label>("inspector-hint");
             capstoneLabel = panel.Q<Label>("inspector-capstone");
@@ -105,12 +117,14 @@ namespace Autobattler
             promoteButton.text = GameText.Get("promotion.ui.promote");
             retrainButton = panel.Q<Button>("inspector-retrain");
             gearRow = panel.Q("inspector-gear");
+            panel.RegisterCallback<GeometryChangedEvent>(_ => Place());
         }
 
         /// <summary>
         /// Places the card over the unit list just under a hovered row (just over it in the lower half of the screen) and
         /// lets the pointer pass through it, so the rows under the card still answer the pointer; null puts the card back
-        /// in its own place, where it can be clicked.
+        /// in its own place, where it can be clicked. A card that would run off the screen there goes to the left of the list
+        /// instead, and any card too tall for its place is moved up until its bottom is on the screen.
         /// </summary>
         public void PlaceBesideRow(Rect? row)
         {
@@ -128,24 +142,73 @@ namespace Autobattler
                 }
             }
 
-            if (!row.HasValue)
+            anchorRow = row;
+            Place();
+        }
+
+        private void Place()
+        {
+            if (panel.parent == null)
             {
-                panel.style.top = StyleKeyword.Null;
-                panel.style.bottom = StyleKeyword.Null;
                 return;
             }
 
             float screenHeight = panel.parent.layout.height;
-            if (row.Value.center.y < screenHeight * 0.5f)
+            float height = panel.layout.height;
+            if (!anchorRow.HasValue)
             {
-                panel.style.top = row.Value.yMax + ROW_GAP;
+                panel.style.top = StyleKeyword.Null;
+                panel.style.bottom = StyleKeyword.Null;
+                panel.style.right = StyleKeyword.Null;
+                ShiftIntoScreen(screenHeight, height);
+                return;
+            }
+
+            panel.style.translate = StyleKeyword.Null;
+            Rect row = anchorRow.Value;
+            float underTop = row.yMax + ROW_GAP;
+            float overBottom = row.yMin - ROW_GAP;
+            bool fitsUnder = underTop + height <= screenHeight - SCREEN_MARGIN;
+            bool fitsOver = overBottom - height >= SCREEN_MARGIN;
+            bool preferUnder = row.center.y < screenHeight * 0.5f;
+            if (preferUnder ? fitsUnder : fitsOver)
+            {
+                PlaceUnder(preferUnder, underTop, screenHeight - overBottom);
+            }
+            else if (preferUnder ? fitsOver : fitsUnder)
+            {
+                PlaceUnder(!preferUnder, underTop, screenHeight - overBottom);
+            }
+            else
+            {
+                panel.style.right = panel.parent.layout.width - row.xMin + SIDE_GAP;
+                panel.style.bottom = StyleKeyword.Auto;
+                panel.style.top = Mathf.Clamp(row.y, SCREEN_MARGIN, Mathf.Max(SCREEN_MARGIN, screenHeight - SCREEN_MARGIN - height));
+            }
+        }
+
+        private void PlaceUnder(bool isUnder, float underTop, float overBottomOffset)
+        {
+            panel.style.right = StyleKeyword.Null;
+            if (isUnder)
+            {
+                panel.style.top = underTop;
                 panel.style.bottom = StyleKeyword.Null;
             }
             else
             {
                 panel.style.top = StyleKeyword.Auto;
-                panel.style.bottom = screenHeight - row.Value.yMin + ROW_GAP;
+                panel.style.bottom = overBottomOffset;
             }
+        }
+
+        /// <summary>Moves the card up (by a translation, which doesn't touch the layout) so its bottom is on the screen; its top stays on the screen too.</summary>
+        private void ShiftIntoScreen(float screenHeight, float height)
+        {
+            float top = panel.layout.y;
+            float overflow = top + height - (screenHeight - SCREEN_MARGIN);
+            float shift = overflow > 0f ? -Mathf.Min(overflow, Mathf.Max(0f, top - SCREEN_MARGIN)) : 0f;
+            panel.style.translate = new Translate(0f, shift);
         }
 
         /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>
@@ -171,7 +234,7 @@ namespace Autobattler
             hpValue.text = SimulationRules.ScaleByRank(definition.MaxHp, rank).ToString();
             string damageType = GameText.Get(definition.AttackDamageType == DamageType.Magic ? "damage.magic" : "damage.physical");
             attackValue.text = GameText.Format("inspector.attack_value", SimulationRules.ScaleByRank(definition.AttackDamage, rank), damageType);
-            rangeValue.text = definition.AttackRange.ToString();
+            rangeValue.text = ClassRuleText.RangeOf(definition, rank, unit.IsGrown).ToString();
             armorValue.text = definition.Armor.ToString();
             magicResistValue.text = definition.MagicResist.ToString();
 
@@ -180,6 +243,7 @@ namespace Autobattler
             abilityNameLabel.text = hasMove ? GameText.Get(moveNameKey) : string.Empty;
             abilityNameLabel.style.display = hasMove ? DisplayStyle.Flex : DisplayStyle.None;
             abilityLabel.text = AbilitySummary.Build(definition, rank, GameText.Get);
+            ShowClassRule(unit);
 
             gear?.Show(unit);
             noteLabel.text = unit.Note;
@@ -194,6 +258,23 @@ namespace Autobattler
             releaseButton.text = ReleaseText.Of(unit.ReleaseRefund);
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;
             ShowRetrain(unit.RetrainCheck);
+        }
+
+        /// <summary>The class rule block: the rule and its level-11 upgrade, the upgrade greyed below that level. Hidden for a unit with no class rule.</summary>
+        private void ShowClassRule(InspectorSubject unit)
+        {
+            bool hasRule = ClassRuleText.HasRule(unit.Definition, unit.IsGrown);
+            ruleBlock.style.display = hasRule ? DisplayStyle.Flex : DisplayStyle.None;
+            if (!hasRule)
+            {
+                return;
+            }
+
+            var unitClass = (UnitClass)unit.Definition.ClassId;
+            ruleTitleLabel.text = ClassRuleText.Title(unitClass);
+            ruleBaseLabel.text = ClassRuleText.BaseLine(unitClass);
+            ruleUpgradeLabel.text = ClassRuleText.UpgradeLine(unitClass, unit.Rank);
+            ruleUpgradeLabel.EnableInClassList(UPGRADE_OFF_CLASS, !ClassRuleText.IsUpgradeOn(unit.Rank));
         }
 
         /// <summary>Retrain, with the boon on a promoted unit: pressable, or greyed with the reason it can't be used now.</summary>

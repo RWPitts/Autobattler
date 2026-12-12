@@ -39,6 +39,11 @@
         <ui:VisualElement name="inspector-gear-lines" class="inspector-gear-lines" picking-mode="Ignore" />
         <ui:Label name="inspector-ability-name" class="inspector-ability-name" picking-mode="Ignore" />
         <ui:Label name="inspector-ability" class="inspector-ability" picking-mode="Ignore" />
+        <ui:VisualElement name="inspector-rule" class="inspector-rule" picking-mode="Ignore">
+            <ui:Label name="inspector-rule-title" class="inspector-rule-title" picking-mode="Ignore" />
+            <ui:Label name="inspector-rule-base" class="inspector-ability" picking-mode="Ignore" />
+            <ui:Label name="inspector-rule-upgrade" class="inspector-ability inspector-rule-upgrade" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:Label name="inspector-note" class="inspector-note" picking-mode="Ignore" />
         <ui:Label name="inspector-hint" class="inspector-hint" picking-mode="Ignore" />
         <ui:Label name="inspector-capstone" class="inspector-hint" picking-mode="Ignore" />

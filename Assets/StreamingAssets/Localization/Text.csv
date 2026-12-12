@@ -843,6 +843,24 @@ trait.feyborn.full,That attacker is Charmed (can't attack or cast) for {0} s
 trait.hollow.small,They heal {0}% of max HP whenever any unit falls
 trait.hollow.full,"Below half HP, Hollow units take {0}% less damage"
 trait.name_join,"{0}, {1}"
+class_rule.title,{0} rule
+class_rule.upgrade,Level {0}: {1}
+class_rule.paladin.base,Starts the fight with a shield of {0}% of its max HP
+class_rule.paladin.upgrade,The ally right behind it gets a shield of {0}% of that ally's max HP
+class_rule.cleric.base,Its move's overhealing becomes a shield on the healed ally
+class_rule.cleric.upgrade,The overhealing also heals the next most-hurt ally
+class_rule.druid.base,"When it falls, it leaves a thornbush with {0}% of its max HP"
+class_rule.druid.upgrade,The thornbush has Thorns ({0})
+class_rule.wizard.base,Starts the fight with {0} mana
+class_rule.wizard.upgrade,Each cast gives {0} mana to the nearest ally with a mana bar
+class_rule.ranger.base,Its hits deal {0}% more per cell of distance beyond 1
+class_rule.ranger.upgrade,+{0} range
+class_rule.warlock.base,Its move Curses its target for {0} s (hits on it deal {1}% more)
+class_rule.warlock.upgrade,"When a unit it Cursed falls, the nearest ally of that unit is Cursed"
+class_rule.barbarian.base,Its hits deal {0}% more per enemy next to it (up to {1})
+class_rule.barbarian.upgrade,Hits on it deal {0}% less per enemy next to it (up to {1})
+class_rule.rogue.base,Its first attack on each new target crits
+class_rule.rogue.upgrade,"After a killing blow, Stealth for {0} s: no enemy targets it"
 leader.drillmaster.name,Drillmaster
 leader.drillmaster.line,"Each promotion pick comes 2 levels early: at levels {0}, {1} and {2}"
 leader.captain.name,Captain
@@ -935,7 +953,7 @@ capstone.bloodlust.line,Each enemy that falls next to it makes its hits deal 10%
 capstone.rampage.name,Rampage
 capstone.rampage.line,Its basic attacks hit every enemy next to it.
 capstone.shadow_step.name,Shadow Step
-capstone.shadow_step.line,"After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue trait makes it crit)."
+capstone.shadow_step.line,"After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue rule makes it crit)."
 capstone.challenge.name,Challenge
 capstone.challenge.line,"At the start of the fight, and each time a shield on it breaks, enemies within 2 cells must attack it for 3 s."
 capstone.snares.name,Snares
@@ -943,8 +961,8 @@ capstone.snares.line,"At the start of the fight it sets a trap on 2 empty cells 
 capstone.assassins_edge.name,Assassin's Edge
 capstone.assassins_edge.line,"Its hits ignore shields and Guard, and an enemy it brings to 0 HP can't be saved (Hold On, Death Ward, Undying Rage, Last Stand)."
 capstone.regrowth.name,Regrowth
-capstone.regrowth.line,"When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight."
+capstone.regrowth.line,"If the thornbush it leaves still stands after 5 s, the Druid grows back from it at half HP. Once a fight."
 capstone.dominate.name,Dominate
 capstone.dominate.line,"Each time its move fires, its target fights for your side for 2 s (bosses 1 s)."
 capstone.curse_link.name,Curse Link
-capstone.curse_link.line,"Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy."
+capstone.curse_link.line,"Its attacks also Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy."

@@ -12,8 +12,9 @@ namespace Autobattler
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null, string capstone = null)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null, string capstone = null, bool isGrown = false)
         {
+            IsGrown = isGrown;
             Capstone = capstone;
             RetrainCheck = retrainCheck;
             GearSlot = gearSlot;
@@ -33,6 +34,10 @@ namespace Autobattler
         }
 
         public UnitDefinition Definition { get; }
+
+        /// <summary>Whether the unit was grown in the fight (a treant, a thornbush): it carries no class rule, whatever its definition's class.</summary>
+        public bool IsGrown { get; }
+
         public int Rank { get; }
         public Sprite Sprite { get; }
         public Color Tint { get; }
@@ -118,10 +123,10 @@ namespace Autobattler
             return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.enemy"), true, false);
         }
 
-        /// <summary>A unit of the fight on screen (either team), read-only.</summary>
-        public static InspectorSubject FightUnit(UnitDefinition definition, int rank, Sprite sprite, Color tint, bool isEnemy)
+        /// <summary>A unit of the fight on screen (either team), read-only. <paramref name="isGrown"/>: it was grown in the fight, so it has no class rule.</summary>
+        public static InspectorSubject FightUnit(UnitDefinition definition, int rank, Sprite sprite, Color tint, bool isEnemy, bool isGrown)
         {
-            return new InspectorSubject(definition, rank, sprite, tint, GameText.Get(isEnemy ? "inspector.enemy" : "inspector.yours"), isEnemy, false);
+            return new InspectorSubject(definition, rank, sprite, tint, GameText.Get(isEnemy ? "inspector.enemy" : "inspector.yours"), isEnemy, false, isGrown: isGrown);
         }
 
         /// <summary>What training an owned class-mate with the new unit would give, or null when the player owns none.</summary>

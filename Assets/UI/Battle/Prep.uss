@@ -667,7 +667,7 @@
 .inspector-header {
     flex-direction: row;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
 }
 
 .inspector-icon {
@@ -700,7 +700,7 @@
 
 .inspector-xp {
     height: 28px;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
     justify-content: center;
     background-color: var(--cream-2);
     border-width: 2px;
@@ -728,7 +728,7 @@
 .stat-row {
     flex-direction: row;
     justify-content: space-between;
-    height: 34px;
+    height: 32px;
     align-items: center;
 }
 
@@ -744,7 +744,7 @@
 }
 
 .inspector-ability-name {
-    margin-top: 10px;
+    margin-top: 6px;
     font-size: 24px;
     color: rgb(40, 110, 190);
     -unity-font-definition: var(--font-strong);
@@ -756,8 +756,28 @@
     white-space: normal;
 }
 
+/* The class rule block: the rule, then its level-11 upgrade, greyed until the unit reaches that level */
+
+.inspector-rule {
+    margin-top: 6px;
+}
+
+.inspector-rule-title {
+    font-size: 24px;
+    color: var(--gold-ink);
+    -unity-font-definition: var(--font-strong);
+}
+
+.inspector-rule-upgrade {
+    margin-top: 2px;
+}
+
+.inspector-rule-upgrade--off {
+    opacity: 0.5;
+}
+
 .inspector-note {
-    margin-top: 10px;
+    margin-top: 6px;
     font-size: 24px;
     color: var(--gold-ink);
     -unity-font-definition: var(--font-strong);

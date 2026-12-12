@@ -1444,7 +1444,8 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   rules are not on the strip: they sit on each unit's card (item 157).
 - **The road on the card (item 162):** the unit inspector shows the whole ladder from level 1 as nodes with their
   levels: the ones reached are lit and the rest locked (5, 8, 11, 14, 17, 20, 23 and 26). Hovering a locked pick (5, 14,
-  20, 23 or 26) shows both of its options. The class rule and its level-11 upgrade are on the card from the start. A level
+  20, 23 or 26) shows both of its options. The class rule and its level-11 upgrade are on the card from the start: the rule's line, then the upgrade's line greyed
+  as "Level 11: ..." until the unit reaches level 11. A level
   between two nodes gives no reward: the level badge pops with the stat gain shown.
 
 ### 4.2 Online battle modal / hub (OnlineBattleModal)
@@ -1718,7 +1719,7 @@ own yes; balance tests stay `[Explicit]` until QA.
      its class from the current Act's pool; pairs, triples and Gilded give bonus levels or a training bonus (item 158);
      Captain, Steady Hand and Twinbinder reworded (item 159); the Balance Report on levels only. Tests: the pools by
      Act, each bonus form and the stacks, the origin pairs a rotation keeps, and the save.
-   - **5p.2 Class rules** (2 hand-offs: **A**, the engine, is built; **B**, the card, is still to do): the 8 class traits
+   - **5p.2 Class rules** (2 hand-offs, both built: **A**, the engine; **B**, the card): the 8 class traits
      become always-on class rules on every unit of the class (enemies too), each copy for itself, each with its upgrade
      from level 11. **A (built):** `BattleState.HasClassRule` and `HasClassUpgrade` replace the class breakpoints (the
      upgrade needs `TraitRules.CLASS_UPGRADE_LEVEL`, 11, which is a unit's level, its rank in the simulation); the class
@@ -1726,8 +1727,11 @@ own yes; balance tests stay `[Explicit]` until QA.
      (`Trait.cs` is gone: the strip uses `UnitOrigin` directly) and the 16 class breakpoint lines leave `Text.csv`; the
      Wizard's upgrade gives its mana to the nearest ally with a mana bar. A unit grown in a fight (a treant, a thornbush)
      has no class rule, and a Dominated unit keeps its own. Tests: one per rule and per upgrade (level 10 without it, 11
-     with it). **B:** the rule's line and the upgrade's line on the unit card, the Ranger's range number, the capstone
-     wording and the play-check. Three later units get nothing from their rule: the Acolyte (its move only shields), the
+     with it). **B (built):** the unit card shows the rule's line and the upgrade's line (`ClassRuleText`; the upgrade greyed
+     below level 11, lit from it; none for a Monster or a unit grown in the fight; enemy roster units show theirs), the Ranger's
+     range number includes the upgrade's cell, the Druid's Thorns number is the one the thornbush gets, and the Shadow Step,
+     Regrowth and Curse Link capstone lines name the class rule. A hovered card that would run off the screen moves to the
+     left of the unit list. Three later units get nothing from their rule: the Acolyte (its move only shields), the
      High Priest (a passive, never casts a heal) and the Frostcaller (a passive, no mana bar). They join in Acts 4 and 7;
      what to do about them is settled with the Act 4 wave design, and until then their rule does nothing. Ascension (5p.4)
      should offer only rules that work on the unit.

@@ -81,7 +81,7 @@ namespace Autobattler
         {
             if (playback.TryPickUnit(board.PanelToWorld(panelPoint), out FightUnitInfo unit))
             {
-                subject = InspectorSubject.FightUnit(unit.Definition, unit.Rank, unit.Sprite, unit.Color, unit.IsEnemy);
+                subject = InspectorSubject.FightUnit(unit.Definition, unit.Rank, unit.Sprite, unit.Color, unit.IsEnemy, unit.IsGrown);
                 return true;
             }
 
