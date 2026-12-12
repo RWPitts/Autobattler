@@ -5,6 +5,8 @@ using Autobattler.Run;
 using Autobattler.Simulation;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine;
+using UnityEngine.UIElements;
 
 namespace Autobattler.Tests
 {
@@ -181,6 +183,30 @@ namespace Autobattler.Tests
             {
                 StringAssert.DoesNotContain("trait", English(key), key);
             }
+        }
+
+        [Test]
+        public void TheCardsNoteHidesWhileTheReleaseButtonShowsAndStaysWithoutOne()
+        {
+            var asset = AssetDatabase.LoadAssetAtPath<RunContentAsset>(CONTENT_PATH);
+            RunContent content = asset.BuildContent();
+            RunState run = RunState.Start(content, 5101);
+            run.Prep.AcquireUnit(content.Units.Entries.First(), 1, 0);
+            OwnedUnit owned = run.Prep.Roster.Get(Slot.Bench(0));
+            VisualElement root = AssetDatabase.LoadAssetAtPath<VisualTreeAsset>("Assets/UI/Party/UnitCard.uxml").Instantiate();
+            var inspector = new UnitInspector(root);
+            Label note = root.Q<Label>("inspector-note");
+            Button release = root.Q<Button>("inspector-release");
+
+            inspector.Show(InspectorSubject.Owned(asset.Units, owned, Color.white, canRelease: true));
+
+            Assert.That(release.style.display.value, Is.EqualTo(DisplayStyle.Flex));
+            Assert.That(note.style.display.value, Is.EqualTo(DisplayStyle.None), "the button says it");
+
+            inspector.Show(InspectorSubject.Owned(asset.Units, owned, Color.white, canRelease: false));
+
+            Assert.That(release.style.display.value, Is.EqualTo(DisplayStyle.None));
+            Assert.That(note.style.display.value, Is.EqualTo(DisplayStyle.Flex), "no button: the note says how to release");
         }
     }
 }

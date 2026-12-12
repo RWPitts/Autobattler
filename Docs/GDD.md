@@ -1444,9 +1444,17 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   rules are not on the strip: they sit on each unit's card (item 157).
 - **The road on the card (item 162):** the unit inspector shows the whole ladder from level 1 as nodes with their
   levels: the ones reached are lit and the rest locked (5, 8, 11, 14, 17, 20, 23 and 26). Hovering a locked pick (5, 14,
-  20, 23 or 26) shows both of its options. The class rule and its level-11 upgrade are on the card from the start: the rule's line, then the upgrade's line greyed
-  as "Level 11: ..." until the unit reaches level 11. A level
-  between two nodes gives no reward: the level badge pops with the stat gain shown.
+  20, 23 or 26) shows both of its options. The class rule and its level-11 upgrade are on the card from the start: the
+  rule's line, then the upgrade's line greyed as "Level 11: ..." until the unit reaches level 11. A level between two
+  nodes gives no reward: the level badge pops with the stat gain shown.
+- **The card's shape:** one card (372 px wide) for the prep screen, the map and the fight, always fully on the screen.
+  The header (portrait, name, class, level, gear slots) and the XP bar stay at the top and Promote, Retrain and Release
+  stay at the bottom. The stats are in two columns (Attack on a row of its own); everything between sits in a scrolling
+  part that scrolls only when the card has reached the room it has (the screen below its place, 1080 px at most), with a
+  thin scrollbar and the wheel; it starts at the top for each unit shown. The note about releasing hides while the
+  Release button shows. A hovered card lets the pointer through (so it can't be scrolled): it goes under the row, over
+  it in the lower half of the screen, or to the left of the unit list when it needs more room, with the whole screen
+  height.
 
 ### 4.2 Online battle modal / hub (OnlineBattleModal)
 
@@ -1740,8 +1748,8 @@ own yes; balance tests stay `[Explicit]` until QA.
      second effects (item 160). Tests: one per effect.
    - **5p.4 Levels 11, 23 and 26 and the road on the card:** the level 11 node on the ladder and its badge pop (the
      class rule's upgrade itself is built in 5p.2 A), Ascension at 23, Legend at
-     26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes,
-     with both options shown on hovering a locked pick (items 161–162); the save. Then a play-check with the user.
+     26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes
+     (in the card's scrolling part), with both options shown on hovering a locked pick (items 161–162); the save. Then a play-check with the user.
 6. **Act 1 content and balance:** the 10-floor map, the threat cores and the rules that grow groups from them, elites
    with random affixes, 12+ events, and 2–3 possible Act 1 bosses, each with a twist. Enemies are monsters, so the
    cores draw on the two monster packs (about 34 types), and this step decides whether monsters get moves of their own

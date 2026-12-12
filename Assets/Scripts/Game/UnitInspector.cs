@@ -18,6 +18,7 @@ namespace Autobattler
         private const float ROW_GAP = 6f;
         private const float SIDE_GAP = 12f;
         private const float SCREEN_MARGIN = 8f;
+        private const float MOUSE_WHEEL_SCROLL_SIZE = 60f;
 
         private readonly VisualElement panel;
         private readonly VisualElement icon;
@@ -42,12 +43,14 @@ namespace Autobattler
         private readonly Label noteLabel;
         private readonly Label hintLabel;
         private readonly Label capstoneLabel;
+        private readonly ScrollView scroll;
         private readonly Button releaseButton;
         private readonly Button promoteButton;
         private readonly Button retrainButton;
         private readonly VisualElement gearRow;
         private readonly InspectorGear gear;
         private Rect? anchorRow;
+        private (string Name, Slot? GearSlot, bool IsEnemy, bool IsGrown)? shownKey;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
         /// <param name="openPromotion">Opens the promotion choice for a unit, from the Promote button.</param>
@@ -117,7 +120,10 @@ namespace Autobattler
             promoteButton.text = GameText.Get("promotion.ui.promote");
             retrainButton = panel.Q<Button>("inspector-retrain");
             gearRow = panel.Q("inspector-gear");
+            scroll = panel.Q<ScrollView>("inspector-scroll");
+            scroll.mouseWheelScrollSize = MOUSE_WHEEL_SCROLL_SIZE;
             panel.RegisterCallback<GeometryChangedEvent>(_ => Place());
+            scroll.contentContainer.RegisterCallback<GeometryChangedEvent>(_ => Place());
         }
 
         /// <summary>
@@ -133,6 +139,7 @@ namespace Autobattler
             releaseButton.pickingMode = picking;
             promoteButton.pickingMode = picking;
             retrainButton.pickingMode = picking;
+            SetScrollPicking(picking);
             if (gearRow != null)
             {
                 gearRow.pickingMode = picking;
@@ -146,6 +153,26 @@ namespace Autobattler
             Place();
         }
 
+        /// <summary>
+        /// The scroll view and its scrollbar take the pointer with the card in its own place (the wheel and the bar's dragger); a
+        /// hovered card lets every part of it through. The text inside the scrolling part never takes the pointer.
+        /// </summary>
+        private void SetScrollPicking(PickingMode picking)
+        {
+            VisualElement content = scroll.contentContainer;
+            foreach (VisualElement part in scroll.Query<VisualElement>().Build())
+            {
+                bool isText = part != content && content.Contains(part);
+                part.pickingMode = isText ? PickingMode.Ignore : picking;
+            }
+        }
+
+        /// <summary>
+        /// Gives the card its place and the room it has (its maximum height; the part between the XP bar and the buttons scrolls
+        /// when the card needs more). In its own place the card keeps its top, under the tabs, and has the screen down to its margin.
+        /// Beside a hovered row it goes under the row (over it in the lower half of the screen); a card that doesn't fit in that
+        /// room goes to the other side of the row, else to the left of the list, where it has the whole screen height.
+        /// </summary>
         private void Place()
         {
             if (panel.parent == null)
@@ -154,42 +181,46 @@ namespace Autobattler
             }
 
             float screenHeight = panel.parent.layout.height;
-            float height = panel.layout.height;
+            float height = NaturalHeight();
             if (!anchorRow.HasValue)
             {
                 panel.style.top = StyleKeyword.Null;
                 panel.style.bottom = StyleKeyword.Null;
                 panel.style.right = StyleKeyword.Null;
-                ShiftIntoScreen(screenHeight, height);
+                panel.style.maxHeight = Mathf.Max(0f, screenHeight - panel.layout.y - SCREEN_MARGIN);
                 return;
             }
 
-            panel.style.translate = StyleKeyword.Null;
             Rect row = anchorRow.Value;
             float underTop = row.yMax + ROW_GAP;
             float overBottom = row.yMin - ROW_GAP;
-            bool fitsUnder = underTop + height <= screenHeight - SCREEN_MARGIN;
-            bool fitsOver = overBottom - height >= SCREEN_MARGIN;
+            float underRoom = screenHeight - SCREEN_MARGIN - underTop;
+            float overRoom = overBottom - SCREEN_MARGIN;
             bool preferUnder = row.center.y < screenHeight * 0.5f;
-            if (preferUnder ? fitsUnder : fitsOver)
+            float preferredRoom = preferUnder ? underRoom : overRoom;
+            float otherRoom = preferUnder ? overRoom : underRoom;
+            if (height <= preferredRoom)
             {
-                PlaceUnder(preferUnder, underTop, screenHeight - overBottom);
+                PlaceUnder(preferUnder, underTop, screenHeight - overBottom, preferredRoom);
             }
-            else if (preferUnder ? fitsOver : fitsUnder)
+            else if (height <= otherRoom)
             {
-                PlaceUnder(!preferUnder, underTop, screenHeight - overBottom);
+                PlaceUnder(!preferUnder, underTop, screenHeight - overBottom, otherRoom);
             }
             else
             {
+                float room = screenHeight - 2f * SCREEN_MARGIN;
                 panel.style.right = panel.parent.layout.width - row.xMin + SIDE_GAP;
                 panel.style.bottom = StyleKeyword.Auto;
-                panel.style.top = Mathf.Clamp(row.y, SCREEN_MARGIN, Mathf.Max(SCREEN_MARGIN, screenHeight - SCREEN_MARGIN - height));
+                panel.style.top = Mathf.Clamp(row.y, SCREEN_MARGIN, Mathf.Max(SCREEN_MARGIN, screenHeight - SCREEN_MARGIN - Mathf.Min(height, room)));
+                panel.style.maxHeight = room;
             }
         }
 
-        private void PlaceUnder(bool isUnder, float underTop, float overBottomOffset)
+        private void PlaceUnder(bool isUnder, float underTop, float overBottomOffset, float room)
         {
             panel.style.right = StyleKeyword.Null;
+            panel.style.maxHeight = room;
             if (isUnder)
             {
                 panel.style.top = underTop;
@@ -202,13 +233,11 @@ namespace Autobattler
             }
         }
 
-        /// <summary>Moves the card up (by a translation, which doesn't touch the layout) so its bottom is on the screen; its top stays on the screen too.</summary>
-        private void ShiftIntoScreen(float screenHeight, float height)
+        /// <summary>The height the card would have with room to spare: its own height plus whatever its scrolling part has to scroll.</summary>
+        private float NaturalHeight()
         {
-            float top = panel.layout.y;
-            float overflow = top + height - (screenHeight - SCREEN_MARGIN);
-            float shift = overflow > 0f ? -Mathf.Min(overflow, Mathf.Max(0f, top - SCREEN_MARGIN)) : 0f;
-            panel.style.translate = new Translate(0f, shift);
+            float hidden = Mathf.Max(0f, scroll.contentContainer.layout.height - scroll.contentViewport.layout.height);
+            return panel.layout.height + hidden;
         }
 
         /// <summary>Shows a unit, or hides the panel when there is nothing to show (null).</summary>
@@ -217,6 +246,7 @@ namespace Autobattler
             panel.style.display = subject.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
             if (!subject.HasValue)
             {
+                shownKey = null;
                 return;
             }
 
@@ -244,9 +274,11 @@ namespace Autobattler
             abilityNameLabel.style.display = hasMove ? DisplayStyle.Flex : DisplayStyle.None;
             abilityLabel.text = AbilitySummary.Build(definition, rank, GameText.Get);
             ShowClassRule(unit);
+            ScrollToTopForNewUnit(unit);
 
             gear?.Show(unit);
             noteLabel.text = unit.Note;
+            noteLabel.style.display = unit.CanRelease || string.IsNullOrEmpty(unit.Note) ? DisplayStyle.None : DisplayStyle.Flex;
             noteLabel.EnableInClassList(ENEMY_NOTE_CLASS, unit.IsEnemy);
             bool hasHint = !string.IsNullOrEmpty(unit.Hint);
             hintLabel.text = hasHint ? unit.Hint : string.Empty;
@@ -258,6 +290,17 @@ namespace Autobattler
             releaseButton.text = ReleaseText.Of(unit.ReleaseRefund);
             promoteButton.style.display = unit.CanPromote ? DisplayStyle.Flex : DisplayStyle.None;
             ShowRetrain(unit.RetrainCheck);
+        }
+
+        /// <summary>The scrolling part starts at the top whenever another unit is shown, and keeps its place when the same unit is shown again.</summary>
+        private void ScrollToTopForNewUnit(InspectorSubject unit)
+        {
+            var key = (unit.Definition.Name, unit.GearSlot, unit.IsEnemy, unit.IsGrown);
+            if (!shownKey.HasValue || !shownKey.Value.Equals(key))
+            {
+                scroll.scrollOffset = Vector2.zero;
+                shownKey = key;
+            }
         }
 
         /// <summary>The class rule block: the rule and its level-11 upgrade, the upgrade greyed below that level. Hidden for a unit with no class rule.</summary>
