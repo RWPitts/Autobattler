@@ -45,6 +45,19 @@ namespace Autobattler.Run.Tests
         }
 
         [Test]
+        public void ATrainingDiceTrainInfoHasNoCopyAndNoBonusLevels()
+        {
+            PrepState prep = PrepWithDice(Face(FaceKind.Training), Face(FaceKind.Training), Face(FaceKind.Training));
+            Slot unit = AddUnit(prep);
+
+            Assert.That(prep.CheckClaimTraining(0, unit, out TrainInfo preview), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(preview.HasCopy, Is.False);
+            Assert.That(preview.CopyBonusLevels, Is.EqualTo(0), "even a triple's Training face gives XP, not bonus levels");
+            Assert.That(preview.TrainingBonusPercent, Is.EqualTo(0));
+        }
+
+        [Test]
         public void TrainingXpScalesWithTheActAndBigTrainingAndRoundsTheComboDown()
         {
             Assert.That(RunRules.TrainingFaceXp(RunRules.TRAIN_XP, false, false, 1), Is.EqualTo(5));

@@ -96,6 +96,7 @@ inspector.yours,Your unit
 inspector.train_hint,You own a {1}: trains it for +{0} XP
 train.preview,+{0} XP → Level {1}
 train.xp_gained,+{0} XP
+train.bonus,+{0}% training
 rank.up,Level {0}!
 targets.button,Show targets: {0}
 start.title,Shattered Realms
@@ -356,7 +357,8 @@ dice.error.no_unit_to_train,You have no unit to train yet
 dice.hint.drag_training,Drag the scroll onto a unit to train it
 dice.callout.pair,Pair!
 dice.callout.triple,Triple!
-dice.rank_bonus,+1 level
+dice.bonus_level,+1 level
+dice.bonus_levels,+{0} levels
 dice.face.gilded.name,Gilded {0}
 dice.face.gilded.line,"Shows its class; its claim gets +{0} levels, or +{1}% XP when used to train"
 dice.face.class.line,Shows a unit of its class

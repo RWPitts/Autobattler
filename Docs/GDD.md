@@ -1427,9 +1427,10 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   differently each time, with dust puffs and shadows under the dice, and the last die's landing gives a small shake.
   The seed decides the result first; the throw only shows it and lands on that face, so saves and reloads don't change
   it. A combo makes the matching dice glow, links them with a line, and shows a "Pair!" or "Triple!" callout with a
-  chime (one note for a pair, two rising notes for a triple). A triple pops its units with a
-  burst, an 0.08s hit-stop and a small shake, and a claimed combo unit shows its bonus ("+2 levels" or "+100% training")
-  as it flies to the bench. A
+  chime (one note for a pair, two rising notes for a triple). A triple's dice burst, squash
+  under an 0.08s hit-stop and pop back up with a small shake, and a claimed unit with bonus levels shows them ("+1 level",
+  "+2 levels", "+4 levels"; also a lone Gilded die) as it flies to the bench. Training with such a copy adds a small
+  "+100% training" line over the "+N XP". A
   click during the tumble settles every die. New sounds: the clacks, the lock click, the pair chime and the triple
   jingle (`Temp_` until real ones). All timings sit on `DiceFeedbackSettings`; the throw's length is set at the
   play-check.
@@ -1711,7 +1712,7 @@ own yes; balance tests stay `[Explicit]` until QA.
     built.
 5p. **The roster pivot** (v6.0, items 156–165), in 4 hand-offs, built in the order 5p.1, 5p.2, 5p.3, 5n, 5p.4, 5o and all before 6, on Sonnet 5.5 high, each started with
     its own yes; balance tests stay `[Explicit]` until QA:
-   - **5p.1 No tiers, the new roster and the dice** (2 hand-offs: A, the rules, data, save, report and tests, is done; B, the screens, the feel and a play-check, is next): tiers come out of the roughly 31 scripts that use them (unit data,
+   - **5p.1 No tiers, the new roster and the dice** (2 hand-offs: A, the rules, data, save, report and tests, and B, the screens and feel (the triple pop, the bonus tag, the training line and the six Captain cards), are both built; the user's play-check is still to come): tiers come out of the roughly 31 scripts that use them (unit data,
      the dice roller and `DiceTray`, `ClassRotation`, the odds in `RunRules`, `Run/Balance/`, the unit assets and the
      inspector); each unit gets a first Act (1, 4 or 7) and the pools by Act (8 → 16 → 24); a class face shows a unit of
      its class from the current Act's pool; pairs, triples and Gilded give bonus levels or a training bonus (item 158);

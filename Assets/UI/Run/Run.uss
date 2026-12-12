@@ -1086,6 +1086,10 @@
     align-items: center;
 }
 
+.pick-panel-card--captain {
+    width: 1800px;
+}
+
 .pick-cards {
     flex-direction: row;
     justify-content: center;
@@ -1150,6 +1154,21 @@
     -unity-text-align: middle-center;
 }
 
+.captain-card {
+    width: 264px;
+    height: 440px;
+    margin: 0 8px;
+    padding: 18px 8px;
+}
+
+.captain-card .pick-card-name {
+    font-size: 28px;
+}
+
+.captain-card .pick-card-line {
+    font-size: 20px;
+}
+
 .captain-card .class-band {
     position: absolute;
     left: 0;
@@ -1168,7 +1187,7 @@
 }
 
 .captain-class {
-    font-size: 22px;
+    font-size: 20px;
     color: var(--text-light-2);
     -unity-text-align: middle-center;
 }

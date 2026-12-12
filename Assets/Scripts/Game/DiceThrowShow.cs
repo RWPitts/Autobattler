@@ -11,9 +11,8 @@ namespace Autobattler
     /// each puffs a little dust at every wall it hits, and puffs dust as it lands; when the last one could still make a pair or a
     /// triple it flies longer; a Wild die's star flashes as it lands; the box gives a small shake as the last die lands.
     /// Once all have landed the combo is revealed: the matching dice glow and swell under a gold bracket with a "Pair!"
-    /// or "Triple!" callout and a chime. A triple's dice then flip edge-on, burst, hold for a hit-stop while the box
-    /// shakes, and flip back with a pop. A press
-    /// anywhere on prep lands every die at once.
+    /// or "Triple!" callout and a chime. A triple's dice then burst, squash under a hit-stop, and pop back up with a swell
+    /// while the box shakes. A press anywhere on prep lands every die at once.
     /// </summary>
     public sealed class DiceThrowShow
     {
@@ -21,6 +20,7 @@ namespace Autobattler
         private const string LINK_PART_CLASS = "dice-link__part";
         private const string PAIR_CALLOUT_CLASS = "dice-callout";
         private const string TRIPLE_CALLOUT_CLASS = "dice-callout--triple";
+        private const float TRIPLE_SQUASH_SCALE = 0.85f;
 
         private readonly PrepState state;
         private readonly DiceTrayView tray;
@@ -151,7 +151,7 @@ namespace Autobattler
 
             if (isTriple)
             {
-                FlipTriple();
+                PopTriple();
             }
             else
             {
@@ -211,34 +211,28 @@ namespace Autobattler
             return part;
         }
 
-        /// <summary>The triple's dice turn edge-on, burst, hold, and turn back with a pop while the box shakes.</summary>
-        private void FlipTriple()
+        /// <summary>The triple's dice burst, squash under a hit-stop, then pop back up with a swell while the box shakes.</summary>
+        private void PopTriple()
         {
-            VisualElement box = tray.BoxElement;
-            Run(settings.TripleFlipHalfSeconds, progress => ScaleDice(new Vector3(1f - progress, 1f, 1f)), () =>
+            for (int die = 0; die < RunRules.DICE_COUNT; die++)
             {
-                for (int die = 0; die < RunRules.DICE_COUNT; die++)
-                {
-                    Rect area = tray.DieRect(die);
-                    effects.Burst(area.center, settings.TripleBurstColor, settings.TripleBurstCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
-                }
+                Rect area = tray.DieRect(die);
+                effects.Burst(area.center, settings.TripleBurstColor, settings.TripleBurstCount, settings.DustSpeed, settings.DustSize, settings.DustSeconds);
+            }
 
-                Run(settings.HitStopSeconds, progress => { }, () =>
+            ScaleDice(Vector3.one * TRIPLE_SQUASH_SCALE);
+            float overshoot = (settings.ComboPulseScale - TRIPLE_SQUASH_SCALE) / (1f - TRIPLE_SQUASH_SCALE);
+            Run(settings.HitStopSeconds, progress => { }, () =>
+            {
+                PanelMotion.Shake(tray.BoxElement, settings.TripleShakeSeconds, settings.TripleShakePixels);
+                Run(settings.TriplePopSeconds, progress => ScaleDice(Vector3.one * Mathf.LerpUnclamped(TRIPLE_SQUASH_SCALE, 1f, Easing.Pop(progress, overshoot))), () =>
                 {
-                    PanelMotion.Shake(box, settings.TripleShakeSeconds, settings.TripleShakePixels);
-                    Run(settings.TripleFlipHalfSeconds, progress =>
+                    for (int die = 0; die < RunRules.DICE_COUNT; die++)
                     {
-                        float swell = (settings.ComboPulseScale - 1f) * Mathf.Sin(progress * Mathf.PI);
-                        ScaleDice(new Vector3(Easing.Pop(progress, settings.ComboPulseScale), 1f + swell, 1f));
-                    }, () =>
-                    {
-                        for (int die = 0; die < RunRules.DICE_COUNT; die++)
-                        {
-                            tray.DieElement(die).style.scale = StyleKeyword.Null;
-                        }
+                        tray.DieElement(die).style.scale = StyleKeyword.Null;
+                    }
 
-                        Finish();
-                    });
+                    Finish();
                 });
             });
         }

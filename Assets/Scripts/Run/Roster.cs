@@ -276,7 +276,7 @@ namespace Autobattler.Run
             int gained = RunRules.CopyTrainingXp(bonuses.TrainXp, source.BonusLevels, RunRules.CURRENT_ACT) + source.EarnedXp;
             (int rankAfter, _) = UnitXp.Advance(trained.Rank, trained.Xp, gained);
             bool unlocksPick = UnlocksPick(PicksAfterTraining(source, trained, rankAfter), trained, rankAfter);
-            info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPick);
+            info = new TrainInfo(trained.Entry, copy, target, gained, trained.Rank, rankAfter, unlocksPick, source.BonusLevels);
             return PrepResult.Ok;
         }
 

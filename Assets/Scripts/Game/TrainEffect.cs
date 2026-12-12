@@ -98,11 +98,15 @@ namespace Autobattler
     /// <summary>
     /// A training as the player sees it: the copy flies from its slot into the unit it trains (which has already got
     /// the XP on screen; a Training die has no copy, so the unit answers at once), and when it lands the unit pulses, a flash, a ring and particles go off, a chime plays and a
-    /// "+N XP" number rises. A training that ranks the unit up also pops the rank badge, plays its own sound and
+    /// "+N XP" number rises (a copy with bonus levels adds a "+N% training" line above it). A training that ranks the unit up also pops the rank badge, plays its own sound and
     /// shakes the screen, with a bigger burst.
     /// </summary>
     public sealed class TrainEffect
     {
+        private const string BONUS_TEXT_CLASS = "float-text--small";
+        private const float BONUS_LINE_OFFSET = 0.7f;
+        private const float RANK_LINE_OFFSET = 1.4f;
+
         private readonly PanelEffects effects;
         private readonly IUnitViews views;
         private readonly SoundPlayer sounds;
@@ -110,6 +114,7 @@ namespace Autobattler
         private readonly VisualElement shakeTarget;
         private readonly TrainFeedbackSettings settings;
         private readonly PanelFloatText floatText;
+        private readonly PanelFloatText bonusText;
 
         public TrainEffect(PanelEffects effects, IUnitViews views, SoundPlayer sounds, ScreenShake shake, VisualElement shakeTarget, TrainFeedbackSettings settings)
         {
@@ -120,6 +125,7 @@ namespace Autobattler
             this.shakeTarget = shakeTarget;
             this.settings = settings;
             floatText = new PanelFloatText(effects, settings.FloatSeconds, settings.FloatRisePixels);
+            bonusText = new PanelFloatText(effects, settings.FloatSeconds, settings.FloatRisePixels, modifierClass: BONUS_TEXT_CLASS);
         }
 
         /// <param name="training">What was trained.</param>
@@ -162,6 +168,11 @@ namespace Autobattler
             effects.Burst(target.center, settings.BurstColor, Mathf.RoundToInt(settings.ParticleCount * bigger), settings.ParticleSpeed, settings.ParticleSize, settings.ParticleSeconds * bigger);
             effects.Play(rankedUp ? EffectNames.RANK_UP : EffectNames.TRAIN, target.center, target.width);
             floatText.Show(target.center, GameText.Format("train.xp_gained", training.XpGained), settings.BurstColor);
+            if (training.CopyBonusLevels > 0)
+            {
+                bonusText.Show(target.center + new Vector2(0f, -settings.FloatRisePixels * BONUS_LINE_OFFSET), BonusText.Training(training.TrainingBonusPercent), settings.BurstColor);
+            }
+
             sounds.Play(rankedUp ? SoundCue.RankUp : SoundCue.Train);
 
             if (!rankedUp)
@@ -170,7 +181,7 @@ namespace Autobattler
             }
 
             views.PopRank(training.Target, settings.RankPopSeconds, settings.RankPopOvershoot);
-            floatText.Show(target.center + new Vector2(0f, -settings.FloatRisePixels * 1.4f), GameText.Format("rank.up", training.RankAfter), settings.BurstColor);
+            floatText.Show(target.center + new Vector2(0f, -settings.FloatRisePixels * RANK_LINE_OFFSET), GameText.Format("rank.up", training.RankAfter), settings.BurstColor);
             shake?.Shake(settings.RankUpShake);
             PanelMotion.Shake(shakeTarget, settings.RankUpUiShakeSeconds, settings.RankUpUiShakePixels);
         }

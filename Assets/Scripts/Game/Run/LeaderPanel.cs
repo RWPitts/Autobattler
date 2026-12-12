@@ -6,13 +6,16 @@ using UnityEngine.UIElements;
 namespace Autobattler
 {
     /// <summary>
-    /// The leader pick after New Run: the run's 6 classes and 3 leader cards, no reroll. The Captain then offers 3 units to
+    /// The leader pick after New Run: the run's 6 classes and 3 leader cards, no reroll. The Captain then offers 6 units to
     /// start with, and the Banner-Bearer asks for the class of its spare faces, both still on this panel.
     /// Every pick plays its feedback and flies to the top bar.
     /// </summary>
     public sealed class LeaderPanel
     {
+        private const string CAPTAIN_PANEL_CLASS = "pick-panel-card--captain";
+
         private readonly VisualElement panel;
+        private readonly VisualElement panelCard;
         private readonly Label title;
         private readonly Label subtitle;
         private readonly VisualElement classRow;
@@ -32,6 +35,7 @@ namespace Autobattler
         public LeaderPanel(VisualElement root, StopFeedback feedback, Action<float> hold, Color tint, RunPicksBar picks)
         {
             panel = root.Q("leader-panel");
+            panelCard = panel.Q(className: "pick-panel-card");
             title = panel.Q<Label>("leader-title");
             subtitle = panel.Q<Label>("leader-subtitle");
             classRow = panel.Q("leader-classes");
@@ -68,6 +72,7 @@ namespace Autobattler
             SetShown(classRow, isLeaderStep);
             SetShown(leaderRow, isLeaderStep);
             SetShown(captainRow, isCaptainStep);
+            panelCard.EnableInClassList(CAPTAIN_PANEL_CLASS, isCaptainStep);
             if (isLeaderStep)
             {
                 title.text = GameText.Get("leader.pick_title");

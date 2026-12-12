@@ -124,7 +124,7 @@ namespace Autobattler
         [SerializeField, Min(0.01f), Tooltip("Real seconds that glow takes to fade, and the dice of the combo take to swell and settle.")]
         private float comboGlowSeconds = 0.35f;
 
-        [SerializeField, Min(1f), Tooltip("How much bigger the dice of a combo swell (1.12 is 12 percent); a triple's dice flip back with this pop.")]
+        [SerializeField, Min(1f), Tooltip("How much bigger the dice of a combo swell (1.12 is 12 percent); a triple's dice pop back up to this size before they settle.")]
         private float comboPulseScale = 1.12f;
 
         [SerializeField, Min(1f), Tooltip("Thickness in pixels of the gold bracket that joins the dice of a combo.")]
@@ -145,16 +145,16 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("How far, in pixels, the callout rises while it fades.")]
         private float calloutRisePixels = 30f;
 
-        [SerializeField, Min(0.01f), Tooltip("Real seconds a triple's die takes to turn edge-on (and again to turn back) in the triple's flip.")]
-        private float tripleFlipHalfSeconds = 0.12f;
+        [SerializeField, Min(0.01f), Tooltip("Real seconds a triple's dice take to pop back up from the hit-stop's squash, swelling past their size and settling.")]
+        private float triplePopSeconds = 0.2f;
 
-        [SerializeField, Tooltip("Colour of the burst from each die of a triple as it flips.")]
+        [SerializeField, Tooltip("Colour of the burst from each die of a triple as it pops.")]
         private Color tripleBurstColor = new Color(1f, 0.84f, 0.35f, 1f);
 
         [SerializeField, Min(0), Tooltip("How many sparks burst from each die of a triple.")]
         private int tripleBurstCount = 12;
 
-        [SerializeField, Min(0f), Tooltip("Real seconds the triple's dice hold edge-on before turning back: the hit-stop.")]
+        [SerializeField, Min(0f), Tooltip("Real seconds the triple's dice hold squashed before they pop: the hit-stop.")]
         private float hitStopSeconds = 0.08f;
 
         [SerializeField, Min(0.01f), Tooltip("Real seconds the dice tray shakes on a triple.")]
@@ -271,7 +271,7 @@ namespace Autobattler
         public float CalloutSeconds => calloutSeconds;
         public float CalloutOvershoot => calloutOvershoot;
         public float CalloutRisePixels => calloutRisePixels;
-        public float TripleFlipHalfSeconds => tripleFlipHalfSeconds;
+        public float TriplePopSeconds => triplePopSeconds;
         public Color TripleBurstColor => tripleBurstColor;
         public int TripleBurstCount => tripleBurstCount;
         public float HitStopSeconds => hitStopSeconds;
@@ -302,7 +302,7 @@ namespace Autobattler
 
     /// <summary>
     /// The juice of the Recruit dice. A throw: a shuffle, then the <see cref="DiceThrowShow"/>. A claim: the die
-    /// flashes and its unit flies to the bench, landing with a thud; a pair's or triple's unit carries a "+1 rank" tag.
+    /// flashes and its unit flies to the bench, landing with a thud; a unit claimed with bonus levels carries a "+N levels" tag.
     /// A special face plays its own claim (<see cref="FaceClaimEffects"/>): a Gold face's coins fly to the gold counter, a
     /// Gear face's piece to the Armory, an Echo face rings. A pass: the units drop away with a soft click. A rethrow: the button pops with a coin sound and the old
     /// units go as the new throw flies in. A Hold tag pops with a click. A used roll's pip swells as it goes out. Copies of the units showing
@@ -310,7 +310,7 @@ namespace Autobattler
     /// </summary>
     public sealed class DiceFeedback : IDisposable
     {
-        private const string RANK_TAG_CLASS = "dice-rank-tag";
+        private const string BONUS_TAG_CLASS = "dice-bonus-tag";
 
         private readonly BattleFlow loop;
         private readonly PrepState state;
@@ -322,7 +322,7 @@ namespace Autobattler
         private readonly DiceFeedbackSettings settings;
         private readonly DiceThrowShow show;
         private readonly FaceClaimEffects faces;
-        private readonly DiceCombo[] outgoingCombos = new DiceCombo[RunRules.DICE_COUNT];
+        private readonly int[] outgoingBonusLevels = new int[RunRules.DICE_COUNT];
         private readonly FaceKind?[] outgoingKinds = new FaceKind?[RunRules.DICE_COUNT];
         private VisualElement[] outgoing;
         private Slot? joined;
@@ -366,9 +366,9 @@ namespace Autobattler
         {
             DiscardOutgoing();
             outgoing = tray.CopyFaceIcons(effects);
-            for (int die = 0; die < outgoingCombos.Length; die++)
+            for (int die = 0; die < outgoingBonusLevels.Length; die++)
             {
-                outgoingCombos[die] = state.Dice.ComboAt(die);
+                outgoingBonusLevels[die] = state.BonusLevelsAt(die);
                 outgoingKinds[die] = state.Dice.Shows(die) ? state.Dice.ThrownFace(die).Kind : (FaceKind?)null;
             }
 
@@ -410,7 +410,7 @@ namespace Autobattler
             if (ghost != null && joined.HasValue)
             {
                 outgoing[die] = null;
-                FlyToBench(ghost, joined.Value, outgoingCombos[die] != DiceCombo.None);
+                FlyToBench(ghost, joined.Value, outgoingBonusLevels[die]);
             }
 
             ReleaseOutgoing(Drop);
@@ -471,19 +471,19 @@ namespace Autobattler
             show.Play();
         }
 
-        /// <summary>The claimed unit's copy flies from its die to its bench slot, which stays empty until it lands; a combo's unit carries a "+1 rank" tag above it.</summary>
-        private void FlyToBench(VisualElement ghost, Slot slot, bool hasRankBonus)
+        /// <summary>The claimed unit's copy flies from its die to its bench slot, which stays empty until it lands; a unit claimed with bonus levels carries a "+N levels" tag above it.</summary>
+        private void FlyToBench(VisualElement ghost, Slot slot, int bonusLevels)
         {
-            Label rankTag = hasRankBonus ? RankTag() : null;
+            Label bonusTag = bonusLevels > 0 ? BonusTag(bonusLevels) : null;
             Rect from = new Rect(ghost.style.left.value.value, ghost.style.top.value.value, ghost.style.width.value.value, ghost.style.height.value.value);
             Rect slotRect = views.RectOf(slot);
             float size = Mathf.Min(slotRect.width, slotRect.height) * 0.7f;
             Rect to = new Rect(slotRect.center.x - size / 2f, slotRect.center.y - size / 2f, size, size);
             views.SetHeld(slot, true);
-            if (rankTag != null)
+            if (bonusTag != null)
             {
-                rankTag.style.left = from.center.x;
-                rankTag.style.top = from.yMin;
+                bonusTag.style.left = from.center.x;
+                bonusTag.style.top = from.yMin;
             }
 
             PanelTween.Run(
@@ -496,17 +496,17 @@ namespace Autobattler
                     ghost.style.top = Mathf.Lerp(from.y, to.y, eased);
                     ghost.style.width = Mathf.Lerp(from.width, to.width, eased);
                     ghost.style.height = Mathf.Lerp(from.height, to.height, eased);
-                    if (rankTag != null)
+                    if (bonusTag != null)
                     {
-                        rankTag.style.left = Mathf.Lerp(from.center.x, to.center.x, eased);
-                        rankTag.style.top = Mathf.Lerp(from.yMin, to.yMin, eased);
+                        bonusTag.style.left = Mathf.Lerp(from.center.x, to.center.x, eased);
+                        bonusTag.style.top = Mathf.Lerp(from.yMin, to.yMin, eased);
                     }
                 },
                 () =>
                 {
-                    if (rankTag != null)
+                    if (bonusTag != null)
                     {
-                        effects.Discard(rankTag);
+                        effects.Discard(bonusTag);
                     }
 
                     effects.Release(ghost);
@@ -516,14 +516,14 @@ namespace Autobattler
                 });
         }
 
-        /// <summary>The "+1 rank" tag, centred on its point (its left and top) and drawn above the flying unit.</summary>
-        private Label RankTag()
+        /// <summary>The "+N levels" tag, centred on its point (its left and top) and drawn above the flying unit.</summary>
+        private Label BonusTag(int bonusLevels)
         {
-            var rankTag = new Label(GameText.Get("dice.rank_bonus"));
-            rankTag.AddToClassList(RANK_TAG_CLASS);
-            effects.Adopt(rankTag);
-            rankTag.style.translate = new Translate(Length.Percent(-50f), Length.Percent(-100f));
-            return rankTag;
+            var bonusTag = new Label(BonusText.Tag(bonusLevels));
+            bonusTag.AddToClassList(BONUS_TAG_CLASS);
+            effects.Adopt(bonusTag);
+            bonusTag.style.translate = new Translate(Length.Percent(-50f), Length.Percent(-100f));
+            return bonusTag;
         }
 
         private void Drop(VisualElement copy)

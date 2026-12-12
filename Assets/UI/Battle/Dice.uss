@@ -308,7 +308,7 @@
     font-size: 56px;
 }
 
-.dice-rank-tag {
+.dice-bonus-tag {
     font-size: 22px;
     color: var(--ink);
     -unity-font-definition: var(--font-title);

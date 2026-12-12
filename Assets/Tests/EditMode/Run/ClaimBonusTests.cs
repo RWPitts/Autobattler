@@ -69,6 +69,20 @@ namespace Autobattler.Run.Tests
             Assert.That(prep.Roster.Get(Bench(0)).TotalXp - before, Is.EqualTo(xp), name);
         }
 
+        [TestCaseSource(nameof(CASES))]
+        public void TheTrainInfoCarriesTheCopysBonusLevelsAndTheMatchingPercent(string name, int scenario, int die, int bonus, int xp)
+        {
+            PrepState prep = PrepFor(scenario);
+            Assert.That(prep.AcquireUnit(prep.Dice.CardAt(die), 1, 0), Is.EqualTo(PrepResult.Ok));
+            Assert.That(prep.ClaimFace(die), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(prep.CheckTrain(Bench(1), Bench(0), out TrainInfo preview), Is.EqualTo(PrepResult.Ok));
+
+            Assert.That(preview.CopyBonusLevels, Is.EqualTo(bonus), name);
+            Assert.That(preview.TrainingBonusPercent, Is.EqualTo(bonus * RunRules.TRAINING_BONUS_PERCENT_PER_LEVEL), name);
+            Assert.That(preview.XpGained, Is.EqualTo(xp), name + ": the numbers are unchanged");
+        }
+
         [Test]
         public void TheActOneTrainingNumbersAreFivePairSevenTripleTenAndGildedTripleFifteen()
         {

@@ -12,10 +12,13 @@ namespace Autobattler
         private readonly float riseSeconds;
         private readonly float risePixels;
         private readonly string styleClass;
+        private readonly string modifierClass;
 
         /// <param name="styleClass">The USS class of the text (the default one is in Prep.uss).</param>
-        public PanelFloatText(PanelEffects effects, float riseSeconds, float risePixels, string styleClass = DEFAULT_STYLE_CLASS)
+        /// <param name="modifierClass">A second USS class added over the first (a smaller size, say), or null.</param>
+        public PanelFloatText(PanelEffects effects, float riseSeconds, float risePixels, string styleClass = DEFAULT_STYLE_CLASS, string modifierClass = null)
         {
+            this.modifierClass = modifierClass;
             this.effects = effects;
             this.riseSeconds = riseSeconds;
             this.risePixels = risePixels;
@@ -26,6 +29,11 @@ namespace Autobattler
         {
             var label = new Label(text) { pickingMode = PickingMode.Ignore };
             label.AddToClassList(styleClass);
+            if (modifierClass != null)
+            {
+                label.AddToClassList(modifierClass);
+            }
+
             label.style.color = color;
             label.style.left = center.x;
             label.style.top = center.y;
