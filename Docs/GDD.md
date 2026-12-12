@@ -554,7 +554,7 @@ rewritten)
      enemies standing on it Burn (burning cells are a new engine piece, shared with the Snares capstone's cell traps). The
      Marauder's **Cleave** also makes it attack 10% faster for 3 s for each enemy hit. The Priest's **Mend** also removes
      one stun, root, freeze or poison from the healed ally (Cleanse is the engine piece already planned for Cleansing
-     Halo). The Cutpurse's **Pickpocket** also makes its hits give the target mana at half speed for 3 s; it answers
+     Halo). The Cutpurse's **Pickpocket** also makes the targets it hits gain mana at half speed for 3 s; it answers
      Sustains in Act 1 and stays clear of its Snatch branch. The Hexer, Rootcaller, Sharpshooter and Shieldbearer are
      unchanged. The Cultist's Shadow Bolt and the Acolyte's Blessing get the same pass when the Act 4 wave is designed.
 161. **The milestone ladder to level 26:** the unlocks become 5 branch pick (Act 2), 8 2nd gear slot (Act 3), 11 class rule
