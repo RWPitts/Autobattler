@@ -588,12 +588,12 @@ namespace Autobattler
             ShowCapstoneTell(battleEvent, time);
         }
 
-        /// <summary>A big capstone's whole tell every time; a frequent one's glint every time, with its name and sound only once per unit per throttle window.</summary>
+        /// <summary>A big capstone's whole tell every time; a frequent one's glint every time, with its name and sound only once per unit and capstone per throttle window.</summary>
         private void ShowCapstoneTell(BattleEvent battleEvent, float time)
         {
             ClassCapstone capstone = battleEvent.Capstone;
             bool isBig = !CapstoneTells.IsFrequent(capstone);
-            bool callsOut = isBig || calloutThrottle.ShouldCallOut(battleEvent.UnitId, time);
+            bool callsOut = isBig || calloutThrottle.ShouldCallOut(battleEvent.UnitId, capstone, time);
             string name = callsOut ? CapstoneName(capstone) : null;
             effects.CapstoneFired(views[battleEvent.UnitId], name, isBig, CapstoneTells.StopsTime(capstone));
         }

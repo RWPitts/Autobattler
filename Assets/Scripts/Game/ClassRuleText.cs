@@ -56,8 +56,13 @@ namespace Autobattler
         /// <summary>The line of the class's upgrade, led by its level ("Level 11: ..."). <paramref name="rank"/> only matters to the Druid's Thorns.</summary>
         public static string UpgradeLine(UnitClass unitClass, int rank, Func<string, string> text)
         {
-            string line = string.Format(CultureInfo.InvariantCulture, text(KeyOf(unitClass, "upgrade")), UpgradeNumbers(unitClass, rank));
-            return string.Format(CultureInfo.InvariantCulture, text("class_rule.upgrade"), TraitRules.CLASS_UPGRADE_LEVEL, line);
+            return string.Format(CultureInfo.InvariantCulture, text("class_rule.upgrade"), TraitRules.CLASS_UPGRADE_LEVEL, UpgradeText(unitClass, rank, text));
+        }
+
+        /// <summary>The class's upgrade without its level, for a box that is already led by it.</summary>
+        public static string UpgradeText(UnitClass unitClass, int rank, Func<string, string> text)
+        {
+            return string.Format(CultureInfo.InvariantCulture, text(KeyOf(unitClass, "upgrade")), UpgradeNumbers(unitClass, rank));
         }
 
         public static string Title(UnitClass unitClass)

@@ -717,6 +717,33 @@ promotion.ui.upgrade_title,Upgrade!
 promotion.ui.upgrade_subtitle,{0} reached Level {1}. Pick one upgrade for good.
 promotion.ui.capstone_title,Capstone!
 promotion.ui.capstone_subtitle,{0} reached Level {1}. Pick one capstone for good.
+promotion.ui.ascension_title,Ascension!
+promotion.ui.ascension_subtitle,{0} reached Level {1}. Pick one more class rule for good.
+road.title,Level {0}: {1}
+road.node.branch,Promotion
+road.node.second_slot,2nd gear slot
+road.node.class_upgrade,Class upgrade
+road.node.upgrade,Upgrade
+road.node.third_slot,3rd gear slot
+road.node.capstone,Capstone
+road.node.ascension,Ascension
+road.node.legend,Legend
+road.second_slot,A second gear slot.
+road.third_slot,A third gear slot.
+road.after_branch,<i>After {0}:</i>
+road.option,<b>{0}</b>: {1}
+road.ascension,"One other class's rule, for good:"
+road.legend,"The class's other capstone too, with no pick:"
+levelup.gain_hp,+{0} HP
+levelup.gain_attack,+{0} attack
+levelup.branch,Promotion ready!
+levelup.second_slot,2nd gear slot!
+levelup.class_upgrade,Class upgrade!
+levelup.upgrade,Upgrade ready!
+levelup.third_slot,3rd gear slot!
+levelup.capstone,Capstone ready!
+levelup.ascension,Ascension ready!
+levelup.legend,Legend!
 prep.error.not_promotable,This unit can't be promoted yet
 prep.error.already_promoted,This unit has already picked its path
 prep.error.no_such_option,That option doesn't exist

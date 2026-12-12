@@ -84,6 +84,12 @@ namespace Autobattler
             return Report(State.PromoteUnit(slot, option));
         }
 
+        /// <summary>Ascension: the unit in <paramref name="slot"/> takes the rule of the class the player chose; the screen answers the state's event.</summary>
+        public PrepResult Ascend(Slot slot, UnitClass unitClass)
+        {
+            return Report(State.AscendUnit(slot, unitClass));
+        }
+
         /// <summary>Retrain: switches the promoted unit in <paramref name="slot"/> to its other branch, free, once per prep.</summary>
         public PrepResult Retrain(Slot slot)
         {

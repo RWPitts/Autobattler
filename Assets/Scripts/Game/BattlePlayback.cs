@@ -158,14 +158,14 @@ namespace Autobattler
             return true;
         }
 
-        /// <summary>The player's unit that started the fight on this board cell gets a rank-up flourish: sparkles and a sound where it stands or fell, and if it is still standing its badge shows the new rank and pops.</summary>
-        public void RankUp(Cell boardCell, int rank)
+        /// <summary>The player's unit that started the fight on this board cell gets a rank-up flourish: sparkles, a sound and the stats gained where it stands or fell, and if it is still standing its badge shows the new rank and pops.</summary>
+        public void RankUp(Cell boardCell, LevelUpSummary levelUp)
         {
             for (int i = 0; i < views.Count; i++)
             {
                 if (result.Units[i].Team == Team.TeamA && !result.Units[i].IsSummoned && startCells[i] == boardCell)
                 {
-                    effects.RankUp(views[i], rank);
+                    effects.RankUp(views[i], levelUp);
                     return;
                 }
             }

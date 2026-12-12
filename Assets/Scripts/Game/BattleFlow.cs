@@ -77,10 +77,11 @@ namespace Autobattler
         /// <summary>Whether FIGHT can be pressed: it is prep time and at least one unit stands on the board.</summary>
         public bool CanFight => Phase == BattlePhase.Prep && State.Roster.BoardCount > 0;
 
-        /// <summary>A unit of the board ranked up from the fight that just ended: the unit standing for it on the fight screen shows its new rank.</summary>
-        public void ShowRankUp(Cell boardCell, int rank)
+        /// <summary>A unit of the board ranked up from the fight that just ended: the unit standing for it on the fight screen shows its new rank and what it gained.</summary>
+        public void ShowRankUp(Cell boardCell, LevelUpSummary levelUp)
         {
-            playback.RankUp(boardCell, rank);
+            playback.RankUp(boardCell, levelUp);
+            results.WaitForLevelUps();
         }
 
         /// <summary>Simulates this fight and starts playing it. Does nothing unless <see cref="CanFight"/>.</summary>

@@ -183,6 +183,21 @@
                     <ui:Label name="promotion-card-line" class="promotion-card__line" picking-mode="Ignore" />
                     <ui:Label name="promotion-card-hint" class="promotion-card__hint" picking-mode="Ignore" />
                 </ui:Button>
+                <ui:Button name="promotion-card-2" class="promotion-card">
+                    <ui:Label name="promotion-card-name" class="promotion-card__name" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-line" class="promotion-card__line" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-hint" class="promotion-card__hint" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="promotion-card-3" class="promotion-card">
+                    <ui:Label name="promotion-card-name" class="promotion-card__name" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-line" class="promotion-card__line" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-hint" class="promotion-card__hint" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:Button name="promotion-card-4" class="promotion-card">
+                    <ui:Label name="promotion-card-name" class="promotion-card__name" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-line" class="promotion-card__line" picking-mode="Ignore" />
+                    <ui:Label name="promotion-card-hint" class="promotion-card__hint" picking-mode="Ignore" />
+                </ui:Button>
             </ui:VisualElement>
             <ui:Button name="promotion-later" class="promotion-later" />
         </ui:VisualElement>

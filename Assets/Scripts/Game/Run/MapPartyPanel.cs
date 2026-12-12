@@ -46,7 +46,7 @@ namespace Autobattler
             list = new UnitListView(screen, cardElement, party, selection, pictures, tooltip, settings.Placement, settings.BadgePulseSeconds);
             strips = new[] { bench.Element, screen.Q("armory"), screen.Q("unit-list") };
 
-            var inspector = new UnitInspector(documentRoot, selection, commands, _ => { }, new InspectorGear(documentRoot, party, pictures, tooltip));
+            var inspector = new UnitInspector(documentRoot, selection, commands, _ => { }, new InspectorGear(documentRoot, party, pictures, tooltip), new UnitRoadView(documentRoot, settings.BadgePulseSeconds));
             card = new MapUnitCard(party, selection, inspector);
             list.OnRowHovered += slot => card.SetHoveredRow(slot, slot.HasValue ? list.RectOf(slot.Value) : default);
 

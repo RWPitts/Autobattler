@@ -1806,10 +1806,13 @@ own yes; balance tests stay `[Explicit]` until QA.
        unit), Legend at 26, the gear slots at levels 8 and 17 (taken out of 5n; a forged slot isn't added on top), and the
        ladder's 8 milestones with their state (`UnitLadder`). Save version 20; a version 19 save loads with no Ascension
        and the slots its units' levels give. Levels above about 5 can't be reached in Act 1, so this is proved by tests.
-     - **B (to come):** the road on the card (in its scrolling part, with the hovers in 4.1), the Ascension popup's cards,
-       the card's lines for the ascended rule and Legend's capstone, the level 11 node's badge pop (the class rule's upgrade
-       itself is built in 5p.2 A), the level badge's pop with the stat gain, and the capstone callouts' throttle counting
-       each capstone apart. Then a play-check with the user.
+     - **B (built, play-check with the user to come):** the road on the card (in its scrolling part, with the hovers in
+       4.1), the Ascension popup's cards (1 to 5, wrapping into rows), the card's lines for the ascended rule and Legend's
+       capstone, the level-up pop with the stat gain on every level-up (after training and after a won fight), bigger at a
+       milestone with the line naming what it brings (the result card waits 1.5 s after a fight's level-ups, so they are
+      not covered), and the capstone callouts' throttle counting each capstone apart. The
+       level 11 node's badge pop is that milestone pop (the class rule's upgrade itself is built in 5p.2 A). On the road a
+       star is a pick, a square a gear slot and a diamond a class rule (11 and 26).
 6. **Act 1 content and balance:** the 10-floor map, the threat cores and the rules that grow groups from them, elites
    with random affixes, 12+ events, and 2–3 possible Act 1 bosses, each with a twist. Enemies are monsters, so the
    cores draw on the two monster packs (about 34 types), and this step decides whether monsters get moves of their own

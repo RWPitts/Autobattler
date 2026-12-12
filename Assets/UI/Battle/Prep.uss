@@ -783,6 +783,97 @@
     -unity-text-align: middle-center;
 }
 
+/* The road: the unit's level milestones in one dark strip, joined by a line. A node's shape is its kind (star: a pick,
+   square: a gear slot, diamond: a class rule); gold is reached, faded is locked, and an open pick pulses. */
+
+.road {
+    flex-direction: row;
+    margin-bottom: 8px;
+    padding: 3px 2px;
+    background-color: var(--panel-deep);
+    border-width: 2px;
+    border-color: var(--ink);
+    border-radius: 10px;
+}
+
+.road__line {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 19px;
+    height: 3px;
+    background-color: rgba(255, 247, 224, 0.2);
+}
+
+.road-node {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+    padding: 1px 0;
+    border-radius: 8px;
+}
+
+.road-node:hover {
+    background-color: rgba(255, 247, 224, 0.18);
+}
+
+.road-node__shape {
+    background-color: var(--gold);
+    transition-property: scale, opacity;
+    transition-duration: 0.3s, 0.3s;
+}
+
+.road-node--pick .road-node__shape {
+    width: 30px;
+    height: 30px;
+    background-color: rgba(0, 0, 0, 0);
+    background-image: url("../../Art/Temp/Temp_Star.png");
+    -unity-background-image-tint-color: var(--gold);
+}
+
+.road-node--slot .road-node__shape {
+    width: 22px;
+    height: 22px;
+    margin: 4px 0;
+    border-width: 3px;
+    border-color: var(--cream);
+    border-radius: 5px;
+}
+
+.road-node--rule .road-node__shape {
+    width: 19px;
+    height: 19px;
+    margin: 5px 0 6px 0;
+    rotate: 45deg;
+}
+
+.inspector .road-node__level {
+    font-size: 17px;
+    color: var(--gold);
+    -unity-font-definition: var(--font-title);
+    -unity-text-align: middle-center;
+}
+
+.road-node--locked .road-node__shape {
+    opacity: 0.35;
+    background-color: var(--cream);
+    -unity-background-image-tint-color: var(--cream);
+}
+
+.road-node--locked.road-node--pick .road-node__shape {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.inspector .road-node--locked .road-node__level {
+    color: var(--cream);
+    opacity: 0.6;
+}
+
+.road-node--open.road-node--pulse .road-node__shape {
+    scale: 1.3 1.3;
+    opacity: 0.7;
+}
+
 /* The stats in two columns, Attack on a row of its own (its value is the longest). */
 
 .stat-grid {
@@ -848,6 +939,10 @@
 
 .inspector .inspector-rule-upgrade {
     margin-top: 4px;
+}
+
+.inspector .inspector-ascended-title {
+    margin-top: 8px;
 }
 
 .inspector-rule-upgrade--off {
@@ -984,6 +1079,23 @@
 
 .promotion-card--right {
     margin-left: 24px;
+}
+
+/* Ascension with more than 2 rules: a wider panel, the cards wrapping into rows of 3. */
+
+.promotion-panel--wide {
+    width: 1280px;
+}
+
+.promotion-cards--wrap {
+    flex-wrap: wrap;
+    justify-content: center;
+    align-self: stretch;
+}
+
+.promotion-cards--wrap .promotion-card {
+    width: 376px;
+    margin: 0 10px 20px 10px;
 }
 
 .promotion-card:hover {
@@ -1221,6 +1333,10 @@
 
 .float-text--small {
     font-size: 30px;
+}
+
+.float-text--unlock {
+    font-size: 48px;
 }
 
 /* A white frame on the focused button, only after keyboard or gamepad navigation (FocusRing adds .focus-visible).

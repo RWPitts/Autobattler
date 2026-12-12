@@ -21,36 +21,46 @@ namespace Autobattler.Tests
         public void TheThrottleLetsTheFirstCalloutThrough()
         {
             var throttle = new CapstoneTellThrottle(4f);
-            Assert.IsTrue(throttle.ShouldCallOut(0, 1f));
+            Assert.IsTrue(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1f));
         }
 
         [Test]
         public void TheThrottleHoldsBackACalloutWithinItsWindowAndLetsOneThroughAfter()
         {
             var throttle = new CapstoneTellThrottle(4f);
-            throttle.ShouldCallOut(0, 1f);
-            Assert.IsFalse(throttle.ShouldCallOut(0, 2f));
-            Assert.IsFalse(throttle.ShouldCallOut(0, 4.5f));
-            Assert.IsTrue(throttle.ShouldCallOut(0, 5.5f));
-            Assert.IsFalse(throttle.ShouldCallOut(0, 7f), "The window counts again from the callout that got through.");
+            throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1f);
+            Assert.IsFalse(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 2f));
+            Assert.IsFalse(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 4.5f));
+            Assert.IsTrue(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 5.5f));
+            Assert.IsFalse(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 7f), "The window counts again from the callout that got through.");
         }
 
         [Test]
         public void TheThrottleCountsEachUnitOnItsOwn()
         {
             var throttle = new CapstoneTellThrottle(4f);
-            throttle.ShouldCallOut(0, 1f);
-            Assert.IsTrue(throttle.ShouldCallOut(1, 1.5f));
-            Assert.IsFalse(throttle.ShouldCallOut(0, 1.5f));
+            throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1f);
+            Assert.IsTrue(throttle.ShouldCallOut(1, ClassCapstone.Rampage, 1.5f));
+            Assert.IsFalse(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1.5f));
+        }
+
+        [Test]
+        public void TheThrottleCountsEachCapstoneOfAUnitOnItsOwn()
+        {
+            var throttle = new CapstoneTellThrottle(4f);
+            throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1f);
+            Assert.IsTrue(throttle.ShouldCallOut(0, ClassCapstone.Bloodlust, 1.5f), "A Legend unit's other capstone isn't silenced.");
+            Assert.IsFalse(throttle.ShouldCallOut(0, ClassCapstone.Bloodlust, 2f));
+            Assert.IsFalse(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 2f));
         }
 
         [Test]
         public void ResetForgetsEveryCallout()
         {
             var throttle = new CapstoneTellThrottle(4f);
-            throttle.ShouldCallOut(0, 1f);
+            throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1f);
             throttle.Reset();
-            Assert.IsTrue(throttle.ShouldCallOut(0, 1.5f));
+            Assert.IsTrue(throttle.ShouldCallOut(0, ClassCapstone.Rampage, 1.5f));
         }
 
         [Test]

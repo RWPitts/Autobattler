@@ -25,7 +25,8 @@ namespace Autobattler
             this.styleClass = styleClass;
         }
 
-        public void Show(Vector2 center, string text, Color color)
+        /// <summary>Shows the text rising from <paramref name="center"/>; returns its label, for a caller that pops it too.</summary>
+        public Label Show(Vector2 center, string text, Color color)
         {
             var label = new Label(text) { pickingMode = PickingMode.Ignore };
             label.AddToClassList(styleClass);
@@ -47,6 +48,7 @@ namespace Autobattler
                     label.style.opacity = 1f - Easing.InQuad(progress);
                 },
                 () => effects.Discard(label));
+            return label;
         }
     }
 }

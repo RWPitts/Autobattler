@@ -126,7 +126,7 @@ namespace Autobattler
             bench = new BenchView(root, party, selection, feedbackSettings.Placement);
             armory = new ArmoryStrip(root, party, gearPictures, gearTooltip);
             unitList = new UnitListView(root, documentRoot.Q("inspector"), party, selection, gearPictures, gearTooltip, feedbackSettings.Placement, badgePulseSeconds);
-            var inspector = new UnitInspector(documentRoot, selection, commands, popup.Open, new InspectorGear(documentRoot, party, gearPictures, gearTooltip));
+            var inspector = new UnitInspector(documentRoot, selection, commands, popup.Open, new InspectorGear(documentRoot, party, gearPictures, gearTooltip), new UnitRoadView(documentRoot, badgePulseSeconds));
             inspection = new InspectionController(loop, selection, focus, inspector, diceTray);
             unitList.OnRowHovered += slot => inspection.SetHoveredRow(slot, slot.HasValue ? unitList.RectOf(slot.Value) : default);
             dragger = new UnitDragger(root, loop, selection, commands, board, bench, unitList, shop, boardView, focus, feedbackSettings.Placement);

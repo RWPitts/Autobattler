@@ -198,12 +198,12 @@ namespace Autobattler.Tests
             Label note = root.Q<Label>("inspector-note");
             Button release = root.Q<Button>("inspector-release");
 
-            inspector.Show(InspectorSubject.Owned(asset.Units, owned, Color.white, canRelease: true));
+            inspector.Show(InspectorSubject.Owned(asset.Units, owned, run.Prep.Classes, Color.white, canRelease: true));
 
             Assert.That(release.style.display.value, Is.EqualTo(DisplayStyle.Flex));
             Assert.That(note.style.display.value, Is.EqualTo(DisplayStyle.None), "the button says it");
 
-            inspector.Show(InspectorSubject.Owned(asset.Units, owned, Color.white, canRelease: false));
+            inspector.Show(InspectorSubject.Owned(asset.Units, owned, run.Prep.Classes, Color.white, canRelease: false));
 
             Assert.That(release.style.display.value, Is.EqualTo(DisplayStyle.None));
             Assert.That(note.style.display.value, Is.EqualTo(DisplayStyle.Flex), "no button: the note says how to release");

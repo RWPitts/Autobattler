@@ -158,6 +158,18 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Strength of the screen shake when a unit ranks up, in world units.")]
         private float rankUpShakeStrength = 0.04f;
 
+        [SerializeField, Min(0.01f), Tooltip("Real seconds the rank badge takes to pop when the fight's level-up reaches a milestone of the unit's ladder.")]
+        private float unlockPopSeconds = 0.55f;
+
+        [SerializeField, Min(1f), Tooltip("How big the rank badge gets at the peak of a milestone's pop.")]
+        private float unlockPopOvershoot = 2.6f;
+
+        [SerializeField, Min(1), Tooltip("How many bursts of sparkles a milestone throws (a plain rank-up throws 1).")]
+        private int unlockBursts = 3;
+
+        [SerializeField, Min(0f), Tooltip("Strength of the screen shake of a milestone, in world units.")]
+        private float unlockShakeStrength = 0.08f;
+
         [Header("Capstones")]
         [SerializeField, Tooltip("Colour of the burst of a big capstone and of the glint of a frequent one.")]
         private Color capstoneColor = new Color(1f, 0.8f, 0.2f, 1f);
@@ -602,19 +614,33 @@ namespace Autobattler
             sounds.Play(SoundCue.Heal);
         }
 
-        /// <summary>A unit ranked up from the fight: sparkles, a sound and a small shake, and a standing unit's badge shows the new rank and pops.</summary>
-        public void RankUp(UnitView unit, int rank)
+        /// <summary>
+        /// A unit ranked up from the fight: sparkles, a sound, a small shake and the stats it gained, and a standing unit's badge
+        /// shows the new rank and pops. A rank-up that reaches a milestone is bigger, with a fanfare and the milestone's name.
+        /// </summary>
+        public void RankUp(UnitView unit, LevelUpSummary levelUp)
         {
+            bool isMilestone = levelUp.Unlock.HasValue;
             if (unit.IsOnField)
             {
-                unit.ShowRank(rank);
-                unit.PopRank(rankUpPopSeconds, rankUpPopOvershoot);
+                unit.ShowRank(levelUp.Level);
+                unit.PopRank(isMilestone ? unlockPopSeconds : rankUpPopSeconds, isMilestone ? unlockPopOvershoot : rankUpPopOvershoot);
             }
 
-            bursts.Emit(BurstKind.Heal, unit.Position, rankUpColor);
+            for (int i = 0; i < (isMilestone ? unlockBursts : 1); i++)
+            {
+                bursts.Emit(BurstKind.Heal, unit.Position, rankUpColor);
+            }
+
+            numbers.ShowLevelUp(unit, levelUp.GainText(GameText.Get, "\n"), levelUp.UnlockText(GameText.Get));
             player.PlayNow(EffectNames.RANK_UP, unit.Position);
             sounds.Play(SoundCue.RankUp);
-            shake.Shake(rankUpShakeStrength);
+            if (isMilestone)
+            {
+                sounds.Play(SoundCue.LevelUp);
+            }
+
+            shake.Shake(isMilestone ? unlockShakeStrength : rankUpShakeStrength);
         }
 
         public void StatusApplied(UnitView target, StatusKind kind)

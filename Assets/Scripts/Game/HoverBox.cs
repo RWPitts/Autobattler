@@ -7,6 +7,7 @@ namespace Autobattler
     public sealed class HoverBox
     {
         private const float GAP = 8f;
+        private const string WIDE_CLASS = "picks-hover--wide";
 
         private readonly VisualElement box;
         private readonly Label nameLabel;
@@ -26,8 +27,10 @@ namespace Autobattler
         {
             Vector2 topLeft = box.parent.WorldToLocal(new Vector2(area.xMin, area.yMax + GAP));
             box.style.left = topLeft.x;
+            box.style.right = StyleKeyword.Null;
             box.style.top = topLeft.y;
             box.style.bottom = StyleKeyword.Null;
+            box.RemoveFromClassList(WIDE_CLASS);
             Show(name, line);
         }
 
@@ -36,8 +39,22 @@ namespace Autobattler
         {
             Vector2 bottomLeft = box.parent.WorldToLocal(new Vector2(area.xMin, area.yMin - GAP));
             box.style.left = bottomLeft.x;
+            box.style.right = StyleKeyword.Null;
             box.style.top = StyleKeyword.Auto;
             box.style.bottom = box.parent.layout.height - bottomLeft.y;
+            box.RemoveFromClassList(WIDE_CLASS);
+            Show(name, line);
+        }
+
+        /// <summary>Shows the box, wider for a list of options, to the left of a panel rect (a card at the screen's right), its top at the panel height <paramref name="top"/>.</summary>
+        public void ShowLeftOf(string name, string line, Rect area, float top, float gap)
+        {
+            Vector2 topRight = box.parent.WorldToLocal(new Vector2(area.xMin - gap, top));
+            box.style.left = StyleKeyword.Auto;
+            box.style.right = box.parent.layout.width - topRight.x;
+            box.style.top = topRight.y;
+            box.style.bottom = StyleKeyword.Null;
+            box.AddToClassList(WIDE_CLASS);
             Show(name, line);
         }
 

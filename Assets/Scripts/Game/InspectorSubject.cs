@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Autobattler.Run;
 using Autobattler.Simulation;
 using UnityEngine;
@@ -6,14 +7,15 @@ namespace Autobattler
 {
     /// <summary>
     /// What the inspector describes: a unit at a rank, with its shape and colour, one line of note under the stats, an
-    /// optional hint line, an owned unit's capstone line, the XP bar of a unit the player owns, and whether the player may release it from there. Owned
+    /// optional hint line, an owned unit's capstone lines, the XP bar of a unit the player owns, its road, and whether the player may release it from there. Owned
     /// units, Recruit dice faces, offers, enemy units and the units of a fight all come through here, so the panel does
     /// not care where a unit came from.
     /// </summary>
     public readonly struct InspectorSubject
     {
-        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null, string capstone = null, bool isGrown = false)
+        private InspectorSubject(UnitDefinition definition, int rank, Sprite sprite, Color tint, string note, bool isEnemy, bool canRelease, string hint = null, int xp = 0, int xpToNext = 0, bool showsXp = false, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, PrepResult? retrainCheck = null, string capstone = null, bool isGrown = false, UnitRoad road = null)
         {
+            Road = road;
             IsGrown = isGrown;
             Capstone = capstone;
             RetrainCheck = retrainCheck;
@@ -34,6 +36,9 @@ namespace Autobattler
         }
 
         public UnitDefinition Definition { get; }
+
+        /// <summary>The road of the unit's levels, for an owned unit or a Recruit die's face; null for any other unit.</summary>
+        public UnitRoad Road { get; }
 
         /// <summary>Whether the unit was grown in the fight (a treant, a thornbush): it carries no class rule, whatever its definition's class.</summary>
         public bool IsGrown { get; }
@@ -60,7 +65,7 @@ namespace Autobattler
         /// <summary>A line of advice under the note, such as that the player owns this unit and can train it, or an owned unit's branch hint tag. Null or empty for none.</summary>
         public string Hint { get; }
 
-        /// <summary>An owned unit's capstone, its name and line, under the hint. Null or empty for none.</summary>
+        /// <summary>An owned unit's capstone, its name and line, and Legend's under it, below the hint. Null or empty for none.</summary>
         public string Capstone { get; }
 
         /// <summary>Whether the panel shows an XP bar (only for a unit the player owns).</summary>
@@ -83,18 +88,27 @@ namespace Autobattler
 
         /// <summary>
         /// One of the player's units on the bench or board (looked up in <paramref name="catalog"/>): it shows how to release
-        /// it, its XP, its branch's hint tag and its capstone, can be released when
+        /// it, its XP, its road, its branch's hint tag and its capstones, can be released when
         /// <paramref name="canRelease"/> (it is the selected one), and promoted when it has a pick open and
         /// <paramref name="canPromote"/> (the selected unit during prep). Releasing it gives back <paramref name="releaseRefund"/> hearts.
         /// The card shows the gear of the unit in <paramref name="gearSlot"/> when it is given, the note of
         /// <paramref name="noteKey"/> (how to release it there), and Retrain as <paramref name="retrainCheck"/> says.
+        /// <paramref name="runClasses"/> are the run's classes, which Ascension offers from.
         /// </summary>
-        public static InspectorSubject Owned(UnitCatalogAsset catalog, OwnedUnit unit, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release", PrepResult? retrainCheck = null)
+        public static InspectorSubject Owned(UnitCatalogAsset catalog, OwnedUnit unit, IReadOnlyList<UnitClass> runClasses, Color tint, bool canRelease, bool canPromote = false, int releaseRefund = 0, Slot? gearSlot = null, string noteKey = "inspector.release", PrepResult? retrainCheck = null)
         {
             UnitAsset asset = catalog.Get(unit.Entry.Id);
             string hintKey = asset.PromotionOf(unit.Branch)?.HintKey;
             string hint = string.IsNullOrEmpty(hintKey) ? null : GameText.Get(hintKey);
-            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, hint, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot, retrainCheck, CapstoneLine(catalog.Capstones, asset.UnitClass, unit.Capstone));
+            return new InspectorSubject(asset.ToDefinition(unit.Form), unit.Rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get(noteKey), false, canRelease, hint, unit.Xp, unit.XpToNext, true, canPromote && unit.CanPromote, releaseRefund, gearSlot, retrainCheck, CapstoneLines(catalog.Capstones, asset.UnitClass, unit), road: UnitRoad.Of(catalog, unit, runClasses));
+        }
+
+        /// <summary>The unit's capstone, with Legend's other capstone on a line under it, or null when it has none.</summary>
+        private static string CapstoneLines(CapstoneCatalogAsset capstones, UnitClass unitClass, OwnedUnit unit)
+        {
+            string first = CapstoneLine(capstones, unitClass, unit.Capstone);
+            string legend = CapstoneLine(capstones, unitClass, unit.LegendCapstone);
+            return legend == null ? first : first + "\n" + legend;
         }
 
         /// <summary>The capstone's name and line, or null when the unit has none (or it has no data).</summary>
@@ -112,9 +126,10 @@ namespace Autobattler
 
         /// <summary>A face of a Recruit die, as a recruit at the rank the die claims at: free to claim; when the player already owns the unit, it says what training with the copy would give.</summary>
         /// <param name="trainXp">The XP training with the copy gives, the die's bonus levels included (<see cref="PrepState.CopyTrainingXpAt"/>).</param>
-        public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int rank, int trainXp)
+        /// <param name="road">The road of the unit the face would give.</param>
+        public static InspectorSubject DiceFace(UnitAsset asset, Color tint, bool isOwned, int rank, int trainXp, UnitRoad road)
         {
-            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, trainXp));
+            return new InspectorSubject(asset.ToDefinition(), rank, asset.PortraitSprite, asset.IconTint(tint), GameText.Get("inspector.dice_face"), false, false, TrainHint(asset.UnitClass, isOwned, trainXp), road: road);
         }
 
         /// <summary>An enemy unit of the next fight, read-only.</summary>

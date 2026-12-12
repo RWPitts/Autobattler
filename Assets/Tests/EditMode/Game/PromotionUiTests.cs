@@ -67,6 +67,20 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void ARuleCardShowsTheClassRuleAndItsBaseLine()
+        {
+            foreach (UnitClass unitClass in System.Enum.GetValues(typeof(UnitClass)))
+            {
+                PromotionCard card = PromotionCards.ForRule(unitClass, Key);
+
+                Assert.AreEqual(PickOption.None, card.Option);
+                Assert.AreEqual(ClassRuleText.Title(unitClass, Key), card.Name);
+                Assert.AreEqual(ClassRuleText.BaseLine(unitClass, Key), card.Line);
+                Assert.IsEmpty(card.Hint);
+            }
+        }
+
+        [Test]
         public void EveryCapstoneWithDataCarriesItsRuleIntoTheFight()
         {
             var catalog = AssetDatabase.LoadAssetAtPath<UnitCatalogAsset>(CATALOG_PATH);

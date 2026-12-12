@@ -144,6 +144,11 @@
     border-radius: 12px;
 }
 
+/* A box with a list of options (the unit card's road): wider, so it stays short. */
+.picks-hover--wide {
+    width: 560px;
+}
+
 .picks-hover__name {
     font-size: 28px;
     color: var(--gold);

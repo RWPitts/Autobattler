@@ -21,7 +21,7 @@ namespace Autobattler
         public string Hint { get; }
     }
 
-    /// <summary>The text of the promotion picks: each option's card, and the note a training preview adds when it opens a pick.</summary>
+    /// <summary>The text of the promotion picks and the rules Ascension offers: each option's card, and the note a training preview adds when it opens a pick.</summary>
     public static class PromotionCards
     {
         /// <summary>The card of one of the unit's branches, described at <paramref name="rank"/>, with its text looked up through <paramref name="text"/>.</summary>
@@ -45,6 +45,12 @@ namespace Autobattler
         {
             string line = string.IsNullOrEmpty(capstone.LineKey) ? string.Empty : text(capstone.LineKey);
             return new PromotionCard(option, text(capstone.NameKey), line, string.Empty);
+        }
+
+        /// <summary>The card of one class rule Ascension offers: "&lt;class&gt; rule" and the rule's line.</summary>
+        public static PromotionCard ForRule(UnitClass unitClass, Func<string, string> text)
+        {
+            return new PromotionCard(PickOption.None, ClassRuleText.Title(unitClass, text), ClassRuleText.BaseLine(unitClass, text), string.Empty);
         }
 
         /// <summary>The text key of the note a training preview adds when the training opens a promotion pick, or null when it does not.</summary>

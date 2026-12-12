@@ -105,7 +105,9 @@ namespace Autobattler
                 CatalogEntry face = diceTray.ShownCardAt(hoveredFace);
                 if (face != null)
                 {
-                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), loop.State.ClaimRankAt(hoveredFace), loop.State.CopyTrainingXpAt(hoveredFace));
+                    int rank = loop.State.ClaimRankAt(hoveredFace);
+                    UnitRoad road = UnitRoad.OfRecruit(loop.Catalog, face, rank, loop.State.Bonuses, loop.State.Classes);
+                    return InspectorSubject.DiceFace(loop.Catalog.Get(face.Id), loop.PlayerColor, loop.State.Roster.OwnsClassMate(face), rank, loop.State.CopyTrainingXpAt(hoveredFace), road);
                 }
             }
 
@@ -167,7 +169,7 @@ namespace Autobattler
             bool isActing = isSelected && loop.Phase == BattlePhase.Prep;
             bool offersRetrain = isActing && loop.State.Bonuses.CanRetrain && owned.Branch != PickOption.None;
             PrepResult? retrain = offersRetrain ? loop.State.CheckRetrain(slot) : (PrepResult?)null;
-            return InspectorSubject.Owned(loop.Catalog, owned, loop.PlayerColor, isSelected, isActing, loop.ReleaseRefund(owned), slot, retrainCheck: retrain);
+            return InspectorSubject.Owned(loop.Catalog, owned, loop.State.Classes, loop.PlayerColor, isSelected, isActing, loop.ReleaseRefund(owned), slot, retrainCheck: retrain);
         }
     }
 }

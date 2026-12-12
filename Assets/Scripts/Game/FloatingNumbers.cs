@@ -106,6 +106,25 @@ namespace Autobattler
         [SerializeField, Min(0.05f), Tooltip("Real seconds a callout takes to rise and fade out: longer than a number's, so the name can be read.")]
         private float calloutSeconds = 1.4f;
 
+        [Header("Level-ups")]
+        [SerializeField, Min(1), Tooltip("Font size of the stats a unit gained with a level, one stat a line, in UI pixels on the 1920 x 1080 reference screen. Small, since a whole board may level at once.")]
+        private int gainFontSize = 24;
+
+        [SerializeField, Tooltip("Colour of the stats a unit gained with a level.")]
+        private Color gainColor = new Color(0.55f, 1f, 0.6f, 1f);
+
+        [SerializeField, Min(1), Tooltip("Font size of the line naming what a level-up's milestone brings.")]
+        private int unlockFontSize = 30;
+
+        [SerializeField, Tooltip("Colour of the line naming what a level-up's milestone brings.")]
+        private Color unlockColor = new Color(1f, 0.93f, 0.55f, 1f);
+
+        [SerializeField, Min(0.05f), Tooltip("Real seconds a level-up's lines take to rise and fade out.")]
+        private float levelUpSeconds = 1.8f;
+
+        [SerializeField, Min(0f), Tooltip("How far above the unit's centre the stats line of a level-up starts, in world units (a cell is 1), so it clears the head. The milestone's line sits above it, and neither joins the stack of damage numbers.")]
+        private float levelUpHeight = 0.6f;
+
         private readonly List<ActiveNumber> active = new List<ActiveNumber>();
         private readonly Stack<Label> spare = new Stack<Label>();
         private NumberStack stack;
@@ -186,6 +205,60 @@ namespace Autobattler
             stack.Extend(callout.Slot, now + calloutSeconds - lifetimeSeconds);
         }
 
+        /// <summary>
+        /// A level-up over its unit: the stats gained, and above them what its milestone brings (null for none), on two
+        /// lines so that two neighbours' do not run together. A unit in the top row has both lowered to stay on screen.
+        /// </summary>
+        public void ShowLevelUp(UnitView unit, string gain, string unlock)
+        {
+            if (layer == null)
+            {
+                return;
+            }
+
+            float gainHeight = HeightOf(gain, gainFontSize);
+            string name = unlock == null ? null : OnTwoLines(unlock);
+            float nameHeight = HeightOf(name, unlockFontSize);
+            float above = (gainHeight + nameHeight) / 2f;
+
+            Vector3 origin = unit.Position + new Vector3(0f, levelUpHeight, 0f);
+            float top = origin.y + above + nameHeight / 2f + riseDistance;
+            float screenTop = worldCamera.ViewportToWorldPoint(new Vector3(0.5f, 1f, worldCamera.nearClipPlane)).y;
+            origin.y -= Mathf.Max(0f, top - screenTop);
+
+            float now = Time.unscaledTime;
+            if (gainHeight > 0f)
+            {
+                StartLabel(origin, null, gain, gainColor, gainFontSize, now, levelUpSeconds);
+            }
+
+            if (nameHeight > 0f)
+            {
+                StartLabel(origin + new Vector3(0f, above, 0f), null, name, unlockColor, unlockFontSize, now, levelUpSeconds);
+            }
+        }
+
+        private float HeightOf(string text, int fontSize)
+        {
+            return string.IsNullOrEmpty(text) ? 0f : text.Split('\n').Length * LineHeightOf(fontSize);
+        }
+
+        /// <summary><paramref name="text"/> broken at its space nearest the middle.</summary>
+        private static string OnTwoLines(string text)
+        {
+            int middle = text.Length / 2;
+            int best = -1;
+            for (int i = text.IndexOf(' '); i >= 0; i = text.IndexOf(' ', i + 1))
+            {
+                if (best < 0 || Mathf.Abs(i - middle) < Mathf.Abs(best - middle))
+                {
+                    best = i;
+                }
+            }
+
+            return best < 0 ? text : text.Substring(0, best) + "\n" + text.Substring(best + 1);
+        }
+
         public void Clear()
         {
             foreach (ActiveNumber number in active)
@@ -224,6 +297,20 @@ namespace Autobattler
         /// <summary>Starts a new label over a unit, on the next free line of its stack, that rises and fades over <paramref name="lifetime"/>.</summary>
         private ActiveNumber Spawn(UnitView unit, string text, Color color, int fontSize, float now, float lifetime)
         {
+            StackSlot slot = stack.Claim(unit, now, LineHeightOf(fontSize));
+            float sideOffset = Random.Range(-sideSpread, sideSpread);
+            Vector3 origin = unit.Position + new Vector3(sideOffset, startHeight + slot.Offset, 0f);
+            return StartLabel(origin, slot, text, color, fontSize, now, lifetime);
+        }
+
+        private float LineHeightOf(int fontSize)
+        {
+            return lineHeight * fontSize / normalFontSize;
+        }
+
+        /// <param name="slot">The label's line in its unit's stack, or null for one that stands outside the stack.</param>
+        private ActiveNumber StartLabel(Vector3 origin, StackSlot slot, string text, Color color, int fontSize, float now, float lifetime)
+        {
             if (active.Count >= MAX_ACTIVE)
             {
                 Retire(active[0]);
@@ -236,9 +323,6 @@ namespace Autobattler
             label.style.fontSize = fontSize;
             label.style.display = DisplayStyle.Flex;
 
-            StackSlot slot = stack.Claim(unit, now, lineHeight * fontSize / normalFontSize);
-            float sideOffset = Random.Range(-sideSpread, sideSpread);
-            Vector3 origin = unit.Position + new Vector3(sideOffset, startHeight + slot.Offset, 0f);
             var number = new ActiveNumber(label, origin, slot, now, popScale, lifetime);
             active.Add(number);
             Place(number, now);

@@ -40,6 +40,8 @@ namespace Autobattler
         private readonly Label ruleTitleLabel;
         private readonly Label ruleBaseLabel;
         private readonly Label ruleUpgradeLabel;
+        private readonly Label ascendedTitleLabel;
+        private readonly Label ascendedBaseLabel;
         private readonly Label noteLabel;
         private readonly Label hintLabel;
         private readonly Label capstoneLabel;
@@ -49,16 +51,19 @@ namespace Autobattler
         private readonly Button retrainButton;
         private readonly VisualElement gearRow;
         private readonly InspectorGear gear;
+        private readonly UnitRoadView road;
         private Rect? anchorRow;
         private (string Name, Slot? GearSlot, bool IsEnemy, bool IsGrown)? shownKey;
 
         /// <param name="documentRoot">The root of the prep document: the panel sits beside the prep screen, not inside it, so it can show during a fight.</param>
         /// <param name="openPromotion">Opens the promotion choice for a unit, from the Promote button.</param>
         /// <param name="gear">Shows the gear of the player's own unit.</param>
-        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, Action<Slot> openPromotion, InspectorGear gear)
+        /// <param name="road">Shows the road of a unit's levels.</param>
+        public UnitInspector(VisualElement documentRoot, UnitSelection selection, PrepCommands commands, Action<Slot> openPromotion, InspectorGear gear, UnitRoadView road)
             : this(documentRoot)
         {
             this.gear = gear;
+            this.road = road;
             promoteButton.clicked += () =>
             {
                 if (selection.HasSelection)
@@ -105,6 +110,8 @@ namespace Autobattler
             ruleTitleLabel = panel.Q<Label>("inspector-rule-title");
             ruleBaseLabel = panel.Q<Label>("inspector-rule-base");
             ruleUpgradeLabel = panel.Q<Label>("inspector-rule-upgrade");
+            ascendedTitleLabel = panel.Q<Label>("inspector-ascended-title");
+            ascendedBaseLabel = panel.Q<Label>("inspector-ascended-base");
             noteLabel = panel.Q<Label>("inspector-note");
             hintLabel = panel.Q<Label>("inspector-hint");
             capstoneLabel = panel.Q<Label>("inspector-capstone");
@@ -140,6 +147,7 @@ namespace Autobattler
             promoteButton.pickingMode = picking;
             retrainButton.pickingMode = picking;
             SetScrollPicking(picking);
+            road?.SetPicking(picking);
             if (gearRow != null)
             {
                 gearRow.pickingMode = picking;
@@ -155,13 +163,19 @@ namespace Autobattler
 
         /// <summary>
         /// The scroll view and its scrollbar take the pointer with the card in its own place (the wheel and the bar's dragger); a
-        /// hovered card lets every part of it through. The text inside the scrolling part never takes the pointer.
+        /// hovered card lets every part of it through. The text inside the scrolling part never takes the pointer; the road's
+        /// nodes are set by the road.
         /// </summary>
         private void SetScrollPicking(PickingMode picking)
         {
             VisualElement content = scroll.contentContainer;
             foreach (VisualElement part in scroll.Query<VisualElement>().Build())
             {
+                if (part.ClassListContains(UnitRoadView.NODE_CLASS))
+                {
+                    continue;
+                }
+
                 bool isText = part != content && content.Contains(part);
                 part.pickingMode = isText ? PickingMode.Ignore : picking;
             }
@@ -247,6 +261,7 @@ namespace Autobattler
             if (!subject.HasValue)
             {
                 shownKey = null;
+                road?.Show(null, true);
                 return;
             }
 
@@ -274,7 +289,8 @@ namespace Autobattler
             abilityNameLabel.style.display = hasMove ? DisplayStyle.Flex : DisplayStyle.None;
             abilityLabel.text = AbilitySummary.Build(definition, rank, GameText.Get);
             ShowClassRule(unit);
-            ScrollToTopForNewUnit(unit);
+            bool isNewUnit = ScrollToTopForNewUnit(unit);
+            road?.Show(unit.Road, isNewUnit);
 
             gear?.Show(unit);
             noteLabel.text = unit.Note;
@@ -292,18 +308,24 @@ namespace Autobattler
             ShowRetrain(unit.RetrainCheck);
         }
 
-        /// <summary>The scrolling part starts at the top whenever another unit is shown, and keeps its place when the same unit is shown again.</summary>
-        private void ScrollToTopForNewUnit(InspectorSubject unit)
+        /// <summary>The scrolling part starts at the top whenever another unit is shown, and keeps its place when the same unit is shown again. True for another unit.</summary>
+        private bool ScrollToTopForNewUnit(InspectorSubject unit)
         {
             var key = (unit.Definition.Name, unit.GearSlot, unit.IsEnemy, unit.IsGrown);
-            if (!shownKey.HasValue || !shownKey.Value.Equals(key))
+            bool isNew = !shownKey.HasValue || !shownKey.Value.Equals(key);
+            if (isNew)
             {
                 scroll.scrollOffset = Vector2.zero;
                 shownKey = key;
             }
+
+            return isNew;
         }
 
-        /// <summary>The class rule block: the rule and its level-11 upgrade, the upgrade greyed below that level. Hidden for a unit with no class rule.</summary>
+        /// <summary>
+        /// The class rule block: the rule and its level-11 upgrade, the upgrade greyed below that level, then the rule taken at
+        /// Ascension (another class's rule, which has no upgrade). Hidden for a unit with no class rule.
+        /// </summary>
         private void ShowClassRule(InspectorSubject unit)
         {
             bool hasRule = ClassRuleText.HasRule(unit.Definition, unit.IsGrown);
@@ -318,6 +340,16 @@ namespace Autobattler
             ruleBaseLabel.text = ClassRuleText.BaseLine(unitClass);
             ruleUpgradeLabel.text = ClassRuleText.UpgradeLine(unitClass, unit.Rank);
             ruleUpgradeLabel.EnableInClassList(UPGRADE_OFF_CLASS, !ClassRuleText.IsUpgradeOn(unit.Rank));
+
+            UnitClass? ascended = unit.Road?.Picks.Ascended;
+            DisplayStyle ascendedDisplay = ascended.HasValue ? DisplayStyle.Flex : DisplayStyle.None;
+            ascendedTitleLabel.style.display = ascendedDisplay;
+            ascendedBaseLabel.style.display = ascendedDisplay;
+            if (ascended.HasValue)
+            {
+                ascendedTitleLabel.text = ClassRuleText.Title(ascended.Value);
+                ascendedBaseLabel.text = ClassRuleText.BaseLine(ascended.Value);
+            }
         }
 
         /// <summary>Retrain, with the boon on a promoted unit: pressable, or greyed with the reason it can't be used now.</summary>

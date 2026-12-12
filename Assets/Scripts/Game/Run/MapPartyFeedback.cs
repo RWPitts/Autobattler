@@ -74,8 +74,7 @@ namespace Autobattler
 
         private void HandleTrained(TrainInfo training)
         {
-            UnitAsset asset = party.Catalog.Get(training.Entry.Id);
-            trainEffect.Play(training, asset.PortraitSprite, asset.IconTint(party.PlayerColor));
+            trainEffect.Play(training, followed.Roster.Get(training.Target), party.Catalog.Get(training.Entry.Id), party.PlayerColor);
         }
     }
 }

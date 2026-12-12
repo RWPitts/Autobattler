@@ -208,16 +208,16 @@ namespace Autobattler
 
         private void HandleTrained(TrainInfo training)
         {
-            UnitAsset asset = loop.Catalog.Get(training.Entry.Id);
-            trainEffect.Play(training, asset.PortraitSprite, asset.IconTint(loop.PlayerColor));
+            trainEffect.Play(training, loop.State.Roster.Get(training.Target), loop.Catalog.Get(training.Entry.Id), loop.PlayerColor);
         }
 
-        /// <summary>A unit ranked up from the fight that just ended: its unit on the fight screen shows the new rank with a flourish.</summary>
+        /// <summary>A unit ranked up from the fight that just ended: its unit on the fight screen shows the new rank and what it gained with a flourish.</summary>
         private void HandleRankedUp(Slot slot, int rankBefore, int rank)
         {
             if (loop.Phase != BattlePhase.Prep)
             {
-                loop.ShowRankUp(slot.Cell, rank);
+                OwnedUnit unit = loop.State.Roster.Get(slot);
+                loop.ShowRankUp(slot.Cell, LevelUpSummary.Of(loop.Catalog.Get(unit.Entry.Id).ToDefinition(), unit, rankBefore, rank));
             }
         }
     }

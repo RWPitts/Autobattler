@@ -68,6 +68,7 @@
     position: absolute;
     translate: -50% -50%;
     white-space: nowrap;
+    -unity-text-align: middle-center;
     -unity-font-definition: var(--font-title);
     -unity-text-outline-width: 2px;
     -unity-text-outline-color: var(--ink);

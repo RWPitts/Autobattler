@@ -32,6 +32,9 @@ namespace Autobattler
         [SerializeField, Min(0f), Tooltip("Real seconds between the end of the fight and the banner appearing.")]
         private float bannerDelaySeconds = 0.5f;
 
+        [SerializeField, Min(0f), Tooltip("Real seconds the board stays uncovered after a level-up, so its pop and the stats gained can be read before the card appears.")]
+        private float levelUpReadSeconds = 1.5f;
+
         [SerializeField, Min(0.01f), Tooltip("Real seconds for earned gold to rise into the result summary.")]
         private float rewardArrivalSeconds = 0.3f;
 
@@ -68,6 +71,7 @@ namespace Autobattler
         private HeartsView heartsView;
         private RunFightSummary? runSummary;
         private IVisualElementScheduledItem pendingShow;
+        private float levelUpsReadAt;
 
         /// <summary>Raised when the player presses Continue to leave the result and go on to the next round.</summary>
         public event Action OnContinueClicked;
@@ -120,6 +124,12 @@ namespace Autobattler
             runSummary = summary;
         }
 
+        /// <summary>A unit on the board has just levelled up: the card holds back until what it gained has been read.</summary>
+        public void WaitForLevelUps()
+        {
+            levelUpsReadAt = Time.unscaledTime + levelUpReadSeconds;
+        }
+
         private void Continue()
         {
             Hide();
@@ -128,7 +138,22 @@ namespace Autobattler
 
         private void HandleFightEnded(BattleResult result)
         {
-            pendingShow = overlay.schedule.Execute(() => Show(result)).StartingIn((long)(bannerDelaySeconds * 1000f));
+            ShowAfter(result, bannerDelaySeconds);
+        }
+
+        private void ShowAfter(BattleResult result, float seconds)
+        {
+            pendingShow = overlay.schedule.Execute(() =>
+            {
+                float levelUpWait = levelUpsReadAt - Time.unscaledTime;
+                if (levelUpWait > 0f)
+                {
+                    ShowAfter(result, levelUpWait);
+                    return;
+                }
+
+                Show(result);
+            }).StartingIn((long)(seconds * 1000f));
         }
 
         private void Show(BattleResult result)

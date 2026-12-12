@@ -65,7 +65,7 @@ namespace Autobattler
             }
 
             bool isSelected = selection.IsSelected(slot);
-            return InspectorSubject.Owned(party.Catalog, owned, party.PlayerColor, isSelected && party.CanAct, false, party.State.Bonuses.HeartCost(owned.Rank), slot, "inspector.release_map");
+            return InspectorSubject.Owned(party.Catalog, owned, party.State.Classes, party.PlayerColor, isSelected && party.CanAct, false, party.State.Bonuses.HeartCost(owned.Rank), slot, "inspector.release_map");
         }
     }
 }
