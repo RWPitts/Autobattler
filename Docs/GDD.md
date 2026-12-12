@@ -1,4 +1,4 @@
-# Game Design Document: Shattered Realms (v5.6)
+# Game Design Document: Shattered Realms (v6.0)
 
 - **Genre:** Single-player roguelike tactical auto battler, with optional on-demand online battles
 - **Visual style:** 2D animated sprites seen from the side; the teams face each other across the board, yours on the left. The art direction is in `Docs/ArtDirection.md`.
@@ -510,6 +510,70 @@ rewritten)
 155. **Fight camera:** the fight no longer leaves most of the screen empty: the camera eases in on the board when the
      fight starts and back out when prep returns (see 4.1).
 
+**v6.0** (2026-12-11: the roster pivot)
+
+156. **One unit per class, three waves, no tiers:** tiers are removed. Each class has 1 unit in Acts 1–3, and Acts 4 and
+     7 each add 1 more per class, so the roster is 8 → 16 → 24 units (6 → 12 → 18 in a 6-class rotation). The 16 new
+     units planned for Acts 4 and 7 are dropped: the 16 existing units fill those waves. Act 1 ("Set X") is the
+     Shieldbearer (Frostborn), Pyromancer (Emberborn), Rootcaller (Frostborn), Marauder (Emberborn), Priest (Feyborn),
+     Hexer (Feyborn), Cutpurse (Stormborn) and Sharpshooter (Stormborn): four clean origin pairs. Act 4 adds the Crusader
+     (Emberborn), Acolyte (Radiant), Bramblekin (Hollow), Frostcaller (Frostborn), Berserker (Frostborn), Cultist
+     (Emberborn), Backstabber (Feyborn) and Trapper (Feyborn), so Frostborn, Emberborn and Feyborn reach all 4 units as the
+     board reaches 5. Act 7 adds the Templar (Radiant), High Priest (Hollow), Grove Keeper (Radiant), Stormcaller
+     (Stormborn), Raider (Stormborn), Plaguebringer (Hollow), Nightblade (Hollow) and Longbow (Radiant), completing
+     Stormborn, Radiant and Hollow. The units table's Tier column becomes First Act. Base stats sit in one power band
+     and later units are sidegrades, never bigger numbers; the tier rule is rewritten (at the same level no unit is
+     stronger overall, and none wins all its duels at level 1), checked by the Balance Report in QA (item 72). The class
+     rotation stays fully random (6 of 8); dropping 2 classes breaks at most 2 of Act 1's 4 origin pairs, so every run
+     keeps at least 2 intact, enough for boards of 3 and 4. More units later (between-run unlocks or a further unit per
+     class) is open, not decided.
+157. **Class traits become class rules:** each class's former (2) effect is now an always-on rule on every unit of the
+     class, shown on its card; enemies of that class have it too. The former (3) effect becomes the rule's level-11
+     upgrade. Origins are the only combo layer: their table and breakpoints (2) and (4) are unchanged and still count each
+     different unit once. The class breakpoints go, and so do "Two traits per unit" and the class count on the traits
+     strip, which shows origins only. The Traits section is rewritten, with "Small boards first" speaking of origins
+     (origin (2) pairs in Act 1; (4) from Act 4 for Frostborn, Emberborn and Feyborn, and in Act 7 for Stormborn, Radiant
+     and Hollow). The Wizard's former (3) is reworded to work alone: each cast gives the nearest ally 15 mana. The
+     numbers stay placeholders in `Simulation/TraitRules.cs` and are retuned in QA, since they were set for two units.
+158. **The dice without tiers:** the Act table's dice odds column and its sentence go. A class face shows its class's unit
+     from the current Act's pool (Acts 1–3: the one unit; from Act 4 a random unit of the class, which Hold and Rethrow
+     let the player chase), so most later claims are copies used for training. Every bonus has two forms: bonus levels
+     when the claim is fielded, or a training bonus when it is used to train (its starting level still adds nothing).
+     A pair is +1 level or +50% training; a triple is +2 levels or +100% training and still doesn't use up the roll;
+     Gilded [class] is +2 levels or +100% training XP and shows its class's unit (no "one tier higher"). Gilded stacks
+     with a pair or triple, levels adding and training bonuses adding (a Gilded triple: +4 levels, or ×3 training XP).
+     Training and Big Training, Wild, Echo, Gold and Gear faces are unchanged. "Tier 3 stays 3" and "Gilded and a
+     triple stack: +1 tier" go.
+159. **Run rules without tiers:** Steady Hand: a locked die gains +1 level per Rethrow it sits through, up to +2 (as a
+     training copy, +50% training XP per level). Captain: the run starts with a unit of a class the player picks from the
+     run's classes, at level 3. Twinbinder follows the pair's two forms. The Balance Report's reference boards use levels
+     only, with no unit tier points: the difficulty bands, the imperfect board check (boards are claimed from the Act's
+     pool) and the formation check. Team Power Value never used tiers: its per-unit power stays level, gear and the
+     unit's base. The first prep's 7 rolls are kept for now and checked in a play test.
+160. **Four Act 1 moves get a second effect:** the Pyromancer's **Fireball** also burns the target's cell for 3 s, and
+     enemies standing on it Burn (burning cells are a new engine piece, shared with the Snares capstone's cell traps). The
+     Marauder's **Cleave** also makes it attack 10% faster for 3 s for each enemy hit. The Priest's **Mend** also removes
+     one stun, root, freeze or poison from the healed ally (Cleanse is the engine piece already planned for Cleansing
+     Halo). The Cutpurse's **Pickpocket** also makes its hits give the target mana at half speed for 3 s; it answers
+     Sustains in Act 1 and stays clear of its Snatch branch. The Hexer, Rootcaller, Sharpshooter and Shieldbearer are
+     unchanged. The Cultist's Shadow Bolt and the Acolyte's Blessing get the same pass when the Act 4 wave is designed.
+161. **The milestone ladder to level 26:** the unlocks become 5 branch pick (Act 2), 8 2nd gear slot (Act 3), 11 class rule
+     upgrade (Act 4), 14 upgrade pick (Act 5), 17 3rd gear slot (Act 6), 20 class capstone (Act 7), **23 Ascension** (the
+     unit picks one other class's always-on rule, its base rule, from the run's classes; Act 8) and **26 Legend** (the
+     class's other capstone too; Act 9). Only a focused unit reaches 26 before the final boss, and it costs 3 hearts when
+     it falls. Levels in between get a feel beat, not a reward: the level badge pops with the stat gain shown. The Act
+     table's "New in this Act" column and the "Full build depth" bullet follow. The Drillmaster stays as written (its
+     three picks only).
+162. **The road on the card:** the unit inspector shows the whole ladder from level 1 as locked nodes with their levels;
+     hovering a locked pick shows both its options (see 4.1).
+163. **Rejected from the outside "persistent squad" proposal:** splitting XP among survivors with kill and survive bonuses
+     (flat XP for every unit on the board stays), a level-10 cap, gear that reshapes moves, and dropping the dice or the
+     traits for gear-driven builds.
+164. **Held:** moving the rule-breakers (capstone-level effects) earlier, until Acts 1–3 are played; move-to-move hooks
+     (Tailwind-style), with the Act 4 and 7 wave design; the first prep's roll count, for a play test.
+165. **Build step 5p** (the roster pivot): tiers out of the code, the class rules, the four second effects, levels 11, 23
+     and 26 and the road on the card, in 4 hand-offs after step 5o.
+
 ## 1. Core design pillars and modes
 
 ### Mode 1: Roguelike campaign (default / core path)
@@ -519,8 +583,9 @@ rewritten)
 - **One set of rules for the whole run:** Acts add new units, enemies, bosses and events, and each Act opens one new
   thing from the table below, never a new system.
 - **Full build depth:** recruit D&D-style classes, raise each unit's level by fighting and training, make three
-  promotion picks per unit (levels 5, 14 and 20), and equip gear in 1–3 slots per unit that boosts stats or adds
-  triggered effects (see "Gear"). The board grows with the Act.
+  promotion picks per unit (levels 5, 14 and 20), climb a milestone ladder to level 26 (the class rule upgrade at 11,
+  Ascension at 23, Legend at 26), and equip gear in 1–3 slots per unit that boosts stats or adds triggered effects (see
+  "Gear"). The board grows with the Act.
 - **Fights** end with a win or a loss, never a draw. From 30 seconds in, sudden death takes a growing share of every
   unit's HP each second, so no fight stalls (see "Hearts and retries").
 - **Hearts:** the run starts with 30 hearts. Every unit of the player's that falls, in a win or a loss, costs hearts by
@@ -541,33 +606,36 @@ rewritten)
 board growth and unit unlocks taking turns, so later Acts don't play like Act 1. Unlocks come by level (see "Levels");
 the table shows when a team that spreads its XP evenly reaches them, and a focused unit gets there sooner.
 
-| Act | Units per side | Dice odds: tier 1 / 2 / 3 | New in this Act |
-|---|---|---|---|
-| 1 | 3 | 75 / 25 / 0 % | Units, dice, moves, 1 gear slot |
-| 2 | 4 | 55 / 35 / 10 % | Level 5: the first promotion pick |
-| 3 | 4 | 55 / 35 / 10 % | Level 8: the 2nd gear slot |
-| 4 | 5 | 45 / 40 / 15 % | 8 new units join; Origin (4) in reach; some enemy groups carry two threats |
-| 5 | 5 | 45 / 40 / 15 % | Level 14: the second promotion pick |
-| 6 | 6 | 45 / 40 / 15 % | Level 17: the 3rd gear slot |
-| 7 | 6 | 40 / 40 / 20 % | Level 20: the class capstone; 8 new units join |
-| 8 | 7 | 40 / 40 / 20 % | Harder enemies |
-| 9 | 7 | 40 / 40 / 20 % | The final boss |
+| Act | Units per side | New in this Act |
+|---|---|---|
+| 1 | 3 | Units, dice, moves, 1 gear slot |
+| 2 | 4 | Level 5: the first promotion pick |
+| 3 | 4 | Level 8: the 2nd gear slot |
+| 4 | 5 | Level 11: the class rule upgrade; 8 more units join; Origin (4) in reach; some enemy groups carry two threats |
+| 5 | 5 | Level 14: the second promotion pick |
+| 6 | 6 | Level 17: the 3rd gear slot |
+| 7 | 6 | Level 20: the class capstone; 8 more units join |
+| 8 | 7 | Level 23: Ascension; harder enemies |
+| 9 | 7 | Level 26: Legend; the final boss |
 
-Elites and bosses field 1 more unit than the player; Wider Ranks adds 1 to the player's board. Board sizes and dice
-odds are first numbers in the run rules. A small-board test on today's Act 1 comes first (item 148).
+Elites and bosses field 1 more unit than the player; Wider Ranks adds 1 to the player's board. Board sizes are first
+numbers in the run rules. A small-board test on today's Act 1 comes first (item 148).
 
 **Recruiting by dice.** Most of prep comes from 3 dice (the count is one number in the run rules, as it may change).
-Units are recruited only by the dice; events may still give a unit. A class face rolls a tier at the dice odds for the
-Act (table above) and shows a unit of that class at that tier. Claiming it is free, and the unit joins at the Act's
-starting level (see "Levels"). The first prep has 7 rolls, every later prep 3, and the prep after a lost try none. A
+Units are recruited only by the dice; events may still give a unit. A class face shows a unit of its class from the
+current Act's pool: in Acts 1–3 the class's one unit, and from Act 4 on a random unit of the class from the pool, which
+Hold and Rethrow let the player chase. Claiming it is free, and the unit joins at the Act's starting level (see
+"Levels"). With one unit per class, most later claims are copies, used for training. The first prep has 7 rolls, every
+later prep 3, and the prep after a lost try none (the first prep's 7 are kept for now and checked in a play test). A
 roll is one claim or one Pass, and the dice are thrown again after each while rolls are left. Rethrow is a new throw of
 the same roll, so it keeps the rolls, and throws only the dice that aren't locked (Hold: a lock under each die, free,
 at least one die unlocked, cleared on every new throw). Rethrow costs 2 gold, and each further Rethrow in the same prep
-1 more (2, 3, 4 …); the price is back to 2 in the next prep. Matching faces pay out: claiming a die of a **pair** gives
-its unit 1 level above the starting level; a **triple** shows all three units one tier higher (tier 3 stays 3), and its
-claim is 1 level higher and doesn't use up the roll. Claims at level 5 or higher arrive without their picks, with the
-badge, like any recruit. Faces are classes, so the new class-mates of later Acts join the dice by themselves. Every unit
-releases for 0 gold, since claims are free.
+1 more (2, 3, 4 …); the price is back to 2 in the next prep. Matching faces pay out, and every bonus has two forms:
+**bonus levels** when the claim is fielded, or a **training bonus** when it is used to train (its starting level still
+adds nothing). A **pair** gives +1 level, or trains for half as much again (+50%); a **triple** gives +2 levels, or
+trains for twice as much (+100%), and doesn't use up the roll. Claims at level 5 or higher arrive without their picks,
+with the badge, like any recruit. Faces are classes, so the new class-mates of later Acts join the dice by themselves.
+Every unit releases for 0 gold, since claims are free.
 
 **Starting dice.** Each die starts with 5 class faces, drawn at random from the run's 6 classes with no class twice on
 one die, and 1 basic face (Gold, Gear or Training, at random). Each die misses a different class, every run's dice
@@ -578,12 +646,12 @@ and Echo are earned.
 
 | Face | Start or earned | When it lands | When claimed |
 |---|---|---|---|
-| Class | Start; earned at camps (the player picks the class) | A unit of its class | The unit |
+| Class | Start; earned at camps (the player picks the class) | A unit of its class from the current Act's pool | The unit |
 | Gold | Start (basic) | A coin pile | 4 gold |
 | Gear | Start (basic) | A crate | 1 random normal piece to the Armory |
 | Training | Start (basic) | A scroll | Dragged onto a unit the player owns, trains it for the Training XP |
 | Big Training | Earned | A golden scroll | Trains a unit for twice the Training XP |
-| Gilded [class] | Earned (the player picks the class) | Its class one tier higher (tier 3 stays 3) | The unit |
+| Gilded [class] | Earned (the player picks the class) | A unit of its class from the current Act's pool | The unit, +2 levels or +100% training XP |
 | Wild | Earned | Matches any class for pairs and triples; shows a unit of the class it matches, alone a random run class | The unit |
 | Echo | Earned | A copy of a random unit the player owns | That copy, at the Act's starting level |
 
@@ -593,7 +661,8 @@ Claiming any face uses up the roll. Faces of one kind pair too; any triple keeps
   class of the one other die showing a unit class (a pair), else one of the two others' classes at random (a pair). Two
   Wilds with a class die make a triple of that class; two Wilds without one are a pair of one random run class; a Wild
   alone shows a random run class. A held Wild keeps its class. Wild never matches Gold, Gear, Training or Echo.
-- **Gilded and a triple stack:** Gilded is +1 tier and a triple +1 more, up to tier 3.
+- **Gilded stacks with a pair or a triple:** levels add and training bonuses add, so a Gilded triple is +4 levels, or
+  ×3 training XP.
 - **Gold, Gear, Training and Echo pair only with their own kind** (Big Training counts as Training). Their triple is the
   pair bonus plus keeping the roll, like a unit triple. A Gold pair or triple claim pays 6; a Gear pair or triple claim
   offers a pick of 1 of 2 normal pieces, which waits in prep and is saved; a Training pair or triple trains for half as
@@ -635,74 +704,85 @@ bonuses in the simulation.
 ### Units and roster
 
 - **Classes:** 8 classes: Paladin, Rogue, Druid, Wizard, Cleric, Ranger, Warlock and Barbarian.
-- **Units** combine a class and an origin trait (e.g. Radiant Templar, Feyborn Backstabber), like TFT. Two traits per
-  unit make pivots easier. The 6 origins and the 8 class traits are in "Traits" below.
-- **Act 1 slice:** about 24 units, 3 per class, at tiers 1–3. Acts 4 and 7 each add 8 units, 1 per class, at
-  tiers 1–3, as sidegrades; nothing leaves the pool. Each unit has a first Act, and every recruit channel draws from
-  the current Act's pool (see "Acts" below).
+- **Units** combine a class and an origin (e.g. Radiant Templar, Feyborn Backstabber), like TFT. The origin is the
+  combo layer and the class is a rule that is always on, shown on the unit's card (see "Traits"), so a unit has two
+  identities and pivots stay easy. The 6 origins and the 8 class rules are in "Traits" below.
+- **One unit per class, three waves (v6.0, item 156):** there are no tiers. Each class has 1 unit in Acts 1–3, and Acts
+  4 and 7 each add 1 more per class, so the roster grows 8 → 16 → 24 units (6 → 12 → 18 in a 6-class rotation).
+  Nothing leaves the pool. Each unit has a first Act (1, 4 or 7), and every recruit channel draws from the current
+  Act's pool (see "Acts" below). More units later (between-run unlocks or a further unit per class) is open, not
+  decided.
 - **One clear move per unit,** readable from its card. Moves are abilities cast at full mana or passives with no mana.
-  Numbers are first numbers, tuned with the Balance Report, and scale with level.
+  Numbers are first numbers, tuned with the Balance Report, and scale with level. Four Act 1 moves have a second
+  effect (item 160).
 
-  | Class | Tier | Unit | Origin | Move |
+  | First Act | Class | Unit | Origin | Move |
   |---|---|---|---|---|
-  | Paladin | 1 | Shieldbearer | Frostborn | **Guard** (passive): takes half the damage aimed at the ally behind it in its lane |
-  | Paladin | 2 | Crusader | Emberborn | **Bash**: hits its target and stuns it for 1.5 s |
-  | Paladin | 3 | Templar | Radiant | **Sanctuary**: shields itself and every ally next to it |
-  | Cleric | 1 | Acolyte | Radiant | **Blessing**: shields the most-hurt ally |
-  | Cleric | 2 | Priest | Feyborn | **Mend**: heals the most-hurt ally |
-  | Cleric | 3 | High Priest | Hollow | **Death Ward** (passive): once a fight, the first ally that would fall lives, healed |
-  | Druid | 1 | Bramblekin | Hollow | **Thorns** (passive): melee attackers take damage every time they hit it |
-  | Druid | 2 | Rootcaller | Frostborn | **Entangle**: magic damage, then roots the target for 3 s |
-  | Druid | 3 | Grove Keeper | Radiant | **Summon Treant**: grows a treant blocker in the empty cell in front of it |
-  | Wizard | 1 | Frostcaller | Frostborn | **Rime Burst** (passive): when an enemy first reaches it, freezes adjacent foes 1.5 s |
-  | Wizard | 2 | Stormcaller | Stormborn | **Lightning Bolt**: hits every enemy in its target's lane |
-  | Wizard | 3 | Pyromancer | Emberborn | **Fireball**: magic damage to an area around its target |
-  | Ranger | 1 | Trapper | Feyborn | **Pinning Shot**: damage, then roots the target for 2 s |
-  | Ranger | 2 | Longbow | Radiant | **Volley**: hits every enemy in its target's row (front, middle or back) |
-  | Ranger | 3 | Sharpshooter | Stormborn | **Deadeye** (passive): shoots the lowest-HP enemy in range; double damage below 30% HP |
-  | Warlock | 1 | Cultist | Emberborn | **Shadow Bolt**: magic damage to its target |
-  | Warlock | 2 | Hexer | Feyborn | **Hex**: the target loses half its armor and magic resist for 5 s |
-  | Warlock | 3 | Plaguebringer | Hollow | **Blight**: poisons enemies around its target for 4 s; they receive half healing |
-  | Barbarian | 1 | Marauder | Emberborn | **Cleave**: physical damage around its target |
-  | Barbarian | 2 | Raider | Stormborn | **Flank** (passive): at the start of the fight, charges down the nearest edge lane |
-  | Barbarian | 3 | Berserker | Frostborn | **Rage** (passive): below half HP, attacks twice as fast and heals 25% of its damage |
-  | Rogue | 1 | Cutpurse | Stormborn | **Pickpocket** (passive): steals 1 gold when it lands a killing blow |
-  | Rogue | 2 | Nightblade | Hollow | **Backline Leap**: leaps to the enemy back line and strikes |
-  | Rogue | 3 | Backstabber | Feyborn | **Backstab** (passive): double damage on a target that is attacking someone else |
+  | 1 | Paladin | Shieldbearer | Frostborn | **Guard** (passive): takes half the damage aimed at the ally behind it in its lane |
+  | 1 | Cleric | Priest | Feyborn | **Mend**: heals the most-hurt ally and removes one stun, root, freeze or poison from it |
+  | 1 | Druid | Rootcaller | Frostborn | **Entangle**: magic damage, then roots the target for 3 s |
+  | 1 | Wizard | Pyromancer | Emberborn | **Fireball**: magic damage to an area around its target; the target's cell then burns for 3 s, and enemies standing on it Burn |
+  | 1 | Ranger | Sharpshooter | Stormborn | **Deadeye** (passive): shoots the lowest-HP enemy in range; double damage below 30% HP |
+  | 1 | Warlock | Hexer | Feyborn | **Hex**: the target loses half its armor and magic resist for 5 s |
+  | 1 | Barbarian | Marauder | Emberborn | **Cleave**: physical damage around its target; it attacks 10% faster for 3 s for each enemy hit |
+  | 1 | Rogue | Cutpurse | Stormborn | **Pickpocket** (passive): steals 1 gold when it lands a killing blow; its hits make the target gain mana at half speed for 3 s |
+  | 4 | Paladin | Crusader | Emberborn | **Bash**: hits its target and stuns it for 1.5 s |
+  | 4 | Cleric | Acolyte | Radiant | **Blessing**: shields the most-hurt ally |
+  | 4 | Druid | Bramblekin | Hollow | **Thorns** (passive): melee attackers take damage every time they hit it |
+  | 4 | Wizard | Frostcaller | Frostborn | **Rime Burst** (passive): when an enemy first reaches it, freezes adjacent foes 1.5 s |
+  | 4 | Ranger | Trapper | Feyborn | **Pinning Shot**: damage, then roots the target for 2 s |
+  | 4 | Warlock | Cultist | Emberborn | **Shadow Bolt**: magic damage to its target |
+  | 4 | Barbarian | Berserker | Frostborn | **Rage** (passive): below half HP, attacks twice as fast and heals 25% of its damage |
+  | 4 | Rogue | Backstabber | Feyborn | **Backstab** (passive): double damage on a target that is attacking someone else |
+  | 7 | Paladin | Templar | Radiant | **Sanctuary**: shields itself and every ally next to it |
+  | 7 | Cleric | High Priest | Hollow | **Death Ward** (passive): once a fight, the first ally that would fall lives, healed |
+  | 7 | Druid | Grove Keeper | Radiant | **Summon Treant**: grows a treant blocker in the empty cell in front of it |
+  | 7 | Wizard | Stormcaller | Stormborn | **Lightning Bolt**: hits every enemy in its target's lane |
+  | 7 | Ranger | Longbow | Radiant | **Volley**: hits every enemy in its target's row (front, middle or back) |
+  | 7 | Warlock | Plaguebringer | Hollow | **Blight**: poisons enemies around its target for 4 s; they receive half healing |
+  | 7 | Barbarian | Raider | Stormborn | **Flank** (passive): at the start of the fight, charges down the nearest edge lane |
+  | 7 | Rogue | Nightblade | Hollow | **Backline Leap**: leaps to the enemy back line and strikes |
 
+  The Cultist's Shadow Bolt and the Acolyte's Blessing get the same second-effect pass when the Act 4 wave is
+  designed; it is held until then.
 - **Moves pull against each other,** so the best formation changes with the enemy: Guard wants a stacked lane and
   Lightning Bolt punishes one; Sanctuary wants a tight group and Fireball and Cleave punish one; Volley punishes a wide
   wall, the Raider an exposed edge, and divers the back line. Every enemy threat has units that create it and units
-  that answer it (dives: Guard, Rime Burst and Thorns; Armored and Warded: Hex; Sustains: Blight; hurt units
-  hunted by the Sharpshooter: Death Ward).
-- **The class is the shared identity** (traits, the class strip). Units of a class may share one drawing; the card
-  carries the difference. No variants that only change stats.
-- **Tier rule:** a unit's tier shows in its strength. At the same team size and level, a team of tier 3 units beats a
-  team of tier 1 units, and so does a team of tier 2 units. A tier 3 unit at level 1 beats a tier 1 unit
-  trained with two copies in at least a third of the matchups. No unit wins all its duels at level 1, so roles and
-  formations still decide close fights. The Balance Report editor tool checks these rules in the QA pass (item 72).
-- **No limited copy pool:** in single-player there's no one to share a pool with, so the dice odds alone control how
-  easy copies are to find.
-- **Class rotation:** each run's dice draw from 6 of the 8 classes, picked once for the whole run, so runs push
-  different builds (Hearthstone Battlegrounds rotates tribes per lobby the same way). If the rotation leaves a tier
-  with no units, that tier's odds move to the next lower tier.
+  that answer it (dives: Guard, then Rime Burst and Thorns; Armored and Warded: Hex; Sustains: the Cutpurse's mana
+  slowing in Act 1 and Blight from Act 7; hurt units hunted by the Sharpshooter: Death Ward from Act 7).
+- **The class is the shared identity** (its always-on rule, shown on the card, and the class strip). Units of a class
+  may share one drawing; the card carries the difference. No variants that only change stats.
+- **Sidegrades, not tiers:** base stats sit in one power band, and later units are sidegrades: new moves that create or
+  answer later Acts' threats, never bigger numbers than older units. At the same level no unit is stronger overall, and
+  no unit wins all its duels at level 1, so roles and formations decide. The Balance Report editor tool checks this in
+  the QA pass (item 72).
+- **No limited copy pool:** in single-player there's no one to share a pool with, so the dice faces alone control how
+  easy copies are to find. With one unit per class, most claims after a class's first are copies, used for training.
+- **Class rotation:** each run's dice draw from 6 of the 8 classes, picked once for the whole run and fully random, so
+  runs push different builds (Hearthstone Battlegrounds rotates tribes per lobby the same way). Act 1's four origin
+  pairs are Paladin and Druid (Frostborn), Wizard and Barbarian (Emberborn), Cleric and Warlock (Feyborn), and Rogue and
+  Ranger (Stormborn). Dropping 2 classes breaks at most 2 of the 4 pairs, so every run keeps at least 2 intact, enough
+  for boards of 3 and 4.
 - **Acts:** the run goes on past the Act 1 boss through 9 Acts, wider, not higher.
-  - Acts 4 and 7 each add 8 units, 1 per class, at tiers 1–3 (about 2/3/3, set by each unit's job). New units are
-    sidegrades: new moves that create or answer later Acts' threats, never bigger numbers than older units of their
-    tier. Nothing leaves: the pool grows 24 → 32 → 40 (18 → 24 → 30 in a 6-class rotation).
+  - Acts 4 and 7 each add 1 unit per class (8 units). The 16 new units once planned for them are dropped: the 16 existing
+    units fill the waves. Act 4 adds the Crusader, Acolyte, Bramblekin, Frostcaller, Berserker, Cultist, Backstabber and
+    Trapper, so Frostborn, Emberborn and Feyborn reach all 4 of their units as the board reaches 5, and origin (4) opens
+    on schedule. Act 7 adds the Templar, High Priest, Grove Keeper, Stormcaller, Raider, Plaguebringer, Nightblade and
+    Longbow, which completes Stormborn, Radiant and Hollow. Nothing leaves: the pool grows 8 → 16 → 24 (6 → 12 → 18 in a
+    6-class rotation).
   - Each unit carries the first Act it joins in. Every recruit channel (the dice and event offers) draws from the
     current Act's pool.
-  - New units join only the rotated classes, and every class keeps all 3 tiers, so the empty-tier rule stays a guard.
+  - New units join only the rotated classes.
   - Owned units keep their levels and picks through every Act, and class-mate training lets each newcomer be fielded
-    or fed to a veteran. The tier rule holds within and across Acts.
-  - There is no party level: the dice odds and the board size rise with the Act (see "The run across 9 Acts").
+    or fed to a veteran. The sidegrade rule holds within and across Acts.
+  - There is no party level: the unit pool and the board size rise with the Act (see "The run across 9 Acts").
 
 ### Levels
 
 All numbers in this section and the next are first numbers, tuned in the QA pass.
 
 - Every owned unit has a **level (1–27)** and its own XP. The level shows as a number badge on the unit and on its
-  card, with an XP bar on the card. There is no party level: the Act sets the board size and the dice odds.
+  card, with an XP bar on the card. There is no party level: the Act sets the board size and the unit pool.
 - **No cap:** a player may raise one unit far above the rest. The brakes are that each level costs more than the last,
   XP comes only from a few sources, and enemies grow with a team that spreads its XP, so the rest of a focused team
   falls behind, and a high-level unit costs more hearts when it falls.
@@ -721,7 +801,8 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
     Act 5's, 27 at Act 9's); a focused unit runs ahead of that.
 - **Training:** every unit you claim or get from an event goes on the bench as its own unit. Dragging it onto another
   unit of the same class (any kind) trains that unit: it gains the training XP (a flat amount, times the Act's XP
-  scale) plus the XP the copy earned in fights, and the copy is used up. The copy's starting level adds nothing: copies
+  scale) plus the XP the copy earned in fights, and the copy is used up. A pair or triple claim adds its training bonus to that XP (+50% or +100%, see "Recruiting by
+  dice"). The copy's starting level adds nothing: copies
   that carried all the XP behind their rank let every unit reach rank 9 in Act 1. The trained unit keeps the higher
   slot count of the two, and the copy's gear returns to the Armory. The player chooses which unit gets trained, and
   whether to train at all. A die showing a class you own says so on hover ("You own a Ranger: trains it for +N XP").
@@ -729,20 +810,27 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
   picks are lost when the target has its own or is another kind.
 - **Power:** each level adds 10% of the unit's level-1 HP, attack damage and move amounts (level 11 = 2×, level
   27 = 3.6×).
-- **Unlocks:**
+- **Unlocks (the milestone ladder):**
 
   | Level | Unlock | A spread team gets there in |
   |---|---|---|
   | 5 | The first promotion pick: branch A or B | Act 2 |
   | 8 | The 2nd gear slot | Act 3 |
+  | 11 | The class rule upgrade (see "Traits") | Act 4 |
   | 14 | The second promotion pick: 1 of 2 upgrades | Act 5 |
   | 17 | The 3rd gear slot | Act 6 |
   | 20 | The third promotion pick: 1 of 2 class capstones | Act 7 |
+  | 23 | **Ascension:** pick one other class's always-on rule (its base rule, from the run's classes) | Act 8 |
+  | 26 | **Legend:** the class's other capstone too | Act 9 |
 
-  A camp's Forge can open a unit's next gear slot before its level (see "Gear").
+  A camp's Forge can open a unit's next gear slot before its level (see "Gear"). Levels in between get a feel beat, not a
+  reward: the level badge pops with the stat gain shown. The unit inspector shows the whole ladder from level 1 (the
+  road on the card, see 4.1). Only a focused unit reaches 26 before the final boss, and it costs 3 hearts when it falls.
 - **Recruits** (dice claims, Echo copies and event units) join at the Act's starting level, 3 × Act − 2 (1 in Act 1,
-  10 in Act 4, 19 in Act 7), and a pair or triple claim 1 level higher, so each Act's new units can be fielded. Event
-  rewards keep their authored level when it is higher.
+  10 in Act 4, 19 in Act 7). A pair or triple claim adds bonus levels or a training bonus (see "Recruiting by dice"), so
+  each Act's new units can be fielded. Event rewards keep their authored level when it is higher.
+- **Releasing** a unit frees its spot and returns no gold, since every recruit is free, but gives back its heart cost
+  (1–3 hearts by level, see "Hearts and retries"). Its gear returns to the Armory.
 - **Releasing** a unit frees its spot and returns no gold, since every recruit is free, but gives back its heart cost
   (1–3 hearts by level, see "Hearts and retries"). Its gear returns to the Armory.
 
@@ -761,6 +849,10 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
     capstone is a rule-breaker that makes the unit a late-run star; it changes how the unit plays, never only its
     stats. Being shared by the class, it works for every unit of the class, and later Acts' units get theirs with
     nothing new. The 16 are in the capstones table below.
+  - **Beyond the three picks (v6.0, item 161):** at level 11 the unit's class rule gets its upgrade (see "Traits"). At
+    level 23, **Ascension**, the unit picks one other class's always-on rule (its base rule, from the run's classes), which
+    then works on this unit too. At level 26, **Legend**, it gets the class's other capstone as well. Only a focused unit
+    reaches 26 before the final boss, and it costs 3 hearts when it falls.
 - A passive stays a passive and an ability an ability. The card still shows one move: the branch's move name and line
   with its upgrade, a hint tag ("Answers dives", "For a stacked lane") and the capstone's line.
 - **Making a pick:** picks are made in order, during prep, whenever a unit has reached a pick's level without making
@@ -856,7 +948,7 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
 | Warlock | **Curse Link** | Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy, while it stands. The shared damage isn't a hit (like a splash: no Guard, Thorns, mana or on-hit passives), keeps its damage type, is cut by each receiver's armor or magic resist and is never shared again; with 2 Curse Link Warlocks a hit is shared once | Curse: exists; sharing damage: new |
 | Barbarian | **Bloodlust** | Each enemy that falls next to it makes its hits deal 10% more for the rest of the fight | "An enemy falls next to it" trigger and a stacking buff: small, new |
 | Barbarian | **Rampage** | Its basic attacks hit every enemy next to it | Hitting all adjacent enemies (like Whirlwind) on basic attacks: small, new |
-| Rogue | **Shadow Step** | After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue trait makes it crit) | Kill trigger and leap: exist |
+| Rogue | **Shadow Step** | After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue rule makes it crit) | Kill trigger and leap: exist |
 | Rogue | **Assassin's Edge** | Its hits ignore shields and Guard, and an enemy it brings to 0 HP can't be saved (Hold On, Death Ward, Undying Rage, Last Stand). Its hits are its basic attacks and its move; its poisons and burns are not and follow the normal rules | Ignoring those protections: new |
 
 - **How each pair pulls:** Paladin saves one ally or draws fire; Cleric keeps allies acting or becomes a front-line
@@ -944,11 +1036,15 @@ All numbers are placeholders until the QA pass (item 72).
 
 ### Traits
 
-- Each unit has a class and an origin. A trait counts each different unit on the board once: two Crusaders count as
-  one Paladin and one Emberborn. Bench units don't count. No gear grants a trait.
-- **Class traits** break at 2 and 3 for the whole run; later Acts' class-mates widen the choice instead (item 76).
-- **Small boards first:** with 3 units in Act 1 only the (2) breakpoints are in reach; Class (3) comes with 4 units
-  (Act 2) and Origin (4) with 5 (Act 4), so traits deepen as the board grows.
+- Each unit has a class and an origin. Origins are the only combo layer, and an origin counts each different unit on
+  the board once: two Crusaders count as one Emberborn. Bench units don't count. No gear grants a trait.
+- **Class rules:** each class has one always-on rule, which every unit of the class carries and its card shows. Enemies
+  of that class have it too. A rule has no breakpoints and counts nothing. At level 11 it gets its upgrade (see
+  "Levels"). Level 23 (Ascension) lets a unit carry one other class's base rule as well (see "Promotions").
+- **Small boards first:** with 3 units in Act 1 only the origin (2) breakpoints are in reach, and Act 1's four origin
+  pairs (Frostborn, Emberborn, Feyborn and Stormborn) hold them. Origin (4) comes with 5 units in Act 4 for Frostborn,
+  Emberborn and Feyborn, and in Act 7 for Stormborn, Radiant and Hollow, so traits deepen as the board and the pool
+  grow. Radiant and Hollow (2) open in Act 7 as well, since each has only 1 unit before it.
 - **Origins:** 6 origins of 4 units, each spanning 4 classes, break at 2 and 4. A 6-class run keeps 2–4 units of each
   origin, so the traits panel greys a breakpoint the run's rotation can't reach.
 
@@ -963,19 +1059,22 @@ All numbers are placeholders until the QA pass (item 72).
 
   Origin numbers are placeholders until the QA balance pass (`Simulation/TraitRules.cs`). Both teams get traits.
 
-  | Class | (2) | (3) |
-  |---|---|---|
-  | Paladin | Paladins start the fight with a shield of 15% of max HP | the ally on the cell directly behind each Paladin in its lane gets one of 15% of its own max HP |
-  | Cleric | a Cleric move's overhealing becomes a shield on the healed ally | the overhealing also heals the next most-hurt ally |
-  | Druid | a fallen Druid leaves a thornbush blocker on its cell (40% of the Druid's max HP; it never acts, can be hit and keeps the team in the fight) | the thornbush has Thorns (20 at level 1) |
-  | Wizard | Wizards start the fight with 30 mana | each Wizard cast gives the other Wizards 15 mana |
-  | Ranger | hits deal 10% more per cell of distance beyond 1 | +1 range |
-  | Warlock | a Warlock's move Curses its enemy target for 4 s (hits on it deal 20% more) | a Cursed unit that falls passes a fresh Curse to its nearest ally |
-  | Barbarian | hits deal 10% more per adjacent enemy (up to 3) | hits on them deal 10% less per adjacent enemy (up to 3) |
-  | Rogue | the first basic attack on each new target crits | after a killing blow, Stealth for 1.5 s: no enemy targets it (area damage still hits) |
+- **Class rules and their level-11 upgrades:**
 
-  Class numbers are placeholders until the QA balance pass (`Simulation/TraitRules.cs`). "Hits" are basic attacks and move
-  damage, not poison, burns or Thorns. Units grown in a fight (treants, thornbushes) never count toward or get a class.
+  | Class | Always-on rule | Level-11 upgrade |
+  |---|---|---|
+  | Paladin | starts the fight with a shield of 15% of its max HP | the ally on the cell directly behind it in its lane also gets a shield of 15% of its own max HP |
+  | Cleric | its move's overhealing becomes a shield on the healed ally | the overhealing also heals the next most-hurt ally |
+  | Druid | when it falls it leaves a thornbush blocker on its cell (40% of its max HP; it never acts, can be hit and keeps the team in the fight) | the thornbush has Thorns (20 at level 1) |
+  | Wizard | starts the fight with 30 mana | each cast gives the nearest ally 15 mana |
+  | Ranger | hits deal 10% more per cell of distance beyond 1 | +1 range |
+  | Warlock | its move Curses its enemy target for 4 s (hits on it deal 20% more) | a Cursed unit that falls passes a fresh Curse to its nearest ally |
+  | Barbarian | hits deal 10% more per adjacent enemy (up to 3) | hits on it deal 10% less per adjacent enemy (up to 3) |
+  | Rogue | its first basic attack on each new target crits | after a killing blow, Stealth for 1.5 s: no enemy targets it (area damage still hits) |
+
+  Class numbers are placeholders until the QA balance pass (`Simulation/TraitRules.cs`); they were first set for two
+  units per class and are retuned for one. "Hits" are basic attacks and move damage, not poison, burns or Thorns. Units
+  grown in a fight (treants, thornbushes) never carry a class rule.
 
 ### Hearts and retries
 
@@ -1071,16 +1170,16 @@ All numbers are placeholders until the QA pass (item 72).
   the Act; elites and the boss field 1 more.
 - **Difficulty bands:** a group's difficulty is its ratio (see v3.0, item 45): early 20–55%, mid 40–75%, late 65–90%,
   elites 85–110%, the boss 95–115%. Every group must sit in its band on both the first and the last floor of its
-  stage. The Balance Report's reference boards use the levels a spread team has on that floor as well as the unit tier
-  points (the sum of a board's unit tiers; the QA pass sets their expected curve, item 72).
-- **Imperfect board check:** the Balance Report builds 16 seeded random boards per measured floor, claimed at the dice
-  odds for the Act, melee in front, at the expected unit tier points and levels, and fights each in the 5 trial
+  stage. The Balance Report's reference boards use the levels a spread team has on that floor (levels only; the QA pass
+  sets their expected curve, item 72).
+- **Imperfect board check:** the Balance Report builds 16 seeded random boards per measured floor, claimed from the
+  Act's pool, melee in front, at the expected levels, and fights each in the 5 trial
   formations. On both measured floors they must win at least: early 75%, mid 50%, late 35%, early elites 25%, late
   elites 20%, the boss 20%, with at most 10% draws (the boss 15%).
 - **Formation check:** the Balance Report tries each reference board in several formations (front-heavy, back-heavy,
   spread, stacked on one edge). From the mid stage on (mid and late groups, early and late elites), on both measured
-  floors, each formation must lose to at least one group at the expected tier points and levels: the best board of any
-  reference archetype, built up to the expected unit tier points, must fail to win in that formation (or in its mirror
+  floors, each formation must lose to at least one group at the expected levels: the best board of any
+  reference archetype, built up to the expected levels, must fail to win in that formation (or in its mirror
   image).
 - **Bosses:** designed by hand. Each Act has 2–3 possible bosses, and the run's boss is shown on the map from the
   start. Each boss has a twist that punishes one kind of build.
@@ -1141,9 +1240,9 @@ comes before decisions, never inside combat.
   | Leader | Passive | The run it pushes |
   |---|---|---|
   | **Drillmaster** | Each promotion pick comes 2 levels early: at levels 3, 12 and 18 | Early promotions |
-  | **Captain** | The run starts with a tier 2 unit at level 3, picked from 3 offered in the run's classes | Building around one unit from the start |
+  | **Captain** | The run starts with a unit of a class the player picks from the run's classes, at level 3 | Building around one unit from the start |
   | **Banner-Bearer** | The run starts with 3 spare class faces of a class the player picks | Committing to a class |
-  | **Twinbinder** | A pair's claim is 2 levels above the starting level instead of 1 | Locking dice and chasing pairs |
+  | **Twinbinder** | A pair's claim is +2 levels instead of +1, or +100% training XP instead of +50% | Locking dice and chasing pairs |
   | **Quartermaster** | The gear shop shows 4 pieces instead of 3, and normal and combined pieces sell for their full price (Masterwork and ability pieces still sell for half, so a shop Masterwork from Masterwork Stock can't be sold for profit) | Swapping gear freely |
   | **Treasurer** | After each won fight, +1 gold for every 10 gold held, up to +3 (the one exception to "no interest in v1") | Saving gold and spending late |
 
@@ -1172,10 +1271,10 @@ comes before decisions, never inside combat.
   All leader and boon numbers are first numbers in the run rules (`Run/RunRules.cs`, like every run number), tuned in
   the QA pass.
 - **Dice boons** (step 5e) are in the pool: Loaded Dice (the first Rethrow each prep is free; the next costs 2 and
-  rises as usual), Lucky Pairs (a pair also pays 2 gold), Steady Hand (a locked die rises one tier each Rethrow it sits
-  through, up to 3), Extra Roll (each prep after the first has 4 rolls), Gilded Path (2 Gilded faces, of classes the
+  rises as usual), Lucky Pairs (a pair also pays 2 gold), Steady Hand (a locked die gains +1 level per Rethrow it sits
+  through, up to +2; as a training copy, +50% training XP per level), Extra Roll (each prep after the first has 4 rolls), Gilded Path (2 Gilded faces, of classes the
   player picks, go to the spare faces) and Fortune (Gold faces pay 7). The full rules are items 109–114 (v4.13), with
-  Gilded Path changed by v5.0.
+  Gilded Path changed by v5.0 and Steady Hand by v6.0 (item 159).
 - **Saved:** the leader, the boons taken, and an open pick with its cards and whether its reroll was used, so a reload
   can't re-roll a pick.
 - **Power budget:** gear and slots, boons, elite rewards, promotions, dice combos and earned faces are counted together
@@ -1200,7 +1299,7 @@ There are two online battle paths:
   (or pick a friend from a friends list) to battle any friend's team regardless of progress or power. A 1★ starter
   party can fight a friend's 3★ Mythic-geared party if both agree. When the TPV gap is large (rival TPV ≥ 1.5× or
   ≤ 0.65× the player's), show a clear imbalance warning first, e.g. "Heavy Power Mismatch: Rival TPV is 1,180 vs. Your
-  TPV 410. Higher star tiers and gear may easily overpower your squad. Proceed anyway?"
+  TPV 410. Higher levels and gear may easily overpower your squad. Proceed anyway?"
 
 ## 2. Team Power Value (TPV) and matchmaking
 
@@ -1213,10 +1312,10 @@ HUD (only in the Online Battle modal).
 $$\text{UnitPower}(u) = \Big(\text{BaseClassPower}_u \times \text{LevelMult}_{l_u} + \text{GearPower}_u\Big) \times \text{SynergyMod}_u$$
 
 - $\text{LevelMult}_{l_u}$: 1 + 0.1 × (level − 1), so level 1 = 1.00 and level 27 = 3.60 (the same curve as a unit's power).
-  The scenario and dialog texts below still mention stars and the old gear tiers; they are reworded when online
+  The scenario and dialog texts below still mention stars; they are reworded when online
   battles are built.
 - $\text{GearPower}_u$: sum of the scores of its 1–3 equipped pieces (normal, Masterwork, combined and ability pieces)
-- $\text{SynergyMod}_u$: 1.00 to 1.20 based on active class / origin traits on the board
+- $\text{SynergyMod}_u$: 1.00 to 1.20 based on active origin traits on the board
 - Promotions add no term in v1. AI rivals (step 8) make their picks by a fixed rule.
 
 ### Team TPV
@@ -1238,7 +1337,7 @@ Bench units and gear in the Armory don't count.
 ### Scenario A: anytime online check-in (progress match)
 
 - **Flow:** Act 1, floor 5, 4 wins and 1 loss so far. Party of 4: 2★ Paladin, 2★ Rogue, 1★ Wizard, 1★ Cleric, plus 2
-  Tier 1 items. You click "Online Battle" in the top bar.
+  normal gear pieces. You click "Online Battle" in the top bar.
 - **Matchmaking:** the system looks for rival snapshots taken at Act 1, floor 5 (±1 floor) with a similar record, not
   a late-game roster.
 - **Outcome:** you test your positioning and army against a real build, watch the 2D battle at 1x/2x/4x,
@@ -1250,7 +1349,7 @@ Bench units and gear in the Armory don't count.
   ability-granting gear) while your run is at TPV 440.
 - **Warning modal:** before combat begins, the UI shows:
   - Your TPV: 440 vs. Friend TPV: 1,290 (Severe Imbalance, ~2.9× power)
-  - Breakdown note: "Friend has higher star tiers, a bigger party and ability-granting gear."
+  - Breakdown note: "Friend has higher levels, a bigger party and ability-granting gear."
   - Buttons: [Fight Anyway (Unranked Friendly)] or [Cancel]
 - **Gameplay:** if you proceed, the battle still runs with full traits and gear abilities, allowing "David vs.
   Goliath" experiments, like testing whether a clever Veilstep Dagger + Polymorph combo can punch above its weight.
@@ -1280,7 +1379,7 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 |          [Online Battle v] (Anytime: Progress Match | Friend Invite)        |
 |          [Speed: 1x | 2x | 4x]                                     [FIGHT]  |
 +------------------+---------------------------------------+------------------+
-| LEFT: DICE TRAY  | TRAITS: Paladin 2/3  Radiant 2/4      | RIGHT: UNIT LIST |
+| LEFT: DICE TRAY  | TRAITS: Frostborn 2/4  Feyborn 2/4    | RIGHT: UNIT LIST |
 | +--------------+ | CENTER: 7x6 GRID (LANE 0 AT THE TOP)  | (board units)    |
 | |  [d]         | |    YOUR TEAM       |    ENEMY TEAM    | L3 Templar       |
 | |        [d]   | | Back  Mid  Front   |  Front  Mid Back |  [*][ ]          |
@@ -1304,7 +1403,7 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Fight camera:** prep's panels hide during the fight, so the camera eases in (about 0.5 s) to frame just the board
   with a small margin, fitted to the screen's shape; it stays in through the result and the Fallen step and eases back
   out to the prep framing when prep shows again. Only the speed buttons stay on screen during the fight.
-- **Board size and dice odds** come from the Act (see "The run across 9 Acts"); the top bar shows the units placed
+- **Board size and the unit pool** come from the Act (see "The run across 9 Acts"); the top bar shows the units placed
   out of the board size. There is no party level and no XP button.
 - **First-target preview:** hovering any unit (yours or the enemy's) draws a line to the unit it will attack first.
   While dragging, the line updates for the cell under the cursor. A "Show targets" toggle draws every unit's line.
@@ -1329,8 +1428,9 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
   differently each time, with dust puffs and shadows under the dice, and the last die's landing gives a small shake.
   The seed decides the result first; the throw only shows it and lands on that face, so saves and reloads don't change
   it. A combo makes the matching dice glow, links them with a line, and shows a "Pair!" or "Triple!" callout with a
-  chime (one note for a pair, two rising notes for a triple). A triple flips the units to their higher tier with a
-  burst, an 0.08s hit-stop and a small shake, and a claimed combo unit shows "+1 level" as it flies to the bench. A
+  chime (one note for a pair, two rising notes for a triple). A triple pops its units with a
+  burst, an 0.08s hit-stop and a small shake, and a claimed combo unit shows its bonus ("+2 levels" or "+100% training")
+  as it flies to the bench. A
   click during the tumble settles every die. New sounds: the clacks, the lock click, the pair chime and the triple
   jingle (`Temp_` until real ones). All timings sit on `DiceFeedbackSettings`; the throw's length is set at the
   play-check.
@@ -1339,8 +1439,13 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 - **Unit list:** on the right of prep and in the map's party menu, one row per board unit: its level and its 1–3 gear
   slots. Hovering a row shows the unit card over the list. Rows take dropped gear and training copies, so on the map
   the list is where gear and training happen.
-- **Traits strip (item 154):** above the grid, each active trait with its count and next breakpoint; hovering one shows which
-  units count and what each breakpoint does. A breakpoint this run's class rotation can't reach is greyed.
+- **Traits strip (item 154):** above the grid, each active origin with its count and next breakpoint; hovering one shows
+  which units count and what each breakpoint does. A breakpoint this run's class rotation can't reach is greyed. Class
+  rules are not on the strip: they sit on each unit's card (item 157).
+- **The road on the card (item 162):** the unit inspector shows the whole ladder from level 1 as nodes with their
+  levels: the ones reached are lit and the rest locked (5, 8, 11, 14, 17, 20, 23 and 26). Hovering a locked pick (5, 14,
+  20, 23 or 26) shows both of its options. The class rule and its level-11 upgrade are on the card from the start. A level
+  between two nodes gives no reward: the level badge pops with the stat gain shown.
 
 ### 4.2 Online battle modal / hub (OnlineBattleModal)
 
@@ -1370,8 +1475,8 @@ v4.6, item 74). The pieces are in "Gear" (section 1).
 |                                                       |
 | Your TPV: 440   --->   Friend TPV: 1,290 (2.9x)       |
 |                                                       |
-| Your friend's squad has significantly higher star     |
-| tiers, party size or gear power. This match is        |
+| Your friend's squad has significantly higher          |
+| levels, party size or gear power. This match is       |
 | unrestricted.                                         |
 |                                                       |
 | [ Battle Anyway ]                      [ Go Back ]    |
@@ -1430,7 +1535,7 @@ Assets/
 ## 6. Build order
 
 Steps 1 to 5.9, 5b, 5c, 5d.1, 5d.2 and 5e are built, plus step 7's opening tutorial (v5.1). v5.0 (the 9-Act run) adds steps 5h to 5o and changes 5f, 6
-and 6b. The order from here: 5h (the small-board test), 5g, 5i to 5o, 6, 6b, 5f, 7, 8. Each hand-off starts with its
+and 6b. The order from here: 5h (the small-board test), 5g, 5i to 5o, 5p, 6, 6b, 5f, 7, 8. Each hand-off starts with its
 own yes; balance tests stay `[Explicit]` until QA.
 
 1. **Simulation core:** unit data, seeded randomness, fixed 20-tick battle, grid movement and targeting, mana and
@@ -1605,12 +1710,29 @@ own yes; balance tests stay `[Explicit]` until QA.
 5o. **Leaders, boons and camps** (v5.0, items 145–147): the leader changes, one boon pick per Act after floor 5, the
     reworded boons, Quick Study removed, the camp's 4 choices; about 9 new boons designed with the user first, then
     built.
+5p. **The roster pivot** (v6.0, items 156–165), after 5o and before 6, in 4 hand-offs on Sonnet 5.5 high, each started with
+    its own yes; balance tests stay `[Explicit]` until QA:
+   - **5p.1 No tiers, the new roster and the dice:** tiers come out of the roughly 31 scripts that use them (unit data,
+     the dice roller and `DiceTray`, `ClassRotation`, the odds in `RunRules`, `Run/Balance/`, the unit assets and the
+     inspector); each unit gets a first Act (1, 4 or 7) and the pools by Act (8 → 16 → 24); a class face shows a unit of
+     its class from the current Act's pool; pairs, triples and Gilded give bonus levels or a training bonus (item 158);
+     Captain, Steady Hand and Twinbinder reworded (item 159); the Balance Report on levels only. Tests: the pools by
+     Act, each bonus form and the stacks, the origin pairs a rotation keeps, and the save.
+   - **5p.2 Class rules:** the 8 class traits become always-on class rules in `Simulation/TraitRules.cs` on every unit of
+     the class (enemies too), each with its level-11 upgrade; class breakpoints leave `TraitCounts.cs` and the traits
+     strip, which shows origins only; the rule's line on the unit card. Tests: one per rule and upgrade.
+   - **5p.3 The four second effects:** burning cells (shared with the Snares capstone's cell traps), Cleanse (shared
+     with Cleansing Halo), and the Pyromancer's Fireball, Marauder's Cleave, Priest's Mend and Cutpurse's Pickpocket
+     second effects (item 160). Tests: one per effect.
+   - **5p.4 Levels 11, 23 and 26 and the road on the card:** the class rule upgrade at 11, Ascension at 23, Legend at
+     26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes,
+     with both options shown on hovering a locked pick (items 161–162); the save. Then a play-check with the user.
 6. **Act 1 content and balance:** the 10-floor map, the threat cores and the rules that grow groups from them, elites
    with random affixes, 12+ events, and 2–3 possible Act 1 bosses, each with a twist. Enemies are monsters, so the
    cores draw on the two monster packs (about 34 types), and this step decides whether monsters get moves of their own
    or keep copying roster moves.
 6b. **Acts 2–9:** the run continues past the Act 1 boss. Each Act gets its own map, cores, elites, events and bosses;
-    8 new units join in Acts 4 and 7; the Act boss's face pick (item 135); enemy promotion picks by Act (elites and bosses a branch from Act 4, an upgrade
+    the existing 16 units join in Acts 4 and 7 (v6.0); the Act boss's face pick (item 135); enemy promotion picks by Act (elites and bosses a branch from Act 4, an upgrade
     from Act 7, bosses a capstone; which units count as bosses for Dominate's 1 s) and two-threat groups by Act; the save records `act`. Designed in its own planning
     session after step 6, probably a few Acts at a time.
 
