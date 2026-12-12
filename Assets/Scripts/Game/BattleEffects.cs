@@ -579,13 +579,13 @@ namespace Autobattler
 
         /// <summary>
         /// Whether a status gets a burst, a sound and a loop. Wither, haste, the trait statuses (chill, charm, speed burst,
-        /// stealth), mana block and Hold On have no look yet; a curse only tints the unit (<see cref="UnitView.SetStatus"/>).
+        /// stealth), mana block, Hold On, mana slow and Cleave speed have no look yet; a curse only tints the unit (<see cref="UnitView.SetStatus"/>).
         /// </summary>
         public static bool HasLook(StatusKind kind)
         {
             return kind != StatusKind.Wither && kind != StatusKind.Haste && kind != StatusKind.Chill && kind != StatusKind.Charm
                 && kind != StatusKind.SpeedBurst && kind != StatusKind.Curse && kind != StatusKind.Stealth && kind != StatusKind.ManaBlock
-                && kind != StatusKind.HoldOn;
+                && kind != StatusKind.HoldOn && kind != StatusKind.ManaSlow && kind != StatusKind.CleaveSpeed;
         }
 
         private Color StatusColor(StatusKind kind)

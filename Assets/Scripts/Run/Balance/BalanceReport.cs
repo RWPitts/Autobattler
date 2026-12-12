@@ -128,6 +128,15 @@ namespace Autobattler.Run
                     case AbilityEffectKind.Lifesteal:
                         parts.Add("lifesteal " + effect.Amount + "%");
                         break;
+                    case AbilityEffectKind.Cleanse:
+                        parts.Add("cleanse one r" + effect.Radius);
+                        break;
+                    case AbilityEffectKind.BurnCell:
+                        parts.Add("burning cell");
+                        break;
+                    case AbilityEffectKind.AttackSpeedPerHit:
+                        parts.Add("attack speed " + effect.Amount + "% per hit");
+                        break;
                     default:
                         parts.Add("root " + effect.Amount);
                         break;

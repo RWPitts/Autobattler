@@ -38,6 +38,13 @@ MonoBehaviour:
     damageType: 0
     amount: 55
     radius: 1
+  - kind: 20
+    damageType: 0
+    amount: 10
+    radius: 0
+    area: 0
+    delay: 0
+    summonedUnit: {fileID: 0}
   firstPromotion:
     move:
       nameKey: ability.whirlwind.name
@@ -48,6 +55,13 @@ MonoBehaviour:
         amount: 55
         radius: 1
         area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 20
+        damageType: 0
+        amount: 10
+        radius: 0
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
@@ -65,6 +79,13 @@ MonoBehaviour:
         amount: 55
         radius: 2
         area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 20
+        damageType: 0
+        amount: 10
+        radius: 0
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
@@ -90,6 +111,13 @@ MonoBehaviour:
         area: 0
         delay: 0
         summonedUnit: {fileID: 0}
+      - kind: 20
+        damageType: 0
+        amount: 10
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 0
       secondTrigger: 0
       recastOnKill: 0
@@ -109,6 +137,13 @@ MonoBehaviour:
         amount: 55
         radius: 0
         area: 2
+        summonedUnit: {fileID: 0}
+      - kind: 20
+        damageType: 0
+        amount: 10
+        radius: 0
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
@@ -133,6 +168,13 @@ MonoBehaviour:
         radius: 0
         area: 2
         summonedUnit: {fileID: 0}
+      - kind: 20
+        damageType: 0
+        amount: 10
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
       rider: 0
@@ -155,6 +197,13 @@ MonoBehaviour:
         amount: 1
         radius: 0
         area: 2
+        delay: 0
+        summonedUnit: {fileID: 0}
+      - kind: 20
+        damageType: 0
+        amount: 10
+        radius: 0
+        area: 0
         delay: 0
         summonedUnit: {fileID: 0}
       trigger: 0

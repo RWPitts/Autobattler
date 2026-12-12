@@ -748,7 +748,7 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void ANewBurnReplacesTheOldOne()
+        public void ANewBurnTakesOverTheOldOneButKeepsItsPulseRhythm()
         {
             var state = new BattleState(1, TeamOf(Place(Gatherer(), 3, 1)), TeamOf(Place(Gatherer(), 3, 4)));
             var pending = new PendingEffects(state);
@@ -766,7 +766,7 @@ namespace Autobattler.Simulation.Tests
             pending.ApplyAll();
 
             List<BattleEvent> pulses = EventsAt(state, BattleEventType.Damaged, 1);
-            Assert.That(pulses.Select(e => (e.Tick, e.Amount)), Is.EqualTo(new[] { (30, 30) }), "the first burn's pulse at tick 20 is gone");
+            Assert.That(pulses.Select(e => (e.Tick, e.Amount)), Is.EqualTo(new[] { (20, 30) }), "the pulse stays on the first burn's rhythm (tick 20) with the new burn's damage");
             Assert.That(victim.Burn.IsActive(10 + SimulationRules.BURN_TICKS), Is.True);
             Assert.That(victim.Burn.IsActive(11 + SimulationRules.BURN_TICKS), Is.False);
         }

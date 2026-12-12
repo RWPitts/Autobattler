@@ -661,6 +661,8 @@ namespace Autobattler
                 case StatusKind.ManaBlock:
                 case StatusKind.HoldOn:
                 case StatusKind.Taunt:
+                case StatusKind.ManaSlow:
+                case StatusKind.CleaveSpeed:
                     return;
                 default:
                     isRooted = active;

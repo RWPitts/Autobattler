@@ -37,7 +37,7 @@ namespace Autobattler
 
         /// <summary>
         /// One number per effect, in order, for a move's own line: amounts at the unit's rank, durations in seconds, a push's
-        /// cells, a lifesteal's percent, a burn's damage per second at the unit's rank, 0 for a leap, swap or mana drain; then
+        /// cells, a lifesteal's percent, a burn's (or burning cell's) damage per second at the unit's rank, a cleave's percent, 0 for a leap, swap or mana drain; then
         /// the rider's number, for a move whose rider has one (see <see cref="RiderArgument"/>).
         /// </summary>
         private static object[] LineArguments(AbilityDefinition ability, int rank)
@@ -69,7 +69,11 @@ namespace Autobattler
                         arguments[i] = Math.Abs(effect.Amount);
                         break;
                     case AbilityEffectKind.Lifesteal:
+                    case AbilityEffectKind.AttackSpeedPerHit:
                         arguments[i] = effect.Amount;
+                        break;
+                    case AbilityEffectKind.BurnCell:
+                        arguments[i] = BurnPerSecond(rank);
                         break;
                     case AbilityEffectKind.Burn:
                         arguments[i] = BurnPerSecond(rank);
@@ -177,6 +181,12 @@ namespace Autobattler
                     return Fill(text("ability.effect.lifesteal"), effect.Amount);
                 case AbilityEffectKind.ManaBlock:
                     return Fill(text("ability.effect.mana_block"), Seconds(effect.Amount));
+                case AbilityEffectKind.Cleanse:
+                    return text("ability.effect.cleanse");
+                case AbilityEffectKind.BurnCell:
+                    return Fill(text("ability.effect.burn_cell"), BurnPerSecond(rank), Seconds(SimulationRules.BURNING_CELL_TICKS));
+                case AbilityEffectKind.AttackSpeedPerHit:
+                    return Fill(text("ability.effect.attack_speed"), effect.Amount, Seconds(SimulationRules.CLEAVE_SPEED_TICKS));
                 default:
                     throw new ArgumentOutOfRangeException(nameof(effect), effect.Kind, "Unknown ability effect kind.");
             }

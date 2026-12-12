@@ -21,7 +21,10 @@ namespace Autobattler.Simulation
         DrainMana,
         Arc,
         Lifesteal,
-        ManaBlock
+        ManaBlock,
+        Cleanse,
+        BurnCell,
+        AttackSpeedPerHit
     }
 
     /// <summary>
@@ -64,11 +67,11 @@ namespace Autobattler.Simulation
         /// Damage, healing, shield, poison-pulse or arc strength for those effects, as the rank 1 amount (the caster's rank scales
         /// it like attack damage); the duration in ticks for stun, root, hex, charm, chill and mana block (which ranks do not scale); the
         /// cells of a push (positive pushes back, away from the caster's side; negative pulls forward); the percent of the
-        /// move's damage a lifesteal heals. Unused by a leap, swap, summon, burn and mana drain.
+        /// move's damage a lifesteal heals; the percent faster per enemy hit of an attack-speed bonus. Unused by a leap, swap, summon, burn, mana drain, cleanse and burning cell.
         /// </summary>
         public int Amount { get; }
 
-        /// <summary>For an area effect with the Radius or AroundCaster area, and for heal and shield: the Chebyshev radius that is reached. 0 reaches the target alone.</summary>
+        /// <summary>For an area effect with the Radius or AroundCaster area, and for heal, shield and cleanse: the Chebyshev radius that is reached. 0 reaches the target alone.</summary>
         public int Radius { get; }
 
         /// <summary>For an area effect: whether it reaches a radius around the target, the target's lane, the target's row or a radius around the caster.</summary>
@@ -93,6 +96,32 @@ namespace Autobattler.Simulation
             RequirePositive(amount, nameof(amount));
             RequireAreaRadius(radius, AbilityArea.Radius);
             return new AbilityEffect(AbilityEffectKind.Heal, DamageType.Physical, amount, radius, AbilityArea.Radius);
+        }
+
+        /// <summary>
+        /// Frees each ally the ability reaches of ONE effect: the first it has of stun, freeze, root, poison (burning stays). It lands
+        /// before the tick's healing, so a poisoned ally gets the full heal; a radius reaches allies around a single ally target like a heal.
+        /// </summary>
+        public static AbilityEffect Cleanse(int radius = 0)
+        {
+            RequireAreaRadius(radius, AbilityArea.Radius);
+            return new AbilityEffect(AbilityEffectKind.Cleanse, DamageType.Physical, 0, radius, AbilityArea.Radius);
+        }
+
+        /// <summary>
+        /// Sets the target's cell on fire for <see cref="SimulationRules.BURNING_CELL_TICKS"/>: an enemy of the caster's side standing there
+        /// that isn't Burning starts Burning (see <see cref="BurningCells"/>). On a Self move it burns the cell of the nearest enemy the burst reaches.
+        /// </summary>
+        public static AbilityEffect BurnCell()
+        {
+            return new AbilityEffect(AbilityEffectKind.BurnCell, DamageType.Magic, 0, 0, AbilityArea.Radius);
+        }
+
+        /// <summary>The caster attacks <paramref name="percentPerEnemy"/> percent faster for <see cref="SimulationRules.CLEAVE_SPEED_TICKS"/> for each enemy the move's damage reached; a new one replaces the old bonus.</summary>
+        public static AbilityEffect AttackSpeedPerHit(int percentPerEnemy)
+        {
+            RequirePositive(percentPerEnemy, nameof(percentPerEnemy));
+            return new AbilityEffect(AbilityEffectKind.AttackSpeedPerHit, DamageType.Physical, percentPerEnemy, 0, AbilityArea.Radius);
         }
 
         /// <summary>

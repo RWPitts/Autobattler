@@ -35,6 +35,9 @@ namespace Autobattler.Simulation
         /// <summary>The Snares traps still waiting on the board (see <see cref="SnareTraps"/>).</summary>
         public List<SnareTrap> Traps { get; } = new List<SnareTrap>();
 
+        /// <summary>The burning cells still alight (see <see cref="BurningCells"/>).</summary>
+        public List<CellFire> Fires { get; } = new List<CellFire>();
+
         /// <summary>Seeded for the fight. No Phase 1 rule draws from it; random abilities will.</summary>
         public SeededRandom Random { get; }
 

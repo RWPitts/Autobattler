@@ -68,6 +68,15 @@ namespace Autobattler.Simulation
         /// <summary>A burn lasts this many ticks (3 seconds) and pulses every POISON_PULSE_TICKS, so 3 times. It never cuts healing.</summary>
         public const int BURN_TICKS = 60;
 
+        /// <summary>
+        /// The second effects of step 5p.3: a burning cell burns for this many ticks (3 s), Cleave's attack speed lasts this many (3 s), and a
+        /// Pickpocket's hit halves the target's mana gain for this many (3 s, refreshed by each hit), by dividing it by MANA_SLOW_DIVISOR.
+        /// </summary>
+        public const int BURNING_CELL_TICKS = 60;
+        public const int CLEAVE_SPEED_TICKS = 60;
+        public const int MANA_SLOW_TICKS = 60;
+        public const int MANA_SLOW_DIVISOR = 2;
+
         /// <summary>A hasted unit attacks this percent faster: its attack interval is divided by (100 + HASTE_PERCENT) / 100.</summary>
         public const int HASTE_PERCENT = 30;
 
@@ -159,6 +168,12 @@ namespace Autobattler.Simulation
 
         public const int MANA_PER_ATTACK = 10;
         public const int MANA_PER_HIT = 5;
+
+        /// <summary>The mana a mana-slowed unit gains from a gain of <paramref name="amount"/>: half, rounded down (10 gives 5, 5 gives 2). The one rule the simulation and the display share.</summary>
+        public static int SlowedMana(int amount)
+        {
+            return amount / MANA_SLOW_DIVISOR;
+        }
 
         // Rank is the player's level (1 to 27); each one above the first adds 10% of the level 1 amounts.
         public const int MAX_RANK = 27;

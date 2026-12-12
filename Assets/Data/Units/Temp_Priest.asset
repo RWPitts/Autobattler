@@ -38,6 +38,13 @@ MonoBehaviour:
     damageType: 0
     amount: 160
     radius: 0
+  - kind: 18
+    damageType: 0
+    amount: 0
+    radius: 0
+    area: 0
+    delay: 0
+    summonedUnit: {fileID: 0}
   firstPromotion:
     move:
       nameKey: ability.circle_of_mending.name
@@ -48,6 +55,13 @@ MonoBehaviour:
         amount: 160
         radius: 1
         area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 18
+        damageType: 0
+        amount: 0
+        radius: 1
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
@@ -66,6 +80,13 @@ MonoBehaviour:
         radius: 1
         area: 0
         summonedUnit: {fileID: 0}
+      - kind: 18
+        damageType: 0
+        amount: 0
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 4
       recastOnKill: 0
       rider: 0
@@ -80,6 +101,13 @@ MonoBehaviour:
       - kind: 1
         damageType: 0
         amount: 160
+        radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      - kind: 18
+        damageType: 0
+        amount: 0
         radius: 1
         area: 0
         delay: 0
@@ -104,6 +132,13 @@ MonoBehaviour:
         radius: 0
         area: 0
         summonedUnit: {fileID: 0}
+      - kind: 18
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
       rider: 0
@@ -121,6 +156,13 @@ MonoBehaviour:
         radius: 0
         area: 0
         summonedUnit: {fileID: 0}
+      - kind: 18
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
       rider: 2
@@ -135,6 +177,13 @@ MonoBehaviour:
       - kind: 1
         damageType: 0
         amount: 160
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      - kind: 18
+        damageType: 0
+        amount: 0
         radius: 0
         area: 0
         delay: 0

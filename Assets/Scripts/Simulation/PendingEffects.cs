@@ -31,6 +31,8 @@ namespace Autobattler.Simulation
         private readonly List<PushEntry> pushes = new List<PushEntry>();
         private readonly List<StatusEntry> delayedStatuses = new List<StatusEntry>();
         private readonly List<SwapEntry> manaDrains = new List<SwapEntry>();
+        private readonly List<SwapEntry> cleanses = new List<SwapEntry>();
+        private readonly List<CellFireEntry> cellFires = new List<CellFireEntry>();
 
         public PendingEffects(BattleState state)
         {
@@ -74,7 +76,10 @@ namespace Autobattler.Simulation
             poisons.Add(new DamageOverTimeEntry(source, victim, perPulse));
         }
 
-        /// <summary>Queues a burn on a victim; it starts with the tick's poisons and replaces any burn already there (a poison stays).</summary>
+        /// <summary>
+        /// Queues a burn on a victim; it starts with the tick's poisons. A burn already there takes the new source and damage and is
+        /// extended but keeps its pulse rhythm (a poison stays).
+        /// </summary>
         public void AddBurn(BattleUnit source, BattleUnit victim, int perPulse)
         {
             burns.Add(new DamageOverTimeEntry(source, victim, perPulse));
@@ -112,10 +117,25 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>Queues a status; with <paramref name="delayTicks"/> it lands with the statuses of that many ticks later instead.</summary>
-        public void AddStatus(BattleUnit source, BattleUnit target, StatusKind kind, int ticks, int delayTicks = 0)
+        public void AddStatus(BattleUnit source, BattleUnit target, StatusKind kind, int ticks, int delayTicks = 0, int percent = 0)
         {
-            var entry = new StatusEntry(source, target, kind, ticks, state.Tick + delayTicks);
+            var entry = new StatusEntry(source, target, kind, ticks, state.Tick + delayTicks, percent);
             (delayTicks > 0 ? delayedStatuses : statuses).Add(entry);
+        }
+
+        /// <summary>Queues Mend's cleanse of one effect from the target; it lands just before the tick's healing.</summary>
+        public void AddCleanse(BattleUnit source, BattleUnit target)
+        {
+            cleanses.Add(new SwapEntry(source, target));
+        }
+
+        /// <summary>
+        /// Queues a fire on the cell <paramref name="cellOf"/> stands on once the tick's swaps and pushes (and its damage) have landed, even if
+        /// that unit then falls. The fire is the caster's side's as it casts.
+        /// </summary>
+        public void AddCellFire(BattleUnit caster, BattleUnit cellOf, int perPulse)
+        {
+            cellFires.Add(new CellFireEntry(caster, caster.Team, cellOf, perPulse));
         }
 
         /// <summary>Queues emptying the target's mana; it lands after the tick's damage, so the mana the hit gave goes too.</summary>
@@ -145,12 +165,14 @@ namespace Autobattler.Simulation
             ApplyPushes();
             QueuePulses();
             ApplyDamage();
+            ApplyCleanses();
             ApplyHeals();
             ApplyShields();
             ApplyStatuses();
             ApplyPoisons();
             ApplyBurns();
             ApplyManaDrains();
+            ApplyCellFires();
             ApplySummons();
         }
 
@@ -546,6 +568,31 @@ namespace Autobattler.Simulation
             }
         }
 
+        /// <summary>Each cleansed unit still standing loses one effect (see <see cref="Cleanse.RemoveOne"/>), before the tick's healing lands.</summary>
+        private void ApplyCleanses()
+        {
+            foreach (SwapEntry entry in cleanses)
+            {
+                if (entry.Target.Hp > 0)
+                {
+                    Cleanse.RemoveOne(state, entry.Target);
+                }
+            }
+
+            cleanses.Clear();
+        }
+
+        /// <summary>Lights each queued fire on the cell its unit stands on now.</summary>
+        private void ApplyCellFires()
+        {
+            foreach (CellFireEntry entry in cellFires)
+            {
+                BurningCells.Light(state, entry.Caster, entry.Side, entry.CellOf.Cell, entry.PerPulse);
+            }
+
+            cellFires.Clear();
+        }
+
         private void ApplyHeals()
         {
             foreach (HealEntry entry in heals)
@@ -620,6 +667,10 @@ namespace Autobattler.Simulation
                 {
                     entry.Target.Curser = entry.Source;
                 }
+                else if (entry.Kind == StatusKind.CleaveSpeed)
+                {
+                    entry.Target.CleaveSpeedPercent = entry.Percent;
+                }
             }
 
             statuses.Clear();
@@ -664,7 +715,7 @@ namespace Autobattler.Simulation
                     continue;
                 }
 
-                entry.Target.Burn.Start(entry.Source, entry.PerPulse, state.Tick);
+                entry.Target.Burn.Refresh(entry.Source, entry.PerPulse, state.Tick);
                 state.Emit(BattleEvent.BurnApplied(state.Tick, entry.Target.Id, entry.Source.Id, entry.Target.Burn.Duration));
             }
 
@@ -824,16 +875,37 @@ namespace Autobattler.Simulation
             public BattleUnit Target { get; }
         }
 
+        /// <summary>A fire a move lit: the caster, its side as it cast, the unit whose cell burns (read when the fire lands) and the burn's damage per pulse.</summary>
+        private readonly struct CellFireEntry
+        {
+            public CellFireEntry(BattleUnit caster, Team side, BattleUnit cellOf, int perPulse)
+            {
+                Caster = caster;
+                Side = side;
+                CellOf = cellOf;
+                PerPulse = perPulse;
+            }
+
+            public BattleUnit Caster { get; }
+            public Team Side { get; }
+            public BattleUnit CellOf { get; }
+            public int PerPulse { get; }
+        }
+
         private readonly struct StatusEntry
         {
-            public StatusEntry(BattleUnit source, BattleUnit target, StatusKind kind, int ticks, int dueTick)
+            public StatusEntry(BattleUnit source, BattleUnit target, StatusKind kind, int ticks, int dueTick, int percent = 0)
             {
                 Source = source;
                 Target = target;
                 Kind = kind;
                 Ticks = ticks;
                 DueTick = dueTick;
+                Percent = percent;
             }
+
+            /// <summary>A Cleave speed's percent faster; 0 for every other status.</summary>
+            public int Percent { get; }
 
             public BattleUnit Source { get; }
             public BattleUnit Target { get; }

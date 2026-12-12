@@ -14,7 +14,7 @@ namespace Autobattler.Simulation
         {
             StatusKind.Stun, StatusKind.Root, StatusKind.Freeze, StatusKind.Hex, StatusKind.Wither, StatusKind.Haste, StatusKind.Chill,
             StatusKind.Charm, StatusKind.SpeedBurst, StatusKind.Curse, StatusKind.Stealth, StatusKind.ManaBlock, StatusKind.HoldOn,
-            StatusKind.Taunt
+            StatusKind.Taunt, StatusKind.ManaSlow, StatusKind.CleaveSpeed
         };
 
         private readonly BattleState state;
@@ -107,6 +107,7 @@ namespace Autobattler.Simulation
             RadiantAura.Pulse(state, pending);
             pending.ApplyAll();
             Dominate.Land(state);
+            BurningCells.Check(state);
             Immunities.ClearImmuneStatuses(state);
             SuddenDeath.Pulse(state);
             RimeBursts.Trigger(state);
@@ -245,6 +246,7 @@ namespace Autobattler.Simulation
         private void FinishTick()
         {
             Dominate.EndExpired(state);
+            BurningCells.EndExpired(state);
             foreach (BattleUnit unit in state.Units)
             {
                 if (!unit.IsAlive)

@@ -34,7 +34,9 @@ namespace Autobattler.Simulation
         Regrew,
         Dominated,
         DominateEnded,
-        CapstoneFired
+        CapstoneFired,
+        CellFireLit,
+        CellFireEnded
     }
 
     /// <summary>
@@ -94,6 +96,10 @@ namespace Autobattler.Simulation
     /// <item>CapstoneFired: UnitId's capstone (<see cref="Capstone"/>, stored in Amount) does something; OtherUnitId is the unit it
     /// acted on (the saved, blocked, dominated, attacked or leapt-at unit, the Cursed unit whose damage was shared, the fallen enemy),
     /// NO_UNIT when none. It comes right before the events it explains, on the same tick.</item>
+    /// <item>CellFireLit: UnitId, whose move (a Fireball's family) lit it, sets the cell To burning for Amount ticks, on UnitId's side at the
+    /// cast; lighting a cell that already burns for that side refreshes it, so it is told again. It comes after the tick's damage. An enemy that
+    /// stands on it (or steps on it) and isn't Burning starts Burning: a BurnApplied from UnitId. It outlives UnitId. CellFireEnded: the
+    /// fire UnitId lit on the cell To burns out (the fire of the other side on the same cell, if any, burns on).</item>
     /// </list>
     /// Unused unit ids are NO_UNIT. Events of one tick are in the order things resolve: casts and attacks, moves,
     /// damage, healing, statuses, deaths, expiries, the end of the fight.
@@ -359,6 +365,16 @@ namespace Autobattler.Simulation
         internal static BattleEvent DominateEnded(int tick, int unitId)
         {
             return new BattleEvent(tick, BattleEventType.DominateEnded, unitId);
+        }
+
+        internal static BattleEvent CellFireLit(int tick, int unitId, Cell cell, int ticks)
+        {
+            return new BattleEvent(tick, BattleEventType.CellFireLit, unitId, amount: ticks, fromCell: cell, toCell: cell);
+        }
+
+        internal static BattleEvent CellFireEnded(int tick, int unitId, Cell cell)
+        {
+            return new BattleEvent(tick, BattleEventType.CellFireEnded, unitId, fromCell: cell, toCell: cell);
         }
 
         internal static BattleEvent CapstoneFired(int tick, int unitId, int otherUnitId, ClassCapstone capstone)

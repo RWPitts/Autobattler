@@ -159,7 +159,7 @@ namespace Autobattler.Simulation
             return new AbilityDefinition(Name, Targeting, effects) { Trigger = Trigger, SecondTrigger = SecondTrigger, RecastOnKill = RecastOnKill, Rider = Rider, RiderAmount = RiderAmount, LineKey = LineKey };
         }
 
-        /// <summary>True for the targetings that pick allies, which heals and shields need.</summary>
+        /// <summary>True for the targetings that pick allies, which heals, shields and cleanses need.</summary>
         public static bool TargetsAllies(AbilityTargeting targeting)
         {
             return targeting == AbilityTargeting.MostHurtAlly || targeting == AbilityTargeting.SelfAndAdjacentAllies
@@ -197,17 +197,17 @@ namespace Autobattler.Simulation
 
         private void ValidateEffect(AbilityEffect effect)
         {
-            bool helpsAllies = effect.Kind == AbilityEffectKind.Heal || effect.Kind == AbilityEffectKind.Shield;
+            bool helpsAllies = effect.Kind == AbilityEffectKind.Heal || effect.Kind == AbilityEffectKind.Shield || effect.Kind == AbilityEffectKind.Cleanse;
             bool aroundSelf = Targeting == AbilityTargeting.Self;
             if (TargetsAllies(Targeting) ? !helpsAllies : helpsAllies && !aroundSelf)
             {
-                throw new ArgumentException("Heal and shield effects go with the ally targetings or Self, and the ally targetings take nothing else.");
+                throw new ArgumentException("Heal, shield and cleanse effects go with the ally targetings or Self, and the ally targetings take nothing else.");
             }
 
             bool picksOneAlly = Targeting == AbilityTargeting.MostHurtAlly || Targeting == AbilityTargeting.MostHurtBackRowAlly || aroundSelf;
             if (helpsAllies && effect.Radius > 0 && !picksOneAlly)
             {
-                throw new ArgumentException("A heal or shield radius goes with MostHurtAlly, MostHurtBackRowAlly or Self targeting.");
+                throw new ArgumentException("A heal, shield or cleanse radius goes with MostHurtAlly, MostHurtBackRowAlly or Self targeting.");
             }
 
             if (effect.Kind == AbilityEffectKind.Summon && Targeting != AbilityTargeting.Self)

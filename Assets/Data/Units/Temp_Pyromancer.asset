@@ -41,6 +41,13 @@ MonoBehaviour:
     damageType: 1
     amount: 200
     radius: 1
+  - kind: 19
+    damageType: 0
+    amount: 0
+    radius: 0
+    area: 0
+    delay: 0
+    summonedUnit: {fileID: 0}
   firstPromotion:
     move:
       nameKey: ability.flame_ward.name
@@ -51,6 +58,13 @@ MonoBehaviour:
         amount: 200
         radius: 1
         area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 19
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 1
       recastOnKill: 0
@@ -68,6 +82,13 @@ MonoBehaviour:
         amount: 200
         radius: 1
         area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 19
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 2
       recastOnKill: 0
@@ -93,6 +114,13 @@ MonoBehaviour:
         area: 0
         delay: 0
         summonedUnit: {fileID: 0}
+      - kind: 19
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 1
       secondTrigger: 0
       recastOnKill: 0
@@ -113,6 +141,13 @@ MonoBehaviour:
         radius: 1
         area: 0
         summonedUnit: {fileID: 0}
+      - kind: 19
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 0
       rider: 0
@@ -129,6 +164,13 @@ MonoBehaviour:
         amount: 200
         radius: 1
         area: 0
+        summonedUnit: {fileID: 0}
+      - kind: 19
+        damageType: 0
+        amount: 0
+        radius: 0
+        area: 0
+        delay: 0
         summonedUnit: {fileID: 0}
       trigger: 0
       recastOnKill: 1
@@ -151,6 +193,13 @@ MonoBehaviour:
         damageType: 0
         amount: -1
         radius: 1
+        area: 0
+        delay: 0
+        summonedUnit: {fileID: 0}
+      - kind: 19
+        damageType: 0
+        amount: 0
+        radius: 0
         area: 0
         delay: 0
         summonedUnit: {fileID: 0}

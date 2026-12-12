@@ -557,6 +557,30 @@ rewritten)
      Halo). The Cutpurse's **Pickpocket** also makes the targets it hits gain mana at half speed for 3 s; it answers
      Sustains in Act 1 and stays clear of its Snatch branch. The Hexer, Rootcaller, Sharpshooter and Shieldbearer are
      unchanged. The Cultist's Shadow Bolt and the Acolyte's Blessing get the same pass when the Act 4 wave is designed.
+     Settled in 5p.3 A (built):
+     - **Every branch and upgrade keeps the second effect:** the base move and all 6 branch moves of the Pyromancer,
+       Marauder and Priest carry it, and all 7 Pickpocket passives (Snatch, Light Fingers, Gang Up, Den of Thieves,
+       Distract, Cut and Run too) slow mana. A Circle of Mending, Lifeline and the like cleanse one effect from each
+       ally they heal; a Whirlwind, Reaping Line and the like count every enemy they hit.
+     - **Fireball, the burning cell:** the target's cell burns for 3 s (60 ticks). An enemy of the caster's side standing
+       on it that isn't Burning starts Burning: the usual burn (20 a pulse at level 1, scaled by the caster's level, at the
+       cast's power, so half for Twin Cast's second firing). The caster's own side is safe, and the fire outlives its
+       Pyromancer. The cell is where the target stands once the tick's swaps and pushes have landed (a Flush Out burns the
+       cell it pulled the target to), even if the hit killed it. Flame Ward, Inferno and Searing Ward, which target
+       the caster, burn the cell of the nearest enemy their burst reaches (the lowest unit on a tie), chosen at the cast
+       and read where that enemy stands when the move lands. A unit that steps on the fire later (or is pushed, swapped or
+       grown there) catches fire too; a unit that stands on it the whole time takes exactly 3 pulses. Lighting a cell
+       already burning for the same side refreshes it; the two sides' fires can share a cell.
+     - **Cleave, attack speed:** the caster attacks 10% faster for 3 s for each enemy the move's damage reached. A new
+       Cleave replaces the old bonus (it never adds to it), there is no cap, and it combines with Haste, chill, a speed
+       burst and rage like the other attack-speed changes.
+     - **Mend, cleanse one:** each ally the move heals loses ONE effect, the first it has of stun, freeze, root, poison, and
+       it happens before the tick's healing lands, so a poisoned ally gets the full heal. Burning is not cleansed. Cleansing
+       Halo still removes everything.
+     - **Pickpocket, mana slow:** every hit by a Pickpocket unit halves the enemy target's mana gain for 3 s (refreshed by
+       each hit), rounded down (10 gives 5, 5 gives 2). A target with no mana bar is skipped. It halves the gains from
+       attacking, being hit, gear and a Wizard's gifts, but a full-bar fill (a cast trigger, a recast, Twin Cast, Last
+       Rites) still fills the bar. A mana block still blocks both.
 161. **The milestone ladder to level 26:** the unlocks become 5 branch pick (Act 2), 8 2nd gear slot (Act 3), 11 class rule
      upgrade (Act 4), 14 upgrade pick (Act 5), 17 3rd gear slot (Act 6), 20 class capstone (Act 7), **23 Ascension** (the
      unit picks one other class's always-on rule, its base rule, from the run's classes; Act 8) and **26 Legend** (the
@@ -840,7 +864,8 @@ All numbers in this section and the next are first numbers, tuned in the QA pass
     shape, trigger or one extra effect, never its stats. Branch A answers a threat (dives, bunching, Armored, Warded,
     Sustains, edge flanks); branch B leans into one of your own formations (a stacked lane, a tight group, a wide wall,
     an edge, the back line). Neither is strictly better, but each is better than the base move: it never plays the
-    same as the base move and never worse, even when its threat or formation isn't there.
+    same as the base move and never worse, even when its threat or formation isn't there. A unit with a second effect
+    (item 160) keeps it in every branch and upgrade: the effect is part of the move, not of the shape the branch changes.
   - **Level 14, the upgrade:** the unit picks 1 of 2 upgrades for its branch: the branch's mastery from the table
     below, or the second upgrade that takes the branch another way (the second upgrades table). Both change how the
     move plays, not its numbers.
@@ -1051,7 +1076,7 @@ All numbers are placeholders until the QA pass (item 72).
   |---|---|---|---|
   | Radiant | Templar, Acolyte, Longbow, Grove Keeper | each second, allies next to a Radiant unit heal 2% of max HP (never from their own aura) | 4%, and reaches 2 cells |
   | Frostborn | Shieldbearer, Frostcaller, Rootcaller, Berserker | enemies that hit one are Chilled for 3 s (attacks 30% slower) | an enemy Chilled 3 times in a row is frozen for 1.5 s |
-  | Emberborn | Crusader, Marauder, Cultist, Pyromancer | attacks and moves set targets Burning (20 a pulse at level 1) | a Burning enemy that falls bursts, setting its neighbours Burning |
+  | Emberborn | Crusader, Marauder, Cultist, Pyromancer | attacks and moves set targets Burning (20 a pulse at level 1; a new burn on a Burning enemy takes over its source and damage and lasts 3 s from then, but the pulses keep their rhythm) | a Burning enemy that falls bursts, setting its neighbours Burning |
   | Stormborn | Raider, Cutpurse, Stormcaller, Sharpshooter | a 3 s speed burst (attacks and steps 50% faster) at the start of the fight | every 3rd attack, lightning arcs to a second enemy for half its damage (magic) |
   | Feyborn | Backstabber, Trapper, Hexer, Priest | the first hit each would take is ignored | that attacker is Charmed (can't attack or cast) for 2 s |
   | Hollow | Nightblade, Bramblekin, Plaguebringer, High Priest | they heal 5% of max HP whenever any unit falls | below half HP, Hollow units take 25% less damage (a dark veil shows it) |
@@ -1743,9 +1768,15 @@ own yes; balance tests stay `[Explicit]` until QA.
      High Priest (a passive, never casts a heal) and the Frostcaller (a passive, no mana bar). They join in Acts 4 and 7;
      what to do about them is settled with the Act 4 wave design, and until then their rule does nothing. Ascension (5p.4)
      should offer only rules that work on the unit.
-   - **5p.3 The four second effects:** burning cells (shared with the Snares capstone's cell traps), Cleanse (shared
-     with Cleansing Halo), and the Pyromancer's Fireball, Marauder's Cleave, Priest's Mend and Cutpurse's Pickpocket
-     second effects (item 160). Tests: one per effect.
+   - **5p.3 The four second effects** (item 160), in two hand-offs:
+     - **A (built):** the rules, unit data, card text and tests: burning cells (new events `CellFireLit` and `CellFireEnded`),
+       Cleanse one (effect kind `Cleanse`; Cleansing Halo stays as it is), Cleave's attack speed (status `CleaveSpeed`) and
+       the Pickpocket's mana slow (status `ManaSlow`), the Fireball, Cleave and Mend moves with all their branches, and
+       the burn fix (a new burn on a Burning unit keeps the pulse rhythm, so an Emberborn attacker faster than 20 ticks
+       burns again). Tests: one per effect.
+     - **B (to do):** the fight visuals and sounds: looping flames on a burning cell edged in the caster's team colour, a
+       flame and an orange tint on a Burning unit (it has no look today), a flash when Mend cleanses, a wind streak for
+       Cleave's speed and a grey-violet mana bar while slowed; then a play-check with the user.
    - **5p.4 Levels 11, 23 and 26 and the road on the card:** the level 11 node on the ladder and its badge pop (the
      class rule's upgrade itself is built in 5p.2 A), Ascension at 23, Legend at
      26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes

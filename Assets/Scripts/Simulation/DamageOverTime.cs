@@ -3,7 +3,8 @@ namespace Autobattler.Simulation
     /// <summary>
     /// The timing of a damage over time on one unit (a poison or a burn): who started it, the damage of each pulse, and when
     /// it pulses and ends. Started on tick t, it is active from t to t + duration, pulses every pulse interval after t, and
-    /// ends at the end of tick t + duration. A new one replaces the old one (never stacked) and starts its pulses over.
+    /// ends at the end of tick t + duration. A new one replaces the old one (never stacked) and starts its pulses over; a burn instead keeps
+    /// the pulse rhythm it has (see <see cref="Refresh"/>).
     /// </summary>
     internal sealed class DamageOverTime
     {
@@ -38,6 +39,23 @@ namespace Autobattler.Simulation
             Source = source;
             PerPulse = perPulse;
             startTick = tick;
+            lastTick = tick + Duration;
+        }
+
+        /// <summary>
+        /// A new one while it is still active: it takes the new source and damage and lasts a full duration from <paramref name="tick"/>, but its
+        /// pulses keep the rhythm they had (so a source that burns again and again never keeps it from pulsing). Starts it when it is not active.
+        /// </summary>
+        public void Refresh(BattleUnit source, int perPulse, int tick)
+        {
+            if (!IsActive(tick))
+            {
+                Start(source, perPulse, tick);
+                return;
+            }
+
+            Source = source;
+            PerPulse = perPulse;
             lastTick = tick + Duration;
         }
 

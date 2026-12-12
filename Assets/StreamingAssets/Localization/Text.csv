@@ -316,7 +316,7 @@ ability.effect.summon,grow a treant with {0} HP in the empty cell in front of it
 passive.flank.name,Flank
 passive.flank.line,At the start of the fight it charges down the nearest edge lane and stops before the first enemy there.
 passive.pickpocket.name,Pickpocket
-passive.pickpocket.line,Steals 1 gold with every killing blow it lands. Only your own Cutpurses pay you.
+passive.pickpocket.line,"Steals 1 gold with every killing blow it lands. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 result.pickpocket,Pickpocket +{0}
 threat.flanks.name,Flanks an edge lane
 threat.flanks.line,Raiders charge down an edge lane: guard your edges.
@@ -420,13 +420,13 @@ passive.thicket.line,Melee attackers take {0} damage every time they hit it or a
 passive.briar_wall.name,Briar Wall
 passive.briar_wall.line,"Melee attackers take {0} damage every time they hit it, an ally next to it or an ally in its row."
 passive.snatch.name,Snatch
-passive.snatch.line,"Steals 1 gold with every killing blow it lands, and its first hit empties the target's mana. Only your own Cutpurses pay you."
+passive.snatch.line,"Steals 1 gold with every killing blow it lands, and its first hit empties the target's mana. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 passive.light_fingers.name,Light Fingers
-passive.light_fingers.line,"Steals 1 gold with every killing blow it lands; its first hit and every 3rd hit empty the target's mana. Only your own Cutpurses pay you."
+passive.light_fingers.line,"Steals 1 gold with every killing blow it lands; its first hit and every 3rd hit empty the target's mana. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 passive.gang_up.name,Gang Up
-passive.gang_up.line,Steals 1 gold with every killing blow it or an ally next to it lands. Only your own Cutpurses pay you.
+passive.gang_up.line,"Steals 1 gold with every killing blow it or an ally next to it lands. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 passive.den_of_thieves.name,Den of Thieves
-passive.den_of_thieves.line,"Steals 1 gold with every killing blow it, an ally next to it or an ally in its row lands. Only your own Cutpurses pay you."
+passive.den_of_thieves.line,"Steals 1 gold with every killing blow it, an ally next to it or an ally in its row lands. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 passive.permafrost.name,Permafrost
 passive.permafrost.line,"Each time a new enemy reaches it, freezes every adjacent enemy for 1.5 s."
 passive.shatter.name,Shatter
@@ -500,13 +500,13 @@ ability.line.halo,shield the most-hurt ally and every ally next to it for {0}
 ability.vigil.name,Vigil
 ability.line.vigil,"shield the most-hurt ally and every ally next to it for {0}, and it casts at once when an ally next to it falls"
 ability.circle_of_mending.name,Circle of Mending
-ability.line.circle_of_mending,heal the most-hurt ally and every ally next to it for {0}
+ability.line.circle_of_mending,"heal the most-hurt ally and every ally next to it for {0}, and free each of them of one stun, freeze, root or poison"
 ability.second_wind.name,Second Wind
-ability.line.second_wind,"heal the most-hurt ally and every ally next to it for {0}, and it casts at once when an ally falls"
+ability.line.second_wind,"heal the most-hurt ally and every ally next to it for {0}, free each of them of one stun, freeze, root or poison, and it casts at once when an ally falls"
 ability.lifeline.name,Lifeline
-ability.line.lifeline,heal itself and every ally in its lane for {0}
+ability.line.lifeline,"heal itself and every ally in its lane for {0}, and free each of them of one stun, freeze, root or poison"
 ability.quickening.name,Quickening
-ability.line.quickening,heal itself and every ally in its lane for {0}; every ally it heals attacks 30% faster for 3 s
+ability.line.quickening,"heal itself and every ally in its lane for {0}, and free each of them of one stun, freeze, root or poison; every ally it heals attacks 30% faster for 3 s"
 ability.choke.name,Choke
 ability.line.choke,"{0} magic damage to the enemy whose move hits an area (or the enemy backline if there is none), at any range, and root it and every enemy next to it for {1:0.#} s"
 ability.deep_roots.name,Deep Roots
@@ -548,13 +548,13 @@ ability.line.plunging_fire,"{0} physical damage to every enemy in the enemy back
 ability.arrow_storm.name,Arrow Storm
 ability.line.arrow_storm,"{0} physical damage to every enemy in the enemy back row, at any range; if the target falls, it casts once more"
 ability.whirlwind.name,Whirlwind
-ability.line.whirlwind,{0} physical damage to every enemy next to it
+ability.line.whirlwind,"{0} physical damage to every enemy next to it, and it attacks {1}% faster for 3 s for each enemy hit"
 ability.reavers_circle.name,Reaver's Circle
-ability.line.reavers_circle,{0} physical damage to every enemy within 2 cells of it
+ability.line.reavers_circle,"{0} physical damage to every enemy within 2 cells of it, and it attacks {1}% faster for 3 s for each enemy hit"
 ability.reaping_line.name,Reaping Line
-ability.line.reaping_line,{0} physical damage to every enemy in the target's row
+ability.line.reaping_line,"{0} physical damage to every enemy in the target's row, and it attacks {1}% faster for 3 s for each enemy hit"
 ability.sunder.name,Sunder
-ability.line.sunder,"{0} physical damage to every enemy in the target's row, and halve their armor and magic resist for {1:0.#} s"
+ability.line.sunder,"{0} physical damage to every enemy in the target's row, halve their armor and magic resist for {1:0.#} s, and it attacks {2}% faster for 3 s for each enemy hit"
 ability.pestilence.name,Pestilence
 ability.line.pestilence,"poison the enemy healer (or the enemy backline if there is none) and the enemies next to it, at any range: {0} magic damage every second for 4 s, and half healing"
 ability.epidemic.name,Epidemic
@@ -564,13 +564,13 @@ ability.line.plague_wind,"poison every enemy in the target's row: {0} magic dama
 ability.contagion.name,Contagion
 ability.line.contagion,"poison every enemy in the target's row: {0} magic damage every second for 4 s, and half healing; if the target falls, it casts once more"
 ability.flame_ward.name,Flame Ward
-ability.line.flame_ward,"{0} magic damage to every enemy next to it, and it casts at once the first time an enemy comes next to it"
+ability.line.flame_ward,"{0} magic damage to every enemy next to it, and the nearest one's cell burns for 3 s and sets enemies standing on it Burning; it casts at once the first time an enemy comes next to it"
 ability.inferno.name,Inferno
-ability.line.inferno,"{0} magic damage to every enemy next to it, and it casts at once each time a new enemy comes next to it"
+ability.line.inferno,"{0} magic damage to every enemy next to it, and the nearest one's cell burns for 3 s and sets enemies standing on it Burning; it casts at once each time a new enemy comes next to it"
 ability.meteor.name,Meteor
-ability.line.meteor,"{0} magic damage to the back-most enemy and every enemy next to it, at any range"
+ability.line.meteor,"{0} magic damage to the back-most enemy and every enemy next to it, at any range; the target's cell burns for 3 s and sets enemies standing on it Burning"
 ability.cinders.name,Cinders
-ability.line.cinders,"{0} magic damage to the back-most enemy and every enemy next to it, at any range; if the target falls, it casts once more"
+ability.line.cinders,"{0} magic damage to the back-most enemy and every enemy next to it, at any range; the target's cell burns for 3 s and sets enemies standing on it Burning; if the target falls, it casts once more"
 ability.tripwire.name,Tripwire
 ability.line.tripwire,"{0} physical damage and root the target for {1:0.#} s, and it casts at once when an enemy first reaches its back row"
 ability.bear_trap.name,Bear Trap
@@ -587,6 +587,9 @@ ability.effect.burn,"set them Burning: {0} magic damage every second for {1:0.#}
 ability.effect.drain_mana,empty their mana
 ability.effect.arc,arc for {0} magic damage to the nearest enemy in the next lane
 ability.effect.lifesteal,heal itself for {0}% of the damage dealt
+ability.effect.cleanse,"free each ally it heals of one stun, freeze, root or poison"
+ability.effect.burn_cell,"set the cell of its target on fire for {1:0.#} s: enemies standing on it start Burning"
+ability.effect.attack_speed,attack {0}% faster for {1:0.#} s for each enemy hit
 ability.shield_bash.name,Shield Bash
 ability.line.shield_bash,"stun the target for {0:0.#} s and push it {1} cell back, and it casts at once the first time an enemy comes next to it"
 ability.rallying_strike.name,Rallying Strike
@@ -596,9 +599,9 @@ ability.line.static_field,"{0} magic damage to every enemy in the target's lane,
 ability.chain_lance.name,Chain Lance
 ability.line.chain_lance,"{0} magic damage to every enemy in its own lane, at any range (with none there, in its target's lane), then it arcs for {1} magic damage from the last enemy hit to the nearest enemy in the next lane"
 ability.searing_ward.name,Searing Ward
-ability.line.searing_ward,"{0} magic damage to every enemy next to it, and set them Burning: {1} magic damage every second for 3 s; it casts at once the first time an enemy comes next to it"
+ability.line.searing_ward,"{0} magic damage to every enemy next to it, and set them Burning: {1} magic damage every second for 3 s; the nearest one's cell burns for 3 s and sets enemies standing on it Burning; it casts at once the first time an enemy comes next to it"
 ability.flush_out.name,Flush Out
-ability.line.flush_out,"{0} magic damage to the back-most enemy and every enemy next to it, at any range, and pull them {1} cell forward, out of their back line"
+ability.line.flush_out,"{0} magic damage to the back-most enemy and every enemy next to it, at any range, and pull them {1} cell forward, out of their back line; the target's new cell burns for 3 s and sets enemies standing on it Burning"
 ability.hamstring.name,Hamstring
 ability.line.hamstring,"{0} physical damage and root the target for {1:0.#} s, then chill it for {2:0.#} s once the root ends; it casts at once when an enemy first reaches its back row"
 ability.lane_sweep.name,Lane Sweep
@@ -626,9 +629,9 @@ ability.line.draining_bolt,"{0} magic damage, and poison the target: {1} magic d
 ability.blood_price.name,Blood Price
 ability.line.blood_price,"{0} magic damage, and it casts at once when an ally next to it falls and the first time it drops below half HP"
 ability.bloodletting.name,Bloodletting
-ability.line.bloodletting,"{0} physical damage to every enemy next to it, and it heals for {1}% of the damage dealt"
+ability.line.bloodletting,"{0} physical damage to every enemy next to it, it heals for {1}% of the damage dealt, and it attacks {2}% faster for 3 s for each enemy hit"
 ability.shove.name,Shove
-ability.line.shove,"{0} physical damage to every enemy in the target's row, and push them {1} cell back"
+ability.line.shove,"{0} physical damage to every enemy in the target's row, push them {1} cell back, and it attacks {2}% faster for 3 s for each enemy hit"
 ability.effect.mana_block,they gain no mana for {0:0.#} s
 ability.steadfast_line.name,Steadfast Line
 ability.line.steadfast_line,"shield itself and every ally in its row for {0}; while that shield holds, they can't be stunned or rooted"
@@ -639,9 +642,9 @@ ability.line.blinding_light,"shield 2 allies for {0}: the most-hurt ally in its 
 ability.cleansing_halo.name,Cleansing Halo
 ability.line.cleansing_halo,"shield the most-hurt ally and every ally next to it for {0}, and free them of stun, root, freeze and poison"
 ability.smite.name,Smite
-ability.line.smite,"heal the most-hurt ally and every ally next to it for {0}; healing past full HP also hits the enemy nearest that ally as magic damage"
+ability.line.smite,"heal the most-hurt ally and every ally next to it for {0}, and free each of them of one stun, freeze, root or poison; healing past full HP also hits the enemy nearest that ally as magic damage"
 ability.hold_on.name,Hold On
-ability.line.hold_on,"heal itself and every ally in its lane for {0}; for {1:0.#} s they can't drop below 1 HP"
+ability.line.hold_on,"heal itself and every ally in its lane for {0}, free each of them of one stun, freeze, root or poison; for {2:0.#} s they can't drop below 1 HP"
 ability.choking_fog.name,Choking Fog
 ability.line.choking_fog,"poison every enemy in the target's row: {0} magic damage every second for 4 s, and half healing; they gain no mana for {1:0.#} s"
 ability.snaring_saplings.name,Snaring Saplings
@@ -683,9 +686,9 @@ passive.silent_raid.line,"At the start of the fight it charges down the nearest 
 passive.battle_charge.name,Battle Charge
 passive.battle_charge.line,"At the start of the fight it charges down its own lane and stops before the first enemy there. When it charges, allies in its lane attack 30% faster for 4 s."
 passive.distract.name,Distract
-passive.distract.line,"Steals 1 gold with every killing blow it lands, and its first hit empties the target's mana and charms it for 1.5 s. Only your own Cutpurses pay you."
+passive.distract.line,"Steals 1 gold with every killing blow it lands, and its first hit empties the target's mana and charms it for 1.5 s. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 passive.cut_and_run.name,Cut and Run
-passive.cut_and_run.line,"Steals 1 gold with every killing blow it or an ally next to it lands, then is in Stealth for 1.5 s. Only your own Cutpurses pay you."
+passive.cut_and_run.line,"Steals 1 gold with every killing blow it or an ally next to it lands, then is in Stealth for 1.5 s. Each of its hits halves the target's mana gain for 3 s. Only your own Cutpurses pay you."
 passive.mana_cut.name,Mana Cut
 passive.mana_cut.line,"Deals double damage to a target that is attacking someone else, and a backstab halves the target's healing for 3 s and empties its mana."
 passive.edge_ambush.name,Edge Ambush

@@ -215,6 +215,9 @@ namespace Autobattler.Simulation
         /// <summary>The burn on the unit: it pulses every POISON_PULSE_TICKS for BURN_TICKS. Unlike poison it never cuts healing.</summary>
         public DamageOverTime Burn { get; } = new DamageOverTime(SimulationRules.BURN_TICKS, SimulationRules.POISON_PULSE_TICKS);
 
+        /// <summary>The percent faster a Cleave makes this unit attack while <see cref="StatusKind.CleaveSpeed"/> lasts; a new Cleave replaces it.</summary>
+        public int CleaveSpeedPercent { get; set; }
+
         /// <summary>True while a Raider is on its opening charge: it steps toward its stop cell instead of fighting.</summary>
         public bool IsCharging { get; private set; }
 
@@ -260,7 +263,7 @@ namespace Autobattler.Simulation
         public bool IsEnraged => HasOwnRage || (IsAlive && Hp > 0 && RageGiver != null && RageGiver.HasOwnRage);
 
         /// <summary>
-        /// Ticks between basic attacks at <paramref name="tick"/>: the geared base, sped up while hasted, slowed while chilled, sped
+        /// Ticks between basic attacks at <paramref name="tick"/>: the geared base, sped up while hasted or by a Cleave, slowed while chilled, sped
         /// up during a speed burst, then halved while enraged.
         /// </summary>
         public int AttackIntervalAt(int tick)
@@ -269,6 +272,11 @@ namespace Autobattler.Simulation
             if (Status.IsActive(StatusKind.Haste, tick))
             {
                 interval = interval * 100 / (100 + SimulationRules.HASTE_PERCENT);
+            }
+
+            if (Status.IsActive(StatusKind.CleaveSpeed, tick))
+            {
+                interval = interval * 100 / (100 + CleaveSpeedPercent);
             }
 
             if (Status.IsActive(StatusKind.Chill, tick))
@@ -314,12 +322,12 @@ namespace Autobattler.Simulation
             return gear.RaiseByPercent(ScaleByRank(rankOneAmount), GearStat.MovePower);
         }
 
-        /// <summary>Gains mana up to the bar's size; a mana-blocked unit gains none.</summary>
+        /// <summary>Gains mana up to the bar's size; a mana-blocked unit gains none, and a mana-slowed one gains half (see <see cref="SimulationRules.SlowedMana"/>).</summary>
         public void GainMana(int amount, int tick)
         {
             if (!Status.IsActive(StatusKind.ManaBlock, tick))
             {
-                AddMana(amount);
+                AddMana(Status.IsActive(StatusKind.ManaSlow, tick) ? SimulationRules.SlowedMana(amount) : amount);
             }
         }
 
@@ -413,10 +421,13 @@ namespace Autobattler.Simulation
             Mana = 0;
         }
 
-        /// <summary>Fills the mana so it casts at its next action. Nothing happens to a unit with no ability or no mana bar, or a mana-blocked one.</summary>
+        /// <summary>Fills the mana so it casts at its next action. Nothing happens to a unit with no ability or no mana bar, or a mana-blocked one; a mana slow does not halve a full fill.</summary>
         public void FillMana(int tick)
         {
-            GainMana(Definition.MaxMana, tick);
+            if (!Status.IsActive(StatusKind.ManaBlock, tick))
+            {
+                AddMana(Definition.MaxMana);
+            }
         }
 
         public void MarkDead()

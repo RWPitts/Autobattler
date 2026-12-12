@@ -14,6 +14,9 @@ namespace Autobattler.Simulation
         private readonly BattleGrid grid;
         private readonly PendingEffects effects;
 
+        /// <summary>The enemies the damage effects of the cast being executed reached, each once (what a Cleave counts).</summary>
+        private readonly List<BattleUnit> damaged = new List<BattleUnit>();
+
         /// <summary>The power of the cast being executed, in percent: 100, or a Twin Cast's second firing.</summary>
         private int powerPercent = 100;
 
@@ -86,6 +89,7 @@ namespace Autobattler.Simulation
         public void Execute(BattleUnit caster, UnitIntent intent)
         {
             BattleUnit target = intent.Target;
+            damaged.Clear();
             state.Emit(BattleEvent.Cast(state.Tick, caster.Id, target.Id));
             bool isSecondFiring = TwinCast.TakeSecondFiring(caster);
             powerPercent = isSecondFiring ? SimulationRules.TWIN_CAST_POWER_PERCENT : 100;
@@ -173,6 +177,23 @@ namespace Autobattler.Simulation
                     case AbilityEffectKind.ManaBlock:
                         AddStatus(caster, target, effect, StatusKind.ManaBlock);
                         break;
+                    case AbilityEffectKind.Cleanse:
+                        foreach (BattleUnit ally in AlliesReached(caster, target, effect))
+                        {
+                            effects.AddCleanse(caster, ally);
+                        }
+
+                        break;
+                    case AbilityEffectKind.BurnCell:
+                        LightCell(caster, target);
+                        break;
+                    case AbilityEffectKind.AttackSpeedPerHit:
+                        if (damaged.Count > 0)
+                        {
+                            effects.AddStatus(caster, caster, StatusKind.CleaveSpeed, SimulationRules.CLEAVE_SPEED_TICKS, percent: Powered(effect.Amount * damaged.Count));
+                        }
+
+                        break;
                 }
             }
 
@@ -201,6 +222,45 @@ namespace Autobattler.Simulation
             }
 
             return percent;
+        }
+
+        /// <summary>
+        /// Sets a cell on fire: the target's, or for a Self move the cell of the enemy nearest the caster among those its burst reaches. The
+        /// burn is the usual one, at the cast's power.
+        /// </summary>
+        private void LightCell(BattleUnit caster, BattleUnit target)
+        {
+            BattleUnit burned = caster.Ability.Targeting == AbilityTargeting.Self ? NearestEnemyInBurst(caster) : target;
+            if (burned != null)
+            {
+                effects.AddCellFire(caster, burned, Powered(caster.ScaleByRank(TraitRules.EMBERBORN_BURN_PER_PULSE)));
+            }
+        }
+
+        /// <summary>The enemy nearest the caster among those its area effects reach, the lowest id on ties; null when none is reached.</summary>
+        private BattleUnit NearestEnemyInBurst(BattleUnit caster)
+        {
+            BattleUnit nearest = null;
+            int nearestDistance = int.MaxValue;
+            foreach (AbilityEffect effect in caster.Ability.Effects)
+            {
+                if (!AbilityDefinition.HitsArea(effect))
+                {
+                    continue;
+                }
+
+                foreach (BattleUnit unit in EnemiesHit(caster, caster, effect))
+                {
+                    int distance = BattleGrid.Distance(caster.Cell, unit.Cell);
+                    if (nearest == null || distance < nearestDistance || (distance == nearestDistance && unit.Id < nearest.Id))
+                    {
+                        nearest = unit;
+                        nearestDistance = distance;
+                    }
+                }
+            }
+
+            return nearest;
         }
 
         /// <summary>Pushes (or pulls) every unit the effect reaches; the one farthest along the push moves first, so a stacked lane moves together.</summary>
@@ -372,6 +432,11 @@ namespace Autobattler.Simulation
             foreach (BattleUnit unit in UnitsReached(caster, target, effect))
             {
                 effects.AddDamage(caster, unit, damage, effect.DamageType, false, lifestealPercent: lifesteal);
+                if (!damaged.Contains(unit))
+                {
+                    damaged.Add(unit);
+                }
+
                 if (last == null || BattleGrid.Distance(caster.Cell, unit.Cell) > BattleGrid.Distance(caster.Cell, last.Cell))
                 {
                     last = unit;
