@@ -5,7 +5,7 @@ using static Autobattler.Simulation.Tests.TraitUnits;
 
 namespace Autobattler.Simulation.Tests
 {
-    /// <summary>Paladin: Paladins start the fight with a shield; (3) the ally directly behind each Paladin does too.</summary>
+    /// <summary>Paladin: every Paladin starts the fight with a shield; from level 11 the ally directly behind it does too.</summary>
     public class PaladinTests
     {
         private const int SHIELD = TestUnits.BIG_HP * TraitRules.PALADIN_SHIELD_PERCENT / 100;
@@ -28,11 +28,11 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void TwoPaladinsStartTheFightWithAShield()
+        public void APaladinAloneStartsTheFightWithAShield()
         {
-            BattleResult result = FightWith(ClassTeam(ClassIds.PALADIN, 1, Place(Paladin("Knight"), 3, 1)));
+            BattleResult result = FightWith(TeamOf(Place(Paladin("Knight"), 3, 1)));
 
-            BattleEvent shield = EventsOf(result, BattleEventType.ShieldApplied, 0).First();
+            BattleEvent shield = EventsOf(result, BattleEventType.ShieldApplied, 0).Single();
 
             Assert.That(shield.Tick, Is.EqualTo(0));
             Assert.That(shield.Amount, Is.EqualTo(SHIELD));
@@ -40,23 +40,43 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void OnePaladinStartsWithoutAShield()
+        public void TwoPaladinsEachShieldThemselves()
         {
-            BattleResult result = FightWith(TeamOf(Place(Paladin("Knight"), 3, 1)));
+            BattleResult result = FightWith(TeamOf(Place(Paladin("Knight"), 3, 1), Place(Paladin("Guard"), 4, 1)));
+
+            Assert.That(EventsOf(result, BattleEventType.ShieldApplied, 0).Single().OtherUnitId, Is.EqualTo(0));
+            Assert.That(EventsOf(result, BattleEventType.ShieldApplied, 1).Single().OtherUnitId, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AnEnemyTeamPaladinHasTheRule()
+        {
+            BattleResult result = Fight(TeamOf(Place(Idle("Foe"), 3, 0)), TeamOf(Place(Paladin("Knight"), 3, 4)));
+
+            BattleEvent shield = EventsOf(result, BattleEventType.ShieldApplied, 1).Single();
+
+            Assert.That(shield.Amount, Is.EqualTo(SHIELD));
+            Assert.That(shield.OtherUnitId, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AUnitOfAnotherClassStartsWithoutAShield()
+        {
+            BattleResult result = FightWith(TeamOf(Place(Squire("Squire"), 3, 1)));
 
             Assert.That(EventsOf(result, BattleEventType.ShieldApplied), Is.Empty);
         }
 
         /// <summary>A Paladin (id 0) with a squire behind it (id 1) and a page diagonally behind it (id 2).</summary>
-        private static BattleResult SquireBehind(int fillers)
+        private static BattleResult SquireBehind(int paladinLevel)
         {
-            return FightWith(ClassTeam(ClassIds.PALADIN, fillers, Place(Paladin("Knight"), 3, 1), Place(Squire("Squire"), 3, 0), Place(Squire("Page"), 4, 0)));
+            return FightWith(TeamOf(Place(Paladin("Knight"), 3, 1, paladinLevel), Place(Squire("Squire"), 3, 0), Place(Squire("Page"), 4, 0)));
         }
 
         [Test]
-        public void ThreePaladinsAlsoShieldTheAllyDirectlyBehindEach()
+        public void ALevelElevenPaladinAlsoShieldsTheAllyDirectlyBehindIt()
         {
-            BattleResult result = SquireBehind(2);
+            BattleResult result = SquireBehind(UPGRADE_LEVEL);
 
             BattleEvent shield = EventsOf(result, BattleEventType.ShieldApplied, 1).Single();
 
@@ -67,9 +87,9 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void TwoPaladinsDoNotShieldTheAllyBehind()
+        public void ALevelTenPaladinShieldsOnlyItself()
         {
-            BattleResult result = SquireBehind(1);
+            BattleResult result = SquireBehind(LEVEL_BELOW_UPGRADE);
 
             Assert.That(EventsOf(result, BattleEventType.ShieldApplied, 0), Is.Not.Empty);
             Assert.That(EventsOf(result, BattleEventType.ShieldApplied, 1), Is.Empty);
@@ -78,8 +98,7 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void ATeamBPaladinShieldsTheAllyOneRowNearerItsOwnBackEdge()
         {
-            TeamSetup teamB = TeamOf(Place(Paladin("Knight"), 3, 4), Place(Squire("Squire"), 3, 5), Place(Squire("Scout"), 3, 3),
-                Place(Paladin("Guard"), 0, 3), Place(Paladin("Warden"), 1, 3));
+            TeamSetup teamB = TeamOf(Place(Paladin("Knight"), 3, 4, UPGRADE_LEVEL), Place(Squire("Squire"), 3, 5), Place(Squire("Scout"), 3, 3));
 
             BattleResult result = Fight(TeamOf(Place(Idle("Foe"), 3, 0)), teamB);
 

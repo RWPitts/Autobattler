@@ -4,11 +4,11 @@ namespace Autobattler.Simulation
 {
     /// <summary>
     /// The rank 1 stats of one kind of unit. Intervals and cooldowns are in ticks, armor and magic resist reduce
-    /// damage as damage * 100 / (100 + resist), and classId and origin name the unit's traits (see <see cref="TraitCounts"/>).
+    /// damage as damage * 100 / (100 + resist), and classId names the unit's class rule and origin its origin trait (see <see cref="TraitCounts"/>).
     /// </summary>
     public sealed class UnitDefinition
     {
-        /// <summary>The class id of a unit with no class: it counts toward no class trait.</summary>
+        /// <summary>The class id of a unit with no class: it has no class rule.</summary>
         public const int NO_CLASS = -1;
 
         public UnitDefinition(
@@ -85,7 +85,7 @@ namespace Autobattler.Simulation
         /// <summary>Mana needed to cast. A unit without an ability never gathers mana.</summary>
         public int MaxMana { get; }
 
-        /// <summary>The unit's class for the class traits, or <see cref="NO_CLASS"/>.</summary>
+        /// <summary>The unit's class for its class rule, or <see cref="NO_CLASS"/>.</summary>
         public int ClassId { get; }
 
         public UnitOrigin Origin { get; }

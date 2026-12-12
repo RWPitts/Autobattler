@@ -51,12 +51,18 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Whether the unit has the class (see <see cref="ClassIds"/>) and its team reaches the breakpoint. A unit grown in the fight
-        /// never counts toward a class and never gets its effect, even with a class of its own (a treant is a Druid).
+        /// Whether the unit has the class's rule (see <see cref="ClassIds"/>): every unit of the class has it, on both teams, each for
+        /// itself. A unit grown in the fight never has one, even with a class of its own (a treant is a Druid). A Dominated unit keeps it.
         /// </summary>
-        public bool HasClassTrait(BattleUnit unit, int classId, int breakpoint)
+        public bool HasClassRule(BattleUnit unit, int classId)
         {
-            return unit.Summoner == null && unit.Definition.ClassId == classId && TraitsOf(unit.Team).HasClass(classId, breakpoint);
+            return unit.Summoner == null && unit.Definition.ClassId == classId;
+        }
+
+        /// <summary>Whether the unit has the class's upgrade: the rule, and a level of <see cref="TraitRules.CLASS_UPGRADE_LEVEL"/> or more.</summary>
+        public bool HasClassUpgrade(BattleUnit unit, int classId)
+        {
+            return HasClassRule(unit, classId) && unit.Rank >= TraitRules.CLASS_UPGRADE_LEVEL;
         }
 
         /// <summary>Whether any unit placed before the fight has the capstone, so a capstone no unit has costs nothing to check.</summary>

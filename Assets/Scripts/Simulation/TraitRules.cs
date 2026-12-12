@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The tuning numbers of the traits (see <see cref="TraitCounts"/>): the breakpoints, the origin effects and the class effects. Placeholders
+    /// The tuning numbers of the traits (see <see cref="TraitCounts"/>): the origin breakpoints, the origin effects and the class rules and upgrades. Placeholders
     /// until the QA balance pass. Times are in ticks (20 a second).
     /// </summary>
     public static class TraitRules
@@ -12,11 +12,8 @@ namespace Autobattler.Simulation
         /// <summary>An origin's second breakpoint. Its effect adds to the first one's.</summary>
         public const int ORIGIN_FULL = 4;
 
-        /// <summary>A class's first breakpoint: this many different units of it on the board.</summary>
-        public const int CLASS_SMALL = 2;
-
-        /// <summary>A class's second breakpoint. Its effect adds to the first one's.</summary>
-        public const int CLASS_FULL = 3;
+        /// <summary>A unit's class upgrade switches on at this level (its rank in the simulation).</summary>
+        public const int CLASS_UPGRADE_LEVEL = 11;
 
         /// <summary>Radiant: the aura heals every this many ticks (once a second), the first pulse on this tick.</summary>
         public const int RADIANT_PULSE_TICKS = 20;
@@ -69,40 +66,40 @@ namespace Autobattler.Simulation
         /// <summary>Hollow (4): below half HP, a Hollow unit takes this percent less damage from hits.</summary>
         public const int HOLLOW_VEIL_PERCENT = 25;
 
-        /// <summary>Paladin (2): each Paladin starts the fight with a shield of this percent of its max HP; (3) the ally behind it gets one of its own max HP too.</summary>
+        /// <summary>Paladin rule: each Paladin starts the fight with a shield of this percent of its max HP; upgrade: the ally behind it gets one of its own max HP too.</summary>
         public const int PALADIN_SHIELD_PERCENT = 15;
 
-        /// <summary>Druid (2): the thornbush a fallen Druid leaves has this percent of the Druid's rank 1 max HP, scaled by the Druid's rank.</summary>
+        /// <summary>Druid rule: the thornbush a fallen Druid leaves has this percent of the Druid's rank 1 max HP, scaled by the Druid's rank.</summary>
         public const int DRUID_THORNBUSH_HP_PERCENT = 40;
 
-        /// <summary>Druid (3): the thornbush's Thorns return this much damage per melee hit at rank 1, scaled by rank.</summary>
+        /// <summary>Druid upgrade: the thornbush's Thorns return this much damage per melee hit at rank 1, scaled by rank.</summary>
         public const int DRUID_THORNBUSH_THORNS = 20;
 
-        /// <summary>Wizard (2): each Wizard starts the fight with this much mana, on top of any gear's.</summary>
+        /// <summary>Wizard rule: each Wizard starts the fight with this much mana, on top of any gear's.</summary>
         public const int WIZARD_START_MANA = 30;
 
-        /// <summary>Wizard (3): when a Wizard casts, every other Wizard on its team gains this much mana.</summary>
+        /// <summary>Wizard upgrade: when a Wizard casts, the nearest ally with a mana bar gains this much mana.</summary>
         public const int WIZARD_SHARE_MANA = 15;
 
-        /// <summary>Ranger (2): a Ranger's hits deal this percent more per cell of distance beyond 1.</summary>
+        /// <summary>Ranger rule: a Ranger's hits deal this percent more per cell of distance beyond 1.</summary>
         public const int RANGER_DAMAGE_PER_CELL_PERCENT = 10;
 
-        /// <summary>Ranger (3): Rangers reach this many cells farther.</summary>
+        /// <summary>Ranger upgrade: a Ranger reaches this many cells farther.</summary>
         public const int RANGER_BONUS_RANGE = 1;
 
-        /// <summary>Warlock (2): a Warlock's cast Curses its enemy target this long (4 seconds).</summary>
+        /// <summary>Warlock rule: a Warlock's cast Curses its enemy target this long (4 seconds).</summary>
         public const int WARLOCK_CURSE_TICKS = 80;
 
         /// <summary>A Cursed unit takes this percent more damage from hits.</summary>
         public const int CURSE_DAMAGE_PERCENT = 20;
 
-        /// <summary>Barbarian (2): a Barbarian's hits deal this percent more per living enemy next to it; (3) hits on it deal this percent less per one.</summary>
+        /// <summary>Barbarian rule: a Barbarian's hits deal this percent more per living enemy next to it; upgrade: hits on it deal this percent less per one.</summary>
         public const int BARBARIAN_PER_ENEMY_PERCENT = 10;
 
         /// <summary>Barbarian: at most this many enemies next to it count.</summary>
         public const int BARBARIAN_MAX_ENEMIES = 3;
 
-        /// <summary>Rogue (3): after a killing blow a Rogue is Stealthed this long (1.5 seconds): no enemy targets it.</summary>
+        /// <summary>Rogue upgrade: after a killing blow a Rogue is Stealthed this long (1.5 seconds): no enemy targets it.</summary>
         public const int ROGUE_STEALTH_TICKS = 30;
     }
 }

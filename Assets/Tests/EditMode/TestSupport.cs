@@ -54,8 +54,8 @@ namespace Autobattler.Simulation.Tests
         }
 
         /// <summary>
-        /// The id of the mirror unit: team A's placed units and team B's swap places; a grown unit (a treant) maps to the one the mirror summoner
-        /// grew on the same tick.
+        /// The id of the mirror unit: team A's placed units and team B's swap places; a grown unit (a treant or a thornbush) maps to the one of the
+        /// same kind the mirror summoner grew on the same tick.
         /// </summary>
         public static int MirrorUnitId(BattleResult result, int id, int teamSize)
         {
@@ -71,7 +71,8 @@ namespace Autobattler.Simulation.Tests
 
             BattleEvent grown = result.Events.First(e => e.Type == BattleEventType.Summoned && e.UnitId == id);
             int mirrorSummoner = MirrorUnitId(result, grown.OtherUnitId, teamSize);
-            return result.Events.First(e => e.Type == BattleEventType.Summoned && e.Tick == grown.Tick && e.OtherUnitId == mirrorSummoner).UnitId;
+            return result.Events.First(e => e.Type == BattleEventType.Summoned && e.Tick == grown.Tick && e.OtherUnitId == mirrorSummoner
+                && e.IsThornbush == grown.IsThornbush).UnitId;
         }
 
         public static List<BattleEvent> EventsOf(BattleResult result, BattleEventType type, int unitId = ANY_UNIT)

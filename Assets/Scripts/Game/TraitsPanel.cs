@@ -1,14 +1,15 @@
 using System.Collections.Generic;
 using System.Text;
+using Autobattler.Simulation;
 using UnityEngine.UIElements;
 
 namespace Autobattler
 {
     /// <summary>
-    /// The traits strip above the board on the prep screen (Prep.uxml's traits-panel): one chip per trait on the board
-    /// with its colour, name (shortened with "..." when the strip is full), count and its next breakpoint (the top one,
-    /// gold, once all are reached), in one row, or in two rows of a smaller size when there are more than 5 traits, and the hover box under the chip under the pointer, which lists every breakpoint.
-    /// When a trait reaches a new breakpoint after a prep change, its chip swells, its breakpoint pops and glows, and a
+    /// The traits strip above the board on the prep screen (Prep.uxml's traits-panel): one chip per origin on the board
+    /// with its name (shortened with "..." when the strip is full), count and its next breakpoint (the top one,
+    /// gold, once all are reached), in one row, or in two rows of a smaller size when there are more than 5 origins, and the hover box under the chip under the pointer, which lists every breakpoint.
+    /// Classes are not on the strip: each unit has its class's rule itself. When an origin reaches a new breakpoint after a prep change, its chip swells, its breakpoint pops and glows, and a
     /// chime plays.
     /// </summary>
     public sealed class TraitsPanel
@@ -19,8 +20,6 @@ namespace Autobattler
         private const string ROW_CLASS = "trait-row";
         private const string ROW_DIM_CLASS = "trait-row--dim";
         private const string SWATCH_CLASS = "trait-row__swatch";
-        private const string ORIGIN_SWATCH_CLASS = "trait-row__swatch--origin";
-        private const string CLASS_BAND_CLASS = "class-band";
         private const string NAME_CLASS = "trait-row__name";
         private const string COUNT_CLASS = "trait-row__count";
         private const string CHIPS_CLASS = "trait-row__chips";
@@ -40,8 +39,8 @@ namespace Autobattler
         private readonly TraitHoverBox hoverBox;
         private readonly SoundPlayer sounds;
         private readonly TraitFeedbackSettings settings;
-        private readonly Dictionary<Trait, int> lastReached = new Dictionary<Trait, int>();
-        private readonly Dictionary<Trait, (TraitRow Data, VisualElement Row)> shownRows = new Dictionary<Trait, (TraitRow, VisualElement)>();
+        private readonly Dictionary<UnitOrigin, int> lastReached = new Dictionary<UnitOrigin, int>();
+        private readonly Dictionary<UnitOrigin, (TraitRow Data, VisualElement Row)> shownRows = new Dictionary<UnitOrigin, (TraitRow, VisualElement)>();
         private string shownSignature;
         private bool primed;
 
@@ -66,7 +65,7 @@ namespace Autobattler
             hoverBox.Hide();
         }
 
-        /// <summary>Draws the rows; with <paramref name="celebrate"/>, a trait that reached a new breakpoint since the last draw swells and chimes.</summary>
+        /// <summary>Draws the rows; with <paramref name="celebrate"/>, an origin that reached a new breakpoint since the last draw swells and chimes.</summary>
         public void Refresh(IReadOnlyList<TraitRow> rows, bool celebrate)
         {
             string signature = SignatureOf(rows);
@@ -81,10 +80,10 @@ namespace Autobattler
             bool celebrated = false;
             foreach (TraitRow row in rows)
             {
-                lastReached.TryGetValue(row.Trait, out int before);
+                lastReached.TryGetValue(row.Origin, out int before);
                 if (primed && celebrate && row.ReachedCount > before)
                 {
-                    Celebrate(shownRows[row.Trait].Row);
+                    Celebrate(shownRows[row.Origin].Row);
                     celebrated = true;
                 }
             }
@@ -97,7 +96,7 @@ namespace Autobattler
             lastReached.Clear();
             foreach (TraitRow row in rows)
             {
-                lastReached[row.Trait] = row.ReachedCount;
+                lastReached[row.Origin] = row.ReachedCount;
             }
 
             primed = true;
@@ -124,7 +123,7 @@ namespace Autobattler
                 TraitRow data = rows[i];
                 VisualElement row = BuildRow(data);
                 line.Add(row);
-                shownRows[data.Trait] = (data, row);
+                shownRows[data.Origin] = (data, row);
             }
 
             panel.style.display = rows.Count > 0 ? DisplayStyle.Flex : DisplayStyle.None;
@@ -138,24 +137,14 @@ namespace Autobattler
 
             var swatch = new VisualElement { pickingMode = PickingMode.Ignore };
             swatch.AddToClassList(SWATCH_CLASS);
-            if (data.Trait.IsClass)
-            {
-                swatch.AddToClassList(CLASS_BAND_CLASS);
-                ClassBand.Show(row, data.Trait.Class);
-            }
-            else
-            {
-                swatch.AddToClassList(ORIGIN_SWATCH_CLASS);
-            }
-
             row.Add(swatch);
-            row.Add(NewLabel(TraitText.NameOf(data.Trait), NAME_CLASS));
+            row.Add(NewLabel(TraitText.NameOf(data.Origin), NAME_CLASS));
             row.Add(NewLabel(data.Count.ToString(), COUNT_CLASS));
 
             var chips = new VisualElement { pickingMode = PickingMode.Ignore };
             chips.AddToClassList(CHIPS_CLASS);
             int shown = NextBreakpoint(data);
-            Label chip = NewLabel(data.Trait.Breakpoint(shown).ToString(), CHIP_CLASS);
+            Label chip = NewLabel(TraitList.BreakpointOf(shown).ToString(), CHIP_CLASS);
             chip.AddToClassList(chipStateClasses[data.States[shown]]);
             chips.Add(chip);
             row.Add(chips);
@@ -164,7 +153,7 @@ namespace Autobattler
             return row;
         }
 
-        /// <summary>The breakpoint a trait's chip shows: the first one not reached yet, or the top one once all are reached.</summary>
+        /// <summary>The breakpoint an origin's chip shows: the first one not reached yet, or the top one once all are reached.</summary>
         private static int NextBreakpoint(TraitRow data)
         {
             for (int i = 0; i < data.States.Count; i++)
@@ -187,7 +176,7 @@ namespace Autobattler
             PanelTween.Run(chip, settings.ChipGlowSeconds, _ => { }, () => chip.RemoveFromClassList(CHIP_GLOW_CLASS));
         }
 
-        /// <summary>The rows were redrawn under the pointer: the box follows its trait's new row, or hides when the trait left the board.</summary>
+        /// <summary>The rows were redrawn under the pointer: the box follows its origin's new row, or hides when the origin left the board.</summary>
         private void RefreshHover()
         {
             if (!hoverBox.Shown.HasValue)
@@ -217,7 +206,7 @@ namespace Autobattler
             var text = new StringBuilder();
             foreach (TraitRow row in rows)
             {
-                text.Append(row.Trait).Append(':').Append(row.Count);
+                text.Append(row.Origin).Append(':').Append(row.Count);
                 foreach (BreakpointState state in row.States)
                 {
                     text.Append(',').Append((int)state);

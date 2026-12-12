@@ -1,9 +1,9 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Druid (2): a Druid that falls leaves a thornbush on its own cell, if the cell is free: a blocker with part of the Druid's
-    /// max HP that never moves, attacks or gains mana, but can be hit and keeps its team in the fight like a treant. (3): the
-    /// thornbush has Thorns. The thornbush has no class, origin or ability.
+    /// Druid rule: a Druid that falls leaves a thornbush on its own cell, if the cell is free: a blocker with part of the Druid's
+    /// max HP that never moves, attacks or gains mana, but can be hit and keeps its team in the fight like a treant. Upgrade: the
+    /// thornbush has Thorns. The thornbush has no class, origin or ability. A unit grown in the fight (a treant) has no class rule.
     /// </summary>
     internal static class DruidThornbush
     {
@@ -11,20 +11,19 @@ namespace Autobattler.Simulation
         public const string NAME = "unit.thornbush.name";
 
         /// <summary>
-        /// A unit has just fallen and left the board: a Druid with the trait grows its thornbush at once, and so does a Regrowth Druid
-        /// without it, which then waits on the thornbush (see <see cref="Regrowth"/>).
+        /// A unit has just fallen and left the board: a Druid grows its thornbush at once, and a Regrowth Druid that hasn't used it yet
+        /// then waits on the thornbush (see <see cref="Regrowth"/>).
         /// </summary>
         public static void OnFallen(BattleState state, BattleUnit fallen)
         {
-            bool regrows = Regrowth.IsReady(fallen);
-            if ((!regrows && !state.HasClassTrait(fallen, ClassIds.DRUID, TraitRules.CLASS_SMALL)) || !state.Grid.IsFree(fallen.Cell))
+            if (!state.HasClassRule(fallen, ClassIds.DRUID) || !state.Grid.IsFree(fallen.Cell))
             {
                 return;
             }
 
-            bool hasThorns = state.HasClassTrait(fallen, ClassIds.DRUID, TraitRules.CLASS_FULL);
+            bool hasThorns = state.HasClassUpgrade(fallen, ClassIds.DRUID);
             BattleUnit thornbush = state.AddSummoned(fallen, Thornbush(fallen.Definition, hasThorns), fallen.Cell, isThornbush: true);
-            if (regrows)
+            if (Regrowth.IsReady(fallen))
             {
                 Regrowth.Plant(state, fallen, thornbush);
             }

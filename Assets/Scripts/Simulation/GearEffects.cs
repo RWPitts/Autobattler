@@ -121,14 +121,17 @@ namespace Autobattler.Simulation
             }
         }
 
-        /// <summary>The living ally nearest the wearer (Chebyshev distance), ties to the lowest id; null with none.</summary>
-        private static BattleUnit NearestAlly(BattleState state, BattleUnit wearer)
+        /// <summary>
+        /// The living ally nearest the wearer (Chebyshev distance), ties to the lowest id; null with none. With
+        /// <paramref name="needsManaBar"/>, allies without a mana bar are skipped.
+        /// </summary>
+        internal static BattleUnit NearestAlly(BattleState state, BattleUnit wearer, bool needsManaBar = false)
         {
             BattleUnit nearest = null;
             int nearestDistance = int.MaxValue;
             foreach (BattleUnit unit in state.Units)
             {
-                if (unit == wearer || unit.Team != wearer.Team || !GearTriggers.IsUp(unit))
+                if (unit == wearer || unit.Team != wearer.Team || !GearTriggers.IsUp(unit) || (needsManaBar && !unit.HasManaBar))
                 {
                     continue;
                 }

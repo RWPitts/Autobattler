@@ -1,27 +1,27 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Warlock (2): a Warlock's cast Curses its enemy target: it takes more damage from hits (see <see cref="ClassDamage"/>), and
-    /// remembers its curser. (3): a Cursed unit that falls passes a fresh Curse from the same curser to the nearest living unit of
+    /// Warlock rule: a Warlock's cast Curses its enemy target: it takes more damage from hits (see <see cref="ClassDamage"/>), and
+    /// remembers its curser. Upgrade: a Cursed unit that falls passes a fresh Curse from the same curser to the nearest living unit of
     /// its team (ties to the lowest id). Curses land with the statuses: the cast's this tick, a passed one the next.
     /// </summary>
     internal static class WarlockCurse
     {
-        /// <summary>The caster has just cast on <paramref name="target"/>: a Warlock with the trait, or with Curse Link, Curses its enemy target.</summary>
+        /// <summary>The caster has just cast on <paramref name="target"/>: a Warlock Curses its enemy target.</summary>
         public static void OnCast(BattleState state, PendingEffects pending, BattleUnit caster, BattleUnit target)
         {
-            if (target != null && target.Team != caster.Team && (state.HasClassTrait(caster, ClassIds.WARLOCK, TraitRules.CLASS_SMALL) || CurseLink.Has(caster)))
+            if (target != null && target.Team != caster.Team && state.HasClassRule(caster, ClassIds.WARLOCK))
             {
                 pending.AddStatus(caster, target, StatusKind.Curse, TraitRules.WARLOCK_CURSE_TICKS);
             }
         }
 
-        /// <summary>A unit has just fallen: a Curse on it from a Warlock with Warlock (3) moves to its nearest living ally.</summary>
+        /// <summary>A unit has just fallen: a Curse on it from a Warlock with the upgrade moves to its nearest living ally.</summary>
         public static void OnFallen(BattleState state, PendingEffects pending, BattleUnit fallen)
         {
             BattleUnit curser = fallen.Curser;
             if (curser == null || !fallen.Status.IsActive(StatusKind.Curse, state.Tick)
-                || !state.HasClassTrait(curser, ClassIds.WARLOCK, TraitRules.CLASS_FULL))
+                || !state.HasClassUpgrade(curser, ClassIds.WARLOCK))
             {
                 return;
             }

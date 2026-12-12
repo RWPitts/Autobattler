@@ -6,8 +6,8 @@ using NUnit.Framework;
 namespace Autobattler.Tests
 {
     /// <summary>
-    /// Checks the traits' words: every trait has a name and a line per breakpoint in Text.csv whose placeholders take
-    /// its numbers, the panel's own texts exist, and the unit card shows origin and class (only the class without an origin).
+    /// Checks the origins' words: every origin has a name and a line per breakpoint in Text.csv whose placeholders take
+    /// its numbers, the panel's own texts exist, classes have no breakpoint lines, and the unit card shows origin and class (only the class without an origin).
     /// </summary>
     public class TraitTextTests
     {
@@ -22,16 +22,16 @@ namespace Autobattler.Tests
         }
 
         [Test]
-        public void EveryTraitHasANameAndALinePerBreakpoint()
+        public void EveryOriginHasANameAndALinePerBreakpoint()
         {
-            foreach (Trait trait in TraitList.AllTraits)
+            foreach (UnitOrigin origin in TraitList.AllOrigins)
             {
-                AssertHasText(TraitText.NameKeyOf(trait));
-                for (int i = 0; i < Trait.BREAKPOINT_COUNT; i++)
+                AssertHasText(TraitText.NameKeyOf(origin));
+                for (int i = 0; i < TraitList.BREAKPOINT_COUNT; i++)
                 {
-                    AssertHasText(TraitText.BreakpointKeyOf(trait, i));
-                    string line = TraitText.BreakpointLine(trait, i, English);
-                    StringAssert.DoesNotContain("{", line, "Unfilled placeholder in " + TraitText.BreakpointKeyOf(trait, i));
+                    AssertHasText(TraitText.BreakpointKeyOf(origin, i));
+                    string line = TraitText.BreakpointLine(origin, i, English);
+                    StringAssert.DoesNotContain("{", line, "Unfilled placeholder in " + TraitText.BreakpointKeyOf(origin, i));
                 }
             }
         }
@@ -39,9 +39,19 @@ namespace Autobattler.Tests
         [Test]
         public void TheBreakpointNumbersComeFromTheRules()
         {
-            StringAssert.Contains(TraitRules.WIZARD_START_MANA.ToString(), TraitText.BreakpointLine(Trait.Of(UnitClass.Wizard), 0, English));
             string freezeSeconds = (TraitRules.FROSTBORN_FREEZE_TICKS / (float)SimulationRules.TICKS_PER_SECOND).ToString(System.Globalization.CultureInfo.InvariantCulture);
-            StringAssert.Contains(freezeSeconds, TraitText.BreakpointLine(Trait.Of(UnitOrigin.Frostborn), 1, English));
+            StringAssert.Contains(freezeSeconds, TraitText.BreakpointLine(UnitOrigin.Frostborn, 1, English));
+            StringAssert.Contains(TraitRules.EMBERBORN_BURN_PER_PULSE.ToString(), TraitText.BreakpointLine(UnitOrigin.Emberborn, 0, English));
+        }
+
+        [Test]
+        public void ClassesHaveNoBreakpointLines()
+        {
+            foreach (string name in new[] { "paladin", "cleric", "druid", "wizard", "ranger", "warlock", "barbarian", "rogue" })
+            {
+                Assert.IsTrue(table.Get("trait." + name + ".small", "en").StartsWith("#"), name + " small line is gone");
+                Assert.IsTrue(table.Get("trait." + name + ".full", "en").StartsWith("#"), name + " full line is gone");
+            }
         }
 
         [Test]

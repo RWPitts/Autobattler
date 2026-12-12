@@ -6,41 +6,41 @@ using Autobattler.Simulation;
 namespace Autobattler
 {
     /// <summary>
-    /// The words of the traits: a trait's name, each breakpoint's effect line and the unit card's origin and class line.
-    /// The effect lines are in Text.csv under <c>trait.&lt;name&gt;.small</c> and <c>trait.&lt;name&gt;.full</c>; their
-    /// numbers come from <see cref="TraitRules"/>, filled in through the lines' placeholders.
+    /// The words of the origins: an origin's name, each breakpoint's effect line and the unit card's origin and class line.
+    /// The effect lines are in Text.csv under <c>trait.&lt;origin&gt;.small</c> and <c>trait.&lt;origin&gt;.full</c>; their
+    /// numbers come from <see cref="TraitRules"/>, filled in through the lines' placeholders. Classes have no breakpoint lines.
     /// </summary>
     public static class TraitText
     {
         private static readonly Dictionary<string, object[]> numbers = BuildNumbers();
 
-        /// <summary>The name text key of a trait: <c>class.paladin</c> or <c>origin.radiant.name</c>.</summary>
-        public static string NameKeyOf(Trait trait)
+        /// <summary>The name text key of an origin, such as <c>origin.radiant.name</c>.</summary>
+        public static string NameKeyOf(UnitOrigin origin)
         {
-            return trait.IsClass ? ClassText.KeyOf(trait.Class) : OriginNameKeyOf(trait.Origin);
+            return OriginNameKeyOf(origin);
         }
 
-        public static string NameOf(Trait trait)
+        public static string NameOf(UnitOrigin origin)
         {
-            return GameText.Get(NameKeyOf(trait));
+            return GameText.Get(NameKeyOf(origin));
         }
 
-        /// <summary>The effect line key of a trait's breakpoint (0 the first, 1 the second).</summary>
-        public static string BreakpointKeyOf(Trait trait, int index)
+        /// <summary>The effect line key of an origin's breakpoint (0 the first, 1 the second).</summary>
+        public static string BreakpointKeyOf(UnitOrigin origin, int index)
         {
-            return "trait." + trait.ToString().ToLowerInvariant() + (index == 0 ? ".small" : ".full");
+            return "trait." + origin.ToString().ToLowerInvariant() + (index == 0 ? ".small" : ".full");
         }
 
         /// <summary>A breakpoint's effect line with its numbers filled in.</summary>
-        public static string BreakpointLine(Trait trait, int index)
+        public static string BreakpointLine(UnitOrigin origin, int index)
         {
-            return BreakpointLine(trait, index, GameText.Get);
+            return BreakpointLine(origin, index, GameText.Get);
         }
 
         /// <summary>A breakpoint's effect line with its numbers filled in, from <paramref name="text"/> (a key to its text).</summary>
-        public static string BreakpointLine(Trait trait, int index, Func<string, string> text)
+        public static string BreakpointLine(UnitOrigin origin, int index, Func<string, string> text)
         {
-            string key = BreakpointKeyOf(trait, index);
+            string key = BreakpointKeyOf(origin, index);
             object[] values = numbers.TryGetValue(key, out object[] found) ? found : Array.Empty<object>();
             return string.Format(System.Globalization.CultureInfo.InvariantCulture, text(key), values);
         }
@@ -81,18 +81,6 @@ namespace Autobattler
                 ["trait.feyborn.full"] = new object[] { Seconds(TraitRules.FEYBORN_CHARM_TICKS) },
                 ["trait.hollow.small"] = new object[] { TraitRules.HOLLOW_HEAL_PERCENT },
                 ["trait.hollow.full"] = new object[] { TraitRules.HOLLOW_VEIL_PERCENT },
-                ["trait.paladin.small"] = new object[] { TraitRules.PALADIN_SHIELD_PERCENT },
-                ["trait.paladin.full"] = new object[] { TraitRules.PALADIN_SHIELD_PERCENT },
-                ["trait.druid.small"] = new object[] { TraitRules.DRUID_THORNBUSH_HP_PERCENT },
-                ["trait.druid.full"] = new object[] { TraitRules.DRUID_THORNBUSH_THORNS },
-                ["trait.wizard.small"] = new object[] { TraitRules.WIZARD_START_MANA },
-                ["trait.wizard.full"] = new object[] { TraitRules.WIZARD_SHARE_MANA },
-                ["trait.ranger.small"] = new object[] { TraitRules.RANGER_DAMAGE_PER_CELL_PERCENT },
-                ["trait.ranger.full"] = new object[] { TraitRules.RANGER_BONUS_RANGE },
-                ["trait.warlock.small"] = new object[] { Seconds(TraitRules.WARLOCK_CURSE_TICKS), TraitRules.CURSE_DAMAGE_PERCENT },
-                ["trait.barbarian.small"] = new object[] { TraitRules.BARBARIAN_PER_ENEMY_PERCENT, TraitRules.BARBARIAN_MAX_ENEMIES },
-                ["trait.barbarian.full"] = new object[] { TraitRules.BARBARIAN_PER_ENEMY_PERCENT, TraitRules.BARBARIAN_MAX_ENEMIES },
-                ["trait.rogue.full"] = new object[] { Seconds(TraitRules.ROGUE_STEALTH_TICKS) },
             };
         }
     }

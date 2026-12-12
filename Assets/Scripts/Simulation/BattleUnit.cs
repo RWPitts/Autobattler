@@ -171,7 +171,7 @@ namespace Autobattler.Simulation
         /// <summary>A blocker (a Druid's thornbush) never moves, attacks or gains mana; it only stands in the way and can be hit.</summary>
         public bool IsBlocker { get; set; }
 
-        /// <summary>Cells added to the definition's attack range (Ranger (3), see <see cref="RangerAim"/>).</summary>
+        /// <summary>Cells added to the definition's attack range (the Ranger upgrade, see <see cref="RangerAim"/>).</summary>
         public int RangeBonus { get; set; }
 
         /// <summary>
@@ -297,7 +297,10 @@ namespace Autobattler.Simulation
         /// <summary>A cell the unit lost a contest for; its next path planning treats it as blocked.</summary>
         public Cell? BlockedCell { get; set; }
 
-        public bool IsManaFull => Ability != null && Definition.MaxMana > 0 && Mana >= Definition.MaxMana;
+        /// <summary>Whether the unit has a mana bar: it has an ability and a bar size above 0. Only such a unit can gain mana.</summary>
+        public bool HasManaBar => Ability != null && Definition.MaxMana > 0;
+
+        public bool IsManaFull => HasManaBar && Mana >= Definition.MaxMana;
 
         /// <summary>Scales a rank 1 amount (HP, attack damage, ability damage or healing) to this unit's rank, rounding down.</summary>
         public int ScaleByRank(int rankOneAmount)
@@ -322,7 +325,7 @@ namespace Autobattler.Simulation
 
         private void AddMana(int amount)
         {
-            if (Ability == null || Definition.MaxMana <= 0)
+            if (!HasManaBar)
             {
                 return;
             }

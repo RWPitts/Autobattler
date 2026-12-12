@@ -1,8 +1,9 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Wizard (2): each Wizard starts the fight with some mana, on top of any gear's. (3): when a Wizard casts, every other living
-    /// Wizard on its team gains mana. Both are told with ManaChanged events, as gear mana is.
+    /// Wizard rule: each Wizard starts the fight with some mana, on top of any gear's. Upgrade: when a Wizard casts, the nearest
+    /// living ally with a mana bar, of any class, gains mana (ties to the lowest id; none, nothing). Both are told with ManaChanged
+    /// events, as gear mana is.
     /// </summary>
     internal static class WizardFocus
     {
@@ -10,7 +11,7 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit unit in state.Units)
             {
-                if (state.HasClassTrait(unit, ClassIds.WIZARD, TraitRules.CLASS_SMALL))
+                if (state.HasClassRule(unit, ClassIds.WIZARD))
                 {
                     GearEffects.ChangeMana(state, unit, TraitRules.WIZARD_START_MANA);
                 }
@@ -20,18 +21,15 @@ namespace Autobattler.Simulation
         /// <summary>The caster has just cast and emptied its mana.</summary>
         public static void OnCast(BattleState state, BattleUnit caster)
         {
-            if (!state.HasClassTrait(caster, ClassIds.WIZARD, TraitRules.CLASS_FULL))
+            if (!state.HasClassUpgrade(caster, ClassIds.WIZARD))
             {
                 return;
             }
 
-            foreach (BattleUnit unit in state.Units)
+            BattleUnit ally = GearEffects.NearestAlly(state, caster, needsManaBar: true);
+            if (ally != null)
             {
-                if (unit != caster && unit.IsAlive && unit.Hp > 0 && state.HasClassTrait(unit, ClassIds.WIZARD, TraitRules.CLASS_FULL)
-                    && unit.Team == caster.Team)
-                {
-                    GearEffects.ChangeMana(state, unit, TraitRules.WIZARD_SHARE_MANA);
-                }
+                GearEffects.ChangeMana(state, ally, TraitRules.WIZARD_SHARE_MANA);
             }
         }
     }

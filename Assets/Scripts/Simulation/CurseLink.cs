@@ -1,8 +1,8 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Curse Link (Warlock capstone): the Warlock's basic attacks and its move always Curse their enemy target, with or without the
-    /// Warlock trait (see <see cref="WarlockCurse"/>). While it stands, <see cref="SimulationRules.CURSE_LINK_SHARE_PERCENT"/> of the
+    /// Curse Link (Warlock capstone): the Warlock's basic attacks and its move always Curse their enemy target; the move's Curse comes
+    /// from the Warlock's class rule (see <see cref="WarlockCurse"/>). While it stands, <see cref="SimulationRules.CURSE_LINK_SHARE_PERCENT"/> of the
     /// damage any Cursed enemy of its side takes also hits every other Cursed enemy. The shared damage is not a hit (like a splash: no
     /// Guard, Thorns, mana or on-hit passive), keeps its damage type, is cut by each receiver's armor or magic resist and is never
     /// shared again; with several Curse Link Warlocks on a side, damage is shared once (see <see cref="PendingEffects"/>).

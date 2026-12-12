@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Paladin (2): each Paladin starts the fight with a shield of a share of its max HP. (3): the living ally on the cell directly
+    /// Paladin rule: each Paladin starts the fight with a shield of a share of its max HP. Upgrade: the living ally on the cell directly
     /// behind it in its column (one row toward its own back edge) gets a shield of the same share of its own max HP. The shields
     /// land with tick 0's shields, like fight-start gear, and fade as every shield does.
     /// </summary>
@@ -11,13 +11,13 @@ namespace Autobattler.Simulation
         {
             foreach (BattleUnit paladin in state.Units)
             {
-                if (!state.HasClassTrait(paladin, ClassIds.PALADIN, TraitRules.CLASS_SMALL))
+                if (!state.HasClassRule(paladin, ClassIds.PALADIN))
                 {
                     continue;
                 }
 
                 Shield(pending, paladin, paladin);
-                BattleUnit behind = state.HasClassTrait(paladin, ClassIds.PALADIN, TraitRules.CLASS_FULL) ? AllyBehind(state, paladin) : null;
+                BattleUnit behind = state.HasClassUpgrade(paladin, ClassIds.PALADIN) ? AllyBehind(state, paladin) : null;
                 if (behind != null)
                 {
                     Shield(pending, paladin, behind);

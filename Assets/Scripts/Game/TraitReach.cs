@@ -6,12 +6,12 @@ using Autobattler.Simulation;
 namespace Autobattler
 {
     /// <summary>
-    /// The most different units of each trait a run can ever field: the catalog's units whose class is one of the run's
+    /// The most different units of each origin a run can ever field: the catalog's units whose class is one of the run's
     /// classes (the dice's rotation). A breakpoint above it is out of reach this run.
     /// </summary>
     public sealed class TraitReach
     {
-        private readonly Dictionary<Trait, int> most = new Dictionary<Trait, int>();
+        private readonly Dictionary<UnitOrigin, int> most = new Dictionary<UnitOrigin, int>();
 
         /// <param name="units">Every unit the run could recruit, such as the catalog's units; copies of one name count once.</param>
         /// <param name="classes">The run's classes: only units of these can join.</param>
@@ -35,10 +35,9 @@ namespace Autobattler
                     continue;
                 }
 
-                Add(Trait.Of((UnitClass)unit.ClassId));
                 if (unit.Origin != UnitOrigin.None)
                 {
-                    Add(Trait.Of(unit.Origin));
+                    Add(unit.Origin);
                 }
             }
         }
@@ -55,10 +54,10 @@ namespace Autobattler
             return new TraitReach(units, classes);
         }
 
-        /// <summary>How many different units of the trait the run can field at most.</summary>
-        public int MostOf(Trait trait)
+        /// <summary>How many different units of the origin the run can field at most.</summary>
+        public int MostOf(UnitOrigin origin)
         {
-            return most.TryGetValue(trait, out int count) ? count : 0;
+            return most.TryGetValue(origin, out int count) ? count : 0;
         }
 
         private static bool IsInRotation(UnitDefinition unit, IReadOnlyCollection<UnitClass> classes)
@@ -79,9 +78,9 @@ namespace Autobattler
             return false;
         }
 
-        private void Add(Trait trait)
+        private void Add(UnitOrigin origin)
         {
-            most[trait] = MostOf(trait) + 1;
+            most[origin] = MostOf(origin) + 1;
         }
     }
 }

@@ -1480,8 +1480,8 @@
     border-radius: 8px;
 }
 
-/* The traits strip: one row of chips above the board (x 640-1510, y 94-148), one per trait on it, each with its
-   colour, name, count and its next breakpoint. Names shorten with "..." so a line never wraps. With 6 or more traits
+/* The traits strip: one row of chips above the board (x 640-1510, y 94-148), one per origin on it, each with its
+   diamond, name, count and its next breakpoint. Names shorten with "..." so a line never wraps. With 6 or more origins
    the chips go in two lines of smaller chips (y 90-150, --two-lines), each line sharing its width evenly. */
 
 .traits-panel {
@@ -1547,13 +1547,9 @@
 }
 
 .traits-panel--two-lines .trait-row__swatch {
-    height: 16px;
-    margin-right: 5px;
-}
-
-.traits-panel--two-lines .trait-row__swatch--origin {
     width: 10px;
     height: 10px;
+    margin-right: 5px;
 }
 
 .traits-panel--two-lines .trait-row__name,
@@ -1590,19 +1586,9 @@
 
 .trait-row__swatch {
     flex-shrink: 0;
-    width: 8px;
-    height: 22px;
-    margin: 0 6px 0 0;
-    border-width: 0;
-    border-radius: 4px;
-}
-
-.trait-row__swatch--origin {
-    flex-shrink: 0;
     width: 12px;
     height: 12px;
-    margin-left: -2px;
-    margin-right: 6px;
+    margin: 0 6px 0 -2px;
     rotate: 45deg;
     border-radius: 2px;
     background-color: var(--cream-2);

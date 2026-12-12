@@ -1,10 +1,11 @@
+using Autobattler.Simulation;
 using UnityEngine;
 using UnityEngine.UIElements;
 
 namespace Autobattler
 {
     /// <summary>
-    /// The box under the traits strip that explains the trait chip under the pointer: its name and count, the board
+    /// The box under the traits strip that explains the origin chip under the pointer: its name and count, the board
     /// units that count, and each breakpoint's effect (lit when reached, grey with "Out of reach this run" when the run
     /// can't). It sits under its chip, kept within the strip's width.
     /// </summary>
@@ -33,19 +34,19 @@ namespace Autobattler
             Hide();
         }
 
-        /// <summary>The trait shown, or null while the box is hidden.</summary>
-        public Trait? Shown { get; private set; }
+        /// <summary>The origin shown, or null while the box is hidden.</summary>
+        public UnitOrigin? Shown { get; private set; }
 
-        /// <summary>Shows a trait under <paramref name="row"/> (its chip on the strip).</summary>
+        /// <summary>Shows an origin under <paramref name="row"/> (its chip on the strip).</summary>
         public void Show(TraitRow data, VisualElement row)
         {
-            Shown = data.Trait;
-            nameLabel.text = GameText.Format("trait.hover_title", TraitText.NameOf(data.Trait), data.Count);
+            Shown = data.Origin;
+            nameLabel.text = GameText.Format("trait.hover_title", TraitText.NameOf(data.Origin), data.Count);
             countingLabel.text = GameText.Format("trait.counting", UnitNames(data));
             lines.Clear();
             for (int i = 0; i < data.States.Count; i++)
             {
-                AddLine(data.Trait, i, data.States[i]);
+                AddLine(data.Origin, i, data.States[i]);
             }
 
             Rect chip = row.worldBound;
@@ -63,9 +64,9 @@ namespace Autobattler
             box.style.visibility = Visibility.Hidden;
         }
 
-        private void AddLine(Trait trait, int index, BreakpointState state)
+        private void AddLine(UnitOrigin origin, int index, BreakpointState state)
         {
-            string effect = GameText.Format("trait.breakpoint_line", trait.Breakpoint(index), TraitText.BreakpointLine(trait, index));
+            string effect = GameText.Format("trait.breakpoint_line", TraitList.BreakpointOf(index), TraitText.BreakpointLine(origin, index));
             var line = new Label(effect) { pickingMode = PickingMode.Ignore };
             line.AddToClassList(LINE_CLASS);
             line.EnableInClassList(LINE_REACHED_CLASS, state == BreakpointState.Reached);

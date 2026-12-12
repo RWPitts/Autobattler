@@ -171,7 +171,7 @@ namespace Autobattler.Tests
                 new[]
                 {
                     Place(Unit("Rogue", SOLID, 1000, classId: ClassIds.ROGUE), 3, 2, ClassCapstone.ShadowStep),
-                    Place(Unit("Rogue friend", SOLID, 1, classId: ClassIds.ROGUE), 0, 0),
+                    Place(Unit("Rogue friend", SOLID, 1), 0, 0),
                 },
                 new[] { Place(Unit("Weak", 10, 1), 3, 3), Place(Unit("Prey", 2000, 1, range: 6), 2, 4), Place(Unit("Tough", 5000, 1, range: 6), 5, 4) });
 
@@ -183,7 +183,7 @@ namespace Autobattler.Tests
             Assert.AreEqual(kill, leap.Tick);
             Assert.AreEqual(new Cell(2, 5), leap.To, "behind the prey");
             Assert.AreEqual(kill, attack.Tick, "it attacks at once");
-            Assert.IsTrue(hit.IsCrit, "a new target, so the Rogue trait crits");
+            Assert.IsTrue(hit.IsCrit, "a new target, so the Rogue rule crits");
         }
 
         [Test]
@@ -443,10 +443,10 @@ namespace Autobattler.Tests
                 new[] { Place(Unit("Killer", 10, 100), 3, 3, killerCapstone), Place(Unit("Wall", SOLID, 1), 6, 5) });
 
             int fell = Of(result, BattleEventType.Died, 0).First().Tick;
-            BattleEvent thornbush = result.Events.Single(e => e.Type == BattleEventType.Summoned && e.OtherUnitId == 0);
+            BattleEvent thornbush = result.Events.First(e => e.Type == BattleEventType.Summoned && e.OtherUnitId == 0);
             BattleEvent regrew = Of(result, BattleEventType.Regrew, 0).Single();
 
-            Assert.IsTrue(thornbush.IsThornbush, "a lone Druid has no trait, but Regrowth leaves the thornbush");
+            Assert.IsTrue(thornbush.IsThornbush, "the Druid's thornbush is where Regrowth grows it back from");
             Assert.AreEqual(fell, thornbush.Tick);
             Assert.AreEqual(new Cell(3, 2), thornbush.To);
             Assert.AreEqual(fell + SimulationRules.REGROWTH_TICKS, regrew.Tick, "5 s later");
@@ -502,7 +502,11 @@ namespace Autobattler.Tests
             Assert.AreEqual(0, druid.Mana);
 
             Fall(state, druid);
-            Assert.AreEqual(1, Of(state, BattleEventType.Summoned).Count(), "once a fight: no second thornbush without the trait");
+            Assert.AreEqual(2, Of(state, BattleEventType.Summoned).Count(), "a Druid leaves a thornbush every time it falls");
+            state.Tick = SimulationRules.REGROWTH_TICKS * 3;
+            Regrowth.Check(state);
+            Assert.IsFalse(druid.IsAlive, "but it does not grow back twice");
+            Assert.AreEqual(1, Of(state, BattleEventType.Regrew).Count(), "once a fight");
         }
 
         private static readonly AbilityDefinition BOLT = new AbilityDefinition("Bolt", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 1));
@@ -608,7 +612,7 @@ namespace Autobattler.Tests
 
         [TestCase(true)]
         [TestCase(false)]
-        public void CurseLinksAttacksAndMoveAlwaysCurseTheirTarget(bool hasCapstone)
+        public void CurseLinksAttacksCurseTheirTargetAndTheMoveAlwaysDoes(bool hasCapstone)
         {
             BattleResult result = Fight(
                 new[]
@@ -622,8 +626,8 @@ namespace Autobattler.Tests
             int attack = Of(result, BattleEventType.Attacked, 0).First().Tick;
             int cast = Of(result, BattleEventType.Cast, 0).First().Tick;
 
-            Assert.AreEqual(hasCapstone, curses.Contains(attack), "its basic attack Curses (a lone Warlock has no trait)");
-            Assert.AreEqual(hasCapstone, curses.Contains(cast), "so does its move");
+            Assert.AreEqual(hasCapstone, curses.Contains(attack), "only Curse Link makes its basic attack Curse");
+            Assert.IsTrue(curses.Contains(cast), "its move Curses either way (the Warlock class rule)");
         }
 
         private static BattleState CursedState(int curseLinkWarlocks)

@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The class traits' changes to a hit's base damage, before crit and mitigation: Ranger distance, Barbarian crowds (dealt and
+    /// The class rules' and upgrades' changes to a hit's base damage, before crit and mitigation: Ranger distance, Barbarian crowds (dealt and
     /// taken), Curse, the Hollow (4) veil below half HP and the Bloodlust capstone. Each is a percent of the base damage, and they add up. Poison, burns,
     /// Thorns and a Mirrorblade's splash are not hits and never come here.
     /// </summary>

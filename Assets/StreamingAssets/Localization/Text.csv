@@ -842,22 +842,6 @@ trait.feyborn.small,The first hit each would take is ignored
 trait.feyborn.full,That attacker is Charmed (can't attack or cast) for {0} s
 trait.hollow.small,They heal {0}% of max HP whenever any unit falls
 trait.hollow.full,"Below half HP, Hollow units take {0}% less damage"
-trait.paladin.small,Paladins start the fight with a shield of {0}% of max HP
-trait.paladin.full,The ally right behind each Paladin gets a shield of {0}% of its own max HP
-trait.cleric.small,A Cleric move's overhealing becomes a shield on the healed ally
-trait.cleric.full,The overhealing also heals the next most-hurt ally
-trait.druid.small,A fallen Druid leaves a thornbush with {0}% of its max HP
-trait.druid.full,The thornbush has Thorns ({0} at level 1)
-trait.wizard.small,Wizards start the fight with {0} mana
-trait.wizard.full,Each Wizard cast gives the other Wizards {0} mana
-trait.ranger.small,Hits deal {0}% more per cell of distance beyond 1
-trait.ranger.full,+{0} range
-trait.warlock.small,A Warlock's move Curses its target for {0} s (hits on it deal {1}% more)
-trait.warlock.full,A Cursed unit that falls passes a fresh Curse to its nearest ally
-trait.barbarian.small,Hits deal {0}% more per adjacent enemy (up to {1})
-trait.barbarian.full,Hits on them deal {0}% less per adjacent enemy (up to {1})
-trait.rogue.small,The first basic attack on each new target crits
-trait.rogue.full,"After a killing blow, Stealth for {0} s: no enemy targets them"
 trait.name_join,"{0}, {1}"
 leader.drillmaster.name,Drillmaster
 leader.drillmaster.line,"Each promotion pick comes 2 levels early: at levels {0}, {1} and {2}"

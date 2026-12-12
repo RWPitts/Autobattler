@@ -16,7 +16,7 @@ namespace Autobattler
         [SerializeField, Tooltip("Text key of the unit's name in Text.csv. Show it with GameText.Get(NameKey).")]
         private string nameKey;
 
-        [SerializeField, Tooltip("The unit's class, for the class traits. Its number is the simulation's class id.")]
+        [SerializeField, Tooltip("The unit's class, for its class rule. Its number is the simulation's class id.")]
         private UnitClass unitClass;
 
         [SerializeField, Tooltip("The unit's origin, for the origin traits. None for monsters and summons.")]

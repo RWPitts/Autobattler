@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using Autobattler.Run;
 using Autobattler.Simulation;
 
 namespace Autobattler
@@ -17,24 +16,24 @@ namespace Autobattler
         /// <summary>Reachable this run, but after the next one.</summary>
         Later,
 
-        /// <summary>The run's classes can't field enough units of the trait.</summary>
+        /// <summary>The run's classes can't field enough units of the origin.</summary>
         OutOfReach
     }
 
-    /// <summary>One row of the traits panel: a trait with at least one unit on the board.</summary>
+    /// <summary>One row of the traits panel: an origin with at least one unit on the board.</summary>
     public sealed class TraitRow
     {
-        public TraitRow(Trait trait, int count, IReadOnlyList<BreakpointState> states, IReadOnlyList<string> unitNameKeys)
+        public TraitRow(UnitOrigin origin, int count, IReadOnlyList<BreakpointState> states, IReadOnlyList<string> unitNameKeys)
         {
-            Trait = trait;
+            Origin = origin;
             Count = count;
             States = states;
             UnitNameKeys = unitNameKeys;
         }
 
-        public Trait Trait { get; }
+        public UnitOrigin Origin { get; }
 
-        /// <summary>How many different units of the trait the board has.</summary>
+        /// <summary>How many different units of the origin the board has.</summary>
         public int Count { get; }
 
         /// <summary>One state per breakpoint, the first breakpoint first.</summary>
@@ -63,15 +62,24 @@ namespace Autobattler
     }
 
     /// <summary>
-    /// Builds the traits panel's rows from a team: one per class and origin with a unit on the board, traits at a
-    /// breakpoint first (the higher one first), then by count. No Unity UI here, so it can be tested.
+    /// Builds the traits panel's rows from a team: one per origin with a unit on the board (classes have no row: each unit has its
+    /// class's rule itself), origins at a breakpoint first (the higher one first), then by count. No Unity UI here, so it can be tested.
     /// </summary>
     public static class TraitList
     {
-        private static readonly Trait[] allTraits = BuildAllTraits();
+        /// <summary>The number of breakpoints every origin has.</summary>
+        public const int BREAKPOINT_COUNT = 2;
 
-        /// <summary>Every trait a player's board can show: the run classes (never Monster) and the origins (never None).</summary>
-        public static IReadOnlyList<Trait> AllTraits => allTraits;
+        private static readonly UnitOrigin[] allOrigins = BuildAllOrigins();
+
+        /// <summary>Every origin a player's board can show (never None).</summary>
+        public static IReadOnlyList<UnitOrigin> AllOrigins => allOrigins;
+
+        /// <summary>The breakpoint at <paramref name="index"/>: 0 is <see cref="TraitRules.ORIGIN_SMALL"/>, 1 is <see cref="TraitRules.ORIGIN_FULL"/>.</summary>
+        public static int BreakpointOf(int index)
+        {
+            return index == 0 ? TraitRules.ORIGIN_SMALL : TraitRules.ORIGIN_FULL;
+        }
 
         public static List<TraitRow> Build(TeamSetup team, TraitReach reach)
         {
@@ -87,16 +95,16 @@ namespace Autobattler
 
             TraitCounts counts = TraitCounts.For(team);
             var rows = new List<TraitRow>();
-            foreach (Trait trait in allTraits)
+            foreach (UnitOrigin origin in allOrigins)
             {
-                int count = trait.IsClass ? counts.ClassCount((int)trait.Class) : counts.OriginCount(trait.Origin);
+                int count = counts.OriginCount(origin);
                 if (count > 0)
                 {
-                    rows.Add(new TraitRow(trait, count, StatesOf(trait, count, reach.MostOf(trait)), NamesOf(trait, team)));
+                    rows.Add(new TraitRow(origin, count, StatesOf(count, reach.MostOf(origin)), NamesOf(origin, team)));
                 }
             }
 
-            // Stable: rows of equal standing keep the classes-then-origins order.
+            // Stable: rows of equal standing keep the origins' order.
             var ordered = new List<TraitRow>(rows);
             ordered.Sort((a, b) =>
             {
@@ -112,13 +120,13 @@ namespace Autobattler
             return ordered;
         }
 
-        private static BreakpointState[] StatesOf(Trait trait, int count, int most)
+        private static BreakpointState[] StatesOf(int count, int most)
         {
-            var states = new BreakpointState[Trait.BREAKPOINT_COUNT];
+            var states = new BreakpointState[BREAKPOINT_COUNT];
             bool nextGiven = false;
             for (int i = 0; i < states.Length; i++)
             {
-                int breakpoint = trait.Breakpoint(i);
+                int breakpoint = BreakpointOf(i);
                 if (count >= breakpoint)
                 {
                     states[i] = BreakpointState.Reached;
@@ -137,13 +145,13 @@ namespace Autobattler
             return states;
         }
 
-        private static List<string> NamesOf(Trait trait, TeamSetup team)
+        private static List<string> NamesOf(UnitOrigin origin, TeamSetup team)
         {
             var names = new List<string>();
             foreach (UnitPlacement placement in team.Placements)
             {
                 string name = placement.Definition.Name;
-                if (trait.IsOn(placement.Definition) && !names.Contains(name))
+                if (placement.Definition.Origin == origin && !names.Contains(name))
                 {
                     names.Add(name);
                 }
@@ -152,23 +160,18 @@ namespace Autobattler
             return names;
         }
 
-        private static Trait[] BuildAllTraits()
+        private static UnitOrigin[] BuildAllOrigins()
         {
-            var traits = new List<Trait>();
-            for (int i = 0; i < RunRules.CLASS_COUNT; i++)
-            {
-                traits.Add(Trait.Of((UnitClass)i));
-            }
-
+            var origins = new List<UnitOrigin>();
             foreach (UnitOrigin origin in (UnitOrigin[])Enum.GetValues(typeof(UnitOrigin)))
             {
                 if (origin != UnitOrigin.None)
                 {
-                    traits.Add(Trait.Of(origin));
+                    origins.Add(origin);
                 }
             }
 
-            return traits.ToArray();
+            return origins.ToArray();
         }
     }
 }

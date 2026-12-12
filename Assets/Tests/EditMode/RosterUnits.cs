@@ -2,7 +2,8 @@ namespace Autobattler.Simulation.Tests
 {
     /// <summary>
     /// Small units for the movement, summon and gold tests (a Raider, a Grove Keeper and its treant, a Cutpurse). The Keeper shoots from anywhere
-    /// and casts as soon as it has attacked once (at tick 30, like <see cref="ShapeUnits.Caster"/>).
+    /// and casts as soon as it has attacked once (at tick 30, like <see cref="ShapeUnits.Caster"/>). The Keeper has no class, so it leaves no thornbush
+    /// where it falls (the summon tests count the units grown); the treant keeps the Druid class id, which a grown unit's rule never uses.
     /// </summary>
     internal static class RosterUnits
     {
@@ -30,7 +31,7 @@ namespace Autobattler.Simulation.Tests
         /// <summary>A Grove Keeper that shoots from anywhere for 1 damage and grows a treant at tick 30 and every 40 ticks after.</summary>
         public static UnitDefinition Keeper(UnitDefinition treant, int maxHp = TestUnits.BIG_HP)
         {
-            return new UnitDefinition("Keeper", maxHp, 1, attackRange: 6, critEvery: 0, maxMana: 10, classId: 2, ability: SummonTreant(treant));
+            return new UnitDefinition("Keeper", maxHp, 1, attackRange: 6, critEvery: 0, maxMana: 10, ability: SummonTreant(treant));
         }
 
         /// <summary>A melee Cutpurse that never crits.</summary>

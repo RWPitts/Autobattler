@@ -8,7 +8,7 @@ namespace Autobattler.Tests
 {
     /// <summary>
     /// Checks the traits panel's rows: which breakpoints a run's classes can reach, the order of the rows, each
-    /// breakpoint's state, and that copies of a unit count once.
+    /// breakpoint's state, that copies of a unit count once and that classes get no row.
     /// </summary>
     public class TraitListTests
     {
@@ -23,9 +23,9 @@ namespace Autobattler.Tests
             var rotation = new[] { UnitClass.Paladin, UnitClass.Cleric, UnitClass.Rogue, UnitClass.Wizard, UnitClass.Warlock, UnitClass.Barbarian };
             var reach = new TraitReach(catalog, rotation);
 
-            TraitRow radiant = RowOf(TraitList.Build(TeamOf(templar), reach), Trait.Of(UnitOrigin.Radiant));
+            TraitRow radiant = RowOf(TraitList.Build(TeamOf(templar), reach), UnitOrigin.Radiant);
 
-            Assert.AreEqual(2, reach.MostOf(Trait.Of(UnitOrigin.Radiant)));
+            Assert.AreEqual(2, reach.MostOf(UnitOrigin.Radiant));
             CollectionAssert.AreEqual(new[] { BreakpointState.Next, BreakpointState.OutOfReach }, radiant.States);
         }
 
@@ -40,8 +40,7 @@ namespace Autobattler.Tests
 
             var reach = new TraitReach(catalog, allClasses);
 
-            Assert.AreEqual(4, reach.MostOf(Trait.Of(UnitOrigin.Radiant)));
-            Assert.AreEqual(1, reach.MostOf(Trait.Of(UnitClass.Paladin)));
+            Assert.AreEqual(4, reach.MostOf(UnitOrigin.Radiant));
         }
 
         [Test]
@@ -50,12 +49,8 @@ namespace Autobattler.Tests
             List<TraitRow> rows = TraitList.Build(OrderTeam(), new TraitReach(OrderCatalog(), allClasses));
 
             CollectionAssert.AreEqual(
-                new[]
-                {
-                    Trait.Of(UnitClass.Paladin), Trait.Of(UnitOrigin.Frostborn), Trait.Of(UnitOrigin.Radiant),
-                    Trait.Of(UnitClass.Rogue), Trait.Of(UnitClass.Druid), Trait.Of(UnitClass.Wizard),
-                },
-                rows.Select(row => row.Trait).ToArray());
+                new[] { UnitOrigin.Frostborn, UnitOrigin.Radiant, UnitOrigin.Emberborn },
+                rows.Select(row => row.Origin).ToArray());
         }
 
         [Test]
@@ -63,11 +58,10 @@ namespace Autobattler.Tests
         {
             List<TraitRow> rows = TraitList.Build(OrderTeam(), new TraitReach(OrderCatalog(), allClasses));
 
-            CollectionAssert.AreEqual(new[] { BreakpointState.Reached, BreakpointState.Reached }, RowOf(rows, Trait.Of(UnitClass.Paladin)).States);
-            CollectionAssert.AreEqual(new[] { BreakpointState.Reached, BreakpointState.Next }, RowOf(rows, Trait.Of(UnitOrigin.Frostborn)).States);
-            CollectionAssert.AreEqual(new[] { BreakpointState.Reached, BreakpointState.OutOfReach }, RowOf(rows, Trait.Of(UnitOrigin.Radiant)).States);
-            CollectionAssert.AreEqual(new[] { BreakpointState.Next, BreakpointState.Later }, RowOf(rows, Trait.Of(UnitClass.Wizard)).States);
-            Assert.AreEqual(2, RowOf(rows, Trait.Of(UnitClass.Paladin)).ReachedCount);
+            CollectionAssert.AreEqual(new[] { BreakpointState.Reached, BreakpointState.Next }, RowOf(rows, UnitOrigin.Frostborn).States);
+            CollectionAssert.AreEqual(new[] { BreakpointState.Reached, BreakpointState.OutOfReach }, RowOf(rows, UnitOrigin.Radiant).States);
+            CollectionAssert.AreEqual(new[] { BreakpointState.Next, BreakpointState.Later }, RowOf(rows, UnitOrigin.Emberborn).States);
+            Assert.AreEqual(1, RowOf(rows, UnitOrigin.Frostborn).ReachedCount);
         }
 
         [Test]
@@ -85,9 +79,9 @@ namespace Autobattler.Tests
 
             List<TraitRow> rows = TraitList.Build(TeamOf(templar, templar), new TraitReach(new[] { templar }, allClasses));
 
-            TraitRow paladin = RowOf(rows, Trait.Of(UnitClass.Paladin));
-            Assert.AreEqual(1, paladin.Count);
-            CollectionAssert.AreEqual(new[] { "Templar" }, paladin.UnitNameKeys);
+            TraitRow radiant = RowOf(rows, UnitOrigin.Radiant);
+            Assert.AreEqual(1, radiant.Count);
+            CollectionAssert.AreEqual(new[] { "Templar" }, radiant.UnitNameKeys);
         }
 
         [Test]
@@ -98,7 +92,19 @@ namespace Autobattler.Tests
             Assert.IsEmpty(rows);
         }
 
-        /// <summary>Paladin 3 (both breakpoints), Frostborn 3 and Radiant 2 (the first), Rogue, Druid and Wizard 1 (none).</summary>
+        [Test]
+        public void ClassesGetNoRow()
+        {
+            // Three Paladins without an origin and the order team's classes: the strip lists origins only.
+            TeamSetup paladins = TeamOf(Unit("Templar", UnitClass.Paladin, UnitOrigin.None), Unit("Crusader", UnitClass.Paladin, UnitOrigin.None),
+                Unit("Shieldbearer", UnitClass.Paladin, UnitOrigin.None));
+
+            Assert.IsEmpty(TraitList.Build(paladins, new TraitReach(OrderCatalog(), allClasses)));
+            Assert.That(TraitList.Build(OrderTeam(), new TraitReach(OrderCatalog(), allClasses)).Select(row => row.Origin), Has.None.EqualTo(UnitOrigin.None));
+            Assert.That(TraitList.AllOrigins, Has.None.EqualTo(UnitOrigin.None));
+        }
+
+        /// <summary>Frostborn 3 and Radiant 2 (the first breakpoint), Emberborn 1 (none), and a Druid without an origin.</summary>
         private static TeamSetup OrderTeam()
         {
             return TeamOf(
@@ -107,16 +113,18 @@ namespace Autobattler.Tests
                 Unit("Shieldbearer", UnitClass.Paladin, UnitOrigin.Frostborn),
                 Unit("Frostcaller", UnitClass.Wizard, UnitOrigin.Frostborn),
                 Unit("Raider", UnitClass.Rogue, UnitOrigin.Frostborn),
+                Unit("Pyromancer", UnitClass.Wizard, UnitOrigin.Emberborn),
                 Unit("Bramble", UnitClass.Druid, UnitOrigin.None));
         }
 
-        /// <summary>The order team's units plus a fourth Frostborn and two more Wizards: Frostborn can reach 4, Radiant only 2, Wizard 3.</summary>
+        /// <summary>The order team's units plus a fourth Frostborn and three more Emberborn: Frostborn and Emberborn can reach 4, Radiant only 2.</summary>
         private static UnitDefinition[] OrderCatalog()
         {
             var units = OrderTeam().Placements.Select(placement => placement.Definition).ToList();
             units.Add(Unit("Berserker", UnitClass.Barbarian, UnitOrigin.Frostborn));
-            units.Add(Unit("Pyromancer", UnitClass.Wizard, UnitOrigin.Emberborn));
-            units.Add(Unit("Stormcaller", UnitClass.Wizard, UnitOrigin.Stormborn));
+            units.Add(Unit("Ember1", UnitClass.Wizard, UnitOrigin.Emberborn));
+            units.Add(Unit("Ember2", UnitClass.Wizard, UnitOrigin.Emberborn));
+            units.Add(Unit("Ember3", UnitClass.Wizard, UnitOrigin.Emberborn));
             return units.ToArray();
         }
 
@@ -130,10 +138,10 @@ namespace Autobattler.Tests
             return new TeamSetup(units.Select((unit, i) => new UnitPlacement(unit, 1, new Cell(i % 3, i / 3))));
         }
 
-        private static TraitRow RowOf(IEnumerable<TraitRow> rows, Trait trait)
+        private static TraitRow RowOf(IEnumerable<TraitRow> rows, UnitOrigin origin)
         {
-            TraitRow row = rows.FirstOrDefault(candidate => candidate.Trait.Equals(trait));
-            Assert.IsNotNull(row, "No row for " + trait);
+            TraitRow row = rows.FirstOrDefault(candidate => candidate.Origin == origin);
+            Assert.IsNotNull(row, "No row for " + origin);
             return row;
         }
     }

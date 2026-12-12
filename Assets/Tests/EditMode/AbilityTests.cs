@@ -71,8 +71,8 @@ namespace Autobattler.Simulation.Tests
             var mend = new AbilityDefinition("Mend", AbilityTargeting.MostHurtAlly, AbilityEffect.Heal(100));
             var teamA = TeamOf(
                 Place(TestUnits.Shooter(maxMana: 10, ability: mend), 3, 0),
-                Place(TestUnits.Melee(maxHp: 1000), 6, 2),
-                Place(TestUnits.Melee(maxHp: 1000), 0, 2));
+                Place(TestUnits.Melee(maxHp: 1000, classId: UnitDefinition.NO_CLASS), 6, 2),
+                Place(TestUnits.Melee(maxHp: 1000, classId: UnitDefinition.NO_CLASS), 0, 2));
             var teamB = TeamOf(
                 Place(TestUnits.Turret(attackDamage: 30), 6, 3),
                 Place(TestUnits.Turret(attackDamage: 10), 0, 3));

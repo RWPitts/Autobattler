@@ -318,7 +318,7 @@ namespace Autobattler.Tests
         private static BattleResult ShadowStepFight()
         {
             return Fight(
-                new[] { Place(Unit("Rogue", SOLID, 1000, classId: ClassIds.ROGUE), 3, 2, ClassCapstone.ShadowStep), Place(Unit("Rogue friend", SOLID, 1, classId: ClassIds.ROGUE), 0, 0) },
+                new[] { Place(Unit("Rogue", SOLID, 1000, classId: ClassIds.ROGUE), 3, 2, ClassCapstone.ShadowStep), Place(Unit("Rogue friend", SOLID, 1), 0, 0) },
                 new[] { Place(Unit("Weak", 10, 1), 3, 3), Place(Unit("Prey", 2000, 1, range: 6), 2, 4), Place(Unit("Tough", 5000, 1, range: 6), 5, 4) });
         }
 

@@ -533,8 +533,8 @@ rewritten)
      different unit once. The class breakpoints go, and so do "Two traits per unit" and the class count on the traits
      strip, which shows origins only. The Traits section is rewritten, with "Small boards first" speaking of origins
      (origin (2) pairs in Act 1; (4) from Act 4 for Frostborn, Emberborn and Feyborn, and in Act 7 for Stormborn, Radiant
-     and Hollow). The Wizard's former (3) is reworded to work alone: each cast gives the nearest ally 15 mana. The
-     numbers stay placeholders in `Simulation/TraitRules.cs` and are retuned in QA, since they were set for two units.
+     and Hollow). The Wizard's former (3) is reworded to work alone: each cast gives the nearest ally with a mana bar
+     (any class) 15 mana. The numbers stay placeholders in `Simulation/TraitRules.cs` and are retuned in QA, since they were set for two units.
 158. **The dice without tiers:** the Act table's dice odds column and its sentence go. A class face shows its class's unit
      from the current Act's pool (Acts 1–3: the one unit; from Act 4 a random unit of the class, which Hold and Rethrow
      let the player chase), so most later claims are copies used for training. Every bonus has two forms: bonus levels
@@ -938,13 +938,13 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
 | Cleric | **Hallowed Ground** | Allies next to it can't be stunned, rooted, frozen or Charmed | Immunity to those effects as an aura: new |
 | Cleric | **Martyrdom** | When it falls, every ally heals to full; overhealing becomes a shield | Death trigger, heal and overheal-to-shield: exist |
 | Druid | **Wild Growth** | Every 8 s it grows a treant in an empty cell next to it (at most 2 alive); a Grove Keeper grows its own move's treant; other Druids grow the plain treant | Summoning a treant: exists; a timer trigger: small, new |
-| Druid | **Regrowth** | When it falls it always leaves its thornbush; if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight. It comes back on the bush's cell with no mana, statuses or shield. Killing the bush first stops it, and with its cell taken there is no bush and no Regrowth; an Assassin's Edge kill doesn't stop it (coming back is not a save) | Thornbush: exists; coming back to life: new |
+| Druid | **Regrowth** | The thornbush it leaves when it falls (its class rule) is where it grows back from: if the bush still stands after 5 s, the Druid grows back from it at half HP. Once a fight: a regrown Druid that falls again leaves a bush again, but does not grow back twice. It comes back on the bush's cell with no mana, statuses or shield. Killing the bush first stops it, and with its cell taken there is no bush and no Regrowth; an Assassin's Edge kill doesn't stop it (coming back is not a save) | Thornbush: exists; coming back to life: new |
 | Wizard | **Twin Cast** | Its move fires a second time at half power (Rime Burst: a second freeze at half the duration) | Casting once more: exists; half power: small, new |
 | Wizard | **Blink** | When an enemy comes next to it, it teleports to the empty cell farthest from the enemies (every 4 s at most) | The "enemy comes next to it" trigger and moving to a cell: exist |
 | Ranger | **Eagle Eye** | Its range covers the whole board; its move keeps its own targeting rule | Unlimited range (like Storm Lance): exists |
 | Ranger | **Snares** | At the start of the fight it sets a trap on 2 empty cells in front of your line; the first enemy to step on one is rooted for 2 s. The cells: in the row just ahead of its team's frontmost unit, its own lane and the lane next to it nearer the centre (the lower column from the centre lane); a cell that is taken or off the board gives way to the nearest empty cell in that row (the lower column on ties), and two Snares Rangers never share a cell. Any arrival springs it: a step, a charge, a leap, a push or a teleport (not a swap). An immune enemy still springs it, unrooted. A trap outlives its Ranger | Traps on cells: new |
-| Warlock | **Dominate** | Each time its move fires, its target fights for your side for 2 s (bosses 1 s). Every ally and enemy rule reads its new side, and it picks a new target at the start and the end; its statuses, shield and buffs stay, and dominated again, the time starts over. Its class and origin bonuses switch to the side it fights for, and a unit it grows or summons joins its home team. It still counts for its home team: a fight never ends because a team's last unit is dominated. Which units count as bosses is settled with the enemy capstones in step 6b | Switching sides for a while: new, the largest piece |
-| Warlock | **Curse Link** | Its attacks and move always Curse their target; half the damage any Cursed enemy takes also hits every other Cursed enemy, while it stands. The shared damage isn't a hit (like a splash: no Guard, Thorns, mana or on-hit passives), keeps its damage type, is cut by each receiver's armor or magic resist and is never shared again; with 2 Curse Link Warlocks a hit is shared once | Curse: exists; sharing damage: new |
+| Warlock | **Dominate** | Each time its move fires, its target fights for your side for 2 s (bosses 1 s). Every ally and enemy rule reads its new side, and it picks a new target at the start and the end; its statuses, shield and buffs stay, and dominated again, the time starts over. Its origin bonuses switch to the side it fights for, while its class rule and upgrade stay its own, and a unit it grows or summons joins its home team. It still counts for its home team: a fight never ends because a team's last unit is dominated. Which units count as bosses is settled with the enemy capstones in step 6b | Switching sides for a while: new, the largest piece |
+| Warlock | **Curse Link** | Its attacks always Curse their target (its move already does, by the Warlock class rule); half the damage any Cursed enemy takes also hits every other Cursed enemy, while it stands. The shared damage isn't a hit (like a splash: no Guard, Thorns, mana or on-hit passives), keeps its damage type, is cut by each receiver's armor or magic resist and is never shared again; with 2 Curse Link Warlocks a hit is shared once | Curse: exists; sharing damage: new |
 | Barbarian | **Bloodlust** | Each enemy that falls next to it makes its hits deal 10% more for the rest of the fight | "An enemy falls next to it" trigger and a stacking buff: small, new |
 | Barbarian | **Rampage** | Its basic attacks hit every enemy next to it | Hitting all adjacent enemies (like Whirlwind) on basic attacks: small, new |
 | Rogue | **Shadow Step** | After a killing blow, it leaps behind the lowest-HP enemy and attacks at once (a new target, so the Rogue rule makes it crit) | Kill trigger and leap: exist |
@@ -1065,7 +1065,7 @@ All numbers are placeholders until the QA pass (item 72).
   | Paladin | starts the fight with a shield of 15% of its max HP | the ally on the cell directly behind it in its lane also gets a shield of 15% of its own max HP |
   | Cleric | its move's overhealing becomes a shield on the healed ally | the overhealing also heals the next most-hurt ally |
   | Druid | when it falls it leaves a thornbush blocker on its cell (40% of its max HP; it never acts, can be hit and keeps the team in the fight) | the thornbush has Thorns (20 at level 1) |
-  | Wizard | starts the fight with 30 mana | each cast gives the nearest ally 15 mana |
+  | Wizard | starts the fight with 30 mana | each cast gives the nearest ally with a mana bar (any class) 15 mana |
   | Ranger | hits deal 10% more per cell of distance beyond 1 | +1 range |
   | Warlock | its move Curses its enemy target for 4 s (hits on it deal 20% more) | a Cursed unit that falls passes a fresh Curse to its nearest ally |
   | Barbarian | hits deal 10% more per adjacent enemy (up to 3) | hits on it deal 10% less per adjacent enemy (up to 3) |
@@ -1718,13 +1718,24 @@ own yes; balance tests stay `[Explicit]` until QA.
      its class from the current Act's pool; pairs, triples and Gilded give bonus levels or a training bonus (item 158);
      Captain, Steady Hand and Twinbinder reworded (item 159); the Balance Report on levels only. Tests: the pools by
      Act, each bonus form and the stacks, the origin pairs a rotation keeps, and the save.
-   - **5p.2 Class rules:** the 8 class traits become always-on class rules in `Simulation/TraitRules.cs` on every unit of
-     the class (enemies too), each with its level-11 upgrade; class breakpoints leave `TraitCounts.cs` and the traits
-     strip, which shows origins only; the rule's line on the unit card. Tests: one per rule and upgrade.
+   - **5p.2 Class rules** (2 hand-offs: **A**, the engine, is built; **B**, the card, is still to do): the 8 class traits
+     become always-on class rules on every unit of the class (enemies too), each copy for itself, each with its upgrade
+     from level 11. **A (built):** `BattleState.HasClassRule` and `HasClassUpgrade` replace the class breakpoints (the
+     upgrade needs `TraitRules.CLASS_UPGRADE_LEVEL`, 11, which is a unit's level, its rank in the simulation); the class
+     counts and `CLASS_SMALL`/`CLASS_FULL` leave `TraitCounts.cs` and `TraitRules.cs`; the traits strip shows origins only
+     (`Trait.cs` is gone: the strip uses `UnitOrigin` directly) and the 16 class breakpoint lines leave `Text.csv`; the
+     Wizard's upgrade gives its mana to the nearest ally with a mana bar. A unit grown in a fight (a treant, a thornbush)
+     has no class rule, and a Dominated unit keeps its own. Tests: one per rule and per upgrade (level 10 without it, 11
+     with it). **B:** the rule's line and the upgrade's line on the unit card, the Ranger's range number, the capstone
+     wording and the play-check. Three later units get nothing from their rule: the Acolyte (its move only shields), the
+     High Priest (a passive, never casts a heal) and the Frostcaller (a passive, no mana bar). They join in Acts 4 and 7;
+     what to do about them is settled with the Act 4 wave design, and until then their rule does nothing. Ascension (5p.4)
+     should offer only rules that work on the unit.
    - **5p.3 The four second effects:** burning cells (shared with the Snares capstone's cell traps), Cleanse (shared
      with Cleansing Halo), and the Pyromancer's Fireball, Marauder's Cleave, Priest's Mend and Cutpurse's Pickpocket
      second effects (item 160). Tests: one per effect.
-   - **5p.4 Levels 11, 23 and 26 and the road on the card:** the class rule upgrade at 11, Ascension at 23, Legend at
+   - **5p.4 Levels 11, 23 and 26 and the road on the card:** the level 11 node on the ladder and its badge pop (the
+     class rule's upgrade itself is built in 5p.2 A), Ascension at 23, Legend at
      26, the level badge's pop with the stat gain, and the unit inspector's whole ladder from level 1 as locked nodes,
      with both options shown on hovering a locked pick (items 161–162); the save. Then a play-check with the user.
 6. **Act 1 content and balance:** the 10-floor map, the threat cores and the rules that grow groups from them, elites

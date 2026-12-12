@@ -38,7 +38,7 @@ namespace Autobattler.Simulation
         }
 
         /// <summary>
-        /// Queues a hit; the class traits' changes, crit and mitigation are worked out here. A Blood Frenzy's hit halves the victim's
+        /// Queues a hit; the class rules' changes, crit and mitigation are worked out here. A Blood Frenzy's hit halves the victim's
         /// armor first. A move with lifesteal heals its caster <paramref name="lifestealPercent"/> of what lands.
         /// </summary>
         public void AddDamage(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type, bool isCrit, bool isBackstab = false, bool isBasicAttack = false,
@@ -51,7 +51,7 @@ namespace Autobattler.Simulation
 
         /// <summary>
         /// Queues a Mirrorblade's splash: <paramref name="baseDamage"/> cut by the victim's armor or magic resist, never a crit. It
-        /// is not a hit: no class trait changes it, and it gives no mana and sets off no Guard, Thorns or on-hit passive.
+        /// is not a hit: no class rule changes it, and it gives no mana and sets off no Guard, Thorns or on-hit passive.
         /// </summary>
         public void AddSplash(BattleUnit source, BattleUnit victim, int baseDamage, DamageType type)
         {

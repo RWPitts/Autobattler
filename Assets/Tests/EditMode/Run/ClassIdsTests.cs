@@ -3,7 +3,7 @@ using NUnit.Framework;
 
 namespace Autobattler.Run.Tests
 {
-    /// <summary>The simulation's class ids are the game's classes, so a class trait counts and acts on the units it means.</summary>
+    /// <summary>The simulation's class ids are the game's classes, so a class rule acts on the units it means.</summary>
     public class ClassIdsTests
     {
         [Test]

@@ -147,9 +147,10 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void ARealFightsHealingTotalsTheHealedEvents()
         {
-            var tank = TestUnits.Tank();
+            // No class on the tank: a Paladin's own start shield would count as healing it did itself.
+            var tank = new UnitDefinition("Tank", maxHp: 600, attackDamage: 20, armor: 40, magicResist: 20);
             var healer = TestUnits.Healer();
-            var brute = TestUnits.Melee(attackDamage: 40, maxHp: 2000);
+            var brute = TestUnits.Melee(attackDamage: 40, maxHp: 2000, classId: UnitDefinition.NO_CLASS);
 
             BattleResult result = Fight(TeamOf(Place(tank, 3, 2), Place(healer, 3, 0)), TeamOf(Place(brute, 3, 3)));
             FightRecap recap = FightRecap.Build(result);

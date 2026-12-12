@@ -5,11 +5,9 @@ using static Autobattler.Simulation.Tests.TraitUnits;
 
 namespace Autobattler.Simulation.Tests
 {
-    /// <summary>Counting traits: each different placed unit counts once toward its origin and its class.</summary>
+    /// <summary>Counting origins: each different placed unit counts once toward its origin. Classes are not counted.</summary>
     public class TraitCountTests
     {
-        private const int CLASS_ID = 3;
-
         [Test]
         public void TwoCopiesOfAUnitCountOnce()
         {
@@ -33,25 +31,12 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void ClassesCountEachDifferentUnitOnce()
-        {
-            var knight = new UnitDefinition("Knight", 100, 1, classId: CLASS_ID);
-            var squire = new UnitDefinition("Squire", 100, 1, classId: CLASS_ID);
-            TraitCounts traits = TraitCounts.For(TeamOf(Place(knight, 0, 0), Place(knight, 1, 0), Place(squire, 2, 0)));
-
-            Assert.That(traits.ClassCount(CLASS_ID), Is.EqualTo(2));
-        }
-
-        [Test]
-        public void AUnitWithoutAClassOrOriginCountsForNothing()
+        public void AUnitWithoutAnOriginCountsForNothing()
         {
             var plain = new UnitDefinition("Plain", 100, 1);
             TraitCounts traits = TraitCounts.For(TeamOf(Place(plain, 0, 0)));
 
-            Assert.That(plain.ClassId, Is.EqualTo(UnitDefinition.NO_CLASS));
             Assert.That(plain.Origin, Is.EqualTo(UnitOrigin.None));
-            Assert.That(traits.ClassCount(UnitDefinition.NO_CLASS), Is.Zero);
-            Assert.That(Enumerable.Range(0, SimulationRules.MAX_CLASSES).Sum(traits.ClassCount), Is.Zero);
             Assert.That(traits.OriginCount(UnitOrigin.None), Is.Zero);
             Assert.That(traits.HasOrigin(UnitOrigin.None, 1), Is.False);
         }

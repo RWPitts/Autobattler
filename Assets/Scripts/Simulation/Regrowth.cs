@@ -1,15 +1,15 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// Regrowth (Druid capstone): once a fight, a Druid that falls always leaves its thornbush on its own cell, with or without the
-    /// Druid trait (see <see cref="DruidThornbush"/>). If the thornbush still stands <see cref="SimulationRules.REGROWTH_TICKS"/>
+    /// Regrowth (Druid capstone): once a fight, a Druid that falls leaves its thornbush on its own cell, as every Druid does
+    /// (see <see cref="DruidThornbush"/>). If the thornbush still stands <see cref="SimulationRules.REGROWTH_TICKS"/>
     /// later, the Druid grows back from it: the same unit, on the thornbush's cell, at <see cref="SimulationRules.REGROWTH_HP_PERCENT"/>
     /// of its max HP, with no mana, statuses, shield or target, and the thornbush is gone. Killing the thornbush first stops it; with
     /// the cell taken there is no thornbush and no Regrowth. An Assassin's Edge kill doesn't stop it: coming back is not a save.
     /// </summary>
     internal static class Regrowth
     {
-        /// <summary>Whether the fallen unit is a Regrowth Druid that hasn't used it yet, so it leaves its thornbush even without the trait.</summary>
+        /// <summary>Whether the fallen unit is a Regrowth Druid that hasn't used it yet, so its thornbush is the one it grows back from.</summary>
         public static bool IsReady(BattleUnit fallen)
         {
             return fallen.Capstone == ClassCapstone.Regrowth && !fallen.CapstoneSpent;

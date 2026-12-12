@@ -46,11 +46,10 @@ namespace Autobattler.Simulation.Tests
             return Unit(name, UnitOrigin.None, maxHp: maxHp, attackInterval: IDLE_INTERVAL);
         }
 
-        /// <summary>Team A: the given placements first (so they keep ids 0, 1, ...), then idle fillers of the class in column 0 (rows 0 up).</summary>
-        public static TeamSetup ClassTeam(int classId, int fillers, params UnitPlacement[] placements)
-        {
-            var filling = Enumerable.Range(0, fillers).Select(i => Place(ClassUnit("Filler" + i, classId, attackInterval: IDLE_INTERVAL), 0, i));
-            return new TeamSetup(placements.Concat(filling));
-        }
+        /// <summary>A unit's level (rank) one below the class upgrade: it has the rule but not the upgrade.</summary>
+        public const int LEVEL_BELOW_UPGRADE = TraitRules.CLASS_UPGRADE_LEVEL - 1;
+
+        /// <summary>A unit's level (rank) at which the class upgrade switches on.</summary>
+        public const int UPGRADE_LEVEL = TraitRules.CLASS_UPGRADE_LEVEL;
     }
 }

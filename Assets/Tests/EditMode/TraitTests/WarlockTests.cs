@@ -5,7 +5,7 @@ using static Autobattler.Simulation.Tests.TraitUnits;
 
 namespace Autobattler.Simulation.Tests
 {
-    /// <summary>Warlock: a Warlock's cast Curses its target, which takes more damage; (3) a Cursed unit that falls passes it on.</summary>
+    /// <summary>Warlock: a Warlock's cast Curses its target, which takes more damage; from level 11 a Cursed unit that falls passes it on.</summary>
     public class WarlockTests
     {
         private const int HEXER = 0;
@@ -14,14 +14,14 @@ namespace Autobattler.Simulation.Tests
         private static readonly AbilityDefinition POKE = new AbilityDefinition("Poke", AbilityTargeting.CurrentTarget, AbilityEffect.Damage(DamageType.Magic, 1));
 
         /// <summary>Attacks at ticks 10, 50, ... and casts on its target at ticks 30, 70, ...</summary>
-        private static UnitDefinition Hexer(int damage)
+        private static UnitDefinition Hexer(int damage, int classId = ClassIds.WARLOCK)
         {
-            return ClassUnit("Hexer", ClassIds.WARLOCK, damage: damage, ability: POKE, maxMana: 10);
+            return ClassUnit("Hexer", classId, damage: damage, ability: POKE, maxMana: 10);
         }
 
-        private static BattleResult HexerFights(int fillers)
+        private static BattleResult HexerFights(int classId = ClassIds.WARLOCK)
         {
-            return Fight(ClassTeam(ClassIds.WARLOCK, fillers, Place(Hexer(DAMAGE), 3, 2)), TeamOf(Place(Idle("Foe"), 3, 3)));
+            return Fight(TeamOf(Place(Hexer(DAMAGE, classId), 3, 2)), TeamOf(Place(Idle("Foe"), 3, 3)));
         }
 
         private static BattleEvent FirstCurse(BattleResult result, int unitId)
@@ -30,10 +30,10 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void TwoWarlocksCurseTheCastTargetSoHitsDealMore()
+        public void AWarlockCursesTheCastTargetSoHitsDealMore()
         {
-            BattleResult result = HexerFights(1);
-            int foe = 2;
+            BattleResult result = HexerFights();
+            int foe = 1;
             BattleEvent cast = EventsOf(result, BattleEventType.Cast, HEXER).First();
 
             BattleEvent curse = FirstCurse(result, foe);
@@ -47,9 +47,20 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void OneWarlockCursesNobody()
+        public void AnEnemyTeamWarlockCursesTheCastTarget()
         {
-            BattleResult result = HexerFights(0);
+            BattleResult result = Fight(TeamOf(Place(Idle("Foe"), 3, 2)), TeamOf(Place(Hexer(DAMAGE), 3, 3)));
+
+            BattleEvent curse = FirstCurse(result, 0);
+
+            Assert.That(curse, Is.Not.Null);
+            Assert.That(curse.OtherUnitId, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void AUnitOfAnotherClassCursesNobody()
+        {
+            BattleResult result = HexerFights(UnitDefinition.NO_CLASS);
             int foe = 1;
             BattleEvent cast = EventsOf(result, BattleEventType.Cast, HEXER).First();
 
@@ -59,21 +70,21 @@ namespace Autobattler.Simulation.Tests
         }
 
         /// <summary>
-        /// The Hexer (id 0) curses the victim at tick 30; a killer next to it one-shots the victim at tick 40. Of the victim's allies, the
-        /// near one stands next to it and the far one 3 cells away. Team B's ids follow team A's (the Hexer, the killer, the fillers).
+        /// The Hexer (id 0) curses the victim at tick 30; a killer (id 1) next to it one-shots the victim (id 2) at tick 40. Of the victim's
+        /// allies, the near one (id 3) stands next to it and the far one (id 4) 3 cells away.
         /// </summary>
-        private static BattleResult CursedVictimFalls(int fillers)
+        private static BattleResult CursedVictimFalls(int level)
         {
-            TeamSetup teamA = ClassTeam(ClassIds.WARLOCK, fillers, Place(Hexer(1), 3, 2), Place(Unit("Killer", UnitOrigin.None, damage: 1000, attackInterval: 80), 2, 2));
+            TeamSetup teamA = TeamOf(Place(Hexer(1), 3, 2, level), Place(Unit("Killer", UnitOrigin.None, damage: 1000, attackInterval: 80), 2, 2));
             TeamSetup teamB = TeamOf(Place(Idle("Victim", maxHp: 500), 3, 3), Place(Idle("Near"), 4, 4), Place(Idle("Far"), 0, 5));
             return Fight(teamA, teamB);
         }
 
         [Test]
-        public void ThreeWarlocksPassTheCurseOfAFallenUnitToItsNearestAlly()
+        public void ALevelElevenWarlockPassesTheCurseOfAFallenUnitToItsNearestAlly()
         {
-            BattleResult result = CursedVictimFalls(2);
-            int victim = 4;
+            BattleResult result = CursedVictimFalls(UPGRADE_LEVEL);
+            int victim = 2;
 
             int died = EventsOf(result, BattleEventType.Died, victim).Single().Tick;
             BattleEvent passed = FirstCurse(result, victim + 1);
@@ -86,10 +97,10 @@ namespace Autobattler.Simulation.Tests
         }
 
         [Test]
-        public void TwoWarlocksLetTheCurseFallWithTheUnit()
+        public void ALevelTenWarlockLetsTheCurseFallWithTheUnit()
         {
-            BattleResult result = CursedVictimFalls(1);
-            int victim = 3;
+            BattleResult result = CursedVictimFalls(LEVEL_BELOW_UPGRADE);
+            int victim = 2;
 
             int died = EventsOf(result, BattleEventType.Died, victim).Single().Tick;
 

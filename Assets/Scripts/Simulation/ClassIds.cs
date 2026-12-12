@@ -1,7 +1,7 @@
 namespace Autobattler.Simulation
 {
     /// <summary>
-    /// The class ids the class traits look for (see <see cref="UnitDefinition.ClassId"/>). The simulation knows no class names;
+    /// The class ids the class rules look for (see <see cref="UnitDefinition.ClassId"/>). The simulation knows no class names;
     /// these match the game's UnitClass values, which a test pins.
     /// </summary>
     public static class ClassIds

@@ -40,7 +40,7 @@ namespace Autobattler.Simulation.Tests
         public static UnitDefinition Healer()
         {
             return new UnitDefinition("Healer", maxHp: 300, attackDamage: 10, attackDamageType: DamageType.Magic, magicResist: 10,
-                attackRange: 3, maxMana: 40, classId: 4, ability: MEND);
+                attackRange: 3, maxMana: 40, ability: MEND);
         }
 
         public static UnitDefinition Shieldbearer()

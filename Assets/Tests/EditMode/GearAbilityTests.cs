@@ -400,18 +400,18 @@ namespace Autobattler.Simulation.Tests
         [Test]
         public void ARoguesFirstAttackCritSetsOffTheMirrorblade()
         {
-            // Two Rogues: the Shiv's first attack on the first enemy (tick 10) crits for 150; the second enemy stands next to it.
+            // The Shiv's first attack on the first enemy (tick 10) crits for 150; the second enemy stands next to it.
             UnitDefinition shiv = TraitUnits.ClassUnit("Shiv", ClassIds.ROGUE, damage: 100, attackRange: 1);
-            TeamSetup rogues = TraitUnits.ClassTeam(ClassIds.ROGUE, 1, Place(shiv, 3, 2, gear: Gear(MIRRORBLADE)));
-            BattleResult result = Fight(rogues, TeamOf(Place(TraitUnits.Idle("First", maxHp: 250), 3, 3), Place(TraitUnits.Idle("Second"), 4, 3)));
+            BattleResult result = Fight(TeamOf(Place(shiv, 3, 2, gear: Gear(MIRRORBLADE))),
+                TeamOf(Place(TraitUnits.Idle("First", maxHp: 250), 3, 3), Place(TraitUnits.Idle("Second"), 4, 3)));
 
-            BattleEvent crit = EventsOf(result, BattleEventType.Damaged, 2).First(e => e.OtherUnitId == 0);
+            BattleEvent crit = EventsOf(result, BattleEventType.Damaged, 1).First(e => e.OtherUnitId == 0);
             BattleEvent fired = EventsOf(result, BattleEventType.GearFired, 0).First();
-            BattleEvent splash = EventsOf(result, BattleEventType.Damaged, 3).First(e => e.OtherUnitId == 0);
+            BattleEvent splash = EventsOf(result, BattleEventType.Damaged, 2).First(e => e.OtherUnitId == 0);
 
             Assert.That(crit.IsCrit, Is.True);
             Assert.That(fired.Tick, Is.EqualTo(crit.Tick));
-            Assert.That(fired.OtherUnitId, Is.EqualTo(3));
+            Assert.That(fired.OtherUnitId, Is.EqualTo(2));
             Assert.That(splash.Tick, Is.EqualTo(crit.Tick + 1));
             Assert.That(splash.Amount, Is.EqualTo(crit.Amount * 75 / 100));
             Assert.That(splash.IsCrit, Is.False);
