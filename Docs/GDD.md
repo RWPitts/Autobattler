@@ -992,7 +992,7 @@ clear tell in the fight, since bosses carry capstones in Acts 7–9.
     marker on its cell in its Ranger's team colour, for both teams, and snaps with a thud when sprung; a taunted enemy
     wears a red ring; a Cursed unit is tinted purple.
   - **The second effects' looks (5p.3 B):** secondary to hits, casts and deaths, so none of them shakes the screen or stops time.
-    A **burning cell** shows looping flames on the cell, under the units standing there, inside a ring in the colour of the team
+    A **burning cell** shows looping flames on the cell, under the units standing there and their bars, inside a ring in the colour of the team
     whose fire it is (so on a cell both sides burn, two rings show); it pops in as the fireball's picture lands, not at the cast, and
     fades when the fire ends. A **Burning unit** (a fire, an Emberborn hit or a gear burn alike) is tinted amber and a small flame
     loops beside it, above the bars so both stay readable; the start burst and its sound play only when it wasn't Burning already,

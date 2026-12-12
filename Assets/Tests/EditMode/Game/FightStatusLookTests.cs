@@ -100,6 +100,21 @@ namespace Autobattler.Tests
         }
 
         [Test]
+        public void ABurningCellIsDrawnBelowTheUnitsBars()
+        {
+            fires.Light(CELL, Color.red, 0);
+            player.Advance(0.1f);
+
+            SpriteRenderer[] pictures = playerObject.GetComponentsInChildren<SpriteRenderer>();
+            Assert.AreEqual(2, pictures.Length, "the flames and the team-coloured edge");
+            foreach (SpriteRenderer picture in pictures)
+            {
+                Assert.IsTrue(picture.enabled);
+                Assert.Less(picture.sortingOrder, UnitBars.DEFAULT_SORTING_ORDER, "the fire must not cover the HP and mana bars");
+            }
+        }
+
+        [Test]
         public void ALoopStaysOnItsPlaceAndAnUnknownNameStartsNothing()
         {
             Assert.AreNotEqual(EffectPlayer.NO_HANDLE, player.Loop(EffectNames.CELL_FIRE, Vector3.zero, Color.red));

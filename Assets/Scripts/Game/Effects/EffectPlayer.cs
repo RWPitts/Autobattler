@@ -14,14 +14,14 @@ namespace Autobattler
         /// <summary>Returned by <see cref="Follow"/> when there was nothing to play.</summary>
         public const int NO_HANDLE = -1;
 
+        /// <summary>Sorting order of the effects at a unit's feet: on the ground, above the board and below every unit's bars.</summary>
+        private const int GROUND_SORTING_ORDER = UnitBars.DEFAULT_SORTING_ORDER - 1;
+
         [SerializeField, Tooltip("Where the effects come from.")]
         private EffectLibrary library;
 
         [SerializeField, Tooltip("Sorting order of effects drawn over the units: above the bodies and projectiles, below the bars.")]
         private int frontSortingOrder = 160;
-
-        [SerializeField, Min(1), Tooltip("How many sorting steps an effect at a unit's feet sits under that unit's body.")]
-        private int behindSteps = 3;
 
         private readonly List<Playing> playing = new List<Playing>();
         private readonly Stack<SpriteRenderer> spare = new Stack<SpriteRenderer>();
@@ -183,7 +183,7 @@ namespace Autobattler
             SpriteRenderer pictureRenderer = effect.Renderer;
             pictureRenderer.sprite = sprite;
             pictureRenderer.enabled = true;
-            pictureRenderer.sortingOrder = entry.BehindUnits ? UnitView.BodySortingOrderAt(position.y - entry.Offset.y) - behindSteps : frontSortingOrder;
+            pictureRenderer.sortingOrder = entry.BehindUnits ? GROUND_SORTING_ORDER : frontSortingOrder;
             float scale = entry.Size * effect.SizeScale / sprite.bounds.size.x;
             pictureRenderer.transform.position = position;
             pictureRenderer.transform.localScale = new Vector3(scale, scale, 1f);

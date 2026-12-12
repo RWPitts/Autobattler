@@ -31,7 +31,7 @@ namespace Autobattler
         [SerializeField, Tooltip("How the picture is turned toward the action. A slash mirrors to the attacker's side; a stab or a bolt points at its target.")]
         private EffectFacing facing;
 
-        [SerializeField, Tooltip("True draws the effect under the unit it sits on, for something at its feet.")]
+        [SerializeField, Tooltip("True draws the effect on the ground, under every unit and its bars, for something at a unit's feet.")]
         private bool behindUnits;
 
         [SerializeField, Tooltip("Where a one-shot is drawn: on the place the action lands, or on the unit that acts (a swing starts at the attacker).")]

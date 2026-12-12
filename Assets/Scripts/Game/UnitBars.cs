@@ -12,7 +12,9 @@ namespace Autobattler
     /// </summary>
     public sealed class UnitBars : MonoBehaviour
     {
-        private const int DEFAULT_SORTING_ORDER = 50;
+        /// <summary>The lowest sorting order of a bar that isn't hovered: above the board, behind every unit.</summary>
+        public const int DEFAULT_SORTING_ORDER = 50;
+
         private const int HOVERED_SORTING_ORDER = 200;
 
         [Header("Sprites")]
